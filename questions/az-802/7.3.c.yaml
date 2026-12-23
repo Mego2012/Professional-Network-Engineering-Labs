@@ -1,0 +1,555 @@
+certification: az-802
+topic: 7.3.c
+questions:
+- id: az-802-7.3.c-q0001
+  difficulty: easy
+  type: single
+  question: Which replication engine replicates SYSVOL in a modern Windows Server domain?
+  choices:
+  - id: A
+    text: File Replication Service (FRS)
+    explanation: Incorrect. deprecated; WS2019+ DCs cannot use it.
+  - id: B
+    text: Robocopy scheduled task
+    explanation: Incorrect. not supported.
+  - id: C
+    text: DFSR
+    explanation: Correct. FRS is deprecated and unsupported for new DCs.
+  - id: D
+    text: Storage Replica
+    explanation: Incorrect. block replication, not SYSVOL.
+  answer:
+  - C
+  explanation: Migrate from FRS with dfsrmig before adding new DCs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0002
+  difficulty: easy
+  type: single
+  question: Which AD attribute on the SYSVOL Subscription object is set to FALSE to stop SYSVOL replication on a DC during a restore?
+  choices:
+  - id: A
+    text: msDFSR-Enabled
+    explanation: Correct. it disables the subscription.
+  - id: B
+    text: systemFlags
+    explanation: Incorrect. system behavior.
+  - id: C
+    text: msDFSR-Options
+    explanation: Incorrect. it marks authoritative.
+  - id: D
+    text: isDeleted
+    explanation: Incorrect. for deleted objects.
+  answer:
+  - A
+  explanation: The object is CN=SYSVOL Subscription under the DC's DFSR-LocalSettings.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0003
+  difficulty: easy
+  type: single
+  question: Which attribute value marks a DC as authoritative for SYSVOL?
+  choices:
+  - id: A
+    text: msDFSR-Enabled = 1
+    explanation: Incorrect. it enables replication.
+  - id: B
+    text: msDFSR-Options = 1
+    explanation: Correct. set on the authoritative DC only.
+  - id: C
+    text: msDFSR-Options = 0
+    explanation: Incorrect. the normal value.
+  - id: D
+    text: isRecycled = TRUE
+    explanation: Incorrect. for recycled objects.
+  answer:
+  - B
+  explanation: Set it together with msDFSR-Enabled=FALSE on the authoritative DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0004
+  difficulty: easy
+  type: single
+  question: Which shares should exist on a healthy DC?
+  choices:
+  - id: A
+    text: ADMIN$ and C$ only, as on member servers
+    explanation: Incorrect. not sufficient.
+  - id: B
+    text: PRINT$ and FAX$
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: NTDS$
+    explanation: Incorrect. not a share.
+  - id: D
+    text: SYSVOL and NETLOGON
+    explanation: Correct. published when SYSVOL is ready.
+  answer:
+  - D
+  explanation: Check both shares with net share or Get-SmbShare on the DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0005
+  difficulty: easy
+  type: single
+  question: Which command makes a DC read DFSR configuration from AD immediately?
+  choices:
+  - id: A
+    text: dfsrdiag pollad
+    explanation: Correct. forces an AD poll.
+  - id: B
+    text: ipconfig /registerdns
+    explanation: Incorrect. DNS registration.
+  - id: C
+    text: repadmin /syncall
+    explanation: Incorrect. replicates AD, not DFSR polling.
+  - id: D
+    text: gpupdate /force
+    explanation: Incorrect. refreshes policy.
+  answer:
+  - A
+  explanation: Run it after changing msDFSR attributes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0006
+  difficulty: easy
+  type: single
+  question: Which event in the DFS Replication log indicates SYSVOL is no longer being replicated on a DC after disabling it?
+  choices:
+  - id: A
+    text: '4602'
+    explanation: Incorrect. SYSVOL initialized authoritatively.
+  - id: B
+    text: '4604'
+    explanation: Incorrect. initial sync completed.
+  - id: C
+    text: '4614'
+    explanation: Incorrect. waiting for initial replication.
+  - id: D
+    text: '4114'
+    explanation: Correct. the replicated folder is disabled.
+  answer:
+  - D
+  explanation: Wait for event 4114 before re-enabling the subscription.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0007
+  difficulty: medium
+  type: single
+  question: Which events show the final steps of a non-authoritative SYSVOL sync on a DC?
+  choices:
+  - id: A
+    text: 4602 then 4114
+    explanation: Incorrect. authoritative init then disabled.
+  - id: B
+    text: 4614 then 4604
+    explanation: Correct. waiting, then initial sync complete.
+  - id: C
+    text: 1311 then 1988
+    explanation: Incorrect. AD replication events.
+  - id: D
+    text: 2213 then 2214
+    explanation: Incorrect. dirty shutdown and recovery.
+  answer:
+  - B
+  explanation: 4604 means the DC now has SYSVOL from a partner.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0008
+  difficulty: medium
+  type: single
+  question: Which event shows the authoritative DC has initialized SYSVOL?
+  choices:
+  - id: A
+    text: '4614'
+    explanation: Incorrect. non-authoritative wait.
+  - id: B
+    text: '4604'
+    explanation: Incorrect. non-authoritative completion.
+  - id: C
+    text: '4602'
+    explanation: Correct. authoritative SYSVOL initialization.
+  - id: D
+    text: '4012'
+    explanation: Incorrect. content freshness violation.
+  answer:
+  - C
+  explanation: Then enable the other DCs, which sync non-authoritatively.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0009
+  difficulty: medium
+  type: single
+  question: A single DC has a corrupt SYSVOL while other DCs are healthy. Which recovery is appropriate?
+  choices:
+  - id: A
+    text: Restore ntds.dit from the last system state backup
+    explanation: Incorrect. not SYSVOL.
+  - id: B
+    text: Authoritative sync on that DC
+    explanation: Incorrect. it would overwrite healthy DCs.
+  - id: C
+    text: A non-authoritative sync there
+    explanation: Correct. it copies SYSVOL from partners.
+  - id: D
+    text: Delete SYSVOL on all DCs
+    explanation: Incorrect. destroys data.
+  answer:
+  - C
+  explanation: Use authoritative only when all copies are bad and one is restored.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0010
+  difficulty: medium
+  type: scenario
+  question: Event 2213 appears on DC02 after an unexpected shutdown and SYSVOL replication stopped. What does it mean?
+  choices:
+  - id: A
+    text: The DFSR database is permanently lost and must be rebuilt
+    explanation: Incorrect. it can resume.
+  - id: B
+    text: FRS took over replication
+    explanation: Incorrect. not true.
+  - id: C
+    text: The DC must be demoted
+    explanation: Incorrect. not needed.
+  - id: D
+    text: DFSR paused after a dirty shutdown
+    explanation: Correct. auto-recovery is disabled by default.
+  answer:
+  - D
+  explanation: The event includes the WMI command to resume replication.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0011
+  difficulty: medium
+  type: single
+  question: A DC was offline for 70 days and logs event 4012. What does this mean?
+  choices:
+  - id: A
+    text: It exceeded MaxOfflineTimeInDays
+    explanation: Correct. content is too old.
+  - id: B
+    text: SYSVOL was upgraded
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: Its clock differs from the PDC emulator by more than 5 minutes
+    explanation: Incorrect. not the cause.
+  - id: D
+    text: It replicated fine
+    explanation: Incorrect. it stopped.
+  answer:
+  - A
+  explanation: Perform a non-authoritative sync or demote/repromote.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0012
+  difficulty: medium
+  type: multiple
+  question: Which checks confirm SYSVOL health? (Choose two.)
+  choices:
+  - id: A
+    text: w32tm /query /status
+    explanation: Incorrect. time check.
+  - id: B
+    text: 'chkdsk C:'
+    explanation: Incorrect. disk check.
+  - id: C
+    text: dcdiag sysvolcheck and netlogons tests
+    explanation: Correct. checks shares and readiness.
+  - id: D
+    text: nltest /sc_query
+    explanation: Incorrect. secure channel.
+  - id: E
+    text: Get-DfsrBacklog between DCs
+    explanation: Correct. shows pending files.
+  answer:
+  - C
+  - E
+  explanation: Also compare GPO version numbers in AD and SYSVOL.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0013
+  difficulty: medium
+  type: powershell
+  question: Which command shows the DFSR backlog from DC01 to DC02 for SYSVOL?
+  choices:
+  - id: A
+    text: dfsrmig /getmigrationstate /source:DC01 /destination:DC02
+    explanation: Incorrect. FRS migration state.
+  - id: B
+    text: Get-DfsrBacklog -GroupName 'Domain System Volume' -FolderName 'SYSVOL Share' -SourceComputerName DC01 -DestinationComputerName DC02
+    explanation: Correct. shows waiting files.
+  - id: C
+    text: repadmin /showbacklog DC01 DC02 'Domain System Volume' /csv
+    explanation: Incorrect. not valid.
+  - id: D
+    text: Get-DfsrState -ComputerName DC02 -GroupName 'Domain System Volume' -Verbose
+    explanation: Incorrect. shows current processing.
+  answer:
+  - B
+  explanation: A growing backlog shows replication is stuck.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0014
+  difficulty: medium
+  type: single
+  question: Which command shows the state of FRS-to-DFSR SYSVOL migration?
+  choices:
+  - id: A
+    text: dfsrmig /getmigrationstate
+    explanation: Correct. shows migration state.
+  - id: B
+    text: repadmin /replsummary
+    explanation: Incorrect. AD replication.
+  - id: C
+    text: Get-GPO -All
+    explanation: Incorrect. GPO list.
+  - id: D
+    text: dfsrdiag pollad /member:corp\DC01
+    explanation: Incorrect. polls AD.
+  answer:
+  - A
+  explanation: Eliminated is the final state, where FRS is no longer used.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: GPOs edited on DC01 do not apply in a branch. dcdiag shows the NETLOGON share missing on the branch DC. What is likely wrong?
+  choices:
+  - id: A
+    text: Kerberos is disabled
+    explanation: Incorrect. not this symptom.
+  - id: B
+    text: The branch DC has the wrong time zone set in its regional settings
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: The PDC emulator is offline
+    explanation: Incorrect. not this symptom.
+  - id: D
+    text: SYSVOL isn't initialized there
+    explanation: Correct. shares aren't published until SYSVOL is ready.
+  answer:
+  - D
+  explanation: Check DFSR events and SysvolReady in the Netlogon parameters.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0016
+  difficulty: hard
+  type: scenario
+  question: All DCs have a corrupted Default Domain Policy folder. A good backup of SYSVOL from DC01 exists. What process restores it everywhere?
+  choices:
+  - id: A
+    text: Non-authoritative sync on all DCs
+    explanation: Incorrect. no good source exists.
+  - id: B
+    text: Authoritative sync from DC01
+    explanation: Correct. DC01 becomes the source for all DCs.
+  - id: C
+    text: Recreate GPOs manually
+    explanation: Incorrect. loses settings.
+  - id: D
+    text: Restore only on a random DC
+    explanation: Incorrect. it would be overwritten.
+  answer:
+  - B
+  explanation: Disable all DCs, set options=1 on DC01, enable DC01 first, then others.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0017
+  difficulty: hard
+  type: multiple
+  question: In an authoritative SYSVOL sync, which actions are performed? (Choose two.)
+  choices:
+  - id: A
+    text: 'Source DC: Enabled=FALSE, Options=1'
+    explanation: Correct. prepare the source.
+  - id: B
+    text: Delete the DFSR database on all DCs
+    explanation: Incorrect. not part of the procedure.
+  - id: C
+    text: 'Other DCs: Enabled=FALSE'
+    explanation: Correct. stop them.
+  - id: D
+    text: 'On all DCs: msDFSR-Options=1 so each can act as a source'
+    explanation: Incorrect. only one DC is authoritative.
+  - id: E
+    text: Demote all DCs except one
+    explanation: Incorrect. unnecessary.
+  answer:
+  - A
+  - C
+  explanation: Force AD replication and dfsrdiag pollad after each change.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0018
+  difficulty: hard
+  type: single
+  question: After restoring SYSVOL authoritatively, some GPOs show version mismatches. What should you do?
+  choices:
+  - id: A
+    text: Ignore it, because clients always use the SYSVOL version
+    explanation: Incorrect. clients may fail to apply.
+  - id: B
+    text: Delete all GPOs
+    explanation: Incorrect. too drastic.
+  - id: C
+    text: Fix the mismatched GPOs
+    explanation: Correct. make them consistent.
+  - id: D
+    text: Raise the domain level
+    explanation: Incorrect. unrelated.
+  answer:
+  - C
+  explanation: Backup-GPO and Restore-GPO help keep GPOs consistent.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0019
+  difficulty: hard
+  type: config-task
+  question: Write the steps to perform a non-authoritative SYSVOL sync on DC03.
+  model_answer: |-
+    # On DC03's SYSVOL Subscription object:
+    # CN=SYSVOL Subscription,CN=Domain System Volume,CN=DFSR-LocalSettings,CN=DC03,OU=Domain Controllers,DC=corp,DC=example,DC=com
+    Set msDFSR-Enabled = FALSE (ADSI Edit or Set-ADObject)
+    repadmin /syncall /AdeP
+    dfsrdiag pollad   # on DC03, wait for event 4114
+    Set msDFSR-Enabled = TRUE
+    repadmin /syncall /AdeP
+    dfsrdiag pollad   # wait for event 4614, then 4604
+  explanation: Disable, poll, confirm 4114, enable, poll, confirm 4614 and 4604.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0020
+  difficulty: easy
+  type: single
+  question: Which registry value indicates that SYSVOL is ready on a DC?
+  choices:
+  - id: A
+    text: GPOReady = 1 under Group Policy
+    explanation: Incorrect. not real.
+  - id: B
+    text: EnableSysvol = 1 under DFSR
+    explanation: Incorrect. not real.
+  - id: C
+    text: SysvolReady = 1
+    explanation: Correct. Netlogon then shares SYSVOL.
+  - id: D
+    text: SysvolShare = TRUE under LanmanServer
+    explanation: Incorrect. not real.
+  answer:
+  - C
+  explanation: Do not change this value manually except in documented procedures.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0021
+  difficulty: medium
+  type: single
+  question: Which command lists SYSVOL and NETLOGON on a DC?
+  choices:
+  - id: A
+    text: net session
+    explanation: Incorrect. sessions.
+  - id: B
+    text: net share
+    explanation: Correct. shows shared folders.
+  - id: C
+    text: net view \\localhost /cache /all
+    explanation: Incorrect. caching.
+  - id: D
+    text: net use
+    explanation: Incorrect. client connections.
+  answer:
+  - B
+  explanation: Missing shares indicate SYSVOL is not ready.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original
+- id: az-802-7.3.c-q0022
+  difficulty: easy
+  type: single
+  question: Why must FRS-replicated SYSVOL be migrated before adding a Windows Server 2019 or later DC?
+  choices:
+  - id: A
+    text: FRS uses too much disk space on large SYSVOL folders
+    explanation: Incorrect. not the reason.
+  - id: B
+    text: FRS encrypts SYSVOL
+    explanation: Incorrect. not true.
+  - id: C
+    text: DFSR requires Azure
+    explanation: Incorrect. not true.
+  - id: D
+    text: Newer DCs lack FRS support
+    explanation: Correct. promotion is blocked.
+  answer:
+  - D
+  explanation: Use dfsrmig to move to the Eliminated state.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/force-authoritative-non-authoritative-synchronization
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/dfsr-sysvol-fails-migrate-replicate
+  source: original

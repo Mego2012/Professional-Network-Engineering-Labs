@@ -1,0 +1,558 @@
+certification: az-802
+topic: 7.2.g
+questions:
+- id: az-802-7.2.g-q0001
+  difficulty: easy
+  type: single
+  question: How many digits does a BitLocker recovery password have?
+  choices:
+  - id: A
+    text: '48'
+    explanation: Correct. eight groups of six digits.
+  - id: B
+    text: '16'
+    explanation: Incorrect. not the length.
+  - id: C
+    text: '32'
+    explanation: Incorrect. not the length.
+  - id: D
+    text: '24'
+    explanation: Incorrect. not the length.
+  answer:
+  - A
+  explanation: The key ID shown on the recovery screen identifies which password to use.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0002
+  difficulty: easy
+  type: single
+  question: Which command shows BitLocker status and protection for all volumes?
+  choices:
+  - id: A
+    text: cipher /status
+    explanation: Incorrect. EFS information.
+  - id: B
+    text: manage-bde -status
+    explanation: Correct. shows conversion, protection and method.
+  - id: C
+    text: bitsadmin /list
+    explanation: Incorrect. BITS jobs.
+  - id: D
+    text: diskpart list volume
+    explanation: Incorrect. volumes, not BitLocker status.
+  answer:
+  - B
+  explanation: Get-BitLockerVolume is the PowerShell equivalent.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0003
+  difficulty: easy
+  type: single
+  question: Where are BitLocker recovery passwords stored when backed up to AD DS?
+  choices:
+  - id: A
+    text: A GPO in SYSVOL
+    explanation: Incorrect. not stored there.
+  - id: B
+    text: The userAccountControl attribute of the computer
+    explanation: Incorrect. not used.
+  - id: C
+    text: The DNS zone of the domain
+    explanation: Incorrect. not stored there.
+  - id: D
+    text: msFVE-RecoveryInformation child objects
+    explanation: Correct. one per recovery password.
+  answer:
+  - D
+  explanation: The BitLocker Recovery Password Viewer shows them in ADUC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0004
+  difficulty: easy
+  type: single
+  question: Which change commonly triggers BitLocker recovery mode at boot?
+  choices:
+  - id: A
+    text: Installing a printer driver
+    explanation: Incorrect. not measured.
+  - id: B
+    text: Changing the desktop wallpaper
+    explanation: Incorrect. not measured.
+  - id: C
+    text: A firmware or boot change
+    explanation: Correct. TPM measurements no longer match.
+  - id: D
+    text: Adding a new user account
+    explanation: Incorrect. not measured.
+  answer:
+  - C
+  explanation: Suspend BitLocker before planned firmware or BCD changes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0005
+  difficulty: easy
+  type: single
+  question: Which cmdlet suspends BitLocker protection for two restarts before a firmware update?
+  choices:
+  - id: A
+    text: 'Disable-BitLocker -MountPoint C: -RebootCount 2'
+    explanation: Incorrect. decrypts the volume.
+  - id: B
+    text: 'Lock-BitLocker -MountPoint C:'
+    explanation: Incorrect. locks data volumes.
+  - id: C
+    text: Clear-BitLockerAutoUnlock
+    explanation: Incorrect. removes auto-unlock keys.
+  - id: D
+    text: 'Suspend-BitLocker -MountPoint C: -RebootCount 2'
+    explanation: Correct. protection resumes after two restarts.
+  answer:
+  - D
+  explanation: Resume-BitLocker resumes protection manually.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0006
+  difficulty: easy
+  type: multiple
+  question: Which Azure options encrypt managed disks? (Choose two.)
+  choices:
+  - id: A
+    text: Server-side encryption with platform-managed or customer-managed keys
+    explanation: Correct. on by default with platform keys.
+  - id: B
+    text: Encryption at host
+    explanation: Correct. also covers temp disks and caches.
+  - id: C
+    text: SMB encryption on the VM
+    explanation: Incorrect. protects SMB traffic.
+  - id: D
+    text: EFS on the Azure host
+    explanation: Incorrect. not an Azure disk option.
+  - id: E
+    text: IPsec between VMs
+    explanation: Incorrect. protects network traffic.
+  answer:
+  - A
+  - B
+  explanation: Azure Disk Encryption (ADE) uses BitLocker inside the guest.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0007
+  difficulty: medium
+  type: powershell
+  question: 'Which command lists the key protectors of volume C: including recovery password IDs?'
+  choices:
+  - id: A
+    text: 'repair-bde C: -list'
+    explanation: Incorrect. repair-bde recovers data.
+  - id: B
+    text: 'manage-bde -status C: -keys'
+    explanation: Incorrect. not a valid option.
+  - id: C
+    text: 'manage-bde -protectors -get C:'
+    explanation: Correct. it shows each protector and ID.
+  - id: D
+    text: 'Get-Tpm -Protectors -MountPoint C: -IncludeRecovery'
+    explanation: Incorrect. Get-Tpm shows TPM state.
+  answer:
+  - C
+  explanation: (Get-BitLockerVolume C:).KeyProtector is the PowerShell way.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0008
+  difficulty: medium
+  type: powershell
+  question: Which cmdlet backs up an existing recovery password protector to AD DS?
+  choices:
+  - id: A
+    text: Backup-BitLockerKeyProtector
+    explanation: Correct. writes the protector to AD.
+  - id: B
+    text: Export-BitLockerKey -Path \\dc01\keys
+    explanation: Incorrect. not a cmdlet.
+  - id: C
+    text: 'Add-BitLockerKeyProtector -MountPoint C: -ADAccountOrGroup'
+    explanation: Incorrect. adds an AD account protector.
+  - id: D
+    text: 'manage-bde -backup C:'
+    explanation: Incorrect. not a valid option.
+  answer:
+  - A
+  explanation: Use BackupToAAD-BitLockerKeyProtector for Microsoft Entra ID.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0009
+  difficulty: medium
+  type: single
+  question: A server's TPM was cleared during maintenance, and the server now asks for the recovery key at every boot. What should you do after unlocking?
+  choices:
+  - id: A
+    text: Delete msFVE objects in AD
+    explanation: Incorrect. loses recovery data.
+  - id: B
+    text: Re-add a TPM protector
+    explanation: Correct. the old TPM keys are gone.
+  - id: C
+    text: Decrypt the drive permanently
+    explanation: Incorrect. unnecessary.
+  - id: D
+    text: Replace the motherboard
+    explanation: Incorrect. unnecessary.
+  answer:
+  - B
+  explanation: Check Get-Tpm to confirm the TPM is ready and owned.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0010
+  difficulty: medium
+  type: single
+  question: Which tool can recover data from a damaged BitLocker volume using the recovery password or key package?
+  choices:
+  - id: A
+    text: chkdsk /b
+    explanation: Incorrect. it re-evaluates bad clusters.
+  - id: B
+    text: diskpart recover
+    explanation: Incorrect. it relates to disk groups.
+  - id: C
+    text: repair-bde
+    explanation: Correct. it reconstructs critical structures.
+  - id: D
+    text: sfc /scannow
+    explanation: Incorrect. system file repair.
+  answer:
+  - C
+  explanation: Write recovered data to a different volume of equal or larger size.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0011
+  difficulty: medium
+  type: single
+  question: An administrator cannot see recovery passwords in ADUC for computers that have them backed up. What is missing?
+  choices:
+  - id: A
+    text: The LAPS tab
+    explanation: Incorrect. different feature.
+  - id: B
+    text: The Recovery Password Viewer
+    explanation: Correct. it adds the tab.
+  - id: C
+    text: The AD Recycle Bin
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: The DNS Server tools
+    explanation: Incorrect. unrelated.
+  answer:
+  - B
+  explanation: Install RSAT-Feature-Tools-BitLocker-BdeAducExt.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0012
+  difficulty: medium
+  type: single
+  question: Which Azure Disk Encryption requirement applies to the key vault?
+  choices:
+  - id: A
+    text: Any region with soft delete disabled
+    explanation: Incorrect. wrong.
+  - id: B
+    text: It must be a Managed HSM in another tenant
+    explanation: Incorrect. not required.
+  - id: C
+    text: It must be in the same resource group as the VM
+    explanation: Incorrect. not required.
+  - id: D
+    text: Same region, enabled for disk encryption
+    explanation: Correct. required for ADE.
+  answer:
+  - D
+  explanation: ADE stores the BitLocker key or wraps it in the key vault.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0013
+  difficulty: medium
+  type: scenario
+  question: A VM uses ADE. After the key vault access policy was changed, the VM fails to start with encryption errors. What should you check?
+  choices:
+  - id: A
+    text: Key vault access for the key
+    explanation: Correct. the platform must read the key.
+  - id: B
+    text: The OS time zone
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: The VM's DNS servers
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: The NSG inbound rules
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: Restore the key vault access and then retry starting the VM.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0014
+  difficulty: medium
+  type: multiple
+  question: Which tools check TPM readiness on a server before enabling BitLocker? (Choose two.)
+  choices:
+  - id: A
+    text: wbadmin
+    explanation: Incorrect. backup.
+  - id: B
+    text: Get-Tpm
+    explanation: Correct. shows present, ready and owned state.
+  - id: C
+    text: tpm.msc
+    explanation: Correct. the TPM management console.
+  - id: D
+    text: secedit
+    explanation: Incorrect. security templates.
+  - id: E
+    text: Get-Disk
+    explanation: Incorrect. disks.
+  answer:
+  - B
+  - C
+  explanation: BitLocker with a TPM protector needs a present and ready TPM.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0015
+  difficulty: medium
+  type: single
+  question: What does encryption at host add compared with default server-side encryption?
+  choices:
+  - id: A
+    text: Encryption inside the guest OS
+    explanation: Incorrect. that is ADE.
+  - id: B
+    text: Encryption of temp disks and caches
+    explanation: Correct. data is encrypted on the host.
+  - id: C
+    text: Encryption of network traffic
+    explanation: Incorrect. not covered.
+  - id: D
+    text: Encryption of Azure Backup recovery points only
+    explanation: Incorrect. not the feature.
+  answer:
+  - B
+  explanation: It is enabled per VM and needs the subscription feature registered.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: After a BIOS update, a branch DC boots into BitLocker recovery. The admin finds the recovery password in AD using the Key ID. What should be done to avoid this next time?
+  choices:
+  - id: A
+    text: Suspend BitLocker first
+    explanation: Correct. measurements change otherwise.
+  - id: B
+    text: Remove the TPM
+    explanation: Incorrect. weakens protection.
+  - id: C
+    text: Store the key on the desktop
+    explanation: Incorrect. insecure.
+  - id: D
+    text: Disable Secure Boot
+    explanation: Incorrect. weakens protection.
+  answer:
+  - A
+  explanation: Use Suspend-BitLocker -RebootCount for planned changes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0017
+  difficulty: hard
+  type: scenario
+  question: 'A data volume D: on FS02 is locked after the OS was reinstalled. The volume used a recovery password protector backed up to AD. What unlocks it?'
+  choices:
+  - id: A
+    text: 'Resume-BitLocker -MountPoint D:'
+    explanation: Incorrect. resumes protection on an unlocked volume.
+  - id: B
+    text: 'chkdsk D: /f'
+    explanation: Incorrect. does not unlock.
+  - id: C
+    text: manage-bde -unlock with -RecoveryPassword
+    explanation: Correct. use the password from AD.
+  - id: D
+    text: 'Enable-BitLockerAutoUnlock -MountPoint D:'
+    explanation: Incorrect. requires an unlocked volume.
+  answer:
+  - C
+  explanation: Then re-enable auto-unlock on the new OS installation if needed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0018
+  difficulty: hard
+  type: multiple
+  question: Which statements about BitLocker key backup are true? (Choose two.)
+  choices:
+  - id: A
+    text: Recovery passwords can also be stored in Microsoft Entra ID
+    explanation: Correct. for Entra-joined or hybrid devices.
+  - id: B
+    text: Recovery passwords are stored in the TPM
+    explanation: Incorrect. the TPM holds the VMK sealing, not recovery passwords.
+  - id: C
+    text: Recovery passwords never change
+    explanation: Incorrect. they can be rotated.
+  - id: D
+    text: GPO can require AD backup first
+    explanation: Correct. ensures recovery data exists.
+  - id: E
+    text: BitLocker cannot be enabled without Internet access
+    explanation: Incorrect. not required.
+  answer:
+  - A
+  - D
+  explanation: Find a password by its Key ID in ADUC or with PowerShell.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0019
+  difficulty: hard
+  type: single
+  question: Which Azure encryption feature is being retired in favor of encryption at host?
+  choices:
+  - id: A
+    text: Customer-managed keys with Disk Encryption Sets
+    explanation: Incorrect. remains supported.
+  - id: B
+    text: Confidential disk encryption
+    explanation: Incorrect. remains supported.
+  - id: C
+    text: Server-side encryption with platform keys
+    explanation: Incorrect. it remains default.
+  - id: D
+    text: Azure Disk Encryption (ADE)
+    explanation: Correct. Microsoft recommends encryption at host instead.
+  answer:
+  - D
+  explanation: Plan the migration of ADE-encrypted VMs to encryption at host.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0020
+  difficulty: hard
+  type: config-task
+  question: 'Write commands to find the BitLocker recovery password ID for C: on SRV30, back it up to AD, and suspend protection for one restart before a firmware update.'
+  model_answer: |-
+    $v = Get-BitLockerVolume -MountPoint C:
+    $rp = $v.KeyProtector | Where-Object KeyProtectorType -eq 'RecoveryPassword'
+    $rp.KeyProtectorId
+    Backup-BitLockerKeyProtector -MountPoint C: -KeyProtectorId $rp.KeyProtectorId
+    Suspend-BitLocker -MountPoint C: -RebootCount 1
+    # apply firmware update and restart; protection resumes automatically
+    manage-bde -status C:
+  explanation: Back up the protector before risky changes and suspend protection for planned firmware updates.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0021
+  difficulty: easy
+  type: single
+  question: Which Azure disk encryption is enabled by default on all managed disks?
+  choices:
+  - id: A
+    text: Azure Disk Encryption with BitLocker
+    explanation: Incorrect. must be enabled.
+  - id: B
+    text: Encryption at host
+    explanation: Incorrect. must be enabled.
+  - id: C
+    text: SSE with platform-managed keys
+    explanation: Correct. default for all managed disks.
+  - id: D
+    text: Confidential disk encryption
+    explanation: Incorrect. for confidential VMs only.
+  answer:
+  - C
+  explanation: Customer-managed keys can replace platform keys through a Disk Encryption Set.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original
+- id: az-802-7.2.g-q0022
+  difficulty: medium
+  type: single
+  question: A server boots to the BitLocker recovery screen. How do you find the matching recovery password in AD DS?
+  choices:
+  - id: A
+    text: Search by the server's IP address in DNS and the DHCP lease log
+    explanation: Incorrect. AD stores passwords under the computer object, keyed by ID.
+  - id: B
+    text: Ask the user for the TPM PIN and convert it to a recovery password
+    explanation: Incorrect. a PIN is not a recovery password.
+  - id: C
+    text: Reset the computer account password in ADUC and reboot
+    explanation: Incorrect. unrelated to BitLocker recovery.
+  - id: D
+    text: Search by the Key ID shown on the screen
+    explanation: Correct. the first eight characters identify the password.
+  answer:
+  - D
+  explanation: ADUC's Find BitLocker Recovery Password searches by password ID.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview
+  - https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview
+  source: original

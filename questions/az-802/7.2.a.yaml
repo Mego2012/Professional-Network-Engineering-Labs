@@ -1,0 +1,566 @@
+certification: az-802
+topic: 7.2.a
+questions:
+- id: az-802-7.2.a-q0001
+  difficulty: easy
+  type: single
+  question: Which cmdlet tests whether TCP port 445 on FS01 is reachable?
+  choices:
+  - id: A
+    text: Get-NetTCPConnection -RemoteAddress FS01 -RemotePort 445 -State Listen
+    explanation: Incorrect. it lists local connections only.
+  - id: B
+    text: Test-Connection FS01 -TcpPort 445 -Count 1 -Quiet -IPv4
+    explanation: Incorrect. Test-Connection in Windows PowerShell has no -TcpPort.
+  - id: C
+    text: Resolve-DnsName FS01 -Port 445 -Type A -DnsOnly
+    explanation: Incorrect. Resolve-DnsName only resolves names.
+  - id: D
+    text: Test-NetConnection FS01 -Port 445
+    explanation: Correct. it reports TcpTestSucceeded.
+  answer:
+  - D
+  explanation: PingSucceeded and NameResolutionResults are also returned.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0002
+  difficulty: easy
+  type: single
+  question: A server shows the IPv4 address 169.254.17.20. What does this indicate?
+  choices:
+  - id: A
+    text: A static address configured for the cluster heartbeat network
+    explanation: Incorrect. not typical.
+  - id: B
+    text: 'APIPA: it got no DHCP lease'
+    explanation: Correct. 169.254.0.0/16 is self-assigned.
+  - id: C
+    text: A valid Azure platform address used by the guest agent
+    explanation: Incorrect. 169.254.169.254 is the metadata service, not a self-assigned address.
+  - id: D
+    text: An IPv4 address mapped from IPv6 link-local fe80::/10
+    explanation: Incorrect. no mapping exists.
+  answer:
+  - B
+  explanation: Check DHCP server reachability, scope and relay configuration.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0003
+  difficulty: easy
+  type: single
+  question: Which TCP port does Remote Desktop use by default?
+  choices:
+  - id: A
+    text: '3389'
+    explanation: Correct. RDP listens on TCP 3389 (and UDP 3389).
+  - id: B
+    text: '445'
+    explanation: Incorrect. SMB.
+  - id: C
+    text: '5985'
+    explanation: Incorrect. WinRM HTTP.
+  - id: D
+    text: '636'
+    explanation: Incorrect. LDAPS.
+  answer:
+  - A
+  explanation: Use Test-NetConnection <server> -Port 3389 to test it.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0004
+  difficulty: easy
+  type: multiple
+  question: Which ports are used by domain clients to talk to domain controllers? (Choose three.)
+  choices:
+  - id: A
+    text: TCP/UDP 88
+    explanation: Correct. Kerberos.
+  - id: B
+    text: TCP 445
+    explanation: Correct. SMB for SYSVOL and NETLOGON.
+  - id: C
+    text: TCP 1433
+    explanation: Incorrect. SQL Server.
+  - id: D
+    text: TCP/UDP 389
+    explanation: Correct. LDAP.
+  - id: E
+    text: TCP 8530
+    explanation: Incorrect. WSUS HTTP.
+  answer:
+  - A
+  - B
+  - D
+  explanation: DNS (53), RPC (135 plus dynamic 49152-65535) and NTP (UDP 123) are also needed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0005
+  difficulty: easy
+  type: single
+  question: Which command shows each hop on the path to a remote host?
+  choices:
+  - id: A
+    text: nbtstat -R
+    explanation: Incorrect. reloads NetBIOS names.
+  - id: B
+    text: arp -d *
+    explanation: Incorrect. clears the ARP cache.
+  - id: C
+    text: tracert 192.0.2.10
+    explanation: Correct. it lists the routers on the path.
+  - id: D
+    text: ipconfig /displaydns
+    explanation: Incorrect. shows the DNS cache.
+  answer:
+  - C
+  explanation: pathping combines tracert with per-hop loss statistics.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0006
+  difficulty: easy
+  type: single
+  question: Which cmdlet shows the network category (Domain, Private, Public) of each adapter?
+  choices:
+  - id: A
+    text: Get-NetFirewallRule
+    explanation: Incorrect. shows rules.
+  - id: B
+    text: Get-NetConnectionProfile
+    explanation: Correct. it shows NetworkCategory.
+  - id: C
+    text: Get-NetAdapter
+    explanation: Incorrect. shows adapter status and speed.
+  - id: D
+    text: Get-NetIPConfiguration -Detailed
+    explanation: Incorrect. shows IP settings, not category name in all versions.
+  answer:
+  - B
+  explanation: A domain member in the Public category usually cannot reach a DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0007
+  difficulty: medium
+  type: single
+  question: A domain member server's adapter shows NetworkCategory Public after a restart. What is the most likely cause?
+  choices:
+  - id: A
+    text: IPv6 is enabled on the adapter and overrides the category
+    explanation: Incorrect. IPv6 does not cause this.
+  - id: B
+    text: The firewall Domain profile is disabled by default in Windows Server
+    explanation: Incorrect. it is enabled by default.
+  - id: C
+    text: The server's computer account is in the wrong OU in Active Directory
+    explanation: Incorrect. OU placement does not change category.
+  - id: D
+    text: NLA could not reach a domain controller
+    explanation: Correct. DNS or DC reachability failed at startup.
+  answer:
+  - D
+  explanation: Fix DNS or DC access, then restart the NlaSvc service or the adapter.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0008
+  difficulty: medium
+  type: single
+  question: Which ping command tests whether a 1500-byte MTU path works without fragmentation?
+  choices:
+  - id: A
+    text: ping -f -l 1500 198.51.100.20
+    explanation: Incorrect. the packet would be 1528 bytes.
+  - id: B
+    text: ping -l 1472 -i 1500 198.51.100.20
+    explanation: Incorrect. -i sets TTL.
+  - id: C
+    text: ping -f -l 1472 198.51.100.20
+    explanation: Correct. 1472 data + 28 bytes headers = 1500.
+  - id: D
+    text: ping -n 1500 198.51.100.20
+    explanation: Incorrect. -n sets the count.
+  answer:
+  - C
+  explanation: If it fails, lower the size to find the path MTU.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0009
+  difficulty: medium
+  type: powershell
+  question: Which output field of Test-NetConnection shows that the name resolved but the TCP port is blocked?
+  choices:
+  - id: A
+    text: 'TcpTestSucceeded : False with a resolved RemoteAddress'
+    explanation: Correct. resolution worked, the port failed.
+  - id: B
+    text: 'PingSucceeded : True alone'
+    explanation: Incorrect. ICMP success does not test the port.
+  - id: C
+    text: NameResolutionResults empty and TcpTestSucceeded False
+    explanation: Incorrect. the name did not resolve.
+  - id: D
+    text: InterfaceAlias showing Ethernet
+    explanation: Incorrect. it shows the local interface.
+  answer:
+  - A
+  explanation: Check the remote firewall and that the service listens.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0010
+  difficulty: medium
+  type: single
+  question: Which command on the server shows which process listens on TCP 8080?
+  choices:
+  - id: A
+    text: ipconfig /all
+    explanation: Incorrect. shows IP configuration.
+  - id: B
+    text: netstat -r
+    explanation: Incorrect. shows the routing table.
+  - id: C
+    text: Get-NetTCPConnection -LocalPort 8080 -State Listen | Select OwningProcess
+    explanation: Correct. it maps the port to a PID.
+  - id: D
+    text: Test-NetConnection -Port 8080 localhost -InformationLevel Quiet
+    explanation: Incorrect. only tests reachability.
+  answer:
+  - C
+  explanation: netstat -ano | findstr :8080 is the classic alternative.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0011
+  difficulty: medium
+  type: single
+  question: Which Azure Network Watcher tool checks whether an NSG allows a specific packet to or from a VM?
+  choices:
+  - id: A
+    text: Packet capture
+    explanation: Incorrect. it records traffic.
+  - id: B
+    text: Next hop
+    explanation: Incorrect. it shows the routing next hop.
+  - id: C
+    text: Connection monitor
+    explanation: Incorrect. it monitors connectivity over time.
+  - id: D
+    text: IP flow verify
+    explanation: Correct. it reports allow or deny and the rule.
+  answer:
+  - D
+  explanation: Effective security rules shows the combined NSG rules on a NIC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0012
+  difficulty: medium
+  type: single
+  question: Which Network Watcher tool shows the route type and next hop for traffic from a VM to 10.20.0.5?
+  choices:
+  - id: A
+    text: Next hop
+    explanation: Correct. it shows the next hop type and route table.
+  - id: B
+    text: NSG flow logs
+    explanation: Incorrect. they record flows over time.
+  - id: C
+    text: Topology
+    explanation: Incorrect. it draws resources.
+  - id: D
+    text: IP flow verify
+    explanation: Incorrect. it checks NSG rules.
+  answer:
+  - A
+  explanation: Effective routes on the NIC shows the full route table.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0013
+  difficulty: medium
+  type: scenario
+  question: What is the most likely problem?
+  exhibit: |-
+    PS C:\> Test-NetConnection sql01.corp.example.com -Port 1433
+    ComputerName     : sql01.corp.example.com
+    RemoteAddress    : 10.10.30.15
+    RemotePort       : 1433
+    PingSucceeded    : True
+    TcpTestSucceeded : False
+  choices:
+  - id: A
+    text: DNS resolution failed for sql01
+    explanation: Incorrect. the name resolved to 10.10.30.15.
+  - id: B
+    text: The SQL port is blocked or SQL is not listening
+    explanation: Correct. ping works but the TCP test fails.
+  - id: C
+    text: The client has an APIPA address
+    explanation: Incorrect. the client reached the server by ping.
+  - id: D
+    text: The server is powered off
+    explanation: Incorrect. ping succeeded.
+  answer:
+  - B
+  explanation: Check the firewall rule for 1433 and the SQL Server network configuration.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0014
+  difficulty: medium
+  type: multiple
+  question: Which tools help diagnose connectivity from an Azure VM to an on-premises server over a VPN? (Choose two.)
+  choices:
+  - id: A
+    text: Azure Update Manager
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Microsoft Entra sign-in logs
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: Network Watcher Connection troubleshoot
+    explanation: Correct. tests a connection from the VM.
+  - id: D
+    text: Effective routes on the VM NIC
+    explanation: Correct. confirms the VPN route.
+  - id: E
+    text: Azure Advisor cost recommendations
+    explanation: Incorrect. unrelated.
+  answer:
+  - C
+  - D
+  explanation: Also check the VPN gateway connection status and on-premises firewall.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0015
+  difficulty: medium
+  type: single
+  question: Which ports should be open for WinRM-based remote management?
+  choices:
+  - id: A
+    text: UDP 137 and 138
+    explanation: Incorrect. NetBIOS.
+  - id: B
+    text: TCP 80 and 443 only
+    explanation: Incorrect. not the default WinRM ports.
+  - id: C
+    text: TCP 3389 and UDP 3389
+    explanation: Incorrect. RDP.
+  - id: D
+    text: TCP 5985 and 5986
+    explanation: Correct. HTTP and HTTPS listeners.
+  answer:
+  - D
+  explanation: Windows Admin Center uses WinRM to manage servers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: A server can ping its gateway and other subnets by IP, but Test-NetConnection by name fails with name resolution errors. What should you check?
+  choices:
+  - id: A
+    text: DNS server settings and DNS reachability
+    explanation: Correct. IP connectivity works; names do not.
+  - id: B
+    text: The NIC driver
+    explanation: Incorrect. IP traffic flows.
+  - id: C
+    text: The default gateway setting
+    explanation: Incorrect. routing works.
+  - id: D
+    text: The MTU size
+    explanation: Incorrect. small pings and IP traffic work.
+  answer:
+  - A
+  explanation: Use Resolve-DnsName and Get-DnsClientServerAddress.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0017
+  difficulty: hard
+  type: scenario
+  question: Large file copies to a branch server over a VPN hang, but small requests work. ping -f -l 1472 fails while ping -f -l 1372 succeeds. What is the likely cause?
+  choices:
+  - id: A
+    text: A duplicate IP address
+    explanation: Incorrect. small traffic works.
+  - id: B
+    text: A DNS problem
+    explanation: Incorrect. names resolve fine.
+  - id: C
+    text: A smaller path MTU over the VPN with blocked fragmentation
+    explanation: Correct. large packets are dropped.
+  - id: D
+    text: An expired Kerberos ticket
+    explanation: Incorrect. authentication is not the issue.
+  answer:
+  - C
+  explanation: Adjust MSS clamping on the VPN device or the MTU.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0018
+  difficulty: hard
+  type: multiple
+  question: Which steps follow a structured approach to connectivity troubleshooting? (Choose two.)
+  choices:
+  - id: A
+    text: Compare effective firewall and NSG rules with the required ports
+    explanation: Correct. find what blocks traffic.
+  - id: B
+    text: Reinstall the network driver on every server
+    explanation: Incorrect. not diagnostic.
+  - id: C
+    text: Disable the firewall on all servers permanently
+    explanation: Incorrect. insecure.
+  - id: D
+    text: Restart all routers first
+    explanation: Incorrect. disruptive and not diagnostic.
+  - id: E
+    text: Check IP configuration, then test gateway, remote IP, name and port
+    explanation: Correct. layer by layer.
+  answer:
+  - A
+  - E
+  explanation: Document each test and its result before changing anything.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0019
+  difficulty: hard
+  type: single
+  question: An Azure VM cannot reach the Internet. Effective routes show 0.0.0.0/0 with next hop Virtual appliance 10.0.1.4. What is the most likely issue?
+  choices:
+  - id: A
+    text: The VM's NSG blocks inbound RDP
+    explanation: Incorrect. not related to outbound.
+  - id: B
+    text: The NVA at 10.0.1.4 is not forwarding traffic
+    explanation: Correct. a user-defined route sends all traffic to the NVA.
+  - id: C
+    text: The Azure DNS IP is unreachable
+    explanation: Incorrect. not shown.
+  - id: D
+    text: The VM has no public DNS
+    explanation: Incorrect. not the routing issue.
+  answer:
+  - B
+  explanation: Check the NVA's health, IP forwarding and its own routes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0020
+  difficulty: hard
+  type: config-task
+  question: Write a PowerShell sequence to troubleshoot why APP01 cannot reach DC01 for LDAP, testing IP config, name resolution, ICMP and the required ports.
+  model_answer: |-
+    Get-NetIPConfiguration
+    Get-NetConnectionProfile
+    Resolve-DnsName dc01.corp.example.com
+    Test-NetConnection dc01.corp.example.com
+    foreach ($p in 53, 88, 135, 389, 445, 636, 3268) {
+      Test-NetConnection dc01.corp.example.com -Port $p | Select-Object RemotePort, TcpTestSucceeded
+    }
+  explanation: Work from local configuration to name resolution to ports; record which test fails.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0021
+  difficulty: medium
+  type: single
+  question: Which IP address does Azure provide inside VMs for DNS, DHCP and the platform health probe?
+  choices:
+  - id: A
+    text: 169.254.169.254
+    explanation: Incorrect. the Instance Metadata Service.
+  - id: B
+    text: 168.63.129.16
+    explanation: Correct. the Azure platform virtual IP.
+  - id: C
+    text: 127.0.0.53
+    explanation: Incorrect. a Linux local resolver address.
+  - id: D
+    text: 10.0.0.1
+    explanation: Incorrect. typical subnet gateway, not the platform IP.
+  answer:
+  - B
+  explanation: Blocking it breaks DNS, DHCP and health probes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original
+- id: az-802-7.2.a-q0022
+  difficulty: easy
+  type: single
+  question: Which command clears and re-requests a DHCP lease on a Windows server?
+  choices:
+  - id: A
+    text: ipconfig /flushdns then ipconfig /registerdns
+    explanation: Incorrect. DNS actions.
+  - id: B
+    text: route print
+    explanation: Incorrect. shows routes.
+  - id: C
+    text: netsh int ip reset
+    explanation: Incorrect. resets TCP/IP settings.
+  - id: D
+    text: ipconfig /release then ipconfig /renew
+    explanation: Correct. they drop and request the lease.
+  answer:
+  - D
+  explanation: Use it after fixing DHCP reachability to replace an APIPA address.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection
+  - https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  source: original

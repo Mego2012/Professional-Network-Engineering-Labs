@@ -1,0 +1,565 @@
+certification: az-802
+topic: 7.3.d
+questions:
+- id: az-802-7.3.d-q0001
+  difficulty: easy
+  type: single
+  question: Which command gives a summary of replication health for all DCs?
+  choices:
+  - id: A
+    text: dcdiag /test:dns
+    explanation: Incorrect. DNS test.
+  - id: B
+    text: nltest /dclist:corp.example.com
+    explanation: Incorrect. lists DCs.
+  - id: C
+    text: repadmin /replsummary
+    explanation: Correct. shows failures and largest deltas.
+  - id: D
+    text: repadmin /syncall
+    explanation: Incorrect. forces replication.
+  answer:
+  - C
+  explanation: Look at the fails/total and largest delta columns.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0002
+  difficulty: easy
+  type: single
+  question: Which command shows inbound replication partners and the last result for each partition on DC02?
+  choices:
+  - id: A
+    text: repadmin /bridgeheads
+    explanation: Incorrect. bridgehead servers.
+  - id: B
+    text: repadmin /queue DC02
+    explanation: Incorrect. shows the queue.
+  - id: C
+    text: repadmin /kcc DC02
+    explanation: Incorrect. runs the KCC.
+  - id: D
+    text: repadmin /showrepl DC02
+    explanation: Correct. lists partners and results.
+  answer:
+  - D
+  explanation: Use the /csv output option for large environments.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0003
+  difficulty: easy
+  type: single
+  question: Which PowerShell cmdlet lists replication failures for a DC?
+  choices:
+  - id: A
+    text: Test-ADReplication DC02
+    explanation: Incorrect. not a cmdlet.
+  - id: B
+    text: Get-ADReplicationFailure
+    explanation: Correct. shows failures and counts.
+  - id: C
+    text: Get-ADReplicationSite DC02
+    explanation: Incorrect. site info.
+  - id: D
+    text: Get-ADDomainController -Failures
+    explanation: Incorrect. no such parameter.
+  answer:
+  - B
+  explanation: Use -Scope Forest -Target corp.example.com to check all DCs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0004
+  difficulty: easy
+  type: single
+  question: Which replication error indicates a DNS lookup failure for the source DC?
+  choices:
+  - id: A
+    text: '8524'
+    explanation: Correct. DSA operation unable to proceed because of a DNS lookup failure.
+  - id: B
+    text: '5'
+    explanation: Incorrect. access denied.
+  - id: C
+    text: '1722'
+    explanation: Incorrect. RPC server unavailable.
+  - id: D
+    text: '8614'
+    explanation: Incorrect. tombstone lifetime exceeded.
+  answer:
+  - A
+  explanation: Check the _msdcs CNAME record of the source DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0005
+  difficulty: easy
+  type: single
+  question: Which command forces replication of all partitions from all partners across sites?
+  choices:
+  - id: A
+    text: repadmin /syncall /AdeP
+    explanation: Correct. A all partitions, d DN, e enterprise, P push.
+  - id: B
+    text: repadmin /showrepl /all
+    explanation: Incorrect. shows status.
+  - id: C
+    text: repadmin /replsummary /force /all /errorsonly
+    explanation: Incorrect. not valid.
+  - id: D
+    text: dcdiag /fix
+    explanation: Incorrect. not a sync.
+  answer:
+  - A
+  explanation: Use it after fixing a replication problem.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0006
+  difficulty: easy
+  type: single
+  question: What does error 1722 in repadmin output mean?
+  choices:
+  - id: A
+    text: Access denied
+    explanation: Incorrect. that is 5.
+  - id: B
+    text: The target principal name is incorrect
+    explanation: Incorrect. that is -2146893022.
+  - id: C
+    text: RPC server unavailable
+    explanation: Correct. network, firewall or the service.
+  - id: D
+    text: Tombstone lifetime exceeded
+    explanation: Incorrect. that is 8614.
+  answer:
+  - C
+  explanation: Test TCP 135 and the dynamic RPC port range between the DCs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0007
+  difficulty: medium
+  type: single
+  question: A DC has not replicated for longer than the tombstone lifetime. Which error appears?
+  choices:
+  - id: A
+    text: '8524'
+    explanation: Incorrect. DNS.
+  - id: B
+    text: '8453'
+    explanation: Incorrect. access denied by replication rights.
+  - id: C
+    text: '1256'
+    explanation: Incorrect. remote system not available.
+  - id: D
+    text: '8614'
+    explanation: Correct. replication is blocked to protect from lingering objects.
+  answer:
+  - D
+  explanation: Clean lingering objects or rebuild the DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0008
+  difficulty: medium
+  type: single
+  question: Which event ID indicates that a lingering object was detected and strict replication consistency blocked replication?
+  choices:
+  - id: A
+    text: '1311'
+    explanation: Incorrect. KCC topology problem.
+  - id: B
+    text: '1988'
+    explanation: Correct. lingering object detected.
+  - id: C
+    text: '2095'
+    explanation: Incorrect. USN rollback detected.
+  - id: D
+    text: '2042'
+    explanation: Incorrect. not replicated for longer than tombstone lifetime.
+  answer:
+  - B
+  explanation: Remove lingering objects with repadmin /removelingeringobjects.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0009
+  difficulty: medium
+  type: single
+  question: Which event indicates a USN rollback, often after restoring a DC snapshot unsupported?
+  choices:
+  - id: A
+    text: '2095'
+    explanation: Correct. USN rollback detected.
+  - id: B
+    text: '1988'
+    explanation: Incorrect. lingering objects.
+  - id: C
+    text: '4114'
+    explanation: Incorrect. DFSR SYSVOL disabled.
+  - id: D
+    text: '5719'
+    explanation: Incorrect. Netlogon secure channel.
+  answer:
+  - A
+  explanation: The DC pauses Netlogon; demote and rebuild it.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0010
+  difficulty: medium
+  type: powershell
+  question: Which command removes lingering objects on DC03 using DC01 as a reference for the corp.example.com partition?
+  choices:
+  - id: A
+    text: ntdsutil "metadata cleanup" "remove selected server" DC03 DC01 corp.example.com
+    explanation: Incorrect. removes DC metadata.
+  - id: B
+    text: repadmin /removelingeringobjects DC03 <DC01-DSA-GUID> DC=corp,DC=example,DC=com
+    explanation: Correct. uses DC01 as reference.
+  - id: C
+    text: repadmin /removelingeringobjects DC01 DC03
+    explanation: Incorrect. wrong syntax.
+  - id: D
+    text: dcdiag /fix /s:DC03
+    explanation: Incorrect. not this function.
+  answer:
+  - B
+  explanation: Use /advisory_mode first to list objects without removing them.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0011
+  difficulty: medium
+  type: scenario
+  question: What is the most likely cause?
+  exhibit: |-
+    PS C:\> repadmin /showrepl DC04
+    Default-First-Site-Name\DC04
+    DSA Options: IS_GC
+    ==== INBOUND NEIGHBORS ======================================
+    DC=corp,DC=example,DC=com
+        HQ\DC01 via RPC
+            Last attempt @ 2026-11-02 08:14:21 failed, result 5 (0x5):
+                Access is denied.
+            12 consecutive failure(s).
+  choices:
+  - id: A
+    text: The tombstone lifetime has passed
+    explanation: Incorrect. that is 8614.
+  - id: B
+    text: DNS cannot resolve DC01's GUID-based CNAME record
+    explanation: Incorrect. that is 8524.
+  - id: C
+    text: A broken machine password or Kerberos
+    explanation: Correct. access denied from the partner.
+  - id: D
+    text: RPC is blocked
+    explanation: Incorrect. that is 1722.
+  answer:
+  - C
+  explanation: Check time skew and reset the DC's machine password with netdom resetpwd.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0012
+  difficulty: medium
+  type: multiple
+  question: Which ports must be open between DCs for replication? (Choose three.)
+  choices:
+  - id: A
+    text: TCP 49152-65535
+    explanation: Correct. dynamic RPC ports.
+  - id: B
+    text: TCP/UDP 389
+    explanation: Correct. LDAP.
+  - id: C
+    text: TCP 25
+    explanation: Incorrect. SMTP is used only for special cases.
+  - id: D
+    text: TCP 3389
+    explanation: Incorrect. RDP.
+  - id: E
+    text: TCP 135
+    explanation: Correct. RPC endpoint mapper.
+  answer:
+  - A
+  - B
+  - E
+  explanation: Also TCP 88 (Kerberos) and 53 (DNS) are required.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0013
+  difficulty: medium
+  type: single
+  question: Which tool runs the KCC check and replication tests together?
+  choices:
+  - id: A
+    text: dfsrdiag pollad
+    explanation: Incorrect. DFSR AD poll.
+  - id: B
+    text: netdom query fsmo
+    explanation: Incorrect. FSMO holders.
+  - id: C
+    text: nltest /sc_verify
+    explanation: Incorrect. secure channel.
+  - id: D
+    text: dcdiag replication tests
+    explanation: Correct. DC replication diagnostics.
+  answer:
+  - D
+  explanation: dcdiag /e /test:replications tests all DCs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0014
+  difficulty: medium
+  type: single
+  question: Which tool shows how many objects are queued for inbound replication on a DC?
+  choices:
+  - id: A
+    text: repadmin /showobjmeta
+    explanation: Incorrect. object metadata.
+  - id: B
+    text: repadmin /queue
+    explanation: Correct. shows the replication queue.
+  - id: C
+    text: repadmin /istg
+    explanation: Incorrect. ISTG.
+  - id: D
+    text: repadmin /replsummary
+    explanation: Incorrect. summary.
+  answer:
+  - B
+  explanation: A large queue suggests slow replication.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: After a DC was restored from a VM snapshot without VM-GenerationID support, it shows event 2095 and stops replicating. What is the fix?
+  choices:
+  - id: A
+    text: Rebuild the DC
+    explanation: Correct. USN rollback cannot be fixed safely.
+  - id: B
+    text: Restart Netlogon
+    explanation: Incorrect. not a fix.
+  - id: C
+    text: Run repadmin /syncall
+    explanation: Incorrect. it is paused.
+  - id: D
+    text: Remove lingering objects
+    explanation: Incorrect. different problem.
+  answer:
+  - A
+  explanation: Hypervisors with VM-GenerationID protect virtualized DCs from this.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0016
+  difficulty: hard
+  type: scenario
+  question: A branch DC replicates outbound but not inbound from HQ. Error 8524 appears. nslookup of the source DC's GUID._msdcs.corp.example.com fails on the branch DC. What should you fix?
+  choices:
+  - id: A
+    text: The Recycle Bin
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: The DSRM password
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: The firewall for RDP
+    explanation: Incorrect. not used.
+  - id: D
+    text: DNS for the _msdcs CNAME
+    explanation: Correct. replication uses the GUID-based name.
+  answer:
+  - D
+  explanation: Register records with nltest /dsregdns on the source DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about replication troubleshooting are true? (Choose two.)
+  choices:
+  - id: A
+    text: Strict consistency blocks lingering objects
+    explanation: Correct. stops them spreading.
+  - id: B
+    text: Lingering objects are removed automatically by the KCC
+    explanation: Incorrect. they need manual cleanup.
+  - id: C
+    text: RPC is not used by AD replication
+    explanation: Incorrect. it is.
+  - id: D
+    text: USN rollback can be fixed with repadmin /syncall
+    explanation: Incorrect. needs rebuild.
+  - id: E
+    text: 8614 means tombstone-age blocking
+    explanation: Correct. needs cleanup.
+  answer:
+  - A
+  - E
+  explanation: Prevent issues by monitoring replication daily.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0018
+  difficulty: hard
+  type: single
+  question: Which command shows the replication metadata (version, originating DC and time) for a user object?
+  choices:
+  - id: A
+    text: dsquery user -name Ana
+    explanation: Incorrect. finds the user.
+  - id: B
+    text: whoami /all
+    explanation: Incorrect. current user.
+  - id: C
+    text: repadmin /showobjmeta
+    explanation: Correct. shows attribute metadata.
+  - id: D
+    text: Get-ADUser Ana -Properties *
+    explanation: Incorrect. shows values, not origin.
+  answer:
+  - C
+  explanation: Get-ADReplicationAttributeMetadata is the PowerShell equivalent.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0019
+  difficulty: hard
+  type: config-task
+  question: Write commands to troubleshoot a replication failure between DC02 and DC01.
+  model_answer: |-
+    repadmin /replsummary
+    repadmin /showrepl DC02
+    Get-ADReplicationFailure -Target DC02
+    Resolve-DnsName -Type CNAME <DC01-DSA-GUID>._msdcs.corp.example.com
+    Test-NetConnection DC01 -Port 135
+    dcdiag /s:DC02 /test:replications /v
+    repadmin /syncall DC02 /AdeP
+  explanation: Summarize, find the error, test DNS and RPC, run diagnostics, then resync.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0020
+  difficulty: medium
+  type: single
+  question: Which component automatically generates the intra-site replication topology?
+  choices:
+  - id: A
+    text: The ISTG alone for all sites
+    explanation: Incorrect. ISTG handles inter-site.
+  - id: B
+    text: The PDC emulator
+    explanation: Incorrect. not its role.
+  - id: C
+    text: The KCC
+    explanation: Correct. it builds connections.
+  - id: D
+    text: The infrastructure master
+    explanation: Incorrect. not its role.
+  answer:
+  - C
+  explanation: Run repadmin /kcc to trigger a topology recalculation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0021
+  difficulty: easy
+  type: single
+  question: Which error number means access is denied?
+  choices:
+  - id: A
+    text: '8614'
+    explanation: Incorrect. tombstone age.
+  - id: B
+    text: '8524'
+    explanation: Incorrect. DNS failure.
+  - id: C
+    text: '1722'
+    explanation: Incorrect. RPC unavailable.
+  - id: D
+    text: '5'
+    explanation: Correct. access denied.
+  answer:
+  - D
+  explanation: Check time, machine password and permissions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original
+- id: az-802-7.3.d-q0022
+  difficulty: medium
+  type: single
+  question: Which event ID warns that a DC has not replicated a partition for longer than the tombstone lifetime?
+  choices:
+  - id: A
+    text: '2095'
+    explanation: Incorrect. the DC detected a USN rollback and paused Netlogon.
+  - id: B
+    text: '2042'
+    explanation: Correct. replication is too old to continue safely.
+  - id: C
+    text: '1311'
+    explanation: Incorrect. the KCC could not build a complete spanning tree topology.
+  - id: D
+    text: '1988'
+    explanation: Incorrect. a lingering object was found during inbound replication.
+  answer:
+  - B
+  explanation: Do not force replication; check for lingering objects first.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure
+  source: original

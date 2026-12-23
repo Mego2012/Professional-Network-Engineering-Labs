@@ -1,0 +1,558 @@
+certification: az-802
+topic: 7.3.g
+questions:
+- id: az-802-7.3.g-q0001
+  difficulty: easy
+  type: single
+  question: Which message typically appears when a computer's secure channel with the domain is broken?
+  choices:
+  - id: A
+    text: The user name or password is incorrect
+    explanation: Incorrect. a wrong user password.
+  - id: B
+    text: The trust relationship between this workstation and the primary domain failed
+    explanation: Correct. the classic error.
+  - id: C
+    text: Your account has been disabled
+    explanation: Incorrect. a disabled user.
+  - id: D
+    text: The system cannot contact a domain controller to service the request because the network is unplugged
+    explanation: Incorrect. not the trust error.
+  answer:
+  - B
+  explanation: Users with cached credentials may still sign in while the channel is broken.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0002
+  difficulty: easy
+  type: single
+  question: Which cmdlet tests the secure channel of the local computer?
+  choices:
+  - id: A
+    text: Test-NetConnection -SecureChannel
+    explanation: Incorrect. not a parameter.
+  - id: B
+    text: Test-ADServiceAccount -Identity APP05
+    explanation: Incorrect. for gMSAs.
+  - id: C
+    text: Test-ComputerSecureChannel
+    explanation: Correct. returns True or False.
+  - id: D
+    text: Get-ADComputer -Test
+    explanation: Incorrect. not valid.
+  answer:
+  - C
+  explanation: Add -Verbose for more detail about the channel state.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0003
+  difficulty: easy
+  type: single
+  question: How often does a domain member change its machine account password by default?
+  choices:
+  - id: A
+    text: Every 30 days
+    explanation: Correct. initiated by the member.
+  - id: B
+    text: Every 7 days
+    explanation: Incorrect. not the default.
+  - id: C
+    text: Every 90 days
+    explanation: Incorrect. not the default.
+  - id: D
+    text: Never
+    explanation: Incorrect. it changes automatically.
+  answer:
+  - A
+  explanation: The DC accepts both the current and previous password.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0004
+  difficulty: easy
+  type: single
+  question: Which command verifies the secure channel against a specific domain?
+  choices:
+  - id: A
+    text: nltest /dsgetdc:corp.example.com
+    explanation: Incorrect. DC location.
+  - id: B
+    text: nltest /dclist:corp.example.com
+    explanation: Incorrect. lists DCs.
+  - id: C
+    text: nltest /domain_trusts /all_trusts /v
+    explanation: Incorrect. lists trusts.
+  - id: D
+    text: nltest /sc_verify:corp.example.com
+    explanation: Correct. checks the secure channel.
+  answer:
+  - D
+  explanation: /sc_query shows the DC used for the secure channel.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0005
+  difficulty: easy
+  type: single
+  question: Which Netlogon event indicates the computer failed to authenticate with the domain?
+  choices:
+  - id: A
+    text: '4624'
+    explanation: Incorrect. successful logon.
+  - id: B
+    text: '3210'
+    explanation: Correct. failure to authenticate with a DC.
+  - id: C
+    text: '1074'
+    explanation: Incorrect. shutdown initiated.
+  - id: D
+    text: '6005'
+    explanation: Incorrect. event log started.
+  answer:
+  - B
+  explanation: 5719 and 5722 are related secure channel events.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0006
+  difficulty: easy
+  type: single
+  question: Which credential prompt is acceptable when repairing the secure channel in a script?
+  choices:
+  - id: A
+    text: ConvertTo-SecureString with -AsPlainText inline
+    explanation: Incorrect. exposes the password.
+  - id: B
+    text: A password written directly into the script body
+    explanation: Incorrect. insecure.
+  - id: C
+    text: A password stored in a text file
+    explanation: Incorrect. insecure.
+  - id: D
+    text: Get-Credential
+    explanation: Correct. prompts securely.
+  answer:
+  - D
+  explanation: Never store plaintext passwords in scripts.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0007
+  difficulty: medium
+  type: powershell
+  question: Which command repairs the local secure channel using a domain account with rights to reset the computer?
+  choices:
+  - id: A
+    text: Test-ComputerSecureChannel -Repair -Credential (Get-Credential)
+    explanation: Correct. resets the channel.
+  - id: B
+    text: Test-ComputerSecureChannel -Reset -Server DC01 -Credential (Get-Credential)
+    explanation: Incorrect. not a parameter.
+  - id: C
+    text: Reset-ADComputer -Local
+    explanation: Incorrect. not a cmdlet.
+  - id: D
+    text: nltest /sc_change_pwd
+    explanation: Incorrect. changes the password but needs a working channel.
+  answer:
+  - A
+  explanation: No restart is required in most cases after the repair.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0008
+  difficulty: medium
+  type: single
+  question: Which cmdlet resets the machine account password from the local computer?
+  choices:
+  - id: A
+    text: Set-ADAccountPassword -Identity PC01$ -Reset
+    explanation: Incorrect. resets in AD only, creating a mismatch.
+  - id: B
+    text: net user PC01$ * /domain
+    explanation: Incorrect. not supported for computers.
+  - id: C
+    text: Reset-ComputerMachinePassword
+    explanation: Correct. resets it with a DC.
+  - id: D
+    text: Clear-ADAccountExpiration PC01$
+    explanation: Incorrect. unrelated.
+  answer:
+  - C
+  explanation: Use -Server to target a specific DC for the reset.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0009
+  difficulty: medium
+  type: single
+  question: Which netdom command resets a DC's machine password, often used after restoring a DC?
+  choices:
+  - id: A
+    text: netdom join DC02 /domain:corp.example.com /reset /userd:corp\admin /passwordd:*
+    explanation: Incorrect. not valid.
+  - id: B
+    text: netdom query trust
+    explanation: Incorrect. lists trusts.
+  - id: C
+    text: netdom resetpwd /server:DC02 /userd:corp\admin /passwordd:*
+    explanation: Correct. prompts for the password.
+  - id: D
+    text: netdom renamecomputer
+    explanation: Incorrect. renames.
+  answer:
+  - C
+  explanation: Stop the KDC service first on the DC being fixed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0010
+  difficulty: medium
+  type: scenario
+  question: APP05 was restored from a 3-month-old backup. What is the best fix?
+  exhibit: |-
+    PS C:\> Test-ComputerSecureChannel -Verbose
+    VERBOSE: Performing the operation "Test-ComputerSecureChannel" on target "APP05".
+    VERBOSE: The secure channel between the local computer and the domain corp.example.com is broken.
+    False
+  choices:
+  - id: A
+    text: Delete the computer object and recreate it manually
+    explanation: Incorrect. loses group memberships and SID.
+  - id: B
+    text: Reinstall Windows
+    explanation: Incorrect. unnecessary.
+  - id: C
+    text: Change the server's IP address
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Repair the secure channel
+    explanation: Correct. no rejoin needed.
+  answer:
+  - D
+  explanation: The backup contained an old machine account password.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0011
+  difficulty: medium
+  type: multiple
+  question: Which actions can cause a secure channel failure? (Choose two.)
+  choices:
+  - id: A
+    text: Adding a DNS record
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Installing an update
+    explanation: Incorrect. not usually.
+  - id: C
+    text: Reverting an old snapshot
+    explanation: Correct. old machine password.
+  - id: D
+    text: Resetting the account in ADUC
+    explanation: Correct. AD password no longer matches.
+  - id: E
+    text: Changing the user's password
+    explanation: Incorrect. user password is separate.
+  answer:
+  - C
+  - D
+  explanation: Rejoining the domain should be a last resort only.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0012
+  difficulty: medium
+  type: single
+  question: Which nltest option resets the secure channel to a specific DC?
+  choices:
+  - id: A
+    text: nltest /sc_query:corp.example.com
+    explanation: Incorrect. shows status.
+  - id: B
+    text: nltest /sc_reset:corp.example.com\DC01
+    explanation: Correct. resets to DC01.
+  - id: C
+    text: nltest /parentdomain /server:DC01
+    explanation: Incorrect. shows parent domain.
+  - id: D
+    text: nltest /dsregdns
+    explanation: Incorrect. registers records.
+  answer:
+  - B
+  explanation: Use it when a channel uses a slow or wrong DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0013
+  difficulty: medium
+  type: single
+  question: Why is deleting and recreating a computer object a poor fix for a trust error?
+  choices:
+  - id: A
+    text: The new object gets a new SID
+    explanation: Correct. memberships and permissions are lost.
+  - id: B
+    text: It requires DSRM
+    explanation: Incorrect. not required.
+  - id: C
+    text: It changes the domain SID
+    explanation: Incorrect. not true.
+  - id: D
+    text: It is not possible in AD
+    explanation: Incorrect. it is possible.
+  answer:
+  - A
+  explanation: Reset or repair keeps the existing object.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0014
+  difficulty: medium
+  type: single
+  question: Which event on a member server indicates no DC was available for the secure channel?
+  choices:
+  - id: A
+    text: '3210'
+    explanation: Incorrect. authentication failure.
+  - id: B
+    text: '4740'
+    explanation: Incorrect. account lockout.
+  - id: C
+    text: '7036'
+    explanation: Incorrect. service state change.
+  - id: D
+    text: '5719'
+    explanation: Correct. Netlogon could not set up a secure session with a DC.
+  answer:
+  - D
+  explanation: Check network connectivity, DNS and DC availability.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: A member server's secure channel breaks every month after its scheduled snapshot revert in a test lab. What is a sustainable fix?
+  choices:
+  - id: A
+    text: Increase the tombstone lifetime
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Disable machine password changes there
+    explanation: Correct. prevents mismatch after revert.
+  - id: C
+    text: Disable Kerberos
+    explanation: Incorrect. insecure and unrelated.
+  - id: D
+    text: Reset the domain krbtgt account
+    explanation: Incorrect. unrelated.
+  answer:
+  - B
+  explanation: In production, keep password changes enabled.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0016
+  difficulty: hard
+  type: scenario
+  question: A user can sign in with cached credentials, but cannot access file shares. Event 3210 appears. Test-ComputerSecureChannel returns False. What should you do?
+  choices:
+  - id: A
+    text: Repair the secure channel
+    explanation: Correct. the machine cannot authenticate.
+  - id: B
+    text: Restart the file server
+    explanation: Incorrect. not the cause.
+  - id: C
+    text: Flush the DNS cache
+    explanation: Incorrect. not the cause.
+  - id: D
+    text: Change the user's password
+    explanation: Incorrect. not the cause.
+  answer:
+  - A
+  explanation: Then sign out and in to get new tickets.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about machine account passwords are true? (Choose two.)
+  choices:
+  - id: A
+    text: They never expire
+    explanation: Incorrect. they change every 30 days by default.
+  - id: B
+    text: Members initiate the change
+    explanation: Correct. the DC does not force it.
+  - id: C
+    text: Users can see them in ADUC
+    explanation: Incorrect. not visible.
+  - id: D
+    text: They are stored in the DSRM database
+    explanation: Incorrect. stored in AD and LSA secrets.
+  - id: E
+    text: DCs accept the previous password too
+    explanation: Correct. for tolerance.
+  answer:
+  - B
+  - E
+  explanation: Disabling changes is not recommended in production.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0018
+  difficulty: hard
+  type: single
+  question: Which right must a non-admin account have to repair the secure channel of a computer?
+  choices:
+  - id: A
+    text: Debug programs
+    explanation: Incorrect. not related.
+  - id: B
+    text: Backup files and directories
+    explanation: Incorrect. not related.
+  - id: C
+    text: Reset password on the object
+    explanation: Correct. permission to reset the account.
+  - id: D
+    text: Log on as a service on the DC
+    explanation: Incorrect. not related.
+  answer:
+  - C
+  explanation: Delegate it on the OU that holds the computers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0019
+  difficulty: hard
+  type: config-task
+  question: Write PowerShell to check and repair the secure channel on APP05 without exposing passwords, then verify.
+  model_answer: |-
+    Test-ComputerSecureChannel -Verbose
+    $cred = Get-Credential corp\helpdesk-admin
+    Test-ComputerSecureChannel -Repair -Credential $cred -Verbose
+    nltest /sc_verify:corp.example.com
+    # alternative
+    Reset-ComputerMachinePassword -Server DC01 -Credential $cred
+  explanation: Test, repair with prompted credentials, then verify.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0020
+  difficulty: medium
+  type: single
+  question: Which tool shows which DC a computer currently uses for its secure channel?
+  choices:
+  - id: A
+    text: gpresult /r
+    explanation: Incorrect. applied GPOs.
+  - id: B
+    text: ipconfig /all
+    explanation: Incorrect. IP config.
+  - id: C
+    text: nltest /sc_query:corp.example.com
+    explanation: Correct. shows the trusted DC.
+  - id: D
+    text: whoami /all
+    explanation: Incorrect. user info.
+  answer:
+  - C
+  explanation: The output includes the trusted DC name and status.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0021
+  difficulty: easy
+  type: single
+  question: Which statement about rejoining a computer to the domain is true?
+  choices:
+  - id: A
+    text: It's a last resort
+    explanation: Correct. reset or repair is quicker and safer.
+  - id: B
+    text: It keeps the same machine password
+    explanation: Incorrect. it changes.
+  - id: C
+    text: It is the only fix for trust errors
+    explanation: Incorrect. repair exists.
+  - id: D
+    text: It does not need credentials
+    explanation: Incorrect. credentials are needed.
+  answer:
+  - A
+  explanation: Use Test-ComputerSecureChannel -Repair first.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original
+- id: az-802-7.3.g-q0022
+  difficulty: medium
+  type: single
+  question: On a DC restored from backup, why should you stop the KDC service before running netdom resetpwd?
+  choices:
+  - id: A
+    text: To force the DC to boot into Directory Services Restore Mode
+    explanation: Incorrect. stopping KDC does not do this.
+  - id: B
+    text: Because netdom cannot run while any domain service is running on the server
+    explanation: Incorrect. only the KDC matters.
+  - id: C
+    text: Because the KDC deletes the computer object if it detects a password reset
+    explanation: Incorrect. not true.
+  - id: D
+    text: To stop it using stale keys during the reset
+    explanation: Correct. the KDC caches tickets made with old keys.
+  answer:
+  - D
+  explanation: Set the KDC to Manual, reset, restart the DC, then set it back to Automatic.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fix-trust-relationship-workstation-primary-domain
+  source: original

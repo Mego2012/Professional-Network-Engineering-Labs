@@ -1,0 +1,566 @@
+certification: az-802
+topic: 7.2.h
+questions:
+- id: az-802-7.2.h-q0001
+  difficulty: easy
+  type: single
+  question: A newly attached SAN disk appears Offline on a server. Which cmdlet brings it online?
+  choices:
+  - id: A
+    text: Initialize-Disk -Number 3 -PartitionStyle GPT -Online
+    explanation: Incorrect. -Online is not a parameter.
+  - id: B
+    text: Set-Disk -Number 3 -IsOffline $false
+    explanation: Correct. it brings the disk online.
+  - id: C
+    text: Mount-DiskImage -Number 3
+    explanation: Incorrect. it mounts ISO or VHD files.
+  - id: D
+    text: Set-Volume -DriveLetter E -Online
+    explanation: Incorrect. volumes have no online switch.
+  answer:
+  - B
+  explanation: Also clear IsReadOnly if the disk is read-only.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0002
+  difficulty: easy
+  type: single
+  question: Why are new shared disks offline by default on Windows Server Enterprise editions?
+  choices:
+  - id: A
+    text: The disk driver is missing
+    explanation: Incorrect. it would not appear at all.
+  - id: B
+    text: The page file uses them
+    explanation: Incorrect. not the reason.
+  - id: C
+    text: BitLocker locks them
+    explanation: Incorrect. not the reason.
+  - id: D
+    text: The SAN policy
+    explanation: Correct. shared-bus disks start offline.
+  answer:
+  - D
+  explanation: Check the policy with diskpart san or Get-StorageSetting.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0003
+  difficulty: easy
+  type: single
+  question: Which default TCP port must be open between an iSCSI initiator and its target?
+  choices:
+  - id: A
+    text: '3260'
+    explanation: Correct. the iSCSI target port.
+  - id: B
+    text: '445'
+    explanation: Incorrect. SMB.
+  - id: C
+    text: '2049'
+    explanation: Incorrect. NFS.
+  - id: D
+    text: '5445'
+    explanation: Incorrect. SMB Direct over iWARP.
+  answer:
+  - A
+  explanation: Test with Test-NetConnection <target> -Port 3260.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0004
+  difficulty: easy
+  type: single
+  question: Which cmdlet shows the health of physical disks in a storage pool?
+  choices:
+  - id: A
+    text: Get-Volume -Physical
+    explanation: Incorrect. not a valid parameter.
+  - id: B
+    text: Get-SmbShare
+    explanation: Incorrect. shares.
+  - id: C
+    text: Get-PhysicalDisk
+    explanation: Correct. shows HealthStatus and OperationalStatus.
+  - id: D
+    text: Get-Partition
+    explanation: Incorrect. partitions.
+  answer:
+  - C
+  explanation: Get-StorageJob shows the progress of repair and rebalance jobs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0005
+  difficulty: easy
+  type: single
+  question: Which cmdlet repairs a degraded Storage Spaces virtual disk after a failed disk is replaced?
+  choices:
+  - id: A
+    text: Repair-Volume -Scan
+    explanation: Incorrect. checks the file system.
+  - id: B
+    text: Repair-VirtualDisk
+    explanation: Correct. it rebuilds data onto healthy disks.
+  - id: C
+    text: Optimize-Volume
+    explanation: Incorrect. defragments.
+  - id: D
+    text: Reset-PhysicalDisk
+    explanation: Incorrect. resets a disk's status.
+  answer:
+  - B
+  explanation: Retire the failed disk and add the new one to the pool first.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0006
+  difficulty: easy
+  type: single
+  question: Which feature provides multiple paths between a server and SAN storage for redundancy?
+  choices:
+  - id: A
+    text: DFS Replication
+    explanation: Incorrect. replicates files.
+  - id: B
+    text: SMB Multichannel for block storage
+    explanation: Incorrect. it is for SMB file traffic.
+  - id: C
+    text: NIC Teaming configured for the iSCSI adapters
+    explanation: Incorrect. not supported for iSCSI traffic.
+  - id: D
+    text: MPIO
+    explanation: Correct. Multipath I/O.
+  answer:
+  - D
+  explanation: Enable MPIO and claim the devices with the DSM.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0007
+  difficulty: medium
+  type: powershell
+  question: 'Which command checks the NTFS/ReFS file system on E: online without taking it offline?'
+  choices:
+  - id: A
+    text: Repair-Volume -DriveLetter E -Scan
+    explanation: Correct. online scan logs problems.
+  - id: B
+    text: 'chkdsk E: /r'
+    explanation: Incorrect. locks the volume and scans for bad sectors.
+  - id: C
+    text: Repair-Volume -DriveLetter E -OfflineScanAndFix
+    explanation: Incorrect. takes the volume offline.
+  - id: D
+    text: Format-Volume -DriveLetter E -Full
+    explanation: Incorrect. erases data.
+  answer:
+  - A
+  explanation: Use -SpotFix to fix logged issues with a short offline period.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0008
+  difficulty: medium
+  type: single
+  question: Which System log event IDs often indicate disk hardware or path problems?
+  choices:
+  - id: A
+    text: 4624, 4625, 4634
+    explanation: Incorrect. logon events.
+  - id: B
+    text: 7036, 7040
+    explanation: Incorrect. service changes.
+  - id: C
+    text: disk 7, 11, 51, 153; storport 129
+    explanation: Correct. bad blocks, controller and path issues.
+  - id: D
+    text: 1074, 6005, 6006
+    explanation: Incorrect. shutdown and startup.
+  answer:
+  - C
+  explanation: Event 129 indicates a reset to the device.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0009
+  difficulty: medium
+  type: single
+  question: A disk appears with status Read-only after being attached. Which command fixes it?
+  choices:
+  - id: A
+    text: Initialize-Disk -Number 2
+    explanation: Incorrect. for raw disks only.
+  - id: B
+    text: Clear-Disk -Number 2 -RemoveData
+    explanation: Incorrect. erases data.
+  - id: C
+    text: Set-Disk -Number 2 -IsReadOnly $false
+    explanation: Correct. clears the read-only attribute.
+  - id: D
+    text: Set-Partition -IsReadOnly $true
+    explanation: Incorrect. the opposite.
+  answer:
+  - C
+  explanation: Ensure the disk is not in use by another node first.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0010
+  difficulty: medium
+  type: scenario
+  question: What should you do?
+  exhibit: |-
+    PS C:\> Get-VirtualDisk | Select FriendlyName, HealthStatus, OperationalStatus
+    FriendlyName HealthStatus OperationalStatus
+    ------------ ------------ -----------------
+    Data01       Warning      Degraded
+    PS C:\> Get-PhysicalDisk | Select FriendlyName, HealthStatus, OperationalStatus
+    FriendlyName HealthStatus OperationalStatus
+    ------------ ------------ -----------------
+    PD1          Healthy      OK
+    PD2          Unhealthy    Lost Communication
+    PD3          Healthy      OK
+  choices:
+  - id: A
+    text: Format PD1
+    explanation: Incorrect. removes healthy data.
+  - id: B
+    text: Delete Data01 and restore from backup
+    explanation: Incorrect. not needed; it is degraded, not failed.
+  - id: C
+    text: Run Optimize-Volume
+    explanation: Incorrect. defragmentation does not fix this.
+  - id: D
+    text: Replace PD2 and repair Data01
+    explanation: Correct. data must be rebuilt.
+  answer:
+  - D
+  explanation: Check cabling first; if PD2 is truly failed, retire it, add a new disk and run Repair-VirtualDisk.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0011
+  difficulty: medium
+  type: single
+  question: An iSCSI target is reachable, but the disk does not appear after reboot. Which setting ensures reconnection?
+  choices:
+  - id: A
+    text: -IsPersistent $true
+    explanation: Correct. the session is restored at startup.
+  - id: B
+    text: Enable SMB Multichannel
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: Disable MPIO
+    explanation: Incorrect. removes redundancy.
+  - id: D
+    text: Set-Disk -IsOffline $true
+    explanation: Incorrect. takes it offline.
+  answer:
+  - A
+  explanation: Also check that the initiator service (MSiSCSI) starts automatically.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0012
+  difficulty: medium
+  type: multiple
+  question: Which commands help diagnose an iSCSI connection problem? (Choose two.)
+  choices:
+  - id: A
+    text: Test-NetConnection target -Port 3260
+    explanation: Correct. tests reachability.
+  - id: B
+    text: Get-IscsiSession
+    explanation: Correct. shows sessions and state.
+  - id: C
+    text: Get-SmbConnection
+    explanation: Incorrect. SMB connections.
+  - id: D
+    text: Get-DfsrBacklog
+    explanation: Incorrect. DFSR backlog.
+  - id: E
+    text: Get-NfsShare
+    explanation: Incorrect. NFS shares.
+  answer:
+  - A
+  - B
+  explanation: Also verify CHAP settings and target ACLs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0013
+  difficulty: medium
+  type: single
+  question: Which tool shows the progress of a Storage Spaces repair job?
+  choices:
+  - id: A
+    text: Get-ScheduledTask
+    explanation: Incorrect. scheduled tasks.
+  - id: B
+    text: Get-StorageJob
+    explanation: Correct. it lists running jobs.
+  - id: C
+    text: Get-Job
+    explanation: Incorrect. PowerShell background jobs.
+  - id: D
+    text: Get-Process
+    explanation: Incorrect. processes.
+  answer:
+  - B
+  explanation: Repairs can take many hours on large pools with big disks.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0014
+  difficulty: medium
+  type: single
+  question: A volume on an Azure VM shows lower throughput than expected even though the disk has spare IOPS. What should you check?
+  choices:
+  - id: A
+    text: The VM size's throughput cap
+    explanation: Correct. the VM may cap throughput.
+  - id: B
+    text: The VM's DNS servers
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: The Windows firewall
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: The guest's time source
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: Both disk and VM limits apply; the lower one wins.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0015
+  difficulty: medium
+  type: single
+  question: A data disk on an Azure VM is attached but not visible in File Explorer. What is likely needed?
+  choices:
+  - id: A
+    text: Enable SMB encryption
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Initialize and format it
+    explanation: Correct. new disks are raw.
+  - id: C
+    text: Add the disk to WSUS
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Restart the Azure region
+    explanation: Incorrect. not possible.
+  answer:
+  - B
+  explanation: Use Initialize-Disk, New-Partition and Format-Volume.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: A cluster disk goes offline under load. Storport event 129 appears repeatedly on one node. What is the most likely area to investigate?
+  choices:
+  - id: A
+    text: Kerberos clock skew
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: DNS scavenging
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: That node's HBA and storage path
+    explanation: Correct. resets indicate path problems.
+  - id: D
+    text: The cluster's name resource
+    explanation: Incorrect. not a storage issue.
+  answer:
+  - C
+  explanation: Update HBA drivers and firmware and verify MPIO paths.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0017
+  difficulty: hard
+  type: scenario
+  question: After a power failure, a ReFS-formatted volume mounts but reports corruption in a few files. Storage Spaces mirror is healthy. What should you know?
+  choices:
+  - id: A
+    text: Storage Spaces cannot help ReFS
+    explanation: Incorrect. it provides the alternate copy.
+  - id: B
+    text: ReFS needs chkdsk /f to fix it
+    explanation: Incorrect. ReFS does not use chkdsk like NTFS.
+  - id: C
+    text: The volume must be reformatted
+    explanation: Incorrect. unnecessary.
+  - id: D
+    text: ReFS can self-heal from the mirror copy
+    explanation: Correct. it uses redundancy.
+  answer:
+  - D
+  explanation: Check the ReFS events and Get-FileIntegrity.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0018
+  difficulty: hard
+  type: multiple
+  question: Which statements about disk and volume repair are true? (Choose two.)
+  choices:
+  - id: A
+    text: Format-Volume repairs data
+    explanation: Incorrect. it erases data.
+  - id: B
+    text: -SpotFix needs only a brief offline
+    explanation: Correct. faster than full chkdsk.
+  - id: C
+    text: chkdsk /r never needs exclusive access
+    explanation: Incorrect. it needs it.
+  - id: D
+    text: Repair-Volume -Scan runs online
+    explanation: Correct. no downtime.
+  - id: E
+    text: Storage Spaces repairs need no replacement disk when capacity is full
+    explanation: Incorrect. space is needed.
+  answer:
+  - B
+  - D
+  explanation: Plan maintenance windows for offline repairs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0019
+  difficulty: hard
+  type: single
+  question: A Windows Server sees each SAN LUN twice after adding a second HBA. What is missing?
+  choices:
+  - id: A
+    text: MPIO claiming the LUNs
+    explanation: Correct. without it each path shows a disk.
+  - id: B
+    text: A new storage pool
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: SMB Multichannel
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: A second iSCSI initiator name
+    explanation: Incorrect. not the issue.
+  answer:
+  - A
+  explanation: Install Multipath-IO and run mpclaim or Enable-MSDSMAutomaticClaim.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0020
+  difficulty: hard
+  type: config-task
+  question: Write commands to diagnose a degraded Storage Spaces virtual disk Data01, replace the failed disk and repair.
+  model_answer: |-
+    Get-VirtualDisk Data01 | Format-List HealthStatus, OperationalStatus
+    Get-PhysicalDisk | Format-Table FriendlyName, SerialNumber, HealthStatus, OperationalStatus
+    $bad = Get-PhysicalDisk | Where-Object HealthStatus -ne 'Healthy'
+    Set-PhysicalDisk -InputObject $bad -Usage Retired
+    Add-PhysicalDisk -StoragePoolFriendlyName Pool01 -PhysicalDisks (Get-PhysicalDisk -CanPool $true)
+    Repair-VirtualDisk -FriendlyName Data01
+    Get-StorageJob
+    Remove-PhysicalDisk -StoragePoolFriendlyName Pool01 -PhysicalDisks $bad
+  explanation: Identify, retire, add, repair, monitor and finally remove the failed disk.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0021
+  difficulty: medium
+  type: single
+  question: Which diskpart command changes the SAN policy so new disks come online automatically?
+  choices:
+  - id: A
+    text: automount disable noerr
+    explanation: Incorrect. stops automatic mounting.
+  - id: B
+    text: attributes disk clear readonly
+    explanation: Incorrect. clears read-only.
+  - id: C
+    text: san policy=OfflineShared
+    explanation: Incorrect. the default on many editions.
+  - id: D
+    text: san policy=OnlineAll
+    explanation: Correct. all new disks come online.
+  answer:
+  - D
+  explanation: Set-StorageSetting -NewDiskPolicy OnlineAll is the PowerShell equivalent.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original
+- id: az-802-7.2.h-q0022
+  difficulty: easy
+  type: single
+  question: Which event ID with source disk indicates a bad block on a device?
+  choices:
+  - id: A
+    text: '4625'
+    explanation: Incorrect. failed logon.
+  - id: B
+    text: '1000'
+    explanation: Incorrect. application error.
+  - id: C
+    text: '7'
+    explanation: Correct. The device has a bad block.
+  - id: D
+    text: '41'
+    explanation: Incorrect. Kernel-Power unexpected shutdown.
+  answer:
+  - C
+  explanation: Replace disks that keep logging bad blocks.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/welcome-backup-and-storage
+  - https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-states
+  source: original

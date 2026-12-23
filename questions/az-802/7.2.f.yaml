@@ -1,0 +1,559 @@
+certification: az-802
+topic: 7.2.f
+questions:
+- id: az-802-7.2.f-q0001
+  difficulty: easy
+  type: single
+  question: Which command shows the Azure Arc agent's connection status and resource details on a server?
+  choices:
+  - id: A
+    text: Get-AzConnectedMachine -Local
+    explanation: Incorrect. not a local status command.
+  - id: B
+    text: azcmagent connect --status --verbose
+    explanation: Incorrect. connect onboards a machine.
+  - id: C
+    text: azcmagent show
+    explanation: Correct. it shows status, resource ID and agent version.
+  - id: D
+    text: himds.exe /status
+    explanation: Incorrect. not a supported command.
+  answer:
+  - C
+  explanation: azcmagent check tests connectivity to required endpoints.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0002
+  difficulty: easy
+  type: single
+  question: Which command tests network connectivity from an Arc server to the required Azure endpoints?
+  choices:
+  - id: A
+    text: azcmagent version
+    explanation: Incorrect. shows the version.
+  - id: B
+    text: Test-NetConnection management.azure.com -Port 80
+    explanation: Incorrect. partial and wrong port.
+  - id: C
+    text: azcmagent logs
+    explanation: Incorrect. it collects logs into a zip.
+  - id: D
+    text: azcmagent check
+    explanation: Correct. it verifies endpoint reachability.
+  answer:
+  - D
+  explanation: Use --location to test the endpoints of a specific region.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0003
+  difficulty: easy
+  type: multiple
+  question: Which services are part of the Azure Connected Machine agent on Windows? (Choose three.)
+  choices:
+  - id: A
+    text: himds
+    explanation: Correct. Hybrid Instance Metadata Service.
+  - id: B
+    text: WindowsAzureGuestAgent
+    explanation: Incorrect. the Azure VM guest agent.
+  - id: C
+    text: ExtensionService
+    explanation: Correct. the extension manager service.
+  - id: D
+    text: RdAgent
+    explanation: Incorrect. an Azure VM agent component.
+  - id: E
+    text: GCArcService
+    explanation: Correct. guest configuration service.
+  answer:
+  - A
+  - C
+  - E
+  explanation: If himds is stopped, the machine shows as Disconnected.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0004
+  difficulty: easy
+  type: single
+  question: Which two services make up the agent inside an Azure Windows VM?
+  choices:
+  - id: A
+    text: wuauserv and BITS, used to download VM extensions
+    explanation: Incorrect. Windows Update.
+  - id: B
+    text: WindowsAzureGuestAgent and RdAgent
+    explanation: Correct. the Azure VM agent services.
+  - id: C
+    text: himds and GCArcService
+    explanation: Incorrect. Arc services.
+  - id: D
+    text: W32Time and Netlogon
+    explanation: Incorrect. time and domain.
+  answer:
+  - B
+  explanation: Their logs are in C:\WindowsAzure\Logs on the VM.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0005
+  difficulty: easy
+  type: single
+  question: Which command collects Arc agent logs into a zip file for support?
+  choices:
+  - id: A
+    text: azcmagent logs
+    explanation: Correct. it gathers logs.
+  - id: B
+    text: wevtutil epl Arc
+    explanation: Incorrect. not a channel.
+  - id: C
+    text: azcmagent show --logs
+    explanation: Incorrect. show displays status.
+  - id: D
+    text: azcmagent export
+    explanation: Incorrect. not a valid command.
+  answer:
+  - A
+  explanation: Arc agent logs are in C:\ProgramData\AzureConnectedMachineAgent\Log.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0006
+  difficulty: easy
+  type: single
+  question: Where does an Azure VM keep extension package and status files?
+  choices:
+  - id: A
+    text: C:\Windows\System32\LogFiles\Azure
+    explanation: Incorrect. not used.
+  - id: B
+    text: C:\Packages\Plugins
+    explanation: Correct. each extension has a folder there.
+  - id: C
+    text: C:\Users\Public\Azure
+    explanation: Incorrect. not used.
+  - id: D
+    text: C:\ProgramData\GuestConfig\extension_logs
+    explanation: Incorrect. Arc extension logs.
+  answer:
+  - B
+  explanation: Extension logs are in C:\WindowsAzure\Logs\Plugins.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0007
+  difficulty: medium
+  type: single
+  question: Where is the Arc extension manager log on Windows?
+  choices:
+  - id: A
+    text: C:\Packages\Plugins\status
+    explanation: Incorrect. Azure VM status.
+  - id: B
+    text: C:\Windows\Logs\CBS\CBS.log on the Arc-enabled server
+    explanation: Incorrect. servicing log.
+  - id: C
+    text: C:\WindowsAzure\Logs\WaAppAgent.log
+    explanation: Incorrect. Azure VM guest agent log.
+  - id: D
+    text: C:\ProgramData\GuestConfig\ext_mgr_logs\gc_ext.log
+    explanation: Correct. it records extension operations.
+  answer:
+  - D
+  explanation: Per-extension logs are under C:\ProgramData\GuestConfig\extension_logs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0008
+  difficulty: medium
+  type: single
+  question: An extension install on an Arc server fails with a message that the extension is not allowed. What is the likely cause?
+  choices:
+  - id: A
+    text: A local allowlist or blocklist
+    explanation: Correct. Azure cannot override it.
+  - id: B
+    text: The VM has no public IP
+    explanation: Incorrect. not relevant.
+  - id: C
+    text: The Azure subscription has no quota
+    explanation: Incorrect. not the error.
+  - id: D
+    text: The server is joined to an AD domain with restrictive GPOs
+    explanation: Incorrect. not relevant.
+  answer:
+  - A
+  explanation: Check the local settings with azcmagent config list.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0009
+  difficulty: medium
+  type: powershell
+  question: Which command prevents all extension installations on an Arc server while keeping it connected?
+  choices:
+  - id: A
+    text: azcmagent disconnect
+    explanation: Incorrect. removes the Arc connection.
+  - id: B
+    text: azcmagent config set incomingconnections.ports 0
+    explanation: Incorrect. not an extension setting.
+  - id: C
+    text: azcmagent config set extensions.enabled false
+    explanation: Correct. disables extensions locally.
+  - id: D
+    text: Stop-Service himds
+    explanation: Incorrect. breaks the connection.
+  answer:
+  - C
+  explanation: config.mode monitor is another option that restricts the agent to monitoring use.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0010
+  difficulty: medium
+  type: single
+  question: What does Arc server status Expired mean?
+  choices:
+  - id: A
+    text: The extension versions are outdated
+    explanation: Incorrect. not related.
+  - id: B
+    text: Disconnected for 45+ days; reconnect required
+    explanation: Correct. the identity certificate expired.
+  - id: C
+    text: The Defender plan trial ended
+    explanation: Incorrect. not related.
+  - id: D
+    text: The server's OS license expired
+    explanation: Incorrect. not related.
+  answer:
+  - B
+  explanation: Disconnected appears after missing heartbeats; Expired requires reonboarding.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0011
+  difficulty: medium
+  type: single
+  question: What is the recommended fix for an extension in a Failed state after you corrected the cause?
+  choices:
+  - id: A
+    text: Remove and reinstall the extension
+    explanation: Correct. this reruns installation cleanly.
+  - id: B
+    text: Restart the Azure portal
+    explanation: Incorrect. not a fix.
+  - id: C
+    text: Delete the Arc resource and resource group
+    explanation: Incorrect. too drastic.
+  - id: D
+    text: Edit the status file under C:\Packages
+    explanation: Incorrect. not supported.
+  answer:
+  - A
+  explanation: Review the extension log to identify the cause first.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0012
+  difficulty: medium
+  type: single
+  question: Which IP addresses must an Azure VM reach for the guest agent and metadata?
+  choices:
+  - id: A
+    text: 10.0.0.1 and 10.0.0.2
+    explanation: Incorrect. subnet gateway and DNS in some VNets.
+  - id: B
+    text: 8.8.8.8 and 1.1.1.1
+    explanation: Incorrect. public DNS.
+  - id: C
+    text: 127.0.0.1 and ::1 on the loopback adapter
+    explanation: Incorrect. loopback.
+  - id: D
+    text: 168.63.129.16 and 169.254.169.254
+    explanation: Correct. WireServer and IMDS.
+  answer:
+  - D
+  explanation: Firewalls or routes blocking these break extensions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0013
+  difficulty: medium
+  type: scenario
+  question: 'An Azure VM shows "VM agent status: Not ready" and extension installs time out. What should you check first?'
+  choices:
+  - id: A
+    text: That WSUS is configured
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: That the DSRM password is set on the VM's domain controller
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: The guest agent services
+    explanation: Correct. the agent must be healthy.
+  - id: D
+    text: That the VM has a GPU
+    explanation: Incorrect. unrelated.
+  answer:
+  - C
+  explanation: Also check connectivity to 168.63.129.16.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0014
+  difficulty: medium
+  type: multiple
+  question: Which local Arc agent settings can block extensions even if Azure policy requests them? (Choose two.)
+  choices:
+  - id: A
+    text: extensions.allowlist / extensions.blocklist
+    explanation: Correct. they limit which extensions install.
+  - id: B
+    text: config.mode monitor
+    explanation: Correct. it restricts extensions to the monitoring set.
+  - id: C
+    text: cloud
+    explanation: Incorrect. the Azure cloud.
+  - id: D
+    text: proxy.url
+    explanation: Incorrect. proxy configuration.
+  - id: E
+    text: incomingconnections.ports
+    explanation: Incorrect. for SSH and admin center connections.
+  answer:
+  - A
+  - B
+  explanation: Removing an extension is always allowed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0015
+  difficulty: medium
+  type: single
+  question: An Arc server is behind a proxy. Onboarding fails to reach Azure. Which command sets the agent's proxy?
+  choices:
+  - id: A
+    text: netsh winhttp set proxy only
+    explanation: Incorrect. the agent uses its own setting.
+  - id: B
+    text: azcmagent connect --no-proxy --resource-group rg-arc --location westeurope
+    explanation: Incorrect. not valid.
+  - id: C
+    text: azcmagent config set proxy.url "http://proxy.corp.example.com:8080"
+    explanation: Correct. configures the proxy.
+  - id: D
+    text: Set-ItemProperty HKCU:\Internet Settings ProxyServer
+    explanation: Incorrect. per user.
+  answer:
+  - C
+  explanation: Restart the agent services if prompted after the change.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: An Arc server shows Disconnected in the portal. himds is stopped and fails to start. What should you do?
+  choices:
+  - id: A
+    text: Check the himds log and run azcmagent check
+    explanation: Correct. himds sends heartbeats.
+  - id: B
+    text: Remove all DCRs
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: Delete the Arc resource immediately
+    explanation: Incorrect. premature.
+  - id: D
+    text: Reinstall Windows
+    explanation: Incorrect. too drastic.
+  answer:
+  - A
+  explanation: If disconnected for more than 45 days, reonboard.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0017
+  difficulty: hard
+  type: scenario
+  question: The AMA extension on an Arc server fails. gc_ext.log shows the download from the extension source timed out, and azcmagent check reports one endpoint unreachable. What is the fix?
+  choices:
+  - id: A
+    text: Lower the TLS version to 1.0
+    explanation: Incorrect. insecure and not the cause.
+  - id: B
+    text: Allow the endpoint, then reinstall AMA
+    explanation: Correct. downloads need the endpoints.
+  - id: C
+    text: Disable the Windows Firewall on all servers
+    explanation: Incorrect. insecure.
+  - id: D
+    text: Change the AMA DCR
+    explanation: Incorrect. not related to download.
+  answer:
+  - B
+  explanation: Arc can also use Private Link scopes for private connectivity.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0018
+  difficulty: hard
+  type: multiple
+  question: Which statements about troubleshooting Arc extensions are true? (Choose two.)
+  choices:
+  - id: A
+    text: Local controls can't be overridden from Azure
+    explanation: Correct. the machine owner keeps control.
+  - id: B
+    text: Extensions update themselves only when the server restarts
+    explanation: Incorrect. they update independently.
+  - id: C
+    text: Extension removal is always allowed
+    explanation: Correct. even when blocked lists exist.
+  - id: D
+    text: Arc extensions use the Azure VM guest agent
+    explanation: Incorrect. they use the Connected Machine agent.
+  - id: E
+    text: An Expired machine can recover by restarting himds
+    explanation: Incorrect. it must be reconnected.
+  answer:
+  - A
+  - C
+  explanation: Check gc_ext.log and the per-extension log folder.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0019
+  difficulty: hard
+  type: single
+  question: A cloned server image already had the Arc agent connected. Clones show the same resource in Azure. What is the correct fix?
+  choices:
+  - id: A
+    text: Rename the clones only
+    explanation: Incorrect. the identity stays the same.
+  - id: B
+    text: Install a second agent
+    explanation: Incorrect. not supported.
+  - id: C
+    text: Delete the himds log
+    explanation: Incorrect. not a fix.
+  - id: D
+    text: Reonboard each clone as a new machine
+    explanation: Correct. each needs its own identity.
+  answer:
+  - D
+  explanation: Generalize images before connecting to Arc.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0020
+  difficulty: hard
+  type: config-task
+  question: List commands to diagnose an Arc-enabled server whose extensions fail.
+  model_answer: |-
+    azcmagent show
+    azcmagent check --location westeurope
+    azcmagent config list
+    Get-Service himds, GCArcService, ExtensionService
+    Get-Content C:\ProgramData\GuestConfig\ext_mgr_logs\gc_ext.log -Tail 50
+    Get-ChildItem C:\ProgramData\GuestConfig\extension_logs -Recurse | Sort-Object LastWriteTime | Select-Object -Last 5
+    azcmagent logs     # zip for support
+  explanation: Confirm status and connectivity, then local config, services and extension logs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0021
+  difficulty: medium
+  type: single
+  question: Which log on an Azure VM records the guest agent's own activity?
+  choices:
+  - id: A
+    text: C:\Windows\debug\mrt.log written by the scheduled MRT scan
+    explanation: Incorrect. malicious software removal tool log.
+  - id: B
+    text: C:\Windows\Panther\setupact.log
+    explanation: Incorrect. setup log.
+  - id: C
+    text: C:\WindowsAzure\Logs\WaAppAgent.log
+    explanation: Correct. the guest agent log.
+  - id: D
+    text: C:\ProgramData\GuestConfig\ext_mgr_logs\gc_ext.log
+    explanation: Incorrect. Arc log.
+  answer:
+  - C
+  explanation: TransparentInstaller.log records agent installation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original
+- id: az-802-7.2.f-q0022
+  difficulty: easy
+  type: single
+  question: Which Azure portal blade shows extension status for an Arc machine?
+  choices:
+  - id: A
+    text: Entra ID > Devices
+    explanation: Incorrect. device identities.
+  - id: B
+    text: The machine's Extensions blade
+    explanation: Correct. lists extensions and state.
+  - id: C
+    text: Advisor > Cost for the resource group of the machine
+    explanation: Incorrect. cost recommendations.
+  - id: D
+    text: Monitor > Alerts
+    explanation: Incorrect. alerts only.
+  answer:
+  - B
+  explanation: Select an extension to see detailed status messages.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-arc/servers/troubleshoot-agent-onboard
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/windows-azure-guest-agent
+  source: original

@@ -1,0 +1,563 @@
+certification: az-802
+topic: 7.2.b
+questions:
+- id: az-802-7.2.b-q0001
+  difficulty: easy
+  type: single
+  question: Which cmdlet queries a specific DNS server for an A record and bypasses the hosts file and cache?
+  choices:
+  - id: A
+    text: Test-NetConnection app01.corp.example.com -DnsServer 10.0.0.10
+    explanation: Incorrect. no such parameter.
+  - id: B
+    text: ipconfig /displaydns app01.corp.example.com /server:10.0.0.10 /type:A
+    explanation: Incorrect. it shows the cache.
+  - id: C
+    text: Get-DnsClientCache -Entry app01.corp.example.com -Server 10.0.0.10
+    explanation: Incorrect. it reads the local cache.
+  - id: D
+    text: Resolve-DnsName app01.corp.example.com -Server 10.0.0.10 -Type A -DnsOnly
+    explanation: Correct. -DnsOnly skips hosts and NetBIOS.
+  answer:
+  - D
+  explanation: Compare the answers of different DNS servers to find inconsistencies.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0002
+  difficulty: easy
+  type: single
+  question: Which command clears the DNS client cache on a Windows server?
+  choices:
+  - id: A
+    text: Clear-DnsClientCache
+    explanation: Correct. it flushes cached entries.
+  - id: B
+    text: nbtstat -R
+    explanation: Incorrect. it reloads the NetBIOS cache.
+  - id: C
+    text: ipconfig /registerdns
+    explanation: Incorrect. it re-registers records.
+  - id: D
+    text: Clear-DnsServerCache
+    explanation: Incorrect. it clears the DNS server's cache.
+  answer:
+  - A
+  explanation: ipconfig /flushdns is the classic equivalent.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0003
+  difficulty: easy
+  type: single
+  question: When does a Windows DNS client query its alternate DNS server?
+  choices:
+  - id: A
+    text: When the preferred server returns NXDOMAIN for the queried name
+    explanation: Incorrect. negative answers are accepted.
+  - id: B
+    text: Only for names outside the primary DNS suffix
+    explanation: Incorrect. not the rule.
+  - id: C
+    text: Only when the preferred server does not respond
+    explanation: Correct. a negative answer is not retried elsewhere.
+  - id: D
+    text: Always, in parallel with the preferred server for every query
+    explanation: Incorrect. not the behavior.
+  answer:
+  - C
+  explanation: Point domain members only to DNS servers that can resolve the AD zone.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0004
+  difficulty: easy
+  type: single
+  question: Which command makes a domain member re-register its A and PTR records in DNS?
+  choices:
+  - id: A
+    text: dnscmd /clearcache
+    explanation: Incorrect. it clears the server cache.
+  - id: B
+    text: ipconfig /registerdns
+    explanation: Correct. it triggers dynamic registration.
+  - id: C
+    text: nltest /dsregdns /server:localhost on the member server
+    explanation: Incorrect. it re-registers DC locator records on DCs.
+  - id: D
+    text: Clear-DnsClientCache
+    explanation: Incorrect. it clears the cache.
+  answer:
+  - B
+  explanation: Run it after fixing an IP or DNS registration issue.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0005
+  difficulty: easy
+  type: single
+  question: Which records do clients use to locate domain controllers?
+  choices:
+  - id: A
+    text: CNAME records for each user
+    explanation: Incorrect. not used.
+  - id: B
+    text: SRV records under _msdcs
+    explanation: Correct. the DC locator queries SRV records.
+  - id: C
+    text: TXT records named _dc
+    explanation: Incorrect. not used.
+  - id: D
+    text: MX records for corp.example.com
+    explanation: Incorrect. MX is for mail.
+  answer:
+  - B
+  explanation: Netlogon registers these records; a copy is in %SystemRoot%\System32\config\netlogon.dns.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0006
+  difficulty: easy
+  type: single
+  question: Which command re-registers missing DC locator records on a domain controller?
+  choices:
+  - id: A
+    text: nltest /dsregdns
+    explanation: Correct. it asks Netlogon to register its records.
+  - id: B
+    text: dcdiag /fix
+    explanation: Incorrect. not the same function.
+  - id: C
+    text: ipconfig /registerdns
+    explanation: Incorrect. registers only host records.
+  - id: D
+    text: Resolve-DnsName -Register
+    explanation: Incorrect. no such switch.
+  answer:
+  - A
+  explanation: Restarting the Netlogon service also re-registers the records.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0007
+  difficulty: medium
+  type: single
+  question: What is the order of name resolution sources on a Windows DNS client?
+  choices:
+  - id: A
+    text: LLMNR first, then hosts and DNS
+    explanation: Incorrect. LLMNR is a fallback.
+  - id: B
+    text: NetBIOS broadcast first, then DNS
+    explanation: Incorrect. DNS is used first.
+  - id: C
+    text: Cache/hosts, NRPT, preferred server
+    explanation: Correct. then alternate only if no response.
+  - id: D
+    text: Alternate DNS, preferred DNS, then hosts
+    explanation: Incorrect. wrong order.
+  answer:
+  - C
+  explanation: The hosts file content is loaded into the cache.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0008
+  difficulty: medium
+  type: single
+  question: A member server uses 8.8.8.8 as its preferred DNS server. What problem will it have?
+  choices:
+  - id: A
+    text: It will resolve internal names faster
+    explanation: Incorrect. it cannot resolve them.
+  - id: B
+    text: It will only fail for IPv6 names
+    explanation: Incorrect. it fails for AD names.
+  - id: C
+    text: It will join the domain without issues
+    explanation: Incorrect. DC locator fails.
+  - id: D
+    text: It cannot locate domain controllers
+    explanation: Correct. public DNS has no AD records.
+  answer:
+  - D
+  explanation: Use internal DNS servers that forward Internet queries.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0009
+  difficulty: medium
+  type: single
+  question: Stale records keep pointing old names to wrong IPs. What must be configured for automatic cleanup?
+  choices:
+  - id: A
+    text: A conditional forwarder for the zone
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Server scavenging and zone aging
+    explanation: Correct. both are needed.
+  - id: C
+    text: Zone transfers to all servers
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: DNSSEC zone signing
+    explanation: Incorrect. unrelated.
+  answer:
+  - B
+  explanation: Records must also be dynamically registered with timestamps.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0010
+  difficulty: medium
+  type: powershell
+  question: Which command runs the full DNS test of dcdiag on DC01?
+  choices:
+  - id: A
+    text: dcdiag /s:DC01 /dns
+    explanation: Incorrect. not a valid switch.
+  - id: B
+    text: repadmin /dns DC01
+    explanation: Incorrect. not valid.
+  - id: C
+    text: nslookup -querytype=test -debug DC01 10.0.0.10
+    explanation: Incorrect. not valid.
+  - id: D
+    text: dcdiag /s:DC01 /test:dns
+    explanation: Correct. the DNS test is not part of the default set.
+  answer:
+  - D
+  explanation: It checks forwarders, delegations, dynamic registration and records.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0011
+  difficulty: medium
+  type: scenario
+  question: Why do the answers differ?
+  exhibit: |-
+    PS C:\> Resolve-DnsName web01.corp.example.com -Server 10.0.0.10 -DnsOnly
+    Name                        Type TTL  Section IPAddress
+    ----                        ---- ---  ------- ---------
+    web01.corp.example.com      A    1200 Answer  10.0.5.21
+    PS C:\> Resolve-DnsName web01.corp.example.com
+    Name                        Type TTL  Section IPAddress
+    ----                        ---- ---  ------- ---------
+    web01.corp.example.com      A    86400 Answer 10.0.4.99
+  choices:
+  - id: A
+    text: A hosts or cache entry
+    explanation: Correct. the DNS server returns the current address.
+  - id: B
+    text: web01 has two network adapters
+    explanation: Incorrect. not proven by the output.
+  - id: C
+    text: The client has an APIPA address
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: The DNS server database is corrupt and returns random records
+    explanation: Incorrect. it returns the expected record.
+  answer:
+  - A
+  explanation: Check the hosts file and clear the cache.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0012
+  difficulty: medium
+  type: single
+  question: Which feature directs queries for a specific namespace to specific DNS servers by policy on the client?
+  choices:
+  - id: A
+    text: Conditional forwarder on the client
+    explanation: Incorrect. conditional forwarders are server-side.
+  - id: B
+    text: LLMNR
+    explanation: Incorrect. multicast fallback.
+  - id: C
+    text: Name Resolution Policy Table (NRPT)
+    explanation: Correct. it applies namespace rules.
+  - id: D
+    text: Hosts file
+    explanation: Incorrect. static entries.
+  answer:
+  - C
+  explanation: NRPT is used with DirectAccess and DNSSEC policies.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0013
+  difficulty: medium
+  type: single
+  question: On-premises servers must resolve Azure private endpoint names such as privatelink.blob.core.windows.net. What is the recommended approach?
+  choices:
+  - id: A
+    text: Use the public IP of the storage account
+    explanation: Incorrect. bypasses the private endpoint.
+  - id: B
+    text: Forward queries directly to 168.63.129.16 from on-premises
+    explanation: Incorrect. only reachable from Azure.
+  - id: C
+    text: Add hosts file entries on every server
+    explanation: Incorrect. unmanageable.
+  - id: D
+    text: Forward to a Private Resolver inbound endpoint
+    explanation: Correct. on-premises cannot reach 168.63.129.16.
+  answer:
+  - D
+  explanation: The resolver forwards queries to Azure DNS from inside the VNet.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0014
+  difficulty: medium
+  type: multiple
+  question: Which tools help identify a DNS problem affecting AD? (Choose two.)
+  choices:
+  - id: A
+    text: nltest /dsgetdc:corp.example.com
+    explanation: Correct. tests DC location.
+  - id: B
+    text: tracert -d
+    explanation: Incorrect. path only.
+  - id: C
+    text: chkdsk /f
+    explanation: Incorrect. disk check.
+  - id: D
+    text: dcdiag /test:dns
+    explanation: Correct. checks DC DNS health.
+  - id: E
+    text: sfc /scannow
+    explanation: Incorrect. system file check.
+  answer:
+  - A
+  - D
+  explanation: Also check event logs for DNS Server and Netlogon errors.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0015
+  difficulty: medium
+  type: single
+  question: Which file on a DC lists all DNS records the Netlogon service should register?
+  choices:
+  - id: A
+    text: '%SystemRoot%\NTDS\ntds.dit'
+    explanation: Incorrect. AD database.
+  - id: B
+    text: '%SystemRoot%\System32\drivers\etc\hosts'
+    explanation: Incorrect. static mappings.
+  - id: C
+    text: '%SystemRoot%\System32\config\netlogon.dns'
+    explanation: Correct. it contains the locator records.
+  - id: D
+    text: '%SystemRoot%\System32\dns\cache.dns'
+    explanation: Incorrect. root hints.
+  answer:
+  - C
+  explanation: Compare it with the zone to find missing records.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: After a DC was renamed, clients still receive its old IP from DNS. Dynamic updates work for other hosts. What should you check?
+  choices:
+  - id: A
+    text: SMB signing
+    explanation: Incorrect. not related.
+  - id: B
+    text: Stale or wrongly owned records
+    explanation: Correct. old records may persist.
+  - id: C
+    text: The Kerberos clock skew
+    explanation: Incorrect. not related.
+  - id: D
+    text: The forest functional level
+    explanation: Incorrect. not related.
+  answer:
+  - B
+  explanation: Secure dynamic update records are owned by the computer account.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0017
+  difficulty: hard
+  type: scenario
+  question: Branch users resolve names slowly. Their DNS server forwards to an HQ DNS server over a congested link, which forwards to the Internet. What improves resolution?
+  choices:
+  - id: A
+    text: Local resolution on a branch DC
+    explanation: Correct. fewer WAN hops.
+  - id: B
+    text: Disable recursion everywhere
+    explanation: Incorrect. breaks Internet resolution.
+  - id: C
+    text: Add the HQ server as alternate DNS on clients
+    explanation: Incorrect. used only when preferred fails.
+  - id: D
+    text: Increase the client cache TTL to 1 week
+    explanation: Incorrect. stale data risk.
+  answer:
+  - A
+  explanation: Placing a DNS-capable DC in the branch is common.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0018
+  difficulty: hard
+  type: single
+  question: Which change prevents clients from using a stale negative answer after you add a missing record?
+  choices:
+  - id: A
+    text: Re-create the zone
+    explanation: Incorrect. unnecessary.
+  - id: B
+    text: Restart the DHCP server
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: Disable the firewall
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Clear the client cache
+    explanation: Correct. negative answers are cached for a time.
+  answer:
+  - D
+  explanation: The DNS server may also cache negative answers; clear its cache if needed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0019
+  difficulty: hard
+  type: multiple
+  question: Which statements about DNS for Active Directory are true? (Choose two.)
+  choices:
+  - id: A
+    text: Scavenging works with only the zone setting enabled
+    explanation: Incorrect. the server setting is also needed.
+  - id: B
+    text: Clients use the alternate DNS server when the preferred returns NXDOMAIN
+    explanation: Incorrect. they do not.
+  - id: C
+    text: DCs register SRV and CNAME records under _msdcs
+    explanation: Correct. they locate DCs and replication partners.
+  - id: D
+    text: Members should use only internal DNS servers that host or forward the AD zone
+    explanation: Correct. public DNS lacks AD records.
+  - id: E
+    text: DC locator works without DNS if NetBIOS is enabled in modern domains
+    explanation: Incorrect. DNS is required.
+  answer:
+  - C
+  - D
+  explanation: The _msdcs CNAME maps the DSA GUID to the DC host name for replication.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0020
+  difficulty: hard
+  type: config-task
+  question: Write a sequence to troubleshoot why member server APP02 cannot find a domain controller for corp.example.com.
+  model_answer: |-
+    Get-DnsClientServerAddress -AddressFamily IPv4
+    Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.corp.example.com -DnsOnly
+    nltest /dsgetdc:corp.example.com
+    Clear-DnsClientCache
+    # On a DC if SRV records are missing:
+    nltest /dsregdns
+    dcdiag /test:dns /v
+  explanation: Verify the DNS server list, SRV records and DC locator, then fix registrations on the DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0021
+  difficulty: easy
+  type: single
+  question: Which multicast fallback name resolution protocol is often disabled by security baselines?
+  choices:
+  - id: A
+    text: mDNS for DNS servers only
+    explanation: Incorrect. not the baseline item described.
+  - id: B
+    text: LLMNR
+    explanation: Correct. it can be abused for spoofing.
+  - id: C
+    text: DNSSEC
+    explanation: Incorrect. it secures DNS answers.
+  - id: D
+    text: DoH
+    explanation: Incorrect. DNS over HTTPS.
+  answer:
+  - B
+  explanation: NetBIOS over TCP/IP is also commonly disabled.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original
+- id: az-802-7.2.b-q0022
+  difficulty: medium
+  type: single
+  question: Which DNS record type maps an IP address back to a host name?
+  choices:
+  - id: A
+    text: PTR
+    explanation: Correct. pointer records live in reverse lookup zones.
+  - id: B
+    text: SRV record in the _msdcs subdomain
+    explanation: Incorrect. locates services.
+  - id: C
+    text: AAAA record in the forward lookup zone of the domain
+    explanation: Incorrect. maps names to IPv6 addresses.
+  - id: D
+    text: CNAME record in the forward lookup zone
+    explanation: Incorrect. creates an alias.
+  answer:
+  - A
+  explanation: Missing PTR records break some applications and logging tools.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance
+  - https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  source: original

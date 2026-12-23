@@ -1,0 +1,556 @@
+certification: az-802
+topic: 7.2.d
+questions:
+- id: az-802-7.2.d-q0001
+  difficulty: easy
+  type: single
+  question: Which server should be the authoritative time source for an AD forest?
+  choices:
+  - id: A
+    text: The DHCP server of the main site, through option 042
+    explanation: Incorrect. domain members use the AD hierarchy.
+  - id: B
+    text: Any global catalog server chosen at random by clients
+    explanation: Incorrect. clients follow the domain hierarchy.
+  - id: C
+    text: The PDC emulator of the forest root domain
+    explanation: Correct. it syncs from a reliable external source.
+  - id: D
+    text: The RID master of each child domain in the forest
+    explanation: Incorrect. RID master is not the time root.
+  answer:
+  - C
+  explanation: Other DCs and members sync through the domain hierarchy (NT5DS).
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0002
+  difficulty: easy
+  type: single
+  question: What is the default maximum clock skew allowed by Kerberos?
+  choices:
+  - id: A
+    text: 1 hour
+    explanation: Incorrect. too large.
+  - id: B
+    text: 5 minutes
+    explanation: Correct. larger skew causes authentication failures.
+  - id: C
+    text: 15 minutes
+    explanation: Incorrect. too large.
+  - id: D
+    text: 30 seconds
+    explanation: Incorrect. too small.
+  answer:
+  - B
+  explanation: Kerberos returns KRB_AP_ERR_SKEW when the skew is exceeded.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0003
+  difficulty: easy
+  type: single
+  question: Which protocol and port does Windows Time use?
+  choices:
+  - id: A
+    text: NTP on UDP 123
+    explanation: Correct. the standard NTP port.
+  - id: B
+    text: LDAP on TCP 389
+    explanation: Incorrect. not a time protocol.
+  - id: C
+    text: SNTP on TCP 37
+    explanation: Incorrect. not used by W32Time.
+  - id: D
+    text: SMB on TCP 445
+    explanation: Incorrect. not a time protocol.
+  answer:
+  - A
+  explanation: Firewalls between sites must allow UDP 123.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0004
+  difficulty: easy
+  type: single
+  question: Which command shows the current time source of a server?
+  choices:
+  - id: A
+    text: Get-Date -Source
+    explanation: Incorrect. not a valid parameter.
+  - id: B
+    text: w32tm /resync /rediscover
+    explanation: Incorrect. it forces a sync.
+  - id: C
+    text: net time /querysntp
+    explanation: Incorrect. obsolete.
+  - id: D
+    text: w32tm /query /source
+    explanation: Correct. it shows where the server syncs from.
+  answer:
+  - D
+  explanation: w32tm /query /status shows stratum, last sync and offset.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0005
+  difficulty: easy
+  type: single
+  question: Which sync type should domain members and non-PDC DCs use?
+  choices:
+  - id: A
+    text: NT5DS (domain hierarchy)
+    explanation: Correct. they sync from DCs in the hierarchy.
+  - id: B
+    text: NoSync
+    explanation: Incorrect. disables synchronization.
+  - id: C
+    text: NTP with a manual peer list on every member
+    explanation: Incorrect. only the root PDC uses manual peers.
+  - id: D
+    text: AllSync with public NTP servers
+    explanation: Incorrect. not for members.
+  answer:
+  - A
+  explanation: Configure members with w32tm /config /syncfromflags:domhier /update.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0006
+  difficulty: easy
+  type: single
+  question: Which command forces an immediate time resynchronization and rediscovery of sources?
+  choices:
+  - id: A
+    text: w32tm /register
+    explanation: Incorrect. registers the service.
+  - id: B
+    text: w32tm /resync /rediscover
+    explanation: Correct. it rediscovers sources and resyncs.
+  - id: C
+    text: w32tm /dumpreg
+    explanation: Incorrect. shows registry settings.
+  - id: D
+    text: w32tm /tz /computer:localhost /verbose
+    explanation: Incorrect. shows the time zone.
+  answer:
+  - B
+  explanation: Restart the W32Time service if configuration changed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0007
+  difficulty: medium
+  type: powershell
+  question: Which command configures the forest root PDC emulator to use external NTP servers?
+  choices:
+  - id: A
+    text: Set-Date -NtpServer pool.ntp.org
+    explanation: Incorrect. no such parameter.
+  - id: B
+    text: net time \\pool.ntp.org /set /y /reliable /persistent:yes
+    explanation: Incorrect. not for configuring NTP peers.
+  - id: C
+    text: w32tm /config /syncfromflags:domhier /reliable:no /update
+    explanation: Incorrect. sets domain hierarchy, not external peers.
+  - id: D
+    text: w32tm /config /manualpeerlist:"0.pool.ntp.org 1.pool.ntp.org" /syncfromflags:manual /reliable:yes /update
+    explanation: Correct. marks it reliable and sets peers.
+  answer:
+  - D
+  explanation: Restart the service or run w32tm /resync afterward.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0008
+  difficulty: medium
+  type: scenario
+  question: Users get Kerberos errors on APP03. w32tm /query /status shows the server is 9 minutes ahead of the DC. What is the fix?
+  choices:
+  - id: A
+    text: Reset APP03's computer account
+    explanation: Incorrect. not the cause.
+  - id: B
+    text: Increase the Kerberos maximum tolerance to 60 minutes
+    explanation: Incorrect. weakens security.
+  - id: C
+    text: Fix APP03's time source
+    explanation: Correct. skew exceeds 5 minutes.
+  - id: D
+    text: Clear the DNS cache
+    explanation: Incorrect. not the cause.
+  answer:
+  - C
+  explanation: Check w32tm /query /source and the configuration with /query /configuration.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0009
+  difficulty: medium
+  type: single
+  question: A virtualized PDC emulator keeps drifting to the Hyper-V host's time. What should you change?
+  choices:
+  - id: A
+    text: Move the VM to Generation 1
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Disable NTP on the PDC
+    explanation: Incorrect. the PDC needs NTP.
+  - id: C
+    text: Enable Dynamic Memory
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Stop host time sync for the PDC
+    explanation: Correct. the host overrides NTP.
+  answer:
+  - D
+  explanation: Other virtualized DCs can keep host sync for boot time only, per guidance.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0010
+  difficulty: medium
+  type: single
+  question: Which command compares the time offset of several computers against a reference over time?
+  choices:
+  - id: A
+    text: w32tm /monitor /tz
+    explanation: Incorrect. shows time zones.
+  - id: B
+    text: w32tm /query /peers
+    explanation: Incorrect. lists peers.
+  - id: C
+    text: w32tm /stripchart
+    explanation: Correct. it shows offsets.
+  - id: D
+    text: w32tm /debug /enable
+    explanation: Incorrect. enables debug logging.
+  answer:
+  - C
+  explanation: /monitor shows offsets for DCs in the domain.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0011
+  difficulty: medium
+  type: single
+  question: Which output of w32tm /query /source indicates the server is using its local clock instead of a real source?
+  choices:
+  - id: A
+    text: dc01.corp.example.com
+    explanation: Incorrect. a DC peer.
+  - id: B
+    text: Local CMOS Clock
+    explanation: Correct. it is not syncing from a peer.
+  - id: C
+    text: time.windows.com,0x8
+    explanation: Incorrect. an external peer.
+  - id: D
+    text: VM IC Time Synchronization Provider
+    explanation: Incorrect. the host provider.
+  answer:
+  - B
+  explanation: Configure the correct source and resync.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0012
+  difficulty: medium
+  type: multiple
+  question: Which commands show the Windows Time configuration and status? (Choose two.)
+  choices:
+  - id: A
+    text: w32tm /unregister
+    explanation: Incorrect. removes the service.
+  - id: B
+    text: w32tm /register
+    explanation: Incorrect. registers the service.
+  - id: C
+    text: tzutil /g
+    explanation: Incorrect. shows the time zone only.
+  - id: D
+    text: w32tm /query /configuration
+    explanation: Correct. shows the configuration.
+  - id: E
+    text: w32tm /query /status
+    explanation: Correct. shows status and last sync.
+  answer:
+  - D
+  - E
+  explanation: The registry is under HKLM\SYSTEM\CurrentControlSet\Services\W32Time.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0013
+  difficulty: medium
+  type: single
+  question: After the forest root PDC role moves to DC02, what must be done for time?
+  choices:
+  - id: A
+    text: Reconfigure DC02 and DC01
+    explanation: Correct. the role holder is the time root.
+  - id: B
+    text: Nothing, because the NTP configuration moves with the PDC role automatically
+    explanation: Incorrect. it does not.
+  - id: C
+    text: Restart all clients
+    explanation: Incorrect. not needed.
+  - id: D
+    text: Change the domain functional level
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: A GPO with a WMI filter for the PDC role can automate this.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0014
+  difficulty: medium
+  type: single
+  question: Which event source in the System log reports Windows Time synchronization problems?
+  choices:
+  - id: A
+    text: DNS Client Events
+    explanation: Incorrect. DNS client events.
+  - id: B
+    text: Time-Service
+    explanation: Correct. W32Time logs events with this source.
+  - id: C
+    text: Kerberos-Key-Distribution-Center
+    explanation: Incorrect. KDC events.
+  - id: D
+    text: Netlogon
+    explanation: Incorrect. DC location events.
+  answer:
+  - B
+  explanation: Event 36 and 47 indicate the time has not been synchronized or peers are unreachable.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: A member server reports "The computer did not resync because no time data was available." It is in a site whose DC is reachable. What should you check?
+  choices:
+  - id: A
+    text: TCP 3389
+    explanation: Incorrect. RDP.
+  - id: B
+    text: TCP 445
+    explanation: Incorrect. SMB.
+  - id: C
+    text: The DHCP lease
+    explanation: Incorrect. not the cause.
+  - id: D
+    text: UDP 123 to the DC
+    explanation: Correct. blocked NTP gives no time data.
+  answer:
+  - D
+  explanation: Test with w32tm /stripchart against the DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0016
+  difficulty: hard
+  type: scenario
+  question: An administrator set the PDC emulator to sync from time.windows.com, but the PDC still shows Local CMOS Clock after a restart. The command used did not include /update. What is missing?
+  choices:
+  - id: A
+    text: /reliable:no
+    explanation: Incorrect. wrong.
+  - id: B
+    text: /syncfromflags:domhier
+    explanation: Incorrect. the PDC needs manual.
+  - id: C
+    text: The /update switch
+    explanation: Correct. without it the service keeps the old settings.
+  - id: D
+    text: /unregister
+    explanation: Incorrect. removes the service.
+  answer:
+  - C
+  explanation: Then run w32tm /resync /rediscover and check /query /source.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about time in AD are true? (Choose two.)
+  choices:
+  - id: A
+    text: Time sync uses TCP 123
+    explanation: Incorrect. it uses UDP.
+  - id: B
+    text: The forest root PDC should sync from a reliable external source
+    explanation: Correct. it anchors the hierarchy.
+  - id: C
+    text: Every DC should use public NTP independently
+    explanation: Incorrect. inconsistent time.
+  - id: D
+    text: Members sync from a DC in their domain
+    explanation: Correct. NT5DS hierarchy.
+  - id: E
+    text: Kerberos tolerates any skew if NTLM is available
+    explanation: Incorrect. Kerberos fails; NTLM fallback is not the goal.
+  answer:
+  - B
+  - D
+  explanation: Use one authoritative source and a clear hierarchy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0018
+  difficulty: hard
+  type: single
+  question: A cloned VM DC reports wrong time after start until NTP corrects it. Many Kerberos failures happen at boot. What helps?
+  choices:
+  - id: A
+    text: Host sync at boot only, then NTP
+    explanation: Correct. per Microsoft guidance for virtual DCs except the PDC.
+  - id: B
+    text: Disable NTP completely
+    explanation: Incorrect. no correction.
+  - id: C
+    text: Use NoSync on all DCs
+    explanation: Incorrect. no sync at all.
+  - id: D
+    text: Increase skew tolerance to 1 day
+    explanation: Incorrect. insecure.
+  answer:
+  - A
+  explanation: The forest root PDC should never take its time from the host.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0019
+  difficulty: hard
+  type: config-task
+  question: Configure the forest root PDC DC01 to use two external NTP servers and reset other DCs and members to domain hierarchy; verify.
+  model_answer: |-
+    # On DC01 (forest root PDC emulator)
+    w32tm /config /manualpeerlist:"0.pool.ntp.org,0x8 1.pool.ntp.org,0x8" /syncfromflags:manual /reliable:yes /update
+    Restart-Service w32time
+    w32tm /resync /rediscover
+    w32tm /query /source
+    # On other DCs and members
+    w32tm /config /syncfromflags:domhier /update
+    Restart-Service w32time
+    w32tm /query /status
+  explanation: The root PDC is the reliable source; everything else follows the domain hierarchy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0020
+  difficulty: medium
+  type: single
+  question: Which flag after a peer name (for example time.windows.com,0x8) requests client mode?
+  choices:
+  - id: A
+    text: '0x1'
+    explanation: Incorrect. SpecialInterval.
+  - id: B
+    text: '0x2'
+    explanation: Incorrect. UseAsFallbackOnly.
+  - id: C
+    text: '0x4'
+    explanation: Incorrect. SymmetricActive.
+  - id: D
+    text: '0x8'
+    explanation: Correct. it sends requests as an NTP client.
+  answer:
+  - D
+  explanation: 0x9 combines client mode with SpecialInterval.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0021
+  difficulty: easy
+  type: single
+  question: Which Kerberos error name indicates excessive clock difference?
+  choices:
+  - id: A
+    text: KRB_AP_ERR_MODIFIED
+    explanation: Incorrect. ticket could not be decrypted, often an SPN issue.
+  - id: B
+    text: KDC_ERR_S_PRINCIPAL_UNKNOWN
+    explanation: Incorrect. SPN not found.
+  - id: C
+    text: KRB_AP_ERR_SKEW
+    explanation: Correct. clock skew too great.
+  - id: D
+    text: KDC_ERR_PREAUTH_FAILED
+    explanation: Incorrect. wrong password.
+  answer:
+  - C
+  explanation: Result code 0x25 in event 4771 indicates clock skew.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original
+- id: az-802-7.2.d-q0022
+  difficulty: medium
+  type: single
+  question: Which stratum value would you expect on a member server synchronized through a DC whose source is the root PDC syncing from a stratum 2 NTP server?
+  choices:
+  - id: A
+    text: '2'
+    explanation: Incorrect. the external server's stratum.
+  - id: B
+    text: '5'
+    explanation: Correct. root PDC stratum 3, child DC 4, member 5.
+  - id: C
+    text: '1'
+    explanation: Incorrect. a reference clock.
+  - id: D
+    text: '3'
+    explanation: Incorrect. the root PDC's stratum.
+  answer:
+  - B
+  explanation: Each hop adds one to the stratum shown by w32tm /query /status.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
+  - https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+  source: original

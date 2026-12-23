@@ -1,0 +1,559 @@
+certification: az-802
+topic: 7.2.c
+questions:
+- id: az-802-7.2.c-q0001
+  difficulty: easy
+  type: single
+  question: Which cmdlet creates a readable WindowsUpdate.log on Windows Server 2016 and later?
+  choices:
+  - id: A
+    text: Get-WinEvent -LogName WindowsUpdate.log -MaxEvents 100
+    explanation: Incorrect. not a valid log name.
+  - id: B
+    text: wevtutil epl WindowsUpdate C:\wu.log /ow:true
+    explanation: Incorrect. no such channel name.
+  - id: C
+    text: Get-HotFix -Log
+    explanation: Incorrect. Get-HotFix has no -Log switch.
+  - id: D
+    text: Get-WindowsUpdateLog
+    explanation: Correct. it merges ETW traces into a log file on the desktop.
+  answer:
+  - D
+  explanation: The Windows Update client also logs to Microsoft-Windows-WindowsUpdateClient/Operational.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0002
+  difficulty: easy
+  type: single
+  question: Which command repairs the component store using Windows Update as the source?
+  choices:
+  - id: A
+    text: wuauclt /resetauthorization /detectnow on the server
+    explanation: Incorrect. an obsolete client command.
+  - id: B
+    text: DISM /Online /Cleanup-Image /RestoreHealth
+    explanation: Correct. it repairs component store corruption.
+  - id: C
+    text: sfc /verifyonly
+    explanation: Incorrect. it only checks files.
+  - id: D
+    text: chkdsk /r
+    explanation: Incorrect. it checks the disk.
+  answer:
+  - B
+  explanation: Run sfc /scannow afterwards to repair system files.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0003
+  difficulty: easy
+  type: single
+  question: Which TCP ports does WSUS use by default on Windows Server 2012 and later?
+  choices:
+  - id: A
+    text: 3389 and 5985
+    explanation: Incorrect. RDP and WinRM.
+  - id: B
+    text: 445 and 139
+    explanation: Incorrect. SMB and NetBIOS.
+  - id: C
+    text: 8530 and 8531
+    explanation: Correct. the default WSUS ports.
+  - id: D
+    text: 80 and 443
+    explanation: Incorrect. used by older WSUS or a custom site.
+  answer:
+  - C
+  explanation: Clients use the WUServer policy value to find the server.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0004
+  difficulty: easy
+  type: single
+  question: Which log contains detailed servicing stack activity for updates and features?
+  choices:
+  - id: A
+    text: C:\Windows\Logs\CBS\CBS.log
+    explanation: Correct. Component-Based Servicing logs here.
+  - id: B
+    text: C:\Windows\Debug\netlogon.log
+    explanation: Incorrect. Netlogon debug log.
+  - id: C
+    text: C:\Windows\System32\LogFiles\Firewall\pfirewall.log
+    explanation: Incorrect. firewall log.
+  - id: D
+    text: C:\PerfLogs\Admin\WU.blg
+    explanation: Incorrect. performance log path.
+  answer:
+  - A
+  explanation: DISM logs are in C:\Windows\Logs\DISM\dism.log.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0005
+  difficulty: easy
+  type: single
+  question: Which error code typically means that source files for a feature or repair could not be found?
+  choices:
+  - id: A
+    text: '0x80244022'
+    explanation: Incorrect. WSUS returned HTTP 503.
+  - id: B
+    text: '0x800F081F'
+    explanation: Correct. source files missing.
+  - id: C
+    text: '0x80070005'
+    explanation: Incorrect. access denied.
+  - id: D
+    text: '0x80072EE2'
+    explanation: Incorrect. a connection timeout.
+  answer:
+  - B
+  explanation: Provide a source with DISM /Source and /LimitAccess.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0006
+  difficulty: easy
+  type: single
+  question: Which proxy configuration does the Windows Update service use for its connections?
+  choices:
+  - id: A
+    text: The WinHTTP proxy
+    explanation: Correct. check with netsh winhttp show proxy.
+  - id: B
+    text: The proxy in Microsoft Edge settings
+    explanation: Incorrect. per-user browser setting.
+  - id: C
+    text: The Internet Explorer per-user proxy only
+    explanation: Incorrect. services do not use per-user settings.
+  - id: D
+    text: No proxy can be used
+    explanation: Incorrect. it supports WinHTTP proxies.
+  answer:
+  - A
+  explanation: Set it with netsh winhttp set proxy or import from IE.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0007
+  difficulty: medium
+  type: single
+  question: Which registry policy values point a client to a WSUS server?
+  choices:
+  - id: A
+    text: WSUSHost under HKLM\SYSTEM\CurrentControlSet\Services\wuauserv
+    explanation: Incorrect. not real.
+  - id: B
+    text: ServerURL under HKCU\Software\Microsoft\Windows
+    explanation: Incorrect. per-user and not real.
+  - id: C
+    text: UpdateServer and EnableWSUS under HKLM\SOFTWARE\Microsoft\Update
+    explanation: Incorrect. not real values.
+  - id: D
+    text: WUServer and UseWUServer
+    explanation: Correct. they define and enable WSUS.
+  answer:
+  - D
+  explanation: UseWUServer is under the AU subkey of the WindowsUpdate policy key.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0008
+  difficulty: medium
+  type: scenario
+  question: Several servers cloned from the same image appear and disappear as one computer in the WSUS console. What is the cause?
+  choices:
+  - id: A
+    text: Missing PTR records
+    explanation: Incorrect. not the cause.
+  - id: B
+    text: Duplicate IP addresses
+    explanation: Incorrect. WSUS identifies clients by ID.
+  - id: C
+    text: Duplicate SusClientId
+    explanation: Correct. cloned images kept the same WSUS client ID.
+  - id: D
+    text: Wrong time zone
+    explanation: Incorrect. not the cause.
+  answer:
+  - C
+  explanation: Delete SusClientId and SusClientIDValidation, restart wuauserv, then detect again.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0009
+  difficulty: medium
+  type: single
+  question: Which error indicates that the WSUS server returned HTTP 503, often because its IIS application pool stopped?
+  choices:
+  - id: A
+    text: '0x800F081F'
+    explanation: Incorrect. missing sources.
+  - id: B
+    text: '0x80244022'
+    explanation: Correct. service unavailable.
+  - id: C
+    text: '0x80070643'
+    explanation: Incorrect. an installation failure.
+  - id: D
+    text: '0x8024402C'
+    explanation: Incorrect. proxy or server name could not be resolved.
+  answer:
+  - B
+  explanation: Check the WsusPool application pool memory limit.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0010
+  difficulty: medium
+  type: powershell
+  question: Which DISM command repairs the image using a mounted install.wim without contacting Windows Update?
+  choices:
+  - id: A
+    text: DISM /Online /Add-Package /PackagePath:D:\sources\install.wim /IgnoreCheck /PreventPending /NoRestart
+    explanation: Incorrect. adds packages, not repair.
+  - id: B
+    text: sfc /scannow /offbootdir=D:\sources
+    explanation: Incorrect. sfc does not use install.wim this way.
+  - id: C
+    text: DISM /Online /Cleanup-Image /RestoreHealth /Source:wim:D:\sources\install.wim:2 /LimitAccess
+    explanation: Correct. uses only the given source.
+  - id: D
+    text: DISM /Online /Cleanup-Image /ScanHealth /Source:D:\sources
+    explanation: Incorrect. ScanHealth does not repair.
+  answer:
+  - C
+  explanation: The index must match the installed edition.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0011
+  difficulty: medium
+  type: single
+  question: Which event log channel records Windows Update client download and install results?
+  choices:
+  - id: A
+    text: WindowsUpdateClient/Operational
+    explanation: Correct. it records scan, download and install events.
+  - id: B
+    text: Microsoft-Windows-TaskScheduler/Operational
+    explanation: Incorrect. task events.
+  - id: C
+    text: Microsoft-Windows-GroupPolicy/Operational
+    explanation: Incorrect. GPO events.
+  - id: D
+    text: Windows Logs > Security
+    explanation: Incorrect. audit events.
+  answer:
+  - A
+  explanation: Event 19 indicates successful installation; 20 indicates failure.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0012
+  difficulty: medium
+  type: multiple
+  question: Which services are commonly reset when the Windows Update data store is corrupted? (Choose two.)
+  choices:
+  - id: A
+    text: wuauserv (Windows Update)
+    explanation: Correct. stop it before renaming SoftwareDistribution.
+  - id: B
+    text: DNS Client
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: Spooler
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: BITS (Background Intelligent Transfer Service)
+    explanation: Correct. stop it with wuauserv.
+  - id: E
+    text: Netlogon
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  - D
+  explanation: cryptsvc is often included, and catroot2 is renamed too.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0013
+  difficulty: medium
+  type: single
+  question: Which Azure service assesses and installs updates for Azure VMs and Arc-enabled servers centrally?
+  choices:
+  - id: A
+    text: Azure Site Recovery
+    explanation: Incorrect. replication.
+  - id: B
+    text: Azure Policy guest configuration assignments only
+    explanation: Incorrect. it audits settings.
+  - id: C
+    text: Azure Backup
+    explanation: Incorrect. backups.
+  - id: D
+    text: Azure Update Manager
+    explanation: Correct. it provides assessment, scheduling and history.
+  answer:
+  - D
+  explanation: It replaces Update Management based on Automation and MMA.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0014
+  difficulty: medium
+  type: single
+  question: A server reports 0x80072EE2 when checking for updates. What should you check?
+  choices:
+  - id: A
+    text: Credential Guard
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: The DSRM password
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: 'Disk space on C:'
+    explanation: Incorrect. not a timeout cause.
+  - id: D
+    text: Connectivity or proxy to the source
+    explanation: Correct. it is a timeout.
+  answer:
+  - D
+  explanation: Test with Test-NetConnection and netsh winhttp show proxy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: A cumulative update fails repeatedly with 0x800F0922 and CBS.log shows a problem with the system reserved partition or servicing stack. What is a reasonable first approach?
+  choices:
+  - id: A
+    text: Rebuild the domain
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Check the EFI partition space and servicing stack
+    explanation: Correct. common causes.
+  - id: C
+    text: Delete the CBS.log file
+    explanation: Incorrect. removes evidence.
+  - id: D
+    text: Disable Windows Defender Firewall permanently
+    explanation: Incorrect. unrelated.
+  answer:
+  - B
+  explanation: Then retry the update and review CBS.log again.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0016
+  difficulty: hard
+  type: scenario
+  question: Users browse fine through proxy.corp.example.com:8080, but the server cannot reach Microsoft Update, and only proxied traffic can leave the network. What should you do?
+  exhibit: |-
+    PS C:\> netsh winhttp show proxy
+    Current WinHTTP proxy settings:
+        Direct access (no proxy server).
+  choices:
+  - id: A
+    text: Reinstall Windows Update
+    explanation: Incorrect. not the cause.
+  - id: B
+    text: Configure the proxy in Edge for the administrator
+    explanation: Incorrect. per-user setting.
+  - id: C
+    text: Set the WinHTTP proxy for the system
+    explanation: Correct. services use WinHTTP.
+  - id: D
+    text: Open TCP 8530 outbound
+    explanation: Incorrect. WSUS port, not Microsoft Update.
+  answer:
+  - C
+  explanation: 'Example: netsh winhttp set proxy proxy.corp.example.com:8080 "<local>".'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0017
+  difficulty: hard
+  type: multiple
+  question: Which steps form the usual order for repairing a server whose updates fail due to corruption? (Choose two.)
+  choices:
+  - id: A
+    text: Run sfc first and skip DISM
+    explanation: Incorrect. sfc uses the component store, which may be corrupt.
+  - id: B
+    text: Delete C:\Windows\WinSxS
+    explanation: Incorrect. destroys the component store.
+  - id: C
+    text: Disable Windows Update service permanently
+    explanation: Incorrect. prevents updates.
+  - id: D
+    text: Run DISM /RestoreHealth first
+    explanation: Correct. it fixes the component store that sfc relies on.
+  - id: E
+    text: Then run sfc /scannow
+    explanation: Correct. it repairs protected system files.
+  answer:
+  - D
+  - E
+  explanation: Review CBS.log after each step to confirm the repair.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0018
+  difficulty: hard
+  type: single
+  question: WSUS clients report but never install approved updates. Deadlines are not set and the policy is Notify for download. What is the likely reason?
+  choices:
+  - id: A
+    text: The policy only notifies
+    explanation: Correct. it does not install automatically.
+  - id: B
+    text: WSUS cannot install updates on servers
+    explanation: Incorrect. it can.
+  - id: C
+    text: Port 8531 is open
+    explanation: Incorrect. that is fine.
+  - id: D
+    text: The SusClientId is unique
+    explanation: Incorrect. that is correct.
+  answer:
+  - A
+  explanation: Use auto download and schedule install, or deadlines.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0019
+  difficulty: hard
+  type: config-task
+  question: Write commands to reset the Windows Update components on SRV20 and force a new scan.
+  model_answer: |-
+    Stop-Service -Name wuauserv, bits, cryptsvc -Force
+    Rename-Item C:\Windows\SoftwareDistribution SoftwareDistribution.old
+    Rename-Item C:\Windows\System32\catroot2 catroot2.old
+    Start-Service -Name cryptsvc, bits, wuauserv
+    DISM /Online /Cleanup-Image /RestoreHealth
+    sfc /scannow
+    # trigger a scan (Server 2019+):
+    UsoClient StartScan
+  explanation: Stop services, rename the caches, repair the image, then trigger detection again.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0020
+  difficulty: medium
+  type: single
+  question: Which command shows the most recently installed updates on a server?
+  choices:
+  - id: A
+    text: DISM /Online /Get-Updates
+    explanation: Incorrect. not valid.
+  - id: B
+    text: wusa /list
+    explanation: Incorrect. not valid.
+  - id: C
+    text: Get-WindowsUpdateLog -Recent
+    explanation: Incorrect. not a valid parameter.
+  - id: D
+    text: Get-HotFix sorted by InstalledOn
+    explanation: Correct. it lists installed QFEs.
+  answer:
+  - D
+  explanation: DISM /Online /Get-Packages lists packages in the component store.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0021
+  difficulty: easy
+  type: single
+  question: Which folder holds downloaded Windows Update content and the data store?
+  choices:
+  - id: A
+    text: C:\Windows\WinSxS
+    explanation: Incorrect. the component store.
+  - id: B
+    text: C:\ProgramData\Microsoft\Windows\WER
+    explanation: Incorrect. error reports.
+  - id: C
+    text: C:\Windows\SoftwareDistribution
+    explanation: Correct. it holds downloads and the datastore.
+  - id: D
+    text: C:\Windows\Temp
+    explanation: Incorrect. temporary files.
+  answer:
+  - C
+  explanation: Renaming it with services stopped forces a clean data store.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original
+- id: az-802-7.2.c-q0022
+  difficulty: medium
+  type: single
+  question: How do you verify that a client received the WSUS server setting from Group Policy?
+  choices:
+  - id: A
+    text: Open Device Manager
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Check WUServer or gpresult
+    explanation: Correct. confirms the policy.
+  - id: C
+    text: Run sfc /scannow
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Ping the WSUS server only
+    explanation: Incorrect. proves reachability, not policy.
+  answer:
+  - B
+  explanation: Also test http://wsus01.corp.example.com:8530 with Test-NetConnection -Port 8530.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting
+  - https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/repair-a-windows-image
+  source: original

@@ -1,0 +1,558 @@
+certification: az-802
+topic: 7.3.b
+questions:
+- id: az-802-7.3.b-q0001
+  difficulty: easy
+  type: single
+  question: What is Directory Services Restore Mode (DSRM)?
+  choices:
+  - id: A
+    text: A mode that disables Kerberos for testing
+    explanation: Incorrect. not what DSRM is.
+  - id: B
+    text: A read-only replica mode for branch offices
+    explanation: Incorrect. that is an RODC.
+  - id: C
+    text: A cloud recovery service for Entra ID
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: A DC boot mode with AD DS offline
+    explanation: Correct. used to restore or repair the database.
+  answer:
+  - D
+  explanation: You sign in with the local DSRM administrator account.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0002
+  difficulty: easy
+  type: single
+  question: Which command makes a DC boot into DSRM on the next restart?
+  choices:
+  - id: A
+    text: shutdown /r /o
+    explanation: Incorrect. advanced startup options.
+  - id: B
+    text: bcdedit /set safeboot dsrepair
+    explanation: Correct. sets DSRM boot.
+  - id: C
+    text: bcdedit /set safeboot minimal
+    explanation: Incorrect. normal Safe Mode.
+  - id: D
+    text: bcdedit /deletevalue safeboot
+    explanation: Incorrect. returns to normal boot.
+  answer:
+  - B
+  explanation: Remove the setting afterwards with bcdedit /deletevalue safeboot.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0003
+  difficulty: easy
+  type: single
+  question: Which account is used to sign in to a DC in DSRM?
+  choices:
+  - id: A
+    text: CORP\Administrator with its domain password
+    explanation: Incorrect. AD is offline.
+  - id: B
+    text: Any Domain Admins member
+    explanation: Incorrect. AD is offline.
+  - id: C
+    text: The DSRM Administrator
+    explanation: Correct. with the DSRM password.
+  - id: D
+    text: The krbtgt account
+    explanation: Incorrect. not an interactive account.
+  answer:
+  - C
+  explanation: Keep the DSRM password in a secure vault.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0004
+  difficulty: easy
+  type: single
+  question: Which tool resets the DSRM password on a running DC?
+  choices:
+  - id: A
+    text: ntdsutil "set dsrm password"
+    explanation: Correct. it prompts for the new password.
+  - id: B
+    text: dsmgmt reset
+    explanation: Incorrect. not the command.
+  - id: C
+    text: Set-ADAccountPassword krbtgt
+    explanation: Incorrect. wrong account.
+  - id: D
+    text: net user Administrator * /domain
+    explanation: Incorrect. changes the domain account.
+  answer:
+  - A
+  explanation: It can also sync the DSRM password from a domain account.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0005
+  difficulty: easy
+  type: single
+  question: What is the difference between non-authoritative and authoritative restore?
+  choices:
+  - id: A
+    text: Authoritative restored data wins replication
+    explanation: Correct. non-authoritative receives newer changes.
+  - id: B
+    text: Non-authoritative overwrites all other DCs
+    explanation: Incorrect. the opposite.
+  - id: C
+    text: Authoritative needs no DSRM
+    explanation: Incorrect. it needs DSRM.
+  - id: D
+    text: They are the same
+    explanation: Incorrect. they differ.
+  answer:
+  - A
+  explanation: Non-authoritative restore is used to rebuild a single failed DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0006
+  difficulty: easy
+  type: single
+  question: Which backup type contains the AD database for recovery?
+  choices:
+  - id: A
+    text: A file copy of C:\Windows\NTDS taken while AD DS runs
+    explanation: Incorrect. files are locked and inconsistent.
+  - id: B
+    text: System state
+    explanation: Correct. includes NTDS, SYSVOL and registry.
+  - id: C
+    text: File backup of C:\Users
+    explanation: Incorrect. user files.
+  - id: D
+    text: A copy of the DNS zone file
+    explanation: Incorrect. DNS only.
+  answer:
+  - B
+  explanation: Use wbadmin start systemstatebackup -backupTarget:E:.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0007
+  difficulty: medium
+  type: powershell
+  question: In DSRM, which command restores system state from a backup?
+  choices:
+  - id: A
+    text: ntdsutil restore database
+    explanation: Incorrect. not valid syntax.
+  - id: B
+    text: Restore-ADObject -Backup
+    explanation: Incorrect. not a feature.
+  - id: C
+    text: wbadmin start systemstaterecovery
+    explanation: Correct. restores AD from the backup.
+  - id: D
+    text: wbadmin start recovery -itemtype:file
+    explanation: Incorrect. file recovery.
+  answer:
+  - C
+  explanation: Get the version ID with wbadmin get versions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0008
+  difficulty: medium
+  type: single
+  question: After a non-authoritative restore, what must be done to make deleted objects come back?
+  choices:
+  - id: A
+    text: Run dcdiag /fix
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Nothing, deleted objects return automatically
+    explanation: Incorrect. other DCs replicate the deletion.
+  - id: C
+    text: Restart the KDC service
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Mark them authoritative first
+    explanation: Correct. marks objects to replicate out.
+  answer:
+  - D
+  explanation: Authoritative restore increases version numbers by 100,000 by default.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0009
+  difficulty: medium
+  type: single
+  question: Which ntdsutil command marks an OU and its contents as authoritative?
+  choices:
+  - id: A
+    text: restore subtree "OU=Sales,DC=corp,DC=example,DC=com"
+    explanation: Correct. marks the subtree.
+  - id: B
+    text: restore object "OU=Sales,DC=corp,DC=example,DC=com"
+    explanation: Incorrect. only the OU object itself.
+  - id: C
+    text: restore database
+    explanation: Incorrect. marks everything; too broad.
+  - id: D
+    text: files restore
+    explanation: Incorrect. not valid.
+  answer:
+  - A
+  explanation: Run it in the authoritative restore context of ntdsutil.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0010
+  difficulty: medium
+  type: single
+  question: By how much does authoritative restore raise the version numbers of restored attributes by default?
+  choices:
+  - id: A
+    text: '10'
+    explanation: Incorrect. too small.
+  - id: B
+    text: 1,000,000
+    explanation: Incorrect. not the default.
+  - id: C
+    text: 1,000
+    explanation: Incorrect. not the default.
+  - id: D
+    text: 100,000
+    explanation: Correct. the default increase per restored attribute.
+  answer:
+  - D
+  explanation: Higher version numbers make restored values win replication.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0011
+  difficulty: medium
+  type: scenario
+  question: A GPO-related OU was deleted on DC01 and replicated. You restore DC01 from last night's backup non-authoritatively and restart normally. What happens?
+  choices:
+  - id: A
+    text: All DCs restore from backup
+    explanation: Incorrect. not how it works.
+  - id: B
+    text: DC01 is demoted
+    explanation: Incorrect. not the result.
+  - id: C
+    text: Replication deletes it again
+    explanation: Correct. other DCs have the newer deletion.
+  - id: D
+    text: The OU replicates to all DCs
+    explanation: Incorrect. it is not authoritative.
+  answer:
+  - C
+  explanation: Use authoritative restore for the deleted objects.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0012
+  difficulty: medium
+  type: multiple
+  question: Which files does authoritative restore create in the current directory to help restore back-links? (Choose two.)
+  choices:
+  - id: A
+    text: A .reg file of the KDC keys
+    explanation: Incorrect. not created.
+  - id: B
+    text: An .ldf file for back-links
+    explanation: Correct. import with ldifde.
+  - id: C
+    text: A .bak copy of ntds.dit
+    explanation: Incorrect. not created.
+  - id: D
+    text: A .xml GPO backup
+    explanation: Incorrect. not created.
+  - id: E
+    text: A .txt file listing restored objects
+    explanation: Correct. for reference.
+  answer:
+  - B
+  - E
+  explanation: Run ldifde -i -f <file>.ldf after replication to restore links.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0013
+  difficulty: medium
+  type: single
+  question: Which tool checks the integrity of the AD database while in DSRM?
+  choices:
+  - id: A
+    text: 'chkdsk /f C:'
+    explanation: Incorrect. file system.
+  - id: B
+    text: ntdsutil "files" "integrity"
+    explanation: Correct. verifies the database.
+  - id: C
+    text: sfc /scannow
+    explanation: Incorrect. system files.
+  - id: D
+    text: dcdiag /test:kccevent
+    explanation: Incorrect. event test.
+  answer:
+  - B
+  explanation: Run semantic database analysis afterwards if needed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0014
+  difficulty: medium
+  type: single
+  question: Since Windows Server 2008, how can you stop AD DS to perform offline maintenance without restarting into DSRM?
+  choices:
+  - id: A
+    text: Remove the GC role
+    explanation: Incorrect. not offline.
+  - id: B
+    text: Disable DNS
+    explanation: Incorrect. not AD DS.
+  - id: C
+    text: Stop the NTDS service
+    explanation: Correct. AD goes offline while the server runs.
+  - id: D
+    text: Disconnect the network
+    explanation: Incorrect. AD is still running.
+  answer:
+  - C
+  explanation: Restartable AD DS allows offline tasks such as database defragmentation without a reboot.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: A DC fails to start AD DS with event 1168 and database errors. What is the best approach?
+  choices:
+  - id: A
+    text: Use DSRM to check or restore it
+    explanation: Correct. repair the database offline.
+  - id: B
+    text: Seize all FSMO roles
+    explanation: Incorrect. not the first step.
+  - id: C
+    text: Delete ntds.dit and restart
+    explanation: Incorrect. destroys the DC.
+  - id: D
+    text: Raise the domain functional level
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: If other DCs exist, demoting and re-promoting can be simpler.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0016
+  difficulty: hard
+  type: scenario
+  question: A whole OU was deleted 3 days ago and the Recycle Bin is not enabled. Backups are taken nightly. What recovery method restores the objects with attributes and memberships?
+  choices:
+  - id: A
+    text: Re-create the users
+    explanation: Incorrect. new SIDs.
+  - id: B
+    text: Authoritative subtree restore
+    explanation: Correct. marks objects to replicate.
+  - id: C
+    text: Reanimate tombstones manually
+    explanation: Incorrect. loses attributes.
+  - id: D
+    text: Restore-ADObject
+    explanation: Incorrect. without Recycle Bin, only tombstones.
+  answer:
+  - B
+  explanation: Then import the generated .ldf to restore group links.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0017
+  difficulty: hard
+  type: multiple
+  question: Which steps are part of an authoritative restore of a deleted OU? (Choose three.)
+  choices:
+  - id: A
+    text: Boot DSRM and restore system state
+    explanation: Correct. the base restore.
+  - id: B
+    text: Mark the OU subtree authoritative with ntdsutil
+    explanation: Correct. ensures it replicates.
+  - id: C
+    text: Seize the schema master
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Disable all other DCs permanently
+    explanation: Incorrect. not required.
+  - id: E
+    text: Reboot normally and import the .ldf for back-links
+    explanation: Correct. restores memberships.
+  answer:
+  - A
+  - B
+  - E
+  explanation: Verify replication with repadmin afterwards.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0018
+  difficulty: hard
+  type: single
+  question: A backup is older than the tombstone lifetime. What is the risk of restoring a DC from it?
+  choices:
+  - id: A
+    text: The SID of the domain changes
+    explanation: Incorrect. not the risk.
+  - id: B
+    text: Kerberos stops working
+    explanation: Incorrect. not the risk.
+  - id: C
+    text: DNS stops working
+    explanation: Incorrect. not the risk.
+  - id: D
+    text: Lingering objects
+    explanation: Correct. deleted objects can return.
+  answer:
+  - D
+  explanation: Never restore a DC from a backup older than the tombstone lifetime.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0019
+  difficulty: hard
+  type: config-task
+  question: List commands to perform an authoritative restore of the OU "Sales" on DC01 from the latest system state backup.
+  model_answer: |-
+    bcdedit /set safeboot dsrepair
+    Restart-Computer
+    # sign in as the DSRM Administrator
+    wbadmin get versions
+    wbadmin start systemstaterecovery -version:<version-id> -quiet
+    ntdsutil "activate instance ntds" "authoritative restore" "restore subtree OU=Sales,DC=corp,DC=example,DC=com" quit quit
+    bcdedit /deletevalue safeboot
+    Restart-Computer
+    # after replication, restore back-links:
+    ldifde -i -f <generated-file>.ldf
+  explanation: DSRM, restore, mark authoritative, reboot normally, then fix links.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0020
+  difficulty: medium
+  type: single
+  question: How do you leave DSRM and return to normal boot after setting it with bcdedit?
+  choices:
+  - id: A
+    text: bcdedit /deletevalue safeboot
+    explanation: Correct. then restart.
+  - id: B
+    text: msconfig /normal
+    explanation: Incorrect. not a valid switch.
+  - id: C
+    text: bcdedit /set safeboot network
+    explanation: Incorrect. Safe Mode with networking.
+  - id: D
+    text: shutdown /a
+    explanation: Incorrect. aborts a shutdown.
+  answer:
+  - A
+  explanation: Forgetting this keeps the DC rebooting into DSRM.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0021
+  difficulty: easy
+  type: single
+  question: Which password does a DC prompt for when you promote it, to protect DSRM?
+  choices:
+  - id: A
+    text: The machine account password
+    explanation: Incorrect. managed automatically.
+  - id: B
+    text: The krbtgt password
+    explanation: Incorrect. managed by AD.
+  - id: C
+    text: The domain Administrator password
+    explanation: Incorrect. not used in DSRM.
+  - id: D
+    text: The DSRM password
+    explanation: Correct. used to sign in to DSRM.
+  answer:
+  - D
+  explanation: Change it with ntdsutil set dsrm password if it is lost.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original
+- id: az-802-7.3.b-q0022
+  difficulty: medium
+  type: single
+  question: Which ntdsutil option sets the DSRM password from a domain account's password?
+  choices:
+  - id: A
+    text: semantic database analysis
+    explanation: Incorrect. checks the database.
+  - id: B
+    text: sync from domain account
+    explanation: Correct. syncs from a domain user.
+  - id: C
+    text: metadata cleanup
+    explanation: Incorrect. removes DC metadata.
+  - id: D
+    text: reset password on server null
+    explanation: Incorrect. prompts for a new password interactively.
+  answer:
+  - B
+  explanation: A dedicated, disabled domain user is often used as the source.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-perform-initial-recovery
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/use-ntdsutil-manage-ad-files
+  source: original

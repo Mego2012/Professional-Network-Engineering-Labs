@@ -1,0 +1,564 @@
+certification: az-802
+topic: 7.3.f
+questions:
+- id: az-802-7.3.f-q0001
+  difficulty: easy
+  type: single
+  question: Which Security event on a DC records a Kerberos TGT request?
+  choices:
+  - id: A
+    text: '4771'
+    explanation: Incorrect. Kerberos pre-authentication failed.
+  - id: B
+    text: '4768'
+    explanation: Correct. a Kerberos authentication ticket (TGT) was requested.
+  - id: C
+    text: '4776'
+    explanation: Incorrect. NTLM credential validation.
+  - id: D
+    text: '4769'
+    explanation: Incorrect. a service ticket was requested.
+  answer:
+  - B
+  explanation: Check the Result Code field for failures.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0002
+  difficulty: easy
+  type: single
+  question: Which event records a Kerberos service ticket request?
+  choices:
+  - id: A
+    text: '4768'
+    explanation: Incorrect. TGT request.
+  - id: B
+    text: '4624'
+    explanation: Incorrect. successful logon on the target.
+  - id: C
+    text: '4769'
+    explanation: Correct. TGS request.
+  - id: D
+    text: '4740'
+    explanation: Incorrect. account lockout.
+  answer:
+  - C
+  explanation: Failures here often relate to SPNs or encryption types.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0003
+  difficulty: easy
+  type: single
+  question: Which event ID shows NTLM credential validation on a DC?
+  choices:
+  - id: A
+    text: '4771'
+    explanation: Incorrect. Kerberos pre-auth failure.
+  - id: B
+    text: '4768'
+    explanation: Incorrect. Kerberos TGT.
+  - id: C
+    text: '4672'
+    explanation: Incorrect. special privileges assigned.
+  - id: D
+    text: '4776'
+    explanation: Correct. the DC validated credentials with NTLM.
+  answer:
+  - D
+  explanation: Many 4776 events can reveal applications that still use NTLM.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0004
+  difficulty: easy
+  type: single
+  question: Which command lists the Kerberos tickets cached for the current logon session?
+  choices:
+  - id: A
+    text: klist
+    explanation: Correct. shows TGT and service tickets.
+  - id: B
+    text: whoami /groups
+    explanation: Incorrect. shows groups.
+  - id: C
+    text: setspn -L
+    explanation: Incorrect. lists SPNs of an account.
+  - id: D
+    text: nltest /sc_query
+    explanation: Incorrect. secure channel.
+  answer:
+  - A
+  explanation: klist purge deletes the cached tickets for the session.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0005
+  difficulty: easy
+  type: single
+  question: What does Kerberos failure code 0x18 in event 4771 mean?
+  choices:
+  - id: A
+    text: Server not found in Kerberos database
+    explanation: Incorrect. that is 0x7.
+  - id: B
+    text: Clock skew too great
+    explanation: Incorrect. that is 0x25.
+  - id: C
+    text: Account disabled, expired or locked
+    explanation: Incorrect. that is 0x12.
+  - id: D
+    text: Wrong password
+    explanation: Correct. KDC_ERR_PREAUTH_FAILED.
+  answer:
+  - D
+  explanation: Repeated 0x18 failures can lead to account lockout.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0006
+  difficulty: easy
+  type: single
+  question: Which command lists the SPNs registered on the service account svc-sql?
+  choices:
+  - id: A
+    text: Get-ADUser svc-sql -SPN
+    explanation: Incorrect. not valid parameter.
+  - id: B
+    text: nltest /spn:svc-sql
+    explanation: Incorrect. not valid.
+  - id: C
+    text: setspn -L corp\svc-sql
+    explanation: Correct. lists SPNs of the account.
+  - id: D
+    text: klist -spn svc-sql -li 0x3e7
+    explanation: Incorrect. not valid.
+  answer:
+  - C
+  explanation: Get-ADUser svc-sql -Properties servicePrincipalName also works.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0007
+  difficulty: medium
+  type: single
+  question: Which result code in 4768/4771 means the account is disabled, expired or locked out?
+  choices:
+  - id: A
+    text: '0x18'
+    explanation: Incorrect. wrong password.
+  - id: B
+    text: '0x12'
+    explanation: Correct. KDC_ERR_CLIENT_REVOKED.
+  - id: C
+    text: '0x25'
+    explanation: Incorrect. clock skew.
+  - id: D
+    text: '0x6'
+    explanation: Incorrect. client not found.
+  answer:
+  - B
+  explanation: Check the account status with Get-ADUser.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0008
+  difficulty: medium
+  type: single
+  question: Event 4769 shows failure code 0x7 for HTTP/web01.corp.example.com. What is the likely cause?
+  choices:
+  - id: A
+    text: The SPN isn't registered
+    explanation: Correct. KDC_ERR_S_PRINCIPAL_UNKNOWN.
+  - id: B
+    text: The account is locked
+    explanation: Incorrect. that is 0x12.
+  - id: C
+    text: The clock is skewed
+    explanation: Incorrect. that is 0x25.
+  - id: D
+    text: The user's password is wrong
+    explanation: Incorrect. that is 0x18.
+  answer:
+  - A
+  explanation: Register it with setspn -S on the service account.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0009
+  difficulty: medium
+  type: powershell
+  question: Which command finds duplicate SPNs in the forest?
+  choices:
+  - id: A
+    text: klist dup
+    explanation: Incorrect. not valid.
+  - id: B
+    text: setspn -L *
+    explanation: Incorrect. lists one account.
+  - id: C
+    text: setspn -X -F
+    explanation: Correct. reports duplicates forest-wide.
+  - id: D
+    text: setspn -D
+    explanation: Incorrect. deletes an SPN.
+  answer:
+  - C
+  explanation: Duplicate SPNs cause KRB_AP_ERR_MODIFIED or fallback to NTLM.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0010
+  difficulty: medium
+  type: single
+  question: Why does accessing \\10.0.5.21\share use NTLM instead of Kerberos by default?
+  choices:
+  - id: A
+    text: Kerberos is disabled on file servers
+    explanation: Incorrect. it is not.
+  - id: B
+    text: No SPN exists for the IP
+    explanation: Correct. Kerberos needs a name with an SPN.
+  - id: C
+    text: SMB 3 does not support Kerberos
+    explanation: Incorrect. it does.
+  - id: D
+    text: IP access always uses certificates
+    explanation: Incorrect. not true.
+  answer:
+  - B
+  explanation: Use DNS names so that Kerberos can be used for access.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0011
+  difficulty: medium
+  type: scenario
+  question: The client was recently restored from an old image. What is the cause?
+  exhibit: |-
+    PS C:\> klist
+    Current LogonId is 0:0x3e7a1
+    Cached Tickets: (0)
+    PS C:\> klist get HTTP/web01.corp.example.com
+    Error calling API LsaCallAuthenticationPackage (GetTicket substatus): 0x6fb
+    klist failed with 0xc000018b/-1073741429: The SAM database on the Windows Server does not have a computer account for this workstation trust relationship.
+  choices:
+  - id: A
+    text: The user's password expired
+    explanation: Incorrect. not this error.
+  - id: B
+    text: The web server's SPN is duplicated
+    explanation: Incorrect. a different error.
+  - id: C
+    text: The KDC service is stopped on all DCs
+    explanation: Incorrect. other clients work.
+  - id: D
+    text: A broken client trust
+    explanation: Correct. its machine password no longer matches.
+  answer:
+  - D
+  explanation: Repair the secure channel with Test-ComputerSecureChannel -Repair.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0012
+  difficulty: medium
+  type: single
+  question: Which command requests a service ticket for a specific SPN to test Kerberos?
+  choices:
+  - id: A
+    text: klist get HTTP/web01.corp.example.com
+    explanation: Correct. requests the ticket.
+  - id: B
+    text: klist purge HTTP/web01
+    explanation: Incorrect. deletes tickets.
+  - id: C
+    text: setspn -Q HTTP/web01.corp.example.com -F
+    explanation: Incorrect. finds the SPN owner.
+  - id: D
+    text: nltest /dsgetdc
+    explanation: Incorrect. locates a DC.
+  answer:
+  - A
+  explanation: A successful request shows the ticket in klist.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0013
+  difficulty: medium
+  type: multiple
+  question: Which conditions can cause Kerberos failures? (Choose three.)
+  choices:
+  - id: A
+    text: Unsupported encryption types between client and service
+    explanation: Correct. negotiation fails.
+  - id: B
+    text: Clock skew over 5 minutes
+    explanation: Correct. KRB_AP_ERR_SKEW.
+  - id: C
+    text: Missing or duplicate SPNs
+    explanation: Correct. the KDC cannot issue the right ticket.
+  - id: D
+    text: Having more than one DC
+    explanation: Incorrect. normal.
+  - id: E
+    text: Using a DNS name instead of an IP address
+    explanation: Incorrect. that enables Kerberos.
+  answer:
+  - A
+  - B
+  - C
+  explanation: Check time, SPNs and msDS-SupportedEncryptionTypes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0014
+  difficulty: medium
+  type: single
+  question: Which event indicates an account lockout and identifies the caller computer?
+  choices:
+  - id: A
+    text: '4624'
+    explanation: Incorrect. logon success.
+  - id: B
+    text: '4634'
+    explanation: Incorrect. logoff.
+  - id: C
+    text: 4740 on the PDC emulator
+    explanation: Correct. lockout event with Caller Computer Name.
+  - id: D
+    text: 5136 on the DC that processed the change
+    explanation: Incorrect. directory change.
+  answer:
+  - C
+  explanation: Use it to find the source of bad passwords.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: After adding a user to many groups, the user can't access IIS sites with Kerberos; event shows HTTP 400 "header too long". What is the cause?
+  choices:
+  - id: A
+    text: Clock skew
+    explanation: Incorrect. not this symptom.
+  - id: B
+    text: An oversized Kerberos token
+    explanation: Correct. too many group SIDs.
+  - id: C
+    text: A wrong password
+    explanation: Incorrect. the user signs in.
+  - id: D
+    text: A duplicate SPN
+    explanation: Incorrect. not this symptom.
+  answer:
+  - B
+  explanation: Reduce group nesting or adjust MaxFieldLength/MaxRequestBytes on IIS.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0016
+  difficulty: hard
+  type: scenario
+  question: A service account for SQL was changed from LocalSystem to corp\svc-sql. Clients now get "Cannot generate SSPI context". What should you check?
+  choices:
+  - id: A
+    text: The MSSQLSvc SPN
+    explanation: Correct. the SPN must be on the running account.
+  - id: B
+    text: The SQL port only
+    explanation: Incorrect. the port works.
+  - id: C
+    text: The user password expiry
+    explanation: Incorrect. not this error.
+  - id: D
+    text: The client DNS cache only
+    explanation: Incorrect. not this error.
+  answer:
+  - A
+  explanation: Remove the SPN from the computer account and register it on svc-sql.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about Protected Users members are true? (Choose two.)
+  choices:
+  - id: A
+    text: They can use RC4 for Kerberos
+    explanation: Incorrect. AES only.
+  - id: B
+    text: They can be delegated freely
+    explanation: Incorrect. delegation is blocked.
+  - id: C
+    text: Their credentials are cached for offline logon
+    explanation: Incorrect. not cached.
+  - id: D
+    text: They cannot use NTLM
+    explanation: Correct. NTLM is blocked.
+  - id: E
+    text: Their TGT lasts 4 hours
+    explanation: Correct. shortened lifetime.
+  answer:
+  - D
+  - E
+  explanation: Test service accounts carefully before adding them.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0018
+  difficulty: hard
+  type: single
+  question: A user's 4771 events show result 0x25 from one workstation only. What should you fix?
+  choices:
+  - id: A
+    text: The user's password
+    explanation: Incorrect. not this code.
+  - id: B
+    text: The DC's SPN
+    explanation: Incorrect. not this code.
+  - id: C
+    text: The user's group memberships
+    explanation: Incorrect. not this code.
+  - id: D
+    text: That workstation's clock
+    explanation: Correct. clock skew is too great.
+  answer:
+  - D
+  explanation: Check w32tm /query /source on the workstation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0019
+  difficulty: hard
+  type: config-task
+  question: Write commands to troubleshoot Kerberos for a user accessing http://web01.corp.example.com that falls back to NTLM.
+  model_answer: |-
+    klist purge
+    klist get HTTP/web01.corp.example.com
+    setspn -Q HTTP/web01.corp.example.com
+    setspn -X -F
+    w32tm /query /status
+    # on a DC: review 4769 failures for the SPN
+    Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4769} -MaxEvents 50 |
+      Where-Object { $_.Message -match 'web01' }
+  explanation: Clear tickets, request the SPN, check SPN ownership and duplicates, time, then DC events.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0020
+  difficulty: medium
+  type: single
+  question: Which tool removes cached Kerberos tickets so new group membership is used without logging off?
+  choices:
+  - id: A
+    text: ipconfig /flushdns
+    explanation: Incorrect. DNS.
+  - id: B
+    text: gpupdate /force
+    explanation: Incorrect. refreshes policy, not tickets.
+  - id: C
+    text: klist purge
+    explanation: Correct. it clears tickets for the session.
+  - id: D
+    text: net stop kdc on the DC that issued the ticket
+    explanation: Incorrect. stops the KDC on a DC.
+  answer:
+  - C
+  explanation: Some processes still need a new logon token to see new groups.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0021
+  difficulty: easy
+  type: single
+  question: Which default protocol is used for domain authentication in Active Directory?
+  choices:
+  - id: A
+    text: Kerberos
+    explanation: Correct. NTLM is a fallback.
+  - id: B
+    text: LDAP simple bind
+    explanation: Incorrect. not the default.
+  - id: C
+    text: NTLMv1
+    explanation: Incorrect. legacy.
+  - id: D
+    text: RADIUS
+    explanation: Incorrect. used for network access.
+  answer:
+  - A
+  explanation: Kerberos uses tickets issued by the KDC on DCs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original
+- id: az-802-7.3.f-q0022
+  difficulty: medium
+  type: single
+  question: Users authenticate with Kerberos to \\fs01.corp.example.com\data but fall back to NTLM on \\files.corp.example.com\data, a CNAME for the same server. Event 4769 shows 0x7. What fixes Kerberos
+    for the alias?
+  choices:
+  - id: A
+    text: Reset FS01's computer account password with netdom resetpwd
+    explanation: Incorrect. the trust is not the problem.
+  - id: B
+    text: Register cifs/files.corp.example.com on FS01's computer account
+    explanation: Correct. the alias needs its own SPN.
+  - id: C
+    text: Increase the Kerberos maximum token size on all clients
+    explanation: Incorrect. not related to 0x7.
+  - id: D
+    text: Add files.corp.example.com to the hosts file on every client
+    explanation: Incorrect. name resolution already works.
+  answer:
+  - B
+  explanation: Use setspn -S, or netdom computername /add for alternate names.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-troubleshooting-guidance
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4771
+  source: original

@@ -1,0 +1,569 @@
+certification: az-802
+topic: 7.1.e
+questions:
+- id: az-802-7.1.e-q0001
+  difficulty: easy
+  type: multiple
+  question: Which logs are classic Windows Logs in Event Viewer? (Choose three.)
+  choices:
+  - id: A
+    text: Microsoft-Windows-NTLM/Operational
+    explanation: Incorrect. it is under Applications and Services Logs.
+  - id: B
+    text: Directory Service
+    explanation: Incorrect. it is an application-specific log on DCs.
+  - id: C
+    text: Application
+    explanation: Correct. a classic Windows log.
+  - id: D
+    text: System
+    explanation: Correct. a classic Windows log.
+  - id: E
+    text: Security
+    explanation: Correct. a classic Windows log.
+  answer:
+  - C
+  - D
+  - E
+  explanation: Setup and Forwarded Events are the other Windows Logs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0002
+  difficulty: easy
+  type: single
+  question: What is the default retention behavior when a classic event log reaches its maximum size?
+  choices:
+  - id: A
+    text: Do not overwrite events and stop logging
+    explanation: Incorrect. optional setting that can lose new events.
+  - id: B
+    text: Archive the log when full and start a new file automatically
+    explanation: Incorrect. optional setting.
+  - id: C
+    text: Shut down the server immediately
+    explanation: Incorrect. only for Security with a specific audit option.
+  - id: D
+    text: Overwrite events as needed (oldest first)
+    explanation: Correct. this is the default.
+  answer:
+  - D
+  explanation: Change retention in log properties, with Group Policy or with wevtutil sl.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0003
+  difficulty: easy
+  type: single
+  question: Which event ID indicates that the Security log was cleared?
+  choices:
+  - id: A
+    text: '4719'
+    explanation: Incorrect. system audit policy was changed.
+  - id: B
+    text: '4624'
+    explanation: Incorrect. successful logon.
+  - id: C
+    text: '1102'
+    explanation: Correct. the audit log was cleared.
+  - id: D
+    text: '6005'
+    explanation: Incorrect. the Event Log service started.
+  answer:
+  - C
+  explanation: Alert on 1102, especially on domain controllers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0004
+  difficulty: easy
+  type: single
+  question: Which local group lets a non-administrator read event logs on a server?
+  choices:
+  - id: A
+    text: Backup Operators
+    explanation: Incorrect. back up files.
+  - id: B
+    text: Event Log Readers
+    explanation: Correct. members can read event logs.
+  - id: C
+    text: Remote Desktop Users
+    explanation: Incorrect. RDP sign-in.
+  - id: D
+    text: Performance Log Users
+    explanation: Incorrect. logging performance data.
+  answer:
+  - B
+  explanation: For WEF, the collector or Network Service often needs this membership on sources.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0005
+  difficulty: easy
+  type: single
+  question: Which Event Viewer feature saves a filter that spans several logs and can be exported as XML?
+  choices:
+  - id: A
+    text: Custom Views
+    explanation: Correct. they store cross-log filters.
+  - id: B
+    text: Attach Task To This Event
+    explanation: Incorrect. it creates a scheduled task.
+  - id: C
+    text: Subscriptions
+    explanation: Incorrect. they collect events from other computers.
+  - id: D
+    text: Save All Events As
+    explanation: Incorrect. it exports events, not a filter.
+  answer:
+  - A
+  explanation: Server Roles custom views are created automatically for installed roles.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0006
+  difficulty: easy
+  type: single
+  question: Which event log channel types exist under Applications and Services Logs?
+  choices:
+  - id: A
+    text: Local, Remote, Forwarded and Archived logs
+    explanation: Incorrect. not channel types.
+  - id: B
+    text: Info, Warning, Error and Critical in separate log files
+    explanation: Incorrect. these are levels, not channels.
+  - id: C
+    text: Admin, Operational, Analytic and Debug
+    explanation: Correct. these are the channel types.
+  - id: D
+    text: Classic, Modern, Cloud and Hybrid logs
+    explanation: Incorrect. not channel types.
+  answer:
+  - C
+  explanation: Analytic and Debug logs are hidden and disabled by default.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0007
+  difficulty: medium
+  type: powershell
+  question: Which command efficiently retrieves failed logon events from the last 24 hours on DC01?
+  choices:
+  - id: A
+    text: Get-EventLog -ComputerName DC01 -LogName Security -InstanceId 4625 -Last 1d
+    explanation: Incorrect. -Last is not a valid parameter.
+  - id: B
+    text: wevtutil qe Security /r:DC01 /id:4625 /days:1
+    explanation: Incorrect. /id and /days are not valid wevtutil options.
+  - id: C
+    text: Get-WinEvent -ComputerName DC01 -LogName Security | Where-Object Id -eq 4625
+    explanation: Incorrect. this pulls every event first.
+  - id: D
+    text: Get-WinEvent -ComputerName DC01 -FilterHashtable @{LogName='Security'; Id=4625; StartTime=(Get-Date).AddDays(-1)}
+    explanation: Correct. filtering happens at the source.
+  answer:
+  - D
+  explanation: Get-WinEvent -FilterHashtable is faster than piping to Where-Object.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0008
+  difficulty: medium
+  type: powershell
+  question: Which command sets the Security log on SRV03 to a maximum size of 1 GB?
+  choices:
+  - id: A
+    text: wevtutil sl Security /size:1GB /r:SRV03
+    explanation: Incorrect. /size is not valid.
+  - id: B
+    text: wevtutil sl Security /ms:1073741824 /r:SRV03
+    explanation: Correct. /ms sets the maximum size in bytes.
+  - id: C
+    text: Limit-EventLog -LogName Security -MaximumSize 1GB -ComputerName SRV03 -Retention Archive
+    explanation: Incorrect. Retention values differ.
+  - id: D
+    text: Set-WinEvent -LogName Security -MaxSize 1GB
+    explanation: Incorrect. no such cmdlet exists.
+  answer:
+  - B
+  explanation: In domains, set event log sizes centrally with GPO under Security Settings > Event Log or Administrative Templates.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0009
+  difficulty: medium
+  type: single
+  question: Which cmdlet is limited to classic logs and Windows PowerShell 5.1?
+  choices:
+  - id: A
+    text: Get-EventLog
+    explanation: Correct. it does not read Applications and Services logs and is absent in PowerShell 7.
+  - id: B
+    text: wevtutil
+    explanation: Incorrect. it is a command-line tool, not a cmdlet.
+  - id: C
+    text: Get-CimInstance Win32_NTLogEvent
+    explanation: Incorrect. it is a CIM class query.
+  - id: D
+    text: Get-WinEvent
+    explanation: Incorrect. it reads all logs and works in PowerShell 7.
+  answer:
+  - A
+  explanation: Prefer Get-WinEvent for new scripts and for PowerShell 7.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0010
+  difficulty: medium
+  type: single
+  question: What does Attach Task To This Event do in Event Viewer?
+  choices:
+  - id: A
+    text: Forwards the event to a collector
+    explanation: Incorrect. that is WEF.
+  - id: B
+    text: Creates a scheduled task triggered by that event
+    explanation: Correct. it runs an action when the event recurs.
+  - id: C
+    text: Sends the event to Azure Monitor
+    explanation: Incorrect. requires AMA and a DCR.
+  - id: D
+    text: Clears the log after the event
+    explanation: Incorrect. not its function.
+  answer:
+  - B
+  explanation: Useful for simple local alerting without Azure.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0011
+  difficulty: medium
+  type: single
+  question: Which command configures a server as a Windows Event Collector with default settings?
+  choices:
+  - id: A
+    text: Enable-WEC -Collector
+    explanation: Incorrect. no such cmdlet exists.
+  - id: B
+    text: winrm qc
+    explanation: Incorrect. it configures WinRM on sources.
+  - id: C
+    text: wecutil qc
+    explanation: Correct. it configures the Windows Event Collector service.
+  - id: D
+    text: wevtutil qc
+    explanation: Incorrect. not a valid wevtutil command.
+  answer:
+  - C
+  explanation: Sources need WinRM enabled for both subscription types.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0012
+  difficulty: medium
+  type: single
+  question: Which WEF subscription type scales best for hundreds of servers configured through Group Policy?
+  choices:
+  - id: A
+    text: Source initiated
+    explanation: Correct. sources find the collector through GPO.
+  - id: B
+    text: Remote Desktop initiated
+    explanation: Incorrect. not a subscription type.
+  - id: C
+    text: Agent initiated
+    explanation: Incorrect. not a WEF subscription type.
+  - id: D
+    text: Collector initiated
+    explanation: Incorrect. the collector must list and poll each source.
+  answer:
+  - A
+  explanation: Configure target Subscription Manager in GPO points sources to the collector.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0013
+  difficulty: medium
+  type: single
+  question: Which GPO setting points source computers to a WEF collector?
+  choices:
+  - id: A
+    text: Turn on PowerShell Script Block Logging
+    explanation: Incorrect. it enables script logging.
+  - id: B
+    text: Configure forwarder resource usage only
+    explanation: Incorrect. it throttles forwarding.
+  - id: C
+    text: Allow remote server management through WinRM only
+    explanation: Incorrect. it configures WinRM listeners, not targets.
+  - id: D
+    text: Configure target Subscription Manager
+    explanation: Correct. it contains the collector URL.
+  answer:
+  - D
+  explanation: 'Example: Server=http://wec01.corp.example.com:5985/wsman/SubscriptionManager/WEC,Refresh=60.'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0014
+  difficulty: medium
+  type: scenario
+  question: The Security log on a DC fills in two hours and old events are overwritten before the SOC can read them. What is the best combination?
+  choices:
+  - id: A
+    text: Clear the log manually every hour
+    explanation: Incorrect. loses data and generates 1102.
+  - id: B
+    text: Increase the log size and forward events with WEF or AMA
+    explanation: Correct. local size and central collection.
+  - id: C
+    text: Disable auditing of logon events
+    explanation: Incorrect. removes critical data.
+  - id: D
+    text: Set retention to Do not overwrite events
+    explanation: Incorrect. logging stops when full.
+  answer:
+  - B
+  explanation: Archive when full is another option but needs disk management.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0015
+  difficulty: medium
+  type: multiple
+  question: Which ports does WinRM use for WEF? (Choose two.)
+  choices:
+  - id: A
+    text: 5985 for HTTP
+    explanation: Correct. the default WinRM HTTP port.
+  - id: B
+    text: 3389 for RDP
+    explanation: Incorrect. WEF does not use RDP.
+  - id: C
+    text: 445 for SMB
+    explanation: Incorrect. WEF does not use SMB.
+  - id: D
+    text: 5986 for HTTPS
+    explanation: Correct. the default WinRM HTTPS port.
+  - id: E
+    text: 135 for RPC only
+    explanation: Incorrect. WEF uses WinRM.
+  answer:
+  - A
+  - D
+  explanation: Kerberos protects WinRM HTTP traffic in a domain.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0016
+  difficulty: medium
+  type: single
+  question: Where do forwarded events appear on the collector by default?
+  choices:
+  - id: A
+    text: Windows Logs > Forwarded Events
+    explanation: Correct. it is the default destination log.
+  - id: B
+    text: Windows Logs > Application
+    explanation: Incorrect. not the default.
+  - id: C
+    text: Applications and Services Logs > Microsoft > Windows > EventCollector
+    explanation: Incorrect. it logs service operations.
+  - id: D
+    text: Windows Logs > Setup
+    explanation: Incorrect. not the default.
+  answer:
+  - A
+  explanation: You can choose another destination log in the subscription.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0017
+  difficulty: hard
+  type: troubleshooting
+  question: A source-initiated subscription receives System events from servers but no Security events. What is the most likely fix?
+  choices:
+  - id: A
+    text: Change the subscription to collect only Information level
+    explanation: Incorrect. does not fix access.
+  - id: B
+    text: Open TCP 445 on the collector
+    explanation: Incorrect. WEF uses WinRM.
+  - id: C
+    text: Reinstall the WEC service
+    explanation: Incorrect. access is the problem.
+  - id: D
+    text: Give Network Service read access to the Security log on sources
+    explanation: Correct. add it to Event Log Readers or adjust the channel ACL.
+  answer:
+  - D
+  explanation: The WinRM service runs as Network Service and must read the Security channel.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0018
+  difficulty: hard
+  type: scenario
+  question: What does this XML filter, used in a custom view, return?
+  exhibit: |-
+    <QueryList>
+      <Query Id="0" Path="Security">
+        <Select Path="Security">*[System[(EventID=4728 or EventID=4732 or EventID=4756)]]</Select>
+      </Query>
+    </QueryList>
+  choices:
+  - id: A
+    text: Account lockouts
+    explanation: Incorrect. that is 4740.
+  - id: B
+    text: Group creation events only
+    explanation: Incorrect. creation uses other IDs.
+  - id: C
+    text: Members added to global, local and universal security groups
+    explanation: Correct. these are group membership addition events.
+  - id: D
+    text: Failed logons to domain controllers
+    explanation: Incorrect. that is 4625 or 4771.
+  answer:
+  - C
+  explanation: Use it to watch privileged group changes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0019
+  difficulty: hard
+  type: single
+  question: How do you test an XPath query before using it in a DCR or subscription?
+  choices:
+  - id: A
+    text: Select-Xml -Path C:\Windows\System32\winevt\Logs\Security.evtx -XPath "//4625"
+    explanation: Incorrect. evtx is binary.
+  - id: B
+    text: Get-EventLog -LogName Security -XPath "*"
+    explanation: Incorrect. Get-EventLog has no XPath.
+  - id: C
+    text: Get-WinEvent -LogName Security -FilterXPath "*[System[EventID=4625]]"
+    explanation: Correct. it uses the same XPath syntax.
+  - id: D
+    text: wevtutil gl Security /xpath
+    explanation: Incorrect. gl gets log configuration.
+  answer:
+  - C
+  explanation: Event logs support a subset of XPath 1.0.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0020
+  difficulty: hard
+  type: multiple
+  question: Which settings help protect audit data from tampering by an attacker on the server? (Choose two.)
+  choices:
+  - id: A
+    text: Forward events in near real time to a central collector
+    explanation: Correct. copies leave the server.
+  - id: B
+    text: Disable the Windows Event Log service when not needed
+    explanation: Incorrect. stops logging.
+  - id: C
+    text: Alert on event 1102
+    explanation: Correct. clearing becomes visible.
+  - id: D
+    text: Set the Security log size to 1 MB
+    explanation: Incorrect. smaller logs lose data faster.
+  - id: E
+    text: Store logs on removable media only
+    explanation: Incorrect. impractical and fragile.
+  answer:
+  - A
+  - C
+  explanation: Central collection also enables correlation across servers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0021
+  difficulty: hard
+  type: config-task
+  question: 'Configure source-initiated WEF: collector WEC01.corp.example.com, sources in OU=Servers. List the main commands and GPO settings.'
+  model_answer: |-
+    # On WEC01
+    wecutil qc /q
+    # Create a source-initiated subscription (Event Viewer > Subscriptions) with source group 'Domain Computers' or a server group,
+    # destination Forwarded Events, and the event filter (e.g. Security 4625, 4740, 1102).
+    # GPO linked to OU=Servers:
+    #  Computer Configuration > Administrative Templates > Windows Components > Event Forwarding >
+    #    Configure target Subscription Manager = Server=http://WEC01.corp.example.com:5985/wsman/SubscriptionManager/WEC,Refresh=60
+    #  Windows Remote Management (WinRM) service: Automatic; allow WinRM listener
+    #  Restricted Groups / GPP: add NETWORK SERVICE to Event Log Readers (for Security events)
+    # Verify on WEC01:
+    wecutil gr <SubscriptionName>
+  explanation: Source-initiated subscriptions scale through GPO; the collector checks runtime status with wecutil gr.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original
+- id: az-802-7.1.e-q0022
+  difficulty: easy
+  type: single
+  question: Which tool configures log properties, exports logs and clears logs from the command line?
+  choices:
+  - id: A
+    text: auditpol
+    explanation: Incorrect. it manages audit policy.
+  - id: B
+    text: wevtutil
+    explanation: Correct. it manages event logs and publishers.
+  - id: C
+    text: logman
+    explanation: Incorrect. it manages data collector sets.
+  - id: D
+    text: wecutil
+    explanation: Incorrect. it manages subscriptions.
+  answer:
+  - B
+  explanation: 'Example: wevtutil epl System C:\Logs\system.evtx exports a log.'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/win32/wec/windows-event-collector
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/wevtutil
+  source: original

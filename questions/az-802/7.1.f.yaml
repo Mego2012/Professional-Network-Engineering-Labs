@@ -1,0 +1,560 @@
+certification: az-802
+topic: 7.1.f
+questions:
+- id: az-802-7.1.f-q0001
+  difficulty: easy
+  type: single
+  question: What does a data collection rule (DCR) define in Azure Monitor?
+  choices:
+  - id: A
+    text: Which alert rules fire and which people are notified
+    explanation: Incorrect. alerts and action groups are separate resources.
+  - id: B
+    text: What data to collect and where to send it
+    explanation: Correct. sources, destinations, data flows and transformations.
+  - id: C
+    text: Which users can sign in to the monitored servers and from which networks
+    explanation: Incorrect. that is access control, not data collection.
+  - id: D
+    text: How long the Log Analytics workspace keeps data before it is archived
+    explanation: Incorrect. retention is a workspace or table setting.
+  answer:
+  - B
+  explanation: The Azure Monitor Agent (AMA) executes the DCR on each machine.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0002
+  difficulty: easy
+  type: single
+  question: Which agent uses DCRs to collect data from Windows servers?
+  choices:
+  - id: A
+    text: Dependency agent
+    explanation: Incorrect. it collects process dependencies for maps.
+  - id: B
+    text: Azure Connected Machine agent
+    explanation: Incorrect. it connects servers to Arc but does not collect monitoring data.
+  - id: C
+    text: Microsoft Monitoring Agent
+    explanation: Incorrect. MMA used workspace settings and is retired.
+  - id: D
+    text: Azure Monitor Agent
+    explanation: Correct. AMA is driven by DCRs.
+  answer:
+  - D
+  explanation: The Windows extension name is AzureMonitorWindowsAgent.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0003
+  difficulty: easy
+  type: single
+  question: What must an on-premises Windows server have before AMA can be deployed to it as an extension?
+  choices:
+  - id: A
+    text: The Hyper-V role and nested virtualization enabled
+    explanation: Incorrect. not related.
+  - id: B
+    text: A site-to-site VPN to the Log Analytics workspace region
+    explanation: Incorrect. not required by itself.
+  - id: C
+    text: Azure Arc onboarding
+    explanation: Correct. AMA is deployed through the Connected Machine agent.
+  - id: D
+    text: Membership in a Microsoft Entra Domain Services domain
+    explanation: Incorrect. not required.
+  answer:
+  - C
+  explanation: Azure VMs use a managed identity instead.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0004
+  difficulty: easy
+  type: single
+  question: What links a DCR to a specific machine?
+  choices:
+  - id: A
+    text: A data collection rule association (DCRA)
+    explanation: Correct. it binds a rule to a resource.
+  - id: B
+    text: A diagnostic setting on the Log Analytics workspace
+    explanation: Incorrect. diagnostic settings route platform logs.
+  - id: C
+    text: A Log Analytics workspace key copied to the agent
+    explanation: Incorrect. AMA does not use workspace keys.
+  - id: D
+    text: A tag named DCR on the virtual machine
+    explanation: Incorrect. tags do not associate rules.
+  answer:
+  - A
+  explanation: One machine can have several DCRs, and one DCR can apply to many machines.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0005
+  difficulty: easy
+  type: multiple
+  question: Which destinations can a Windows DCR send performance counters to? (Choose two.)
+  choices:
+  - id: A
+    text: Azure Monitor Metrics
+    explanation: Correct. counters can go to the metrics store.
+  - id: B
+    text: Log Analytics workspace (Perf table)
+    explanation: Correct. counters can go to Log Analytics.
+  - id: C
+    text: Microsoft Teams channel
+    explanation: Incorrect. not a destination.
+  - id: D
+    text: Azure SQL Database
+    explanation: Incorrect. not a DCR destination.
+  - id: E
+    text: Azure Storage queue
+    explanation: Incorrect. not a DCR destination for counters.
+  answer:
+  - A
+  - B
+  explanation: Guest metrics appear under the Virtual Machine Guest namespace in Metrics explorer.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0006
+  difficulty: easy
+  type: single
+  question: In which Log Analytics table do Windows events collected by a standard DCR land?
+  choices:
+  - id: A
+    text: Perf
+    explanation: Incorrect. Perf holds counters.
+  - id: B
+    text: Heartbeat
+    explanation: Incorrect. Heartbeat holds agent heartbeats.
+  - id: C
+    text: InsightsMetrics
+    explanation: Incorrect. it holds VM insights metrics.
+  - id: D
+    text: Event
+    explanation: Correct. Windows event log data goes to the Event table.
+  answer:
+  - D
+  explanation: The Sentinel connector sends Security events to the SecurityEvent table instead.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0007
+  difficulty: medium
+  type: single
+  question: Which XPath format is used for a custom Windows event data source in a DCR?
+  choices:
+  - id: A
+    text: The log name, an exclamation mark, then the XPath query
+    explanation: Correct. for example System!*[System[Level=2]].
+  - id: B
+    text: The XPath query only, with the log chosen in a separate field
+    explanation: Incorrect. the log name is part of the string.
+  - id: C
+    text: The log name, a colon, then the XPath query
+    explanation: Incorrect. wrong separator.
+  - id: D
+    text: The XPath query, an at sign, then the log name
+    explanation: Incorrect. wrong order and separator.
+  answer:
+  - A
+  explanation: 'Example: System!*[System[(Level=1 or Level=2)]].'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0008
+  difficulty: medium
+  type: powershell
+  question: How do you test the XPath System!*[System[(Level=1 or Level=2)]] locally before adding it to a DCR?
+  choices:
+  - id: A
+    text: Get-WinEvent -FilterXPath 'System!*[System[(Level=1 or Level=2)]]'
+    explanation: Incorrect. the log name prefix is not valid inside -FilterXPath.
+  - id: B
+    text: Get-WinEvent -LogName System -FilterXPath '*[System[(Level=1 or Level=2)]]'
+    explanation: Correct. the part before ! is the log name.
+  - id: C
+    text: Test-AzDataCollectionRule -XPath 'System!*[System[(Level=1 or Level=2)]]'
+    explanation: Incorrect. no such cmdlet exists.
+  - id: D
+    text: wevtutil qe System!*[System[Level=1]]
+    explanation: Incorrect. the syntax is wrong.
+  answer:
+  - B
+  explanation: If Get-WinEvent returns errors, the DCR query will also fail.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0009
+  difficulty: medium
+  type: single
+  question: Which XPath functions are NOT supported in Windows event log queries used in DCRs?
+  choices:
+  - id: A
+    text: Comparison with = and or
+    explanation: Incorrect. supported.
+  - id: B
+    text: band and position
+    explanation: Incorrect. these are supported.
+  - id: C
+    text: contains and starts-with
+    explanation: Correct. only a subset of XPath 1.0 is supported.
+  - id: D
+    text: timediff
+    explanation: Incorrect. supported.
+  answer:
+  - C
+  explanation: Analytic and Debug channels are also not supported for collection.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0010
+  difficulty: medium
+  type: single
+  question: When is a data collection endpoint (DCE) required for Windows events and counters?
+  choices:
+  - id: A
+    text: For every DCR that collects Windows events from on-premises servers
+    explanation: Incorrect. not required.
+  - id: B
+    text: Mainly with Azure Monitor Private Link
+    explanation: Correct. standard collection does not need one.
+  - id: C
+    text: Only for Azure VMs in a different region from the workspace
+    explanation: Incorrect. not the rule.
+  - id: D
+    text: Whenever more than 10 servers are associated with a DCR
+    explanation: Incorrect. not a rule.
+  answer:
+  - B
+  explanation: Some custom log types can require a DCE per current documentation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0011
+  difficulty: medium
+  type: single
+  question: What is the purpose of transformKql in a DCR?
+  choices:
+  - id: A
+    text: Filter or modify data before it is stored
+    explanation: Correct. it reduces cost or removes sensitive columns.
+  - id: B
+    text: Create alert rules from the collected data
+    explanation: Incorrect. alerts are separate resources.
+  - id: C
+    text: Change the agent's heartbeat interval
+    explanation: Incorrect. not configurable this way.
+  - id: D
+    text: Encrypt the data with a customer-managed key
+    explanation: Incorrect. encryption is configured elsewhere.
+  answer:
+  - A
+  explanation: 'Example: source | where EventID != 4634.'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0012
+  difficulty: medium
+  type: scenario
+  question: All servers need System and Application errors and basic CPU and memory counters. Domain controllers additionally need Directory Service and DFS Replication events. What is the best DCR design?
+  choices:
+  - id: A
+    text: Separate Log Analytics workspaces for DCs and members with duplicated rules
+    explanation: Incorrect. increases cost and complexity.
+  - id: B
+    text: One DCR per server containing every log
+    explanation: Incorrect. hard to manage.
+  - id: C
+    text: A single DCR that collects all Directory Service events from every server
+    explanation: Incorrect. member servers do not have that log.
+  - id: D
+    text: One baseline DCR for all servers plus a second DCR associated only with the DCs
+    explanation: Correct. many-to-many associations allow layering.
+  answer:
+  - D
+  explanation: Use Azure Policy to associate the baseline DCR with new servers automatically.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0013
+  difficulty: medium
+  type: single
+  question: What is the default sample rate for performance counters in a new DCR in the Azure portal?
+  choices:
+  - id: A
+    text: 300 seconds
+    explanation: Incorrect. not the default.
+  - id: B
+    text: 15 seconds
+    explanation: Incorrect. not the default.
+  - id: C
+    text: 60 seconds
+    explanation: Correct. the portal default sampling frequency is 60 seconds.
+  - id: D
+    text: 1 second
+    explanation: Incorrect. far more frequent than the default.
+  answer:
+  - C
+  explanation: Longer sampling intervals reduce ingestion cost in Log Analytics.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0014
+  difficulty: medium
+  type: multiple
+  question: Which tools can deploy DCRs and associations at scale? (Choose two.)
+  choices:
+  - id: A
+    text: ARM or Bicep templates
+    explanation: Correct. infrastructure as code can deploy DCRs and DCRAs.
+  - id: B
+    text: logman import
+    explanation: Incorrect. it imports data collector sets.
+  - id: C
+    text: Azure Policy
+    explanation: Correct. built-in policies install AMA and create associations.
+  - id: D
+    text: Windows Admin Center Events tool
+    explanation: Incorrect. it views local events.
+  - id: E
+    text: Group Policy Preferences
+    explanation: Incorrect. they configure Windows, not Azure resources.
+  answer:
+  - A
+  - C
+  explanation: The Azure CLI command group az monitor data-collection rule also manages DCRs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0015
+  difficulty: medium
+  type: single
+  question: Where do you create a DCR in the Azure portal?
+  choices:
+  - id: A
+    text: Log Analytics workspace > Agents > Windows servers > Data collection
+    explanation: Incorrect. the legacy agent settings page.
+  - id: B
+    text: Monitor > Settings > Data Collection Rules > Create
+    explanation: Correct. this is the DCR blade.
+  - id: C
+    text: Microsoft Entra ID > Monitoring > Diagnostic settings
+    explanation: Incorrect. Entra diagnostic settings route Entra logs.
+  - id: D
+    text: Azure Arc > Machines > Extensions > Add > DCR
+    explanation: Incorrect. extensions do not create DCRs.
+  answer:
+  - B
+  explanation: Adding resources on the Resources tab installs AMA where missing.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: An Arc-enabled server is associated with a DCR, but no events appear in the Event table. The AMA extension shows Succeeded. What should you check?
+  choices:
+  - id: A
+    text: The MMA workspace ID and key on the server
+    explanation: Incorrect. AMA does not use them.
+  - id: B
+    text: Whether the Hyper-V role is installed
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: The XPath query, and test it with Get-WinEvent -FilterXPath
+    explanation: Correct. an invalid XPath returns no events.
+  - id: D
+    text: Whether the server has a public IP address
+    explanation: Incorrect. not required.
+  answer:
+  - C
+  explanation: Also confirm the DCR destination workspace and that the events exist locally.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0017
+  difficulty: hard
+  type: scenario
+  question: A DCR collects all Security log events from 200 servers, and ingestion costs are too high. Which changes reduce cost while keeping important data? (Select the best answer.)
+  choices:
+  - id: A
+    text: Collect only selected event IDs with XPath and drop columns with transformKql
+    explanation: Correct. collect only what you query or alert on.
+  - id: B
+    text: Lower the sample interval of counters to 10 seconds
+    explanation: Incorrect. increases cost.
+  - id: C
+    text: Add a second workspace destination for redundancy
+    explanation: Incorrect. doubles cost.
+  - id: D
+    text: Disable the DCR on DCs
+    explanation: Incorrect. removes critical data.
+  answer:
+  - A
+  explanation: Design rules around the queries and alerts you need.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0018
+  difficulty: hard
+  type: multiple
+  question: Which statements about DCRs and AMA are true? (Choose two.)
+  choices:
+  - id: A
+    text: AMA reads settings from the workspace instead of DCRs
+    explanation: Incorrect. that was MMA behavior.
+  - id: B
+    text: A DCR can only target one machine
+    explanation: Incorrect. it can target many machines.
+  - id: C
+    text: A machine can be associated with multiple DCRs
+    explanation: Correct. associations are many-to-many.
+  - id: D
+    text: A DCR can specify the platform type (Windows or Linux)
+    explanation: Correct. it avoids collecting the wrong data type.
+  - id: E
+    text: DCRs require a DCE for all Windows event data
+    explanation: Incorrect. not required for standard collection.
+  answer:
+  - C
+  - D
+  explanation: AMA replaced MMA and the Windows Azure Diagnostics extension.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0019
+  difficulty: hard
+  type: single
+  question: Which XPath collects only event 2042 from the Directory Service log of DCs?
+  choices:
+  - id: A
+    text: Event | where EventID == 2042
+    explanation: Incorrect. this is KQL, not XPath.
+  - id: B
+    text: Directory Service:EventID=2042
+    explanation: Incorrect. wrong syntax.
+  - id: C
+    text: '*[System[(EventID=2042)]]!Directory Service'
+    explanation: Incorrect. wrong order.
+  - id: D
+    text: Directory Service!*[System[(EventID=2042)]]
+    explanation: Correct. log name, then ! and the query.
+  answer:
+  - D
+  explanation: Event 2042 indicates replication stopped because the tombstone lifetime was exceeded.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0020
+  difficulty: hard
+  type: config-task
+  question: Using the Azure portal, describe how to create a DCR that collects System and Application Critical/Error events and CPU and memory counters every 60 seconds from Arc server FS01 into workspace
+    law-ops.
+  model_answer: |-
+    1. Azure portal > Monitor > Data Collection Rules > Create.
+    2. Basics: name dcr-win-baseline, region, platform type Windows.
+    3. Resources: add the Arc machine FS01 (AMA is installed automatically if missing).
+    4. Collect and deliver > Add data source > Windows Event Logs: Basic, Application and System, Critical + Error;
+       destination Azure Monitor Logs, workspace law-ops.
+    5. Add data source > Performance Counters: Basic CPU and Memory, sample rate 60 seconds; destination law-ops.
+    6. Review + create. Verify in law-ops:  Event | where Computer startswith "FS01" | take 10
+       and  Perf | where Computer startswith "FS01" | summarize count() by CounterName
+  explanation: DCR creation in the portal also creates the association for each selected resource.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0021
+  difficulty: easy
+  type: single
+  question: Which agents did AMA replace for Windows data collection?
+  choices:
+  - id: A
+    text: The Hyper-V integration services
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: The Dependency agent and the SCOM gateway
+    explanation: Incorrect. different components.
+  - id: C
+    text: The Connected Machine agent and the Guest Configuration agent
+    explanation: Incorrect. still used.
+  - id: D
+    text: MMA and the Windows Azure Diagnostics extension
+    explanation: Correct. AMA consolidates them.
+  answer:
+  - D
+  explanation: The Microsoft Monitoring Agent was retired on 31 August 2024.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original
+- id: az-802-7.1.f-q0022
+  difficulty: medium
+  type: single
+  question: Which table should you query to confirm that AMA on a server is sending heartbeats?
+  choices:
+  - id: A
+    text: Heartbeat
+    explanation: Correct. agents write heartbeats to this table.
+  - id: B
+    text: Event
+    explanation: Incorrect. holds Windows events.
+  - id: C
+    text: Perf
+    explanation: Incorrect. holds performance counters.
+  - id: D
+    text: Update
+    explanation: Incorrect. holds update assessment data.
+  answer:
+  - A
+  explanation: 'Example: Heartbeat | where Computer startswith "FS01" | summarize max(TimeGenerated).'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview
+  source: original

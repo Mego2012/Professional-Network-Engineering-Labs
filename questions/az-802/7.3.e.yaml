@@ -1,0 +1,562 @@
+certification: az-802
+topic: 7.3.e
+questions:
+- id: az-802-7.3.e-q0001
+  difficulty: easy
+  type: single
+  question: Which command runs the default set of domain controller health tests on DC01?
+  choices:
+  - id: A
+    text: repadmin /showrepl DC01
+    explanation: Incorrect. replication only.
+  - id: B
+    text: nltest /dsgetdc:DC01
+    explanation: Incorrect. DC location.
+  - id: C
+    text: dcdiag /s:DC01
+    explanation: Correct. runs the default tests.
+  - id: D
+    text: netdom query dc
+    explanation: Incorrect. lists DCs.
+  answer:
+  - C
+  explanation: Add /v for detail and /e for all DCs in the enterprise.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0002
+  difficulty: easy
+  type: single
+  question: Which command shows which DCs hold the FSMO roles?
+  choices:
+  - id: A
+    text: netdom query fsmo
+    explanation: Correct. lists the five role holders.
+  - id: B
+    text: dcdiag /fsmo
+    explanation: Incorrect. not valid.
+  - id: C
+    text: nltest /fsmo
+    explanation: Incorrect. not valid.
+  - id: D
+    text: repadmin /fsmo /all /verbose
+    explanation: Incorrect. not valid.
+  answer:
+  - A
+  explanation: Get-ADDomain and Get-ADForest show the same information.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0003
+  difficulty: easy
+  type: single
+  question: Which command finds the DC a client would use for corp.example.com?
+  choices:
+  - id: A
+    text: ipconfig /all
+    explanation: Incorrect. IP configuration.
+  - id: B
+    text: nslookup corp.example.com followed by ping on each address
+    explanation: Incorrect. returns A records only.
+  - id: C
+    text: whoami /fqdn
+    explanation: Incorrect. not for DC location.
+  - id: D
+    text: nltest /dsgetdc:corp.example.com
+    explanation: Correct. runs the DC locator.
+  answer:
+  - D
+  explanation: Add /force to rediscover instead of using the cache.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0004
+  difficulty: easy
+  type: single
+  question: Which PowerShell cmdlet discovers a DC for a domain?
+  choices:
+  - id: A
+    text: Find-ADController -Domain corp.example.com -Writable
+    explanation: Incorrect. not a cmdlet.
+  - id: B
+    text: Get-ADDomainController -Discover
+    explanation: Correct. uses the locator.
+  - id: C
+    text: Get-ADDomain -Find
+    explanation: Incorrect. not valid.
+  - id: D
+    text: Resolve-DnsName -DC
+    explanation: Incorrect. not valid.
+  answer:
+  - B
+  explanation: Add -Service GlobalCatalog to find a GC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0005
+  difficulty: easy
+  type: single
+  question: Which log contains AD DS database and replication events on a DC?
+  choices:
+  - id: A
+    text: Application
+    explanation: Incorrect. general apps.
+  - id: B
+    text: Forwarded Events, if a subscription collects DC events
+    explanation: Incorrect. collected events.
+  - id: C
+    text: Directory Service
+    explanation: Correct. AD DS events.
+  - id: D
+    text: Setup
+    explanation: Incorrect. installation events.
+  answer:
+  - C
+  explanation: DFS Replication and DNS Server have their own logs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0006
+  difficulty: easy
+  type: single
+  question: When should you seize an FSMO role instead of transferring it?
+  choices:
+  - id: A
+    text: Whenever you move roles during maintenance
+    explanation: Incorrect. transfer is preferred.
+  - id: B
+    text: When adding a new DC
+    explanation: Incorrect. not needed.
+  - id: C
+    text: When the DC is only slow
+    explanation: Incorrect. transfer.
+  - id: D
+    text: The holder is permanently offline
+    explanation: Correct. seizure does not need the old DC.
+  answer:
+  - D
+  explanation: The old DC must never come back online after seizure.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0007
+  difficulty: medium
+  type: powershell
+  question: Which command seizes the PDC emulator and RID master roles to DC02?
+  choices:
+  - id: A
+    text: netdom query fsmo /seize DC02
+    explanation: Incorrect. not valid.
+  - id: B
+    text: Move-ADDirectoryServerOperationMasterRole -Identity DC02 -OperationMasterRole PDCEmulator,RIDMaster -Force
+    explanation: Correct. -Force seizes.
+  - id: C
+    text: Set-ADDomain -Identity corp.example.com -PDCEmulator DC02 -RIDMaster DC02 -Force
+    explanation: Incorrect. not valid.
+  - id: D
+    text: Move-ADDirectoryServerOperationMasterRole -Identity DC02 -OperationMasterRole PDCEmulator,RIDMaster -Confirm:$false
+    explanation: Incorrect. transfer only.
+  answer:
+  - B
+  explanation: ntdsutil roles seize is the classic alternative.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0008
+  difficulty: medium
+  type: single
+  question: A failed DC will never return. What must be cleaned up after seizing its roles?
+  choices:
+  - id: A
+    text: Its metadata
+    explanation: Correct. remove the server from AD and DNS.
+  - id: B
+    text: The domain's GPOs
+    explanation: Incorrect. not affected.
+  - id: C
+    text: Its user accounts
+    explanation: Incorrect. not stored on the DC.
+  - id: D
+    text: The schema
+    explanation: Incorrect. not affected.
+  answer:
+  - A
+  explanation: Deleting the DC's computer object in ADUC or Sites and Services triggers cleanup.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0009
+  difficulty: medium
+  type: single
+  question: Users in a branch with no GC fail to log on when the WAN is down. What helps?
+  choices:
+  - id: A
+    text: Install WSUS
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Disable Kerberos
+    explanation: Incorrect. insecure.
+  - id: C
+    text: Universal group caching
+    explanation: Correct. logons work without a GC.
+  - id: D
+    text: Raise the forest functional level to the latest version
+    explanation: Incorrect. not related.
+  answer:
+  - C
+  explanation: Alternatively, make the branch DC a global catalog server.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0010
+  difficulty: medium
+  type: single
+  question: Which dcdiag test checks that a DC advertises itself as a DC, GC, KDC and time server?
+  choices:
+  - id: A
+    text: Replications
+    explanation: Incorrect. checks replication.
+  - id: B
+    text: SysVolCheck
+    explanation: Incorrect. checks SYSVOL.
+  - id: C
+    text: Services
+    explanation: Incorrect. checks services.
+  - id: D
+    text: Advertising
+    explanation: Correct. it checks DC advertisement.
+  answer:
+  - D
+  explanation: Failing advertising can mean Netlogon or SYSVOL problems.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0011
+  difficulty: medium
+  type: scenario
+  question: What should you do?
+  exhibit: |-
+    PS C:\> dcdiag /s:DC03 /test:services
+       Testing server: Branch\DC03
+          Starting test: Services
+             Invalid service startup type: Netlogon on DC03, current value DISABLED,
+             expected value AUTO_START
+             ......................... DC03 failed test Services
+  choices:
+  - id: A
+    text: Set Netlogon to Automatic and start it
+    explanation: Correct. DC services must run.
+  - id: B
+    text: Disable the KDC service until Netlogon is reconfigured by GPO
+    explanation: Incorrect. wrong.
+  - id: C
+    text: Demote DC03 immediately
+    explanation: Incorrect. not needed.
+  - id: D
+    text: Reset the krbtgt password
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: Check other required services such as NTDS, KDC, DNS and DFSR.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0012
+  difficulty: medium
+  type: multiple
+  question: Which services are required on a healthy DC? (Choose three.)
+  choices:
+  - id: A
+    text: Windows Search
+    explanation: Incorrect. not required.
+  - id: B
+    text: Active Directory Domain Services (NTDS)
+    explanation: Correct. the directory service.
+  - id: C
+    text: Print Spooler
+    explanation: Incorrect. not required; often disabled on DCs.
+  - id: D
+    text: Kerberos Key Distribution Center (kdc)
+    explanation: Correct. authentication.
+  - id: E
+    text: Netlogon
+    explanation: Correct. locator and secure channel.
+  answer:
+  - B
+  - D
+  - E
+  explanation: DFSR and DNS Server (if installed) are also important.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0013
+  difficulty: medium
+  type: single
+  question: Where can you enable verbose Netlogon logging for DC location issues?
+  choices:
+  - id: A
+    text: wevtutil sl Netlogon /e:true
+    explanation: Incorrect. not a channel.
+  - id: B
+    text: nltest /dbflag:0x2080ffff
+    explanation: Correct. logs to %windir%\debug\netlogon.log.
+  - id: C
+    text: dcdiag /debug
+    explanation: Incorrect. not valid.
+  - id: D
+    text: Set-Service Netlogon -Debug
+    explanation: Incorrect. not valid.
+  answer:
+  - B
+  explanation: Disable it afterwards with nltest /dbflag:0x0.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0014
+  difficulty: medium
+  type: single
+  question: Which role holder receives urgent password changes, processes account lockouts and is the default time root?
+  choices:
+  - id: A
+    text: Domain naming master
+    explanation: Incorrect. domains in the forest.
+  - id: B
+    text: RID master
+    explanation: Incorrect. allocates RID pools.
+  - id: C
+    text: PDC emulator
+    explanation: Correct. it has these responsibilities.
+  - id: D
+    text: Infrastructure master
+    explanation: Incorrect. cross-domain references.
+  answer:
+  - C
+  explanation: Losing the PDC emulator affects users quickly.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: New users cannot be created; error mentions the RID pool. The RID master DC failed permanently. What is the fix?
+  choices:
+  - id: A
+    text: Seize the RID master
+    explanation: Correct. it then issues RID pools.
+  - id: B
+    text: Increase the RID pool size
+    explanation: Incorrect. not the cause.
+  - id: C
+    text: Restart all DCs
+    explanation: Incorrect. does not move the role.
+  - id: D
+    text: Create users on another domain
+    explanation: Incorrect. not a fix.
+  answer:
+  - A
+  explanation: Clean up the failed DC's metadata afterwards.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0016
+  difficulty: hard
+  type: scenario
+  question: A DC that was removed by seizure is accidentally powered on later. What is the risk?
+  choices:
+  - id: A
+    text: None, it updates itself
+    explanation: Incorrect. not safe.
+  - id: B
+    text: Duplicate role owners and stale data
+    explanation: Correct. it must never return.
+  - id: C
+    text: It converts itself into an RODC when it sees the new owner
+    explanation: Incorrect. not true.
+  - id: D
+    text: It deletes the forest
+    explanation: Incorrect. exaggerated.
+  answer:
+  - B
+  explanation: Disconnect it, wipe it and rebuild if needed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0017
+  difficulty: hard
+  type: multiple
+  question: Which actions are part of removing a failed DC from AD? (Choose two.)
+  choices:
+  - id: A
+    text: Re-create the domain
+    explanation: Incorrect. unnecessary.
+  - id: B
+    text: Delete all users it created
+    explanation: Incorrect. not needed.
+  - id: C
+    text: Remove its DNS and site objects
+    explanation: Correct. clean DNS and Sites.
+  - id: D
+    text: Delete its DC computer object
+    explanation: Correct. removes server objects.
+  - id: E
+    text: Reset the domain functional level
+    explanation: Incorrect. not possible.
+  answer:
+  - C
+  - D
+  explanation: Seize its FSMO roles first if it held any.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0018
+  difficulty: hard
+  type: single
+  question: Logons are slow and clients authenticate with DCs in a remote site. What is the likely cause?
+  choices:
+  - id: A
+    text: The krbtgt password changed
+    explanation: Incorrect. not this symptom.
+  - id: B
+    text: The PDC emulator is offline and clients wait for it
+    explanation: Incorrect. not this symptom.
+  - id: C
+    text: DFSR backlog
+    explanation: Incorrect. not this symptom.
+  - id: D
+    text: The subnet isn't mapped to a site
+    explanation: Correct. the locator picks any DC.
+  answer:
+  - D
+  explanation: Check Netlogon NO_CLIENT_SITE entries in netlogon.log.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0019
+  difficulty: hard
+  type: config-task
+  question: Write commands to check DC health, find FSMO holders and seize all domain-level roles to DC02 after DC01 failed permanently.
+  model_answer: |-
+    dcdiag /e /q
+    netdom query fsmo
+    Move-ADDirectoryServerOperationMasterRole -Identity DC02 `
+      -OperationMasterRole PDCEmulator, RIDMaster, InfrastructureMaster -Force
+    netdom query fsmo
+    # metadata cleanup: delete DC01's computer object from the Domain Controllers OU
+    Remove-ADComputer -Identity DC01   # or ADUC; confirm the DC is gone forever
+  explanation: Diagnose, seize with -Force, verify, then clean up metadata.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0020
+  difficulty: medium
+  type: single
+  question: Which command lists all DCs in the domain?
+  choices:
+  - id: A
+    text: Get-ADComputer -SearchBase 'OU=Domain Controllers' -DC
+    explanation: Incorrect. not valid.
+  - id: B
+    text: net view /domain
+    explanation: Incorrect. lists domains.
+  - id: C
+    text: nltest /sc_query:corp.example.com /server:DC01
+    explanation: Incorrect. secure channel.
+  - id: D
+    text: Get-ADDomainController -Filter *
+    explanation: Correct. returns every DC.
+  answer:
+  - D
+  explanation: Select Name, Site, IsGlobalCatalog for a quick overview.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0021
+  difficulty: easy
+  type: single
+  question: Which domain-level FSMO role allocates pools of relative IDs?
+  choices:
+  - id: A
+    text: Domain naming master
+    explanation: Incorrect. domain additions.
+  - id: B
+    text: PDC emulator
+    explanation: Incorrect. time and passwords.
+  - id: C
+    text: RID master
+    explanation: Correct. it allocates RID pools to DCs.
+  - id: D
+    text: Schema master
+    explanation: Incorrect. schema updates.
+  answer:
+  - C
+  explanation: RID pool depletion prevents object creation on a DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original
+- id: az-802-7.3.e-q0022
+  difficulty: medium
+  type: single
+  question: Which command transfers (not seizes) the schema master role to DC02 while the current holder is online?
+  choices:
+  - id: A
+    text: Move-ADDirectoryServerOperationMasterRole -Identity DC02 -OperationMasterRole SchemaMaster
+    explanation: Correct. no -Force needed.
+  - id: B
+    text: ntdsutil roles seize schema master on DC02
+    explanation: Incorrect. seizure is for a lost holder.
+  - id: C
+    text: Set-ADForest -SchemaMaster DC02 -Force
+    explanation: Incorrect. not a valid way to move the role.
+  - id: D
+    text: netdom query fsmo /transfer:schema DC02
+    explanation: Incorrect. netdom only queries roles.
+  answer:
+  - A
+  explanation: A transfer is clean because the old holder hands over the role.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-seizing-operations-master-role
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/ad-ds-metadata-cleanup
+  source: original

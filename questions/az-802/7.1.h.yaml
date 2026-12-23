@@ -1,0 +1,564 @@
+certification: az-802
+topic: 7.1.h
+questions:
+- id: az-802-7.1.h-q0001
+  difficulty: easy
+  type: single
+  question: What does VM insights add beyond the host metrics that Azure collects for every VM?
+  choices:
+  - id: A
+    text: Backup of the VM disks to a Recovery Services vault
+    explanation: Incorrect. that is Azure Backup.
+  - id: B
+    text: Free host-level CPU and disk metrics that are otherwise unavailable
+    explanation: Incorrect. host metrics are always collected.
+  - id: C
+    text: Guest OS performance data and ready-made views
+    explanation: Correct. it uses AMA to collect guest data.
+  - id: D
+    text: Automatic patching of the guest OS on a schedule
+    explanation: Incorrect. that is Azure Update Manager.
+  answer:
+  - C
+  explanation: Host metrics need no agent; guest data needs AMA and a DCR.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0002
+  difficulty: easy
+  type: single
+  question: Which agent does VM insights use to collect guest performance data?
+  choices:
+  - id: A
+    text: Windows Azure Diagnostics extension only
+    explanation: Incorrect. WAD is legacy.
+  - id: B
+    text: SCOM agent
+    explanation: Incorrect. not used by VM insights.
+  - id: C
+    text: Microsoft Monitoring Agent
+    explanation: Incorrect. MMA is retired.
+  - id: D
+    text: Azure Monitor Agent
+    explanation: Correct. AMA collects the data defined in the VM insights DCR.
+  answer:
+  - D
+  explanation: The Dependency agent is needed only for the Map feature.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0003
+  difficulty: easy
+  type: single
+  question: In which Log Analytics table does classic VM insights store its performance data?
+  choices:
+  - id: A
+    text: Perf
+    explanation: Incorrect. Perf holds counters from custom DCRs.
+  - id: B
+    text: InsightsMetrics
+    explanation: Correct. VM insights performance data lands here.
+  - id: C
+    text: AzureActivity
+    explanation: Incorrect. it holds activity log data.
+  - id: D
+    text: Event, with the performance values stored in the event description
+    explanation: Incorrect. Event holds Windows events.
+  answer:
+  - B
+  explanation: You can query it with KQL for custom charts and alerts.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0004
+  difficulty: easy
+  type: multiple
+  question: Which resources can VM insights monitor? (Choose three.)
+  choices:
+  - id: A
+    text: Azure Arc-enabled servers
+    explanation: Correct. on-premises and other-cloud servers via Arc.
+  - id: B
+    text: Azure virtual machines
+    explanation: Correct. supported.
+  - id: C
+    text: Azure Storage accounts
+    explanation: Incorrect. not VMs.
+  - id: D
+    text: Azure SQL Database
+    explanation: Incorrect. a PaaS service, not a VM.
+  - id: E
+    text: Azure virtual machine scale sets
+    explanation: Correct. supported.
+  answer:
+  - A
+  - B
+  - E
+  explanation: Despite the name, it also works for on-premises servers through Arc.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0005
+  difficulty: easy
+  type: single
+  question: Which VM insights feature requires the Dependency agent?
+  choices:
+  - id: A
+    text: Map
+    explanation: Correct. it shows processes and network connections.
+  - id: B
+    text: Health of disks in the Performance view
+    explanation: Incorrect. uses AMA only.
+  - id: C
+    text: Performance
+    explanation: Incorrect. uses AMA only.
+  - id: D
+    text: Host metrics charts
+    explanation: Incorrect. need no agent.
+  answer:
+  - A
+  explanation: Microsoft is retiring the Map feature and Dependency agent, so avoid new dependencies on them.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0006
+  difficulty: easy
+  type: single
+  question: Where do you enable VM insights for a single VM in the Azure portal?
+  choices:
+  - id: A
+    text: In Microsoft Entra ID > Devices > Monitoring
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: In Azure Backup > Backup items > Insights
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: 'On the VM: Monitoring > Insights > Enable'
+    explanation: Correct. the VM blade offers it.
+  - id: D
+    text: In Azure Advisor > Recommendations > Enable insights
+    explanation: Incorrect. Advisor gives recommendations.
+  answer:
+  - C
+  explanation: Monitor > Insights > Virtual Machines lists coverage across subscriptions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0007
+  difficulty: medium
+  type: single
+  question: What DCR does the portal create when you enable classic VM insights?
+  choices:
+  - id: A
+    text: No DCR, because VM insights uses workspace settings
+    explanation: Incorrect. AMA always uses DCRs.
+  - id: B
+    text: A DCR whose name starts with MSVMI-
+    explanation: Correct. VM insights uses a dedicated DCR.
+  - id: C
+    text: A DCR named DefaultWorkspace-Insights
+    explanation: Incorrect. not the naming pattern.
+  - id: D
+    text: A DCR per VM named after the VM
+    explanation: Incorrect. one DCR is shared.
+  answer:
+  - B
+  explanation: The same DCR can be associated with many machines.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0008
+  difficulty: medium
+  type: multiple
+  question: Which charts does the VM insights Performance view show? (Choose two.)
+  choices:
+  - id: A
+    text: CPU Utilization %
+    explanation: Correct. included.
+  - id: B
+    text: SQL query duration
+    explanation: Incorrect. not included.
+  - id: C
+    text: Active Directory replication latency
+    explanation: Incorrect. not included.
+  - id: D
+    text: Number of Kerberos tickets issued
+    explanation: Incorrect. not included.
+  - id: E
+    text: Logical Disk IOPS and latency
+    explanation: Correct. included.
+  answer:
+  - A
+  - E
+  explanation: Available memory, max logical disk used % and bytes sent/received are also shown.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0009
+  difficulty: medium
+  type: single
+  question: Why does the VM insights Performance view show percentiles such as P50, P90 and P95?
+  choices:
+  - id: A
+    text: To show the number of VMs above a threshold
+    explanation: Incorrect. not what percentiles mean.
+  - id: B
+    text: To show billing tiers
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: Because averages are not available
+    explanation: Incorrect. averages are also used.
+  - id: D
+    text: To show typical and near-worst values
+    explanation: Correct. percentiles reveal distribution.
+  answer:
+  - D
+  explanation: The at-scale view helps find the top machines by a metric.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0010
+  difficulty: medium
+  type: scenario
+  question: An on-premises file server must appear in VM insights. What is required?
+  choices:
+  - id: A
+    text: Arc onboarding, then VM insights
+    explanation: Correct. Arc makes the server an Azure resource.
+  - id: B
+    text: A site-to-site VPN and the Dependency agent only
+    explanation: Incorrect. not sufficient.
+  - id: C
+    text: Registering the server in WSUS
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Installing the server as an Azure VM image
+    explanation: Incorrect. not required.
+  answer:
+  - A
+  explanation: Enable at scale with Azure Policy for many Arc servers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0011
+  difficulty: medium
+  type: single
+  question: Which approach enables VM insights automatically on new VMs and Arc servers at scale?
+  choices:
+  - id: A
+    text: Group Policy that installs MMA
+    explanation: Incorrect. MMA is retired.
+  - id: B
+    text: Manual enablement for each VM
+    explanation: Incorrect. not at scale.
+  - id: C
+    text: A logon script on each server
+    explanation: Incorrect. not reliable for Azure resources.
+  - id: D
+    text: Azure Policy initiatives
+    explanation: Correct. they deploy AMA and DCR associations.
+  answer:
+  - D
+  explanation: Remediation tasks apply the policy to existing machines.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0012
+  difficulty: medium
+  type: single
+  question: Which tool shows host metrics such as Percentage CPU for an Azure VM without any agent?
+  choices:
+  - id: A
+    text: Event Viewer on the VM
+    explanation: Incorrect. local only.
+  - id: B
+    text: The Log Analytics Perf table queried with a KQL time chart
+    explanation: Incorrect. needs AMA.
+  - id: C
+    text: Metrics explorer
+    explanation: Correct. host metrics are collected automatically.
+  - id: D
+    text: VM insights Map
+    explanation: Incorrect. requires the Dependency agent.
+  answer:
+  - C
+  explanation: Host metrics are retained for 93 days in the metrics store.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0013
+  difficulty: medium
+  type: single
+  question: How do you build a custom chart of CPU for several VMs from VM insights data?
+  choices:
+  - id: A
+    text: Export the VM insights Map to Visio
+    explanation: Incorrect. not available.
+  - id: B
+    text: A KQL time chart over InsightsMetrics
+    explanation: Correct. data is in Log Analytics.
+  - id: C
+    text: Use System Insights
+    explanation: Incorrect. local predictions.
+  - id: D
+    text: Use Performance Monitor on the VMs
+    explanation: Incorrect. local only.
+  answer:
+  - B
+  explanation: 'Example: InsightsMetrics | where Namespace == "Processor" and Name == "UtilizationPercentage".'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0014
+  difficulty: medium
+  type: single
+  question: Which statement about the Dependency agent is true?
+  choices:
+  - id: A
+    text: It serves Map and is being retired
+    explanation: Correct. avoid new deployments that rely on it.
+  - id: B
+    text: It replaces AMA
+    explanation: Incorrect. it works alongside AMA.
+  - id: C
+    text: It is required for all VM insights performance data
+    explanation: Incorrect. not required.
+  - id: D
+    text: It is the agent that connects servers to Arc
+    explanation: Incorrect. that is the Connected Machine agent.
+  answer:
+  - A
+  explanation: Use the Performance view and KQL for most monitoring needs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: VM insights is enabled for an Arc server, but the Performance view stays empty after an hour. AMA shows Succeeded. What should you check?
+  choices:
+  - id: A
+    text: That MMA is installed
+    explanation: Incorrect. retired and not needed.
+  - id: B
+    text: That the VM has a public IP
+    explanation: Incorrect. not required.
+  - id: C
+    text: The MSVMI DCR association and workspace
+    explanation: Correct. without an association no data is sent.
+  - id: D
+    text: That the Dependency agent is installed
+    explanation: Incorrect. not needed for Performance.
+  answer:
+  - C
+  explanation: Query Heartbeat and InsightsMetrics for the computer to confirm data flow.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0016
+  difficulty: hard
+  type: scenario
+  question: What does this query return?
+  exhibit: |-
+    InsightsMetrics
+    | where Namespace == "LogicalDisk" and Name == "FreeSpacePercentage"
+    | summarize Free = min(Val) by Computer, bin(TimeGenerated, 1h)
+    | where Free < 15
+  choices:
+  - id: A
+    text: The number of disks per machine
+    explanation: Incorrect. it summarizes free space.
+  - id: B
+    text: Hours where a machine's free space fell below 15%
+    explanation: Correct. it uses VM insights disk data.
+  - id: C
+    text: Machines with CPU above 15 percent
+    explanation: Incorrect. wrong namespace.
+  - id: D
+    text: Disks with more than 15 ms latency
+    explanation: Incorrect. wrong metric.
+  answer:
+  - B
+  explanation: It can be used directly in a log search alert rule.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about VM insights data and cost are true? (Choose two.)
+  choices:
+  - id: A
+    text: Guest data in Log Analytics is billed by ingestion and retention
+    explanation: Correct. workspace pricing applies.
+  - id: B
+    text: VM insights data is always free
+    explanation: Incorrect. Log Analytics ingestion is billed.
+  - id: C
+    text: VM insights stores data only on the VM
+    explanation: Incorrect. it sends data to Azure.
+  - id: D
+    text: Host metrics in the metrics store are free
+    explanation: Correct. platform metrics have no ingestion cost.
+  - id: E
+    text: Enabling Map has no data cost
+    explanation: Incorrect. Map data is ingested too.
+  answer:
+  - A
+  - D
+  explanation: Scope VM insights to the machines that need it.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0018
+  difficulty: hard
+  type: single
+  question: A team wants process-level dependency maps for a new application but must avoid retiring components. What is the best guidance?
+  choices:
+  - id: A
+    text: Use WSUS reports
+    explanation: Incorrect. unrelated.
+  - id: B
+    text: Use System Insights for dependency mapping
+    explanation: Incorrect. not its purpose.
+  - id: C
+    text: Deploy MMA with the Dependency agent
+    explanation: Incorrect. MMA is retired.
+  - id: D
+    text: Don't build new solutions on Map
+    explanation: Correct. Map and the Dependency agent are being retired.
+  answer:
+  - D
+  explanation: Use Azure Monitor and application-level telemetry instead.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0019
+  difficulty: hard
+  type: config-task
+  question: List the steps to enable VM insights for Arc-enabled server FS01 and verify that data arrives.
+  model_answer: |-
+    1. Confirm FS01 is connected to Azure Arc (azcmagent show shows Connected).
+    2. Azure portal > Monitor > Insights > Virtual Machines (or the Arc machine > Insights) > Enable.
+    3. Choose the data collection rule (MSVMI-<workspace>) and workspace; leave processes and dependencies (Map) off.
+    4. Wait for the AzureMonitorWindowsAgent extension to show Succeeded.
+    5. Verify in Log Analytics:
+       Heartbeat | where Computer startswith "FS01" | summarize max(TimeGenerated)
+       InsightsMetrics | where Computer startswith "FS01" | summarize count() by Namespace
+  explanation: Arc, AMA and the VM insights DCR are the required pieces.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0020
+  difficulty: medium
+  type: single
+  question: Which VM insights view helps compare a metric across many machines and find the top consumers?
+  choices:
+  - id: A
+    text: The at-scale Performance view
+    explanation: Correct. it lists top machines.
+  - id: B
+    text: The Activity log
+    explanation: Incorrect. shows control-plane events.
+  - id: C
+    text: The Connect blade of the VM
+    explanation: Incorrect. for remote connection.
+  - id: D
+    text: The VM's Overview blade
+    explanation: Incorrect. shows one VM.
+  answer:
+  - A
+  explanation: Select a metric such as CPU and sort by percentile.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0021
+  difficulty: easy
+  type: single
+  question: Which statement about the name VM insights is correct?
+  choices:
+  - id: A
+    text: It works only for Azure VMs in the same region as the workspace
+    explanation: Incorrect. not limited this way.
+  - id: B
+    text: It requires Hyper-V hosts
+    explanation: Incorrect. not required.
+  - id: C
+    text: Arc-enabled servers can be monitored too
+    explanation: Correct. it is not limited to Azure VMs.
+  - id: D
+    text: It works only for Linux VMs
+    explanation: Incorrect. Windows is supported.
+  answer:
+  - C
+  explanation: The data collection is the same AMA/DCR model for all machine types.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original
+- id: az-802-7.1.h-q0022
+  difficulty: medium
+  type: single
+  question: Which Azure Monitor data source requires no agent and no DCR for an Azure VM?
+  choices:
+  - id: A
+    text: Guest OS performance counters in InsightsMetrics
+    explanation: Incorrect. need AMA and a DCR.
+  - id: B
+    text: Windows event logs from the guest
+    explanation: Incorrect. need AMA and a DCR.
+  - id: C
+    text: Process and connection data for Map
+    explanation: Incorrect. needs the Dependency agent.
+  - id: D
+    text: Host (platform) metrics
+    explanation: Correct. Azure collects them automatically.
+  answer:
+  - D
+  explanation: Host metrics include Percentage CPU, disk and network metrics seen from the hypervisor.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-overview
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/vm/vminsights-enable-portal
+  source: original

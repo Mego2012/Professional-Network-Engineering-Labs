@@ -1,0 +1,559 @@
+certification: az-802
+topic: 7.3.a
+questions:
+- id: az-802-7.3.a-q0001
+  difficulty: easy
+  type: single
+  question: What is the minimum forest functional level required to enable the AD Recycle Bin?
+  choices:
+  - id: A
+    text: Windows Server 2016
+    explanation: Incorrect. not the minimum.
+  - id: B
+    text: Windows Server 2003 interim
+    explanation: Incorrect. too low.
+  - id: C
+    text: Windows Server 2008 R2
+    explanation: Correct. the feature was introduced with this level.
+  - id: D
+    text: Windows Server 2012
+    explanation: Incorrect. not the minimum.
+  answer:
+  - C
+  explanation: Enabling the Recycle Bin is irreversible.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0002
+  difficulty: easy
+  type: single
+  question: Which statement about enabling the AD Recycle Bin is correct?
+  choices:
+  - id: A
+    text: It needs to be enabled on each DC
+    explanation: Incorrect. it is forest-wide.
+  - id: B
+    text: It cannot be disabled afterwards
+    explanation: Correct. the change is permanent.
+  - id: C
+    text: It restores objects deleted before it was enabled
+    explanation: Incorrect. those are tombstones without attributes.
+  - id: D
+    text: It can be disabled in ADAC
+    explanation: Incorrect. not possible.
+  answer:
+  - B
+  explanation: Objects deleted before enabling become recycled or tombstones.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0003
+  difficulty: easy
+  type: single
+  question: Which cmdlet enables the AD Recycle Bin for corp.example.com?
+  choices:
+  - id: A
+    text: Set-ADForestMode -Identity corp.example.com -RecycleBin $true
+    explanation: Incorrect. no such parameter.
+  - id: B
+    text: Install-WindowsFeature AD-Recycle-Bin
+    explanation: Incorrect. not a Windows feature.
+  - id: C
+    text: Set-ADDomain -EnableRecycleBin
+    explanation: Incorrect. not valid.
+  - id: D
+    text: Enable-ADOptionalFeature
+    explanation: Correct. the supported cmdlet.
+  answer:
+  - D
+  explanation: ADAC offers Enable Recycle Bin in the domain context menu.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0004
+  difficulty: easy
+  type: single
+  question: Which container holds deleted objects while they can still be restored with all attributes?
+  choices:
+  - id: A
+    text: CN=Deleted Objects
+    explanation: Correct. a hidden container in each naming context.
+  - id: B
+    text: CN=Users
+    explanation: Incorrect. default container.
+  - id: C
+    text: CN=LostAndFound
+    explanation: Incorrect. holds orphaned objects.
+  - id: D
+    text: CN=System under the domain partition
+    explanation: Incorrect. system objects.
+  answer:
+  - A
+  explanation: Use Get-ADObject -IncludeDeletedObjects to see them.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0005
+  difficulty: easy
+  type: single
+  question: What is the default deleted object lifetime when tombstoneLifetime is 180 days and msDS-DeletedObjectLifetime is not set?
+  choices:
+  - id: A
+    text: 180 days
+    explanation: Correct. it inherits tombstoneLifetime.
+  - id: B
+    text: 60 days
+    explanation: Incorrect. older default for tombstone lifetime.
+  - id: C
+    text: 365 days
+    explanation: Incorrect. not the default.
+  - id: D
+    text: 30 days
+    explanation: Incorrect. not the default.
+  answer:
+  - A
+  explanation: After this, the object becomes a recycled object and loses attributes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0006
+  difficulty: easy
+  type: single
+  question: Which GUI tool restores deleted objects when the Recycle Bin is enabled?
+  choices:
+  - id: A
+    text: Active Directory Users and Computers
+    explanation: Incorrect. no Recycle Bin view.
+  - id: B
+    text: Group Policy Management
+    explanation: Incorrect. GPO restore is via backups.
+  - id: C
+    text: DNS Manager
+    explanation: Incorrect. DNS objects only.
+  - id: D
+    text: Active Directory Administrative Center
+    explanation: Correct. it shows Deleted Objects with a Restore action.
+  answer:
+  - D
+  explanation: ADAC also offers Restore To for a different location.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0007
+  difficulty: medium
+  type: powershell
+  question: Which command restores a deleted user named jsmith?
+  choices:
+  - id: A
+    text: Undo-ADObject -Name jsmith -IncludeDeletedObjects -Confirm:$false -Recursive
+    explanation: Incorrect. not a cmdlet.
+  - id: B
+    text: Restore-ADObject -Identity jsmith
+    explanation: Incorrect. deleted objects need the object GUID or DN.
+  - id: C
+    text: Get-ADObject -Filter 'samAccountName -eq "jsmith"' -IncludeDeletedObjects | Restore-ADObject
+    explanation: Correct. finds and restores it.
+  - id: D
+    text: Get-ADUser jsmith | Restore-ADObject
+    explanation: Incorrect. Get-ADUser cannot find deleted users.
+  answer:
+  - C
+  explanation: Group memberships are restored with the object.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0008
+  difficulty: medium
+  type: single
+  question: An OU with users was deleted. In which order should objects be restored?
+  choices:
+  - id: A
+    text: Users first, then the OU
+    explanation: Incorrect. the parent must exist.
+  - id: B
+    text: The OU first
+    explanation: Correct. children need their parent.
+  - id: C
+    text: Any order
+    explanation: Incorrect. the parent must exist first.
+  - id: D
+    text: Only the OU; children are restored automatically
+    explanation: Incorrect. they must be restored too.
+  answer:
+  - B
+  explanation: Use the lastKnownParent attribute to find the hierarchy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0009
+  difficulty: medium
+  type: single
+  question: Which attribute of a deleted object shows where it was before deletion?
+  choices:
+  - id: A
+    text: whenChanged
+    explanation: Incorrect. a timestamp.
+  - id: B
+    text: distinguishedName
+    explanation: Incorrect. changes when deleted.
+  - id: C
+    text: lastKnownParent
+    explanation: Correct. the DN of the original parent.
+  - id: D
+    text: objectSid
+    explanation: Incorrect. the security ID.
+  answer:
+  - C
+  explanation: Use it to rebuild hierarchies in the correct order.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0010
+  difficulty: medium
+  type: multiple
+  question: Which are restored when a user is recovered from the AD Recycle Bin? (Choose two.)
+  choices:
+  - id: A
+    text: The user's home folder files
+    explanation: Incorrect. file system data is separate.
+  - id: B
+    text: Group memberships
+    explanation: Correct. linked attributes are preserved.
+  - id: C
+    text: The objectSid and attributes
+    explanation: Correct. the object is fully restored.
+  - id: D
+    text: The user's mailbox data in Exchange Online
+    explanation: Incorrect. separate service.
+  - id: E
+    text: Changes made after deletion
+    explanation: Incorrect. there are none.
+  answer:
+  - B
+  - C
+  explanation: The account keeps its password hash, SID and group links.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0011
+  difficulty: medium
+  type: single
+  question: An object was deleted before the Recycle Bin was enabled and is still a tombstone. How can it be recovered with all attributes?
+  choices:
+  - id: A
+    text: Restore-ADObject
+    explanation: Incorrect. restores only a tombstone with few attributes.
+  - id: B
+    text: Undo the deletion in ADUC
+    explanation: Incorrect. not possible.
+  - id: C
+    text: ADAC Restore To
+    explanation: Incorrect. needs a deleted object.
+  - id: D
+    text: Authoritative restore
+    explanation: Correct. tombstones lose most attributes.
+  answer:
+  - D
+  explanation: Plan backups even with the Recycle Bin enabled.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0012
+  difficulty: medium
+  type: scenario
+  question: Ana's lastKnownParent points into Deleted Objects. What does this mean?
+  exhibit: |-
+    PS C:\> Get-ADObject -Filter 'Name -like "*Finance*"' -IncludeDeletedObjects -Properties lastKnownParent |
+      Select Name, lastKnownParent
+    Name                                          lastKnownParent
+    ----                                          ---------------
+    Finance\0ADEL:4f2...                          OU=Depts,DC=corp,DC=example,DC=com
+    Ana\0ADEL:91c...                              OU=Finance\0ADEL:4f2...,CN=Deleted Objects,DC=corp,DC=example,DC=com
+  choices:
+  - id: A
+    text: Her parent OU was deleted too
+    explanation: Correct. restore Finance first.
+  - id: B
+    text: Ana cannot be restored
+    explanation: Incorrect. she can after her parent.
+  - id: C
+    text: Ana was never in an OU
+    explanation: Incorrect. wrong.
+  - id: D
+    text: Ana's account was disabled
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: Restore the Finance OU first, then its child objects.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0013
+  difficulty: medium
+  type: single
+  question: How do you restore a deleted object to a different OU in PowerShell?
+  choices:
+  - id: A
+    text: Move-ADObject on the deleted object
+    explanation: Incorrect. must be restored first.
+  - id: B
+    text: Restore-ADObject -TargetPath
+    explanation: Correct. -TargetPath sets the location.
+  - id: C
+    text: Rename-ADObject -Restore
+    explanation: Incorrect. not valid.
+  - id: D
+    text: Set-ADObject -Restore
+    explanation: Incorrect. not valid.
+  answer:
+  - B
+  explanation: ADAC offers Restore To for the same purpose.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0014
+  difficulty: medium
+  type: single
+  question: Which permission is needed by default to view the Deleted Objects container?
+  choices:
+  - id: A
+    text: Domain Admins or delegated rights
+    explanation: Correct. it is restricted.
+  - id: B
+    text: Account Operators and Server Operators in the domain
+    explanation: Incorrect. not by default.
+  - id: C
+    text: Members of Users
+    explanation: Incorrect. not by default.
+  - id: D
+    text: Any authenticated user
+    explanation: Incorrect. not by default.
+  answer:
+  - A
+  explanation: Use dsacls to delegate read access to the container if needed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: Restore-ADObject fails with "an attempt was made to add an object to the directory with a name that is already in use". What is the cause?
+  choices:
+  - id: A
+    text: The forest level is too low
+    explanation: Incorrect. not this error.
+  - id: B
+    text: The Recycle Bin is disabled
+    explanation: Incorrect. it would not show the object.
+  - id: C
+    text: The tombstone lifetime expired
+    explanation: Incorrect. the object would not be listed.
+  - id: D
+    text: A same-named object exists
+    explanation: Correct. resolve the conflict first.
+  answer:
+  - D
+  explanation: Rename or remove the new object, or restore to another location.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0016
+  difficulty: hard
+  type: multiple
+  question: Which statements about AD Recycle Bin and backups are true? (Choose two.)
+  choices:
+  - id: A
+    text: The Recycle Bin protects against forest-wide corruption
+    explanation: Incorrect. backups are needed.
+  - id: B
+    text: Restoring from the Recycle Bin needs DSRM
+    explanation: Incorrect. it works online.
+  - id: C
+    text: It doesn't replace backups
+    explanation: Correct. it covers deletions only.
+  - id: D
+    text: It doesn't undo attribute changes
+    explanation: Correct. it restores deleted objects.
+  - id: E
+    text: The Recycle Bin restores GPO settings in SYSVOL
+    explanation: Incorrect. GPO files need GPO backups.
+  answer:
+  - C
+  - D
+  explanation: Use Backup-GPO and Windows Server Backup in addition.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0017
+  difficulty: hard
+  type: scenario
+  question: Users were deleted 200 days ago, tombstoneLifetime and deleted object lifetime are 180 days. Can they be restored with Restore-ADObject?
+  choices:
+  - id: A
+    text: Yes, after raising the functional level
+    explanation: Incorrect. not possible.
+  - id: B
+    text: No, they are recycled
+    explanation: Correct. they can no longer be restored with attributes.
+  - id: C
+    text: Yes, with all attributes
+    explanation: Incorrect. the lifetime has passed.
+  - id: D
+    text: Yes, if Recycle Bin is re-enabled
+    explanation: Incorrect. it is already enabled and irreversible.
+  answer:
+  - B
+  explanation: Only a backup older than the deletion helps, within tombstone limits.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0018
+  difficulty: hard
+  type: single
+  question: After restoring a user, the user can log on but lacks access to a share. Group membership is correct. What is a likely reason?
+  choices:
+  - id: A
+    text: The share ACL lists usernames
+    explanation: Incorrect. ACLs use SIDs.
+  - id: B
+    text: The Recycle Bin removes permissions
+    explanation: Incorrect. not true.
+  - id: C
+    text: A new logon token is needed
+    explanation: Correct. memberships are read at logon.
+  - id: D
+    text: Restore-ADObject deletes the SID
+    explanation: Incorrect. it preserves the SID.
+  answer:
+  - C
+  explanation: Have the user sign out and in again to get a new token.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0019
+  difficulty: hard
+  type: config-task
+  question: Write PowerShell to enable the AD Recycle Bin, then restore the deleted OU "Sales" and all its child objects.
+  model_answer: |-
+    Enable-ADOptionalFeature 'Recycle Bin Feature' -Scope ForestOrConfigurationSet -Target corp.example.com
+    $ou = Get-ADObject -Filter 'msDS-LastKnownRDN -eq "Sales"' -IncludeDeletedObjects
+    Restore-ADObject -Identity $ou.ObjectGUID
+    $dn = 'OU=Sales,DC=corp,DC=example,DC=com'
+    Get-ADObject -Filter 'lastKnownParent -eq $dn' -IncludeDeletedObjects | Restore-ADObject
+  explanation: Enable once, then restore the parent first followed by its children.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0020
+  difficulty: medium
+  type: single
+  question: Which attribute stores the original name of a deleted object?
+  choices:
+  - id: A
+    text: msDS-LastKnownRDN
+    explanation: Correct. it holds the relative name before deletion.
+  - id: B
+    text: displayName
+    explanation: Incorrect. may not be unique.
+  - id: C
+    text: sAMAccountName
+    explanation: Incorrect. not for all object types.
+  - id: D
+    text: cn
+    explanation: Incorrect. changed with \0ADEL.
+  answer:
+  - A
+  explanation: Use it to filter deleted objects reliably.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0021
+  difficulty: easy
+  type: single
+  question: Which option restores a deleted object back to its original location in ADAC?
+  choices:
+  - id: A
+    text: Move
+    explanation: Incorrect. moves live objects.
+  - id: B
+    text: Restore
+    explanation: Correct. it uses lastKnownParent.
+  - id: C
+    text: Reset Password
+    explanation: Incorrect. for live accounts.
+  - id: D
+    text: Restore To
+    explanation: Incorrect. lets you choose a location.
+  answer:
+  - B
+  explanation: If the parent is gone, use Restore To or restore the parent first.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
+- id: az-802-7.3.a-q0022
+  difficulty: medium
+  type: single
+  question: Which cmdlet shows whether the Recycle Bin is enabled in the forest?
+  choices:
+  - id: A
+    text: Get-WindowsFeature AD-Recycle-Bin
+    explanation: Incorrect. not a feature.
+  - id: B
+    text: dcdiag /test:recyclebin
+    explanation: Incorrect. not a test.
+  - id: C
+    text: Get-ADForest | Select RecycleBin
+    explanation: Incorrect. no such property.
+  - id: D
+    text: Get-ADOptionalFeature
+    explanation: Correct. check EnabledScopes.
+  answer:
+  - D
+  explanation: Empty EnabledScopes means it is not enabled.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/ad-recycle-bin
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/restore-adobject
+  source: original
