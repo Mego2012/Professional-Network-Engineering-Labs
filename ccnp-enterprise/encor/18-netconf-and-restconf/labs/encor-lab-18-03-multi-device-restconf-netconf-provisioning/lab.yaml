@@ -1,0 +1,40 @@
+id: encor-lab-18-03-multi-device-restconf-netconf-provisioning
+title: Multi-Device Provisioning over RESTCONF and NETCONF — Idempotent Intent, Drift Pruning and API Troubleshooting
+track: ccnp-encor
+module: 18-netconf-and-restconf
+level: advanced
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 4.6 Configure and verify NETCONF and RESTCONF (PUT/PATCH/DELETE, edit-config replace/merge/delete, rollback-on-error,
+      read-back verification)"
+  - "ENCOR 350-401 v1.2: 6.5 Interpret REST API response codes and results in payload using RESTCONF"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Two Cisco Catalyst 8000V 17.9+ routers (CML reference platform image or your own licensed image; about 4 GB RAM each) - IOSv and IOL do not
+      support NETCONF/RESTCONF"
+  - "Ubuntu 22.04/24.04 VM for AUTOMATION with Python 3.10+, ncclient, requests, PyYAML and pytest (all free; see scripts/requirements.txt)"
+  - "An unmanaged switch node for the management LAN (built into GNS3, CML and EVE-NG)"
+  - "3 licensed nodes plus an unmanaged switch: fits the CML-Free node limit when the Catalyst 8000V image is available"
+summary: >-
+  A Python tool provisions loopbacks and static routes on two Catalyst 8000V routers from one YAML intent - R1 over
+  RESTCONF (PUT for idempotent replace, PATCH for merge, DELETE with a two-key list URL) and R2 over NETCONF
+  (edit-config with operation replace and delete and rollback-on-error). The learner plans, applies, re-applies to prove
+  idempotency, prunes an unmanaged route, verifies by reading back over the same APIs and by end-to-end ping, and works
+  four tickets: privilege, HTTP authentication, a candidate datastore that makes running read-only, and a wrong
+  list-key URL - each diagnosed from the status code or rpc-error payload.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Managed over RESTCONF"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "Managed over NETCONF"}
+  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04, Python 3.10+, ncclient, requests", config: scripts/mdprov.py, role: "10.0.99.50 provisioning host"}
+  - {name: MGMT-SW, type: switch, image: "unmanaged switch", role: "Management LAN 10.0.99.0/24"}
+links:
+  - {a: "AUTOMATION:eth0", b: "MGMT-SW:port0", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi1", b: "MGMT-SW:port1", subnet: "10.0.99.0/24"}
+  - {a: "R2:Gi1", b: "MGMT-SW:port2", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi2", b: "R2:Gi2", subnet: "10.255.12.0/30"}
+objectives:
+  - "encor-350-401-v1.2:4.6"
+  - "encor-350-401-v1.2:6.5"

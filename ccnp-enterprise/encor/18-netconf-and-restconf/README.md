@@ -330,7 +330,9 @@ It is a content-match node: only list entries whose `name` equals that value are
 
 | Lab | Description |
 |---|---|
-| [encor-lab-18-01-netconf-ncclient-restconf](labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) | Enable NETCONF/RESTCONF on a Cat8000v; list capabilities, retrieve data with subtree and XPath filters, change configuration through the candidate datastore with lock/validate/confirmed commit using ncclient, and read the same data via RESTCONF. |
+| [encor-lab-18-01-netconf-ncclient-restconf](labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) | Intermediate — enable NETCONF/RESTCONF on a Cat8000v; list capabilities, retrieve data with subtree and XPath filters, change configuration through the candidate datastore with lock/validate/confirmed commit using ncclient, and read the same data via RESTCONF. |
+| [encor-lab-18-02-netconf-restconf-by-hand-ssh-curl](labs/encor-lab-18-02-netconf-restconf-by-hand-ssh-curl/README.md) | Fundamentals — enable the APIs, hand-written NETCONF hello/get-config/edit-config/get over a raw SSH session, and the full RESTCONF CRUD cycle with curl and its status codes (201, 409, 204, 404, 400). |
+| [encor-lab-18-03-multi-device-restconf-netconf-provisioning](labs/encor-lab-18-03-multi-device-restconf-netconf-provisioning/README.md) | Advanced — one YAML intent provisions two routers (RESTCONF PUT/PATCH/DELETE and NETCONF replace/delete with rollback-on-error), idempotent re-runs, drift pruning, read-back verification and API fault tickets. |
 
 ## References
 

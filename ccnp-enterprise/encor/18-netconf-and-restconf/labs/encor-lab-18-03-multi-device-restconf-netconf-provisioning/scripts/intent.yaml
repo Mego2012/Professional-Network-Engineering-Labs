@@ -1,0 +1,17 @@
+# Desired state for the two routers. R1 is managed with RESTCONF, R2 with NETCONF.
+# The WAN link (Gi2) and management (Gi1) are pre-configured; everything below is owned by the tool.
+devices:
+  R1:
+    host: 10.0.99.11
+    api: restconf
+    loopbacks:
+      - {name: Loopback10, ip: 10.10.10.1, mask: 255.255.255.255, description: "R1 service loopback (mdprov)"}
+    static_routes:
+      - {prefix: 10.20.20.1, mask: 255.255.255.255, next_hop: 10.255.12.2}
+  R2:
+    host: 10.0.99.12
+    api: netconf
+    loopbacks:
+      - {name: Loopback20, ip: 10.20.20.1, mask: 255.255.255.255, description: "R2 service loopback (mdprov)"}
+    static_routes:
+      - {prefix: 10.10.10.1, mask: 255.255.255.255, next_hop: 10.255.12.1}

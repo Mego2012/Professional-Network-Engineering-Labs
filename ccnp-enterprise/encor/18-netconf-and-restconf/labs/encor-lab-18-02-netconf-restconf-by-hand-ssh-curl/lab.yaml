@@ -1,0 +1,34 @@
+id: encor-lab-18-02-netconf-restconf-by-hand-ssh-curl
+title: NETCONF and RESTCONF by Hand — Raw SSH Sessions and curl CRUD on IOS XE
+track: ccnp-encor
+module: 18-netconf-and-restconf
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 4.6 Configure and verify NETCONF and RESTCONF"
+  - "ENCOR 350-401 v1.2: 6.5 Interpret REST API response codes and results in payload using RESTCONF"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.9+ for R1 (CML reference platform image or your own licensed image; about 4 GB RAM) - IOSv and IOL do not support
+      NETCONF/RESTCONF; a free Cisco DevNet IOS XE sandbox is an alternative"
+  - "Ubuntu 22.04/24.04 VM for AUTOMATION with OpenSSH client, curl, jq and xmllint (libxml2-utils) - all free"
+  - "Alpine/Ubuntu container for PC1 (free); 3 nodes fit the CML-Free node limit"
+summary: >-
+  Without any programming library, the learner enables NETCONF and RESTCONF on a Catalyst 8000V, opens a raw NETCONF
+  SSH session on port 830, exchanges hello messages, sends get-config, edit-config and get RPCs by hand and reads the
+  replies, then uses curl to discover RESTCONF and run the full create (POST 201, second POST 409), merge (PATCH),
+  replace (PUT), delete (DELETE) and read-back (404) cycle, verifying every change in the CLI and in the
+  netconf-yang session and statistics counters.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "NETCONF/RESTCONF server"}
+  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04 with ssh, curl, jq, xmllint", role: "10.0.99.50 client"}
+  - {name: PC1, type: workstation, image: "Alpine/Ubuntu container", role: "10.0.10.10/24 keeps Gi2 up"}
+links:
+  - {a: "R1:Gi1", b: "AUTOMATION:eth0", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+objectives:
+  - "encor-350-401-v1.2:4.6"
+  - "encor-350-401-v1.2:6.5"

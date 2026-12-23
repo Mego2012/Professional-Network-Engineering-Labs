@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `encor-lab-20-01-assurance-netflow-sla-telemetry` |
 | Track / Module | CCNP ENCOR — [20 Network Assurance](../../README.md) |
+| Level | 3 Advanced |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | CML, EVE-NG, GNS3 (Cat8000v, IOSv, IOSvL2, Ubuntu) |
+| Requirements | Cat8000v 17.9+, IOSv 15.9, IOSvL2 15.2, Ubuntu collector, Linux container — 6 nodes, see lab.yaml `requirements` |
 | Exam mapping | ENCOR 350-401 v1.2 — Network Assurance: debugs, SNMP, syslog, Flexible NetFlow, SPAN/RSPAN/ERSPAN, IP SLA, telemetry |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -301,3 +303,11 @@ port with local SPAN. Configs: [R1](configs/final/R1.cfg) · [ISP1](configs/fina
 - Prefer conditional and data-plane traces to broad debugs on production devices.
 
 > **ملاحظة:** يجب تثبيت مجس الـ IP SLA على مسار المزوّد الذي يختبره بمسار host route، وإلا سينجح عبر المزوّد الاحتياطي بعد التحويل ويتأرجح المسار الافتراضي.
+
+## 14. Cleanup and Reset
+
+1. R1: `undebug all`, `clear platform condition all`; `no telemetry ietf subscription 101` and `102`; `no monitor session 3`; remove the interface `ip flow monitor FNF-MON input` lines, then `no flow monitor FNF-MON`, `no flow exporter FNF-EXP`, `no flow record FNF-REC`; `no track 10`, `no ip sla 10`, `no ip sla 20`; remove the SNMPv3 host, user and group.
+2. ISP1/ISP2: remove any Loopback1 or static routes added for Fault A; `no ip sla responder` if ISP1 is reused.
+3. SW1: `no monitor session 1`.
+4. COLLECTOR: stop `nfcapd`, `snmptrapd` and Telegraf; delete `~/flows` and `/tmp/telemetry.out`.
+5. GNS3: stop the nodes and delete the project, or rebuild with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry --replace`. CML: Stop → Wipe → Delete.

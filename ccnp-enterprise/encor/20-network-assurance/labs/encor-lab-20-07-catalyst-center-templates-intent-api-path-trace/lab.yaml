@@ -6,16 +6,20 @@ level: intermediate
 difficulty: advanced
 estimated_time_minutes: 150
 exam_mapping:
-  - "ENCOR 350-401 v1.2: 4.5 Describe how Cisco Catalyst Center is used to apply network configuration, monitoring and management (templates, issues, path trace)"
+  - "ENCOR 350-401 v1.2: 4.5 Describe how Cisco Catalyst Center is used to apply network configuration, monitoring and management (templates, issues,
+      path trace)"
   - "ENCOR 350-401 v1.2: 6.4 Describe APIs for Cisco Catalyst Center (Intent API authentication, issues, flow-analysis)"
   - "ENCOR 350-401 v1.2: 6.5 Interpret REST API response codes and results in payload (Catalyst Center)"
 scope: exam
 platforms: [cml, eve-ng, gns3]
 validation_status: static-review
 requirements:
-  - "No Catalyst Center appliance is needed: templates are rendered locally with Jinja2 (a template language Catalyst Center supports alongside Velocity) and the API part runs in --offline mode against representative JSON in fixtures/"
-  - "Optional: the free Cisco DevNet Catalyst Center always-on sandbox (read-only; credentials from the DevNet sandbox page) for live issues calls - path trace may not be permitted there"
-  - "Cisco Catalyst 8000V 17.9+ for R1 (CML reference platform image or your own licensed image; about 4 GB RAM) and Cisco IOSv 15.9 for R2 (CML-Free can use IOL-XE)"
+  - "No Catalyst Center appliance is needed: templates are rendered locally with Jinja2 (a template language Catalyst Center supports alongside
+      Velocity) and the API part runs in --offline mode against representative JSON in fixtures/"
+  - "Optional: the free Cisco DevNet Catalyst Center always-on sandbox (read-only; credentials from the DevNet sandbox page) for live issues calls -
+      path trace may not be permitted there"
+  - "Cisco Catalyst 8000V 17.9+ for R1 (CML reference platform image or your own licensed image; about 4 GB RAM) and Cisco IOSv 15.9 for R2 (CML-Free
+      can use IOL-XE)"
   - "Ubuntu 22.04/24.04 for AUTOMATION with Python 3.10+, requests, Jinja2, PyYAML and pytest (all free); Alpine/Ubuntu containers for PC1 and SRV1 (free)"
   - "5 nodes: fits the CML-Free node limit"
 summary: >-
@@ -28,7 +32,8 @@ nodes:
   - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "HQ-R2 data-centre edge with DC-PROTECT ACL"}
   - {name: SRV1, type: server, image: "Alpine/Ubuntu container", role: "10.0.100.10/24 application on TCP 443, DNS"}
   - {name: PC1, type: workstation, image: "Alpine/Ubuntu container", role: "10.0.10.10/24 branch user"}
-  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04, Python 3.10+", config: scripts/cc_api.py, role: "10.0.99.50 template rendering, Intent API client, NTP/syslog"}
+  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04, Python 3.10+", config: scripts/cc_api.py, role: "10.0.99.50 template rendering, Intent
+      API client, NTP/syslog"}
 links:
   - {a: "R1:Gi1", b: "R2:Gi0/0", subnet: "10.255.12.0/30"}
   - {a: "R2:Gi0/1", b: "SRV1:eth0", subnet: "10.0.100.0/24"}

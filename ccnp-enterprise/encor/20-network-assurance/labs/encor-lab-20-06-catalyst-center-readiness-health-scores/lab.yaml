@@ -6,14 +6,18 @@ level: fundamentals
 difficulty: intermediate
 estimated_time_minutes: 120
 exam_mapping:
-  - "ENCOR 350-401 v1.2: 4.5 Describe how Cisco Catalyst Center is used to apply network configuration, monitoring and management (device readiness, data sources, health scores)"
+  - "ENCOR 350-401 v1.2: 4.5 Describe how Cisco Catalyst Center is used to apply network configuration, monitoring and management (device readiness,
+      data sources, health scores)"
 scope: exam
 platforms: [cml, eve-ng, gns3]
 validation_status: static-review
 requirements:
-  - "No Catalyst Center appliance is needed: a Linux 'CC-STANDIN' receives the same data sources Catalyst Center would (syslog, SNMPv3 traps, NetFlow/IPFIX on UDP 6007, NETCONF/SSH reachability), and the health-score part uses representative JSON in data/"
-  - "Optional: the free Cisco DevNet Catalyst Center always-on sandbox (read-only, credentials from the DevNet sandbox page) to compare the GUI health dashboards with this lab's model"
-  - "Cisco Catalyst 8000V 17.9+ for R1 (CML reference platform image or your own licensed image; about 4 GB RAM) - needed for NETCONF and the NBAR application field"
+  - "No Catalyst Center appliance is needed: a Linux 'CC-STANDIN' receives the same data sources Catalyst Center would (syslog, SNMPv3 traps,
+      NetFlow/IPFIX on UDP 6007, NETCONF/SSH reachability), and the health-score part uses representative JSON in data/"
+  - "Optional: the free Cisco DevNet Catalyst Center always-on sandbox (read-only, credentials from the DevNet sandbox page) to compare the GUI
+      health dashboards with this lab's model"
+  - "Cisco Catalyst 8000V 17.9+ for R1 (CML reference platform image or your own licensed image; about 4 GB RAM) - needed for NETCONF and the NBAR
+      application field"
   - "Ubuntu 22.04/24.04 for CC-STANDIN with chrony, rsyslog, snmptrapd, nfdump, tcpdump, netcat, Python 3.10+ and PyYAML (all free)"
   - "Alpine/Ubuntu container for PC1 (free); 3 nodes fit the CML-Free node limit"
 summary: >-
@@ -24,7 +28,8 @@ summary: >-
   answers with a script, and links the one Poor device back to the CPU threshold trap they generated on R1.
 nodes:
   - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Branch router BR1-R1 prepared for Catalyst Center"}
-  - {name: CC-STANDIN, type: server, image: "Ubuntu 22.04/24.04: chrony, rsyslog, snmptrapd, nfdump, Python 3", config: scripts/cc_health.py, role: "10.0.99.20 stands in for the Catalyst Center collectors"}
+  - {name: CC-STANDIN, type: server, image: "Ubuntu 22.04/24.04: chrony, rsyslog, snmptrapd, nfdump, Python
+      3", config: scripts/cc_health.py, role: "10.0.99.20 stands in for the Catalyst Center collectors"}
   - {name: PC1, type: workstation, image: "Alpine/Ubuntu container", role: "10.0.10.10/24 user generating traffic"}
 links:
   - {a: "R1:Gi1", b: "CC-STANDIN:eth0", subnet: "10.0.99.0/24"}

@@ -294,7 +294,7 @@ operation-limited debug and a conditional data-plane trace. Configs: [R1](config
 ## 14. Cleanup and Reset
 
 1. R1: `undebug all`, `clear platform condition all`, `clear platform packet-trace configuration`.
-2. R1: `no interface`-level `service-policy output LAB-SHAPE-2M` and `no policy-map LAB-SHAPE-2M` if still present; `no event manager applet APP-PATH-DOWN`, `no event manager applet APP-PATH-UP`, `no track 20`, `no track 11`-`13`, `no ip sla group schedule 1`, `no ip sla 10`-`13`, `no ip sla reaction-configuration 10`.
+2. R1: on Gi1 `no service-policy output LAB-SHAPE-2M`, then `no policy-map LAB-SHAPE-2M` if still present; `no event manager applet APP-PATH-DOWN`, `no event manager applet APP-PATH-UP`, `no track 20`, `no track 11`-`13`, `no ip sla group schedule 1`, `no ip sla 10`-`13`, `no ip sla reaction-configuration 10`.
 3. R2: remove `ip access-group DC-IN out` and `no ip access-list extended DC-IN` if left; `no ip sla responder` if you reuse R2 elsewhere.
 4. NMS: stop `snmptrapd`, remove the `createUser` line; SRV1: stop dnsmasq, the web server and iperf3.
 5. GNS3: stop the nodes and delete the project, or rebuild with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-05-ipsla-operations-reactions-conditional-debug --replace`. CML: Stop → Wipe → Delete.

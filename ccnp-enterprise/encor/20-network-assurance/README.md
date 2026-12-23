@@ -10,7 +10,7 @@
 - Configure local SPAN, RSPAN and ERSPAN and choose between them.
 - Configure IP SLA operations, object tracking and reaction to drive routing failover.
 - Explain model-driven telemetry (dial-in vs dial-out, periodic vs on-change, encodings, transports) and configure a dial-out subscription on IOS-XE.
-- Describe Catalyst Center assurance (health scores, path trace, issues).
+- Describe how Catalyst Center applies configuration (PnP, network settings, templates, SWIM, compliance), monitoring (health scores, issues, path trace) and management, using traditional and AI-powered workflows.
 
 ## Exam Mapping
 
@@ -20,7 +20,7 @@
 | Network Assurance | Configure and verify Flexible NetFlow | [Flexible NetFlow](#flexible-netflow) |
 | Network Assurance | Configure SPAN/RSPAN/ERSPAN | [Traffic mirroring](#spanrspanerspan) |
 | Network Assurance | Configure and verify IP SLA | [IP SLA](#ip-sla-and-object-tracking) |
-| Network Assurance | Catalyst Center workflows for assurance | [Catalyst Center](#catalyst-center-assurance) |
+| Network Assurance | Catalyst Center for configuration, monitoring and management (traditional and AI-powered workflows) | [Catalyst Center](#catalyst-center-configuration-monitoring-and-management-exam-topic-45) |
 | Network Assurance / Automation | Model-driven telemetry | [Telemetry](#model-driven-telemetry) |
 
 NETCONF/RESTCONF configuration (formerly in this domain) is in [Module 18](../18-netconf-and-restconf/README.md).
@@ -167,12 +167,65 @@ sequenceDiagram
     end
 ```
 
-### Catalyst Center assurance
+### Catalyst Center: configuration, monitoring and management (exam topic 4.5)
 
-Catalyst Center collects telemetry, SNMP, syslog, NetFlow and streaming data to compute
-**health scores** (network, client, application), raise **issues** with suggested
-actions, and run **path trace** (hop-by-hop path with ACL/QoS analysis), **Client 360**
-and **Device 360** timelines, plus **Intelligent Capture** for wireless.
+Cisco Catalyst Center (formerly Cisco DNA Center) is the controller and analytics platform for
+campus, branch and wireless networks. It runs as an appliance or virtual appliance, talks
+**southbound** to devices (SSH/CLI, SNMP, NETCONF, HTTPS, PnP, streaming telemetry, syslog,
+NetFlow/IPFIX) and exposes a **northbound** REST Intent API (Module 17). Menu names change between
+releases; the workflow areas below are stable.
+
+```mermaid
+flowchart LR
+    D["Design<br/>sites, network settings<br/>(AAA, DHCP/DNS, NTP, syslog, SNMP),<br/>credentials, IP pools, image repository"] --> P["Policy<br/>virtual networks, group-based<br/>access, QoS (application policy)"]
+    P --> PR["Provision<br/>PnP Day 0, assign to site,<br/>templates Day N, SD-Access fabric"]
+    PR --> A["Assurance<br/>health, issues, 360 views,<br/>path trace, AI analytics"]
+    A -. "insight → change" .-> D
+    PL["Platform<br/>Intent API, events/webhooks,<br/>ITSM integration"] --- A
+```
+
+**Configuration (traditional and intent-based workflows)**
+
+| Workflow | What it does | Device-side result |
+|---|---|---|
+| Discovery | Finds devices by IP range or CDP/LLDP using CLI (SSH) and SNMP credentials | Device in Inventory, managed |
+| Plug and Play (PnP) | Zero-touch Day-0: a factory-new device finds the controller (DHCP option 43, DNS `pnpserver`, Cisco cloud redirect) and receives an onboarding template and image | Bootstrap config, correct image |
+| Network Settings | Site-hierarchy settings (NTP, DNS, DHCP, syslog/SNMP servers, AAA, banner) inherited by every device at the site | Pushed when the device is provisioned |
+| Telemetry settings | Points syslog, SNMP traps, NetFlow (UDP 6007) and streaming telemetry at Catalyst Center; enables wired endpoint data collection (SISF device-tracking) | Assurance data sources |
+| Template Editor | Day-0/Day-N CLI templates in **Velocity** or **Jinja2**, versioned (commit) and bound to device families; variables filled at provisioning | Repeatable configuration at scale |
+| SWIM | Software image management: golden image per family/role, readiness checks, distribution, activation | Compliant images |
+| Compliance | Compares running config, startup config, image and network settings with intent; flags drift | Remediation through provisioning |
+| Policy / SD-Access | Intent such as "group A may reach group B" translated into fabric, SGT and QoS configuration | Policy without per-device CLI |
+
+**Monitoring (Assurance)**
+
+- **Data sources:** syslog, SNMP polling and traps, NetFlow/IPFIX with NBAR application data, model-driven telemetry from Catalyst 9000 (gRPC dial-out to the controller), wireless controller streaming, device-tracking (wired client IP/MAC/port), AAA/DHCP/DNS transaction data.
+- **Health scores:** every device KPI (CPU, memory, link errors, discards, reachability, AP radio and so on) scores 1–10; the **device score is the worst KPI**; 1–3 Poor, 4–7 Fair, 8–10 Good. **Network health** and **client health** are the percentage of devices or clients that are Good (client score = onboarding, plus RSSI/SNR connectivity for wireless). Site and application health follow the same idea.
+- **Issues:** rules (thresholds, events, syslog patterns) or AI models raise issues with priority P1–P4, impact, root-cause description and **suggested actions** (guided commands run through Command Runner).
+- **360 views:** Device 360, Client 360 and Application 360 show a timeline of KPIs, events and onboarding steps for one entity.
+- **Path Trace:** a flow (source, destination, protocol/port) is traced hop by hop with interface statistics, QoS and **ACL analysis** — the GUI and Intent API (`flow-analysis`) give the same answer.
+- **Sensors and Intelligent Capture:** active tests from wireless sensors and on-demand packet capture/RF data for wireless clients.
+
+**Management**
+
+Inventory and topology, SWIM and compliance (above), configuration archive and drift, RMA workflow
+(replace a failed device and restore its configuration), Command Runner, role-based access control,
+audit log, and integrations (ITSM such as ServiceNow, webhooks, syslog/SNMP northbound) driven by the
+Intent API and event notifications.
+
+**AI-powered workflows**
+
+| Capability | What changes compared with traditional monitoring |
+|---|---|
+| **AI-driven issues** (AI Network Analytics) | KPIs are learned per site, KPI and time of day in the cloud; an issue is raised when the value leaves the predicted band rather than crossing one fixed threshold. Fewer routine alerts, and anomalies below any sensible static threshold are still caught. Issues are flagged *AI-driven*. |
+| Network heatmaps, trends and peer comparison | Compare a site's KPIs with its own history and with similar sites or with anonymised peer networks to find systemic problems |
+| Machine Reasoning Engine (MRE) | Encoded troubleshooting workflows run automatically (for example checking PSIRT exposure, or reasoning over show-command output for a failed adjacency) and report the root cause |
+| AI Endpoint Analytics | Classifies endpoints (device type, OS, manufacturer) from DPI, telemetry and ML clustering, feeding group-based policy |
+| Generative AI assistant (recent releases, availability varies) | Natural-language questions over assurance data and guided workflows; outputs are suggestions that still need human approval |
+
+The traditional and AI workflows complement each other: binary or safety KPIs (device down, PoE
+failure) keep fixed rules; time-dependent KPIs (onboarding time, DHCP/AAA latency, throughput)
+benefit from baselines, which need a learning period and tuning.
 
 ## Configuration Reference
 
@@ -403,11 +456,34 @@ The directly connected ISP interface may stay reachable while the ISP's upstream
 
 </details>
 
+**Q11.** A device has KPI scores CPU 2, memory 9, link errors 10. What is its Catalyst Center health and why?
+
+<details><summary>Answer</summary>
+
+2 (Poor): device health is the worst KPI, so one failing component is never averaged away.
+
+</details>
+
+**Q12.** What makes an issue "AI-driven" in Catalyst Center, and when is that better than a fixed threshold?
+
+<details><summary>Answer</summary>
+
+It is raised when a KPI leaves a baseline learned per site and time of day (AI Network Analytics) instead of crossing one static threshold. It suits KPIs that vary with time of day (onboarding time, DHCP/AAA latency, throughput): it avoids routine alerts at normal peaks and catches anomalies below any sensible fixed threshold.
+
+</details>
+
 ## Labs
 
 | Lab | Description |
 |---|---|
-| [encor-lab-20-01-assurance-netflow-sla-telemetry](labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) | Dual-ISP branch router with IP SLA/tracked default-route failover and udp-jitter, Flexible NetFlow to nfdump, SNMPv3 and syslog, local SPAN and ERSPAN, model-driven telemetry dial-out to Telegraf, and a guided debugging exercise. |
+| [encor-lab-20-01-assurance-netflow-sla-telemetry](labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) | Advanced — dual-ISP branch router with IP SLA/tracked default-route failover and udp-jitter, Flexible NetFlow to nfdump, SNMPv3 and syslog, local SPAN and ERSPAN, model-driven telemetry dial-out to Telegraf, and a guided debugging exercise. |
+| [encor-lab-20-02-diagnostic-toolkit-ping-debug-snmp](labs/encor-lab-20-02-diagnostic-toolkit-ping-debug-snmp/README.md) | Fundamentals — NTP/syslog/SNMPv3 baseline, extended ping DF-sweep to find an MTU bottleneck, UDP vs ICMP traceroute, ACL-limited and interface-conditioned debugs, first icmp-echo/path-echo IP SLA. |
+| [encor-lab-20-03-flexible-netflow-local-span-basics](labs/encor-lab-20-03-flexible-netflow-local-span-basics/README.md) | Fundamentals — Flexible NetFlow record/monitor/exporter built step by step (local cache, NetFlow v9 to nfdump, cache timeouts) and local SPAN of a user port to tshark. |
+| [encor-lab-20-04-fnf-ipv6-nbar-sampling-rspan](labs/encor-lab-20-04-fnf-ipv6-nbar-sampling-rspan/README.md) | Intermediate — IPv4 (NBAR application) and IPv6 FNF in both directions at the WAN edge, IPFIX with option table, 1-in-10 sampler error measurement, RSPAN VLAN across two switches. |
+| [encor-lab-20-05-ipsla-operations-reactions-conditional-debug](labs/encor-lab-20-05-ipsla-operations-reactions-conditional-debug/README.md) | Intermediate — udp-jitter with responder, tcp-connect/http/dns group schedule, reaction thresholds with SNMPv3 traps, Boolean track list with EEM, IP SLA debugs and conditional IOS XE packet trace. |
+| [encor-lab-20-06-catalyst-center-readiness-health-scores](labs/encor-lab-20-06-catalyst-center-readiness-health-scores/README.md) | Fundamentals — prepare a router for Catalyst Center discovery and assurance against a collector stand-in, map settings to workflows, compute device/network/client health scores. |
+| [encor-lab-20-07-catalyst-center-templates-intent-api-path-trace](labs/encor-lab-20-07-catalyst-center-templates-intent-api-path-trace/README.md) | Intermediate — Day-N Jinja2 CLI template rendered, linted and provisioned; Intent API issue triage and path trace that finds a blocking ACL, confirmed and fixed on the devices. |
+| [encor-lab-20-08-assurance-compliance-ai-baselines](labs/encor-lab-20-08-assurance-compliance-ai-baselines/README.md) | Advanced — assurance intent design, compliance audit with remediation of a Cat8000v and Cat9kv (SISF device-tracking), and static thresholds vs learned per-hour baselines (AI-driven issues). |
 
 ## References
 

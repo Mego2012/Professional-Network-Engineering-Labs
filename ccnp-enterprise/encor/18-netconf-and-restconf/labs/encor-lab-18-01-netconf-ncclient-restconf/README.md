@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `encor-lab-18-01-netconf-ncclient-restconf` |
 | Track / Module | CCNP ENCOR — [18 NETCONF and RESTCONF](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
 | Platforms | CML, EVE-NG, GNS3 (Cat8000v + Ubuntu) |
+| Requirements | Cat8000v 17.9+ and an Ubuntu client with Python 3.10+ — 2 nodes, see lab.yaml `requirements` |
 | Exam mapping | ENCOR 350-401 v1.2 — configure and verify NETCONF and RESTCONF; model-driven programmability |
 | Validation status | Static review — scripts pass `ruff`; dry-run XML rendering executed; not run against a device |
 
@@ -278,3 +280,11 @@ capability discovery, filtered reads, transactional changes and RESTCONF parity 
 - Host-key and certificate verification apply to APIs exactly as to interactive SSH/HTTPS.
 
 > **ملاحظة:** الـ confirmed commit يطبّق التغيير مؤقتاً؛ إن لم يصل تأكيد قبل انتهاء المهلة يعيد الجهاز الإعدادات السابقة تلقائياً.
+
+## 14. Cleanup and Reset
+
+1. R1: remove what the lab created — `python3 nc_edit_config.py --host 10.0.99.11 --commit remove-loopback --number 200` (and 201 if a test left it), or `no interface Loopback200` and `no ntp server 10.0.99.50` in the CLI.
+2. Check that no confirmed commit is pending and no lock is held: `show netconf-yang datastores` and `show netconf-yang sessions`; clear a stuck session with `clear netconf-yang session <id>`.
+3. To disable the APIs: `no netconf-yang feature candidate-datastore`, `no restconf`, `no netconf-yang`.
+4. AUTOMATION: `unset LAB_NET_PASSWORD`, delete `scripts/.venv`, `__pycache__` and `r1.pem`; `ssh-keygen -R "[10.0.99.11]:830"` if R1 is rebuilt.
+5. GNS3: stop the nodes and delete the project, or rebuild with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf --replace`. CML: Stop → Wipe → Delete.
