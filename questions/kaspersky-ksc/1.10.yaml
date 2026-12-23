@@ -1,0 +1,534 @@
+certification: kaspersky-ksc
+topic: '1.10'
+questions:
+- id: kaspersky-ksc-1.10-q0001
+  difficulty: easy
+  type: single
+  question: Which KSC task compares installed software on devices against vulnerability data and lists required updates?
+  choices:
+  - id: A
+    text: Find vulnerabilities and required updates
+    explanation: Correct. Results appear under software vulnerabilities and software updates.
+  - id: B
+    text: Download updates to the Administration Server repository
+    explanation: Incorrect. Downloads Kaspersky databases and modules.
+  - id: C
+    text: Inventory (KES task for executable files)
+    explanation: Incorrect. Collects executables for Application Control.
+  - id: D
+    text: Install required updates and fix vulnerabilities
+    explanation: Incorrect. Installs updates; it does not discover them.
+  answer:
+  - A
+  explanation: Schedule it regularly, for example daily, on all managed groups.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0002
+  difficulty: easy
+  type: single
+  question: What approval states can a software update have in KSC?
+  choices:
+  - id: A
+    text: Critical, Warning, Info
+    explanation: Incorrect. These are event severities.
+  - id: B
+    text: Undefined, Approved, Declined
+    explanation: Correct. Tasks can be set to install approved updates only.
+  - id: C
+    text: Active, Inactive, Out-of-office
+    explanation: Incorrect. These are policy states.
+  - id: D
+    text: Pending, Installed, Failed
+    explanation: Incorrect. These describe installation results, not approval.
+  answer:
+  - B
+  explanation: Approve updates after testing them in a pilot group.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0003
+  difficulty: easy
+  type: single
+  question: Which KSC view lists applications installed on managed devices as reported by Network Agent?
+  choices:
+  - id: A
+    text: Policy profile list of the KES policy
+    explanation: Incorrect. Policy objects, not inventory.
+  - id: B
+    text: Event selections for Critical events
+    explanation: Incorrect. Events, not inventory.
+  - id: C
+    text: Distribution point list for the branch
+    explanation: Incorrect. DPs, not applications.
+  - id: D
+    text: Applications registry
+    explanation: Correct. Network Agent reports installed applications.
+  answer:
+  - D
+  explanation: Executable files found by the KES Inventory task appear in a separate list.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0004
+  difficulty: easy
+  type: single
+  question: Which task installs Microsoft and third-party updates for listed vulnerabilities according to rules?
+  choices:
+  - id: A
+    text: Find vulnerabilities and required updates
+    explanation: Incorrect. Scans only.
+  - id: B
+    text: Virus scan of critical areas on the affected devices
+    explanation: Incorrect. Malware scanning.
+  - id: C
+    text: Install required updates and fix vulnerabilities
+    explanation: Correct. Uses rules such as severity and approval state.
+  - id: D
+    text: Integrity check of KES modules
+    explanation: Incorrect. Module verification.
+  answer:
+  - C
+  explanation: Target a pilot group first, then production.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0005
+  difficulty: easy
+  type: single
+  question: Which licence capability is required to install patches through KSC?
+  choices:
+  - id: A
+    text: Vulnerability and Patch Management
+    explanation: Correct. Patch installation needs a tier that includes it.
+  - id: B
+    text: Kaspersky Disk Encryption with pre-boot agent
+    explanation: Incorrect. An encryption feature; it does not enable patching.
+  - id: C
+    text: Kaspersky Security Network participation
+    explanation: Incorrect. KSN provides cloud reputation, not patch installation rights.
+  - id: D
+    text: Mail Threat Protection with attachment filtering
+    explanation: Incorrect. A mail protection component; patching is licensed separately.
+  answer:
+  - A
+  explanation: Without it, vulnerability information may be visible but installation is restricted.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0006
+  difficulty: easy
+  type: single
+  question: Which registry value on a Windows device shows the update server that Windows Update uses?
+  choices:
+  - id: A
+    text: ServerAddress under HKLM\SOFTWARE\KasperskyLab\Components\NetworkAgent\Settings
+    explanation: Incorrect. Not the Windows Update source.
+  - id: B
+    text: ProxyServer under HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings
+    explanation: Incorrect. User proxy, not WU source.
+  - id: C
+    text: WUServer under HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate
+    explanation: Correct. Together with UseWUServer under the AU subkey.
+  - id: D
+    text: DhcpServer under HKLM\SYSTEM\CurrentControlSet\Services\Tcpip
+    explanation: Incorrect. DHCP, unrelated.
+  answer:
+  - C
+  explanation: Read it to detect conflicts between WSUS GPOs and the Network Agent policy.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://learn.microsoft.com/windows/deployment/update/waas-wu-settings
+  source: original
+- id: kaspersky-ksc-1.10-q0007
+  difficulty: medium
+  type: single
+  question: |-
+    Patches are approved and the task runs, but nothing installs. The licence includes patch management. Refer to the device registry. What is the likely cause?
+    ```
+    HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate
+      WUServer    REG_SZ  http://wsus01.corp.example.com:8530
+    HKLM\...\WindowsUpdate\AU
+      UseWUServer REG_DWORD 1
+    ```
+  choices:
+  - id: A
+    text: The device is in an out-of-office policy
+    explanation: Incorrect. Policy state is not the issue shown.
+  - id: B
+    text: The device lacks the KES Web Control component that downloads the patch files
+    explanation: Incorrect. Web Control filters sites; it does not download patches.
+  - id: C
+    text: Network Agent uses TLS on TCP 13000
+    explanation: Incorrect. Normal operation.
+  - id: D
+    text: A WSUS GPO controls Windows Update while KSC also tries to own it
+    explanation: Correct. Two systems fight over the WU source.
+  answer:
+  - D
+  explanation: Decide which system owns Microsoft updates; configure the other to stay out.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://learn.microsoft.com/windows/deployment/update/waas-wu-settings
+  source: original
+- id: kaspersky-ksc-1.10-q0008
+  difficulty: medium
+  type: single
+  question: Which Administration Server task synchronizes Microsoft update metadata so KSC can act as an update server for
+    Windows Update?
+  choices:
+  - id: A
+    text: Download updates to the Administration Server repository
+    explanation: Incorrect. Kaspersky databases and modules.
+  - id: B
+    text: Perform Windows Update synchronization
+    explanation: Correct. Downloads Microsoft update metadata to KSC.
+  - id: C
+    text: Backup of Administration Server data
+    explanation: Incorrect. Backup.
+  - id: D
+    text: Install Windows Update updates
+    explanation: Incorrect. Installs on devices; does not sync metadata.
+  answer:
+  - B
+  explanation: Requires WSUS components on the server host as described in the help.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two benefits does the application inventory in KSC provide? (Choose two.)
+  choices:
+  - id: A
+    text: Building Application Control categories from real executables
+    explanation: Correct. Inventory feeds allow-lists.
+  - id: B
+    text: Automatic removal of all unlicensed software
+    explanation: Incorrect. Not automatic.
+  - id: C
+    text: Creating moving rules from browser history
+    explanation: Incorrect. Moving rules do not use browser history.
+  - id: D
+    text: Licence compliance checks for third-party software
+    explanation: Correct. Know what is installed and where.
+  - id: E
+    text: Encrypting installed applications
+    explanation: Incorrect. Inventory does not encrypt anything.
+  answer:
+  - A
+  - D
+  explanation: Inventory also targets vulnerability remediation and reports.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0010
+  difficulty: medium
+  type: single
+  question: Which approach reduces the risk of a bad patch breaking all workstations?
+  choices:
+  - id: A
+    text: Install only declined updates first
+    explanation: Incorrect. Declined updates are not installed.
+  - id: B
+    text: Approve every update automatically and install it on all groups in one run
+    explanation: Incorrect. Maximizes blast radius.
+  - id: C
+    text: Install approved updates to a pilot group first, then to production
+    explanation: Correct. Staged rollout catches problems early.
+  - id: D
+    text: Disable the vulnerability scan until problems appear
+    explanation: Incorrect. Hides risk.
+  answer:
+  - C
+  explanation: Keep a pilot group representative of hardware and software.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0011
+  difficulty: medium
+  type: single
+  question: A vulnerability affects a third-party PDF reader installed on 300 devices. How can KSC remediate it?
+  choices:
+  - id: A
+    text: Install the curated third-party update via 'Install required updates and fix vulnerabilities'
+    explanation: Correct. KSC patches many popular third-party apps.
+  - id: B
+    text: Put the reader into an Application Control denylist category permanently
+    explanation: Incorrect. Blocks business use.
+  - id: C
+    text: Run klmover -dupfix on affected devices
+    explanation: Incorrect. -dupfix fixes duplicate agent IDs, not vulnerable software.
+  - id: D
+    text: Run a virus scan to remove the vulnerability
+    explanation: Incorrect. Scans do not patch.
+  answer:
+  - A
+  explanation: Check that the application is in Kaspersky's supported list.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0012
+  difficulty: medium
+  type: single
+  question: Which Network Agent policy setting determines whether users can install Windows updates themselves when KSC manages
+    them?
+  choices:
+  - id: A
+    text: Force inheritance of settings in child policies
+    explanation: Incorrect. Generic policy option.
+  - id: B
+    text: Use UDP port
+    explanation: Incorrect. Agent signalling.
+  - id: C
+    text: Synchronization interval with the Administration Server
+    explanation: Incorrect. Agent sync timing.
+  - id: D
+    text: Allow users to manage installation of Windows Update updates
+    explanation: Correct. Controls user interaction with WU.
+  answer:
+  - D
+  explanation: Set it consistently with your patch policy.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0013
+  difficulty: medium
+  type: single
+  question: Which view shows executable files that KES found during its Inventory task?
+  choices:
+  - id: A
+    text: Software vulnerabilities
+    explanation: Incorrect. Lists vulnerabilities.
+  - id: B
+    text: Executable files
+    explanation: Correct. Lists files reported by the Inventory task.
+  - id: C
+    text: Applications registry
+    explanation: Incorrect. Lists installed apps from the registry.
+  - id: D
+    text: Event selections
+    explanation: Incorrect. Lists events.
+  answer:
+  - B
+  explanation: Use it to build Application Control categories.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0014
+  difficulty: medium
+  type: single
+  question: Which task installs Microsoft updates that an administrator explicitly selects?
+  choices:
+  - id: A
+    text: Find vulnerabilities and required updates
+    explanation: Incorrect. Scans.
+  - id: B
+    text: Perform Windows Update synchronization
+    explanation: Incorrect. Server-side metadata sync.
+  - id: C
+    text: Change application components
+    explanation: Incorrect. KES components.
+  - id: D
+    text: Install Windows Update updates
+    explanation: Correct. Targets selected Microsoft updates.
+  answer:
+  - D
+  explanation: Use rules in 'Install required updates and fix vulnerabilities' for broader policies.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the task settings. Why did no updates install on the pilot group?
+    ```
+    Task: Install required updates and fix vulnerabilities  (Workstations/Pilot)
+    Rule: Install approved updates only; severity >= High
+    Updates found: 14  (approval: Undefined 14)
+    ```
+  choices:
+  - id: A
+    text: All 14 updates are Undefined, so the approved-only rule skips them
+    explanation: Correct. Approve the updates first.
+  - id: B
+    text: The severity filter excludes High
+    explanation: Incorrect. High is included by >=.
+  - id: C
+    text: Pilot groups cannot receive patches
+    explanation: Incorrect. No such limitation.
+  - id: D
+    text: The patch task needs the non-TLS agent port TCP 14000
+    explanation: Incorrect. Patch tasks use the normal agent connection; the cause is the approval state.
+  answer:
+  - A
+  explanation: Review and approve updates after the vulnerability scan.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0016
+  difficulty: hard
+  type: multiple
+  question: Your organization keeps WSUS for Microsoft updates but wants KSC for third-party patching. Which two settings
+    are appropriate? (Choose two.)
+  choices:
+  - id: A
+    text: Enable 'Perform Windows Update synchronization' and target all devices
+    explanation: Incorrect. Creates a second owner.
+  - id: B
+    text: Disable 'Find vulnerabilities and required updates'
+    explanation: Incorrect. Loses third-party visibility.
+  - id: C
+    text: Delete the WUServer value on every device
+    explanation: Incorrect. Breaks WSUS.
+  - id: D
+    text: Keep the WSUS GPO as the Windows Update source
+    explanation: Correct. WSUS remains the Microsoft owner.
+  - id: E
+    text: Configure the Network Agent policy so it does not take over Windows Update
+    explanation: Correct. Avoids conflicts.
+  answer:
+  - D
+  - E
+  explanation: 'Choose one owner for Microsoft updates: WSUS or KSC, never both configuring WUServer.'
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://learn.microsoft.com/windows/deployment/update/waas-wu-settings
+  source: original
+- id: kaspersky-ksc-1.10-q0017
+  difficulty: hard
+  type: single
+  question: Vulnerability results show a device has not reported any data for 20 days. What should be checked first?
+  choices:
+  - id: A
+    text: Whether the SIEM receives events
+    explanation: Incorrect. SIEM export does not affect vulnerability data collection.
+  - id: B
+    text: Network Agent connectivity and the schedule of the vulnerability scan task
+    explanation: Correct. No sync means no new results.
+  - id: C
+    text: The KES Firewall network type
+    explanation: Incorrect. Unlikely root cause.
+  - id: D
+    text: Whether the device has an active KES policy profile
+    explanation: Incorrect. Profiles do not stop scans.
+  answer:
+  - B
+  explanation: Use klnagchk on the device and the scan task results to find why no data arrives.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3912
+  source: original
+- id: kaspersky-ksc-1.10-q0018
+  difficulty: hard
+  type: single
+  question: Which statement best describes how KSC determines vulnerabilities on a device?
+  choices:
+  - id: A
+    text: KES performs live exploitation attempts against each installed application
+    explanation: Incorrect. No exploitation.
+  - id: B
+    text: Users report vulnerable software in the KES GUI
+    explanation: Incorrect. Not user-reported.
+  - id: C
+    text: Network Agent compares installed software with Kaspersky vulnerability data and Microsoft update metadata
+    explanation: Correct. Matching inventory against known data.
+  - id: D
+    text: The server runs a network vulnerability scanner against each IP
+    explanation: Incorrect. Not a network scan.
+  answer:
+  - C
+  explanation: Accurate inventory is the basis of vulnerability results.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0019
+  difficulty: hard
+  type: config-task
+  question: Write PowerShell for a Windows client that reports which Windows Update server is configured and whether it is
+    used. Do not change any setting.
+  model_answer: |
+    $base = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
+    $wu = Get-ItemProperty -Path $base -ErrorAction SilentlyContinue
+    $au = Get-ItemProperty -Path "$base\AU" -ErrorAction SilentlyContinue
+    [pscustomobject]@{
+        WUServer       = $wu.WUServer
+        WUStatusServer = $wu.WUStatusServer
+        UseWUServer    = $au.UseWUServer
+    }
+  explanation: Read-only check of Windows Update policy registry values.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://learn.microsoft.com/windows/deployment/update/waas-wu-settings
+  source: original
+- id: kaspersky-ksc-1.10-q0020
+  difficulty: hard
+  type: single
+  question: Third-party patching from KSC fails on devices with no Internet access. Where do the devices obtain patch files?
+  choices:
+  - id: A
+    text: Directly from each vendor's website, with no caching inside the network
+    explanation: Incorrect. Not required when KSC caches them.
+  - id: B
+    text: From the Administration Server or a distribution point that caches them
+    explanation: Correct. KSC distributes the downloaded patches.
+  - id: C
+    text: From the Web Console host
+    explanation: Incorrect. Not a patch source.
+  - id: D
+    text: From the KSN proxy on TCP 13111
+    explanation: Incorrect. Not a patch source.
+  answer:
+  - B
+  explanation: Ensure the server can download vendor patches and DPs have space.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0021
+  difficulty: medium
+  type: single
+  question: Which Network Agent policy area controls how the Windows Update search is performed on devices (for example online
+    or using cached data)?
+  choices:
+  - id: A
+    text: Windows Update search mode
+    explanation: Correct. Determines how devices search for updates.
+  - id: B
+    text: Distribution point settings
+    explanation: Incorrect. DP behaviour.
+  - id: C
+    text: Event notification settings for patch results
+    explanation: Incorrect. Notifications.
+  - id: D
+    text: Connection profiles
+    explanation: Incorrect. Network locations.
+  answer:
+  - A
+  explanation: Align search mode with your WSUS or KSC design.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.10-q0022
+  difficulty: hard
+  type: single
+  question: A vulnerability has no vendor fix yet. Which KSC-based action reduces risk while waiting?
+  choices:
+  - id: A
+    text: Approve a declined update for the vulnerability
+    explanation: Incorrect. No fix exists.
+  - id: B
+    text: Move the affected devices to Unassigned devices until a fix exists
+    explanation: Incorrect. Removes protection.
+  - id: C
+    text: Use Application Control or other KES controls to restrict the vulnerable application
+    explanation: Correct. Compensating control until a patch exists.
+  - id: D
+    text: Disable the vulnerability scan task
+    explanation: Incorrect. Hides the risk.
+  answer:
+  - C
+  explanation: Track the vulnerability and patch as soon as a fix is published.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original

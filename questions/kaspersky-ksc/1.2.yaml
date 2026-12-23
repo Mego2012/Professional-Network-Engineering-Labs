@@ -1,0 +1,561 @@
+certification: kaspersky-ksc
+topic: '1.2'
+questions:
+- id: kaspersky-ksc-1.2-q0001
+  difficulty: easy
+  type: single
+  question: Which installation type of the KSC Administration Server lets you choose the DBMS, database name, service account
+    and shared folder?
+  choices:
+  - id: A
+    text: Standard installation
+    explanation: Incorrect. Standard installation uses mostly default values for small networks.
+  - id: B
+    text: Custom installation
+    explanation: Correct. Custom installation exposes DBMS, account, shared folder, port and component choices.
+  - id: C
+    text: Stand-alone package installation
+    explanation: Incorrect. Stand-alone packages deploy Network Agent and KES to devices, not the server.
+  - id: D
+    text: Silent upgrade installation
+    explanation: Incorrect. An in-place upgrade keeps the existing settings.
+  answer:
+  - B
+  explanation: Use custom installation for anything beyond a lab so the database, account and paths are deliberate choices.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0002
+  difficulty: easy
+  type: single
+  question: What is the default name of the shared folder that KSC setup creates to store installation packages and updates?
+  choices:
+  - id: A
+    text: NETLOGON
+    explanation: Incorrect. NETLOGON is a domain controller share for logon scripts.
+  - id: B
+    text: KSCREPO
+    explanation: Incorrect. No share with this name is created by setup.
+  - id: C
+    text: ADMIN$
+    explanation: Incorrect. ADMIN$ is the Windows administrative share used during push installation.
+  - id: D
+    text: KLSHARE
+    explanation: Correct. Setup creates the KLSHARE shared folder by default.
+  answer:
+  - D
+  explanation: Place KLSHARE on a drive sized for packages and update files.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0003
+  difficulty: easy
+  type: single
+  question: What is the default TCP port that browsers use to reach the KSC Web Console?
+  choices:
+  - id: A
+    text: '8061'
+    explanation: Incorrect. 8061 publishes installation packages over HTTPS.
+  - id: B
+    text: '13299'
+    explanation: Incorrect. 13299 is the Administration Server's Web Console/OpenAPI listener, not the browser port.
+  - id: C
+    text: '8080'
+    explanation: Correct. The Web Console server (Node.js) listens on 8080 by default; it can be changed at installation.
+  - id: D
+    text: '443'
+    explanation: Incorrect. 443 is used by the iOS MDM server when mobile devices are managed.
+  answer:
+  - C
+  explanation: 'Two legs: browser → Web Console host (8080), Web Console → Administration Server (13299).'
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0004
+  difficulty: easy
+  type: single
+  question: Which wizard runs after the first Administration Server installation to configure licensing, KSN participation,
+    notifications and default tasks and policies?
+  choices:
+  - id: A
+    text: Quick Start Wizard
+    explanation: Correct. The Quick Start Wizard performs the initial configuration of the server.
+  - id: B
+    text: Remote Installation Wizard
+    explanation: Incorrect. That wizard deploys applications to devices.
+  - id: C
+    text: Administration Server Migration Wizard
+    explanation: Incorrect. Migration is a separate procedure, not initial configuration.
+  - id: D
+    text: New Task Wizard
+    explanation: Incorrect. The task wizard creates individual tasks only.
+  answer:
+  - A
+  explanation: The wizard also creates the Backup of Administration Server data task and the Download updates to the Administration
+    Server repository task.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.2-q0005
+  difficulty: easy
+  type: single
+  question: Which TCP port does Microsoft SQL Server listen on by default for a default instance used as the KSC database?
+  choices:
+  - id: A
+    text: '3306'
+    explanation: Incorrect. 3306 is MySQL.
+  - id: B
+    text: '5432'
+    explanation: Incorrect. 5432 is PostgreSQL / Postgres Pro.
+  - id: C
+    text: '1434'
+    explanation: Incorrect. UDP 1434 is the SQL Browser service used to locate named instances, not the default instance port.
+  - id: D
+    text: '1433'
+    explanation: Correct. The KSC 15.1 port page lists 1433 for Microsoft SQL Server.
+  answer:
+  - D
+  explanation: A remote DBMS needs its port open from the Administration Server only.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0006
+  difficulty: easy
+  type: single
+  question: According to the KSC 15.1 backup documentation, at what time does the backup task created by the Quick Start Wizard
+    run by default?
+  choices:
+  - id: A
+    text: Daily at 4:00 AM
+    explanation: Correct. The wizard creates a daily backup task at 4:00 AM.
+  - id: B
+    text: Weekly on Sunday at midnight
+    explanation: Incorrect. The default is daily, not weekly.
+  - id: C
+    text: Every hour
+    explanation: Incorrect. Hourly is typical for the update download task, not backup.
+  - id: D
+    text: It is not scheduled until an administrator creates it
+    explanation: Incorrect. The wizard creates the task automatically.
+  answer:
+  - A
+  explanation: 'Set a backup password in the task properties: the task is created with a blank password.'
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.2-q0007
+  difficulty: medium
+  type: single
+  question: KSC 15.1 will use a remote SQL Server with Windows authentication. Which account choice for the Administration
+    Server service is appropriate?
+  choices:
+  - id: A
+    text: The built-in local Administrator of the KSC host
+    explanation: Incorrect. A local account cannot authenticate to a remote SQL Server with Windows authentication.
+  - id: B
+    text: A member of Domain Admins so that the service can reach every managed device and the SQL host
+    explanation: Incorrect. The service does not need domain-wide rights.
+  - id: C
+    text: A dedicated domain service account with only the database rights KSC needs
+    explanation: Correct. SQL Server can authenticate a domain account; least privilege limits exposure.
+  - id: D
+    text: The sa SQL login stored in the setup response file
+    explanation: Incorrect. Using sa is excessive and conflicts with Windows authentication.
+  answer:
+  - C
+  explanation: Typically the account needs the right to create the database during installation and db_owner on the KSC database
+    afterwards.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0008
+  difficulty: medium
+  type: multiple
+  question: A new KSC 15.1 Windows deployment must not need a Windows server licence for SQL Server Enterprise. Which two
+    DBMS choices are supported for the Administration Server database? (Choose two.)
+  choices:
+  - id: A
+    text: Microsoft Access
+    explanation: Incorrect. Not a supported KSC DBMS.
+  - id: B
+    text: SQLite embedded database
+    explanation: Incorrect. Not a supported KSC DBMS.
+  - id: C
+    text: Oracle Database
+    explanation: Incorrect. Not a supported KSC DBMS.
+  - id: D
+    text: MySQL or MariaDB
+    explanation: Correct. Supported, listed with port 3306.
+  - id: E
+    text: PostgreSQL or Postgres Pro
+    explanation: Correct. Supported, listed with port 5432.
+  answer:
+  - D
+  - E
+  explanation: Check the supported versions of each DBMS in the hardware and software requirements for your build.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0009
+  difficulty: medium
+  type: single
+  question: Why should the KSC distribution be verified before running setup on the Administration Server host?
+  choices:
+  - id: A
+    text: Because unsigned installers cannot create the KLSHARE folder
+    explanation: Incorrect. Folder creation is unrelated to signature verification.
+  - id: B
+    text: To confirm its digital signature so a tampered installer is not run with admin rights
+    explanation: Correct. The installer runs with high privileges on a central management server.
+  - id: C
+    text: To unlock the trial licence that is embedded in the installer
+    explanation: Incorrect. Licences are added in the wizard, not via signature checks.
+  - id: D
+    text: Because KSC setup refuses to run until the SHA-256 hash of the file is typed in manually
+    explanation: Incorrect. Setup does not ask for a hash.
+  answer:
+  - B
+  explanation: Download only from the official site and check the signature (Get-AuthenticodeSignature on Windows).
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/236687
+  source: original
+- id: kaspersky-ksc-1.2-q0010
+  difficulty: medium
+  type: single
+  question: The KSC Web Console is installed on a separate host WEB01. What must its installation reference so that it trusts
+    the Administration Server KSC01?
+  choices:
+  - id: A
+    text: KSC01's address, port 13299 and the Administration Server certificate
+    explanation: Correct. The Web Console stores trusted Administration Servers with their certificates.
+  - id: B
+    text: The Network Agent installation package from KLSHARE
+    explanation: Incorrect. Packages are for devices, not for console trust.
+  - id: C
+    text: KSC01's address, port 13291 and the TLS certificate of the SQL Server instance
+    explanation: Incorrect. 13291 is the MMC port and the SQL certificate is irrelevant.
+  - id: D
+    text: A domain admin password saved in the Web Console configuration
+    explanation: Incorrect. Credentials are entered at logon, not stored for trust.
+  answer:
+  - A
+  explanation: If the server certificate is reissued, the Web Console's trusted server entry must be updated or logon fails.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0011
+  difficulty: medium
+  type: single
+  question: After installing KES 12.x packages on the server, the policy wizard does not offer KES settings. What was skipped?
+  choices:
+  - id: A
+    text: Opening TCP 14000 in the server firewall
+    explanation: Incorrect. Ports do not affect which policy types the console offers.
+  - id: B
+    text: Running the Quick Start Wizard a second time so that it registers the new KES version
+    explanation: Incorrect. The wizard does not install plug-ins.
+  - id: C
+    text: Installing the KES management (or web) plug-in on the console
+    explanation: Correct. Without the plug-in the console cannot show or edit KES settings.
+  - id: D
+    text: Restarting the SQL Server service
+    explanation: Incorrect. The DBMS does not hold plug-in code.
+  answer:
+  - C
+  explanation: Install plug-ins on every console host (MMC) or in the Web Console before creating policies.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.2-q0012
+  difficulty: medium
+  type: single
+  question: Which PowerShell command creates an inbound rule on the Administration Server for Network Agent TLS connections?
+  choices:
+  - id: A
+    text: New-NetFirewallRule -DisplayName 'KSC agents' -Direction Outbound -Protocol TCP -RemotePort 13000 -Action Allow
+    explanation: Incorrect. An outbound rule does not open the server's listener.
+  - id: B
+    text: New-NetFirewallRule -DisplayName 'KSC agents' -Direction Inbound -Protocol TCP -LocalPort 13000 -Action Allow
+    explanation: Correct. Inbound TCP 13000 on the server is the agent TLS listener.
+  - id: C
+    text: New-NetFirewallRule -DisplayName 'KSC agents' -Direction Inbound -Protocol TCP -LocalPort 13291 -Action Allow
+    explanation: Incorrect. 13291 is the console port, not the agent port.
+  - id: D
+    text: New-NetFirewallRule -DisplayName 'KSC agents' -Direction Inbound -Protocol UDP -LocalPort 15000 -Action Allow
+    explanation: Incorrect. UDP 15000 is a listener on managed devices.
+  answer:
+  - B
+  explanation: Setup normally adds firewall exceptions; explicit rules are needed when firewall rules are centrally managed
+    by GPO.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0013
+  difficulty: medium
+  type: single
+  question: Which Windows service name indicates the KSC 15.1 Administration Server on Windows?
+  choices:
+  - id: A
+    text: klnagent
+    explanation: Incorrect. klnagent is the Network Agent service.
+  - id: B
+    text: MSSQL$KSCSQL
+    explanation: Incorrect. That would be a named SQL Server instance, not KSC.
+  - id: C
+    text: avp
+    explanation: Incorrect. avp is the Kaspersky Endpoint Security service.
+  - id: D
+    text: kladminserver
+    explanation: Correct. The Administration Server runs as the kladminserver service.
+  answer:
+  - D
+  explanation: Verify with Get-Service kladminserver, klnagent after installation.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0014
+  difficulty: medium
+  type: single
+  question: On KSC Linux, which local accounts must exist before running the post-installation script, as used in the project's
+    lab?
+  choices:
+  - id: A
+    text: A postgres account with the kladmins primary group
+    explanation: Incorrect. postgres is the DBMS account; KSC uses its own.
+  - id: B
+    text: A ksc service account whose primary group is kladmins
+    explanation: Correct. KSC Linux runs its services as ksc with the kladmins group.
+  - id: C
+    text: The root account, with every KSC service configured to run as root and no extra group
+    explanation: Incorrect. Services do not run as root by design.
+  - id: D
+    text: A domain account mapped through Samba
+    explanation: Incorrect. KSC Linux does not require a domain account for its services.
+  answer:
+  - B
+  explanation: The lab creates the ksc user and kladmins group (plus the IAM account in 16.x) before running postinstall.pl.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/16/en-US/
+  source: original
+- id: kaspersky-ksc-1.2-q0015
+  difficulty: medium
+  type: single
+  question: Which script completes the installation of the KSC Linux Administration Server after the package is installed?
+  choices:
+  - id: A
+    text: /opt/kaspersky/ksc64/lib/bin/setup/postinstall.pl
+    explanation: Correct. The post-installation script configures the DBMS connection, accounts and ports.
+  - id: B
+    text: /usr/bin/kscinit.sh
+    explanation: Incorrect. No such script is part of KSC Linux.
+  - id: C
+    text: /etc/ksc-web-console-setup.json
+    explanation: Incorrect. That is the Web Console response file, not a script.
+  - id: D
+    text: /opt/kaspersky/ksc64/sbin/klnagchk
+    explanation: Incorrect. klnagchk checks Network Agent connectivity.
+  answer:
+  - A
+  explanation: Run postinstall.pl with sudo; it prompts for the DBMS, account and port settings.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/16/en-US/
+  source: original
+- id: kaspersky-ksc-1.2-q0016
+  difficulty: medium
+  type: single
+  question: How is the KSC Web Console for Linux given its address, port and trusted Administration Server during installation?
+  choices:
+  - id: A
+    text: Command-line flags passed to klnagchk
+    explanation: Incorrect. klnagchk is a Network Agent utility.
+  - id: B
+    text: An interactive first-run wizard that opens in the browser on https://<host>:8080 after the package installs
+    explanation: Incorrect. The Linux package does not use a browser wizard for installation parameters.
+  - id: C
+    text: A GPO linked to the Linux host's OU
+    explanation: Incorrect. GPOs do not configure Linux packages.
+  - id: D
+    text: A response file /etc/ksc-web-console-setup.json created before installing the package
+    explanation: Correct. The Linux Web Console installer reads its parameters from this response file.
+  answer:
+  - D
+  explanation: Copy the template for your exact version from the help article on Web Console installation parameters; the
+    fields differ between versions.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/16/en-US/
+  source: original
+- id: kaspersky-ksc-1.2-q0017
+  difficulty: hard
+  type: scenario
+  question: |-
+    KSC Linux 16 logon fails although the Web Console page loads. Network Agents still connect. Refer to the output. What is the most likely cause?
+    ```
+    $ systemctl is-active kladminserver_srv kliam_srv klwebsrv_srv
+    active
+    inactive
+    active
+    ```
+  choices:
+  - id: A
+    text: PostgreSQL is listening on 3306 instead of 5432
+    explanation: Incorrect. A DBMS fault would also stop the Administration Server.
+  - id: B
+    text: UDP 15000 is blocked on the clients
+    explanation: Incorrect. Agent signalling ports do not affect console logon.
+  - id: C
+    text: The IAM service that authenticates Web Console users is stopped
+    explanation: Correct. Web Console 16 logon depends on the IAM service; agents do not.
+  - id: D
+    text: The Administration Server service has failed
+    explanation: Incorrect. kladminserver_srv is active and agents still connect.
+  answer:
+  - C
+  explanation: Check journalctl -u kliam_srv, then start it; the agent path does not use IAM, which isolates the fault.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/16/en-US/
+  source: original
+- id: kaspersky-ksc-1.2-q0018
+  difficulty: hard
+  type: scenario
+  question: |-
+    A KSC Linux server's Administration Server keeps restarting. Refer to the output. What should be fixed first?
+    ```
+    $ grep kscl01 /etc/hosts
+    127.0.1.1   kscl01.corp.example.com kscl01
+    $ getent hosts kscl01.corp.example.com
+    127.0.1.1       kscl01.corp.example.com kscl01
+    ```
+  choices:
+  - id: A
+    text: Add a second A record for kscl01.corp.example.com that points to 127.0.0.1 as a fallback
+    explanation: Incorrect. That makes resolution worse.
+  - id: B
+    text: Remove the loopback mapping so the FQDN resolves to the server's real IP
+    explanation: Correct. The server FQDN must resolve to an address that clients and services can reach.
+  - id: C
+    text: Change the Web Console port from 8080 to 443
+    explanation: Incorrect. The port is unrelated to name resolution.
+  - id: D
+    text: Reinstall the database on port 1433
+    explanation: Incorrect. KSC Linux does not use SQL Server.
+  answer:
+  - B
+  explanation: Distribution images often map the host name to 127.0.1.1; KSC and its IAM need the FQDN to resolve to the real
+    interface address (and matching reverse DNS).
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/16/en-US/
+  source: original
+- id: kaspersky-ksc-1.2-q0019
+  difficulty: hard
+  type: single
+  question: During KSC 15.1 installation on Windows, setup stops at the database step when pointing to KSC01\KSCSQL. The SQL
+    service is running. Which check is most relevant for a named instance?
+  choices:
+  - id: A
+    text: UDP 15000 is open on KSC01
+    explanation: Incorrect. That is a Network Agent listener.
+  - id: B
+    text: The KLSHARE folder already exists and grants Everyone Full Control on the share and NTFS
+    explanation: Incorrect. The share is created later and needs no such permissions.
+  - id: C
+    text: TCP 8061 is open in the firewall
+    explanation: Incorrect. Package publishing is unrelated to the DB step.
+  - id: D
+    text: SQL Server Browser and the instance's TCP port are reachable from setup
+    explanation: Correct. Named instances are located through SQL Browser (UDP 1434) unless a static port is used.
+  answer:
+  - D
+  explanation: Also confirm the setup account has the right to create the database.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0020
+  difficulty: hard
+  type: config-task
+  question: Write PowerShell for the Administration Server KSC01 that creates inbound firewall rules for Network Agent TLS
+    (TCP and the UDP shutdown notifications) and for the Administration Console and Web Console/OpenAPI ports, with the console
+    and API rules limited to the admin subnet 10.0.100.0/24. Put all rules in the group 'Kaspersky Security Center'.
+  model_answer: |
+    $g = 'Kaspersky Security Center'
+    New-NetFirewallRule -DisplayName 'KSC - Network Agent TLS (TCP 13000)' -Direction Inbound -Protocol TCP -LocalPort 13000 -Action Allow -Profile Domain -Group $g
+    New-NetFirewallRule -DisplayName 'KSC - Device shutdown notices (UDP 13000)' -Direction Inbound -Protocol UDP -LocalPort 13000 -Action Allow -Profile Domain -Group $g
+    New-NetFirewallRule -DisplayName 'KSC - Administration Console (TCP 13291)' -Direction Inbound -Protocol TCP -LocalPort 13291 -RemoteAddress 10.0.100.0/24 -Action Allow -Profile Domain -Group $g
+    New-NetFirewallRule -DisplayName 'KSC - Web Console/OpenAPI (TCP 13299)' -Direction Inbound -Protocol TCP -LocalPort 13299 -RemoteAddress 10.0.100.0/24 -Action Allow -Profile Domain -Group $g
+    # Verify
+    Get-NetFirewallRule -Group $g | Get-NetFirewallPortFilter | Select-Object Protocol, LocalPort
+  explanation: Agent rules must accept all client subnets; console and API ports are scoped to admin hosts.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.2-q0021
+  difficulty: hard
+  type: single
+  question: The Quick Start Wizard created the backup task. What security gap remains until the administrator edits it?
+  choices:
+  - id: A
+    text: The task stores backups on the Web Console host
+    explanation: Incorrect. The default folder is on the Administration Server host.
+  - id: B
+    text: The task is disabled until a licence is activated
+    explanation: Incorrect. The task runs on schedule from creation.
+  - id: C
+    text: The task has a blank password, so keys and certificates in the backup are not encrypted
+    explanation: Correct. The documentation states the task is created with a blank password by default.
+  - id: D
+    text: The task backs up only the event log and skips the Administration Server database and its certificate
+    explanation: Incorrect. The task backs up the database, settings and certificates.
+  answer:
+  - C
+  explanation: Without a password, certificate keys, licence keys and disk-encryption keys in the backup are stored unencrypted.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.2-q0022
+  difficulty: hard
+  type: multiple
+  question: Which two actions belong to a secure initial configuration of a new Administration Server? (Choose two.)
+  choices:
+  - id: A
+    text: Grant KSC administration rights to an AD group such as CORP\GG-KSC-Admins
+    explanation: Correct. Group-based roles are auditable and easy to revoke.
+  - id: B
+    text: Open TCP 14000 for all subnets to support any agent version
+    explanation: Incorrect. Keeps an unencrypted channel open without need.
+  - id: C
+    text: Use a dedicated remote installation account that is local admin on clients only
+    explanation: Correct. Limits the blast radius if a client is compromised.
+  - id: D
+    text: Store the backup password in the backup task description for recovery
+    explanation: Incorrect. Secrets must not be stored in task descriptions.
+  - id: E
+    text: Run the Administration Server service as a Domain Admin
+    explanation: Incorrect. Excessive privilege for a central service.
+  answer:
+  - A
+  - C
+  explanation: Least privilege for service, installation and administrator accounts is the core of KSC hardening.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/236687
+  source: original

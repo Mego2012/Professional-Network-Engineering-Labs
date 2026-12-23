@@ -1,0 +1,543 @@
+certification: kaspersky-ksc
+topic: '1.3'
+questions:
+- id: kaspersky-ksc-1.3-q0001
+  difficulty: easy
+  type: single
+  question: Where does KSC place newly discovered devices that no rule or administrator has assigned yet?
+  choices:
+  - id: A
+    text: Device selections
+    explanation: Incorrect. Selections are queries, not containers.
+  - id: B
+    text: Unassigned devices
+    explanation: Correct. Discovered devices land in Unassigned devices until moved.
+  - id: C
+    text: Managed devices (root group)
+    explanation: Incorrect. Only assigned devices are in the managed tree.
+  - id: D
+    text: The Administration Server node
+    explanation: Incorrect. The server node holds settings, not discovered devices.
+  answer:
+  - B
+  explanation: Nothing is deployed to unassigned devices until they are moved to a managed group or targeted directly by a
+    task.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0002
+  difficulty: easy
+  type: single
+  question: Which discovery method finds computer accounts even when the computers are switched off?
+  choices:
+  - id: A
+    text: Zeroconf polling
+    explanation: Incorrect. Zeroconf polling discovers live IPv6 hosts.
+  - id: B
+    text: Windows network polling
+    explanation: Incorrect. Windows network polling relies on devices announcing themselves.
+  - id: C
+    text: Active Directory polling
+    explanation: Correct. It reads computer objects from the directory over LDAP.
+  - id: D
+    text: IP range polling
+    explanation: Incorrect. IP polling finds only hosts that answer at poll time.
+  answer:
+  - C
+  explanation: AD polling is fast and reliable in domains but also lists stale computer accounts.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.3-q0003
+  difficulty: easy
+  type: single
+  question: Which domain controller port does KSC use for unencrypted LDAP when polling Active Directory?
+  choices:
+  - id: A
+    text: '389'
+    explanation: Correct. The port page lists 389 (LDAP over TCP or UDP).
+  - id: B
+    text: '88'
+    explanation: Incorrect. 88 is Kerberos authentication.
+  - id: C
+    text: '3268'
+    explanation: Incorrect. 3268 is the Global Catalog port, not listed for KSC polling.
+  - id: D
+    text: '636'
+    explanation: Incorrect. 636 is LDAP over TLS.
+  answer:
+  - A
+  explanation: Prefer LDAPS (636) where the domain controllers have certificates.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.3-q0004
+  difficulty: easy
+  type: single
+  question: Which KSC object automatically moves devices from Unassigned devices into a chosen administration group?
+  choices:
+  - id: A
+    text: An event selection filtered by device name
+    explanation: Incorrect. Event selections query events.
+  - id: B
+    text: An update task
+    explanation: Incorrect. Update tasks deliver databases and modules.
+  - id: C
+    text: A policy profile with an activation rule
+    explanation: Incorrect. Profiles change settings inside a policy; they do not move devices.
+  - id: D
+    text: A device moving rule
+    explanation: Correct. Moving rules evaluate conditions and move matching devices to a target group.
+  answer:
+  - D
+  explanation: Moving rules can use AD OU, IP range, OS, device name, tags, Network Agent presence and other conditions.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0005
+  difficulty: easy
+  type: single
+  question: How many administration groups can a single managed device belong to at a time?
+  choices:
+  - id: A
+    text: One
+    explanation: Correct. Each device is a member of exactly one administration group.
+  - id: B
+    text: One per installed Kaspersky application
+    explanation: Incorrect. Applications share the device's single group.
+  - id: C
+    text: Up to two, one per console
+    explanation: Incorrect. Group membership does not depend on the console.
+  - id: D
+    text: Any number, like AD security groups
+    explanation: Incorrect. Administration groups are a tree, not overlapping sets.
+  answer:
+  - A
+  explanation: Use tags and device selections for overlapping sets; use groups for the management tree.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0006
+  difficulty: easy
+  type: single
+  question: Which discovery method is the best choice for a workgroup segment 10.0.20.0/24 that is not part of AD?
+  choices:
+  - id: A
+    text: Active Directory polling of corp.example.com
+    explanation: Incorrect. Workgroup machines have no AD accounts.
+  - id: B
+    text: Synchronizing groups with AD OUs
+    explanation: Incorrect. This also depends on AD objects.
+  - id: C
+    text: IP range polling of 10.0.20.0/24
+    explanation: Correct. IP polling probes addresses in configured ranges.
+  - id: D
+    text: Exporting events to a SIEM
+    explanation: Incorrect. SIEM export does not discover devices.
+  answer:
+  - C
+  explanation: Keep IP ranges tight and ensure reverse DNS exists so discovered devices get names.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0007
+  difficulty: medium
+  type: single
+  question: A moving rule must keep laptops in the right group when IT moves their AD computer objects between OUs. Which
+    apply mode fits?
+  choices:
+  - id: A
+    text: Run manually from the rule list only
+    explanation: Incorrect. Manual runs do not track later OU changes.
+  - id: B
+    text: Run once for each device
+    explanation: Incorrect. Each device is moved only the first time it matches.
+  - id: C
+    text: Run once for each device, then at every Network Agent reinstallation
+    explanation: Incorrect. Re-evaluates only after an agent reinstall.
+  - id: D
+    text: Rule works continuously
+    explanation: Correct. Continuous rules re-evaluate devices and move them when conditions change.
+  answer:
+  - D
+  explanation: Continuous rules can conflict with manual moves by administrators; document which method owns placement.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0008
+  difficulty: medium
+  type: single
+  question: A moving rule does not move devices that are already in Managed devices/Workstations. Which rule option explains
+    this?
+  choices:
+  - id: A
+    text: Include child OUs in the Active Directory condition
+    explanation: Incorrect. This widens the OU condition rather than excluding grouped devices.
+  - id: B
+    text: Move only devices that do not belong to an administration group
+    explanation: Correct. With this option the rule ignores devices already in groups.
+  - id: C
+    text: Synchronize the group structure with the Active Directory OU tree
+    explanation: Incorrect. That is a group option, not a moving-rule option.
+  - id: D
+    text: Run once for each device, then each time Network Agent is reinstalled on it
+    explanation: Incorrect. This controls frequency, not which devices are eligible.
+  answer:
+  - B
+  explanation: Clear the option, or move such devices manually, if existing members must be re-sorted.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0009
+  difficulty: medium
+  type: single
+  question: 'Two moving rules match the same unassigned device: Rule 1 (IP 10.0.10.0/24 → Branch-1) is above Rule 2 (OS Windows
+    Server → Servers). What happens?'
+  choices:
+  - id: A
+    text: Rule 1 moves the device because rules are evaluated in list order
+    explanation: Correct. The first matching rule in the ordered list moves the device.
+  - id: B
+    text: Rule 2 wins because operating-system conditions always outrank IP address conditions
+    explanation: Incorrect. Conditions have no built-in priority; list order decides.
+  - id: C
+    text: Neither rule applies and the device stays unassigned
+    explanation: Incorrect. A match on the first rule is enough.
+  - id: D
+    text: The device is placed into both target groups at once
+    explanation: Incorrect. A device belongs to one group only.
+  answer:
+  - A
+  explanation: Put the most specific rules at the top of the list.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0010
+  difficulty: medium
+  type: multiple
+  question: Which two conditions can a KSC device moving rule evaluate? (Choose two.)
+  choices:
+  - id: A
+    text: The number of threats detected last week
+    explanation: Incorrect. Threat counts drive device status, not moving rules.
+  - id: B
+    text: The KES policy profile currently active
+    explanation: Incorrect. Profiles depend on the group, so they cannot place devices.
+  - id: C
+    text: The device's IP address range
+    explanation: Correct. Network conditions include IP ranges.
+  - id: D
+    text: The Active Directory OU of the device
+    explanation: Correct. AD conditions include OU and group membership.
+  - id: E
+    text: The free disk space on the Administration Server
+    explanation: Incorrect. Server resources are not device conditions.
+  answer:
+  - C
+  - D
+  explanation: Other rule conditions include OS, device name, tags and whether Network Agent is installed.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0011
+  difficulty: medium
+  type: single
+  question: Why do policies of the root Managed devices group not apply to a device in Unassigned devices?
+  choices:
+  - id: A
+    text: Policies apply only after the device has completed at least one full virus scan
+    explanation: Incorrect. Scans are not a prerequisite.
+  - id: B
+    text: Policies apply only to administration groups under Managed devices
+    explanation: Correct. Unassigned devices are outside the managed tree.
+  - id: C
+    text: Unassigned devices accept only out-of-office policies from the root group
+    explanation: Incorrect. No policy type targets unassigned devices.
+  - id: D
+    text: Policies need the device's MAC address in AD
+    explanation: Incorrect. AD does not store MAC addresses for KSC.
+  answer:
+  - B
+  explanation: Move the device into a managed group to apply group policies and tasks.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0012
+  difficulty: medium
+  type: single
+  question: IP range polling finds 40 hosts in 10.0.20.0/24 but all appear by IP address instead of name. What is the most
+    likely missing prerequisite?
+  choices:
+  - id: A
+    text: A secondary Administration Server in the subnet
+    explanation: Incorrect. No server is required for naming.
+  - id: B
+    text: A KSN proxy on TCP 13111
+    explanation: Incorrect. KSN proxy is for reputation lookups.
+  - id: C
+    text: An LDAP connection from the server to a domain controller on TCP 389
+    explanation: Incorrect. IP polling does not query AD.
+  - id: D
+    text: Reverse DNS (PTR) records for the range
+    explanation: Correct. IP polling resolves names by reverse lookup.
+  answer:
+  - D
+  explanation: Create a reverse lookup zone with dynamic registration, or add PTR records, before relying on name-based rules.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0013
+  difficulty: medium
+  type: single
+  question: What is a tagging rule used for in KSC device management?
+  choices:
+  - id: A
+    text: Automatically encrypting removable drives labelled with a tag
+    explanation: Incorrect. Encryption is configured in KES policies.
+  - id: B
+    text: Automatically naming devices according to a pattern
+    explanation: Incorrect. KSC does not rename devices.
+  - id: C
+    text: Automatically assigning tags to devices that match conditions
+    explanation: Correct. Tags can then drive moving rules, selections and profile activation.
+  - id: D
+    text: Automatically removing devices that have been offline for long
+    explanation: Incorrect. Removal is a separate server setting.
+  answer:
+  - C
+  explanation: Tags provide a flexible attribute that crosses group boundaries.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0014
+  difficulty: medium
+  type: single
+  question: Which group option builds the KSC group tree to match the AD OU structure without separate moving rules?
+  choices:
+  - id: A
+    text: Inherit settings from the parent policy of the group
+    explanation: Incorrect. That is a policy option.
+  - id: B
+    text: Synchronize the administration group structure with Active Directory OUs
+    explanation: Correct. The group mirrors the OU hierarchy.
+  - id: C
+    text: Force inheritance of settings in child policies
+    explanation: Incorrect. That is also a policy option.
+  - id: D
+    text: Assign distribution points automatically in server properties
+    explanation: Incorrect. That affects distribution points, not groups.
+  answer:
+  - B
+  explanation: It is simple but mirrors AD design decisions that may not suit security management.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0015
+  difficulty: medium
+  type: single
+  question: Which Network Agent port also serves broadcast discovery of other Network Agents in the same broadcast domain?
+  choices:
+  - id: A
+    text: UDP 15000
+    explanation: Correct. The 15.1 port list names UDP broadcast on 15000 for discovering other agents.
+  - id: B
+    text: UDP 13000
+    explanation: Incorrect. UDP 13000 on the server receives power-off notices.
+  - id: C
+    text: UDP 15001
+    explanation: Incorrect. 15001 receives multicast requests from a distribution point.
+  - id: D
+    text: TCP 13000
+    explanation: Incorrect. 13000 is the TLS connection to the server.
+  answer:
+  - A
+  explanation: Distribution points can use this to poll their network segment.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.3-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the moving rules. CL15 is a Windows 11 laptop in OU=Workstations,OU=HQ with IP 10.0.10.15 and no group yet. Where is it moved?
+    ```
+    Order  Rule                      Condition                                   Target group
+    1      Servers by OS             OS = Windows Server (any)                   Servers
+    2      Branch-1 by subnet        IP 10.0.10.0/24                             Workstations/Branch-1
+    3      HQ by OU                  OU=Workstations,OU=HQ (include child OUs)   Workstations/HQ
+    ```
+  choices:
+  - id: A
+    text: Servers
+    explanation: Incorrect. The device runs Windows 11, so rule 1 does not match.
+  - id: B
+    text: It stays in Unassigned devices
+    explanation: Incorrect. At least one rule matches.
+  - id: C
+    text: Workstations/HQ
+    explanation: Incorrect. Rule 3 would match, but rule 2 is earlier in the list.
+  - id: D
+    text: Workstations/Branch-1
+    explanation: Correct. Rule 1 does not match; rule 2 matches first by IP and moves it.
+  answer:
+  - D
+  explanation: Order specific identity rules (OU) above broad subnet rules if OU should win.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0017
+  difficulty: hard
+  type: scenario
+  question: |-
+    An administrator moved CL20 manually from Workstations/HQ to Quarantine, but within an hour it returns to Workstations/HQ. Which rule configuration causes this?
+    ```
+    Rule: HQ by OU
+      Condition: OU=Workstations,OU=HQ
+      Apply: Rule works continuously
+      Move only devices that do not belong to an administration group: cleared
+    ```
+  choices:
+  - id: A
+    text: The Quarantine group has Force inheritance enabled
+    explanation: Incorrect. Inheritance concerns policies, not group membership.
+  - id: B
+    text: Network Agent on CL20 uses TCP 14000
+    explanation: Incorrect. The agent port does not affect group placement.
+  - id: C
+    text: A continuous rule that also processes grouped devices moves CL20 back
+    explanation: Correct. Continuous mode plus processing of grouped devices re-applies the rule.
+  - id: D
+    text: CL20 has two group memberships and KSC picks the first
+    explanation: Incorrect. A device has only one group.
+  answer:
+  - C
+  explanation: Either exclude quarantined devices by a tag in the rule or select the 'do not belong to a group' option.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0018
+  difficulty: hard
+  type: multiple
+  question: AD polling shows 300 computers, but 70 of them have not logged on to the domain for six months. Which two actions
+    keep the KSC inventory accurate? (Choose two.)
+  choices:
+  - id: A
+    text: Disable or remove stale computer accounts in AD
+    explanation: Correct. AD polling lists every computer object, live or not.
+  - id: B
+    text: Disable UDP 13000 on the server
+    explanation: Incorrect. That stops power-off notifications only.
+  - id: C
+    text: Switch all agents to TCP 14000
+    explanation: Incorrect. The agent port is unrelated to inventory accuracy.
+  - id: D
+    text: Limit AD polling to OUs that contain active managed devices
+    explanation: Correct. Narrower scope reduces stale entries.
+  - id: E
+    text: Change moving rules to run once per device
+    explanation: Incorrect. Apply mode does not remove stale objects.
+  answer:
+  - A
+  - D
+  explanation: AD hygiene improves discovery quality; IP polling confirms which hosts are live.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0019
+  difficulty: hard
+  type: single
+  question: A distribution point in a branch is configured to poll the branch network. What is the benefit compared with the
+    Administration Server polling it directly?
+  choices:
+  - id: A
+    text: The distribution point stores discovered devices in its own database
+    explanation: Incorrect. Distribution points have no database; results go to the server.
+  - id: B
+    text: The poll runs locally, so discovery traffic does not cross the WAN
+    explanation: Correct. Distribution points can perform network polling on behalf of the server.
+  - id: C
+    text: Polling by a distribution point needs no firewall rules on clients
+    explanation: Incorrect. Probes still need to reach the clients.
+  - id: D
+    text: Discovered devices skip Unassigned devices automatically
+    explanation: Incorrect. Placement still depends on moving rules.
+  answer:
+  - B
+  explanation: Distribution points can relay updates, packages, connections and network polling for their scope.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0020
+  difficulty: hard
+  type: single
+  question: In a Linux segment, Network Agent will be installed by a remote installation task through a Linux distribution
+    point. Which port must be reachable on the still-unmanaged Linux devices?
+  choices:
+  - id: A
+    text: UDP 15000
+    explanation: Incorrect. The agent is not installed yet, so it cannot listen.
+  - id: B
+    text: TCP 445 (SMB)
+    explanation: Incorrect. SMB is used for Windows targets.
+  - id: C
+    text: TCP 135 (RPC)
+    explanation: Incorrect. RPC endpoint mapper is a Windows requirement.
+  - id: D
+    text: TCP 22 (SSH)
+    explanation: Correct. The port page lists SSH 22 for connecting to Linux devices and remote installation.
+  answer:
+  - D
+  explanation: Use a temporary sudo-capable account for the installation and remove its rights afterwards.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.3-q0021
+  difficulty: hard
+  type: single
+  question: A moving rule uses the condition 'Network Agent is installed'. What is it typically used for?
+  choices:
+  - id: A
+    text: Checking whether the agent uses TLS on 13000
+    explanation: Incorrect. Rules do not inspect connection transport.
+  - id: B
+    text: Assigning a distribution point to each new agent
+    explanation: Incorrect. DP assignment is separate.
+  - id: C
+    text: Moving devices into a managed group only after the agent is deployed
+    explanation: Correct. Distinguishes managed devices from discovered ones.
+  - id: D
+    text: Automatically installing Network Agent on unassigned devices
+    explanation: Incorrect. Rules move devices; installation needs a task.
+  answer:
+  - C
+  explanation: Combine with OU or IP conditions to separate unmanaged inventory from managed devices.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.3-q0022
+  difficulty: medium
+  type: single
+  question: Why is Windows network polling the least reliable KSC discovery method on modern networks?
+  choices:
+  - id: A
+    text: It depends on legacy NetBIOS browsing that current Windows versions often disable
+    explanation: Correct. Devices that do not announce themselves are not found.
+  - id: B
+    text: It finds only devices that already run Network Agent
+    explanation: Incorrect. It can find devices without an agent.
+  - id: C
+    text: It requires a secondary Administration Server in every Windows domain
+    explanation: Incorrect. No secondary server is required.
+  - id: D
+    text: It can query only domain controllers and never member computers
+    explanation: Incorrect. It is not limited to domain controllers.
+  answer:
+  - A
+  explanation: Prefer AD polling in domains and IP range polling for non-domain segments.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original

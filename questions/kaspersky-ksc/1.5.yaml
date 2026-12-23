@@ -1,0 +1,560 @@
+certification: kaspersky-ksc
+topic: '1.5'
+questions:
+- id: kaspersky-ksc-1.5-q0001
+  difficulty: easy
+  type: single
+  question: How many policies for the same application can be active in one administration group at the same time (not counting
+    an out-of-office policy)?
+  choices:
+  - id: A
+    text: One
+    explanation: Correct. Only one policy per application is active in a group; others can be inactive.
+  - id: B
+    text: Unlimited; settings are merged alphabetically
+    explanation: Incorrect. Policies are not merged by name.
+  - id: C
+    text: Two, with the newest taking priority
+    explanation: Incorrect. Only one is active.
+  - id: D
+    text: One per subgroup level above the group
+    explanation: Incorrect. Inheritance is different from multiple active policies.
+  answer:
+  - A
+  explanation: Keep inactive copies to stage changes or roll back.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0002
+  difficulty: easy
+  type: single
+  question: What does a closed lock (padlock) on a KES policy setting mean for the device user?
+  choices:
+  - id: A
+    text: The setting applies only when the device is out of office
+    explanation: Incorrect. Lock state is not related to network location.
+  - id: B
+    text: The user cannot change the setting locally
+    explanation: Correct. Locked settings are enforced on the device.
+  - id: C
+    text: The setting is hidden from the policy
+    explanation: Incorrect. Locked settings remain visible.
+  - id: D
+    text: The setting is applied only after a reboot
+    explanation: Incorrect. Locking does not change timing.
+  answer:
+  - B
+  explanation: 'Open lock: the value is a default that the user or a child policy may change.'
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0003
+  difficulty: easy
+  type: single
+  question: Which policy state stores a policy without applying it to devices?
+  choices:
+  - id: A
+    text: Inherited
+    explanation: Incorrect. Inheritance is a relationship, not a policy state.
+  - id: B
+    text: Active
+    explanation: Incorrect. Active policies are applied.
+  - id: C
+    text: Out-of-office
+    explanation: Incorrect. Out-of-office policies apply when the device is outside the office.
+  - id: D
+    text: Inactive
+    explanation: Correct. An inactive policy is stored but not applied.
+  answer:
+  - D
+  explanation: Use inactive policies to prepare a new version and switch it on in a maintenance window.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0004
+  difficulty: easy
+  type: single
+  question: Which component's policy controls synchronization intervals, network locations and distribution point behaviour
+    on devices?
+  choices:
+  - id: A
+    text: The KES for Windows policy
+    explanation: Incorrect. KES policies cover protection and controls.
+  - id: B
+    text: The Administration Server properties
+    explanation: Incorrect. Server properties are server-side, not device policy.
+  - id: C
+    text: The Network Agent policy
+    explanation: Correct. Network Agent has its own policy for connectivity settings.
+  - id: D
+    text: The Web Console settings
+    explanation: Incorrect. Console settings do not reach devices.
+  answer:
+  - C
+  explanation: Many 'agent does not synchronize' issues are Network Agent policy issues.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0005
+  difficulty: easy
+  type: single
+  question: When is a new or changed policy setting applied on a managed device?
+  choices:
+  - id: A
+    text: Immediately when the administrator saves the policy, even if the device is switched off
+    explanation: Incorrect. Offline devices receive it at next sync.
+  - id: B
+    text: Only after the device restarts
+    explanation: Incorrect. No reboot is needed for most settings.
+  - id: C
+    text: Only after the next full virus scan has finished on the device and was reported to the server
+    explanation: Incorrect. Scans are not part of policy delivery.
+  - id: D
+    text: After Network Agent synchronizes with the server and the application applies it
+    explanation: Correct. Settings flow server → agent → application.
+  answer:
+  - D
+  explanation: Force synchronization if you need it sooner; UDP 15000 must reach the device for that signal.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0006
+  difficulty: easy
+  type: single
+  question: What is a policy profile?
+  choices:
+  - id: A
+    text: A named set of setting differences inside a policy, activated by rules
+    explanation: Correct. Profiles modify a subset of settings when activation rules match.
+  - id: B
+    text: A user account allowed to edit the policy
+    explanation: Incorrect. That is a security setting.
+  - id: C
+    text: A copy of the whole policy that is linked to another administration group in the tree
+    explanation: Incorrect. Copies are separate policies.
+  - id: D
+    text: A report of policy compliance
+    explanation: Incorrect. Reports are separate objects.
+  answer:
+  - A
+  explanation: Profiles avoid creating separate groups for small differences.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0007
+  difficulty: medium
+  type: multiple
+  question: Which two conditions can activate a KES policy profile on a device? (Choose two.)
+  choices:
+  - id: A
+    text: The number of policies in the parent group
+    explanation: Incorrect. Not an activation condition.
+  - id: B
+    text: The device has a specific tag
+    explanation: Correct. Tags are a common activation rule condition.
+  - id: C
+    text: The console user who opened the policy
+    explanation: Incorrect. Console users do not affect device profiles.
+  - id: D
+    text: The device was last scanned more than 7 days ago
+    explanation: Incorrect. Scan age affects status, not profile activation.
+  - id: E
+    text: The device owner is a member of an AD security group
+    explanation: Correct. Owner group membership is supported.
+  answer:
+  - B
+  - E
+  explanation: Other conditions include AD OU, hardware/OS properties and network location.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0008
+  difficulty: medium
+  type: single
+  question: Two active profiles in the same policy set different values for the same setting. Which value applies?
+  choices:
+  - id: A
+    text: The value from the most recently created profile
+    explanation: Incorrect. Creation date does not decide.
+  - id: B
+    text: The value from the profile with the higher priority
+    explanation: Correct. Profiles are ordered; the higher-priority profile wins.
+  - id: C
+    text: The value from the base policy
+    explanation: Incorrect. Profiles override the base policy for settings they define.
+  - id: D
+    text: Neither; the device reports a conflict and ignores both
+    explanation: Incorrect. KSC resolves by priority.
+  answer:
+  - B
+  explanation: Order profiles deliberately and keep each one narrow.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0009
+  difficulty: medium
+  type: single
+  question: Which parent policy option prevents child policies from turning off inheritance?
+  choices:
+  - id: A
+    text: Move only devices that do not belong to a group
+    explanation: Incorrect. That is a moving-rule option.
+  - id: B
+    text: Inherit settings from parent policy
+    explanation: Incorrect. This is the child-side option.
+  - id: C
+    text: Force inheritance of settings in child policies
+    explanation: Correct. Child policies must inherit locked settings.
+  - id: D
+    text: Run missed tasks
+    explanation: Incorrect. That is a task schedule option.
+  answer:
+  - C
+  explanation: Use it at the top of the tree for mandatory baselines.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0010
+  difficulty: medium
+  type: single
+  question: A child policy changes the scan schedule but devices still use the parent's schedule. 'Inherit settings from parent
+    policy' is on. Why?
+  choices:
+  - id: A
+    text: The child policy is in the inactive state with a lock
+    explanation: Incorrect. Possible, but the symptom points to the parent lock with inheritance on.
+  - id: B
+    text: Child policies can only change locked settings
+    explanation: 'Incorrect. The opposite: they change unlocked settings.'
+  - id: C
+    text: Schedules can only be set in Network Agent policies
+    explanation: Incorrect. Scan schedules are KES settings.
+  - id: D
+    text: The schedule setting is locked in the parent policy
+    explanation: Correct. Locked parent settings override child values.
+  answer:
+  - D
+  explanation: Unlock the setting in the parent or change it there.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0011
+  difficulty: medium
+  type: single
+  question: Subgroup Workstations/Lab has no KES policy of its own. Which policy applies to its devices?
+  choices:
+  - id: A
+    text: The active KES policy of the nearest parent group
+    explanation: Correct. Devices receive the parent's policy when the subgroup has none.
+  - id: B
+    text: No policy; KES runs with local default settings only
+    explanation: Incorrect. Parent policies apply through the hierarchy.
+  - id: C
+    text: The out-of-office policy of the root group in all cases
+    explanation: Incorrect. Out-of-office applies only under its conditions.
+  - id: D
+    text: The most recently edited policy anywhere on the server
+    explanation: Incorrect. Policy scope follows the group tree.
+  answer:
+  - A
+  explanation: Create a subgroup policy only when the subgroup needs different unlocked settings.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0012
+  difficulty: medium
+  type: single
+  question: When does an out-of-office policy become effective on a device?
+  choices:
+  - id: A
+    text: When the device has not been scanned for the configured number of days and its status turns Critical
+    explanation: Incorrect. Status does not change the policy.
+  - id: B
+    text: When the Network Agent determines the device is outside the office through its connection profile or network location
+      settings
+    explanation: Correct. The Network Agent policy defines when a device counts as out of office.
+  - id: C
+    text: When an administrator manually selects the device in the Web Console and marks it as out of office
+    explanation: Incorrect. It is automatic.
+  - id: D
+    text: When the device user logs on with a local account instead of a domain account on that laptop
+    explanation: Incorrect. User type is not a trigger.
+  answer:
+  - B
+  explanation: Out-of-office policies typically apply stricter firewall and web control settings.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0013
+  difficulty: medium
+  type: single
+  question: A profile in a child policy tries to change a setting that the parent policy has locked. What happens?
+  choices:
+  - id: A
+    text: The device switches to the out-of-office policy
+    explanation: Incorrect. Lock conflicts do not change the policy state.
+  - id: B
+    text: The profile value applies because profiles have top priority
+    explanation: Incorrect. Locks from the parent take precedence.
+  - id: C
+    text: The parent's locked value applies; profiles cannot override it
+    explanation: Correct. Profiles inherit the lock state of the policy.
+  - id: D
+    text: The profile is deleted from the child policy at the next Network Agent synchronization
+    explanation: Incorrect. Profiles are not removed.
+  answer:
+  - C
+  explanation: Plan which settings lower levels may customize before locking at the top.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0014
+  difficulty: medium
+  type: single
+  question: Which setting design follows the usual best practice for a root KES policy?
+  choices:
+  - id: A
+    text: Lock scan schedules; unlock protection components
+    explanation: Incorrect. Inverts the risk.
+  - id: B
+    text: Unlock every setting so that each lower group and each device user can decide
+    explanation: Incorrect. Weakens the baseline.
+  - id: C
+    text: Keep the root policy inactive and use local settings
+    explanation: Incorrect. No central baseline.
+  - id: D
+    text: Lock protection components and password protection; leave scan schedules unlocked
+    explanation: Correct. Security-critical settings locked, operational settings flexible.
+  answer:
+  - D
+  explanation: Lower groups adjust schedules and notifications without weakening protection.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the policy summary. CL22 is in Workstations/HQ, has tag 'kiosk' and its owner is in GG-Developers. Device Control for removable drives is set as shown. What applies on CL22?
+    ```
+    Policy 'KES HQ Workstations' (active, inherits)
+      Base: Removable drives = Read/Write (unlocked)
+      Profiles (priority, highest first):
+        1 Kiosk       activation: tag = kiosk          Removable drives = Block
+        2 Developers  activation: owner in GG-Developers  Removable drives = Read only
+    ```
+  choices:
+  - id: A
+    text: Read only, from the Developers profile
+    explanation: Incorrect. Lower priority than Kiosk.
+  - id: B
+    text: Block, from the higher-priority Kiosk profile
+    explanation: Correct. Both profiles match; Kiosk has higher priority.
+  - id: C
+    text: Read/Write, from the base policy
+    explanation: Incorrect. Matching profiles override the base.
+  - id: D
+    text: A merge of Block and Read only that allows read access
+    explanation: Incorrect. Profile values do not merge for one setting.
+  answer:
+  - B
+  explanation: Review profile order whenever you add a profile.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    A Developers profile never activates on CL30. Refer to the data. What is the cause?
+    ```
+    Profile Developers activation rule: device in AD OU 'OU=Developers,OU=HQ,DC=corp,DC=example,DC=com'
+    CL30 computer object: CN=CL30,OU=Workstations,OU=HQ,DC=corp,DC=example,DC=com
+    CL30 owner (jdoe): member of CORP\GG-Developers
+    ```
+  choices:
+  - id: A
+    text: Profiles can only be activated by tags assigned through tagging rules
+    explanation: Incorrect. AD conditions are supported.
+  - id: B
+    text: The profile priority is too low to activate
+    explanation: Incorrect. Priority resolves conflicts; it does not block activation.
+  - id: C
+    text: The rule checks the device OU, but only the owner's group marks CL30
+    explanation: Correct. Use the 'owner is member of AD group' condition instead.
+  - id: D
+    text: CL30 is in the out-of-office state
+    explanation: Incorrect. Nothing indicates that.
+  answer:
+  - C
+  explanation: Check device properties for the data the agent reports (owner, OU, tags) before writing rules.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0017
+  difficulty: hard
+  type: single
+  question: In a hierarchy, the primary server's root KES policy has 'Force inheritance of settings in child policies'. What
+    happens to a policy in a group on a secondary server?
+  choices:
+  - id: A
+    text: It inherits the primary's locked settings and cannot disable inheritance
+    explanation: Correct. Hierarchy policies can be inherited by secondary servers.
+  - id: B
+    text: It is unaffected because policy inheritance never crosses from a primary to a secondary server
+    explanation: Incorrect. Inheritance can extend to secondaries.
+  - id: C
+    text: It is deleted and replaced with the primary policy
+    explanation: Incorrect. Child policies remain.
+  - id: D
+    text: It is set to inactive automatically
+    explanation: Incorrect. Force inheritance does not change states.
+  answer:
+  - A
+  explanation: Use this to enforce a corporate baseline across sites.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0018
+  difficulty: hard
+  type: multiple
+  question: A user disabled Web Threat Protection on a laptop. Which two policy actions prevent this? (Choose two.)
+  choices:
+  - id: A
+    text: Add the user to the Developers profile
+    explanation: Incorrect. Profiles are activated by rules, and this does not lock the component.
+  - id: B
+    text: Enable password protection of the KES interface and lock it
+    explanation: Correct. Prevents users from changing local settings without the password.
+  - id: C
+    text: Create an inactive policy with the component enabled
+    explanation: Incorrect. Inactive policies are not applied.
+  - id: D
+    text: Increase the update task frequency
+    explanation: Incorrect. Updates do not re-enable components.
+  - id: E
+    text: Lock the Web Threat Protection setting in the effective policy
+    explanation: Correct. Locked settings cannot be changed locally.
+  answer:
+  - B
+  - E
+  explanation: Locks plus password protection keep the baseline intact on the device.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0019
+  difficulty: hard
+  type: single
+  question: An exclusion list is locked at the root policy, and a child policy must add server-specific exclusions without
+    removing the root's. Which approach fits?
+  choices:
+  - id: A
+    text: Unlock the list at the root and redefine the complete list in each child policy
+    explanation: Incorrect. Loses central control.
+  - id: B
+    text: Add the exclusions locally on each server via the KES GUI
+    explanation: Incorrect. Local changes are not managed and locked lists block them.
+  - id: C
+    text: Create a second active KES policy in the Servers group
+    explanation: Incorrect. Only one policy per application can be active.
+  - id: D
+    text: Allow child policies to merge values with the parent list where the plug-in supports it
+    explanation: Correct. Merging adds to rather than replaces the parent list.
+  answer:
+  - D
+  explanation: The option name depends on the plug-in version; check the help.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0020
+  difficulty: hard
+  type: single
+  question: Which data does the device use to evaluate profile activation rules?
+  choices:
+  - id: A
+    text: Attributes reported by Network Agent, such as tags, owner and AD membership
+    explanation: Correct. Rules are evaluated on the device with reported data.
+  - id: B
+    text: Only the source IP address that the Administration Server sees for the connection
+    explanation: Incorrect. Several attributes are used.
+  - id: C
+    text: The name of the administrator who created the profile
+    explanation: Incorrect. Not used for activation.
+  - id: D
+    text: Live LDAP queries from the device to a DC for each setting
+    explanation: Incorrect. The agent reports data; it does not query per setting.
+  answer:
+  - A
+  explanation: Stale AD data or misspelled tags stop profiles from activating.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0021
+  difficulty: medium
+  type: single
+  question: A new KES policy must be prepared now but take effect during Saturday's maintenance window. Which approach is
+    correct?
+  choices:
+  - id: A
+    text: Create it in the Active state but leave all lock icons open until Saturday morning
+    explanation: Incorrect. Active policies apply immediately.
+  - id: B
+    text: Create it in the Inactive state and switch it to Active on Saturday
+    explanation: Correct. Inactive policies are stored without being applied.
+  - id: C
+    text: Create it as an out-of-office policy until Saturday
+    explanation: Incorrect. Out-of-office policies apply under their conditions.
+  - id: D
+    text: Create it in Unassigned devices and move it on Saturday
+    explanation: Incorrect. Policies are not created in Unassigned devices.
+  answer:
+  - B
+  explanation: Keep the previous policy as an inactive copy for rollback.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.5-q0022
+  difficulty: medium
+  type: single
+  question: Which KES interface indicator tells a local user that a setting is enforced by a KSC policy?
+  choices:
+  - id: A
+    text: The setting is greyed out with the text 'trial'
+    explanation: Incorrect. Not a policy indicator.
+  - id: B
+    text: A red exclamation mark in the tray icon
+    explanation: Incorrect. That indicates a status problem.
+  - id: C
+    text: A lock icon next to the setting
+    explanation: Correct. Settings locked by policy show a lock and cannot be edited.
+  - id: D
+    text: A green check next to the KSC server name
+    explanation: Incorrect. Not shown per setting.
+  answer:
+  - C
+  explanation: Compare with the policy lock state when troubleshooting.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original

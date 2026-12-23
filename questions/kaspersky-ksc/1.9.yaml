@@ -1,0 +1,552 @@
+certification: kaspersky-ksc
+topic: '1.9'
+questions:
+- id: kaspersky-ksc-1.9-q0001
+  difficulty: easy
+  type: single
+  question: What is the default update source of the 'Download updates to the Administration Server repository' task?
+  choices:
+  - id: A
+    text: Kaspersky update servers
+    explanation: Correct. The task downloads from Kaspersky's servers unless changed.
+  - id: B
+    text: The Windows Update service of the server host
+    explanation: Incorrect. Microsoft updates are not KES databases.
+  - id: C
+    text: The primary Administration Server of the hierarchy
+    explanation: Incorrect. An option for secondary servers, not the default.
+  - id: D
+    text: A distribution point in the branch office
+    explanation: Incorrect. DPs receive updates; they are not the server's default source.
+  answer:
+  - A
+  explanation: Alternatives include a parent server, an FTP/HTTP server or a network folder.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0002
+  difficulty: easy
+  type: single
+  question: Where does an administrator configure the proxy that the Administration Server uses to reach Kaspersky update
+    servers?
+  choices:
+  - id: A
+    text: The KES policy, in the Web Threat Protection section for devices
+    explanation: Incorrect. That affects device web traffic.
+  - id: B
+    text: Administration Server properties, Internet access settings
+    explanation: Correct. Proxy address, port, authentication and bypass are set there.
+  - id: C
+    text: The Network Agent installation package
+    explanation: Incorrect. Agent package proxy concerns agent-to-server connections.
+  - id: D
+    text: The Web Console response file on the console host
+    explanation: Incorrect. Only configures the console.
+  answer:
+  - B
+  explanation: Test reachability of update URLs through the proxy after changes.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0003
+  difficulty: easy
+  type: single
+  question: Which device type can be assigned as a distribution point?
+  choices:
+  - id: A
+    text: Only a domain controller in each site
+    explanation: Incorrect. DCs are not required.
+  - id: B
+    text: Only a Windows Server running the Administration Server
+    explanation: Incorrect. Workstations and Linux devices can be DPs too.
+  - id: C
+    text: Any managed device with Network Agent installed
+    explanation: Correct. The role is a Network Agent function.
+  - id: D
+    text: Only a dedicated hardware appliance from Kaspersky
+    explanation: Incorrect. No appliance is required.
+  answer:
+  - C
+  explanation: Size the DP by the number of devices it serves.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.9-q0004
+  difficulty: easy
+  type: single
+  question: Which task on managed devices installs the latest databases from the configured sources?
+  choices:
+  - id: A
+    text: Find vulnerabilities and required updates
+    explanation: Incorrect. Scans software.
+  - id: B
+    text: Integrity check
+    explanation: Incorrect. Checks modules.
+  - id: C
+    text: Download updates to the Administration Server repository
+    explanation: Incorrect. Runs on the server.
+  - id: D
+    text: Update (KES task)
+    explanation: Correct. The KES Update task applies updates to the device.
+  answer:
+  - D
+  explanation: Schedule it after the repository update with a randomized delay.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0005
+  difficulty: easy
+  type: single
+  question: What does a distribution point acting as a connection gateway do?
+  choices:
+  - id: A
+    text: It stores a read-only copy of the KSC database for branch administrator logons
+    explanation: Incorrect. DPs have no database.
+  - id: B
+    text: It filters web traffic for branch users
+    explanation: Incorrect. That is Web Control.
+  - id: C
+    text: Devices connect to the gateway, which relays their connection to the Administration Server
+    explanation: Correct. Used for DMZ or remote networks.
+  - id: D
+    text: It replaces the Web Console for branch administrators
+    explanation: Incorrect. Not a console.
+  answer:
+  - C
+  explanation: Often placed in a DMZ for devices on the Internet.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.9-q0006
+  difficulty: easy
+  type: single
+  question: Which port does a branch Network Agent use to connect to its distribution point?
+  choices:
+  - id: A
+    text: TCP 8080 on the distribution point
+    explanation: Incorrect. Web Console browser port.
+  - id: B
+    text: TCP 13000 on the distribution point
+    explanation: Correct. DPs listen on 13000 for agents.
+  - id: C
+    text: UDP 13000 on the distribution point
+    explanation: Incorrect. Server power-off notices.
+  - id: D
+    text: TCP 13291 on the distribution point
+    explanation: Incorrect. Console port, server only.
+  answer:
+  - B
+  explanation: Open TCP 13000 inbound on DPs from the branch subnet.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.9-q0007
+  difficulty: medium
+  type: single
+  question: Branch devices move between offices. How should DPs be scoped so devices use the local DP automatically?
+  choices:
+  - id: A
+    text: By network location (IP subnet or DNS domain)
+    explanation: Correct. Scope follows where the device is, not its group.
+  - id: B
+    text: By AD OU of the user account
+    explanation: Incorrect. OU does not follow location.
+  - id: C
+    text: By device name prefix
+    explanation: Incorrect. Names do not change with location.
+  - id: D
+    text: By administration group of the devices in each office
+    explanation: Incorrect. Devices keep their group when they move.
+  answer:
+  - A
+  explanation: Group scope works only when groups mirror locations.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two functions can a distribution point perform besides caching updates? (Choose two.)
+  choices:
+  - id: A
+    text: Issue licence keys to devices offline
+    explanation: Incorrect. Activation proxy is a different function.
+  - id: B
+    text: Host the KSC database replica
+    explanation: Incorrect. No database role.
+  - id: C
+    text: Poll the network for devices in its scope
+    explanation: Correct. DPs can perform discovery.
+  - id: D
+    text: Approve software updates for patching
+    explanation: Incorrect. Approval is done on the server.
+  - id: E
+    text: Distribute installation packages to devices in its scope
+    explanation: Correct. Reduces WAN traffic for deployment.
+  answer:
+  - C
+  - E
+  explanation: DPs can also act as connection gateways and push installations.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.9-q0009
+  difficulty: medium
+  type: single
+  question: Which UDP port does Network Agent use to receive multicast requests from a distribution point?
+  choices:
+  - id: A
+    text: UDP 15111
+    explanation: Incorrect. KSN proxy.
+  - id: B
+    text: UDP 13000
+    explanation: Incorrect. Server-side shutdown notices.
+  - id: C
+    text: UDP 15000
+    explanation: Incorrect. Signals from the server or DP and broadcast discovery.
+  - id: D
+    text: UDP 15001
+    explanation: Correct. Listed for multicast from a DP, if used.
+  answer:
+  - D
+  explanation: Enable multicast only where the network supports it.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.9-q0010
+  difficulty: medium
+  type: single
+  question: Laptops at home cannot reach KSC. How should the KES Update task sources be ordered so they stay current?
+  choices:
+  - id: A
+    text: Only the KSN proxy on the Administration Server
+    explanation: Incorrect. Not an update source.
+  - id: B
+    text: Only Kaspersky Security Center, with every other update source removed from the task
+    explanation: Incorrect. Home laptops would not update.
+  - id: C
+    text: Kaspersky Security Center first, Kaspersky update servers as fallback
+    explanation: Correct. Internal first, Internet fallback.
+  - id: D
+    text: A network folder on the file server first
+    explanation: Incorrect. Unreachable from home.
+  answer:
+  - C
+  explanation: Alternatively publish a connection gateway in the DMZ.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0011
+  difficulty: medium
+  type: single
+  question: What does the update verification option of the repository download task do?
+  choices:
+  - id: A
+    text: Tests downloaded updates on selected devices before releasing them to all
+    explanation: Correct. Increases safety at the cost of delay.
+  - id: B
+    text: Confirms that every device downloaded the update
+    explanation: Incorrect. Device results are seen in tasks.
+  - id: C
+    text: Verifies that the corporate proxy accepts the credentials of the server account
+    explanation: Incorrect. Proxy settings are tested separately; verification tests updates.
+  - id: D
+    text: Checks the signatures of the update files against a revocation list only
+    explanation: Incorrect. Verification tests updates on devices; it is not a signature-only check.
+  answer:
+  - A
+  explanation: Use it in environments where update-induced instability is unacceptable.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0012
+  difficulty: medium
+  type: single
+  question: A secondary Administration Server in a branch should download updates from the HQ primary rather than from the
+    Internet. What should be configured?
+  choices:
+  - id: A
+    text: UDP 15001 multicast from the primary
+    explanation: Incorrect. Multicast is for DPs to agents.
+  - id: B
+    text: A klmover command on the secondary server
+    explanation: Incorrect. klmover is for agents.
+  - id: C
+    text: The secondary server assigned as a distribution point for its own clients
+    explanation: Incorrect. DPs serve devices, not server repositories.
+  - id: D
+    text: The secondary's download task source set to the primary Administration Server
+    explanation: Correct. Supported source option.
+  answer:
+  - D
+  explanation: This reduces Internet egress and keeps versions consistent.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0013
+  difficulty: medium
+  type: single
+  question: How can KSC assign distribution points without the administrator picking each one?
+  choices:
+  - id: A
+    text: Run klnagchk -restart on all devices so that they elect a distribution point
+    explanation: Incorrect. Restarts agents only.
+  - id: B
+    text: Enable automatic assignment of distribution points in the server properties
+    explanation: Correct. KSC chooses DPs automatically per network segment.
+  - id: C
+    text: Create a moving rule whose target group is named 'Distribution points'
+    explanation: Incorrect. No such group.
+  - id: D
+    text: Use a policy profile with a 'DP' tag
+    explanation: Incorrect. Profiles change settings, not roles.
+  answer:
+  - B
+  explanation: Manual assignment gives predictable placement in larger networks.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0014
+  difficulty: medium
+  type: single
+  question: Which Administration Server folder contains the repository of downloaded updates and packages?
+  choices:
+  - id: A
+    text: The Web Console installation folder
+    explanation: Incorrect. Console files.
+  - id: B
+    text: The shared folder (KLSHARE by default)
+    explanation: Correct. Holds updates and installation packages.
+  - id: C
+    text: The SQL Server data folder
+    explanation: Incorrect. Holds databases.
+  - id: D
+    text: The Network Agent installation folder under Program Files (x86)
+    explanation: Incorrect. Agent binaries.
+  answer:
+  - B
+  explanation: Monitor free space on the shared folder drive; updates and packages grow over time.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the download task result. What is the most likely fix?
+    ```
+    Task: Download updates to the Administration Server repository
+    Result: Failed
+    Error: Cannot connect to the update source (HTTP 407)
+    ```
+  choices:
+  - id: A
+    text: Open TCP 13000 inbound on the Administration Server firewall
+    explanation: Incorrect. Inbound agent port is unrelated.
+  - id: B
+    text: Restart the SQL Server service
+    explanation: Incorrect. HTTP 407 comes from the proxy, not from the database.
+  - id: C
+    text: Configure proxy authentication in the Administration Server Internet access settings
+    explanation: Correct. HTTP 407 means the proxy requires authentication.
+  - id: D
+    text: Reinstall the KES management plug-in
+    explanation: Incorrect. Plug-ins affect console editing, not the server's Internet access.
+  answer:
+  - C
+  explanation: Use a dedicated proxy account with minimal rights; test with the lab script.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    Branch-1 (60 devices) saturates its 10 Mbit/s WAN at update time. Refer to the configuration. What should change?
+    ```
+    Distribution point: CL02 (HQ)  scope: group Workstations/HQ
+    Branch-1 devices: group Workstations/Branch-1, subnet 10.0.20.0/24
+    KES Update source: Kaspersky Security Center
+    ```
+  choices:
+  - id: A
+    text: Add the Branch-1 group to the scope of the HQ distribution point CL02
+    explanation: Incorrect. Traffic still crosses the WAN.
+  - id: B
+    text: Use TCP 14000 for branch agents
+    explanation: Incorrect. Port change does not reduce traffic.
+  - id: C
+    text: Change the update schedule to monthly
+    explanation: Incorrect. Leaves devices outdated.
+  - id: D
+    text: Assign a DP inside Branch-1 scoped to network location 10.0.20.0/24
+    explanation: Correct. Branch devices then update locally.
+  answer:
+  - D
+  explanation: With a local DP scoped by location, each update crosses the WAN only once.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0017
+  difficulty: hard
+  type: multiple
+  question: Devices show outdated databases although the repository is current. Which two checks are most relevant? (Choose
+    two.)
+  choices:
+  - id: A
+    text: Whether event export to SIEM uses TCP
+    explanation: Incorrect. SIEM transport does not affect update delivery.
+  - id: B
+    text: Whether the KES Update task is scheduled and its sources are correct
+    explanation: Correct. Devices update only via their task.
+  - id: C
+    text: Whether Network Agent is connected (klnagchk) and synchronizing
+    explanation: Correct. Disconnected agents cannot fetch updates.
+  - id: D
+    text: Whether the server certificate expires within 10 years
+    explanation: Incorrect. Certificate lifetime does not explain outdated databases.
+  - id: E
+    text: Whether moving rules run continuously
+    explanation: Incorrect. Group placement rules do not deliver updates.
+  answer:
+  - B
+  - C
+  explanation: Check the DP of the device too if one is assigned.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3912
+  source: original
+- id: kaspersky-ksc-1.9-q0018
+  difficulty: hard
+  type: single
+  question: A DMZ connection gateway serves Internet-based laptops. Which design statement is correct?
+  choices:
+  - id: A
+    text: Laptops connect to the gateway on TCP 13000; the server connects to the gateway
+    explanation: Correct. Typical gateway pattern.
+  - id: B
+    text: Gateways use TCP 14000 by default for encryption
+    explanation: Incorrect. 14000 is non-TLS.
+  - id: C
+    text: Laptops connect directly to the SQL Server through the gateway on 1433
+    explanation: Incorrect. Agents never talk to the DBMS.
+  - id: D
+    text: The gateway needs a full KSC installation with its own database server
+    explanation: Incorrect. It is a Network Agent role.
+  answer:
+  - A
+  explanation: Keep the internal server unexposed to the Internet.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.9-q0019
+  difficulty: hard
+  type: single
+  question: Why should the repository download task be scheduled frequently, for example every hour?
+  choices:
+  - id: A
+    text: The SQL Express database requires hourly writes
+    explanation: Incorrect. The database has no such requirement.
+  - id: B
+    text: The download task fails with an error if it runs less often than once an hour
+    explanation: Incorrect. No such limit.
+  - id: C
+    text: Kaspersky publishes database updates many times a day
+    explanation: Correct. Long intervals leave devices behind.
+  - id: D
+    text: Licences expire if updates are older than one hour
+    explanation: Incorrect. Licence validity does not depend on update age.
+  answer:
+  - C
+  explanation: Combine with device tasks that start after repository updates.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0020
+  difficulty: hard
+  type: config-task
+  question: Write PowerShell, run on KSC01, that tests whether Kaspersky update hosts are reachable over HTTPS through the
+    corporate proxy http://proxy.corp.example.com:8080, prompting for proxy credentials. Use one example URL https://dnl-01.geo.kaspersky.com/
+    .
+  model_answer: |
+    $proxy = 'http://proxy.corp.example.com:8080'
+    $cred = Get-Credential -Message 'Proxy account'
+    $url = 'https://dnl-01.geo.kaspersky.com/'
+    Resolve-DnsName ([uri]$url).Host -ErrorAction SilentlyContinue | Select-Object -First 1 Name, IPAddress
+    try {
+        $r = Invoke-WebRequest -Uri $url -Proxy $proxy -ProxyCredential $cred -Method Head -UseBasicParsing -TimeoutSec 15
+        "HTTP $($r.StatusCode) via proxy"
+    } catch {
+        "Failed: $($_.Exception.Message)"
+    }
+  explanation: Validates DNS, proxy and HTTPS reachability before blaming the task.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0021
+  difficulty: medium
+  type: single
+  question: Which task copies updates to distribution points' repositories independently of the Administration Server download?
+  choices:
+  - id: A
+    text: Change application components
+    explanation: Incorrect. Modifies KES components.
+  - id: B
+    text: Download updates to the repositories of distribution points
+    explanation: Correct. DPs can download directly to save server bandwidth.
+  - id: C
+    text: Install required updates and fix vulnerabilities on the DPs
+    explanation: Incorrect. Patching task.
+  - id: D
+    text: Backup of Administration Server data
+    explanation: Incorrect. Backs up the server.
+  answer:
+  - B
+  explanation: Useful when branches have their own Internet breakout.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.9-q0022
+  difficulty: medium
+  type: single
+  question: What does the repository download task option that copies downloaded updates to additional folders provide?
+  choices:
+  - id: A
+    text: It sends a copy of every update package to the SIEM for archiving
+    explanation: Incorrect. Not a SIEM function.
+  - id: B
+    text: It deletes older update files from every distribution point repository
+    explanation: Incorrect. Copying to folders does not delete anything.
+  - id: C
+    text: It converts updates into installation packages
+    explanation: Incorrect. Updates stay updates; packages are created separately.
+  - id: D
+    text: It copies repository content to folders such as a share used by isolated devices
+    explanation: Correct. Additional update sources.
+  answer:
+  - D
+  explanation: Devices can use a network folder as an update source.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original

@@ -1,0 +1,575 @@
+certification: kaspersky-ksc
+topic: '1.1'
+questions:
+- id: kaspersky-ksc-1.1-q0001
+  difficulty: easy
+  type: single
+  question: Which KSC component on a managed Windows device exchanges policies, tasks and events with the Administration Server?
+  choices:
+  - id: A
+    text: The KSN proxy service
+    explanation: Incorrect. KSN proxy relays cloud reputation requests, not management data.
+  - id: B
+    text: Network Agent (klnagent)
+    explanation: Correct. Network Agent is the management agent; KES is controlled through it.
+  - id: C
+    text: Kaspersky Endpoint Security (avp)
+    explanation: Incorrect. KES protects the device but does not itself synchronize with the server.
+  - id: D
+    text: KSC Web Console service
+    explanation: Incorrect. The Web Console runs on a server host and is a management UI, not an agent.
+  answer:
+  - B
+  explanation: A device is managed only when Network Agent is installed and connected; it relays settings and events for the
+    security application.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0002
+  difficulty: easy
+  type: single
+  question: Which TCP port does a Network Agent use by default to connect to the Administration Server over TLS?
+  choices:
+  - id: A
+    text: '13000'
+    explanation: Correct. TCP 13000 (TLS) is the main agent and secondary-server port.
+  - id: B
+    text: '8061'
+    explanation: Incorrect. 8061 publishes installation packages over HTTPS.
+  - id: C
+    text: '14000'
+    explanation: Incorrect. TCP 14000 is the optional connection without TLS.
+  - id: D
+    text: '13291'
+    explanation: Incorrect. 13291 is for Administration Console (MMC) connections.
+  answer:
+  - A
+  explanation: The 15.1 port list names TCP 13000 (TLS) for Network Agents and secondary Administration Servers; TCP 14000
+    is the non-TLS alternative.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0003
+  difficulty: easy
+  type: single
+  question: The MMC-based Administration Console on an admin workstation connects to the Administration Server on which TCP
+    port?
+  choices:
+  - id: A
+    text: '13299'
+    explanation: Incorrect. 13299 receives Web Console and OpenAPI connections.
+  - id: B
+    text: '8080'
+    explanation: Incorrect. 8080 is where browsers reach the Web Console service.
+  - id: C
+    text: '13000'
+    explanation: Incorrect. 13000 is used by Network Agents and secondary servers.
+  - id: D
+    text: '13291'
+    explanation: Correct. 13291 receives Administration Console connections.
+  answer:
+  - D
+  explanation: Console port 13291 should be scoped to admin subnets in the server firewall.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0004
+  difficulty: easy
+  type: single
+  question: What does the Administration Server store in its database?
+  choices:
+  - id: A
+    text: Only the installation packages for KES
+    explanation: Incorrect. Packages live in the shared folder (KLSHARE).
+  - id: B
+    text: Only the anti-malware signature files for clients
+    explanation: Incorrect. Updates are kept in the repository/shared folder, not as database content.
+  - id: C
+    text: Device inventory, groups, policies, tasks and events
+    explanation: Correct. The DBMS holds everything the server knows; the server cannot run without it.
+  - id: D
+    text: Only Web Console user sessions and cookies
+    explanation: Incorrect. Web Console sessions are handled by the Node.js service, not the KSC database.
+  answer:
+  - C
+  explanation: The database is a separate DBMS (SQL Server, MySQL, MariaDB or PostgreSQL/Postgres Pro, version-dependent)
+    that may be local or remote.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0005
+  difficulty: easy
+  type: single
+  question: Which statement describes a distribution point in KSC?
+  choices:
+  - id: A
+    text: A device with Network Agent that relays updates, packages and connections
+    explanation: Correct. Any device running Network Agent can be assigned as a distribution point.
+  - id: B
+    text: A logical tenant server hosted inside a physical server
+    explanation: Incorrect. That describes a virtual Administration Server.
+  - id: C
+    text: A second Administration Server with its own database
+    explanation: Incorrect. That describes a secondary Administration Server.
+  - id: D
+    text: A Kaspersky-hosted cloud mirror that clients reach over TCP 443
+    explanation: Incorrect. Kaspersky update servers are external; a distribution point is on-premises.
+  answer:
+  - A
+  explanation: Distribution points (formerly update agents) reduce WAN traffic and can act as connection gateways; they are
+    not servers with databases.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0006
+  difficulty: easy
+  type: single
+  question: Which console is the only management console supported with Kaspersky Security Center Linux?
+  choices:
+  - id: A
+    text: Administration Console (MMC snap-in)
+    explanation: Incorrect. The MMC console works only with KSC for Windows.
+  - id: B
+    text: Kaspersky Security Center Web Console
+    explanation: Correct. KSC Linux is managed only through the Web Console of a matching version.
+  - id: C
+    text: Kaspersky Endpoint Security local GUI
+    explanation: Incorrect. The KES GUI manages only the local device.
+  - id: D
+    text: SQL Server Management Studio
+    explanation: Incorrect. SSMS manages the DBMS, not KSC objects.
+  answer:
+  - B
+  explanation: For KSC Linux the Web Console version must match the server (for example Web Console 16 for KSC 16).
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/16/en-US/
+  source: original
+- id: kaspersky-ksc-1.1-q0007
+  difficulty: easy
+  type: single
+  question: A service provider wants each customer to have isolated groups, policies and administrators inside one physical
+    KSC installation. Which object fits?
+  choices:
+  - id: A
+    text: Secondary Administration Servers
+    explanation: Incorrect. Secondaries are separate full installations with their own databases.
+  - id: B
+    text: Distribution points per customer
+    explanation: Incorrect. Distribution points relay content but do not isolate administration.
+  - id: C
+    text: Policy profiles per customer
+    explanation: Incorrect. Profiles change settings inside one policy; they do not isolate administrators.
+  - id: D
+    text: Virtual Administration Servers
+    explanation: Correct. Virtual servers are logical servers inside a physical server, intended for multi-tenancy.
+  answer:
+  - D
+  explanation: A virtual Administration Server has its own groups, policies and administrators but runs inside, and shares
+    the database of, its physical server.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.1-q0008
+  difficulty: medium
+  type: single
+  question: Which listener and port does the KSC Web Console service itself use to reach the Administration Server in KSC
+    15.1?
+  choices:
+  - id: A
+    text: The Web Console host itself on its TCP 8080 listener
+    explanation: Incorrect. 8080 is the browser-facing port of the Web Console host, not the server.
+  - id: B
+    text: The database server on TCP 1433
+    explanation: Incorrect. The Web Console talks to the Administration Server, never directly to the DBMS.
+  - id: C
+    text: The Administration Server on TCP 13299 (Open API)
+    explanation: Correct. 13299 receives Web Console and OpenAPI connections.
+  - id: D
+    text: The Administration Server on TCP 13291
+    explanation: Incorrect. 13291 is the MMC console port.
+  answer:
+  - C
+  explanation: Browser → Web Console host on 8080 (default); Web Console service → Administration Server on 13299.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two ports does the KSC 15.1 Administration Server listen on for Network Agent connections? (Choose two.)
+  choices:
+  - id: A
+    text: UDP 15000
+    explanation: Incorrect. UDP 15000 is a listener on managed devices, not on the server.
+  - id: B
+    text: TCP 13000
+    explanation: Correct. TLS connection from Network Agents and secondary servers.
+  - id: C
+    text: TCP 14000
+    explanation: Correct. Optional connection without TLS; 13000 is recommended.
+  - id: D
+    text: TCP 13292
+    explanation: Incorrect. 13292 is for mobile device connections.
+  - id: E
+    text: TCP 17000
+    explanation: Incorrect. 17000 is the activation proxy port.
+  answer:
+  - B
+  - C
+  explanation: Keep TCP 14000 closed unless legacy agents require it; UDP 13000 also exists for power-off notifications.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0010
+  difficulty: medium
+  type: single
+  question: What is the purpose of UDP port 13000 on the Administration Server?
+  choices:
+  - id: A
+    text: Synchronizing a secondary server's events
+    explanation: Incorrect. Secondary servers use TCP 13000.
+  - id: B
+    text: Receiving notices from Network Agents about devices being powered off
+    explanation: Correct. The UDP listener on 13000 collects shutdown notifications.
+  - id: C
+    text: Pushing policy updates to Network Agents
+    explanation: Incorrect. The server signals agents on their UDP 15000.
+  - id: D
+    text: Receiving syslog messages from network devices
+    explanation: Incorrect. KSC exports to SIEM; it does not receive syslog on 13000.
+  answer:
+  - B
+  explanation: Without the UDP 13000 rule the server learns about powered-off devices only from missed synchronizations.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0011
+  difficulty: medium
+  type: single
+  question: A managed device runs Network Agent. On which port does the device listen so that the Administration Server can
+    tell it to synchronize immediately?
+  choices:
+  - id: A
+    text: UDP 15001
+    explanation: Incorrect. 15001 receives multicast requests from a distribution point.
+  - id: B
+    text: TCP 13000
+    explanation: Incorrect. TCP 13000 is an outbound destination on the server for the agent.
+  - id: C
+    text: UDP 15000
+    explanation: Correct. Network Agent receives management signals from the server or a distribution point on UDP 15000.
+  - id: D
+    text: TCP 445
+    explanation: Incorrect. SMB 445 is needed only for push installation using OS resources.
+  answer:
+  - C
+  explanation: If UDP 15000 is blocked, the device still connects on its synchronization interval, but forced synchronization
+    is delayed.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0012
+  difficulty: medium
+  type: single
+  question: Which port does a Network Agent configured as a distribution point listen on for connections from other Network
+    Agents?
+  choices:
+  - id: A
+    text: TCP 13000 (TLS)
+    explanation: Correct. A distribution point accepts agent connections and gateway traffic on 13000.
+  - id: B
+    text: TCP 13291
+    explanation: Incorrect. 13291 is only on the Administration Server for MMC consoles.
+  - id: C
+    text: TCP 8060
+    explanation: Incorrect. 8060 is the server's package-publishing port over HTTP.
+  - id: D
+    text: UDP 15111
+    explanation: Incorrect. 15111 is the KSN proxy UDP port.
+  answer:
+  - A
+  explanation: The port list notes that if the Administration Server itself is used as a distribution point, the agent listener
+    moves to 13001 to avoid the server's 13000.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0013
+  difficulty: medium
+  type: single
+  question: Which database limitation makes Microsoft SQL Server Express a poor choice for several thousand devices that keep
+    long event history?
+  choices:
+  - id: A
+    text: It cannot be installed on the same host as KSC
+    explanation: Incorrect. A local Express instance is the typical lab layout.
+  - id: B
+    text: It cannot use Windows authentication
+    explanation: Incorrect. Express supports Windows authentication.
+  - id: C
+    text: It only accepts connections over TCP 3306
+    explanation: Incorrect. 3306 is MySQL; SQL Server uses 1433 by default.
+  - id: D
+    text: Each database is limited to 10 GB
+    explanation: Correct. Express caps database size at 10 GB; events fill it.
+  answer:
+  - D
+  explanation: Event storage drives growth; use a full SQL Server edition or tight event retention for larger deployments.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0014
+  difficulty: medium
+  type: single
+  question: A headquarters needs to manage five branch offices of about 30 devices each over slow WAN links. Which design
+    is normally sufficient?
+  choices:
+  - id: A
+    text: Network Agents connecting on TCP 14000 to save bandwidth
+    explanation: Incorrect. 14000 only removes TLS; it does not reduce WAN traffic.
+  - id: B
+    text: A secondary Administration Server with its own DBMS in each branch
+    explanation: Incorrect. Possible, but adds five servers and databases to operate for small sites.
+  - id: C
+    text: A virtual Administration Server for each branch
+    explanation: Incorrect. Virtual servers isolate administration; they do not cache content locally.
+  - id: D
+    text: One Administration Server with a distribution point in each branch
+    explanation: Correct. Distribution points cache content locally without another server and database.
+  answer:
+  - D
+  explanation: Secondary servers suit large or autonomous sites; distribution points are the lightweight branch answer.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0015
+  difficulty: medium
+  type: single
+  question: In a KSC hierarchy, what connection is opened by default between a secondary and a primary Administration Server?
+  choices:
+  - id: A
+    text: The secondary connects to the primary's database on 1433
+    explanation: Incorrect. Servers never share a database across the hierarchy.
+  - id: B
+    text: The secondary connects to the primary on UDP 15000
+    explanation: Incorrect. 15000 is a Network Agent listener.
+  - id: C
+    text: The secondary connects to the primary on TCP 13000
+    explanation: Correct. The 13000 listener accepts connections from Network Agents and secondary servers.
+  - id: D
+    text: The primary connects to the secondary on TCP 13291
+    explanation: Incorrect. 13291 is for consoles.
+  answer:
+  - C
+  explanation: Firewalls between sites must allow TCP 13000 from the secondary to the primary for the hierarchy to work.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0016
+  difficulty: medium
+  type: multiple
+  question: Which two items does a managed application such as KES need in the console so administrators can edit its policies
+    and tasks? (Choose two.)
+  choices:
+  - id: A
+    text: A web plug-in for the Web Console
+    explanation: Correct. The Web Console uses web plug-ins of the matching version.
+  - id: B
+    text: A separate SQL database per application
+    explanation: Incorrect. All applications share the KSC database.
+  - id: C
+    text: A license key per plug-in
+    explanation: Incorrect. Plug-ins are not licensed separately.
+  - id: D
+    text: A dedicated Network Agent per application
+    explanation: Incorrect. One Network Agent serves all Kaspersky applications on a device.
+  - id: E
+    text: A management plug-in for the Administration Console
+    explanation: Correct. MMC uses management plug-ins per application version.
+  answer:
+  - A
+  - E
+  explanation: If the plug-in is older than the application version, new settings are missing or the policy cannot be edited.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.1-q0017
+  difficulty: medium
+  type: single
+  question: Which DBMS cannot be used by Kaspersky Security Center Linux?
+  choices:
+  - id: A
+    text: Microsoft SQL Server
+    explanation: Correct. KSC Linux supports MySQL, MariaDB and PostgreSQL/Postgres Pro, not SQL Server.
+  - id: B
+    text: PostgreSQL or Postgres Pro
+    explanation: Incorrect. PostgreSQL/Postgres Pro is a common choice for KSC Linux.
+  - id: C
+    text: MySQL
+    explanation: Incorrect. MySQL is supported by KSC Linux.
+  - id: D
+    text: MariaDB
+    explanation: Incorrect. MariaDB is supported by KSC Linux.
+  answer:
+  - A
+  explanation: Always check the supported DBMS versions for your exact build in the hardware and software requirements.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/16/en-US/
+  source: original
+- id: kaspersky-ksc-1.1-q0018
+  difficulty: hard
+  type: scenario
+  question: |-
+    A firewall review on the Administration Server shows the following listeners. Which listener should be questioned because it is not needed for agents that use the recommended transport?
+    ```
+    PS C:\> Get-NetTCPConnection -State Listen | Where-Object LocalPort -in 13000,13291,13299,14000,8061 |
+    >> Select-Object LocalAddress,LocalPort
+    LocalAddress LocalPort
+    ------------ ---------
+    0.0.0.0          13000
+    0.0.0.0          13291
+    0.0.0.0          13299
+    0.0.0.0          14000
+    0.0.0.0           8061
+    ```
+  choices:
+  - id: A
+    text: '8061'
+    explanation: Incorrect. 8061 publishes installation packages over HTTPS, the recommended option over 8060.
+  - id: B
+    text: '14000'
+    explanation: Correct. 14000 is the optional non-TLS agent port; keep it blocked unless legacy agents need it.
+  - id: C
+    text: '13299'
+    explanation: Incorrect. 13299 serves the Web Console and OpenAPI.
+  - id: D
+    text: '13000'
+    explanation: Incorrect. 13000 is the recommended TLS agent port.
+  answer:
+  - B
+  explanation: The port table marks 14000 as optional and recommends 13000; restrict or block 14000 in the firewall.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0019
+  difficulty: hard
+  type: scenario
+  question: Users report the Web Console login page loads at https://ksc-web.corp.example.com:8080 but sign-in fails with
+    a server connection error. The Web Console runs on WEB01 (10.0.100.30) and the Administration Server on KSC01 (10.0.100.20).
+    Which test from WEB01 checks the right path?
+  choices:
+  - id: A
+    text: Test-NetConnection 10.0.100.20 -Port 13299
+    explanation: Correct. The Web Console service reaches the Administration Server on 13299.
+  - id: B
+    text: Test-NetConnection 10.0.100.20 -Port 15000
+    explanation: Incorrect. UDP 15000 is a Network Agent listener and is not tested with TCP.
+  - id: C
+    text: Test-NetConnection 10.0.100.30 -Port 8080
+    explanation: Incorrect. 8080 already works because the login page loads.
+  - id: D
+    text: Test-NetConnection 10.0.100.20 -Port 13291
+    explanation: Incorrect. 13291 is used by the MMC console, not the Web Console service.
+  answer:
+  - A
+  explanation: Separate the browser leg (8080 on the Web Console host) from the server leg (13299 on the Administration Server).
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0020
+  difficulty: hard
+  type: multiple
+  question: Which three services or ports apply only when an optional feature is used and should stay closed otherwise? (Choose
+    three.)
+  choices:
+  - id: A
+    text: TCP 13000 (Network Agent TLS)
+    explanation: Incorrect. Required for every managed device.
+  - id: B
+    text: TCP 13111 and UDP 15111 (KSN proxy)
+    explanation: Correct. Only needed when KSN proxy runs on the device.
+  - id: C
+    text: TCP 13292 (mobile device connections)
+    explanation: Correct. Only needed when mobile devices are managed.
+  - id: D
+    text: TCP 13291 or 13299 (consoles)
+    explanation: Incorrect. At least one console port is required to administer the server.
+  - id: E
+    text: TCP 17000 (activation proxy)
+    explanation: Correct. Only needed when the server proxies application activation.
+  answer:
+  - B
+  - C
+  - E
+  explanation: Open feature ports only when the feature is used, scoped to the source networks that need them.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0021
+  difficulty: hard
+  type: single
+  question: An administrator runs the Administration Server and Network Agent on KSC01 and also assigns KSC01 as a distribution
+    point. What happens to the distribution point's agent listener port?
+  choices:
+  - id: A
+    text: It cannot be assigned; servers are never distribution points
+    explanation: Incorrect. The documentation explicitly covers this case.
+  - id: B
+    text: It switches to the non-TLS port 14000
+    explanation: Incorrect. 14000 is a server port, not a distribution point fallback.
+  - id: C
+    text: It shares TCP 13000 with the Administration Server
+    explanation: Incorrect. Two services cannot bind the same port; the agent moves to 13001.
+  - id: D
+    text: It uses TCP 13001 because the server already listens on 13000
+    explanation: Correct. The port list states the agent uses 13001 when the server acts as distribution point.
+  answer:
+  - D
+  explanation: Note this when writing firewall rules for an all-in-one server that is also a distribution point.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.1-q0022
+  difficulty: hard
+  type: single
+  question: Which TCP port must be allowed to the Administration Server if administrators open remote connections or tunnels
+    to managed devices through the Web Console in KSC 15.1?
+  choices:
+  - id: A
+    text: '17100'
+    explanation: Incorrect. 17100 is activation proxy for mobile devices.
+  - id: B
+    text: '19170'
+    explanation: Correct. The port list names HTTPS 19170 for tunneling and remote connections via Web Console.
+  - id: C
+    text: '13296'
+    explanation: Incorrect. 13296 publishes metrics for Prometheus.
+  - id: D
+    text: '13294'
+    explanation: Incorrect. 13294 is for UEFI protection device connections.
+  answer:
+  - B
+  explanation: Keep this port closed if tunneling is not used.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original

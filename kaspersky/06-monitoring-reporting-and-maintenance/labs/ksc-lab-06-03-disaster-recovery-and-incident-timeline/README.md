@@ -195,13 +195,13 @@ Time                Source Event                                              Ga
 
 ## 11. Troubleshooting Scenarios
 
-### Fault A — Restore onto a different KSC build
+### Fault A — Restore onto an older KSC build or a different DBMS type
 
-- **Break it:** Install a newer or older 15.x build on the rebuild (or pretend: compare a manifest with an edited `KscVersion`).
-- **Symptoms:** `KscVersion DIFFERENT`; klbackup refuses or the restored server does not start correctly.
+- **Break it:** Install an older 15.x build (or a different DBMS type) on the rebuild, or pretend: compare a manifest with an edited, lower `KscVersion`.
+- **Symptoms:** `KscVersion OLDER (not supported)` (or `DIFFERENT` when a version string cannot be parsed); klbackup refuses or the restored server does not start correctly.
 - **Diagnose:** Manifest comparison; klbackup log; Application event log on KSC01.
-- **Root cause:** Restore is supported only onto the same version.
-- **Fix:** Reinstall the exact build from the saved installer, restore, then upgrade with the normal update procedure (Lab 06-02). Keep the installer with the backups.
+- **Root cause:** The KSC 15.1 help supports restore only onto the same or a later Administration Server version (same or later patch) with a DBMS of the same type and the same or later version; an older build or another DBMS type is not supported.
+- **Fix:** Reinstall the exact (or a later) build from the saved installer on the same DBMS type, restore, then upgrade with the normal update procedure (Lab 06-02). Keep the installer with the backups.
 
 ### Fault B — Rebuilt under a different name
 

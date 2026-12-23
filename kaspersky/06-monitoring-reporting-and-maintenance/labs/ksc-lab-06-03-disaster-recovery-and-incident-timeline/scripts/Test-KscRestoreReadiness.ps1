@@ -55,7 +55,7 @@ $impact = @{
     ComputerName   = 'Agents and consoles use the name; a different name needs DNS alias or klmover on every agent'
     Fqdn           = 'Agents store the FQDN chosen at installation'
     IPv4           = 'Only matters if agents or firewalls use the address'
-    KscVersion     = 'klbackup restores only onto the same KSC version'
+    KscVersion     = 'Restore is supported onto the same or a later KSC version (same or later patch), not an older one'
     SqlVersion     = 'Restore onto an older SQL Server version can fail'
     ServiceAccount = 'Account needs the same DBMS rights'
 }
@@ -64,6 +64,12 @@ foreach ($k in $current.Keys) {
     $expected = $m.$k
     $actual = $current[$k]
     $status = if ($null -eq $actual) { 'MISSING' } elseif ("$expected" -ieq "$actual") { 'MATCH' } else { 'DIFFERENT' }
+    if ($k -eq 'KscVersion' -and $status -eq 'DIFFERENT') {
+        $ev = $null; $av = $null
+        if ([version]::TryParse("$expected", [ref]$ev) -and [version]::TryParse("$actual", [ref]$av)) {
+            $status = if ($av -gt $ev) { 'NEWER (supported)' } else { 'OLDER (not supported)' }
+        }
+    }
     [pscustomobject]@{ Check = $k; Expected = $expected; Actual = $actual; Status = $status; Impact = $impact[$k] }
 }
 

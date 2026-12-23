@@ -1,0 +1,549 @@
+certification: kaspersky-ksc
+topic: '1.4'
+questions:
+- id: kaspersky-ksc-1.4-q0001
+  difficulty: easy
+  type: single
+  question: Which KSC object contains a product distribution together with settings such as the Administration Server address
+    and is used by remote installation tasks?
+  choices:
+  - id: A
+    text: Event selection
+    explanation: Incorrect. Event selections query stored events.
+  - id: B
+    text: Policy profile
+    explanation: Incorrect. Profiles hold policy setting differences.
+  - id: C
+    text: Update repository in the Administration Server shared folder
+    explanation: Incorrect. The repository holds databases and modules, not install settings.
+  - id: D
+    text: Installation package
+    explanation: Correct. Installation packages hold the distribution and its settings in the shared folder.
+  answer:
+  - D
+  explanation: Every remote installation task references one or more installation packages.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.4-q0002
+  difficulty: easy
+  type: single
+  question: Which object is a single executable built from an installation package for manual, scripted or non-domain installs?
+  choices:
+  - id: A
+    text: Management plug-in
+    explanation: Incorrect. Plug-ins extend the console.
+  - id: B
+    text: Stand-alone installation package
+    explanation: Correct. It can bundle Network Agent and KES and an optional target group.
+  - id: C
+    text: Connection gateway
+    explanation: Incorrect. A gateway relays agent connections.
+  - id: D
+    text: Remote installation task exported to an .exe file
+    explanation: Incorrect. A task pushes packages; it is not an executable.
+  answer:
+  - B
+  explanation: Stand-alone packages suit USB delivery, RMM/MDM tools and devices outside the domain.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.4-q0003
+  difficulty: easy
+  type: single
+  question: On which ports does the Administration Server publish stand-alone packages for users to download by link?
+  choices:
+  - id: A
+    text: TCP 13000 and UDP 13000
+    explanation: Incorrect. These carry agent traffic and power-off notices.
+  - id: B
+    text: TCP 13291 and TCP 13299
+    explanation: Incorrect. These are console and OpenAPI ports.
+  - id: C
+    text: TCP 8060 (HTTP) and TCP 8061 (HTTPS)
+    explanation: Correct. The port list names 8060 and 8061 for publishing installation packages.
+  - id: D
+    text: TCP 80 and TCP 443 on the Web Console host
+    explanation: Incorrect. The Web Console host uses 8080 by default and does not publish packages.
+  answer:
+  - C
+  explanation: Prefer 8061 (HTTPS); the documentation recommends it over 8060.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.4-q0004
+  difficulty: easy
+  type: single
+  question: Which Windows administrative share does a remote installation task 'using operating system resources' copy the
+    package to?
+  choices:
+  - id: A
+    text: ADMIN$
+    explanation: Correct. The task connects to ADMIN$ over SMB with the installation account.
+  - id: B
+    text: SYSVOL
+    explanation: Incorrect. SYSVOL stores GPO content on domain controllers.
+  - id: C
+    text: NETLOGON
+    explanation: Incorrect. NETLOGON is a DC share for logon scripts.
+  - id: D
+    text: KLSHARE on the client
+    explanation: Incorrect. KLSHARE is the server's shared folder.
+  answer:
+  - A
+  explanation: Check with Get-SmbShare -Special $true on the client.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://learn.microsoft.com/troubleshoot/windows-server/windows-security/user-account-control-and-remote-restriction
+  source: original
+- id: kaspersky-ksc-1.4-q0005
+  difficulty: easy
+  type: single
+  question: Which remote installation method is used to install KES on devices that already have a connected Network Agent?
+  choices:
+  - id: A
+    text: Using Network Agent
+    explanation: Correct. The agent downloads and runs the package; no SMB to the device is needed.
+  - id: B
+    text: Using operating system resources through Administration Server
+    explanation: Incorrect. That method is for devices without an agent.
+  - id: C
+    text: Assign package installation in AD group policies
+    explanation: Incorrect. GPO deployment installs at the next startup.
+  - id: D
+    text: Publishing a stand-alone package on TCP 8060
+    explanation: Incorrect. Publishing gives users a link; it is not a push.
+  answer:
+  - A
+  explanation: 'Typical flow: push Network Agent with OS resources once, then deploy KES and upgrades through the agent.'
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.4-q0006
+  difficulty: easy
+  type: single
+  question: Which Kaspersky service name confirms that KES is installed on a Windows client?
+  choices:
+  - id: A
+    text: klnagent
+    explanation: Incorrect. klnagent is Network Agent.
+  - id: B
+    text: klwebsrv
+    explanation: Incorrect. This name relates to server-side web publishing, not KES.
+  - id: C
+    text: avp
+    explanation: Correct. KES runs as the avp service.
+  - id: D
+    text: kladminserver
+    explanation: Incorrect. kladminserver is the Administration Server.
+  answer:
+  - C
+  explanation: Get-Service klnagent, avp verifies both components on a client.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KESWin/
+  source: original
+- id: kaspersky-ksc-1.4-q0007
+  difficulty: medium
+  type: multiple
+  question: A remote installation task using operating system resources fails on CL05. Which three client-side requirements
+    must be met? (Choose three.)
+  choices:
+  - id: A
+    text: UDP 15000 is open inbound from the server
+    explanation: Incorrect. The agent is not installed yet; 15000 is used later.
+  - id: B
+    text: The installation account is a local administrator on CL05
+    explanation: Correct. ADMIN$ and SCM access require admin rights.
+  - id: C
+    text: RPC endpoint mapper (TCP 135) and dynamic RPC to the Service Control Manager are allowed
+    explanation: Correct. Needed to create the temporary setup service.
+  - id: D
+    text: SMB (TCP 445) from the Administration Server is allowed
+    explanation: Correct. Needed to copy the package to ADMIN$.
+  - id: E
+    text: The client can reach TCP 13291 on the server
+    explanation: Incorrect. 13291 is the console port.
+  answer:
+  - B
+  - C
+  - D
+  explanation: After installation the agent needs outbound TCP 13000 to the server.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://learn.microsoft.com/troubleshoot/windows-server/windows-security/user-account-control-and-remote-restriction
+  source: original
+- id: kaspersky-ksc-1.4-q0008
+  difficulty: medium
+  type: single
+  question: A push installation uses the local account .\Administrator on workgroup clients and fails with access denied although
+    the password is correct. Why?
+  choices:
+  - id: A
+    text: Local accounts are disabled for all logons on current Windows 10 and Windows 11 builds
+    explanation: Incorrect. They can log on locally.
+  - id: B
+    text: The ADMIN$ share only accepts Kerberos tickets from KSC
+    explanation: Incorrect. SMB accepts NTLM for local accounts.
+  - id: C
+    text: KSC rejects any account that is not in the kladmins group
+    explanation: Incorrect. kladmins is a KSC Linux group.
+  - id: D
+    text: UAC remote restrictions filter the token of local accounts used over the network
+    explanation: Correct. Remote connections by local admin accounts get a filtered token.
+  answer:
+  - D
+  explanation: Use a domain account in the local Administrators group; do not weaken UAC with LocalAccountTokenFilterPolicy.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://learn.microsoft.com/troubleshoot/windows-server/windows-security/user-account-control-and-remote-restriction
+  source: original
+- id: kaspersky-ksc-1.4-q0009
+  difficulty: medium
+  type: single
+  question: Agents were pushed successfully to 50 devices, but none appear as connected. The task shows success. What should
+    be checked first?
+  choices:
+  - id: A
+    text: The out-of-office policy activation rules
+    explanation: Incorrect. Policies apply only after agents connect.
+  - id: B
+    text: The Administration Server address in the Network Agent package properties
+    explanation: Correct. Agents connect to whatever address the package contains.
+  - id: C
+    text: The version of the KES web plug-in that is installed in the Web Console
+    explanation: Incorrect. Plug-ins do not affect agent connections.
+  - id: D
+    text: The license expiry date of the KES application
+    explanation: Incorrect. Licensing does not stop the agent from connecting.
+  answer:
+  - B
+  explanation: Use an FQDN or alias that clients can resolve and reach on TCP 13000.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.4-q0010
+  difficulty: medium
+  type: single
+  question: Which remote installation option lets KSC create a GPO that installs the package on domain computers at their
+    next startup?
+  choices:
+  - id: A
+    text: Assign package installation in Active Directory group policies
+    explanation: Correct. KSC manages a GPO for the installation.
+  - id: B
+    text: Do not re-install application if it is already installed
+    explanation: Incorrect. This only skips devices with the app.
+  - id: C
+    text: Using Network Agent
+    explanation: Incorrect. Requires an existing agent.
+  - id: D
+    text: Using operating system resources through distribution points in each site
+    explanation: Incorrect. This still uses SMB/RPC push.
+  answer:
+  - A
+  explanation: Works without inbound SMB to clients; installation happens at reboot.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.4-q0011
+  difficulty: medium
+  type: single
+  question: Branch-1 has 40 devices behind a slow WAN link. Which remote installation option avoids copying the KES package
+    40 times across the WAN?
+  choices:
+  - id: A
+    text: Assign package installation in Active Directory group policies
+    explanation: Incorrect. Clients still fetch the package from a share, possibly over the WAN.
+  - id: B
+    text: Publishing the package on TCP 8060
+    explanation: Incorrect. Each user would download it across the WAN.
+  - id: C
+    text: Using operating system resources through Administration Server
+    explanation: Incorrect. The server pushes each copy over the WAN.
+  - id: D
+    text: Using operating system resources through distribution points
+    explanation: Correct. The branch DP receives the package once and installs locally.
+  answer:
+  - D
+  explanation: Distribution points act on behalf of the server for push installation in their scope.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.4-q0012
+  difficulty: medium
+  type: single
+  question: Which client tool reports the Administration Server address, ports, TLS use and the result of a connection attempt
+    after Network Agent installation?
+  choices:
+  - id: A
+    text: klmover
+    explanation: Incorrect. klmover changes the server the agent connects to.
+  - id: B
+    text: avp.com
+    explanation: Incorrect. avp.com is the KES command-line utility.
+  - id: C
+    text: klnagchk
+    explanation: Correct. klnagchk shows the agent connection settings and tests the connection.
+  - id: D
+    text: klbackup
+    explanation: Incorrect. klbackup backs up the Administration Server.
+  answer:
+  - C
+  explanation: Run it from an elevated prompt in the Network Agent folder.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3912
+  source: original
+- id: kaspersky-ksc-1.4-q0013
+  difficulty: medium
+  type: single
+  question: A Network Agent must be connected to a virtual Administration Server named TenantA hosted on KSC01. Which klmover
+    switch names the virtual server?
+  choices:
+  - id: A
+    text: -cloningmode
+    explanation: Incorrect. -cloningmode prepares an image for cloning.
+  - id: B
+    text: -virtserv
+    explanation: Correct. klmover -virtserv sets the virtual Administration Server name.
+  - id: C
+    text: -nossl
+    explanation: Incorrect. -nossl disables TLS for the connection.
+  - id: D
+    text: -dupfix
+    explanation: Incorrect. -dupfix fixes duplicated agent IDs.
+  answer:
+  - B
+  explanation: 'Example: klmover -address ksc01.corp.example.com -virtserv TenantA.'
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/3911.htm
+  source: original
+- id: kaspersky-ksc-1.4-q0014
+  difficulty: medium
+  type: single
+  question: Which DNS requirement does a remote installation task have when it targets devices by name?
+  choices:
+  - id: A
+    text: The server must resolve each device name to its current IP address
+    explanation: Correct. The task resolves names before connecting.
+  - id: B
+    text: Each device needs an MX record in corp.example.com so that the task can notify it
+    explanation: Incorrect. MX is for mail.
+  - id: C
+    text: Only IPv6 AAAA records are accepted by KSC
+    explanation: Incorrect. IPv4 A records work.
+  - id: D
+    text: The device needs a CNAME pointing to KSC01
+    explanation: Incorrect. CNAMEs for clients are not required.
+  answer:
+  - A
+  explanation: Stale DNS records send the task to the wrong host; enable dynamic registration.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.4-q0015
+  difficulty: medium
+  type: single
+  question: Which remote installation task option prevents reinstalling KES on devices where it is already present?
+  choices:
+  - id: A
+    text: Install only on devices that do not belong to any administration group yet
+    explanation: Incorrect. That is a different scope option.
+  - id: B
+    text: Force inheritance of settings in child policies
+    explanation: Incorrect. Policy option, not a task option.
+  - id: C
+    text: Run missed tasks after the devices are turned on again
+    explanation: Incorrect. A scheduling option.
+  - id: D
+    text: Do not re-install application if it is already installed
+    explanation: Correct. The task skips devices that already have the application.
+  answer:
+  - D
+  explanation: Use it for broad group tasks that new devices join over time.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.4-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the readiness check run on KSC01 before a push. Which issue must be fixed for 'using operating system resources' to work?
+    ```
+    PS C:\Lab> Test-NetConnection CL07.corp.example.com -Port 445 | Select-Object TcpTestSucceeded
+    TcpTestSucceeded : True
+    PS C:\Lab> Test-NetConnection CL07.corp.example.com -Port 135 | Select-Object TcpTestSucceeded
+    TcpTestSucceeded : False
+    ```
+  choices:
+  - id: A
+    text: Allow inbound UDP 15000 on CL07
+    explanation: Incorrect. Not needed before the agent exists.
+  - id: B
+    text: Allow inbound TCP 13000 on CL07
+    explanation: Incorrect. 13000 is a server listener.
+  - id: C
+    text: Allow Remote Service Management (RPC and RPC-EPMAP) from KSC01 on CL07
+    explanation: Correct. The task needs RPC to create the setup service.
+  - id: D
+    text: Allow the File and Printer Sharing (SMB-In) rule group from KSC01 on CL07
+    explanation: Incorrect. 445 already succeeds.
+  answer:
+  - C
+  explanation: 'Typical task error: ''The RPC server is unavailable''. Scope the rule group to the KSC server address.'
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://learn.microsoft.com/troubleshoot/windows-server/windows-security/user-account-control-and-remote-restriction
+  source: original
+- id: kaspersky-ksc-1.4-q0017
+  difficulty: hard
+  type: scenario
+  question: After deploying a golden image to 30 VMs, devices with different names keep replacing each other in the console.
+    What is the fix on the affected devices?
+  choices:
+  - id: A
+    text: Run klnagchk -restart on each VM so the agent registers again
+    explanation: Incorrect. Restarting the agent keeps the duplicate ID.
+  - id: B
+    text: Run klmover -dupfix to give each Network Agent a unique ID
+    explanation: Correct. Cloned images keep the same agent ID; -dupfix regenerates it.
+  - id: C
+    text: Re-run AD polling to refresh names
+    explanation: Incorrect. Discovery does not change the agent ID.
+  - id: D
+    text: Move the VMs to TCP 14000
+    explanation: Incorrect. The port does not change identity.
+  answer:
+  - B
+  explanation: Prevent it by preparing the reference image per Kaspersky guidance (for example disk cloning mode) before sealing.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/3911.htm
+  - https://support.kaspersky.com/ksc/15.1/92460
+  source: original
+- id: kaspersky-ksc-1.4-q0018
+  difficulty: hard
+  type: single
+  question: Why should the remote installation account not be a Domain Admin?
+  choices:
+  - id: A
+    text: KSC remote installation tasks reject members of Domain Admins as task accounts
+    explanation: Incorrect. KSC does not block such accounts.
+  - id: B
+    text: Domain Admins cannot connect to ADMIN$ shares
+    explanation: Incorrect. They can.
+  - id: C
+    text: Its credentials are used on many endpoints, so a compromised endpoint would expose domain-wide rights
+    explanation: Correct. Local admin on clients only limits the blast radius.
+  - id: D
+    text: Domain Admin passwords expire too quickly for tasks
+    explanation: Incorrect. Password age policy is not the reason.
+  answer:
+  - C
+  explanation: Use a dedicated account such as CORP\svc-ksc-install added to local Administrators by GPO.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://learn.microsoft.com/troubleshoot/windows-server/windows-security/user-account-control-and-remote-restriction
+  source: original
+- id: kaspersky-ksc-1.4-q0019
+  difficulty: hard
+  type: config-task
+  question: 'Write PowerShell, run on KSC01, that tests remote installation readiness of CL01: name resolution, TCP 445 and
+    TCP 135, and access to ADMIN$ with the installation account. Do not store a password in the script.'
+  model_answer: |
+    $target = 'CL01.corp.example.com'
+    $cred = Get-Credential -Message 'Remote installation account (for example CORP\svc-ksc-install)'
+    Resolve-DnsName $target -Type A
+    foreach ($port in 445, 135) {
+        $r = Test-NetConnection $target -Port $port -WarningAction SilentlyContinue
+        '{0,-5} {1}' -f $port, $r.TcpTestSucceeded
+    }
+    New-PSDrive -Name KSCT -PSProvider FileSystem -Root "\\$target\ADMIN$" -Credential $cred -ErrorAction Stop | Out-Null
+    Test-Path KSCT:\Temp
+    Remove-PSDrive KSCT
+  explanation: The script covers DNS, SMB, RPC and admin-share access with credentials prompted at run time.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://learn.microsoft.com/troubleshoot/windows-server/windows-security/user-account-control-and-remote-restriction
+  source: original
+- id: kaspersky-ksc-1.4-q0020
+  difficulty: hard
+  type: single
+  question: Which limitation applies to klmover according to the KSC 15.1 help?
+  choices:
+  - id: A
+    text: It requires the device to be in Unassigned devices before the address can be changed
+    explanation: Incorrect. No such requirement exists.
+  - id: B
+    text: It cannot be used for devices connected through connection gateways
+    explanation: Correct. The help states this limitation.
+  - id: C
+    text: It cannot change the address of agents that use TLS
+    explanation: Incorrect. -address works with TLS agents.
+  - id: D
+    text: It only works on Linux Network Agents
+    explanation: Incorrect. It is available for Windows agents.
+  answer:
+  - B
+  explanation: For gateway-connected devices, change connection settings through the Network Agent policy or reinstall with
+    a new package.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/3911.htm
+  source: original
+- id: kaspersky-ksc-1.4-q0021
+  difficulty: hard
+  type: multiple
+  question: Linux devices in 10.0.30.0/24 will receive Network Agent and KES for Linux through a remote installation task.
+    Which two prerequisites apply? (Choose two.)
+  choices:
+  - id: A
+    text: SSH (TCP 22) reachable on each device from the server or distribution point
+    explanation: Correct. Linux remote installation uses SSH.
+  - id: B
+    text: An account that can run the installer with sudo rights
+    explanation: Correct. Root privileges are needed to install packages.
+  - id: C
+    text: An AD GPO that installs the package at startup
+    explanation: Incorrect. GPOs do not apply to Linux.
+  - id: D
+    text: RPC endpoint mapper on TCP 135
+    explanation: Incorrect. Windows-only requirement.
+  - id: E
+    text: ADMIN$ share enabled through Samba
+    explanation: Incorrect. ADMIN$ is a Windows share.
+  answer:
+  - A
+  - B
+  explanation: Grant the sudo rights temporarily and remove them after deployment.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.4-q0022
+  difficulty: hard
+  type: single
+  question: A stand-alone package built from Network Agent and KES packages is delivered to remote laptops via an RMM tool.
+    What does the 'move to group' option in the package achieve?
+  choices:
+  - id: A
+    text: New devices appear directly in the selected administration group
+    explanation: Correct. The package can include a target group.
+  - id: B
+    text: It sets the out-of-office policy as default
+    explanation: Incorrect. Policy selection depends on the group, not the package.
+  - id: C
+    text: The package installs only if the laptop is in that AD OU
+    explanation: Incorrect. The option does not check AD.
+  - id: D
+    text: The laptops are permanently excluded from every device moving rule on the server
+    explanation: Incorrect. Rules can still act later.
+  answer:
+  - A
+  explanation: Useful for devices that are never discovered by AD or IP polling.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original

@@ -1,0 +1,537 @@
+certification: kaspersky-ksc
+topic: '1.11'
+questions:
+- id: kaspersky-ksc-1.11-q0001
+  difficulty: easy
+  type: single
+  question: Which three status values can a managed device have in KSC?
+  choices:
+  - id: A
+    text: OK, Warning, Critical
+    explanation: Correct. Device status is computed from configurable conditions.
+  - id: B
+    text: Info, Warning, Functional failure
+    explanation: Incorrect. These are event severity levels.
+  - id: C
+    text: Undefined, Approved, Declined
+    explanation: Incorrect. These are update approval states.
+  - id: D
+    text: Active, Inactive, Out-of-office
+    explanation: Incorrect. These are policy states.
+  answer:
+  - A
+  explanation: Tune status conditions per group, for example databases outdated or not connected for N days.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0002
+  difficulty: easy
+  type: single
+  question: Which list contains the KSC event severity levels?
+  choices:
+  - id: A
+    text: Emergency, Alert, Error, Notice, Informational, Debug
+    explanation: Incorrect. Syslog severities, not KSC levels.
+  - id: B
+    text: High, Medium, Low
+    explanation: Incorrect. Not KSC event severities.
+  - id: C
+    text: Critical, Functional failure, Warning, Info
+    explanation: Correct. These four severities classify events.
+  - id: D
+    text: OK, Warning, Critical
+    explanation: Incorrect. Device statuses, not event severities.
+  answer:
+  - C
+  explanation: Notifications and SIEM export are often configured by severity.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0003
+  difficulty: easy
+  type: single
+  question: Which KSC object is a saved query over stored events, such as 'Recent events' or 'Critical events'?
+  choices:
+  - id: A
+    text: Policy profile
+    explanation: Incorrect. Modifies policy settings.
+  - id: B
+    text: Moving rule
+    explanation: Incorrect. Moves devices.
+  - id: C
+    text: Device selection
+    explanation: Incorrect. Filters devices, not events.
+  - id: D
+    text: Event selection
+    explanation: Correct. Selections filter events by application, severity, time and more.
+  answer:
+  - D
+  explanation: Create custom selections for recurring investigations.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0004
+  difficulty: easy
+  type: single
+  question: Which notification methods can KSC use for events?
+  choices:
+  - id: A
+    text: Only SNMP traps to the network monitoring system
+    explanation: Incorrect. Not the KSC notification set.
+  - id: B
+    text: Email, SMS and running an executable or script
+    explanation: Correct. These channels are available for notifications.
+  - id: C
+    text: Only Windows Event Log entries on each client
+    explanation: Incorrect. Not centralized notification.
+  - id: D
+    text: Only pop-up messages in the MMC console
+    explanation: Incorrect. More channels exist.
+  answer:
+  - B
+  explanation: Use a script notification in labs without an SMTP relay.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0005
+  difficulty: easy
+  type: single
+  question: Which protocol does KSC use to export events to SIEM systems?
+  choices:
+  - id: A
+    text: SNMPv1 traps
+    explanation: Incorrect. Not the SIEM export mechanism.
+  - id: B
+    text: SMB file copy of event logs
+    explanation: Incorrect. Not used.
+  - id: C
+    text: Syslog
+    explanation: Correct. Events are sent as syslog messages over UDP, TCP or TLS.
+  - id: D
+    text: FTP upload of CSV reports
+    explanation: Incorrect. Not the SIEM export mechanism.
+  answer:
+  - C
+  explanation: Some versions also format events as CEF or LEEF for specific SIEMs.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://www.rfc-editor.org/rfc/rfc5424
+  source: original
+- id: kaspersky-ksc-1.11-q0006
+  difficulty: easy
+  type: single
+  question: Which Web Console element shows widgets for protection status, update status and threat activity?
+  choices:
+  - id: A
+    text: Dashboard
+    explanation: Correct. Widgets summarise the state of the network.
+  - id: B
+    text: Policies & profiles
+    explanation: Incorrect. Configuration objects.
+  - id: C
+    text: Discovery
+    explanation: Incorrect. Finds devices.
+  - id: D
+    text: Repository
+    explanation: Incorrect. Stores updates and packages.
+  answer:
+  - A
+  explanation: The MMC console shows similar information on the server's Monitoring tab.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0007
+  difficulty: medium
+  type: single
+  question: Which transport should be preferred for SIEM export when events must not be lost under load?
+  choices:
+  - id: A
+    text: Multicast UDP 15001
+    explanation: Incorrect. Agent multicast port, not SIEM.
+  - id: B
+    text: TCP or TLS
+    explanation: Correct. Connection-oriented transport detects delivery problems; TLS also encrypts.
+  - id: C
+    text: Broadcast UDP 15000
+    explanation: Incorrect. Agent signalling port.
+  - id: D
+    text: UDP
+    explanation: Incorrect. UDP silently drops messages under load.
+  answer:
+  - B
+  explanation: Test with a syslog listener before pointing to the real SIEM.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://www.rfc-editor.org/rfc/rfc5424
+  source: original
+- id: kaspersky-ksc-1.11-q0008
+  difficulty: medium
+  type: single
+  question: Why should long-term event retention be handled by a SIEM rather than the KSC database on SQL Server Express?
+  choices:
+  - id: A
+    text: KSC deletes all stored events every time the service restarts
+    explanation: Incorrect. Events persist.
+  - id: B
+    text: SIEM export is required by KSC licences
+    explanation: Incorrect. Not a licence rule.
+  - id: C
+    text: SQL Express cannot store events at all
+    explanation: Incorrect. It stores them, with size limits.
+  - id: D
+    text: Express is limited to 10 GB, and events are the main driver of database growth
+    explanation: Correct. A full database stops the server writing data.
+  answer:
+  - D
+  explanation: Set event storage limits in the Administration Server properties.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.11-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two device status conditions can make a device Critical or Warning? (Choose two.)
+  choices:
+  - id: A
+    text: The device belongs to a subgroup
+    explanation: Incorrect. Group depth is irrelevant.
+  - id: B
+    text: Anti-malware databases outdated for a configured number of days
+    explanation: Correct. A common status condition.
+  - id: C
+    text: The device has an active policy profile
+    explanation: Incorrect. Profiles do not set status.
+  - id: D
+    text: Device not connected to the Administration Server for a configured period
+    explanation: Correct. A common status condition.
+  - id: E
+    text: The device uses TCP 13000
+    explanation: Incorrect. Normal operation.
+  answer:
+  - B
+  - D
+  explanation: Others include real-time protection not running, too many threats and license expiring.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0010
+  difficulty: medium
+  type: single
+  question: Which report type answers 'Which devices have real-time protection or outdated databases problems?'
+  choices:
+  - id: A
+    text: Deployment report of Network Agent and KES
+    explanation: Incorrect. Installation coverage.
+  - id: B
+    text: Vulnerabilities report
+    explanation: Incorrect. Software vulnerabilities.
+  - id: C
+    text: Licence key usage report for all applications
+    explanation: Incorrect. Licences.
+  - id: D
+    text: Protection status report
+    explanation: Correct. Summarises protection state per device.
+  answer:
+  - D
+  explanation: Schedule it weekly and email it to the team.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0011
+  difficulty: medium
+  type: single
+  question: Which setting area limits how many events the Administration Server keeps?
+  choices:
+  - id: A
+    text: Event repository / storage settings in the Administration Server properties
+    explanation: Correct. Total, per-device and per-type retention.
+  - id: B
+    text: The Network Agent installation package
+    explanation: Incorrect. Agent settings.
+  - id: C
+    text: The notification section of the root KES policy
+    explanation: Incorrect. Controls notification delivery.
+  - id: D
+    text: The Web Console response file
+    explanation: Incorrect. Console settings.
+  answer:
+  - A
+  explanation: Reduce retention of Info events first; they are the most numerous and least valuable.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0012
+  difficulty: medium
+  type: single
+  question: Which Administration Server port publishes metrics for Prometheus in KSC 15.1?
+  choices:
+  - id: A
+    text: UDP 13000
+    explanation: Incorrect. Power-off notices.
+  - id: B
+    text: TCP 13291
+    explanation: Incorrect. Administration Console.
+  - id: C
+    text: TCP 13296
+    explanation: Correct. The port list names 13296 for Prometheus metrics.
+  - id: D
+    text: TCP 13299
+    explanation: Incorrect. Web Console/OpenAPI.
+  answer:
+  - C
+  explanation: Scope the rule to the monitoring server.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.11-q0013
+  difficulty: medium
+  type: single
+  question: Events from KES on devices reach the Administration Server through which path?
+  choices:
+  - id: A
+    text: KES → Web Console → database
+    explanation: Incorrect. The Web Console is a UI.
+  - id: B
+    text: KES → Network Agent → Administration Server → database
+    explanation: Correct. The agent forwards events at synchronization.
+  - id: C
+    text: KES → Windows Event Log on the device → SQL Server directly
+    explanation: Incorrect. Agents send events to KSC.
+  - id: D
+    text: KES → SIEM collector → Administration Server
+    explanation: Incorrect. SIEM receives exports from KSC.
+  answer:
+  - B
+  explanation: A disconnected agent delays event arrival.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0014
+  difficulty: medium
+  type: single
+  question: Which event severity indicates that a Kaspersky application or task failed to work correctly (not a threat)?
+  choices:
+  - id: A
+    text: Info
+    explanation: Incorrect. Informational.
+  - id: B
+    text: Warning
+    explanation: Incorrect. Potential problems.
+  - id: C
+    text: Critical (threat detected or serious error)
+    explanation: Incorrect. Typically threats or serious problems.
+  - id: D
+    text: Functional failure
+    explanation: Correct. Errors in operation, such as failed tasks.
+  answer:
+  - D
+  explanation: Notify on Critical and Functional failure events.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    The SIEM collector shows no KSC events. Refer to the output from the collector host. What is the most likely cause?
+    ```
+    KSC SIEM settings: Syslog, TCP, 10.0.100.10:1514, Critical+Functional failure
+    PS C:\> Get-NetTCPConnection -State Listen -LocalPort 1514
+    (no output)
+    PS C:\> Get-NetUDPEndpoint -LocalPort 1514
+    LocalAddress LocalPort
+    ------------ ---------
+    0.0.0.0           1514
+    ```
+  choices:
+  - id: A
+    text: Port 1514 is reserved for Network Agent traffic in KSC
+    explanation: Incorrect. It is not.
+  - id: B
+    text: The SIEM requires LDAP on 389
+    explanation: Incorrect. Syslog collectors do not need LDAP to receive messages.
+  - id: C
+    text: The collector listens on UDP 1514, but KSC sends over TCP
+    explanation: Correct. Protocol mismatch.
+  - id: D
+    text: KSC cannot export Critical events
+    explanation: Incorrect. It can.
+  answer:
+  - C
+  explanation: Match protocol and port on both sides, and allow it in the collector's firewall.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://www.rfc-editor.org/rfc/rfc5424
+  source: original
+- id: kaspersky-ksc-1.11-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    Reports for last quarter are empty for Workstations/Branch-1, although threats were detected then. Refer to the settings. What explains it?
+    ```
+    Event storage: Max events 200000; Info events kept 7 days; Critical events kept 30 days
+    Report scope: Workstations/Branch-1, period: last 90 days
+    ```
+  choices:
+  - id: A
+    text: Events older than the retention period were deleted, so the report has no data
+    explanation: Correct. Retention limits report history.
+  - id: B
+    text: Reports cannot include devices of subgroups below Workstations
+    explanation: Incorrect. They can.
+  - id: C
+    text: Branch-1 needs its own secondary server for reports
+    explanation: Incorrect. Not required.
+  - id: D
+    text: Threat events are always stored as Info
+    explanation: Incorrect. Severity varies.
+  answer:
+  - A
+  explanation: Keep long-term history in the SIEM; align report periods with retention.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two practices make a KSC SIEM integration reliable and secure? (Choose two.)
+  choices:
+  - id: A
+    text: Export over UDP to reduce latency
+    explanation: Incorrect. Loses events.
+  - id: B
+    text: Use TCP 13000 as the syslog port
+    explanation: Incorrect. Port is used by agents.
+  - id: C
+    text: Send all Info events to the SIEM and disable retention in KSC
+    explanation: Incorrect. Floods and loses local data.
+  - id: D
+    text: Export by severity and application to avoid flooding the SIEM
+    explanation: Correct. Targeted export.
+  - id: E
+    text: Use TLS over TCP to the collector where supported
+    explanation: Correct. Reliable and encrypted.
+  answer:
+  - D
+  - E
+  explanation: Verify regularly that recent KSC events arrive.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://www.rfc-editor.org/rfc/rfc5424
+  source: original
+- id: kaspersky-ksc-1.11-q0018
+  difficulty: hard
+  type: single
+  question: Administrators want an immediate email when a Critical event occurs in Servers. Where is this configured?
+  choices:
+  - id: A
+    text: In the backup task
+    explanation: Incorrect. The backup task has no event notification settings.
+  - id: B
+    text: In the notification settings for that event type (server or policy level) with an SMTP server
+    explanation: Correct. Notifications are configured per event type.
+  - id: C
+    text: In the device moving rule that targets the Servers group
+    explanation: Incorrect. Moving rules move devices.
+  - id: D
+    text: In the Network Agent installation package
+    explanation: Incorrect. Not a notification setting.
+  answer:
+  - B
+  explanation: Test delivery through the SMTP relay; avoid storing SMTP credentials in scripts.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original
+- id: kaspersky-ksc-1.11-q0019
+  difficulty: hard
+  type: single
+  question: A dashboard shows 15% of devices 'Not connected for a long time'. What does this most often indicate?
+  choices:
+  - id: A
+    text: Too many event selections
+    explanation: Incorrect. Selections are saved queries; they do not change connection status.
+  - id: B
+    text: SIEM export is using UDP
+    explanation: Incorrect. Export transport does not change device connection status.
+  - id: C
+    text: Decommissioned devices still in groups or agents unable to reach TCP 13000
+    explanation: Correct. Stale objects or connectivity.
+  - id: D
+    text: The KES database update failed on the Administration Server repository
+    explanation: Incorrect. Shown as outdated databases.
+  answer:
+  - C
+  explanation: Clean up stale devices; troubleshoot the rest with klnagchk.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3912
+  source: original
+- id: kaspersky-ksc-1.11-q0020
+  difficulty: hard
+  type: config-task
+  question: Write a minimal PowerShell TCP syslog listener for a lab collector on port 1514 that prints the first message
+    it receives, so you can test KSC SIEM export.
+  model_answer: |
+    $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Any, 1514)
+    $listener.Start()
+    'Waiting on TCP 1514...'
+    $client = $listener.AcceptTcpClient()
+    $reader = [System.IO.StreamReader]::new($client.GetStream())
+    $reader.ReadLine()
+    $client.Close()
+    $listener.Stop()
+    # Open the port only for the KSC server: New-NetFirewallRule -DisplayName 'Lab syslog 1514' -Direction Inbound -Protocol TCP -LocalPort 1514 -RemoteAddress 10.0.100.20 -Action Allow
+  explanation: A simple listener proves KSC sends events before the real SIEM is used.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://www.rfc-editor.org/rfc/rfc5424
+  source: original
+- id: kaspersky-ksc-1.11-q0021
+  difficulty: medium
+  type: single
+  question: Which export formats besides plain syslog may KSC offer for specific SIEM products, depending on version?
+  choices:
+  - id: A
+    text: CEF and LEEF
+    explanation: Correct. Common Event Format and Log Event Extended Format.
+  - id: B
+    text: JSON over SMB
+    explanation: Incorrect. Not a SIEM export option.
+  - id: C
+    text: CSV and XLSX
+    explanation: Incorrect. File formats.
+  - id: D
+    text: PDF and HTML
+    explanation: Incorrect. Report formats.
+  answer:
+  - A
+  explanation: Check the help topic on exporting events to SIEM systems for your version and licence.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://www.rfc-editor.org/rfc/rfc5424
+  source: original
+- id: kaspersky-ksc-1.11-q0022
+  difficulty: medium
+  type: single
+  question: Which predefined event selection shows events about failed tasks and application errors?
+  choices:
+  - id: A
+    text: Informational events
+    explanation: Incorrect. Info severity.
+  - id: B
+    text: Warnings
+    explanation: Incorrect. Warning severity.
+  - id: C
+    text: Recent events
+    explanation: Incorrect. All recent events.
+  - id: D
+    text: Functional failures
+    explanation: Correct. Collects Functional failure events.
+  answer:
+  - D
+  explanation: Review it daily alongside Critical events.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  source: original

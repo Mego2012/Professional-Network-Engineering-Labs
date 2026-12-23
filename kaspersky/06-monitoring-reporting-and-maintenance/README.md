@@ -79,13 +79,13 @@ Rules:
 - Protect the backup password: type it at a prompt, store it in a password manager / vault, never in scripts or task descriptions. If you script klbackup, read the password with `Read-Host -AsSecureString` and pass it only at run time (the lab wrapper does this and warns that command-line arguments may be visible to local administrators while the process runs).
 - Keep at least one copy off the Administration Server host.
 - Test a restore on an isolated VM regularly.
-- Restore is done with `klbackup` (restore mode) on a server with the **same KSC version** (and same database type) as the backup.
+- Restore is done with `klbackup` (restore mode) on a server with the **same or a later KSC version** (same or later patch) and a DBMS of the **same type** (same or later DBMS version) as the backup.
 
 ### Moving the Administration Server
 
 ```mermaid
 flowchart TB
-    A["1. Back up on old server<br/>(klbackup incl. certificate)"] --> B["2. Install same KSC version<br/>on new host + DBMS"]
+    A["1. Back up on old server<br/>(klbackup incl. certificate)"] --> B["2. Install same (or later) KSC version<br/>on new host + same DBMS type"]
     B --> C["3. Restore with klbackup"]
     C --> D{"Same name/IP?"}
     D -- "yes (DNS alias moved)" --> E["Agents reconnect automatically"]
@@ -221,7 +221,7 @@ Service state, database size versus limit, free disk space, last successful back
 
 <details><summary>Answer</summary>
 
-Restore to the same version; then upgrade. Mixing versions during restore is not supported per Kaspersky guidance (check the help for your exact build).
+Yes. The KSC 15.1 help allows restoring to an Administration Server of the same or a later version (and the same or a later patch), provided the DBMS is of the same type and the same or a later version. Restoring to an older version is not supported.
 
 </details>
 
@@ -251,6 +251,6 @@ Previous: [Module 05](../05-updates-vulnerabilities-and-patches/README.md).
 
 النسخ الاحتياطي يتم بمهمة *Backup of Administration Server data* أو الأداة **klbackup**، ويجب أن يشمل
 **شهادة الخادم** لأن الوكلاء يثقون به عبرها. كلمة مرور النسخة تُقرأ عند التشغيل بـ `Read-Host -AsSecureString`
-ولا تُخزن أبداً. الاستعادة تتم على نفس الإصدار. لنقل الخادم نستخدم اسم DNS بديل Alias، أو الأداة **klmover**
+ولا تُخزن أبداً. الاستعادة تتم على الإصدار نفسه أو إصدار أحدث، وعلى نوع DBMS نفسه. لنقل الخادم نستخدم اسم DNS بديل Alias، أو الأداة **klmover**
 على الوكلاء قبل إيقاف الخادم القديم. الترقية: نسخ احتياطي ثم الخادم ثم Web Console ثم الإضافات ثم الوكلاء.
 ونجري فحوصات دورية للخدمات وحجم قاعدة البيانات والمساحة وآخر نسخة احتياطية وانتهاء الترخيص.

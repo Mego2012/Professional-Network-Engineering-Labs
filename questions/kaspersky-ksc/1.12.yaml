@@ -1,0 +1,572 @@
+certification: kaspersky-ksc
+topic: '1.12'
+questions:
+- id: kaspersky-ksc-1.12-q0001
+  difficulty: easy
+  type: single
+  question: Which KSC utility backs up and restores Administration Server data from the command line?
+  choices:
+  - id: A
+    text: klnagchk
+    explanation: Incorrect. Checks agent connectivity.
+  - id: B
+    text: klbackup
+    explanation: Correct. klbackup runs interactively or in silent mode.
+  - id: C
+    text: avp.com
+    explanation: Incorrect. KES command-line utility.
+  - id: D
+    text: klmover
+    explanation: Incorrect. Changes the server an agent connects to.
+  answer:
+  - B
+  explanation: The Backup of Administration Server data task offers the same function on a schedule.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0002
+  difficulty: easy
+  type: single
+  question: Which klbackup switch is mandatory in silent mode?
+  choices:
+  - id: A
+    text: -password
+    explanation: Incorrect. Optional; the utility prompts if omitted.
+  - id: B
+    text: -use_ts
+    explanation: Incorrect. Optional timestamped subfolder.
+  - id: C
+    text: -path
+    explanation: Correct. Sets the backup folder (or the source folder with -restore).
+  - id: D
+    text: -logfile
+    explanation: Incorrect. Optional report file.
+  answer:
+  - C
+  explanation: Both the utility and the database server account need write access to the folder.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0003
+  difficulty: easy
+  type: single
+  question: Which klbackup switch restores data instead of creating a backup?
+  choices:
+  - id: A
+    text: -restore
+    explanation: Correct. Without it, klbackup creates a backup.
+  - id: B
+    text: -online
+    explanation: Incorrect. Snapshot option for backup.
+  - id: C
+    text: -use_ts
+    explanation: Incorrect. Timestamped subfolder for backup.
+  - id: D
+    text: -cert_only
+    explanation: Incorrect. Limits the operation to the certificate and key.
+  answer:
+  - A
+  explanation: Restore on a newly installed server of the same or a later version and the same DBMS type.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0004
+  difficulty: easy
+  type: single
+  question: Which Network Agent utility reports the agent's connection settings and tests the connection to the Administration
+    Server?
+  choices:
+  - id: A
+    text: klmover
+    explanation: Incorrect. Changes connection settings.
+  - id: B
+    text: klsetsrvcert
+    explanation: Incorrect. Replaces the server certificate.
+  - id: C
+    text: klbackup
+    explanation: Incorrect. Backs up the server.
+  - id: D
+    text: klnagchk
+    explanation: Correct. Shows server address, ports, TLS, certificate and connection result.
+  answer:
+  - D
+  explanation: Run it from an elevated prompt in the Network Agent folder.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3912
+  - https://support.kaspersky.com/ksc/15.1/troubleshooting/other/12776
+  source: original
+- id: kaspersky-ksc-1.12-q0005
+  difficulty: easy
+  type: single
+  question: Which klmover switch sets the new Administration Server address for a Network Agent?
+  choices:
+  - id: A
+    text: -address
+    explanation: Correct. Accepts an IP address, NetBIOS name or DNS name.
+  - id: B
+    text: -nossl
+    explanation: Incorrect. Disables TLS.
+  - id: C
+    text: -virtserv
+    explanation: Incorrect. Names a virtual server.
+  - id: D
+    text: -dupfix
+    explanation: Incorrect. Fixes duplicate agent IDs.
+  answer:
+  - A
+  explanation: 'Example: klmover -address ksc02.corp.example.com.'
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/3911.htm
+  source: original
+- id: kaspersky-ksc-1.12-q0006
+  difficulty: easy
+  type: single
+  question: What is the simplest way to move the Administration Server to new hardware without reconfiguring every agent?
+  choices:
+  - id: A
+    text: Run klnagchk -restart on all agents
+    explanation: Incorrect. Restart does not change the address.
+  - id: B
+    text: Copy the SQL database files only
+    explanation: Incorrect. Certificates and settings would be missing.
+  - id: C
+    text: Install a new server with a new certificate and wait for agents to find it
+    explanation: Incorrect. Agents need the same certificate and address.
+  - id: D
+    text: Agents point to a DNS alias that is moved to the new host after restore
+    explanation: Correct. Agents reconnect automatically when the name resolves to the new server.
+  answer:
+  - D
+  explanation: Restore the backup (including certificate) on the new host before moving the alias.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0007
+  difficulty: medium
+  type: single
+  question: What does the klbackup -use_ts switch do?
+  choices:
+  - id: A
+    text: Uses a volume snapshot to reduce Administration Server downtime during backup
+    explanation: Incorrect. That is -online.
+  - id: B
+    text: Converts the backup for PostgreSQL
+    explanation: Incorrect. That is -migrate postgres.
+  - id: C
+    text: Stores the backup in a subfolder named with the UTC date and time
+    explanation: Correct. Allows several backups in one folder.
+  - id: D
+    text: Backs up only the certificate and private key
+    explanation: Incorrect. That is -cert_only.
+  answer:
+  - C
+  explanation: Without -use_ts, klbackup writes to the folder root and fails if a backup already exists there.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0008
+  difficulty: medium
+  type: single
+  question: Which requirement applies when restoring a KSC backup with klbackup?
+  choices:
+  - id: A
+    text: The new server must run an older KSC version than the one that created the backup
+    explanation: Incorrect. Older versions cannot restore.
+  - id: B
+    text: The new server runs the same or a later KSC version with the same DBMS type
+    explanation: Correct. Documented restore prerequisites.
+  - id: C
+    text: The new server must use a different DBMS type than the backup
+    explanation: Incorrect. The DBMS type must match.
+  - id: D
+    text: The backup must be taken without a password
+    explanation: Incorrect. Passwords are recommended.
+  answer:
+  - B
+  explanation: The DBMS version must be equal or later; the patch level identical or later.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two items are included in an Administration Server backup? (Choose two.)
+  choices:
+  - id: A
+    text: Keys for drive encryption on managed devices
+    explanation: Correct. Required for encryption recovery.
+  - id: B
+    text: The KES binaries installed on every device
+    explanation: Incorrect. Device software is not backed up.
+  - id: C
+    text: The Administration Server certificate
+    explanation: Correct. Needed so existing agents trust the restored server.
+  - id: D
+    text: The Windows Server operating system image
+    explanation: Incorrect. Not part of KSC backup.
+  - id: E
+    text: Users' documents on managed devices
+    explanation: Incorrect. Not part of KSC backup.
+  answer:
+  - A
+  - C
+  explanation: Group structure, tasks, policies and licence keys are included too.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0010
+  difficulty: medium
+  type: single
+  question: Why must a KSC backup be protected with a password?
+  choices:
+  - id: A
+    text: Without one, certificate keys, licence keys and encryption keys are stored unencrypted
+    explanation: Correct. Documented risk.
+  - id: B
+    text: The password speeds up compression of the backup archive on slow disks
+    explanation: Incorrect. The password protects sensitive data; it has no effect on speed.
+  - id: C
+    text: It replaces the need for an off-host copy
+    explanation: Incorrect. Still keep a copy off the server.
+  - id: D
+    text: KSC refuses to back up without a password
+    explanation: Incorrect. The task defaults to a blank password.
+  answer:
+  - A
+  explanation: A forgotten backup password cannot be recovered; keep it in a vault.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0011
+  difficulty: medium
+  type: single
+  question: After replacing the Administration Server certificate with klsetsrvcert, agents lose their TLS connection. What
+    restores it?
+  choices:
+  - id: A
+    text: Changing the KES policy profile priority
+    explanation: Incorrect. Profiles do not affect the agent's TLS trust in the server.
+  - id: B
+    text: Opening TCP 14000 on the server so that agents can connect without TLS
+    explanation: Incorrect. Removes TLS instead of fixing trust.
+  - id: C
+    text: Running klbackup -cert_only on each agent
+    explanation: Incorrect. klbackup runs on the server.
+  - id: D
+    text: Reconnect agents with klmover, supplying the new certificate where required
+    explanation: Correct. The help describes klmover for this case.
+  answer:
+  - D
+  explanation: Plan certificate changes; prefer a reserve certificate mechanism where available.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/3911.htm
+  source: original
+- id: kaspersky-ksc-1.12-q0012
+  difficulty: medium
+  type: single
+  question: Which klnagchk switch saves the certificate the agent uses to reach the Administration Server to a file?
+  choices:
+  - id: A
+    text: -sp
+    explanation: Incorrect. Shows the proxy authentication password.
+  - id: B
+    text: -savecert
+    explanation: Correct. Saves the certificate to the specified file.
+  - id: C
+    text: -restart
+    explanation: Incorrect. Restarts Network Agent after the check.
+  - id: D
+    text: -logfile
+    explanation: Incorrect. Writes the results to a file.
+  answer:
+  - B
+  explanation: Compare the saved certificate with the server's certificate when diagnosing trust failures.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3912
+  - https://support.kaspersky.com/ksc/15.1/troubleshooting/other/12776
+  source: original
+- id: kaspersky-ksc-1.12-q0013
+  difficulty: medium
+  type: single
+  question: What is the correct order for an in-place KSC upgrade?
+  choices:
+  - id: A
+    text: Upgrade plug-ins first, then back up, then the server
+    explanation: Incorrect. Backup first; plug-ins after the server.
+  - id: B
+    text: Upgrade agents first, then the server, then the plug-ins, and back up at the end
+    explanation: Incorrect. Backup must come first.
+  - id: C
+    text: Back up, upgrade the server, then Web Console and plug-ins, then agents in waves
+    explanation: Correct. Server-side components first; agents later.
+  - id: D
+    text: Uninstall KSC, reinstall the new version on the host, then restore an older backup there
+    explanation: Incorrect. Not an in-place upgrade.
+  answer:
+  - C
+  explanation: Read release notes for supported upgrade paths and DBMS changes.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0014
+  difficulty: medium
+  type: single
+  question: A client cannot reach KSC01 on TCP 13000. Which PowerShell command tests the path from the client?
+  choices:
+  - id: A
+    text: Get-NetFirewallRule -Group 'Kaspersky Security Center'
+    explanation: Incorrect. Lists local rules only.
+  - id: B
+    text: Test-NetConnection ksc01.corp.example.com -Port 15000
+    explanation: Incorrect. 15000 is UDP on the client.
+  - id: C
+    text: Resolve-DnsName ksc01.corp.example.com -Type MX -Server 10.0.100.10
+    explanation: Incorrect. MX is for mail.
+  - id: D
+    text: Test-NetConnection ksc01.corp.example.com -Port 13000
+    explanation: Correct. Tests TCP reachability.
+  answer:
+  - D
+  explanation: Then check klnagchk for the stored address and certificate.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3912
+  - https://support.kaspersky.com/ksc/15.1/troubleshooting/other/12776
+  source: original
+- id: kaspersky-ksc-1.12-q0015
+  difficulty: hard
+  type: scenario
+  question: |-
+    Refer to the klnagchk output on CL07. What is the cause of the disconnect?
+    ```
+    Administration Server address:   ksc-old.corp.example.com
+    Use SSL:                         Yes
+    SSL server port number:          13000
+    Server certificate:              available
+    Attempting to connect to Administration Server...
+      Error: Transport level error while connecting to http://ksc-old.corp.example.com:13000: name resolution failed
+    ```
+  choices:
+  - id: A
+    text: UDP 15000 is blocked
+    explanation: Incorrect. Not the connection error shown.
+  - id: B
+    text: The agent points to a retired server name; run klmover -address with the new one
+    explanation: Correct. Name resolution of the old server fails.
+  - id: C
+    text: TCP 14000 must be opened on the server instead of TCP 13000
+    explanation: Incorrect. Port is fine.
+  - id: D
+    text: The server certificate is missing from the agent and must be imported
+    explanation: Incorrect. It is available.
+  answer:
+  - B
+  explanation: Using a DNS alias for the server avoids this after migrations.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/3911.htm
+  - https://support.kaspersky.com/ksc/15.1/3912
+  - https://support.kaspersky.com/ksc/15.1/troubleshooting/other/12776
+  source: original
+- id: kaspersky-ksc-1.12-q0016
+  difficulty: hard
+  type: scenario
+  question: |-
+    A restore fails on the new host. Refer to the details. What is the most likely reason?
+    ```
+    Backup source: KSC 15.1, Microsoft SQL Server 2019
+    Target: KSC 15.1 freshly installed, MariaDB
+    Command: klbackup -path D:\KscBackup -restore -logfile D:\restore.log
+    ```
+  choices:
+  - id: A
+    text: The -use_ts switch is required for every restore operation
+    explanation: Incorrect. Only affects backup layout.
+  - id: B
+    text: Restore requires an older KSC version
+    explanation: Incorrect. Same or later is required.
+  - id: C
+    text: The DBMS type differs from the backup
+    explanation: Correct. The restore target must use the same DBMS type.
+  - id: D
+    text: The -password switch is mandatory
+    explanation: Incorrect. If omitted, klbackup prompts.
+  answer:
+  - C
+  explanation: Use the documented migration options (for example -migrate) when changing DBMS type.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two klmover switches are used when preparing or fixing cloned Network Agent images? (Choose two.)
+  choices:
+  - id: A
+    text: -pn
+    explanation: Incorrect. Sets the non-SSL port.
+  - id: B
+    text: -dupfix
+    explanation: Correct. Regenerates agent identity for agents not installed by the standard package.
+  - id: C
+    text: -virtserv
+    explanation: Incorrect. Selects a virtual server.
+  - id: D
+    text: -nossl
+    explanation: Incorrect. Disables TLS.
+  - id: E
+    text: -cloningmode
+    explanation: Correct. Puts Network Agent into disk cloning mode.
+  answer:
+  - B
+  - E
+  explanation: Prepare reference images per Kaspersky guidance before sealing.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/3911.htm
+  - https://support.kaspersky.com/ksc/15.1/92460
+  source: original
+- id: kaspersky-ksc-1.12-q0018
+  difficulty: hard
+  type: single
+  question: Agents in a DMZ connect through a connection gateway. The server address changes. Why can't you use klmover on
+    those devices?
+  choices:
+  - id: A
+    text: klmover cannot be used for devices connected through connection gateways
+    explanation: Correct. Documented limitation.
+  - id: B
+    text: Gateways forward klmover commands to the server automatically
+    explanation: Incorrect. Not how it works.
+  - id: C
+    text: klmover only works on Linux
+    explanation: Incorrect. It works on Windows.
+  - id: D
+    text: klmover requires -nossl for gateways
+    explanation: Incorrect. No such rule.
+  answer:
+  - A
+  explanation: Change the connection settings through the Network Agent policy or reinstall with a correct package.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/3911.htm
+  source: original
+- id: kaspersky-ksc-1.12-q0019
+  difficulty: hard
+  type: config-task
+  question: Write a PowerShell wrapper for KSC01 that runs a silent klbackup into a timestamped subfolder of \\DC01.corp.example.com\KSCBackup$
+    with a log file, without putting the backup password in the script or on the command line.
+  model_answer: |
+    $klbackup = Join-Path ${env:ProgramFiles(x86)} 'Kaspersky Lab\Kaspersky Security Center\klbackup.exe'
+    if (-not (Test-Path $klbackup)) { throw "klbackup not found at $klbackup - check the installation folder" }
+    $dest = '\\DC01.corp.example.com\KSCBackup$'
+    $log  = Join-Path $env:TEMP ('klbackup-{0:yyyyMMdd-HHmm}.log' -f (Get-Date))
+    # No -password: klbackup prompts for the backup password at run time
+    & $klbackup -path $dest -use_ts -logfile $log
+    "Exit code: $LASTEXITCODE; log: $log"
+  explanation: Omitting -password makes klbackup prompt for it interactively; -use_ts creates a timestamped subfolder.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0020
+  difficulty: hard
+  type: single
+  question: After a server move, restored KSC02 has a new certificate because the backup was taken without it. What is the
+    effect on existing agents?
+  choices:
+  - id: A
+    text: They switch to the non-TLS port TCP 14000 automatically after three failures
+    explanation: Incorrect. No automatic fallback.
+  - id: B
+    text: Nothing changes, because agents ignore the certificate when the DNS alias is correct
+    explanation: Incorrect. Agents use TLS with certificate checks.
+  - id: C
+    text: They do not trust the new server and must be reconnected, for example with klmover
+    explanation: Correct. Agents validate the server certificate.
+  - id: D
+    text: They reconnect automatically because the DNS alias moved
+    explanation: Incorrect. Trust fails despite correct name.
+  answer:
+  - C
+  explanation: Always include the certificate in backups and test restores.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/3911.htm
+  - https://support.kaspersky.com/ksc/15.1/3674
+  - https://support.kaspersky.com/ksc/15.1/92439
+  source: original
+- id: kaspersky-ksc-1.12-q0021
+  difficulty: hard
+  type: single
+  question: Which health check best detects an approaching SQL Server Express failure on the Administration Server?
+  choices:
+  - id: A
+    text: Monitor the KSC database size against the 10 GB Express limit
+    explanation: Correct. Express caps each database at 10 GB.
+  - id: B
+    text: Monitor the Web Console port 8080
+    explanation: Incorrect. Console availability does not reveal database growth.
+  - id: C
+    text: Monitor the number of policy profiles in the root KES policy
+    explanation: Incorrect. Profiles add negligible database size.
+  - id: D
+    text: Monitor UDP 15000 traffic on clients
+    explanation: Incorrect. Agent signalling traffic says nothing about database size.
+  answer:
+  - A
+  explanation: Alert at about 80% and reduce event retention or move to a full edition.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/KSC/15.1/en-US/158830.htm
+  source: original
+- id: kaspersky-ksc-1.12-q0022
+  difficulty: medium
+  type: single
+  question: Which klnagchk switch restarts Network Agent after the check completes?
+  choices:
+  - id: A
+    text: -sp
+    explanation: Incorrect. Shows the proxy password.
+  - id: B
+    text: -savecert
+    explanation: Incorrect. Saves the server certificate.
+  - id: C
+    text: -logfile
+    explanation: Incorrect. Writes output to a file.
+  - id: D
+    text: -restart
+    explanation: Correct. Restarts the agent when the utility finishes.
+  answer:
+  - D
+  explanation: Use it after correcting connection settings.
+  references:
+  - https://support.kaspersky.com/KSC/15.1/en-US/
+  - https://support.kaspersky.com/ksc/15.1/3912
+  - https://support.kaspersky.com/ksc/15.1/troubleshooting/other/12776
+  source: original

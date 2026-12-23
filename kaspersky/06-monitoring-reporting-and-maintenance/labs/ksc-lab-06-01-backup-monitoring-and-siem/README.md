@@ -21,7 +21,7 @@
 - Export events to a syslog receiver over TCP and verify reception.
 - Back up the Administration Server with a password typed at a secure prompt, including the certificate.
 - Automate health checks (services, disks, database size vs Express limit, backup age).
-- Practise restore on the same version and agent re-pointing with `klmover`.
+- Practise restore on the same (or a later) version and agent re-pointing with `klmover`.
 
 ## 2. Scenario
 
@@ -230,7 +230,7 @@ Last backup               OK     0.2 h old (12/03/2026 10:05:12)
 - Monitoring is useless without a consumer: export to the SIEM and route critical notifications to people on call.
 - Event retention and SQL Express are a dangerous mix; size the database by retention, not by device count alone.
 - A backup without its password and certificate is not a backup.
-- Test restores on the same version, in isolation, on a schedule.
+- Test restores on the same (or a later) version and the same DBMS type, in isolation, on a schedule.
 - A DNS alias for the Administration Server turns a server move from an agent migration into a DNS change.
 
 ## 14. Cleanup and Reset

@@ -144,8 +144,8 @@ Present these values in firewall change requests only after verifying them
 against the official list for your version ("Ports used by Kaspersky Security
 Center" in the KSC help: [KSC 15.1 for Windows](https://support.kaspersky.com/KSC/15.1/en-US/158830.htm),
 [KSC Linux](https://support.kaspersky.com/ksc-linux/15.4/158830)). Ports 13000, 14000, 13291 and 8061 were confirmed
-against the 15.1 page on 2026-12-03. 13299 is listed for Web Console/Open API connections in the Linux
-edition, but some 15.1 pages list those connections on 13291, so confirm it for your version.
+against the 15.1 page on 2026-12-03, and the same 15.1 table lists 13299 for Web Console and OpenAPI connections
+to the Administration Server (13291 is the Administration Console port).
 
 | Port | Protocol | Listener | Purpose |
 |---|---|---|---|
@@ -153,7 +153,7 @@ edition, but some 15.1 pages list those connections on 13291, so confirm it for 
 | 13000 | UDP | Administration Server | Receives information from Network Agents about devices being shut down. |
 | 14000 | TCP | Administration Server | Network Agent connection without TLS (legacy; keep closed unless needed). |
 | 13291 | TCP | Administration Server | Administration Console (MMC) connections. |
-| 13299 | TCP | Administration Server | Web Console and Open API (KSC automation) connections. **Verify for your version** (see note above). |
+| 13299 | TCP | Administration Server | Web Console and Open API (KSC automation) connections (listed in the 15.1 ports table). |
 | 8060 / 8061 | TCP | Administration Server | Publishing installation packages over HTTP / HTTPS (for example, stand-alone package download links). |
 | 8080 | TCP | Web Console host | Default HTTPS port of the KSC Web Console (configurable during setup). |
 | 15000 | UDP | Network Agent on devices | Receives requests from the server (for example, "synchronize now") on the local network. |
