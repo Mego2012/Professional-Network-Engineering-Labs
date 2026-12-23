@@ -1,0 +1,567 @@
+certification: az-802
+topic: 6.1.a
+questions:
+- id: az-802-6.1.a-q0001
+  difficulty: easy
+  type: single
+  question: Exploit protection replaced which older free Microsoft tool that applied memory mitigations to applications?
+  choices:
+  - id: A
+    text: AppLocker running in audit-only enforcement mode
+    explanation: Incorrect. AppLocker controls which applications may run; it does not harden process memory.
+  - id: B
+    text: Microsoft Baseline Security Analyzer (MBSA)
+    explanation: Incorrect. MBSA scanned for missing updates and weak settings; it never applied mitigations.
+  - id: C
+    text: Security Configuration Wizard (SCW)
+    explanation: Incorrect. SCW built role-based security policies, not per-process memory mitigations.
+  - id: D
+    text: Enhanced Mitigation Experience Toolkit (EMET)
+    explanation: Correct. exploit protection is the built-in successor of EMET and can import EMET XML files.
+  answer:
+  - D
+  explanation: Exploit protection is part of Microsoft Defender Exploit Guard and is built into Windows Server 2019 and later.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0002
+  difficulty: easy
+  type: single
+  question: Which Windows Server version is the first to include exploit protection as a built-in feature?
+  choices:
+  - id: A
+    text: Windows Server 2025 only
+    explanation: Incorrect. it existed well before 2025; 2025 still includes it.
+  - id: B
+    text: Windows Server 2019
+    explanation: Correct. exploit protection ships with Windows Server 2019 and later versions.
+  - id: C
+    text: Windows Server 2012 R2
+    explanation: Incorrect. 2012 R2 relied on the separate EMET download.
+  - id: D
+    text: Windows Server 2016
+    explanation: Incorrect. Windows Server 2016 does not include the exploit protection feature.
+  answer:
+  - B
+  explanation: Windows 10 version 1709 introduced exploit protection on the client side; on servers it starts with Windows Server 2019.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0003
+  difficulty: easy
+  type: multiple
+  question: Which mitigations can be configured at the system level (for all processes) in exploit protection? (Choose two.)
+  choices:
+  - id: A
+    text: Arbitrary code guard (ACG)
+    explanation: Incorrect. ACG is available only in program settings.
+  - id: B
+    text: Data Execution Prevention (DEP)
+    explanation: Correct. DEP is one of the six system-level mitigations.
+  - id: C
+    text: Do not allow child processes
+    explanation: Incorrect. child-process blocking is a program-level mitigation only.
+  - id: D
+    text: Block remote images
+    explanation: Incorrect. blocking remote images is configured per program only.
+  - id: E
+    text: Validate heap integrity
+    explanation: Correct. heap integrity is one of the six system-level mitigations.
+  answer:
+  - B
+  - E
+  explanation: The six system settings are CFG, DEP, mandatory ASLR, bottom-up ASLR, SEHOP and heap integrity; all others are program settings.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0004
+  difficulty: easy
+  type: single
+  question: Which cmdlet displays the exploit protection mitigations that apply to all processes on a server?
+  choices:
+  - id: A
+    text: Get-ProcessMitigation -System
+    explanation: Correct. the -System switch returns the system-wide mitigation settings.
+  - id: B
+    text: Get-MpPreference -ExploitGuard
+    explanation: Incorrect. Get-MpPreference shows Defender Antivirus preferences and has no such parameter.
+  - id: C
+    text: Get-ProcessMitigation -Name System
+    explanation: Incorrect. -Name expects an executable name such as app.exe, not the system scope.
+  - id: D
+    text: Get-ExploitProtection -Scope Machine
+    explanation: Incorrect. no such cmdlet exists in Windows.
+  answer:
+  - A
+  explanation: Use Get-ProcessMitigation -Name <file.exe> to see the program-level settings of one executable.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0005
+  difficulty: easy
+  type: single
+  question: On a Windows Server 2022 server with Desktop Experience, where do you configure exploit protection interactively?
+  choices:
+  - id: A
+    text: Local Security Policy > Security Options > System cryptography
+    explanation: Incorrect. security options do not include memory mitigations.
+  - id: B
+    text: Windows Security > Virus & threat protection > Manage settings > Advanced
+    explanation: Incorrect. that page holds antivirus options such as real-time protection.
+  - id: C
+    text: Windows Security > App & browser control > Exploit protection settings
+    explanation: Correct. this page exposes the System settings and Program settings tabs.
+  - id: D
+    text: Server Manager > Local Server > IE Enhanced Security Configuration
+    explanation: Incorrect. IE ESC only restricts Internet Explorer browsing.
+  answer:
+  - C
+  explanation: The same settings can be managed with PowerShell, Group Policy (XML file), Intune or Microsoft Defender for Endpoint.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0006
+  difficulty: easy
+  type: single
+  question: Which statement about exploit protection and third-party antivirus is true?
+  choices:
+  - id: A
+    text: Exploit protection is disabled when Defender Antivirus enters passive mode
+    explanation: Incorrect. passive mode affects scanning, not process mitigations.
+  - id: B
+    text: Exploit protection requires Defender Antivirus real-time protection to stay turned on at all times
+    explanation: Incorrect. that requirement applies to attack surface reduction rules, not exploit protection.
+  - id: C
+    text: Exploit protection must be licensed through Defender for Servers Plan 2
+    explanation: Incorrect. it is a built-in Windows feature with no extra license.
+  - id: D
+    text: Exploit protection keeps working when a third-party antivirus is the active product
+    explanation: Correct. the memory mitigations are part of Windows, not of the Defender Antivirus engine.
+  answer:
+  - D
+  explanation: Attack surface reduction (ASR) rules depend on Defender Antivirus; exploit protection does not.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0007
+  difficulty: easy
+  type: single
+  question: Which mitigation is turned off by default at the system level because older programs that were not built for relocation can fail with it?
+  choices:
+  - id: A
+    text: Force randomization for images (Mandatory ASLR)
+    explanation: Correct. mandatory ASLR is off by default because it forces relocation of images that did not opt in.
+  - id: B
+    text: Data Execution Prevention (DEP)
+    explanation: Incorrect. DEP is on by default.
+  - id: C
+    text: Control flow guard (CFG) for all 64-bit images
+    explanation: Incorrect. CFG is on by default.
+  - id: D
+    text: Validate heap integrity
+    explanation: Incorrect. heap integrity is on by default.
+  answer:
+  - A
+  explanation: Enable mandatory ASLR for a specific program first, test it, and only then consider wider use.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0008
+  difficulty: medium
+  type: powershell
+  question: An administrator wants to turn on DEP and SEHOP for every process on WEB01. Which command does this?
+  choices:
+  - id: A
+    text: Set-MpPreference -EnableExploitProtection DEP,SEHOP
+    explanation: Incorrect. Set-MpPreference has no exploit protection parameter of this kind.
+  - id: B
+    text: Set-ProcessMitigation -System -Enable DEP,SEHOP
+    explanation: Correct. -System applies the mitigations to all processes.
+  - id: C
+    text: Set-ProcessMitigation -Name * -Enable DEP,SEHOP
+    explanation: Incorrect. -Name takes specific executables; a wildcard does not mean system-wide.
+  - id: D
+    text: Enable-WindowsOptionalFeature -FeatureName DEP,SEHOP -Online
+    explanation: Incorrect. DEP and SEHOP are mitigations, not optional features.
+  answer:
+  - B
+  explanation: Some system-level changes need a restart before they take effect.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0009
+  difficulty: medium
+  type: scenario
+  question: You want to see whether blocking child processes for LegacyApp.exe would break it, without actually blocking anything yet. Which command should you run first?
+  choices:
+  - id: A
+    text: Set-ProcessMitigation -Name LegacyApp.exe -Disable ChildProcess -WhatIf
+    explanation: Incorrect. -WhatIf only previews the cmdlet; it does not create audit events.
+  - id: B
+    text: Set-ProcessMitigation -Name LegacyApp.exe -Enable DisallowChildProcessCreation
+    explanation: Incorrect. this enforces the block immediately.
+  - id: C
+    text: Set-ProcessMitigation -Name LegacyApp.exe -Enable AuditChildProcess
+    explanation: Correct. audit mode logs what would be blocked without blocking it.
+  - id: D
+    text: Set-ProcessMitigation -System -Enable AuditChildProcess
+    explanation: Incorrect. child process blocking is a program-level setting, not a system-level one.
+  answer:
+  - C
+  explanation: After reviewing the Security-Mitigations events, disable AuditChildProcess and enable DisallowChildProcessCreation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0010
+  difficulty: medium
+  type: single
+  question: In which event log do you look for exploit protection audit and block events?
+  choices:
+  - id: A
+    text: Windows Logs > System, source Service Control Manager
+    explanation: Incorrect. SCM events track services, not memory mitigations.
+  - id: B
+    text: Applications and Services Logs > Microsoft > Windows > CodeIntegrity > Operational
+    explanation: Incorrect. that log records App Control and driver signing events.
+  - id: C
+    text: Applications and Services Logs > Microsoft > Windows > Security-Mitigations
+    explanation: Correct. the KernelMode and UserMode channels record mitigation events.
+  - id: D
+    text: Windows Logs > Security, filtered on event 4688
+    explanation: Incorrect. 4688 records process creation, not mitigation decisions.
+  answer:
+  - C
+  explanation: Some Win32k-related mitigations also log to Microsoft-Windows-Win32k/Operational; with Defender for Endpoint the events also reach the portal.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0011
+  difficulty: medium
+  type: multiple
+  question: Which mitigations support audit mode through Set-ProcessMitigation? (Choose two.)
+  choices:
+  - id: A
+    text: Arbitrary code guard (AuditDynamicCode)
+    explanation: Correct. ACG has an audit option in PowerShell.
+  - id: B
+    text: Force randomization for images
+    explanation: Incorrect. mandatory ASLR has no audit mode.
+  - id: C
+    text: Data Execution Prevention
+    explanation: Incorrect. DEP has no audit mode.
+  - id: D
+    text: Validate exception chains (SEHOP)
+    explanation: Incorrect. SEHOP has no audit mode.
+  - id: E
+    text: Code integrity guard (AuditMicrosoftSigned)
+    explanation: Correct. code integrity guard can be audited before it blocks non-Microsoft-signed images.
+  answer:
+  - A
+  - E
+  explanation: System-level mitigations have no audit mode, so test them on a non-production server first.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0012
+  difficulty: medium
+  type: powershell
+  question: Which command exports the exploit protection configuration of a reference server to an XML file that can be distributed with Group Policy?
+  choices:
+  - id: A
+    text: ConvertTo-ProcessMitigationPolicy -OutputFilePath C:\EP\ep.xml
+    explanation: Incorrect. this converts an EMET file; it does not read the current settings.
+  - id: B
+    text: Set-ProcessMitigation -PolicyFilePath C:\EP\ep.xml
+    explanation: Incorrect. -PolicyFilePath imports a file; it does not export.
+  - id: C
+    text: Export-ProcessMitigation -Path C:\EP\ep.xml
+    explanation: Incorrect. no Export-ProcessMitigation cmdlet exists.
+  - id: D
+    text: Get-ProcessMitigation -RegistryConfigFilePath C:\EP\ep.xml
+    explanation: Correct. this writes the current system and program settings to XML.
+  answer:
+  - D
+  explanation: Copy the XML to a share every computer account can read, for example NETLOGON or a dedicated share.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0013
+  difficulty: medium
+  type: single
+  question: Which Group Policy setting distributes an exploit protection XML file to servers?
+  choices:
+  - id: A
+    text: Use a common set of exploit protection settings
+    explanation: Correct. it points every targeted computer to the XML file path.
+  - id: B
+    text: Turn on Virtualization Based Security
+    explanation: Incorrect. VBS enables isolation features such as Credential Guard and HVCI.
+  - id: C
+    text: Configure Attack Surface Reduction rules
+    explanation: Incorrect. ASR rules are a different Exploit Guard component.
+  - id: D
+    text: Turn on Microsoft Defender Exploit Guard network protection
+    explanation: Incorrect. this setting controls network protection only.
+  answer:
+  - A
+  explanation: The setting is under Computer Configuration > Administrative Templates > Windows Components > (Microsoft/Windows) Defender Exploit Guard > Exploit Protection.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0014
+  difficulty: medium
+  type: single
+  question: You have an EMET XML configuration from older servers. Which cmdlet converts it for use with exploit protection?
+  choices:
+  - id: A
+    text: Import-ProcessMitigation
+    explanation: Incorrect. no cmdlet with this name exists.
+  - id: B
+    text: ConvertTo-ProcessMitigationPolicy
+    explanation: Correct. it converts an EMET policy file to the exploit protection XML format.
+  - id: C
+    text: Set-ProcessMitigation -EMETFilePath
+    explanation: Incorrect. Set-ProcessMitigation has no EMET conversion parameter.
+  - id: D
+    text: Convert-SecurityPolicy -Format EMET
+    explanation: Incorrect. no such cmdlet exists in Windows.
+  answer:
+  - B
+  explanation: Review converted settings because some EMET mitigations have no direct equivalent.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0015
+  difficulty: medium
+  type: scenario
+  question: The exhibit shows the ASLR program settings for report.exe. What does NOTSET mean?
+  exhibit: |-
+    PS C:\> Get-ProcessMitigation -Name report.exe | Select-Object -ExpandProperty Aslr
+    ForceRelocateImages    : NOTSET
+    RequireInfo            : NOTSET
+    BottomUp               : NOTSET
+    HighEntropy            : NOTSET
+  choices:
+  - id: A
+    text: The setting is controlled by Group Policy and is read-only
+    explanation: Incorrect. NOTSET says nothing about Group Policy control.
+  - id: B
+    text: The program inherits the system-level setting for that mitigation
+    explanation: Correct. NOTSET means no program override exists.
+  - id: C
+    text: The mitigation is explicitly disabled for report.exe
+    explanation: Incorrect. an explicit disable shows OFF, not NOTSET.
+  - id: D
+    text: The mitigation is in audit mode for report.exe
+    explanation: Incorrect. audit shows as a separate audit property set to ON.
+  answer:
+  - B
+  explanation: Program settings override system settings only for the named executable; NOTSET leaves the system value in force.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0016
+  difficulty: medium
+  type: single
+  question: Which program-level mitigation prevents a process from creating executable memory pages or modifying existing code pages?
+  choices:
+  - id: A
+    text: Validate handle usage
+    explanation: Incorrect. it raises an exception on invalid handle references.
+  - id: B
+    text: Code integrity guard
+    explanation: Incorrect. it restricts which images may load, based on signing.
+  - id: C
+    text: Block low integrity images
+    explanation: Incorrect. it blocks images written by low-integrity processes.
+  - id: D
+    text: Arbitrary code guard (ACG)
+    explanation: Correct. ACG blocks dynamic code generation and code-page modification.
+  answer:
+  - D
+  explanation: ACG can break applications that use just-in-time compilation, so audit it first.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0017
+  difficulty: medium
+  type: single
+  question: Which program-level mitigation only allows images signed by Microsoft to be loaded into a process?
+  choices:
+  - id: A
+    text: Arbitrary code guard
+    explanation: Incorrect. ACG controls executable memory, not image signatures.
+  - id: B
+    text: Disable extension points
+    explanation: Incorrect. it blocks legacy extension DLLs such as AppInit DLLs.
+  - id: C
+    text: Code integrity guard
+    explanation: Correct. it blocks loading of images not signed by Microsoft.
+  - id: D
+    text: Block remote images
+    explanation: Incorrect. it blocks images loaded from remote paths such as UNC shares.
+  answer:
+  - C
+  explanation: Code integrity guard can be audited first with AuditMicrosoftSigned.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0018
+  difficulty: hard
+  type: scenario
+  question: A GPO links "Use a common set of exploit protection settings" to the Web OU with the path C:\EP\ep.xml. gpresult shows the GPO applied on WEB02, but WEB02 has none of the expected program settings.
+    What is the most likely cause?
+  choices:
+  - id: A
+    text: The XML file exists only on the reference server, so WEB02 cannot find it at C:\EP\ep.xml
+    explanation: Correct. the path must point to a file each target can read, such as a UNC share.
+  - id: B
+    text: WEB02 must be restarted twice before any program setting applies
+    explanation: Incorrect. program settings apply at the next process start, not after two restarts.
+  - id: C
+    text: Exploit protection settings from GPO need Defender Antivirus in active mode
+    explanation: Incorrect. exploit protection does not depend on the antivirus engine.
+  - id: D
+    text: The GPO must be linked to the domain root to apply exploit protection
+    explanation: Incorrect. linking to the OU is valid when the server is in that OU.
+  answer:
+  - A
+  explanation: Store the XML on a share readable by computer accounts, such as \\corp.example.com\NETLOGON, and verify with Get-ProcessMitigation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0019
+  difficulty: hard
+  type: troubleshooting
+  question: After a new GPO-delivered exploit protection policy, a line-of-business service stops starting on APP03. What should you check first to find the mitigation that blocks it?
+  choices:
+  - id: A
+    text: The AppLocker EXE and DLL log for the service binary
+    explanation: Incorrect. AppLocker events do not record memory mitigations.
+  - id: B
+    text: The Windows Update history for a recent cumulative update
+    explanation: Incorrect. updates are not the change that occurred here.
+  - id: C
+    text: The Security-Mitigations event channels for an event naming the process and mitigation
+    explanation: Correct. these events identify the exact mitigation that acted.
+  - id: D
+    text: The Defender Antivirus quarantine list for the service binary
+    explanation: Incorrect. exploit protection blocks are not antivirus detections.
+  answer:
+  - C
+  explanation: A temporary local Disable lasts only until the next policy refresh; fix the central XML instead.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0020
+  difficulty: hard
+  type: multiple
+  question: An administrator adds DisallowChildProcessCreation locally with Set-ProcessMitigation on a server that also receives exploit protection XML from a GPO. Which statements are true? (Choose two.)
+  choices:
+  - id: A
+    text: The durable fix is to update the central XML file that the GPO references
+    explanation: Correct. changes must be made at the source to persist.
+  - id: B
+    text: Local changes always take precedence over GPO-delivered XML
+    explanation: Incorrect. Group Policy reapplies its configuration.
+  - id: C
+    text: The GPO merges local changes back into the XML file automatically
+    explanation: Incorrect. Group Policy never writes back to the source file.
+  - id: D
+    text: The local change can be overwritten when the policy is refreshed
+    explanation: Correct. the GPO reapplies the central XML at refresh.
+  - id: E
+    text: Program settings cannot be set locally when a GPO exists
+    explanation: Incorrect. local changes are possible but not durable.
+  answer:
+  - A
+  - D
+  explanation: Treat the XML file as the single source of truth when exploit protection is managed by Group Policy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0021
+  difficulty: hard
+  type: single
+  question: Which statement correctly distinguishes exploit protection from attack surface reduction (ASR) rules?
+  choices:
+  - id: A
+    text: Exploit protection replaced ASR rules starting in Windows Server 2022
+    explanation: Incorrect. both features still exist.
+  - id: B
+    text: Both features are the same engine configured in two different consoles
+    explanation: Incorrect. they are distinct features.
+  - id: C
+    text: ASR rules harden process memory, while exploit protection blocks Office macros
+    explanation: Incorrect. the roles are reversed.
+  - id: D
+    text: Exploit protection hardens process memory, while ASR rules block risky behaviors and rely on Defender Antivirus
+    explanation: Correct. they are separate Exploit Guard components with different dependencies.
+  answer:
+  - D
+  explanation: Exploit Guard also includes network protection and controlled folder access.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original
+- id: az-802-6.1.a-q0022
+  difficulty: hard
+  type: config-task
+  question: 'Write the PowerShell steps to: enable SEHOP system-wide on a reference server, enforce child-process blocking for LegacyApp.exe, export the configuration to XML and place it on the NETLOGON
+    share of corp.example.com for a GPO.'
+  model_answer: |-
+    Set-ProcessMitigation -System -Enable SEHOP
+    Set-ProcessMitigation -Name LegacyApp.exe -Disable AuditChildProcess -Enable DisallowChildProcessCreation
+    Get-ProcessMitigation -RegistryConfigFilePath C:\EP\ep-approved.xml
+    Copy-Item C:\EP\ep-approved.xml \\corp.example.com\NETLOGON\ep-approved.xml
+    # GPO: Computer Configuration > Administrative Templates > Windows Components > Defender Exploit Guard >
+    #      Exploit Protection > Use a common set of exploit protection settings = Enabled,
+    #      path \\corp.example.com\NETLOGON\ep-approved.xml ; then gpupdate /force and verify with
+    Get-ProcessMitigation -Name LegacyApp.exe
+  explanation: Configure and test on a reference server, export with -RegistryConfigFilePath, and distribute through the common-settings GPO from a readable share.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/defender-endpoint/exploit-protection
+  - https://learn.microsoft.com/en-us/defender-endpoint/customize-exploit-protection
+  source: original

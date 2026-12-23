@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `enarsi-lab-04-01-route-maps-prefix-lists` |
 | Track / Module | CCNP ENARSI — [04 Route Maps and Prefix Lists](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3, EVE-NG, CML (IOSv 15.9(3)M) |
+| Requirements | IOSv 15.9(3)M (CML reference image; CML-Free uses IOL-XE). 4 nodes — fits CML-Free |
 | Exam mapping | ENARSI 300-410 v1.1 — 1.2, 1.3, 1.11.e |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -228,3 +230,10 @@ to R3; `filter-list 1` (`^$`) + `TO-EBGP` (10.4.0.0/16) outbound; and an OSPF
 - `soft-reconfiguration inbound` (or route refresh) makes policy debugging measurable: received vs accepted.
 
 > **ملاحظة:** في Prefix List بدون `le` أو `ge` تتم المطابقة على طول القناع نفسه فقط؛ هذا أكثر خطأ شائع في الامتحان.
+
+## 14. Cleanup and Reset
+
+1. On R1 `clear ip prefix-list` resets the hit counters you used for verification.
+2. Remove the policy on R1: `no router bgp 65001`, `no router ospf 1`, then every `route-map`, `ip prefix-list` and `ip as-path access-list` the lab created (`show running-config | include route-map|prefix-list|as-path`).
+3. To repeat the lab: `write erase`, `reload` without saving and start again from section 8 Task 1.
+4. GNS3: stop the nodes (R1–R4) and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/labs/enarsi-lab-04-01-route-maps-prefix-lists --replace`. CML: Stop → Wipe → Delete the lab.

@@ -1,0 +1,321 @@
+certification: az-802
+topic: "4.1.b"
+questions:
+  - id: az-802-4.1.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which zone type holds only the SOA, NS and glue A records of another zone so that a DNS server can always find that zone's current authoritative servers?"
+    choices:
+      - {id: A, text: "GlobalNames zone", explanation: "Incorrect. GlobalNames provides single-label name resolution."}
+      - {id: B, text: "Reverse lookup zone", explanation: "Incorrect. Reverse zones hold PTR records for address-to-name lookups."}
+      - {id: C, text: "Stub zone", explanation: "Correct. A stub zone copies only the records needed to locate the authoritative servers."}
+      - {id: D, text: "Secondary zone", explanation: "Incorrect. A secondary zone holds a full read-only copy of all records."}
+    answer: [C]
+    explanation: "Stub zones update their NS list automatically from the master servers, unlike conditional forwarders."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which zone type provides a read-only copy of a zone that is received through zone transfers?"
+    choices:
+      - {id: A, text: "Secondary", explanation: "Correct. Secondary zones are read-only and are refreshed from a master server."}
+      - {id: B, text: "Primary", explanation: "Incorrect. A primary zone is the writable copy."}
+      - {id: C, text: "Stub", explanation: "Incorrect. A stub zone holds only SOA, NS and glue records."}
+      - {id: D, text: "AD-integrated primary", explanation: "Incorrect. AD-integrated zones are writable on every DC that hosts them."}
+    answer: [A]
+    explanation: "Secondary zones are often used for fault tolerance and load distribution without AD replication."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0003
+    difficulty: easy
+    type: single
+    question: "What is the name of the reverse lookup zone for the subnet 10.20.30.0/24?"
+    choices:
+      - {id: A, text: "10.20.30.in-addr.arpa", explanation: "Incorrect. The octets must be reversed."}
+      - {id: B, text: "30.20.10.ip6.arpa", explanation: "Incorrect. ip6.arpa is used for IPv6 reverse zones."}
+      - {id: C, text: "0.30.20.10.in-addr.arpa", explanation: "Incorrect. The host octet is not part of a /24 zone name."}
+      - {id: D, text: "30.20.10.in-addr.arpa", explanation: "Correct. The octets of the network part are written in reverse order."}
+    answer: [D]
+    explanation: "IPv4 reverse zones use in-addr.arpa with the network octets reversed; IPv6 uses ip6.arpa with reversed nibbles."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0004
+    difficulty: easy
+    type: single
+    question: "Which record type maps a host name to an IPv6 address?"
+    choices:
+      - {id: A, text: "PTR", explanation: "Incorrect. PTR records map addresses to names."}
+      - {id: B, text: "AAAA", explanation: "Correct. AAAA (quad-A) records hold 128-bit IPv6 addresses."}
+      - {id: C, text: "HINFO", explanation: "Incorrect. HINFO records describe host hardware and OS, not addresses."}
+      - {id: D, text: "A", explanation: "Incorrect. A records hold IPv4 addresses."}
+    answer: [B]
+    explanation: "A for IPv4, AAAA for IPv6, PTR for reverse lookups, CNAME for aliases."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-resource-records", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.b-q0005
+    difficulty: easy
+    type: single
+    question: "Two MX records exist for corp.example.com: mail1 with preference 10 and mail2 with preference 20. Which server do sending mail servers try first?"
+    choices:
+      - {id: A, text: "mail2, because the higher preference value is preferred", explanation: "Incorrect. MX preference works the opposite way."}
+      - {id: B, text: "The server whose A record was created first", explanation: "Incorrect. Record age has no effect on MX selection."}
+      - {id: C, text: "mail1, because the lower preference value is preferred", explanation: "Correct. Lower MX preference values have higher priority."}
+      - {id: D, text: "Both equally, by round robin", explanation: "Incorrect. Round robin applies only to records with equal preference."}
+    answer: [C]
+    explanation: "Senders try the lowest preference value first and fall back to higher values."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-resource-records", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.b-q0006
+    difficulty: easy
+    type: single
+    question: "What are the default no-refresh and refresh intervals for aging on a Windows DNS zone?"
+    choices:
+      - {id: A, text: "14 days and 7 days", explanation: "Incorrect. These are not the defaults."}
+      - {id: B, text: "7 days and 7 days", explanation: "Correct. Both intervals default to 7 days."}
+      - {id: C, text: "1 day and 3 days", explanation: "Incorrect. These are not the defaults."}
+      - {id: D, text: "24 hours and 1 hour", explanation: "Incorrect. These are not the defaults."}
+    answer: [B]
+    explanation: "A dynamic record becomes stale after no-refresh + refresh (14 days by default) without a refresh, and is removed at the next scavenging run."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0007
+    difficulty: medium
+    type: single
+    question: "Why can't you create a CNAME record at the apex (root) of the zone corp.example.com?"
+    choices:
+      - {id: A, text: "A CNAME cannot share a name with the SOA and NS records", explanation: "Correct. RFC rules forbid other data at a name that owns a CNAME."}
+      - {id: B, text: "Windows DNS supports CNAME records only in stub zones", explanation: "Incorrect. Stub zones cannot hold CNAME records you create."}
+      - {id: C, text: "CNAME records are supported only in reverse lookup zones", explanation: "Incorrect. CNAMEs are normally used in forward zones."}
+      - {id: D, text: "The apex can hold only PTR records", explanation: "Incorrect. The apex holds SOA and NS records, not PTR records."}
+    answer: [A]
+    explanation: "Use A/AAAA records at the apex; CNAMEs are for other names in the zone."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-resource-records", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.b-q0008
+    difficulty: medium
+    type: multiple
+    question: "Scavenging is enabled on zone corp.example.com, but stale records are never removed. Which two settings must also be in place? (Choose two.)"
+    choices:
+      - {id: A, text: "The zone's SOA serial number is reset to 1", explanation: "Incorrect. The serial number has nothing to do with aging."}
+      - {id: B, text: "Scavenging is enabled on at least one DNS server hosting the zone", explanation: "Correct. The server-level scavenging period triggers the cleanup task."}
+      - {id: C, text: "Zone transfers are allowed to any server", explanation: "Incorrect. Zone transfer settings do not affect scavenging."}
+      - {id: D, text: "The zone is converted to a secondary zone", explanation: "Incorrect. Scavenging runs only on primary/AD-integrated zones."}
+      - {id: E, text: "The records have a timestamp, so they are not static records", explanation: "Correct. Static records (timestamp 0) are never scavenged."}
+    answer: [B, E]
+    explanation: "Aging is set per zone; scavenging must also be enabled on a server (Set-DnsServerScavenging -ScavengingState $true)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0009
+    difficulty: medium
+    type: single
+    question: "In zone transfers, what is the difference between AXFR and IXFR?"
+    choices:
+      - {id: A, text: "AXFR uses UDP; IXFR uses TCP only for signed zones", explanation: "Incorrect. Both transfer types normally use TCP 53."}
+      - {id: B, text: "AXFR is triggered by NOTIFY; IXFR only by the refresh timer", explanation: "Incorrect. Either type may follow a NOTIFY or a refresh."}
+      - {id: C, text: "AXFR is for reverse zones; IXFR is for forward zones", explanation: "Incorrect. Both types apply to any zone."}
+      - {id: D, text: "AXFR copies the full zone; IXFR copies only recent changes", explanation: "Correct. IXFR reduces transfer traffic for large zones."}
+    answer: [D]
+    explanation: "Secondary servers compare SOA serials and request IXFR when the master supports it, falling back to AXFR."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0010
+    difficulty: medium
+    type: single
+    question: "A secondary zone stops answering queries after the master was offline for a long time. Which SOA field controls when this happens?"
+    choices:
+      - {id: A, text: "Refresh", explanation: "Incorrect. Refresh only controls how often the secondary checks the serial."}
+      - {id: B, text: "Minimum (default) TTL", explanation: "Incorrect. This controls negative caching and default TTLs."}
+      - {id: C, text: "Expire", explanation: "Correct. When the expire interval elapses without a successful refresh, the secondary stops answering."}
+      - {id: D, text: "Retry", explanation: "Incorrect. Retry controls how often a failed refresh is reattempted."}
+    answer: [C]
+    explanation: "SOA timers: Refresh, Retry, Expire and Minimum TTL; expire protects clients from very old data."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. You created a delegation for branch.corp.example.com. What is the purpose of the glue record?
+      ```
+      PS C:\> Add-DnsServerZoneDelegation -Name "corp.example.com" -ChildZoneName "branch" `
+                -NameServer "dns1.branch.corp.example.com" -IPAddress 10.40.0.10
+      ```
+    choices:
+      - {id: A, text: "It creates a secondary copy of the child zone in the parent", explanation: "Incorrect. Delegation creates NS and glue records only."}
+      - {id: B, text: "It forwards all queries for the parent zone to 10.40.0.10", explanation: "Incorrect. A delegation does not forward the parent zone."}
+      - {id: C, text: "It signs the child zone with DNSSEC", explanation: "Incorrect. Glue records are plain A/AAAA records, not signatures."}
+      - {id: D, text: "It gives the address of dns1, whose name is inside the child", explanation: "Correct. The A record in the parent breaks the lookup loop."}
+    answer: [D]
+    explanation: "When a name server is inside the zone it serves, the parent must hold its address (glue)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0012
+    difficulty: medium
+    type: config-task
+    question: "On DNS server DC01, create an AD-integrated reverse lookup zone for 10.20.30.0/24 replicated to the domain, then add a static PTR record for 10.20.30.15 pointing to app01.corp.example.com. Write the PowerShell commands."
+    model_answer: |-
+      Add-DnsServerPrimaryZone -NetworkId "10.20.30.0/24" -ReplicationScope "Domain" -DynamicUpdate "Secure"
+      Add-DnsServerResourceRecordPtr -ZoneName "30.20.10.in-addr.arpa" -Name "15" -PtrDomainName "app01.corp.example.com"
+      Get-DnsServerResourceRecord -ZoneName "30.20.10.in-addr.arpa" -RRType Ptr
+    explanation: "-NetworkId builds the in-addr.arpa zone name; the PTR record name is the host part (15) inside 30.20.10.in-addr.arpa."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-resource-records", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.b-q0013
+    difficulty: medium
+    type: single
+    question: "What is the purpose of the GlobalNames zone?"
+    choices:
+      - {id: A, text: "Storing PTR records for all subnets in the forest", explanation: "Incorrect. Reverse zones store PTR records."}
+      - {id: B, text: "Single-label name resolution across a forest without WINS", explanation: "Correct. It holds CNAME records for short names used forest-wide."}
+      - {id: C, text: "Holding the DNSSEC trust anchors of all forest domains", explanation: "Incorrect. Trust anchors are stored in the TrustAnchors zone."}
+      - {id: D, text: "Resolving internet names for clients without forwarders", explanation: "Incorrect. That is the role of forwarders or root hints."}
+    answer: [B]
+    explanation: "GlobalNames is an AD-integrated zone (normally forest scope) that must be enabled with Set-DnsServerGlobalNameZone -Enable $true."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0014
+    difficulty: medium
+    type: single
+    question: "Which PowerShell cmdlet changes the IPv4 address of an existing A record app01 in corp.example.com?"
+    choices:
+      - {id: A, text: "Set-DnsServerResourceRecord -OldInputObject -NewInputObject", explanation: "Correct. You read the record, clone it, change RecordData and pass both objects."}
+      - {id: B, text: "Rename-DnsServerResourceRecord -NewIPv4Address 10.20.30.16", explanation: "Incorrect. There is no such cmdlet or parameter."}
+      - {id: C, text: "Set-DnsServerResourceRecordA -IPv4Address", explanation: "Incorrect. There is no Set-DnsServerResourceRecordA cmdlet."}
+      - {id: D, text: "Update-DnsServerZone -Name app01", explanation: "Incorrect. This cmdlet does not exist in the DnsServer module."}
+    answer: [A]
+    explanation: "Alternative: remove the record and add a new one with Add-DnsServerResourceRecordA."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-resource-records", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.b-q0015
+    difficulty: medium
+    type: single
+    question: "A static A record for printer01 was created manually. Scavenging is enabled. What happens to this record?"
+    choices:
+      - {id: A, text: "It is removed at the next scavenging run", explanation: "Incorrect. Static records are excluded from scavenging."}
+      - {id: B, text: "It is never scavenged; it has no timestamp", explanation: "Correct. Manually created records are static unless you set a timestamp."}
+      - {id: C, text: "It is converted into a dynamic record", explanation: "Incorrect. Records are not converted automatically."}
+      - {id: D, text: "It is removed after 14 days", explanation: "Incorrect. Only records with a timestamp age."}
+    answer: [B]
+    explanation: "You can make a manual record age by selecting 'Delete this record when it becomes stale' (-AgeRecord in PowerShell)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-resource-records", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.b-q0016
+    difficulty: hard
+    type: single
+    question: "A client receives an NXDOMAIN answer for a name that you have just created. Which SOA value most influences how long the negative answer is cached by resolvers?"
+    choices:
+      - {id: A, text: "The SOA serial number of the zone", explanation: "Incorrect. The serial number identifies zone versions."}
+      - {id: B, text: "The Refresh interval of the secondary servers", explanation: "Incorrect. Refresh is for secondary servers only."}
+      - {id: C, text: "The minimum (negative caching) TTL in the SOA record", explanation: "Correct. RFC 2308 uses the SOA minimum field for negative caching."}
+      - {id: D, text: "The Expire interval", explanation: "Incorrect. Expire is for secondary servers only."}
+    answer: [C]
+    explanation: "Negative answers are cached for the lesser of the SOA TTL and its minimum field; clear caches with Clear-DnsServerCache and ipconfig /flushdns."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0017
+    difficulty: hard
+    type: multiple
+    question: "You must allow zone transfers of corp.example.com only to the secondary server 10.20.0.53 and have it updated quickly after changes. Which two settings achieve this? (Choose two.)"
+    choices:
+      - {id: A, text: "Allow transfers 'To any server' and enable DNSSEC", explanation: "Incorrect. DNSSEC does not restrict who can transfer the zone."}
+      - {id: B, text: "Set the SOA refresh interval to 0", explanation: "Incorrect. A zero refresh is invalid and would not restrict transfers."}
+      - {id: C, text: "Convert the zone to a stub zone", explanation: "Incorrect. That would remove most records from the primary."}
+      - {id: D, text: "Set zone transfers to 'Only to the following servers' with 10.20.0.53", explanation: "Correct. This restricts AXFR/IXFR to the listed server."}
+      - {id: E, text: "Configure NOTIFY to the same server", explanation: "Correct. NOTIFY prompts the secondary to check the serial immediately."}
+    answer: [D, E]
+    explanation: "Set-DnsServerPrimaryZone -SecureSecondaries TransferToSecureServers -SecondaryServers 10.20.0.53 -Notify NotifyServers -NotifyServers 10.20.0.53."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0018
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exhibit. With default aging intervals, when is the record first eligible for removal by scavenging?
+      ```
+      PS C:\> Get-DnsServerResourceRecord -ZoneName corp.example.com -Name pc17 | Format-List HostName,Timestamp
+      HostName  : pc17
+      Timestamp : 12/1/2026 9:00:00 AM
+      ```
+    choices:
+      - {id: A, text: "After 12/15/2026 9:00 AM", explanation: "Correct. 7 days no-refresh + 7 days refresh = 14 days."}
+      - {id: B, text: "Never, because the record has a timestamp", explanation: "Incorrect. A timestamp is exactly what makes a record eligible."}
+      - {id: C, text: "After 12/8/2026 9:00 AM", explanation: "Incorrect. That is only the end of the no-refresh interval."}
+      - {id: D, text: "After 12/2/2026 9:00 AM", explanation: "Incorrect. One day is far shorter than the default aging intervals."}
+    answer: [A]
+    explanation: "A record is stale when timestamp + no-refresh + refresh has passed; it is removed when a server next scavenges."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0019
+    difficulty: hard
+    type: single
+    question: "Which statement about the zone SOA serial number of an AD-integrated zone is correct?"
+    choices:
+      - {id: A, text: "AD-integrated zones have no SOA record", explanation: "Incorrect. Every zone has an SOA record."}
+      - {id: B, text: "The serial number is reset to 1 after each AD replication", explanation: "Incorrect. It is not reset by replication."}
+      - {id: C, text: "The serial number must match on all DCs or replication fails", explanation: "Incorrect. AD replication does not use the DNS serial."}
+      - {id: D, text: "Different DCs can show different serials for the zone", explanation: "Correct. Serials are maintained per server; AD replication does not depend on them."}
+    answer: [D]
+    explanation: "Secondary servers transferring from different DCs can see different serials; point them at one master or use AD integration everywhere."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0020
+    difficulty: easy
+    type: single
+    question: "Which record type lets you give the name www.corp.example.com as an alias of web01.corp.example.com?"
+    choices:
+      - {id: A, text: "DNAME", explanation: "Incorrect. DNAME redirects a whole subtree of names, not a single alias."}
+      - {id: B, text: "NS", explanation: "Incorrect. NS records identify authoritative servers."}
+      - {id: C, text: "CNAME", explanation: "Correct. A CNAME record maps an alias to a canonical name."}
+      - {id: D, text: "PTR", explanation: "Incorrect. PTR records are for reverse lookups."}
+    answer: [C]
+    explanation: "Add-DnsServerResourceRecordCName -ZoneName corp.example.com -Name www -HostNameAlias web01.corp.example.com."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-resource-records", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.b-q0021
+    difficulty: medium
+    type: single
+    question: "Which PowerShell command enables aging on the zone corp.example.com with the default intervals?"
+    choices:
+      - {id: A, text: "Set-DnsServerPrimaryZone -Name corp.example.com -Aging On", explanation: "Incorrect. Set-DnsServerPrimaryZone has no -Aging parameter."}
+      - {id: B, text: "Start-DnsServerScavenging -Name corp.example.com", explanation: "Incorrect. This starts scavenging on the server; it does not enable aging on a zone."}
+      - {id: C, text: "Set-DnsServerScavenging -Zone corp.example.com -Aging $true", explanation: "Incorrect. This cmdlet sets server-level scavenging and has no -Zone parameter."}
+      - {id: D, text: "Set-DnsServerZoneAging -Name corp.example.com -Aging $true", explanation: "Correct. Aging is enabled per zone with this cmdlet."}
+    answer: [D]
+    explanation: "Zone: Set-DnsServerZoneAging. Server: Set-DnsServerScavenging -ScavengingState $true -ScavengingInterval 7.00:00:00."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-dns-zones"]
+    source: original
+
+  - id: az-802-4.1.b-q0022
+    difficulty: medium
+    type: single
+    question: "Which statement about the SRV record _kerberos._tcp.corp.example.com with priority 0, weight 100, port 88 is correct?"
+    choices:
+      - {id: A, text: "Clients use it to find Kerberos KDCs on TCP port 88", explanation: "Correct. The record advertises the Kerberos service and its port."}
+      - {id: B, text: "Weight 100 means the record is used only after a failure", explanation: "Incorrect. Priority, not weight, controls fallback; weight balances equal priorities."}
+      - {id: C, text: "It forwards Kerberos queries to an external DNS server", explanation: "Incorrect. SRV records do not forward queries."}
+      - {id: D, text: "Port 88 is the DNS port used to resolve the record", explanation: "Incorrect. DNS uses port 53; 88 is the Kerberos service port."}
+    answer: [A]
+    explanation: "SRV fields: priority (lower first), weight (share among equal priorities), port, target."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/manage-resource-records", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original

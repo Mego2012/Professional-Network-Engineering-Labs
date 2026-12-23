@@ -1,0 +1,328 @@
+certification: az-802
+topic: "4.1.a"
+questions:
+  - id: az-802-4.1.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which DNS record type do domain-joined clients query to locate a domain controller for corp.example.com?"
+    choices:
+      - {id: A, text: "PTR records in the reverse lookup zone of each DC's IPv4 subnet", explanation: "Incorrect. PTR records map addresses to names and are not used by the DC locator."}
+      - {id: B, text: "MX records that point to the PDC emulator of the domain", explanation: "Incorrect. MX records are used for mail routing only."}
+      - {id: C, text: "TXT records published by the Netlogon service of each DC", explanation: "Incorrect. Netlogon registers SRV, A and CNAME records, not TXT records."}
+      - {id: D, text: "SRV records such as _ldap._tcp.dc._msdcs.corp.example.com", explanation: "Correct. The DC locator finds DCs through service location records."}
+    answer: [D]
+    explanation: "The DC locator queries SRV records under _msdcs (and the site-specific variants) to find LDAP and Kerberos services."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which service on a domain controller registers the DC locator records in DNS?"
+    choices:
+      - {id: A, text: "DNS Client (Dnscache)", explanation: "Incorrect. The DNS client registers the host A/AAAA record, not the DC locator records."}
+      - {id: B, text: "Active Directory Web Services", explanation: "Incorrect. ADWS serves the PowerShell module and has no role in DNS registration."}
+      - {id: C, text: "Netlogon", explanation: "Correct. Netlogon registers the SRV, A and CNAME records listed in %SystemRoot%\\System32\\config\\netlogon.dns."}
+      - {id: D, text: "Kerberos Key Distribution Center", explanation: "Incorrect. The KDC issues tickets; it does not write DNS records."}
+    answer: [C]
+    explanation: "If DC records are missing, restart Netlogon or run nltest /dsregdns to re-register them."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0003
+    difficulty: easy
+    type: single
+    question: "What is the main advantage of an Active Directory-integrated primary zone compared with a file-based primary zone?"
+    choices:
+      - {id: A, text: "Zone transfers to every DC are configured automatically", explanation: "Incorrect. AD-integrated zones replicate through AD DS, not through zone transfers."}
+      - {id: B, text: "Multi-master updates with replication through AD DS", explanation: "Correct. Every DC running DNS can accept updates and AD replication carries them."}
+      - {id: C, text: "The zone is stored in a text file under System32\\dns", explanation: "Incorrect. That is how file-based zones are stored."}
+      - {id: D, text: "Only one DNS server can accept updates for the zone", explanation: "Incorrect. That describes a standard primary zone, which has a single writable copy."}
+    answer: [B]
+    explanation: "AD-integrated zones are multi-master, replicate with AD DS and support secure dynamic updates."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0004
+    difficulty: easy
+    type: single
+    question: "Which dynamic update setting can be used only on Active Directory-integrated zones?"
+    choices:
+      - {id: A, text: "Secure only", explanation: "Correct. Secure dynamic updates rely on AD security descriptors on each record."}
+      - {id: B, text: "None", explanation: "Incorrect. Disabling dynamic updates is possible on any primary zone."}
+      - {id: C, text: "Nonsecure and secure", explanation: "Incorrect. This option is also available on file-based primary zones."}
+      - {id: D, text: "Nonsecure only", explanation: "Incorrect. There is no such option; the choices are None, Nonsecure and secure, and Secure only."}
+    answer: [A]
+    explanation: "Secure only means only authenticated computers can register or update records, and the record owner is recorded in its ACL."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0005
+    difficulty: easy
+    type: single
+    question: "Which tool performs a broad health check of the DNS configuration used by Active Directory, including delegation, dynamic update and record registration?"
+    choices:
+      - {id: A, text: "netsh int ip reset", explanation: "Incorrect. This resets the TCP/IP stack and does not test DNS."}
+      - {id: B, text: "ipconfig /registerdns", explanation: "Incorrect. This only re-registers the host's own A and PTR records."}
+      - {id: C, text: "repadmin /showrepl", explanation: "Incorrect. This shows replication status between DCs, not DNS health."}
+      - {id: D, text: "dcdiag /test:dns", explanation: "Correct. The DNS test of dcdiag checks the DNS infrastructure needed by AD DS."}
+    answer: [D]
+    explanation: "dcdiag /test:dns /v (optionally /e for the whole enterprise) checks the DNS configuration required by AD DS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0006
+    difficulty: easy
+    type: single
+    question: "A member server in corp.example.com has its preferred DNS server set to a public internet resolver. What is the most likely symptom?"
+    choices:
+      - {id: A, text: "The server joins a different forest automatically", explanation: "Incorrect. Computers never change forests because of DNS settings."}
+      - {id: B, text: "It cannot locate DCs, so logons and Group Policy fail", explanation: "Correct. A public resolver does not hold the internal _msdcs SRV records."}
+      - {id: C, text: "Only IPv6 traffic fails while IPv4 traffic works normally", explanation: "Incorrect. The problem is name resolution of AD records, not the IP version."}
+      - {id: D, text: "Kerberos tickets are issued, but they expire after one hour", explanation: "Incorrect. Ticket lifetime is not affected by the DNS server setting."}
+    answer: [B]
+    explanation: "Domain members must use internal DNS servers that host or can resolve the AD zones; internet names are reached through forwarders."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0007
+    difficulty: medium
+    type: single
+    question: "Which replication scope stores an AD-integrated zone in the DomainDnsZones application partition?"
+    choices:
+      - {id: A, text: "To all DNS servers running on domain controllers in this domain", explanation: "Correct. This scope uses DomainDnsZones and is the default for new AD-integrated zones."}
+      - {id: B, text: "To all domain controllers in the scope of a custom partition", explanation: "Incorrect. A custom application partition is a different, manually created scope."}
+      - {id: C, text: "To all DNS servers running on domain controllers in this forest", explanation: "Incorrect. This scope uses the ForestDnsZones partition."}
+      - {id: D, text: "To all domain controllers in this domain (for Windows 2000 compatibility)", explanation: "Incorrect. This legacy scope stores the zone in the domain partition itself."}
+    answer: [A]
+    explanation: "Scopes: Forest (ForestDnsZones), Domain (DomainDnsZones), Legacy (domain partition), or a custom application partition."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0008
+    difficulty: medium
+    type: single
+    question: "Why is the _msdcs.corp.example.com zone normally replicated to all DNS servers in the forest?"
+    choices:
+      - {id: A, text: "It stores the Group Policy templates of the forest root domain", explanation: "Incorrect. GPO templates live in SYSVOL, not DNS."}
+      - {id: B, text: "It must be readable by internet clients outside the forest", explanation: "Incorrect. _msdcs is an internal zone that should not be exposed publicly."}
+      - {id: C, text: "Clients in all domains need its forest-wide locator records", explanation: "Correct. The _msdcs zone holds forest-wide locator records."}
+      - {id: D, text: "It contains the krbtgt password hashes of every domain", explanation: "Incorrect. DNS never stores password hashes."}
+    answer: [C]
+    explanation: "The forest root's _msdcs zone uses the ForestDnsZones scope so that GC and DSA GUID CNAME records are resolvable everywhere."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0009
+    difficulty: medium
+    type: multiple
+    question: "You plan the DNS client settings of two DNS-integrated domain controllers, DC01 and DC02, in the same site. Which two settings follow Microsoft recommendations? (Choose two.)"
+    choices:
+      - {id: A, text: "Leave the DNS server list empty and rely on root hints", explanation: "Incorrect. Root hints are a server setting, not a client setting."}
+      - {id: B, text: "Use only 127.0.0.1 on both DCs", explanation: "Incorrect. Loopback only can lead to a DC that cannot find its partners after a restart."}
+      - {id: C, text: "On DC01, add its own loopback address 127.0.0.1 as an alternate DNS server", explanation: "Correct. The DC can still resolve names through itself when the partner is down."}
+      - {id: D, text: "Set the ISP resolver 203.0.113.53 as the preferred server", explanation: "Incorrect. Public resolvers cannot answer for the AD zones."}
+      - {id: E, text: "On DC01, set the preferred DNS server to DC02", explanation: "Correct. Pointing first to a partner avoids island problems after a restart."}
+    answer: [C, E]
+    explanation: "Recommendation: point to another DC/DNS server first and to itself (loopback) as an alternate; internet names are handled by forwarders on the server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the output indicate?
+      ```
+      PS C:\> Get-DnsServerZone -Name corp.example.com | Format-List ZoneName,ZoneType,IsDsIntegrated,ReplicationScope,DynamicUpdate
+
+      ZoneName         : corp.example.com
+      ZoneType         : Primary
+      IsDsIntegrated   : False
+      ReplicationScope : None
+      DynamicUpdate    : NonsecureAndSecure
+      ```
+    choices:
+      - {id: A, text: "The zone is AD-integrated and accepts only secure dynamic updates", explanation: "Incorrect. IsDsIntegrated is False and the update mode is not Secure."}
+      - {id: B, text: "The zone is file-based and accepts unauthenticated dynamic updates", explanation: "Correct. IsDsIntegrated False with NonsecureAndSecure means any client can register records."}
+      - {id: C, text: "The zone is a secondary copy received by zone transfer", explanation: "Incorrect. ZoneType Primary shows a writable primary zone."}
+      - {id: D, text: "The zone is a stub zone that holds only NS and SOA records", explanation: "Incorrect. A stub zone would show ZoneType Stub."}
+    answer: [B]
+    explanation: "Convert it with ConvertTo-DnsServerPrimaryZone -ReplicationScope Domain and then set -DynamicUpdate Secure."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0011
+    difficulty: medium
+    type: config-task
+    question: "On DC01, convert the existing file-based primary zone corp.example.com into an AD-integrated zone that replicates to all DNS servers on DCs in the domain, and then allow only secure dynamic updates. Write the PowerShell commands."
+    model_answer: |-
+      ConvertTo-DnsServerPrimaryZone -Name "corp.example.com" -ReplicationScope "Domain" -PassThru -Force
+      Set-DnsServerPrimaryZone -Name "corp.example.com" -DynamicUpdate "Secure"
+      Get-DnsServerZone -Name "corp.example.com" | Format-List ZoneName,IsDsIntegrated,ReplicationScope,DynamicUpdate
+    explanation: "ConvertTo-DnsServerPrimaryZone stores the zone in AD (Domain scope = DomainDnsZones); Secure only becomes available once the zone is AD-integrated."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit from a new DC. Which action should you take first?
+      ```
+      C:\> nltest /dsgetdc:corp.example.com
+      Getting DC name failed: Status = 1355 0x54b ERROR_NO_SUCH_DOMAIN
+
+      C:\> ipconfig /all | findstr "DNS Servers"
+         DNS Servers . . . . . . . . . . . : 192.0.2.53
+      ```
+    choices:
+      - {id: A, text: "Seize the PDC emulator role on the new DC", explanation: "Incorrect. FSMO roles do not affect the DC locator lookup."}
+      - {id: B, text: "Raise the domain functional level", explanation: "Incorrect. Functional levels have no effect on DC location."}
+      - {id: C, text: "Reset the computer account password with netdom", explanation: "Incorrect. The failure happens before any secure channel is used."}
+      - {id: D, text: "Point the DNS client to an internal DC/DNS server", explanation: "Correct. The configured resolver cannot answer the DC locator SRV queries."}
+    answer: [D]
+    explanation: "ERROR_NO_SUCH_DOMAIN with an external DNS server usually means the SRV records cannot be found; fix the DNS client settings first."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0013
+    difficulty: medium
+    type: single
+    question: "After a domain controller's IP address changed, other DCs still try to replicate with the old address. Which command re-registers the DC locator records immediately?"
+    choices:
+      - {id: A, text: "nltest /dsregdns", explanation: "Correct. It forces Netlogon to register the DC's DNS records again."}
+      - {id: B, text: "repadmin /syncall /AdeP", explanation: "Incorrect. This triggers replication but does not fix DNS records."}
+      - {id: C, text: "ipconfig /flushdns", explanation: "Incorrect. This clears the local resolver cache and registers nothing."}
+      - {id: D, text: "Clear-DnsServerCache", explanation: "Incorrect. This clears the DNS server cache only."}
+    answer: [A]
+    explanation: "Also run ipconfig /registerdns for the host A record; Netlogon re-registers its records periodically on its own."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0014
+    difficulty: medium
+    type: single
+    question: "What does the netlogon.dns file in %SystemRoot%\\System32\\config contain?"
+    choices:
+      - {id: A, text: "A cache of every DNS query the DC has resolved", explanation: "Incorrect. Resolver cache data is kept in memory, not in this file."}
+      - {id: B, text: "The zone data of the _msdcs zone in file format", explanation: "Incorrect. Zone files are stored under System32\\dns, not in this file."}
+      - {id: C, text: "The records Netlogon must register for this DC", explanation: "Correct. It is a text list you can use to verify or manually create missing records."}
+      - {id: D, text: "The forwarders configured on the DNS server role", explanation: "Incorrect. Forwarders are stored in the registry/AD, not in netlogon.dns."}
+    answer: [C]
+    explanation: "netlogon.dns lists all the SRV, A and CNAME records that Netlogon attempts to register."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0015
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about the DnsAdmins group and AD-integrated DNS are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Members can read NTDS.dit directly from disk", explanation: "Incorrect. No such right is granted by DnsAdmins."}
+      - {id: B, text: "Membership should be tightly controlled because members can load a plug-in DLL into the DNS service", explanation: "Correct. The ServerLevelPluginDll setting runs code as SYSTEM, often on a DC."}
+      - {id: C, text: "Members automatically become Domain Admins", explanation: "Incorrect. There is no such nesting."}
+      - {id: D, text: "The group exists only after the first file-based zone is created", explanation: "Incorrect. DnsAdmins is created when the DNS server role is installed in the domain."}
+      - {id: E, text: "Members can manage the DNS server role and zones", explanation: "Correct. DnsAdmins is the delegated group for DNS administration."}
+    answer: [B, E]
+    explanation: "Because DNS usually runs on DCs, DnsAdmins is a sensitive group; treat it like a Tier 0 group."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0016
+    difficulty: hard
+    type: single
+    question: "A new forest-wide application partition is required for a zone that must replicate to DNS servers on DCs in two of five domains only. Which scope should you use?"
+    choices:
+      - {id: A, text: "Domain scope of the forest root domain", explanation: "Incorrect. This would replicate only within that one domain."}
+      - {id: B, text: "Legacy scope", explanation: "Incorrect. Legacy scope replicates to all DCs of one domain, including non-DNS DCs."}
+      - {id: C, text: "A custom application directory partition that the chosen DCs enlist in", explanation: "Correct. Custom partitions limit replication to the DCs you enlist."}
+      - {id: D, text: "Forest scope (ForestDnsZones)", explanation: "Incorrect. This would replicate to every DNS server on DCs in all five domains."}
+    answer: [C]
+    explanation: "Create the partition with Add-DnsServerDirectoryPartition and enlist servers with Register-DnsServerDirectoryPartition."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0017
+    difficulty: hard
+    type: single
+    question: "During a forest design review, you find that the _msdcs zone is stored in DomainDnsZones of the forest root domain only. What problem can this cause?"
+    choices:
+      - {id: A, text: "DCs in child domains may fail to resolve GUID-based CNAME records and replication can fail", explanation: "Correct. Replication between DCs uses the DSA GUID CNAMEs stored in _msdcs."}
+      - {id: B, text: "The schema master moves automatically to a child domain", explanation: "Incorrect. FSMO roles never move because of DNS."}
+      - {id: C, text: "Clients in the root domain can no longer find any SRV record", explanation: "Incorrect. The root domain still hosts the zone locally."}
+      - {id: D, text: "All zones lose their secure dynamic update setting", explanation: "Incorrect. The update mode of other zones is unaffected."}
+    answer: [A]
+    explanation: "The _msdcs zone must be resolvable forest-wide; use the Forest scope (ForestDnsZones) for it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0018
+    difficulty: hard
+    type: single
+    question: "Which statement about record ownership in a zone that allows secure dynamic updates only is correct?"
+    choices:
+      - {id: A, text: "Any authenticated user can overwrite any record in the zone", explanation: "Incorrect. Authenticated users can create new records, but they cannot modify records owned by others."}
+      - {id: B, text: "The registering computer owns the record; others cannot overwrite it", explanation: "Correct. The record's ACL grants the registering account write access."}
+      - {id: C, text: "Ownership is reset every time the zone replicates", explanation: "Incorrect. The ACL replicates with the record and is not reset."}
+      - {id: D, text: "Records are owned by the DNS server service and cannot be changed by clients", explanation: "Incorrect. Clients own the records they register."}
+    answer: [B]
+    explanation: "This prevents hijacking, but it can block a DHCP server from updating records; use DnsUpdateProxy and a dedicated DHCP credential with care."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0019
+    difficulty: medium
+    type: single
+    question: "Which partition holds AD-integrated zones configured with the legacy Windows 2000 compatible scope?"
+    choices:
+      - {id: A, text: "The configuration partition", explanation: "Incorrect. Configuration data is forest-wide and does not hold DNS zones."}
+      - {id: B, text: "The ForestDnsZones partition", explanation: "Incorrect. That is the Forest scope, not the legacy scope."}
+      - {id: C, text: "The schema partition", explanation: "Incorrect. The schema holds class and attribute definitions only."}
+      - {id: D, text: "The domain partition", explanation: "Correct. Legacy zones are stored in the domain naming context and replicate to all DCs in the domain."}
+    answer: [D]
+    explanation: "The legacy scope replicates to every DC in the domain, including DCs that do not run DNS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0020
+    difficulty: easy
+    type: single
+    question: "When you install the first domain controller of a new forest with the DNS Server role, which zone is created automatically in addition to corp.example.com?"
+    choices:
+      - {id: A, text: "example.com as a stub zone", explanation: "Incorrect. No stub zone is created during promotion."}
+      - {id: B, text: "GlobalNames", explanation: "Incorrect. The GlobalNames zone is created manually when needed."}
+      - {id: C, text: "A reverse lookup zone for every subnet", explanation: "Incorrect. Reverse zones are not created automatically by default."}
+      - {id: D, text: "_msdcs.corp.example.com", explanation: "Correct. Promotion creates a separate forest-wide _msdcs zone for the forest root domain."}
+    answer: [D]
+    explanation: "The forest root domain gets its own _msdcs zone, stored in ForestDnsZones; child domains delegate to it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0021
+    difficulty: medium
+    type: single
+    question: "A DNS server on a domain controller has AD-integrated zones, but it does not load them after a restart and logs event 4013. What does this event usually mean?"
+    choices:
+      - {id: A, text: "The DNSSEC key master is unreachable", explanation: "Incorrect. Signing problems do not stop the zone from loading."}
+      - {id: B, text: "DNS is waiting for the initial AD DS synchronization to finish", explanation: "Correct. The DNS service waits for AD to be ready before loading AD-integrated zones."}
+      - {id: C, text: "The zone transfer list blocks the server's own address", explanation: "Incorrect. Zone transfer settings do not affect loading."}
+      - {id: D, text: "The zone file under System32\\dns is corrupted", explanation: "Incorrect. AD-integrated zones are not loaded from zone files."}
+    answer: [B]
+    explanation: "Event 4013 often appears when a DC points only to itself for DNS and cannot complete initial synchronization with partners."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original
+
+  - id: az-802-4.1.a-q0022
+    difficulty: medium
+    type: single
+    question: "Which PowerShell command lists the SRV records that advertise LDAP services in a specific AD site named HQ?"
+    choices:
+      - {id: A, text: "Resolve-DnsName -Type SRV _ldap._tcp.HQ._sites.corp.example.com", explanation: "Correct. Site-specific SRV records live under _sites."}
+      - {id: B, text: "Get-DnsClientCache -Type SRV -Site HQ", explanation: "Incorrect. Get-DnsClientCache has no -Site parameter."}
+      - {id: C, text: "Get-ADDomainController -Discover -Service PDC -SiteName HQ -Type SRV", explanation: "Incorrect. This cmdlet has no -Type SRV parameter."}
+      - {id: D, text: "Resolve-DnsName -Type PTR _ldap._tcp.HQ.corp.example.com", explanation: "Incorrect. PTR is the wrong type and the name is missing _sites."}
+    answer: [A]
+    explanation: "Site-aware DC location uses _ldap._tcp.<site>._sites.<domain> and _ldap._tcp.<site>._sites.dc._msdcs.<domain>."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/integrating-ad-ds-into-an-existing-dns-infrastructure", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview"]
+    source: original

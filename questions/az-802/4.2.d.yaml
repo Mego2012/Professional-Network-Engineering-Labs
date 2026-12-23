@@ -1,0 +1,326 @@
+certification: az-802
+topic: "4.2.d"
+questions:
+  - id: az-802-4.2.d-q0001
+    difficulty: easy
+    type: single
+    question: "What is a DHCP reservation?"
+    choices:
+      - {id: A, text: "An IP always leased to one client", explanation: "Correct. The client stays a DHCP client but always gets the same address."}
+      - {id: B, text: "A static IP typed into the client's adapter", explanation: "Incorrect. That is manual configuration, not DHCP."}
+      - {id: C, text: "A scope that only reserved clients can use", explanation: "Incorrect. Reservations are objects inside a normal scope."}
+      - {id: D, text: "An address range the server never leases", explanation: "Incorrect. That is an exclusion range."}
+    answer: [A]
+    explanation: "Reservations give predictable addresses while keeping options centrally managed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which identifier does a Windows DHCPv4 reservation use to recognize the client?"
+    choices:
+      - {id: A, text: "The client's host name", explanation: "Incorrect. Names can change and are not used for matching."}
+      - {id: B, text: "The client's MAC address (client ID)", explanation: "Correct. The ClientId parameter holds the MAC address."}
+      - {id: C, text: "The computer's AD object GUID", explanation: "Incorrect. DHCP does not read AD GUIDs."}
+      - {id: D, text: "The client's IPv6 link-local address", explanation: "Incorrect. DHCPv4 does not use IPv6 identifiers."}
+    answer: [B]
+    explanation: "Add-DhcpServerv4Reservation -ScopeId 10.30.0.0 -IPAddress 10.30.0.50 -ClientId 00-15-5D-0A-01-23."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4reservation", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0003
+    difficulty: easy
+    type: single
+    question: "Which identifiers are needed for a DHCPv6 reservation?"
+    choices:
+      - {id: A, text: "The host name and DNS suffix", explanation: "Incorrect. Names are not used to match reservations."}
+      - {id: B, text: "The MAC address and the subnet mask", explanation: "Incorrect. DHCPv6 does not use subnet masks."}
+      - {id: C, text: "The EUI-64 address and the router address", explanation: "Incorrect. These are SLAAC-related, not reservation identifiers."}
+      - {id: D, text: "The client DUID and IAID", explanation: "Correct. DHCPv6 identifies clients by DUID and interface by IAID."}
+    answer: [D]
+    explanation: "Add-DhcpServerv6Reservation -Prefix 2001:db8:30:: -IPAddress 2001:db8:30::50 -ClientDuid ... -Iaid ...."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0004
+    difficulty: easy
+    type: single
+    question: "Why might you use a reservation instead of a static IP for a network printer?"
+    choices:
+      - {id: A, text: "Reservations encrypt the printer's traffic", explanation: "Incorrect. DHCP does not provide encryption."}
+      - {id: B, text: "Reservations bypass the switch VLAN configuration", explanation: "Incorrect. VLANs are not affected by DHCP."}
+      - {id: C, text: "Options like DNS servers still come from DHCP", explanation: "Correct. Changing DNS servers later needs only a DHCP change."}
+      - {id: D, text: "Reservations do not need a scope", explanation: "Incorrect. Reservations always belong to a scope."}
+    answer: [C]
+    explanation: "Core infrastructure (DCs, DNS and DHCP servers) should still use static addresses."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0005
+    difficulty: easy
+    type: single
+    question: "Which server types should NOT depend on DHCP reservations and should use static IP configuration instead?"
+    choices:
+      - {id: A, text: "Kiosk workstations", explanation: "Incorrect. Workstations can use reservations if needed."}
+      - {id: B, text: "Branch file servers", explanation: "Incorrect. File servers may use reservations, although static is also common."}
+      - {id: C, text: "Network printers and IP phones", explanation: "Incorrect. Printers are a common reservation use case."}
+      - {id: D, text: "Domain controllers, DNS servers and DHCP servers", explanation: "Correct. These services must be available before DHCP works."}
+    answer: [D]
+    explanation: "Dependency loops (for example DHCP needing DNS from a DHCP-dependent DC) are avoided with static IPs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0006
+    difficulty: medium
+    type: single
+    question: "Which option value wins for a reserved client when option 006 is set at server, scope and reservation level?"
+    choices:
+      - {id: A, text: "The server-level value", explanation: "Incorrect. Server options are the lowest priority."}
+      - {id: B, text: "The reservation-level value", explanation: "Correct. Reservation options are the most specific and have the highest priority."}
+      - {id: C, text: "The scope-level value", explanation: "Incorrect. Reservation options override scope options."}
+      - {id: D, text: "The value with the lowest IP address", explanation: "Incorrect. Option precedence is by level, not by value."}
+    answer: [B]
+    explanation: "Set it with Set-DhcpServerv4OptionValue -ReservedIP 10.30.0.50 -DnsServer ...."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0007
+    difficulty: medium
+    type: config-task
+    question: "In scope 10.30.0.0, reserve 10.30.0.50 for printer PRN-01 (MAC 00-15-5D-0A-01-23) and give only this reservation the DNS server 10.10.0.12. Write the PowerShell commands."
+    model_answer: |-
+      Add-DhcpServerv4Reservation -ScopeId 10.30.0.0 -IPAddress 10.30.0.50 `
+          -ClientId "00-15-5D-0A-01-23" -Name "PRN-01" -Description "Floor 3 printer"
+      Set-DhcpServerv4OptionValue -ReservedIP 10.30.0.50 -DnsServer 10.10.0.12
+      Get-DhcpServerv4Reservation -ScopeId 10.30.0.0
+    explanation: "-ReservedIP targets options at a reservation; they override scope and server options."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4reservation", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does this pipeline do?
+      ```
+      PS C:\> Get-DhcpServerv4Lease -ScopeId 10.30.0.0 |
+                Where-Object HostName -like "PRN-*" |
+                Add-DhcpServerv4Reservation
+      ```
+    choices:
+      - {id: A, text: "Turns printer leases into reservations", explanation: "Correct. Lease objects carry the IP and client ID needed for reservations."}
+      - {id: B, text: "Creates exclusions for the printer addresses", explanation: "Incorrect. Exclusions use Add-DhcpServerv4ExclusionRange."}
+      - {id: C, text: "Exports printer leases to a file", explanation: "Incorrect. Export-DhcpServer is used for files."}
+      - {id: D, text: "Deletes every lease whose name starts with PRN-", explanation: "Incorrect. Nothing is removed."}
+    answer: [A]
+    explanation: "This is a quick way to pin the current addresses of a device group."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4reservation", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0009
+    difficulty: medium
+    type: single
+    question: "You created a reservation for 10.30.0.50, but the printer still has 10.30.0.77. What is the most likely reason?"
+    choices:
+      - {id: A, text: "Reservations apply only after a DHCP server reboot", explanation: "Incorrect. No reboot is required."}
+      - {id: B, text: "The reservation must be inside an exclusion range", explanation: "Incorrect. Exclusions are not required."}
+      - {id: C, text: "It keeps its old lease until it renews", explanation: "Correct. Reservations apply at the next DHCP negotiation."}
+      - {id: D, text: "Reservations work only for Windows clients", explanation: "Incorrect. Any DHCP client can use a reservation."}
+    answer: [C]
+    explanation: "Release/renew on the device or wait for its lease to end; clear the old lease if needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0010
+    difficulty: medium
+    type: multiple
+    question: "A reservation is created on DHCP01, which has a failover relationship with DHCP02. Which two statements are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "The reservation is not copied to DHCP02 automatically", explanation: "Correct. Configuration changes need replication in failover."}
+      - {id: B, text: "Reservations cannot be used in failover scopes", explanation: "Incorrect. Reservations are supported in failover scopes."}
+      - {id: C, text: "DHCP02 deletes the reservation at the next MCLT", explanation: "Incorrect. MCLT does not delete configuration."}
+      - {id: D, text: "Invoke-DhcpServerv4FailoverReplication copies it to the partner", explanation: "Correct. This replicates scope configuration, including reservations."}
+      - {id: E, text: "Reservations replicate through AD DS automatically", explanation: "Incorrect. DHCP configuration is not stored in AD DS."}
+    answer: [A, D]
+    explanation: "In the console use Replicate Scope or Replicate Relationship after configuration changes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0011
+    difficulty: medium
+    type: single
+    question: "A Hyper-V VM uses a dynamic MAC address and a DHCP reservation. After a live migration to another host, it gets a different IP. What is the fix?"
+    choices:
+      - {id: A, text: "Increase the scope lease duration", explanation: "Incorrect. Lease time does not affect MAC matching."}
+      - {id: B, text: "Convert the reservation into an exclusion", explanation: "Incorrect. An exclusion would prevent any lease."}
+      - {id: C, text: "Give the VM adapter a static MAC", explanation: "Correct. A dynamic MAC can change, breaking the reservation match."}
+      - {id: D, text: "Disable DHCP failover on the server", explanation: "Incorrect. Failover is not the cause."}
+    answer: [C]
+    explanation: "Set-VMNetworkAdapter -StaticMacAddress ...; then update the reservation's ClientId if needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0012
+    difficulty: medium
+    type: single
+    question: "Which PowerShell cmdlet changes the MAC address of an existing reservation after a printer's network card is replaced?"
+    choices:
+      - {id: A, text: "Set-DhcpServerv4Lease -IPAddress 10.30.0.50 -ClientId <new MAC>", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: B, text: "Set-DhcpServerv4Reservation -IPAddress 10.30.0.50 -ClientId <new MAC>", explanation: "Correct. Set-DhcpServerv4Reservation updates ClientId, name and description."}
+      - {id: C, text: "Rename-DhcpServerv4Reservation -NewClientId <new MAC>", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: D, text: "Add-DhcpServerv4Reservation -Force -ClientId <new MAC>", explanation: "Incorrect. Add creates a new reservation and fails for the same IP."}
+    answer: [B]
+    explanation: "Also remove the old lease so the new card gets the reserved address immediately."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0013
+    difficulty: hard
+    type: single
+    question: "A reservation for 10.30.0.50 cannot be created because the address is already leased to another client. What should you do?"
+    choices:
+      - {id: A, text: "Remove that lease, then create the reservation", explanation: "Correct. The address must be free of other clients' leases."}
+      - {id: B, text: "Restart the DHCP service", explanation: "Incorrect. The lease remains in the database."}
+      - {id: C, text: "Create the reservation in a different scope with the same IP", explanation: "Incorrect. An IP belongs to one scope only."}
+      - {id: D, text: "Add 10.30.0.50 to an exclusion range first", explanation: "Incorrect. The conflict is with the existing lease."}
+    answer: [A]
+    explanation: "Remove-DhcpServerv4Lease -IPAddress 10.30.0.50; the other client gets a new address at its next request."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0014
+    difficulty: hard
+    type: single
+    question: "Which value of the -Type parameter on Add-DhcpServerv4Reservation allows a device that uses BOOTP (not DHCP) to get its reserved address?"
+    choices:
+      - {id: A, text: "StaticBootp", explanation: "Incorrect. StaticBootp is not a valid reservation type."}
+      - {id: B, text: "Dhcp only", explanation: "Incorrect. This answers DHCP clients only."}
+      - {id: C, text: "Legacy", explanation: "Incorrect. Legacy is not a valid reservation type."}
+      - {id: D, text: "Bootp or Both", explanation: "Correct. The reservation type controls which protocol is answered."}
+    answer: [D]
+    explanation: "Default is Dhcp; legacy devices that use BOOTP need Bootp or Both."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4reservation"]
+    source: original
+
+  - id: az-802-4.2.d-q0015
+    difficulty: hard
+    type: single
+    question: "A DHCPv6 reservation stops working after a Windows client's OS is reinstalled. What is the most likely reason?"
+    choices:
+      - {id: A, text: "The client's DUID changed after the reinstall", explanation: "Correct. Windows creates a new DUID when the OS is reinstalled."}
+      - {id: B, text: "The prefix length changed from /64 to /48", explanation: "Incorrect. DHCPv6 scopes use /64 prefixes."}
+      - {id: C, text: "DHCPv6 reservations expire after 8 days", explanation: "Incorrect. Reservations do not expire."}
+      - {id: D, text: "DHCPv6 reservations require the client's MAC", explanation: "Incorrect. DHCPv6 uses DUID/IAID, not MAC."}
+    answer: [A]
+    explanation: "Update the reservation with the new DUID (ipconfig /all shows the DHCPv6 Client DUID)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0016
+    difficulty: medium
+    type: single
+    question: "Which command lists all reservations in scope 10.30.0.0 with their MAC addresses?"
+    choices:
+      - {id: A, text: "Get-DhcpServerv4Scope -ScopeId 10.30.0.0 -Reservations", explanation: "Incorrect. There is no -Reservations switch."}
+      - {id: B, text: "Get-DhcpServerv4Lease -ScopeId 10.30.0.0 -Reserved", explanation: "Incorrect. -Reserved is not a parameter."}
+      - {id: C, text: "Get-DhcpServerv4Reservation -ScopeId 10.30.0.0", explanation: "Correct. The output includes IPAddress, ClientId, Name and Type."}
+      - {id: D, text: "Get-DhcpServerv4ExclusionRange -ScopeId 10.30.0.0", explanation: "Incorrect. This lists exclusion ranges."}
+    answer: [C]
+    explanation: "Pipe to Export-Csv to document reservations."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0017
+    difficulty: easy
+    type: single
+    question: "In which DHCP console node do you create a new reservation?"
+    choices:
+      - {id: A, text: "Under IPv4 > Server Options > Reservations", explanation: "Incorrect. That node sets server-wide options."}
+      - {id: B, text: "In the scope's Reservations folder", explanation: "Correct. Right-click Reservations > New Reservation."}
+      - {id: C, text: "Under Policies at server level", explanation: "Incorrect. Policies are separate from reservations."}
+      - {id: D, text: "Under Filters > Allow", explanation: "Incorrect. Filters control which MACs can lease."}
+    answer: [B]
+    explanation: "Each reservation belongs to exactly one scope."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0018
+    difficulty: medium
+    type: single
+    question: "Which address can be reserved in scope 10.30.0.0/24 with the range 10.30.0.20–10.30.0.240?"
+    choices:
+      - {id: A, text: "10.30.1.150", explanation: "Incorrect. This is outside the /24."}
+      - {id: B, text: "10.30.0.255", explanation: "Incorrect. This is the broadcast address."}
+      - {id: C, text: "10.31.0.150", explanation: "Incorrect. This is in a different subnet."}
+      - {id: D, text: "10.30.0.150", explanation: "Correct. It is within the scope's subnet and range."}
+    answer: [D]
+    explanation: "A reservation address must belong to the scope's subnet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0019
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about DHCPv4 reservations on Windows Server are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Reservations are matched by the client's host name", explanation: "Incorrect. Matching uses the client ID (MAC)."}
+      - {id: B, text: "Reserved clients never renew their lease", explanation: "Incorrect. Reserved clients renew like any other client."}
+      - {id: C, text: "Reservation-level options override scope-level options", explanation: "Correct. Reservation is the most specific option level."}
+      - {id: D, text: "A reserved client still receives scope options such as 003 and 006", explanation: "Correct. Reserved clients are normal DHCP clients."}
+      - {id: E, text: "A reservation can belong to several scopes", explanation: "Incorrect. Each reservation belongs to one scope."}
+    answer: [C, D]
+    explanation: "Reservations combine fixed addressing with central option management."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0020
+    difficulty: medium
+    type: single
+    question: "Cloned VMs all share the same DHCPv6 DUID and keep getting the same IPv6 reservation conflicts. What is the cause?"
+    choices:
+      - {id: A, text: "The VMs need static MAC addresses for DHCPv6", explanation: "Incorrect. DHCPv6 identifies clients by DUID, not MAC."}
+      - {id: B, text: "DHCPv6 reservations are limited to one per scope", explanation: "Incorrect. Many reservations are supported."}
+      - {id: C, text: "DHCPv6 cannot serve more than one client per /64", explanation: "Incorrect. A /64 can serve a huge number of clients."}
+      - {id: D, text: "The image was not generalized", explanation: "Correct. Sysprep generalization resets identifiers such as the DUID."}
+    answer: [D]
+    explanation: "Generalize images with Sysprep before cloning so that each VM generates its own identifiers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0021
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exhibit. Why does PRN-02 not receive 10.30.0.60?
+      ```
+      PS C:\> Get-DhcpServerv4Reservation -ScopeId 10.30.0.0 | Format-Table IPAddress,ClientId,Name
+      IPAddress    ClientId            Name
+      10.30.0.60   00-15-5d-0a-01-99   PRN-02
+      PS C:\> Get-DhcpServerv4Lease -ScopeId 10.30.0.0 -IPAddress 10.30.0.88 | Format-Table IPAddress,ClientId,HostName
+      IPAddress    ClientId            HostName
+      10.30.0.88   00-15-5d-0a-01-9a   PRN-02
+      ```
+    choices:
+      - {id: A, text: "The printer uses BOOTP instead of DHCP", explanation: "Incorrect. The lease proves the printer uses DHCP."}
+      - {id: B, text: "Reservations need a scope restart", explanation: "Incorrect. There is no scope restart."}
+      - {id: C, text: "The reservation has the wrong MAC", explanation: "Correct. The lease shows MAC ...-9a, the reservation ...-99."}
+      - {id: D, text: "The reservation is outside the scope range", explanation: "Incorrect. 10.30.0.60 is inside the scope."}
+    answer: [C]
+    explanation: "Fix with Set-DhcpServerv4Reservation -IPAddress 10.30.0.60 -ClientId 00-15-5d-0a-01-9a and renew on the printer."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.d-q0022
+    difficulty: medium
+    type: single
+    question: "Which statement about reservations and DNS dynamic updates is correct?"
+    choices:
+      - {id: A, text: "Scope DNS update settings apply to them", explanation: "Correct. Scope DNS settings apply to reserved clients too."}
+      - {id: B, text: "Reservations create static DNS records automatically", explanation: "Incorrect. DHCP creates dynamic records, not static ones."}
+      - {id: C, text: "Reservations require a GlobalNames zone", explanation: "Incorrect. GlobalNames is unrelated."}
+      - {id: D, text: "Reserved clients are never registered in DNS", explanation: "Incorrect. Reservations do not disable DNS updates."}
+    answer: [A]
+    explanation: "DNS settings on the scope or server (DNS tab) control registration for reserved clients."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original

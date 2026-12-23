@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `ksc-lab-01-01-administration-server-install` |
 | Track / Module | Kaspersky — [01 Architecture and Deployment](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — core implementation for this module |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | KSC 15.1 + KES for Windows with a learner-obtained Kaspersky trial licence; Windows Server and Windows 11 evaluations (free); Cisco IOSv — details in lab.yaml `requirements` |
 | Exam mapping | Kaspersky official KSC administration training — architecture and installation (no public exam code) |
 | Validation status | Static review — scripts reviewed, not executed on a hypervisor |
 
@@ -267,3 +269,11 @@ it later requires reconfiguring every agent with `klmover` (Module 06).
 - Explicit firewall rules with narrow remote scopes document intent and survive GPO firewall settings that ignore local rules.
 - Keep management plug-ins aligned with the KES version you deploy; mismatches are a common cause of "missing" policy settings.
 - Treat `svc-ksc-install` as sensitive: it will be stored in tasks and used on every client.
+
+## 14. Cleanup and Reset
+
+1. Revert DC01, KSC01 and CL01 to the checkpoint taken before the lab (or delete the VMs) and delete/reset the GNS3 project; on R1 `write erase` and `reload` if the router is shared.
+2. Without checkpoints, on KSC01: uninstall the KSC Web Console, Kaspersky Security Center Administration Server and Network Agent from *Settings → Apps*, then `Remove-NetFirewallRule -Group 'Kaspersky Security Center'`, drop the `KAV` database (`sqlcmd -S .\KSCSQL -E -Q "DROP DATABASE KAV"`), remove the `KLSHARE` share (`Remove-SmbShare -Name KLSHARE -Force`) and folder `D:\KLSHARE`.
+3. On DC01 remove the lab accounts and group if nothing else uses them: `Remove-ADUser svc-ksc`, `Remove-ADUser svc-ksc-install`, `Remove-ADGroup GG-KSC-Admins`.
+4. The trial licence stays bound to this installation; do not reuse a trial key on another installation if the licence terms forbid it.
+5. Later labs in this track build on KSC01: keep a checkpoint named `ksc-lab-01-01-final` if you continue.

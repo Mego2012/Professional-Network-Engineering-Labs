@@ -315,9 +315,11 @@ The matching management plug-in (MMC) or web plug-in (Web Console) for the new K
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [ksc-lab-01-01-administration-server-install](labs/ksc-lab-01-01-administration-server-install/README.md) | Prepare KSC01 (domain member, SQL Server Express, service accounts, firewall rules), install KSC 15.1 and the Web Console, and verify ports and services |
+| Lab | Level | Description |
+|---|---|---|
+| [ksc-lab-01-01-administration-server-install](labs/ksc-lab-01-01-administration-server-install/README.md) | Fundamentals | Prepare KSC01 (domain member, SQL Server Express, service accounts, firewall rules), install KSC 15.1 and the Web Console, and verify ports and services |
+| [ksc-lab-01-02-web-console-hierarchy-virtual-servers](labs/ksc-lab-01-02-web-console-hierarchy-virtual-servers/README.md) | Intermediate | Web Console on a separate host trusting the server certificate on TCP 13299, scoped firewall rules, a branch secondary Administration Server behind an R1 ACL, policy inheritance through the hierarchy and a virtual Administration Server for delegation |
+| [ksc-lab-01-03-ksc-linux-deployment-fault-hunt](labs/ksc-lab-01-03-ksc-linux-deployment-fault-hunt/README.md) | Advanced | KSC Linux 16.x with PostgreSQL, IAM and Web Console 16, ufw port design, a scripted health check, and a five-fault hunt (DBMS, firewall order, IAM, loopback FQDN, stale DNS) |
 
 Next: [Module 02 — Discovery and Agent Deployment](../02-discovery-and-agent-deployment/README.md).
 

@@ -1,0 +1,317 @@
+certification: az-802
+topic: "4.2.a"
+questions:
+  - id: az-802-4.2.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which four DHCPv4 messages make up a normal address lease process, in order?"
+    choices:
+      - {id: A, text: "Discover, Offer, Request, Acknowledge", explanation: "Correct. DORA: the client discovers, the server offers, the client requests and the server acknowledges."}
+      - {id: B, text: "Discover, Request, Offer, Inform", explanation: "Incorrect. Inform is used by clients that already have an address."}
+      - {id: C, text: "Solicit, Advertise, Request, Reply", explanation: "Incorrect. These are the DHCPv6 messages."}
+      - {id: D, text: "Request, Offer, Discover, Acknowledge", explanation: "Incorrect. The order is wrong."}
+    answer: [A]
+    explanation: "DHCPv4 uses UDP 67 (server) and UDP 68 (client)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0002
+    difficulty: easy
+    type: single
+    question: "What must be done before a DHCP server that is a member of corp.example.com can lease addresses?"
+    choices:
+      - {id: A, text: "Add it to the DHCP Users group", explanation: "Incorrect. DHCP Users is a read-only administration group."}
+      - {id: B, text: "Authorize it in Active Directory", explanation: "Correct. Domain-member Windows DHCP servers check AD and do not lease until authorized."}
+      - {id: C, text: "Configure it as a DHCP relay agent", explanation: "Incorrect. A relay agent forwards requests; it does not lease."}
+      - {id: D, text: "Register it in DNS as an SRV record", explanation: "Incorrect. DHCP servers are not located through SRV records."}
+    answer: [B]
+    explanation: "Authorization (Add-DhcpServerInDC) prevents rogue Windows DHCP servers in the domain; by default it requires Enterprise Admins."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0003
+    difficulty: easy
+    type: single
+    question: "When does a DHCPv4 client first try to renew its lease with the server that granted it?"
+    choices:
+      - {id: A, text: "Only when the lease has expired", explanation: "Incorrect. The client renews long before expiry."}
+      - {id: B, text: "At 25% of the lease duration, then every hour", explanation: "Incorrect. This is not a DHCP renewal timer."}
+      - {id: C, text: "At 87.5% of the lease duration", explanation: "Incorrect. That is T2, when the client broadcasts to any server."}
+      - {id: D, text: "At 50% of the lease duration (T1)", explanation: "Correct. The client unicasts a DHCPREQUEST to its server."}
+    answer: [D]
+    explanation: "T1 = 50%, T2 = 87.5%; at expiry the client must stop using the address."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0004
+    difficulty: easy
+    type: single
+    question: "Which DHCP option provides the default gateway to IPv4 clients?"
+    choices:
+      - {id: A, text: "006 DNS Servers", explanation: "Incorrect. Option 6 lists DNS servers."}
+      - {id: B, text: "015 DNS Domain Name", explanation: "Incorrect. Option 15 is the DNS suffix."}
+      - {id: C, text: "003 Router", explanation: "Correct. Option 3 lists the router addresses."}
+      - {id: D, text: "051 Lease Time", explanation: "Incorrect. Option 51 carries the lease duration."}
+    answer: [C]
+    explanation: "Common options: 003 router, 006 DNS servers, 015 domain name, 066/067 boot server and file name."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0005
+    difficulty: easy
+    type: single
+    question: "Which PowerShell command installs the DHCP Server role with its management tools?"
+    choices:
+      - {id: A, text: "Install-Module DhcpServer -Force", explanation: "Incorrect. This would look for a gallery module; it does not install the role."}
+      - {id: B, text: "Add-WindowsCapability -Name DHCP-Server", explanation: "Incorrect. Capabilities are for features on demand, not server roles."}
+      - {id: C, text: "Install-WindowsFeature DHCP -IncludeManagementTools", explanation: "Correct. The feature name of the role is DHCP."}
+      - {id: D, text: "Enable-WindowsOptionalFeature -FeatureName DhcpRole", explanation: "Incorrect. This is not the role's feature name."}
+    answer: [C]
+    explanation: "After installation, authorize the server and create the DHCP security groups (Add-DhcpServerSecurityGroup)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.a-q0006
+    difficulty: easy
+    type: single
+    question: "What is the default lease duration of a new IPv4 scope on a Windows DHCP server?"
+    choices:
+      - {id: A, text: "8 days", explanation: "Correct. New scopes default to 8 days."}
+      - {id: B, text: "24 hours for wired, 8 hours for wireless", explanation: "Incorrect. Windows does not set different defaults by media type."}
+      - {id: C, text: "1 day", explanation: "Incorrect. This is not the default."}
+      - {id: D, text: "30 days", explanation: "Incorrect. This is not the default."}
+    answer: [A]
+    explanation: "Short leases suit busy guest or Wi-Fi subnets; long leases suit stable wired subnets."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0007
+    difficulty: medium
+    type: single
+    question: "In which order of precedence are DHCP options applied when the same option is defined at several levels (highest first)?"
+    choices:
+      - {id: A, text: "Server policy, reservation, scope policy, scope, server", explanation: "Incorrect. Server-level policies are less specific than reservations and scope settings."}
+      - {id: B, text: "Reservation, scope policy, scope, server policy, server", explanation: "Correct. The most specific level wins."}
+      - {id: C, text: "Scope, reservation, server, policies", explanation: "Incorrect. Reservations are more specific than scopes."}
+      - {id: D, text: "Server, server policy, scope, scope policy, reservation", explanation: "Incorrect. This is the reverse order."}
+    answer: [B]
+    explanation: "A reservation option overrides everything; server options are the fallback."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0008
+    difficulty: medium
+    type: single
+    question: "Clients on VLAN 30 (10.30.0.0/24) receive no addresses. The DHCP server is on VLAN 10. What is required on the router?"
+    choices:
+      - {id: A, text: "A second default route to the DHCP server", explanation: "Incorrect. Routing does not forward broadcasts."}
+      - {id: B, text: "A static ARP entry for the DHCP server", explanation: "Incorrect. ARP does not forward broadcasts."}
+      - {id: C, text: "NAT between VLAN 30 and VLAN 10", explanation: "Incorrect. NAT does not forward DHCP broadcasts."}
+      - {id: D, text: "A DHCP relay agent (IP helper)", explanation: "Correct. Broadcast DISCOVER messages do not cross routers."}
+    answer: [D]
+    explanation: "The relay sets giaddr to its VLAN 30 interface address so the server picks the 10.30.0.0/24 scope."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0009
+    difficulty: medium
+    type: single
+    question: "How does a DHCP server choose the scope for a request forwarded by a relay agent?"
+    choices:
+      - {id: A, text: "By the client's MAC address vendor prefix", explanation: "Incorrect. The MAC prefix is used only by policies, not scope selection."}
+      - {id: B, text: "By the server's own IP address", explanation: "Incorrect. That is used only for directly connected clients."}
+      - {id: C, text: "By the DNS suffix of the client", explanation: "Incorrect. The DNS suffix does not select scopes."}
+      - {id: D, text: "By the giaddr (relay agent IP) field", explanation: "Correct. The server matches giaddr to a scope subnet."}
+    answer: [D]
+    explanation: "For local clients the server uses the subnet of the interface that received the broadcast."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two conditions can a DHCP policy use to give IP phones different options? (Choose two.)"
+    choices:
+      - {id: A, text: "The client's NTFS permissions", explanation: "Incorrect. NTFS is not related to DHCP."}
+      - {id: B, text: "The client's current IP address", explanation: "Incorrect. Policies match identifying fields, not existing addresses."}
+      - {id: C, text: "Vendor class", explanation: "Correct. Phones often send a vendor class identifier (option 60)."}
+      - {id: D, text: "MAC address prefix", explanation: "Correct. Policies can match MAC address patterns, for example 00-1B-54*."}
+      - {id: E, text: "The user's AD group membership", explanation: "Incorrect. DHCP does not evaluate AD group membership."}
+    answer: [C, D]
+    explanation: "Policy criteria include vendor class, user class, MAC address, client identifier, FQDN and relay agent information."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.a-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the purpose of these commands?
+      ```
+      PS C:\> Add-DhcpServerInDC -DnsName dhcp01.corp.example.com -IPAddress 10.10.0.5
+      PS C:\> Add-DhcpServerSecurityGroup -ComputerName dhcp01.corp.example.com
+      PS C:\> Restart-Service DHCPServer
+      ```
+    choices:
+      - {id: A, text: "Authorize dhcp01 and create its security groups", explanation: "Correct. These are the post-installation steps of the DHCP role."}
+      - {id: B, text: "Back up the DHCP database to a domain controller", explanation: "Incorrect. Backup uses Backup-DhcpServer."}
+      - {id: C, text: "Create a failover relationship with 10.10.0.5", explanation: "Incorrect. Failover uses Add-DhcpServerv4Failover."}
+      - {id: D, text: "Configure dhcp01 as a relay agent to 10.10.0.5", explanation: "Incorrect. Relay agents are configured in RRAS or on routers."}
+    answer: [A]
+    explanation: "Add-DhcpServerSecurityGroup creates DHCP Administrators and DHCP Users; restart the service so they take effect."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.a-q0012
+    difficulty: medium
+    type: single
+    question: "Where does Windows DHCP store its database by default, and how often is it backed up automatically?"
+    choices:
+      - {id: A, text: "%SystemRoot%\\NTDS\\dhcp.dit, never backed up", explanation: "Incorrect. This is not a DHCP path."}
+      - {id: B, text: "System32\\dhcp\\dhcp.mdb, backed up every 60 minutes", explanation: "Correct. The automatic backup goes to the dhcp\\backup folder."}
+      - {id: C, text: "C:\\ProgramData\\DHCP\\leases.db, backed up daily", explanation: "Incorrect. This is not the database path."}
+      - {id: D, text: "In AD DS, replicated with the domain partition", explanation: "Incorrect. Only authorization data is stored in AD."}
+    answer: [B]
+    explanation: "Use Backup-DhcpServer and Restore-DhcpServer, or Export-/Import-DhcpServer to migrate."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.a-q0013
+    difficulty: medium
+    type: config-task
+    question: "Migrate the DHCP configuration and leases from the old server DHCP-OLD to the new server DHCP-NEW (already installed and authorized). Write the PowerShell commands."
+    model_answer: |-
+      Export-DhcpServer -ComputerName DHCP-OLD -File C:\Migr\dhcp.xml -Leases -Force
+      Import-DhcpServer -ComputerName DHCP-NEW -File C:\Migr\dhcp.xml -BackupPath C:\Migr\Backup -Leases
+      Remove-DhcpServerInDC -DnsName dhcp-old.corp.example.com
+      Get-DhcpServerv4Scope -ComputerName DHCP-NEW
+    explanation: "Export/Import moves scopes, options, reservations and leases; deauthorize the old server afterward."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.a-q0014
+    difficulty: medium
+    type: single
+    question: "Which setting lets a Windows DHCP server register both A and PTR records for clients that cannot do it themselves?"
+    choices:
+      - {id: A, text: "Enable Name Protection", explanation: "Incorrect. Name Protection adds DHCID records to prevent name squatting."}
+      - {id: B, text: "Enable DNSSEC on the scope", explanation: "Incorrect. Scopes do not have DNSSEC settings."}
+      - {id: C, text: "Update DNS for clients that do not request updates", explanation: "Correct. Older or non-Windows clients do not register in DNS."}
+      - {id: D, text: "Discard A and PTR records when lease is deleted", explanation: "Incorrect. This only removes records at lease deletion."}
+    answer: [C]
+    explanation: "The DNS tab of IPv4 or scope properties holds the dynamic update settings."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0015
+    difficulty: medium
+    type: single
+    question: "What is the role of DHCP Name Protection?"
+    choices:
+      - {id: A, text: "It encrypts DHCP messages between client and server", explanation: "Incorrect. DHCP is not encrypted."}
+      - {id: B, text: "It hides the DHCP server from unauthorized clients", explanation: "Incorrect. Name Protection does not affect visibility."}
+      - {id: C, text: "It stops rogue DHCP servers on the subnet", explanation: "Incorrect. Authorization and switch features handle rogue servers."}
+      - {id: D, text: "It stops clients from taking names owned by others", explanation: "Correct. DHCID records record which client owns a name."}
+    answer: [D]
+    explanation: "Name Protection uses the DHCID resource record (RFC 4701)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0016
+    difficulty: hard
+    type: single
+    question: "A non-domain-joined Windows DHCP server is placed on a subnet where an authorized domain DHCP server already answers. What happens?"
+    choices:
+      - {id: A, text: "It detects the authorized server and stops leasing", explanation: "Correct. Workgroup DHCP servers stop when they detect an authorized server."}
+      - {id: B, text: "It deletes the authorized server's scope", explanation: "Incorrect. Servers do not change each other's scopes."}
+      - {id: C, text: "It leases normally because authorization applies only to members", explanation: "Incorrect. Workgroup servers still check for authorized servers."}
+      - {id: D, text: "It automatically joins the domain and becomes authorized", explanation: "Incorrect. Servers never join domains automatically."}
+    answer: [A]
+    explanation: "Authorization protects only against Windows DHCP servers; switch features such as DHCP snooping protect against other devices."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0017
+    difficulty: hard
+    type: single
+    question: "Which DHCPv6 mode gives clients DNS server options but lets them build their IPv6 addresses with SLAAC?"
+    choices:
+      - {id: A, text: "Prefix delegation only, from the DHCPv6 server", explanation: "Incorrect. Prefix delegation is for routers, not hosts."}
+      - {id: B, text: "Stateless DHCPv6 (Other config flag set)", explanation: "Correct. The O flag tells clients to get only options from DHCPv6."}
+      - {id: C, text: "Stateful DHCPv6 (Managed flag set)", explanation: "Incorrect. The M flag tells clients to get addresses from DHCPv6."}
+      - {id: D, text: "DHCPv4 option 006 over IPv6", explanation: "Incorrect. DHCPv4 options do not apply to IPv6."}
+    answer: [B]
+    explanation: "DHCPv6 uses UDP 546/547 and never provides a default gateway; routers advertise it with RAs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0018
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about DHCP MAC address filters on Windows Server are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Deny list entries take precedence over Allow list entries", explanation: "Correct. A MAC on both lists is denied."}
+      - {id: B, text: "If the Allow list is enabled, only listed clients get leases", explanation: "Correct. Enabling the Allow list denies all other clients."}
+      - {id: C, text: "Filters support IPv6 DUIDs", explanation: "Incorrect. Link-layer filters apply to DHCPv4 only."}
+      - {id: D, text: "Filters are replicated through AD DS", explanation: "Incorrect. Filters are local unless replicated by failover tools."}
+      - {id: E, text: "Filters are configured per scope only", explanation: "Incorrect. Filters are server-wide (IPv4 node)."}
+    answer: [A, B]
+    explanation: "Add-DhcpServerv4Filter -List Allow|Deny -MacAddress; Set-DhcpServerv4FilterList -Allow $true enables the Allow list."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.a-q0019
+    difficulty: hard
+    type: single
+    question: "Clients on a subnet receive duplicate-address errors after a DHCP server was restored from an old backup. Which server setting helps until lease data is accurate again?"
+    choices:
+      - {id: A, text: "Enabling NAP on the scope", explanation: "Incorrect. NAP was removed from Windows Server."}
+      - {id: B, text: "Shorter T1 renewal time in the scope", explanation: "Incorrect. T1 is fixed at 50% of the lease."}
+      - {id: C, text: "Conflict detection attempts greater than 0", explanation: "Correct. The server pings an address before offering it."}
+      - {id: D, text: "Name Protection on the scope", explanation: "Incorrect. Name Protection is about DNS names."}
+    answer: [C]
+    explanation: "Set-DhcpServerSetting -ConflictDetectionAttempts 1 or 2; the default is 0 (disabled)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.a-q0020
+    difficulty: medium
+    type: single
+    question: "Which PowerShell cmdlet sets the DNS servers option for scope 10.30.0.0?"
+    choices:
+      - {id: A, text: "Set-DhcpServerv4Scope -ScopeId 10.30.0.0 -DnsServer 10.10.0.10", explanation: "Incorrect. Set-DhcpServerv4Scope has no -DnsServer parameter."}
+      - {id: B, text: "Set-DhcpServerv4OptionValue -ScopeId 10.30.0.0 -DnsServer 10.10.0.10 -Force", explanation: "Correct. OptionValue cmdlets set options at server, scope or reservation level."}
+      - {id: C, text: "Set-DnsClientServerAddress -ScopeId 10.30.0.0", explanation: "Incorrect. This configures a local network adapter."}
+      - {id: D, text: "Add-DhcpServerv4ExclusionRange -DnsServer 10.10.0.10", explanation: "Incorrect. Exclusions define address ranges."}
+    answer: [B]
+    explanation: "Omit -ScopeId to set server-level options; add -ReservedIP for reservation options."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.a-q0021
+    difficulty: easy
+    type: single
+    question: "Which group lets helpdesk staff view, but not change, DHCP configuration?"
+    choices:
+      - {id: A, text: "DnsUpdateProxy", explanation: "Incorrect. This group is about DNS record ownership."}
+      - {id: B, text: "Server Operators", explanation: "Incorrect. This built-in group has broad server rights."}
+      - {id: C, text: "DHCP Users", explanation: "Correct. DHCP Users has read-only access."}
+      - {id: D, text: "DHCP Administrators", explanation: "Incorrect. This group can change the configuration."}
+    answer: [C]
+    explanation: "Create both groups with Add-DhcpServerSecurityGroup after installing the role."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original
+
+  - id: az-802-4.2.a-q0022
+    difficulty: medium
+    type: single
+    question: "Which Server Manager notification remains after installing the DHCP role with PowerShell, and how is it cleared?"
+    choices:
+      - {id: A, text: "Restart required; reboot the server twice", explanation: "Incorrect. The DHCP role does not require a reboot."}
+      - {id: B, text: "Promote to DC; run Install-ADDSDomainController", explanation: "Incorrect. DHCP does not require a DC."}
+      - {id: C, text: "License required; activate the DHCP feature", explanation: "Incorrect. DHCP has no separate license."}
+      - {id: D, text: "Complete DHCP configuration; set a registry flag", explanation: "Correct. The post-install wizard flag lives under HKLM\\SOFTWARE\\Microsoft\\ServerManager\\Roles\\12."}
+    answer: [D]
+    explanation: "After authorization and group creation, Set-ItemProperty sets ConfigurationState = 2 to hide the reminder."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-deploy-wps"]
+    source: original

@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `ksc-lab-06-01-backup-monitoring-and-siem` |
 | Track / Module | Kaspersky — [06 Monitoring, Reporting and Maintenance](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — core implementation for this module |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | KSC 15.1 + KES for Windows with a learner-obtained Kaspersky trial licence; Windows Server and Windows 11 evaluations (free); Cisco IOSv — details in lab.yaml `requirements` |
 | Exam mapping | Kaspersky official KSC administration training — monitoring and maintenance (no public exam code) |
 | Validation status | Static review — scripts reviewed, not executed on a hypervisor |
 
@@ -230,3 +232,11 @@ Last backup               OK     0.2 h old (12/03/2026 10:05:12)
 - A backup without its password and certificate is not a backup.
 - Test restores on the same version, in isolation, on a schedule.
 - A DNS alias for the Administration Server turns a server move from an agent migration into a DNS change.
+
+## 14. Cleanup and Reset
+
+1. Stop the syslog receiver on DC01 (Ctrl+C); the script removes its temporary firewall rule, otherwise run `Remove-NetFirewallRule -DisplayName 'Lab syslog receiver*'`.
+2. In KSC disable SIEM export, delete the lab event selection, report template and notification, and restore the event repository limits if you changed them for a reason other than the lab.
+3. Delete lab backups you no longer need from `D:\KSCBackup` and `\\DC01\KSCBackup$`, then remove the share on DC01 (`Remove-SmbShare -Name 'KSCBackup$' -Force`). Keep at least one backup if KSC01 continues to be used.
+4. Shut down and delete the isolated restore VM; never connect it to the lab network while KSC01 runs.
+5. Remove the scheduled task for `Test-KscServerHealth.ps1` if you created one (`Unregister-ScheduledTask`).

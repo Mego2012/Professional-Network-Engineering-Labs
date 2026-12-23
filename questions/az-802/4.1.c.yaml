@@ -1,0 +1,328 @@
+certification: az-802
+topic: "4.1.c"
+questions:
+  - id: az-802-4.1.c-q0001
+    difficulty: easy
+    type: single
+    question: "What does a DNS forwarder do?"
+    choices:
+      - {id: A, text: "Delegates a child zone to a different set of name servers", explanation: "Incorrect. Delegation uses NS records in the parent zone."}
+      - {id: B, text: "Redirects clients to another DNS server by DHCP option 006", explanation: "Incorrect. DHCP options configure clients; forwarders are a server setting."}
+      - {id: C, text: "Copies the zone to another DNS server through AXFR", explanation: "Incorrect. That is a zone transfer to a secondary server."}
+      - {id: D, text: "Passes unresolved queries to another DNS server", explanation: "Correct. The forwarder resolves the name recursively and returns the answer."}
+    answer: [D]
+    explanation: "Forwarders are typically used so that internal DNS servers resolve internet names through a small set of controlled servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0002
+    difficulty: easy
+    type: single
+    question: "What is the difference between a forwarder and a conditional forwarder?"
+    choices:
+      - {id: A, text: "A conditional forwarder applies only to queries for one DNS domain", explanation: "Correct. Forwarders apply to all names the server cannot resolve locally."}
+      - {id: B, text: "A conditional forwarder copies the remote zone every 15 minutes", explanation: "Incorrect. Forwarders never copy zone data."}
+      - {id: C, text: "A forwarder works only for reverse lookup zones", explanation: "Incorrect. Forwarders apply to any query, forward or reverse."}
+      - {id: D, text: "A conditional forwarder is used only when the forwarder is offline", explanation: "Incorrect. They are not fallback settings for each other."}
+    answer: [A]
+    explanation: "Conditional forwarders send queries for a specific domain (for example partner.example.org) to the listed servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0003
+    difficulty: easy
+    type: single
+    question: "Two forests, corp.example.com and partner.example.org, must resolve each other's names before a forest trust is created. Which configuration is most common?"
+    choices:
+      - {id: A, text: "A GlobalNames zone replicated to both forests", explanation: "Incorrect. GlobalNames handles single-label names inside one forest."}
+      - {id: B, text: "Conditional forwarders to the other forest on each side", explanation: "Correct. Each forest sends queries for the partner domain to the partner's DNS servers."}
+      - {id: C, text: "Root hints that point to the partner's DCs", explanation: "Incorrect. Root hints point to internet root servers."}
+      - {id: D, text: "A forwarder to the ISP DNS server on every DC", explanation: "Incorrect. The ISP cannot resolve private AD zones."}
+    answer: [B]
+    explanation: "Conditional forwarders (or stub zones/secondary zones) are prerequisites for name resolution between forests."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0004
+    difficulty: easy
+    type: single
+    question: "What is the default timeout of a DNS server forwarder on Windows Server before the next forwarder is tried?"
+    choices:
+      - {id: A, text: "1 second", explanation: "Incorrect. This is not the default."}
+      - {id: B, text: "15 seconds", explanation: "Incorrect. This is not the default."}
+      - {id: C, text: "3 seconds", explanation: "Correct. Set-DnsServerForwarder -Timeout defaults to 3 seconds."}
+      - {id: D, text: "30 seconds", explanation: "Incorrect. This is not the default."}
+    answer: [C]
+    explanation: "Forwarders are tried in order; each attempt waits for the timeout before the next server is used."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/set-dnsserverforwarder", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0005
+    difficulty: easy
+    type: single
+    question: "Where are server-level forwarders configured in the DNS Manager console?"
+    choices:
+      - {id: A, text: "Zone properties > Zone Transfers tab", explanation: "Incorrect. That tab controls which servers may copy a zone."}
+      - {id: B, text: "Conditional Forwarders node > New Conditional Forwarder", explanation: "Incorrect. That creates domain-specific forwarders, not the server forwarders."}
+      - {id: C, text: "Server properties > Forwarders tab", explanation: "Correct. Forwarders are a per-server setting."}
+      - {id: D, text: "Zone properties > Name Servers tab", explanation: "Incorrect. That tab lists the zone's NS records."}
+    answer: [C]
+    explanation: "Server forwarders are configured on each DNS server; they are not replicated through AD DS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0006
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about storing conditional forwarders in AD DS are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "They require the domain functional level Windows Server 2025", explanation: "Incorrect. AD storage of conditional forwarders has been available for many releases."}
+      - {id: B, text: "AD-stored conditional forwarders refresh their master servers automatically", explanation: "Incorrect. Unlike stub zones, conditional forwarders keep the IPs you enter."}
+      - {id: C, text: "Only DNS servers running on domain controllers can store them this way", explanation: "Correct. AD-integrated storage requires DCs."}
+      - {id: D, text: "They can replicate to all DNS servers on DCs in the domain or forest", explanation: "Correct. AD storage uses the Domain or Forest scope."}
+      - {id: E, text: "Server-level forwarders replicate the same way by default", explanation: "Incorrect. Server forwarders are local settings and do not replicate."}
+    answer: [C, D]
+    explanation: "Add-DnsServerConditionalForwarderZone -ReplicationScope Forest stores the forwarder in ForestDnsZones."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverconditionalforwarderzone", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0007
+    difficulty: medium
+    type: config-task
+    question: "On DC01, create a conditional forwarder for partner.example.org that sends queries to 192.168.50.10 and 192.168.50.11, store it in AD DS for all DNS servers in the forest, and verify it. Write the PowerShell commands."
+    model_answer: |-
+      Add-DnsServerConditionalForwarderZone -Name "partner.example.org" `
+          -MasterServers 192.168.50.10,192.168.50.11 -ReplicationScope "Forest"
+      Get-DnsServerZone -Name "partner.example.org" | Format-List ZoneName,ZoneType,IsDsIntegrated,ReplicationScope,MasterServers
+      Resolve-DnsName -Name dc01.partner.example.org -Server DC01
+    explanation: "ZoneType Forwarder with ReplicationScope Forest shows the conditional forwarder is stored in ForestDnsZones."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverconditionalforwarderzone", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0008
+    difficulty: medium
+    type: single
+    question: "A DNS server should resolve internet names only through its forwarders and never contact root servers itself. Which setting achieves this?"
+    choices:
+      - {id: A, text: "Disable recursion on the DNS server", explanation: "Incorrect. Disabling recursion disables forwarders as well."}
+      - {id: B, text: "Set-DnsServerForwarder -UseRootHint $false", explanation: "Correct. Disabling root hints stops fallback to iterative queries when forwarders fail."}
+      - {id: C, text: "Set the forwarder timeout to 0 seconds", explanation: "Incorrect. A timeout does not control root-hint use."}
+      - {id: D, text: "Delete the root hints file and restart the service", explanation: "Incorrect. Unsupported; the setting is the correct way."}
+    answer: [B]
+    explanation: "In the console, clear 'Use root hints if no forwarders are available' on the Forwarders tab."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/set-dnsserverforwarder", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0009
+    difficulty: medium
+    type: single
+    question: "You disable recursion on an internal DNS server that has forwarders configured. What is the effect?"
+    choices:
+      - {id: A, text: "Forwarders stop being used; only local zones are answered", explanation: "Correct. Forwarders are a form of recursion."}
+      - {id: B, text: "Only conditional forwarders keep working", explanation: "Incorrect. Conditional forwarders also require recursion."}
+      - {id: C, text: "Clients use root hints directly instead", explanation: "Incorrect. Clients never use root hints themselves."}
+      - {id: D, text: "The server forwards every query, including those for its own zones", explanation: "Incorrect. Authoritative zones are always answered locally."}
+    answer: [A]
+    explanation: "Disable recursion only on authoritative-only servers, for example public-facing DNS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0010
+    difficulty: medium
+    type: single
+    question: "When should you prefer a stub zone over a conditional forwarder for a partner domain?"
+    choices:
+      - {id: A, text: "When you need to edit records of the partner zone locally", explanation: "Incorrect. Both are read-only references to the partner."}
+      - {id: B, text: "When the partner domain is resolved only over the internet", explanation: "Incorrect. Neither choice is about internet resolution."}
+      - {id: C, text: "When you cannot allow any zone transfer from the partner", explanation: "Incorrect. A stub zone needs to transfer SOA/NS/glue records."}
+      - {id: D, text: "When the partner's name server list changes often", explanation: "Correct. A stub zone refreshes its NS and glue records from the masters."}
+    answer: [D]
+    explanation: "Conditional forwarders are static IP lists; stub zones learn changes automatically but need the partner to allow transfers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/zone-types", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. Queries for www.example.net fail on DNS01. What is the most likely cause?
+      ```
+      PS C:\> Get-DnsServerForwarder
+      UseRootHint        : False
+      Timeout(s)         : 3
+      EnableReordering   : True
+      IPAddress          : {10.0.0.250}
+
+      PS C:\> Test-NetConnection 10.0.0.250 -Port 53
+      TcpTestSucceeded : False
+      ```
+    choices:
+      - {id: A, text: "Recursion is disabled on the forwarder 10.0.0.250 only", explanation: "Incorrect. The test shows the forwarder is not reachable at all."}
+      - {id: B, text: "The only forwarder is unreachable and root hints are disabled", explanation: "Correct. With UseRootHint False, DNS01 has no other way to resolve internet names."}
+      - {id: C, text: "The 3-second forwarder timeout is too long for internet queries", explanation: "Incorrect. 3 seconds is the default and is not the cause."}
+      - {id: D, text: "EnableReordering must be False for forwarders to work", explanation: "Incorrect. Reordering only changes which forwarder is tried first."}
+    answer: [B]
+    explanation: "Add a second forwarder or re-enable root hints; also check firewall rules for UDP/TCP 53."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/set-dnsserverforwarder", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0012
+    difficulty: medium
+    type: single
+    question: "Which PowerShell cmdlet adds 198.51.100.53 to the existing list of forwarders on a DNS server without replacing the current entries?"
+    choices:
+      - {id: A, text: "Add-DnsServerForwarder -IPAddress 198.51.100.53", explanation: "Correct. Add-DnsServerForwarder appends to the list."}
+      - {id: B, text: "Set-DnsServerRecursion -Forwarders 198.51.100.53", explanation: "Incorrect. This parameter does not exist."}
+      - {id: C, text: "Add-DnsServerConditionalForwarderZone -MasterServers 198.51.100.53", explanation: "Incorrect. This needs a domain name and creates a conditional forwarder."}
+      - {id: D, text: "Set-DnsServerForwarder -IPAddress 198.51.100.53", explanation: "Incorrect. Set replaces the whole forwarder list."}
+    answer: [A]
+    explanation: "Set-DnsServerForwarder replaces; Add-/Remove-DnsServerForwarder modify the list."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/set-dnsserverforwarder", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0013
+    difficulty: medium
+    type: single
+    question: "What happens if a conditional forwarder and a server-level forwarder both could apply to a query for app.partner.example.org?"
+    choices:
+      - {id: A, text: "The server-level forwarder is always used first", explanation: "Incorrect. General forwarders are used only when no conditional forwarder matches."}
+      - {id: B, text: "The query is sent to the root servers", explanation: "Incorrect. Root hints are a last resort."}
+      - {id: C, text: "The conditional forwarder for partner.example.org is used", explanation: "Correct. Domain-specific forwarding takes precedence over general forwarding."}
+      - {id: D, text: "Both are queried at the same time and the first answer wins", explanation: "Incorrect. Windows DNS does not query both in parallel."}
+    answer: [C]
+    explanation: "Order: local zones, cache, conditional forwarders, forwarders, then root hints (if allowed)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0014
+    difficulty: hard
+    type: single
+    question: "A conditional forwarder for partner.example.org works on DC01 but not on DC02, which is a DC in another domain of the same forest. The forwarder was stored with ReplicationScope Domain. What is the fix?"
+    choices:
+      - {id: A, text: "Restart the Netlogon service on DC02", explanation: "Incorrect. Netlogon does not load DNS zones."}
+      - {id: B, text: "Enable zone transfers on DC01", explanation: "Incorrect. Conditional forwarders are not transferred by AXFR."}
+      - {id: C, text: "Add the forwarder to the server-level forwarder list on DC01", explanation: "Incorrect. That affects only DC01 and all names."}
+      - {id: D, text: "Recreate or change it with ReplicationScope Forest", explanation: "Correct. Domain scope replicates only to DNS servers on DCs of DC01's domain."}
+    answer: [D]
+    explanation: "Set-DnsServerConditionalForwarderZone -Name partner.example.org -ReplicationScope Forest moves it to ForestDnsZones."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverconditionalforwarderzone", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0015
+    difficulty: hard
+    type: single
+    question: "Which statement about the 'EnableReordering' forwarder setting is correct?"
+    choices:
+      - {id: A, text: "The fastest-responding forwarder is tried first", explanation: "Correct. Reordering adapts the order to forwarder response times."}
+      - {id: B, text: "It sorts forwarders by IP address in ascending order", explanation: "Incorrect. No address-based sorting occurs."}
+      - {id: C, text: "It forces all forwarded queries over TCP instead of UDP", explanation: "Incorrect. Transport is unaffected."}
+      - {id: D, text: "It randomizes the forwarders for every single query", explanation: "Incorrect. Reordering is based on responsiveness, not random choice."}
+    answer: [A]
+    explanation: "With EnableReordering $false the server always uses the configured order."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/set-dnsserverforwarder", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0016
+    difficulty: hard
+    type: multiple
+    question: "Internal clients must resolve internet names, but you want all outbound DNS to leave the network only through two DNS servers in the perimeter network (10.99.0.10 and 10.99.0.11). Which two configurations achieve this? (Choose two.)"
+    choices:
+      - {id: A, text: "Enable root hints only on the internal servers", explanation: "Incorrect. Root hints make internal servers contact the internet directly."}
+      - {id: B, text: "Delete the internal AD-integrated zones", explanation: "Incorrect. Internal zones are still required by AD DS."}
+      - {id: C, text: "Block outbound UDP/TCP 53 to the internet except from the two perimeter servers", explanation: "Correct. The firewall enforces the design."}
+      - {id: D, text: "Configure 10.99.0.10 and 10.99.0.11 as DNS servers on the clients only", explanation: "Incorrect. Clients would lose resolution of internal AD zones."}
+      - {id: E, text: "Configure 10.99.0.10 and 10.99.0.11 as forwarders on the internal DNS servers", explanation: "Correct. Internal servers send all unknown queries to the perimeter servers."}
+    answer: [C, E]
+    explanation: "A forwarding chain keeps internal zones on internal servers while centralizing internet resolution."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/set-dnsserverforwarder", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exhibit. Why does the second command fail?
+      ```
+      PS C:\> Add-DnsServerConditionalForwarderZone -Name "partner.example.org" -MasterServers 192.168.50.10
+      PS C:\> Add-DnsServerConditionalForwarderZone -Name "partner.example.org" -MasterServers 192.168.50.11 -ReplicationScope Forest
+      Add-DnsServerConditionalForwarderZone : The zone partner.example.org already exists on server DC01.
+      ```
+    choices:
+      - {id: A, text: "A conditional forwarder can contain only one master server", explanation: "Incorrect. Several master servers are allowed."}
+      - {id: B, text: "Conditional forwarders cannot be stored in AD DS", explanation: "Incorrect. They can be stored with -ReplicationScope Domain or Forest."}
+      - {id: C, text: "The Forest scope requires the zone to be signed first", explanation: "Incorrect. There is no signing requirement."}
+      - {id: D, text: "A local forwarder with the same name already exists", explanation: "Correct. The first command created a local (non-AD) forwarder zone with that name."}
+    answer: [D]
+    explanation: "Remove the local one (Remove-DnsServerZone) or update it, then create the AD-integrated forwarder; add servers with Set-DnsServerConditionalForwarderZone -MasterServers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverconditionalforwarderzone", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0018
+    difficulty: medium
+    type: single
+    question: "Which DNS server-level feature should you check when a DNS server forwards queries but also must accept recursive queries only from internal clients?"
+    choices:
+      - {id: A, text: "Zone transfer settings of every zone", explanation: "Incorrect. Zone transfers do not control recursion."}
+      - {id: B, text: "The SOA expire interval", explanation: "Incorrect. The expire timer is for secondary zones."}
+      - {id: C, text: "Recursion scopes in DNS policies", explanation: "Correct. Recursion scopes and policies control which clients get recursion."}
+      - {id: D, text: "The GlobalNames zone", explanation: "Incorrect. GlobalNames handles single-label names only."}
+    answer: [C]
+    explanation: "From Windows Server 2016, recursion can be limited per client subnet with Add-DnsServerRecursionScope and a recursion policy."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0019
+    difficulty: easy
+    type: single
+    question: "Which Windows DNS feature is used when no forwarders are configured and the server must resolve an internet name itself?"
+    choices:
+      - {id: A, text: "Stub zones", explanation: "Incorrect. Stub zones cover specific zones only."}
+      - {id: B, text: "Root hints", explanation: "Correct. Root hints list the internet root servers used for iterative resolution."}
+      - {id: C, text: "Zone delegation", explanation: "Incorrect. Delegation is configured inside a parent zone."}
+      - {id: D, text: "GlobalNames zone", explanation: "Incorrect. GlobalNames resolves single-label names."}
+    answer: [B]
+    explanation: "Root hints are stored in the cache.dns file (or in AD on DCs) and are used for iterative queries."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0020
+    difficulty: medium
+    type: single
+    question: "Which tool lets you test whether a DNS server can reach the configured forwarders from the server itself?"
+    choices:
+      - {id: A, text: "Test-DnsServer -IPAddress <forwarder> -ZoneName corp.example.com", explanation: "Correct. Test-DnsServer checks whether a DNS server responds."}
+      - {id: B, text: "Clear-DnsServerCache -Forwarders", explanation: "Incorrect. This parameter does not exist."}
+      - {id: C, text: "Set-DnsServerForwarder -Test -IPAddress <forwarder> -Verbose", explanation: "Incorrect. There is no -Test parameter."}
+      - {id: D, text: "Get-DnsServerStatistics -Forwarders", explanation: "Incorrect. This cmdlet has no -Forwarders parameter."}
+    answer: [A]
+    explanation: "The DNS Manager Forwarders tab also validates each forwarder when you add it; Resolve-DnsName -Server tests individual queries."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0021
+    difficulty: medium
+    type: single
+    question: "A partner domain partner.example.org changed the IP addresses of its DNS servers. Which object must you update manually on your DNS servers?"
+    choices:
+      - {id: A, text: "A stub zone for partner.example.org", explanation: "Incorrect. Stub zones learn new name servers through their refresh."}
+      - {id: B, text: "The root hints file (cache.dns) on each server", explanation: "Incorrect. Root hints point to internet root servers."}
+      - {id: C, text: "The SOA of corp.example.com", explanation: "Incorrect. Your own SOA is not related to the partner."}
+      - {id: D, text: "The conditional forwarder for partner.example.org", explanation: "Correct. Conditional forwarders keep the static IP list you configured."}
+    answer: [D]
+    explanation: "This is the main operational difference between conditional forwarders and stub zones."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.c-q0022
+    difficulty: hard
+    type: single
+    question: "Which situation causes DNS queries to a conditional forwarder to time out even though the target servers are online?"
+    choices:
+      - {id: A, text: "Recursion is enabled on the local server", explanation: "Incorrect. Recursion must be enabled for forwarding to work."}
+      - {id: B, text: "A firewall drops large (EDNS) UDP or TCP 53 replies", explanation: "Correct. Large responses (for example DNSSEC/EDNS) need EDNS or TCP fallback."}
+      - {id: C, text: "The conditional forwarder is stored in AD DS", explanation: "Incorrect. Storage location does not affect query transport."}
+      - {id: D, text: "The zone corp.example.com is AD-integrated", explanation: "Incorrect. The local zone type does not affect forwarding."}
+    answer: [B]
+    explanation: "Check EDNS and TCP 53 in firewalls; Resolve-DnsName -TcpOnly helps test TCP fallback."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dns-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original

@@ -1,0 +1,314 @@
+certification: az-802
+topic: "4.1.f"
+questions:
+  - id: az-802-4.1.f-q0001
+    difficulty: easy
+    type: single
+    question: "Which security services does DNSSEC provide for DNS responses?"
+    choices:
+      - {id: A, text: "Origin authentication and data integrity", explanation: "Correct. Signatures prove the data came from the zone owner and was not altered."}
+      - {id: B, text: "Encryption of queries and responses between client and server", explanation: "Incorrect. DNSSEC does not encrypt DNS traffic."}
+      - {id: C, text: "Authorization of clients that send dynamic updates", explanation: "Incorrect. Secure dynamic updates are an AD DS feature, not DNSSEC."}
+      - {id: D, text: "Protection against DDoS by rate-limiting queries", explanation: "Incorrect. Response rate limiting is a separate feature."}
+    answer: [A]
+    explanation: "DNSSEC signs record sets; for confidentiality, use DNS over HTTPS or IPsec."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0002
+    difficulty: easy
+    type: single
+    question: "Which DNSSEC record holds the digital signature of a DNS record set?"
+    choices:
+      - {id: A, text: "DNSKEY", explanation: "Incorrect. DNSKEY holds a public key used to verify signatures."}
+      - {id: B, text: "NSEC3PARAM", explanation: "Incorrect. NSEC3PARAM holds parameters used to build NSEC3 records."}
+      - {id: C, text: "DS", explanation: "Incorrect. DS is a hash of a child KSK, stored in the parent zone."}
+      - {id: D, text: "RRSIG", explanation: "Correct. Each signed RRset has an RRSIG record."}
+    answer: [D]
+    explanation: "Validators verify RRSIG with the DNSKEY, and the DNSKEY with the DS in the parent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0003
+    difficulty: easy
+    type: single
+    question: "Which record does a parent zone hold to build a chain of trust to a signed child zone?"
+    choices:
+      - {id: A, text: "NSEC", explanation: "Incorrect. NSEC proves that a name does not exist."}
+      - {id: B, text: "SOA", explanation: "Incorrect. SOA describes the zone, not the trust chain."}
+      - {id: C, text: "DS", explanation: "Correct. The Delegation Signer record is a hash of the child's KSK."}
+      - {id: D, text: "RRSIG", explanation: "Incorrect. RRSIG signs record sets inside a zone."}
+    answer: [C]
+    explanation: "Without a DS record in the parent, validators need a trust anchor for the child zone."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0004
+    difficulty: easy
+    type: single
+    question: "Which key type in Windows DNSSEC signs the DNSKEY record set of the zone?"
+    choices:
+      - {id: A, text: "Trust anchor key (TAK)", explanation: "Incorrect. There is no key named this way."}
+      - {id: B, text: "Key signing key (KSK)", explanation: "Correct. The KSK signs only the DNSKEY RRset."}
+      - {id: C, text: "Zone signing key (ZSK)", explanation: "Incorrect. The ZSK signs all other record sets."}
+      - {id: D, text: "Kerberos key (krbtgt)", explanation: "Incorrect. krbtgt is an AD account used for Kerberos."}
+    answer: [B]
+    explanation: "Separation lets the ZSK roll often while the KSK, referenced by the parent DS, rolls rarely."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0005
+    difficulty: easy
+    type: single
+    question: "Why is NSEC3 recommended over NSEC when signing a zone on Windows Server?"
+    choices:
+      - {id: A, text: "It removes the need for a key master", explanation: "Incorrect. A key master is still required."}
+      - {id: B, text: "It encrypts the zone file on disk", explanation: "Incorrect. NSEC3 does not encrypt anything."}
+      - {id: C, text: "It prevents zone walking", explanation: "Correct. Hashed owner names stop attackers from listing all names."}
+      - {id: D, text: "It allows unsigned dynamic updates to replicate faster", explanation: "Incorrect. Replication speed is unaffected."}
+    answer: [C]
+    explanation: "Both prove non-existence; NSEC3 uses hashed names, and the signing wizard recommends it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0006
+    difficulty: easy
+    type: single
+    question: "Which DNS server is responsible for generating and managing the signing keys of a DNSSEC zone?"
+    choices:
+      - {id: A, text: "Any DNS server that receives the query", explanation: "Incorrect. Only the Key Master generates and rolls keys."}
+      - {id: B, text: "The PDC emulator", explanation: "Incorrect. FSMO roles do not manage DNSSEC keys."}
+      - {id: C, text: "The schema master", explanation: "Incorrect. This FSMO role manages schema changes."}
+      - {id: D, text: "The Key Master", explanation: "Correct. One authoritative server per zone is the Key Master."}
+    answer: [D]
+    explanation: "The Key Master can be changed with Reset-DnsServerZoneKeyMasterRole if it fails."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0007
+    difficulty: medium
+    type: single
+    question: "What are the default automatic rollover frequencies for the KSK and ZSK when you sign a zone in Windows DNS?"
+    choices:
+      - {id: A, text: "KSK 755 days, ZSK 90 days", explanation: "Correct. These are the defaults in the signing wizard."}
+      - {id: B, text: "KSK 365 days, ZSK 30 days", explanation: "Incorrect. These are not the defaults."}
+      - {id: C, text: "Both 180 days", explanation: "Incorrect. These are not the defaults."}
+      - {id: D, text: "KSK 90 days, ZSK 755 days", explanation: "Incorrect. The values are swapped."}
+    answer: [A]
+    explanation: "The ZSK rolls more often because it signs every record set; the KSK rollover also requires updating the parent DS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0008
+    difficulty: medium
+    type: single
+    question: "A non-authoritative DNS server must validate responses for the signed zone corp.example.com. What does it need?"
+    choices:
+      - {id: A, text: "The private KSK of the zone", explanation: "Incorrect. Private keys must stay on the Key Master."}
+      - {id: B, text: "A trust anchor for the zone or a parent zone", explanation: "Correct. Validation starts from a trusted DNSKEY or DS."}
+      - {id: C, text: "A conditional forwarder to the root servers", explanation: "Incorrect. Forwarding does not provide trust."}
+      - {id: D, text: "A secondary copy of the signed zone", explanation: "Incorrect. Validation does not require hosting the zone."}
+    answer: [B]
+    explanation: "On DCs, trust anchors can be distributed through AD DS (forest partition); standalone servers store them in TrustAnchors.dns."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0009
+    difficulty: medium
+    type: single
+    question: "How do Windows DNS clients enforce DNSSEC validation, given that they do not validate signatures themselves?"
+    choices:
+      - {id: A, text: "By using netsh to set dnssec=strict", explanation: "Incorrect. No such netsh setting exists."}
+      - {id: B, text: "By enabling DNSSEC on every network adapter", explanation: "Incorrect. There is no per-adapter DNSSEC setting."}
+      - {id: C, text: "With an NRPT rule that requires validated answers", explanation: "Correct. The Name Resolution Policy Table makes the client require DNSSEC validation by its DNS server."}
+      - {id: D, text: "By importing the zone's DNSKEY into the client certificate store", explanation: "Incorrect. Clients do not use certificate stores for DNSSEC."}
+    answer: [C]
+    explanation: "Clients are non-validating, security-aware stub resolvers; they trust the AD bit of their DNS server over a secure channel such as IPsec."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the command do?
+      ```
+      PS C:\> Invoke-DnsServerZoneSign -ZoneName "corp.example.com" -SignWithDefault -Force
+      ```
+    choices:
+      - {id: A, text: "Signs the zone with default KSK, ZSK and NSEC3 settings", explanation: "Correct. -SignWithDefault uses the default signing parameters."}
+      - {id: B, text: "Validates the zone signatures without changing the zone", explanation: "Incorrect. Use Resolve-DnsName -DnssecOk to test answers."}
+      - {id: C, text: "Distributes the trust anchors to all forest DCs", explanation: "Incorrect. Trust anchor distribution is a separate setting."}
+      - {id: D, text: "Unsigns the zone and removes all DNSSEC records", explanation: "Incorrect. Invoke-DnsServerZoneUnsign does that."}
+    answer: [A]
+    explanation: "The server running the command becomes Key Master; check the result with Get-DnsServerDnsSecZoneSetting."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/invoke-dnsserverzonesign", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two records are added to a zone when it is signed with NSEC3? (Choose two.)"
+    choices:
+      - {id: A, text: "NSEC3PARAM", explanation: "Correct. The parameters record tells servers how NSEC3 hashes are built."}
+      - {id: B, text: "NSEC3", explanation: "Correct. NSEC3 records prove non-existence using hashed names."}
+      - {id: C, text: "TLSA", explanation: "Incorrect. TLSA records relate to DANE, not zone signing."}
+      - {id: D, text: "NSEC", explanation: "Incorrect. A zone uses NSEC or NSEC3, not both."}
+      - {id: E, text: "CAA", explanation: "Incorrect. CAA records control certificate authorities."}
+    answer: [A, B]
+    explanation: "A signed zone also contains DNSKEY and RRSIG records."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0012
+    difficulty: medium
+    type: config-task
+    question: "On DC01, sign corp.example.com with the default settings, then configure the zone so that its trust anchors are distributed to all DNS servers on DCs in the forest. Write the PowerShell commands."
+    model_answer: |-
+      Invoke-DnsServerZoneSign -ZoneName "corp.example.com" -SignWithDefault -Force
+      Set-DnsServerDnsSecZoneSetting -ZoneName "corp.example.com" -DistributeTrustAnchor DnsKey
+      Get-DnsServerTrustAnchor -Name "corp.example.com"
+    explanation: "Trust anchor distribution is not enabled by default; -DistributeTrustAnchor DnsKey stores the DNSKEY trust anchors in AD DS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0013
+    difficulty: medium
+    type: single
+    question: "Which PowerShell command lets you check whether a DNS answer carries DNSSEC records?"
+    choices:
+      - {id: A, text: "nslookup -dnssec www.corp.example.com", explanation: "Incorrect. nslookup has no -dnssec option."}
+      - {id: B, text: "Test-DnsServer -DnsSec www.corp.example.com", explanation: "Incorrect. Test-DnsServer has no -DnsSec parameter."}
+      - {id: C, text: "Get-DnsClientCache -Signed", explanation: "Incorrect. There is no -Signed parameter."}
+      - {id: D, text: "Resolve-DnsName www.corp.example.com -DnssecOk", explanation: "Correct. The DO bit asks the server to return RRSIG records."}
+    answer: [D]
+    explanation: "The output shows RRSIG records when the zone is signed and the DO bit is set."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0014
+    difficulty: medium
+    type: single
+    question: "In an AD-integrated signed zone, how do other authoritative DNS servers on DCs get the signed records?"
+    choices:
+      - {id: A, text: "The Key Master transfers the signed zone by AXFR", explanation: "Incorrect. AD-integrated zones replicate through AD DS, not AXFR."}
+      - {id: B, text: "Keys replicate via AD; each server signs its copy", explanation: "Correct. The zone's keys are replicated; each primary signs in memory."}
+      - {id: C, text: "The signed zone file is copied over SYSVOL", explanation: "Incorrect. SYSVOL is not used for DNS zones."}
+      - {id: D, text: "Only the Key Master answers queries for the zone", explanation: "Incorrect. All authoritative servers answer."}
+    answer: [B]
+    explanation: "For AD-integrated zones the signed copy stays in memory to avoid growing NTDS.dit."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0015
+    difficulty: hard
+    type: single
+    question: "The Key Master of a signed AD-integrated zone failed permanently. What should you do?"
+    choices:
+      - {id: A, text: "Move the Key Master role to another server", explanation: "Correct. Reset-DnsServerZoneKeyMasterRole moves the role."}
+      - {id: B, text: "Unsign and resign the zone on every DC", explanation: "Incorrect. This is disruptive and unnecessary."}
+      - {id: C, text: "Delete the DS record in the parent zone", explanation: "Incorrect. This would break the chain of trust."}
+      - {id: D, text: "Seize the PDC emulator role", explanation: "Incorrect. FSMO roles are unrelated to DNSSEC key management."}
+    answer: [A]
+    explanation: "Without a Key Master, key rollovers cannot happen; move the role before signatures and keys expire."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0016
+    difficulty: hard
+    type: single
+    question: "After a KSK rollover of corp.example.com, external validators report the zone as bogus. Which step was most likely missed?"
+    choices:
+      - {id: A, text: "Enabling NSEC instead of NSEC3", explanation: "Incorrect. The denial-of-existence method is not the cause."}
+      - {id: B, text: "Restarting the Netlogon service", explanation: "Incorrect. Netlogon is unrelated to DNSSEC."}
+      - {id: C, text: "Updating the DS record in the parent zone", explanation: "Correct. The parent DS must match the new KSK."}
+      - {id: D, text: "Flushing the cache on all clients", explanation: "Incorrect. Client caches do not cause bogus results."}
+    answer: [C]
+    explanation: "KSK rollovers that involve a parent need DS updates; the Key Master waits for the new DS (secure delegation polling) before completing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about DNSSEC on Windows Server are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "DNSSEC encrypts zone transfers between servers", explanation: "Incorrect. DNSSEC does not encrypt."}
+      - {id: B, text: "Trust anchors on DCs are stored in AD DS and can replicate forest-wide", explanation: "Correct. This avoids manual distribution to each validator."}
+      - {id: C, text: "Clients validate RRSIG signatures with their own CPU", explanation: "Incorrect. Windows clients are non-validating stub resolvers."}
+      - {id: D, text: "A zone can be signed while it accepts dynamic updates", explanation: "Correct. Windows Server 2012 and later support online signing of dynamic zones."}
+      - {id: E, text: "Signing requires converting the zone to a file-based zone", explanation: "Incorrect. AD-integrated zones can be signed."}
+    answer: [B, D]
+    explanation: "Online signing re-signs dynamically updated records automatically."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0018
+    difficulty: hard
+    type: single
+    question: "A validating DNS server receives an answer whose RRSIG has expired. How does it respond to the client?"
+    choices:
+      - {id: A, text: "It returns the data with the AD bit set", explanation: "Incorrect. AD is set only for successfully validated data."}
+      - {id: B, text: "It treats the data as bogus and returns SERVFAIL", explanation: "Correct. Validation failure results in a server failure response."}
+      - {id: C, text: "It returns NXDOMAIN", explanation: "Incorrect. NXDOMAIN means the name does not exist."}
+      - {id: D, text: "It silently ignores the signature and answers normally", explanation: "Incorrect. Validating servers do not ignore failures."}
+    answer: [B]
+    explanation: "Expired signatures often come from a stalled Key Master or clock problems."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0019
+    difficulty: medium
+    type: single
+    question: "Which Windows DNS setting stores the trust anchors of a standalone (non-DC) DNS server?"
+    choices:
+      - {id: A, text: "The netlogon.dns file", explanation: "Incorrect. This file lists DC locator records."}
+      - {id: B, text: "The cache.dns file", explanation: "Incorrect. This file holds root hints."}
+      - {id: C, text: "The ForestDnsZones partition", explanation: "Incorrect. That is used by DNS servers on DCs."}
+      - {id: D, text: "The TrustAnchors.dns file", explanation: "Correct. Standalone servers keep trust anchors in a file."}
+    answer: [D]
+    explanation: "On DCs, trust anchors are stored in the forest directory partition and can replicate to all DCs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0020
+    difficulty: medium
+    type: single
+    question: "Which client-side Group Policy area configures the NRPT rule that requires DNSSEC for corp.example.com?"
+    choices:
+      - {id: A, text: "Name Resolution Policy in Windows Settings", explanation: "Correct. Computer Configuration > Policies > Windows Settings > Name Resolution Policy."}
+      - {id: B, text: "Windows Defender Firewall with Advanced Security", explanation: "Incorrect. Firewall policy does not configure DNSSEC requirements."}
+      - {id: C, text: "DNS Client under Administrative Templates > Network", explanation: "Incorrect. These settings do not create NRPT rules."}
+      - {id: D, text: "Security Options in Local Policies", explanation: "Incorrect. There is no DNSSEC option there."}
+    answer: [A]
+    explanation: "Get-DnsClientNrptPolicy on the client shows the effective NRPT rules."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0021
+    difficulty: easy
+    type: single
+    question: "Which statement about DNSSEC and confidentiality is correct?"
+    choices:
+      - {id: A, text: "DNSSEC encrypts all queries with the zone's KSK", explanation: "Incorrect. Keys are used for signatures only."}
+      - {id: B, text: "DNSSEC responses are signed but still readable", explanation: "Correct. Anyone on the path can still read the queries and answers."}
+      - {id: C, text: "DNSSEC encrypts only queries for AD zones", explanation: "Incorrect. No queries are encrypted."}
+      - {id: D, text: "DNSSEC requires IPsec for every query", explanation: "Incorrect. IPsec is optional between clients and servers."}
+    answer: [B]
+    explanation: "Use IPsec or encrypted DNS transports when confidentiality is required."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/dnssec-overview", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original
+
+  - id: az-802-4.1.f-q0022
+    difficulty: hard
+    type: single
+    question: "Which value is the default DNSKEY record TTL when you sign a zone in Windows DNS?"
+    choices:
+      - {id: A, text: "604,800 seconds", explanation: "Incorrect. This is the maximum, not the default."}
+      - {id: B, text: "300 seconds", explanation: "Incorrect. This is not the default."}
+      - {id: C, text: "86,400 seconds", explanation: "Incorrect. This is not the default."}
+      - {id: D, text: "3,600 seconds", explanation: "Correct. Both the DNSKEY TTL and the DS record TTL default to 3,600 seconds."}
+    answer: [D]
+    explanation: "These values appear on the Signing and Polling Parameters page of the wizard."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/sign-dnssec-zone"]
+    source: original

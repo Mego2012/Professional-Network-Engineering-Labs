@@ -1,0 +1,566 @@
+certification: az-802
+topic: 6.2.i
+questions:
+- id: az-802-6.2.i-q0001
+  difficulty: easy
+  type: single
+  question: Which authentication protocol is the default and preferred one in AD DS?
+  choices:
+  - id: A
+    text: LDAP simple bind
+    explanation: Incorrect. it is a directory bind method, not the domain logon protocol.
+  - id: B
+    text: RADIUS
+    explanation: Incorrect. RADIUS is used for network access, not domain logons.
+  - id: C
+    text: Kerberos v5
+    explanation: Correct. Kerberos is used whenever possible; NTLM is a fallback.
+  - id: D
+    text: NTLMv2
+    explanation: Incorrect. NTLMv2 is used only when Kerberos cannot be used.
+  answer:
+  - C
+  explanation: Kerberos relies on the KDC service running on every domain controller.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0002
+  difficulty: easy
+  type: single
+  question: What does a client present to the KDC to request a service ticket for SQL01?
+  choices:
+  - id: A
+    text: Its TGT and the SPN of the target service
+    explanation: Correct. the TGS exchange uses the TGT and SPN.
+  - id: B
+    text: A smart card PIN and the computer account name
+    explanation: Incorrect. the PIN unlocks the card locally.
+  - id: C
+    text: Its password in clear text and the server name
+    explanation: Incorrect. passwords are never sent.
+  - id: D
+    text: Its NTLM hash and the IP address of SQL01
+    explanation: Incorrect. Kerberos does not send NTLM hashes.
+  answer:
+  - A
+  explanation: 'Example SPN: MSSQLSvc/sql01.corp.example.com:1433.'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0003
+  difficulty: easy
+  type: single
+  question: What is the default maximum clock difference Kerberos tolerates between a client and a DC?
+  choices:
+  - id: A
+    text: 15 minutes
+    explanation: Incorrect. the default tolerance is smaller.
+  - id: B
+    text: 60 minutes
+    explanation: Incorrect. the default tolerance is much smaller.
+  - id: C
+    text: 1 minute
+    explanation: Incorrect. the default tolerance is larger.
+  - id: D
+    text: 5 minutes
+    explanation: Correct. larger skew causes authentication failures.
+  answer:
+  - D
+  explanation: The value is Maximum tolerance for computer clock synchronization in Kerberos Policy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0004
+  difficulty: easy
+  type: single
+  question: When does a Windows client typically fall back to NTLM in a domain?
+  choices:
+  - id: A
+    text: When SMB signing is required
+    explanation: Incorrect. signing does not force NTLM.
+  - id: B
+    text: When it connects by IP address or no SPN matches
+    explanation: Correct. Kerberos needs a matching SPN.
+  - id: C
+    text: When the server runs Windows Server 2022 or later
+    explanation: Incorrect. newer servers support Kerberos.
+  - id: D
+    text: When the user is a member of Domain Admins
+    explanation: Incorrect. group membership does not force NTLM.
+  answer:
+  - B
+  explanation: Computers outside the domain also use NTLM.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0005
+  difficulty: easy
+  type: single
+  question: Which LAN Manager authentication level value refuses LM and NTLMv1 and sends only NTLMv2?
+  choices:
+  - id: A
+    text: '2'
+    explanation: Incorrect. 2 sends NTLM response only.
+  - id: B
+    text: '5'
+    explanation: Correct. Send NTLMv2 response only. Refuse LM & NTLM.
+  - id: C
+    text: '3'
+    explanation: Incorrect. 3 sends NTLMv2 only but still accepts LM and NTLM.
+  - id: D
+    text: '0'
+    explanation: Incorrect. 0 sends LM and NTLM responses.
+  answer:
+  - B
+  explanation: 'The policy is Network security: LAN Manager authentication level.'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0006
+  difficulty: easy
+  type: multiple
+  question: Which authentication methods are stronger than passwords and can be used with AD DS? (Choose two.)
+  choices:
+  - id: A
+    text: LM hash authentication
+    explanation: Incorrect. LM is obsolete and weak.
+  - id: B
+    text: Basic authentication over HTTP
+    explanation: Incorrect. it sends credentials in a weakly protected form.
+  - id: C
+    text: Smart cards or certificates with Kerberos PKINIT
+    explanation: Correct. certificate logon resists password theft.
+  - id: D
+    text: Windows Hello for Business
+    explanation: Correct. it uses a device-bound key and resists phishing.
+  - id: E
+    text: Reversible encryption
+    explanation: Incorrect. it weakens stored passwords.
+  answer:
+  - C
+  - D
+  explanation: Hybrid scenarios add Microsoft Entra ID with MFA and Conditional Access.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0007
+  difficulty: medium
+  type: single
+  question: Which kind of Kerberos delegation is configured on the back-end resource and does not need Domain Admin rights?
+  choices:
+  - id: A
+    text: Protocol transition without any constraints on target services
+    explanation: Incorrect. it is not a separate delegation type.
+  - id: B
+    text: Classic constrained delegation
+    explanation: Incorrect. it is set on the front-end account and needs elevated rights.
+  - id: C
+    text: Unconstrained delegation
+    explanation: Incorrect. it is set on the front-end account and is risky.
+  - id: D
+    text: Resource-based constrained delegation
+    explanation: Correct. it is set on the target with PrincipalsAllowedToDelegateToAccount.
+  answer:
+  - D
+  explanation: RBCD is the preferred modern model for Kerberos delegation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0008
+  difficulty: medium
+  type: powershell
+  question: Which command allows WEB01 to delegate to the SQL service account svc-sql01 using RBCD?
+  choices:
+  - id: A
+    text: Set-ADUser -Identity svc-sql01 -PrincipalsAllowedToDelegateToAccount (Get-ADComputer WEB01)
+    explanation: Correct. RBCD is set on the back-end account.
+  - id: B
+    text: Set-ADAccountControl -Identity WEB01 -AccountNotDelegated $true
+    explanation: Incorrect. this blocks delegation of WEB01's identity.
+  - id: C
+    text: Set-ADUser -Identity svc-sql01 -TrustedForDelegation $true
+    explanation: Incorrect. this makes the SQL account unconstrained.
+  - id: D
+    text: Set-ADComputer -Identity WEB01 -TrustedForDelegation $true
+    explanation: Incorrect. this configures unconstrained delegation.
+  answer:
+  - A
+  explanation: Verify with Get-ADUser svc-sql01 -Properties PrincipalsAllowedToDelegateToAccount.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0009
+  difficulty: medium
+  type: powershell
+  question: Which setspn command finds duplicate SPNs in the forest?
+  choices:
+  - id: A
+    text: setspn -D
+    explanation: Incorrect. -D deletes an SPN.
+  - id: B
+    text: setspn -L
+    explanation: Incorrect. -L lists SPNs of one account.
+  - id: C
+    text: setspn -X
+    explanation: Correct. -X searches for duplicate SPNs.
+  - id: D
+    text: setspn -S
+    explanation: Incorrect. -S adds an SPN after checking duplicates.
+  answer:
+  - C
+  explanation: Duplicate SPNs cause KRB_AP_ERR_MODIFIED and fallback to NTLM.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0010
+  difficulty: medium
+  type: single
+  question: Which policy setting restricts Kerberos encryption types to AES?
+  choices:
+  - id: A
+    text: 'Domain member: Require strong session key'
+    explanation: Incorrect. it affects the secure channel.
+  - id: B
+    text: 'Network security: LAN Manager authentication level'
+    explanation: Incorrect. it affects NTLM.
+  - id: C
+    text: 'Network security: Minimum session security for NTLM SSP'
+    explanation: Incorrect. it affects NTLM.
+  - id: D
+    text: Configure encryption types allowed for Kerberos
+    explanation: Correct. select AES128 and AES256 only.
+  answer:
+  - D
+  explanation: The per-account attribute is msDS-SupportedEncryptionTypes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0011
+  difficulty: medium
+  type: single
+  question: In which log do you review NTLM audit events before restricting NTLM?
+  choices:
+  - id: A
+    text: Microsoft-Windows-Kerberos/Operational
+    explanation: Incorrect. it logs Kerberos events.
+  - id: B
+    text: Directory Service
+    explanation: Incorrect. it logs directory events.
+  - id: C
+    text: Microsoft-Windows-NTLM/Operational
+    explanation: Correct. NTLM auditing writes events here.
+  - id: D
+    text: Security, event 4768
+    explanation: Incorrect. 4768 is a Kerberos TGT request.
+  answer:
+  - C
+  explanation: Enable Audit NTLM authentication in this domain on DCs and Audit Incoming NTLM Traffic on servers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0012
+  difficulty: medium
+  type: single
+  question: What is the correct order for reducing NTLM use in a domain?
+  choices:
+  - id: A
+    text: Disable Kerberos, then enable NTLMv2 only
+    explanation: Incorrect. Kerberos should stay enabled.
+  - id: B
+    text: Audit, fix, add exceptions, then deny
+    explanation: Correct. auditing shows dependencies before blocking.
+  - id: C
+    text: Deny immediately, then audit the failures
+    explanation: Incorrect. this breaks applications first.
+  - id: D
+    text: Remove all SPNs, then enforce NTLMv2
+    explanation: Incorrect. SPNs are needed for Kerberos.
+  answer:
+  - B
+  explanation: Use Add server exceptions in this domain for systems that still need NTLM.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0013
+  difficulty: medium
+  type: single
+  question: Which feature protects the Kerberos AS exchange with an encrypted channel and is required for claims and authentication policies?
+  choices:
+  - id: A
+    text: Kerberos armoring
+    explanation: Correct. FAST protects pre-authentication.
+  - id: B
+    text: SMB encryption
+    explanation: Incorrect. it encrypts file traffic.
+  - id: C
+    text: IPsec quick mode security associations
+    explanation: Incorrect. it protects IP traffic.
+  - id: D
+    text: LDAP channel binding
+    explanation: Incorrect. it binds LDAP to TLS.
+  answer:
+  - A
+  explanation: Enable KDC support for claims, compound authentication and Kerberos armoring on DCs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0014
+  difficulty: medium
+  type: multiple
+  question: Which settings help defend against NTLM relay attacks while NTLM is still in use? (Choose two.)
+  choices:
+  - id: A
+    text: Lower the LAN Manager authentication level to 1
+    explanation: Incorrect. it weakens NTLM.
+  - id: B
+    text: Require LDAP signing and channel binding
+    explanation: Correct. they block relay to LDAP.
+  - id: C
+    text: Allow unconstrained delegation
+    explanation: Incorrect. it increases risk.
+  - id: D
+    text: Require SMB signing
+    explanation: Correct. it blocks relay to SMB.
+  - id: E
+    text: Enable LM hash storage
+    explanation: Incorrect. it weakens security.
+  answer:
+  - B
+  - D
+  explanation: Extended Protection for Authentication also helps for HTTP services.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0015
+  difficulty: medium
+  type: single
+  question: Which hybrid authentication option keeps password validation on-premises through agents while allowing cloud sign-in?
+  choices:
+  - id: A
+    text: Password hash synchronization (PHS)
+    explanation: Incorrect. the cloud validates synced hashes.
+  - id: B
+    text: Pass-through authentication (PTA)
+    explanation: Correct. agents validate passwords against AD DS.
+  - id: C
+    text: Federation with AD FS only for SaaS apps
+    explanation: Incorrect. federation uses AD FS, not PTA agents.
+  - id: D
+    text: Seamless SSO alone
+    explanation: Incorrect. it is a complement, not a validation method.
+  answer:
+  - B
+  explanation: Microsoft recommends PHS at least as a backup for resilience.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: A web app on WEB01 uses Kerberos to SQL01 but falls back to NTLM. setspn -Q MSSQLSvc/sql01.corp.example.com* returns two accounts. What is the fix?
+  choices:
+  - id: A
+    text: Increase the Kerberos clock skew
+    explanation: Incorrect. time is not the problem.
+  - id: B
+    text: Add WEB01 to Protected Users
+    explanation: Incorrect. computers should not be in Protected Users.
+  - id: C
+    text: Remove the duplicate SPN
+    explanation: Correct. duplicate SPNs break Kerberos.
+  - id: D
+    text: Raise the LAN Manager level to 5
+    explanation: Incorrect. this does not fix SPN duplicates.
+  answer:
+  - C
+  explanation: Use setspn -D to delete the wrong registration, then purge tickets with klist purge.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0017
+  difficulty: hard
+  type: scenario
+  question: A security review requires AES-only Kerberos. The klist output from a workstation shows the TGT encryption type. What should be checked and changed?
+  exhibit: |-
+    PS C:\> klist
+    Cached Tickets: (1)
+    #0>  Client: alice @ CORP.EXAMPLE.COM
+         Server: krbtgt/CORP.EXAMPLE.COM @ CORP.EXAMPLE.COM
+         KerbTicket Encryption Type: RSADSI RC4-HMAC(NT)
+  choices:
+  - id: A
+    text: The DNS suffix search list on the workstation
+    explanation: Incorrect. DNS does not choose encryption types.
+  - id: B
+    text: The LAN Manager authentication level
+    explanation: Incorrect. it does not affect Kerberos.
+  - id: C
+    text: The SMB signing setting on the DC
+    explanation: Incorrect. SMB does not affect TGT encryption.
+  - id: D
+    text: Allowed encryption types and AES keys
+    explanation: Correct. RC4 shows that AES is not enforced or keys are missing.
+  answer:
+  - D
+  explanation: Reset passwords of very old accounts to generate AES keys, then restrict to AES.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0018
+  difficulty: hard
+  type: single
+  question: Which statement about NTLM in current Windows releases is correct?
+  choices:
+  - id: A
+    text: NTLMv1 is removed in Windows Server 2025
+    explanation: Correct. do not build new dependencies on NTLM.
+  - id: B
+    text: NTLMv2 is removed in Windows Server 2025
+    explanation: Incorrect. NTLMv2 still works.
+  - id: C
+    text: NTLM became the only protocol for workgroup and domain logons
+    explanation: Incorrect. Kerberos remains in domains.
+  - id: D
+    text: NTLM is the default protocol for domain logons in Windows Server 2025
+    explanation: Incorrect. Kerberos remains default.
+  answer:
+  - A
+  explanation: Plan to audit and reduce NTLM usage across the domain.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0019
+  difficulty: hard
+  type: multiple
+  question: Which conditions are required for Kerberos authentication to a service? (Choose three.)
+  choices:
+  - id: A
+    text: A domain trust of type external to the service's domain
+    explanation: Incorrect. not needed within one domain.
+  - id: B
+    text: The client must use the server's IP address
+    explanation: Incorrect. names, not IP addresses, are used by default.
+  - id: C
+    text: A unique SPN registered on the service account
+    explanation: Correct. the KDC must find exactly one account.
+  - id: D
+    text: Clock skew within the allowed tolerance
+    explanation: Correct. tickets fail with excessive skew.
+  - id: E
+    text: A common encryption type supported by client, KDC and service
+    explanation: Correct. otherwise ticket issuance fails.
+  answer:
+  - C
+  - D
+  - E
+  explanation: Name resolution to the right host is also essential.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0020
+  difficulty: hard
+  type: config-task
+  question: For SQL01, register the SPN for svc-sql01, restrict the account to AES, and configure RBCD from WEB01, then verify tickets from a client.
+  model_answer: |-
+    setspn -S MSSQLSvc/sql01.corp.example.com:1433 CORP\svc-sql01
+    setspn -L CORP\svc-sql01
+    Set-ADUser -Identity svc-sql01 -KerberosEncryptionType AES128,AES256
+    Set-ADUser -Identity svc-sql01 -PrincipalsAllowedToDelegateToAccount (Get-ADComputer WEB01)
+    # On a client:
+    klist purge
+    Test-NetConnection sql01.corp.example.com -Port 1433 | Out-Null
+    klist   # expect a ticket for MSSQLSvc/sql01.corp.example.com:1433 with AES256 encryption
+  explanation: SPN, encryption types and RBCD on the back-end account together give a working Kerberos path.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0021
+  difficulty: medium
+  type: single
+  question: Which certificate-related change affects smart card and certificate logons after recent DC updates (KB5014754)?
+  choices:
+  - id: A
+    text: DCs enforce strong certificate mapping
+    explanation: Correct. weak mappings are rejected in enforcement mode.
+  - id: B
+    text: DCs stop accepting all certificates for logon
+    explanation: Incorrect. certificate logon still works.
+  - id: C
+    text: Smart cards must contain the user's password
+    explanation: Incorrect. cards do not store passwords.
+  - id: D
+    text: Certificates must be issued by a public CA
+    explanation: Incorrect. enterprise CAs remain valid.
+  answer:
+  - A
+  explanation: Certificates with the SID extension satisfy strong mapping.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original
+- id: az-802-6.2.i-q0022
+  difficulty: easy
+  type: single
+  question: Which managed account type replaces service accounts with static passwords and has its password managed by AD?
+  choices:
+  - id: A
+    text: krbtgt account
+    explanation: Incorrect. it is the KDC service account.
+  - id: B
+    text: Built-in Guest account renamed for each service
+    explanation: Incorrect. it is disabled and not for services.
+  - id: C
+    text: Group managed service account
+    explanation: Correct. AD generates and rotates its password.
+  - id: D
+    text: DSRM account
+    explanation: Incorrect. it is used for directory recovery.
+  answer:
+  - C
+  explanation: gMSA passwords are 240 bytes and rotate automatically.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain
+  source: original

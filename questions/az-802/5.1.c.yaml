@@ -1,0 +1,318 @@
+certification: az-802
+topic: "5.1.c"
+questions:
+  - id: az-802-5.1.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which Azure File Sync object defines which Azure file share and which server folders stay in sync?"
+    choices:
+      - {id: A, text: "A registered server", explanation: "Incorrect. A registered server is the trust between a server and the service."}
+      - {id: B, text: "A sync group", explanation: "Correct. A sync group contains one cloud endpoint and one or more server endpoints."}
+      - {id: C, text: "A recovery services vault", explanation: "Incorrect. Vaults are used by Azure Backup."}
+      - {id: D, text: "A storage account", explanation: "Incorrect. The storage account hosts the file share."}
+    answer: [B]
+    explanation: "Hierarchy: Storage Sync Service > sync groups > cloud endpoint + server endpoints."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0002
+    difficulty: easy
+    type: single
+    question: "How many cloud endpoints can a single sync group contain?"
+    choices:
+      - {id: A, text: "Up to 100", explanation: "Incorrect. The limit applies to server endpoints, not cloud endpoints."}
+      - {id: B, text: "Unlimited", explanation: "Incorrect. A sync group maps to one Azure file share."}
+      - {id: C, text: "Two, for geo-redundancy", explanation: "Incorrect. Redundancy comes from the storage account settings."}
+      - {id: D, text: "One", explanation: "Correct. A sync group has exactly one cloud endpoint (one Azure file share)."}
+    answer: [D]
+    explanation: "Several servers can sync with the same share through server endpoints in that group."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0003
+    difficulty: easy
+    type: single
+    question: "Which outbound port does the Azure File Sync agent require to communicate with Azure?"
+    choices:
+      - {id: A, text: "TCP 443 (HTTPS)", explanation: "Correct. All sync traffic uses HTTPS."}
+      - {id: B, text: "UDP 1194", explanation: "Incorrect. This is a common OpenVPN port, not used by Azure File Sync."}
+      - {id: C, text: "TCP 3260 (iSCSI)", explanation: "Incorrect. iSCSI is unrelated."}
+      - {id: D, text: "TCP 445 (SMB)", explanation: "Incorrect. Sync does not need SMB to Azure."}
+    answer: [A]
+    explanation: "This makes Azure File Sync useful where TCP 445 to Azure is blocked."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-firewall-and-proxy"]
+    source: original
+
+  - id: az-802-5.1.c-q0004
+    difficulty: easy
+    type: single
+    question: "With how many Storage Sync Services can one server be registered at the same time?"
+    choices:
+      - {id: A, text: "Unlimited", explanation: "Incorrect. Only one is allowed."}
+      - {id: B, text: "Two", explanation: "Incorrect. Only one is allowed."}
+      - {id: C, text: "One", explanation: "Correct. A server or cluster registers with one Storage Sync Service at a time."}
+      - {id: D, text: "One per volume", explanation: "Incorrect. Registration is per server, not per volume."}
+    answer: [C]
+    explanation: "To move a server to another service, unregister it first (and remove its server endpoints)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0005
+    difficulty: easy
+    type: single
+    question: "What does cloud tiering do on a server endpoint?"
+    choices:
+      - {id: A, text: "Compresses all files with NTFS compression", explanation: "Incorrect. Cloud tiering does not compress files."}
+      - {id: B, text: "Keeps hot files local and replaces cold ones with pointers", explanation: "Correct. Tiered files are reparse points; content stays in Azure."}
+      - {id: C, text: "Moves files to archive tape", explanation: "Incorrect. There is no tape involved."}
+      - {id: D, text: "Deletes old files from Azure to save money", explanation: "Incorrect. Data stays in the Azure file share."}
+    answer: [B]
+    explanation: "Users still see the full namespace; tiered files are recalled on access."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy"]
+    source: original
+
+  - id: az-802-5.1.c-q0006
+    difficulty: medium
+    type: single
+    question: "Which two cloud tiering policies exist, and which one takes precedence?"
+    choices:
+      - {id: A, text: "File size and file type; size wins", explanation: "Incorrect. There are no size/type policies."}
+      - {id: B, text: "Access count and owner; owner wins", explanation: "Incorrect. These are not tiering policies."}
+      - {id: C, text: "Volume free space and date; date wins", explanation: "Incorrect. The free space policy has precedence."}
+      - {id: D, text: "Volume free space and date; free space wins", explanation: "Correct. Free space is enforced even if files are newer than the date policy."}
+    answer: [D]
+    explanation: "Date policy tiers files not accessed for N days; free space policy keeps a percentage of the volume free."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy"]
+    source: original
+
+  - id: az-802-5.1.c-q0007
+    difficulty: medium
+    type: single
+    question: "A volume of 200 GiB must always keep at least 40 GiB free. Which volume free space policy should you set?"
+    choices:
+      - {id: A, text: "80%", explanation: "Incorrect. This would keep 160 GiB free."}
+      - {id: B, text: "10%", explanation: "Incorrect. This would keep only 20 GiB free."}
+      - {id: C, text: "20%", explanation: "Correct. 40 / 200 = 20%."}
+      - {id: D, text: "40%", explanation: "Incorrect. This would keep 80 GiB free."}
+    answer: [C]
+    explanation: "Volume free space applies to the whole volume, even with several server endpoints on it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy"]
+    source: original
+
+  - id: az-802-5.1.c-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which two server endpoint locations are supported by Azure File Sync? (Choose two.)"
+    choices:
+      - {id: A, text: "A mapped network drive to another server", explanation: "Incorrect. Network drives are not supported."}
+      - {id: B, text: "A removable USB drive", explanation: "Incorrect. Removable media is not supported."}
+      - {id: C, text: "The root of a locally attached NTFS data volume", explanation: "Correct. Volume roots can be synced."}
+      - {id: D, text: "A folder on a ReFS volume", explanation: "Incorrect. Server endpoints require NTFS."}
+      - {id: E, text: "A folder on a locally attached NTFS data volume", explanation: "Correct. Locally attached NTFS volumes are required."}
+    answer: [C, E]
+    explanation: "Cloud tiering is not supported on the system volume."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0009
+    difficulty: medium
+    type: config-task
+    question: "Create a server endpoint for D:\\Shares\\Projects on registered server FS01 in sync group Projects-SG (Storage Sync Service sss-corp, resource group rg-files), with cloud tiering keeping 20% free and tiering files not accessed for 60 days. Write the Azure PowerShell commands."
+    model_answer: |-
+      $server = Get-AzStorageSyncServer -ResourceGroupName rg-files -StorageSyncServiceName sss-corp |
+          Where-Object FriendlyName -eq "FS01"
+      New-AzStorageSyncServerEndpoint -ResourceGroupName rg-files -StorageSyncServiceName sss-corp `
+          -SyncGroupName "Projects-SG" -Name "FS01-Projects" -ServerResourceId $server.ResourceId `
+          -ServerLocalPath "D:\Shares\Projects" -CloudTiering -VolumeFreeSpacePercent 20 -TierFilesOlderThanDays 60
+    explanation: "The server must already be registered (agent installed and registration completed) before a server endpoint can be created."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/az.storagesync/", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy"]
+    source: original
+
+  - id: az-802-5.1.c-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. A user copied 500 files directly into the Azure file share through the portal. When will FS01 see them without manual action?
+      ```
+      Sync group      : Projects-SG
+      Cloud endpoint  : sa1corp/projects
+      Server endpoint : FS01  D:\Shares\Projects  (cloud tiering on)
+      ```
+    choices:
+      - {id: A, text: "After the next change detection job, which runs every 24 hours", explanation: "Correct. Direct changes to the share are detected by a scheduled job."}
+      - {id: B, text: "Never; direct changes to the share do not sync", explanation: "Incorrect. They sync after change detection."}
+      - {id: C, text: "Within 30 seconds through USN journal monitoring", explanation: "Incorrect. The USN journal tracks the server side, not the cloud share."}
+      - {id: D, text: "Only after the agent is reinstalled", explanation: "Incorrect. No reinstall is needed."}
+    answer: [A]
+    explanation: "Run Invoke-AzStorageSyncChangeDetection to start detection for a path immediately."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/az.storagesync/", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0011
+    difficulty: medium
+    type: single
+    question: "Which agent cmdlet downloads the content of tiered files back to the server, for example before taking a server offline?"
+    choices:
+      - {id: A, text: "Reset-StorageSyncServer", explanation: "Incorrect. This resets the server registration."}
+      - {id: B, text: "Invoke-AzStorageSyncChangeDetection", explanation: "Incorrect. This detects changes made directly in the Azure share."}
+      - {id: C, text: "Invoke-StorageSyncCloudTiering", explanation: "Incorrect. This tiers files to the cloud."}
+      - {id: D, text: "Invoke-StorageSyncFileRecall", explanation: "Correct. It recalls tiered files for a path."}
+    answer: [D]
+    explanation: "Recall needs enough free space; disable cloud tiering first if all data must stay local."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy"]
+    source: original
+
+  - id: az-802-5.1.c-q0012
+    difficulty: medium
+    type: single
+    question: "What is the minimum supported Windows Server version for installing the Azure File Sync agent?"
+    choices:
+      - {id: A, text: "Windows Server 2016", explanation: "Correct. Supported versions include 2016, 2019, 2022 and 2025."}
+      - {id: B, text: "Windows Server 2012 R2", explanation: "Incorrect. Support for 2012 R2 has ended."}
+      - {id: C, text: "Windows Server 2019", explanation: "Incorrect. 2016 is also supported."}
+      - {id: D, text: "Windows Server 2012", explanation: "Incorrect. This version is not supported."}
+    answer: [A]
+    explanation: "Windows Server 2016 needs .NET Framework 4.7.2 or later for the agent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0013
+    difficulty: medium
+    type: single
+    question: "Which tool checks a server and its dataset for Azure File Sync compatibility before deployment?"
+    choices:
+      - {id: A, text: "Test-NetConnection -AzureFileSync", explanation: "Incorrect. There is no -AzureFileSync parameter."}
+      - {id: B, text: "Test-AzStorageSyncServer -Dataset", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: C, text: "Invoke-AzStorageSyncCompatibilityCheck", explanation: "Correct. It checks the OS and file names, paths and other dataset limits."}
+      - {id: D, text: "Get-StorageJob -Sync", explanation: "Incorrect. Get-StorageJob is for Storage Spaces jobs."}
+    answer: [C]
+    explanation: "Use -SkipSystemChecks or -SkipNamespaceChecks to run only part of the evaluation."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0014
+    difficulty: hard
+    type: single
+    question: "Two branch servers both sync to the same share. Both users edit report.docx while offline. What does Azure File Sync do when both changes sync?"
+    choices:
+      - {id: A, text: "Merges the document contents automatically", explanation: "Incorrect. Sync is file-level; it does not merge contents."}
+      - {id: B, text: "Keeps both by saving one as a conflict copy", explanation: "Correct. Conflicting changes produce a copy with the server name appended."}
+      - {id: C, text: "Stops sync for the whole group", explanation: "Incorrect. Sync continues; only the file has a conflict."}
+      - {id: D, text: "Keeps the larger file and deletes the other", explanation: "Incorrect. Size does not decide."}
+    answer: [B]
+    explanation: "Conflict files are named like report-FS02.docx; users must reconcile them."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0015
+    difficulty: hard
+    type: single
+    question: "A new server endpoint is added to an existing sync group whose share holds 3 TB. The server volume has 500 GB. What prevents the volume from filling up?"
+    choices:
+      - {id: A, text: "Enable NTFS compression on the volume", explanation: "Incorrect. Compression is not a substitute for tiering."}
+      - {id: B, text: "Cloud tiering with an initial download of the namespace first", explanation: "Correct. The default downloads the namespace and then content as space allows."}
+      - {id: C, text: "Set the share quota to 500 GB", explanation: "Incorrect. This would block data in the share."}
+      - {id: D, text: "Data Deduplication on the cloud share", explanation: "Incorrect. Deduplication runs on Windows volumes, not on the share."}
+    answer: [B]
+    explanation: "Initial download options include the namespace first, namespace only, or avoiding tiered files."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-server-endpoint-create", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy"]
+    source: original
+
+  - id: az-802-5.1.c-q0016
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about server endpoints on the same server are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Each endpoint needs its own Storage Sync Service", explanation: "Incorrect. A server registers with only one service."}
+      - {id: B, text: "Server endpoints must not overlap (no nested paths)", explanation: "Correct. Nested server endpoints are not supported."}
+      - {id: C, text: "A server can have only one server endpoint", explanation: "Incorrect. Several endpoints are allowed."}
+      - {id: D, text: "A server can have endpoints in different sync groups", explanation: "Correct. Each endpoint belongs to one sync group."}
+      - {id: E, text: "Endpoints must be on the system volume", explanation: "Incorrect. Data volumes are preferred; tiering is not supported on the system volume."}
+    answer: [B, D]
+    explanation: "Plan endpoints per share or folder to keep the number of items per sync scope manageable."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0017
+    difficulty: hard
+    type: single
+    question: "Which initial sync option should you choose for the first server endpoint when the Azure file share was pre-seeded with Data Box and the server holds the authoritative copy?"
+    choices:
+      - {id: A, text: "Merge", explanation: "Incorrect. Merge keeps both versions when names conflict."}
+      - {id: B, text: "Namespace only", explanation: "Incorrect. This is an initial download option."}
+      - {id: C, text: "Authoritative upload from the server", explanation: "Correct. The server overwrites differences in the cloud."}
+      - {id: D, text: "Avoid tiered files", explanation: "Incorrect. This is an initial download option for later endpoints."}
+    answer: [C]
+    explanation: "Initial sync behaviors for the first endpoint are Merge (default) and authoritative upload."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-server-endpoint-create"]
+    source: original
+
+  - id: az-802-5.1.c-q0018
+    difficulty: medium
+    type: single
+    question: "Which order of steps deploys Azure File Sync for an existing file server?"
+    choices:
+      - {id: A, text: "Install the agent, create the server endpoint, then register", explanation: "Incorrect. Endpoints need a registered server."}
+      - {id: B, text: "Register the server in AD DS, then create a cloud endpoint", explanation: "Incorrect. Registration is with the Storage Sync Service."}
+      - {id: C, text: "Create the sync group, then the storage account, then the agent", explanation: "Incorrect. The service must exist before sync groups."}
+      - {id: D, text: "Create the Storage Sync Service, install the agent, register, create the sync group", explanation: "Correct. Server endpoints are added once the server is registered."}
+    answer: [D]
+    explanation: "The cloud endpoint is created with the sync group; the storage account must be in the same region as the Storage Sync Service."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0019
+    difficulty: easy
+    type: single
+    question: "What happens when a user opens a tiered file on the server?"
+    choices:
+      - {id: A, text: "The file is recalled from Azure transparently", explanation: "Correct. The filter driver downloads the content on access."}
+      - {id: B, text: "The user is redirected to the Azure portal", explanation: "Incorrect. No redirection occurs."}
+      - {id: C, text: "The user gets an access denied error", explanation: "Incorrect. Tiered files remain accessible."}
+      - {id: D, text: "A copy opens from the server's VSS snapshot", explanation: "Incorrect. Recall comes from the Azure file share."}
+    answer: [A]
+    explanation: "Large recalls can be slow on weak links; plan tiering policies accordingly."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy"]
+    source: original
+
+  - id: az-802-5.1.c-q0020
+    difficulty: medium
+    type: single
+    question: "Why should you not use other HSM (hierarchical storage) products on a volume with Azure File Sync cloud tiering?"
+    choices:
+      - {id: A, text: "They disable the USN journal permanently", explanation: "Incorrect. This is not the documented reason."}
+      - {id: B, text: "They conflict with cloud tiering and can corrupt data", explanation: "Correct. Microsoft does not support other HSM solutions alongside tiering."}
+      - {id: C, text: "They change the file system to ReFS", explanation: "Incorrect. HSM products do not reformat volumes."}
+      - {id: D, text: "They block port 443 for the agent", explanation: "Incorrect. Network use is not the issue."}
+    answer: [B]
+    explanation: "Antivirus and backup products must also be tiering-aware to avoid mass recalls."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0021
+    difficulty: hard
+    type: single
+    question: "A server was built from an image on which the Azure File Sync agent was already installed and registered. Sync behaves unexpectedly. What is the cause?"
+    choices:
+      - {id: A, text: "Sysprep/imaging after agent install is unsupported", explanation: "Correct. Install and register the agent after imaging."}
+      - {id: B, text: "The image had Windows Search enabled", explanation: "Incorrect. Search does not break registration."}
+      - {id: C, text: "The image had BitLocker enabled", explanation: "Incorrect. BitLocker is not the issue."}
+      - {id: D, text: "The image used a Datacenter edition", explanation: "Incorrect. Editions are not the issue."}
+    answer: [A]
+    explanation: "Cloned servers share the same registration identity, which corrupts the relationship."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
+    source: original
+
+  - id: az-802-5.1.c-q0022
+    difficulty: medium
+    type: single
+    question: "Which Azure File Sync feature lets an administrator keep the newest 10% of files plus all files accessed within 30 days on a branch server?"
+    choices:
+      - {id: A, text: "A DFS-R staging quota", explanation: "Incorrect. Staging is part of DFS Replication."}
+      - {id: B, text: "The share snapshot schedule", explanation: "Incorrect. Snapshots are point-in-time copies."}
+      - {id: C, text: "A file screen in FSRM", explanation: "Incorrect. File screens block file types."}
+      - {id: D, text: "A date policy of 30 days combined with free space policy", explanation: "Correct. Date policy keeps recently accessed files, free space protects the volume."}
+    answer: [D]
+    explanation: "If free space drops below the threshold, files newer than the date policy can still be tiered."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy"]
+    source: original

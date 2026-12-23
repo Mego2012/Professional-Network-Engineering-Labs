@@ -1,0 +1,554 @@
+certification: az-802
+topic: 6.2.c
+questions:
+- id: az-802-6.2.c-q0001
+  difficulty: easy
+  type: single
+  question: Which Windows Server version introduced the Protected Users group?
+  choices:
+  - id: A
+    text: Windows Server 2019
+    explanation: Incorrect. the group existed before 2019.
+  - id: B
+    text: Windows Server 2016
+    explanation: Incorrect. the group existed before 2016.
+  - id: C
+    text: Windows Server 2008 R2
+    explanation: Incorrect. 2008 R2 did not include the group.
+  - id: D
+    text: Windows Server 2012 R2
+    explanation: Correct. Protected Users first appeared with 2012 R2.
+  answer:
+  - D
+  explanation: It is a global security group with RID 525.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0002
+  difficulty: easy
+  type: single
+  question: What type of group is Protected Users?
+  choices:
+  - id: A
+    text: A global security group
+    explanation: Correct. Protected Users is a global security group.
+  - id: B
+    text: A domain local security group in the Builtin container of the domain
+    explanation: Incorrect. it is not domain local.
+  - id: C
+    text: A universal distribution group used for security notifications to administrators
+    explanation: Incorrect. it is a security group.
+  - id: D
+    text: A local group on each server, managed by Restricted Groups policy
+    explanation: Incorrect. it is a domain group.
+  answer:
+  - A
+  explanation: Membership affects how clients and DCs handle the member's credentials.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0003
+  difficulty: easy
+  type: single
+  question: What is the TGT lifetime for a Protected Users member when the domain functional level is Windows Server 2012 R2 or higher?
+  choices:
+  - id: A
+    text: 10 hours, renewable for 7 days
+    explanation: Incorrect. these are the normal defaults.
+  - id: B
+    text: 4 hours, not renewable
+    explanation: Correct. the DC limits members to a 4-hour non-renewable TGT.
+  - id: C
+    text: 24 hours, not renewable
+    explanation: Incorrect. the lifetime is shorter.
+  - id: D
+    text: 8 hours, renewable for 1 day
+    explanation: Incorrect. these are not the values.
+  answer:
+  - B
+  explanation: Authentication policies can set a different TGT lifetime.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0004
+  difficulty: easy
+  type: multiple
+  question: Which protections apply to Protected Users members on the domain controller? (Choose two.)
+  choices:
+  - id: A
+    text: NTLM authentication is rejected
+    explanation: Correct. DCs refuse NTLM for members.
+  - id: B
+    text: The account cannot be delegated
+    explanation: Correct. both constrained and unconstrained delegation are blocked.
+  - id: C
+    text: The account must sign in with a smart card
+    explanation: Incorrect. smart card is not required by the group.
+  - id: D
+    text: The account can only sign in to domain controllers
+    explanation: Incorrect. logon location is not restricted by the group alone.
+  - id: E
+    text: The password never expires
+    explanation: Incorrect. expiration is not changed.
+  answer:
+  - A
+  - B
+  explanation: Kerberos pre-authentication with DES or RC4 is also rejected; only AES is allowed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0005
+  difficulty: easy
+  type: single
+  question: Which accounts should not be added to Protected Users?
+  choices:
+  - id: A
+    text: Members of Domain Admins that sign in interactively to manage domain controllers
+    explanation: Incorrect. privileged human admins are the main candidates.
+  - id: B
+    text: Tier 1 server administrators
+    explanation: Incorrect. human admin accounts are good candidates.
+  - id: C
+    text: Service accounts, computer accounts and gMSAs
+    explanation: Correct. the protections are for interactive users and break services.
+  - id: D
+    text: Enterprise Admins
+    explanation: Incorrect. they are good candidates after testing.
+  answer:
+  - C
+  explanation: Keep a break-glass account outside the group for recovery.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0006
+  difficulty: easy
+  type: single
+  question: What happens to cached logon credentials for a Protected Users member on a Windows Server 2012 R2 or later computer?
+  choices:
+  - id: A
+    text: They are cached only on domain controllers
+    explanation: Incorrect. DCs do not cache logons this way.
+  - id: B
+    text: They are not cached at all
+    explanation: Correct. cached verifiers are not created.
+  - id: C
+    text: They are cached for 10 logons as usual
+    explanation: Incorrect. caching is disabled for members.
+  - id: D
+    text: They are cached, but the verifier is encrypted with AES keys derived from the password
+    explanation: Incorrect. no cached verifier is stored.
+  answer:
+  - B
+  explanation: A member needs DC connectivity to sign in.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0007
+  difficulty: medium
+  type: single
+  question: An administrator who is in Protected Users can open \\SQL01.corp.example.com\c$ but not \\10.10.20.15\c$. Why?
+  choices:
+  - id: A
+    text: The admin share is blocked by Credential Guard
+    explanation: Incorrect. Credential Guard does not block shares.
+  - id: B
+    text: The IP address is not in the Local Intranet zone
+    explanation: Incorrect. zones do not affect SMB authentication.
+  - id: C
+    text: Access by IP address falls back to NTLM, which is rejected for members
+    explanation: Correct. Kerberos needs an SPN, normally the name.
+  - id: D
+    text: SMB signing fails whenever an IP address is used instead of a host name for the share
+    explanation: Incorrect. signing is not the cause.
+  answer:
+  - C
+  explanation: Kerberos for IP addresses requires an IP-based SPN and client configuration.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0008
+  difficulty: medium
+  type: single
+  question: A service account for SQL Server is added to Protected Users. What is the likely result?
+  choices:
+  - id: A
+    text: Its authentication is likely to break
+    explanation: Correct. the group is not designed for services.
+  - id: B
+    text: Nothing changes because services use Kerberos only
+    explanation: Incorrect. many services need delegation or NTLM.
+  - id: C
+    text: The service runs faster because it uses AES only
+    explanation: Incorrect. performance is not the outcome.
+  - id: D
+    text: The account becomes a gMSA automatically
+    explanation: Incorrect. membership does not convert accounts.
+  answer:
+  - A
+  explanation: Convert the service to a gMSA and restrict its rights instead.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0009
+  difficulty: medium
+  type: single
+  question: Which client-side protections apply when a Protected Users member signs in to a Windows Server 2016 member server?
+  choices:
+  - id: A
+    text: Credential Guard is enabled automatically for the session
+    explanation: Incorrect. Protected Users does not enable VBS.
+  - id: B
+    text: The user can only use smart card sign-in on that server
+    explanation: Incorrect. smart cards are not required.
+  - id: C
+    text: The session is limited to four hours and then logged off
+    explanation: Incorrect. the TGT lifetime is enforced by the DC, not by logoff.
+  - id: D
+    text: No CredSSP/Digest caching and no NTOWF in memory
+    explanation: Correct. members do not leave these secrets.
+  answer:
+  - D
+  explanation: Kerberos does not use DES or RC4 and does not keep long-term keys after the TGT is obtained.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0010
+  difficulty: medium
+  type: single
+  question: Which domain functional level is required for the DC-side protections of Protected Users?
+  choices:
+  - id: A
+    text: Windows Server 2008, the level that introduced AES for Kerberos
+    explanation: Incorrect. 2008 is too low.
+  - id: B
+    text: Windows Server 2012 R2 or higher
+    explanation: Correct. DC-side protections need DFL 2012 R2.
+  - id: C
+    text: Windows Server 2016
+    explanation: Incorrect. 2016 is higher than the minimum.
+  - id: D
+    text: Windows Server 2025
+    explanation: Incorrect. 2025 is higher than the minimum.
+  answer:
+  - B
+  explanation: Client-side protections work on Windows 8.1/Server 2012 R2 or later regardless of DFL.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0011
+  difficulty: medium
+  type: single
+  question: Which logs on DCs show why a Protected Users member failed to authenticate?
+  choices:
+  - id: A
+    text: System log, source Netlogon event 5719
+    explanation: Incorrect. 5719 indicates no DC reachable.
+  - id: B
+    text: Directory Service log, event 1644
+    explanation: Incorrect. 1644 logs expensive LDAP queries.
+  - id: C
+    text: Security log, event 4740 on the PDC emulator only
+    explanation: Incorrect. 4740 records account lockouts.
+  - id: D
+    text: ProtectedUserFailures-DomainController under Microsoft > Windows > Authentication
+    explanation: Correct. it records blocked attempts such as NTLM.
+  answer:
+  - D
+  explanation: ProtectedUserSuccesses-DomainController also exists; both logs need to be enabled.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0012
+  difficulty: medium
+  type: powershell
+  question: Which command adds the account adm.omar to Protected Users?
+  choices:
+  - id: A
+    text: Set-ADAccountControl -Identity adm.omar -ProtectedUsers $true
+    explanation: Incorrect. no such parameter exists.
+  - id: B
+    text: Add-ADPrincipalGroupMembership -Identity 'Protected Users' -MemberOf adm.omar
+    explanation: Incorrect. the parameters are reversed.
+  - id: C
+    text: Add-ADGroupMember -Identity 'Protected Users' -Members adm.omar
+    explanation: Correct. Protected Users is managed like any group.
+  - id: D
+    text: Set-ADUser -Identity adm.omar -ProtectedUser $true
+    explanation: Incorrect. no such parameter exists.
+  answer:
+  - C
+  explanation: Sign the user out and back in to get new tickets with the new restrictions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0013
+  difficulty: medium
+  type: scenario
+  question: A newly added Protected Users member fails Kerberos authentication. The account password was last changed in 2007, before the domain was raised to the 2008 functional level. What is the cause?
+  choices:
+  - id: A
+    text: The account has no AES keys
+    explanation: Correct. AES keys are created at the next password change after DFL 2008.
+  - id: B
+    text: The account must be moved to the Users container
+    explanation: Incorrect. the container is irrelevant.
+  - id: C
+    text: The account exceeded the maximum password age
+    explanation: Incorrect. expiry is not the cause.
+  - id: D
+    text: Protected Users requires a smart card for old accounts
+    explanation: Incorrect. smart card is not required.
+  answer:
+  - A
+  explanation: Reset the password so AES keys are generated.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0014
+  difficulty: medium
+  type: single
+  question: Which other features complement Protected Users for tier-0 accounts?
+  choices:
+  - id: A
+    text: SMBv1, LM hashes and unconstrained delegation
+    explanation: Incorrect. these weaken security.
+  - id: B
+    text: Password never expires and DES encryption
+    explanation: Incorrect. these weaken security.
+  - id: C
+    text: Credential Guard, authentication policy silos and the sensitive-account flag
+    explanation: Correct. together they limit credential exposure and logon locations.
+  - id: D
+    text: Reversible password encryption and an increased number of cached logons
+    explanation: Incorrect. these weaken security.
+  answer:
+  - C
+  explanation: Authentication policies define where members can sign in.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0015
+  difficulty: hard
+  type: troubleshooting
+  question: After all Domain Admins are added to Protected Users, admins can no longer connect to an old NAS that only supports NTLM authentication. What is the right approach?
+  choices:
+  - id: A
+    text: Enable RC4 on the NAS and on the domain controllers
+    explanation: Incorrect. members cannot use RC4 either.
+  - id: B
+    text: Upgrade the NAS or use a separate limited account
+    explanation: Correct. members cannot use NTLM.
+  - id: C
+    text: Remove all Domain Admins from Protected Users
+    explanation: Incorrect. this weakens tier-0 protection for one device.
+  - id: D
+    text: Add the NAS computer account to Protected Users
+    explanation: Incorrect. this does not enable NTLM for members.
+  answer:
+  - B
+  explanation: Protected Users trades legacy compatibility for credential protection.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0016
+  difficulty: hard
+  type: multiple
+  question: Which statements about Protected Users are true? (Choose two.)
+  choices:
+  - id: A
+    text: It replaces the need for Credential Guard
+    explanation: Incorrect. they protect different stages.
+  - id: B
+    text: Members can sign in offline with cached credentials
+    explanation: Incorrect. caching is disabled.
+  - id: C
+    text: A break-glass account should remain outside the group
+    explanation: Correct. it allows recovery if authentication breaks.
+  - id: D
+    text: Members can still use unconstrained delegation if the computer is trusted
+    explanation: Incorrect. delegation is blocked.
+  - id: E
+    text: Its protections cannot be turned off per member
+    explanation: Correct. membership applies all protections.
+  answer:
+  - C
+  - E
+  explanation: Test with a pilot set of admin accounts before broad rollout.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0017
+  difficulty: hard
+  type: single
+  question: A Protected Users member signs in at 08:00 to a domain-joined workstation. Without signing out, at what time will the member need to re-authenticate to get a new TGT?
+  choices:
+  - id: A
+    text: '12:00'
+    explanation: Correct. the 4-hour TGT cannot be renewed.
+  - id: B
+    text: '18:00'
+    explanation: Incorrect. 10 hours is the normal TGT lifetime.
+  - id: C
+    text: 09:00
+    explanation: Incorrect. the lifetime is longer than one hour.
+  - id: D
+    text: 08:00 the next week
+    explanation: Incorrect. 7 days is the normal renewal limit.
+  answer:
+  - A
+  explanation: Authentication policies can change this lifetime.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0018
+  difficulty: hard
+  type: scenario
+  question: Security wants Tier 0 admins to have a 2-hour TGT and to sign in only from Tier 0 PAWs, in addition to Protected Users restrictions. What should you configure?
+  choices:
+  - id: A
+    text: Logon hours of the user set to 2 hours per day
+    explanation: Incorrect. this does not set TGT lifetime.
+  - id: B
+    text: The Kerberos Policy in the Default Domain Policy set to 2 hours
+    explanation: Incorrect. this changes all accounts in the domain.
+  - id: C
+    text: A PSO with a 2-hour maximum password age
+    explanation: Incorrect. PSOs do not affect TGT lifetime.
+  - id: D
+    text: An authentication policy with a 120-minute TGT lifetime and access control, assigned through an authentication policy silo
+    explanation: Correct. policies set TGT lifetime and where accounts can authenticate.
+  answer:
+  - D
+  explanation: Authentication policies require Kerberos armoring (FAST) support on DCs and clients.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0019
+  difficulty: hard
+  type: single
+  question: Which statement about Protected Users on a computer running an OS older than Windows 8.1 or Windows Server 2012 R2 is true?
+  choices:
+  - id: A
+    text: Only the DC-side protections apply
+    explanation: Correct. DC enforcement depends on DFL, not the client OS.
+  - id: B
+    text: No protections apply anywhere
+    explanation: Incorrect. DC-side protections still apply.
+  - id: C
+    text: The member cannot sign in at all
+    explanation: Incorrect. sign-in can still work with Kerberos AES.
+  - id: D
+    text: The client automatically enables Credential Guard for the member's session
+    explanation: Incorrect. older clients do not do this.
+  answer:
+  - A
+  explanation: Keep admin workstations on current Windows versions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0020
+  difficulty: hard
+  type: config-task
+  question: Write PowerShell to add three tier-0 admin accounts to Protected Users, keep a break-glass account out, and enable the Protected Users diagnostic logs on DC01.
+  model_answer: |-
+    Add-ADGroupMember -Identity 'Protected Users' -Members adm.anna, adm.omar, adm.lina
+    Get-ADGroupMember -Identity 'Protected Users' | Select-Object SamAccountName
+    # bg.admin (break-glass) is intentionally NOT added
+    Invoke-Command -ComputerName DC01 -ScriptBlock {
+      wevtutil sl Microsoft-Windows-Authentication/ProtectedUserFailures-DomainController /e:true
+      wevtutil sl Microsoft-Windows-Authentication/ProtectedUserSuccesses-DomainController /e:true
+    }
+  explanation: Members must sign out and in again; failures appear in the DC logs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0021
+  difficulty: medium
+  type: single
+  question: Which Kerberos encryption types can a Protected Users member use for pre-authentication?
+  choices:
+  - id: A
+    text: RC4 and AES
+    explanation: Incorrect. RC4 is rejected.
+  - id: B
+    text: DES, RC4 and AES
+    explanation: Incorrect. DES and RC4 are rejected.
+  - id: C
+    text: AES only
+    explanation: Correct. DES and RC4 are rejected for members.
+  - id: D
+    text: DES only
+    explanation: Incorrect. DES is rejected.
+  answer:
+  - C
+  explanation: Systems that do not support AES cannot authenticate members.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original
+- id: az-802-6.2.c-q0022
+  difficulty: medium
+  type: single
+  question: Can a Protected Users member be used with Kerberos constrained delegation through a front-end web service?
+  choices:
+  - id: A
+    text: Yes, if the service account is a gMSA
+    explanation: Incorrect. the restriction is on the user.
+  - id: B
+    text: No; members cannot be delegated in any form
+    explanation: Correct. both constrained and unconstrained delegation are blocked.
+  - id: C
+    text: Yes, if resource-based constrained delegation is configured
+    explanation: Incorrect. it is also blocked.
+  - id: D
+    text: Yes, constrained delegation is allowed
+    explanation: Incorrect. constrained delegation is also blocked.
+  answer:
+  - B
+  explanation: This is similar to Account is sensitive and cannot be delegated.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/how-to-configure-protected-accounts
+  source: original

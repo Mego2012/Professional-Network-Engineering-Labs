@@ -1,0 +1,564 @@
+certification: az-802
+topic: 6.1.b
+questions:
+- id: az-802-6.1.b-q0001
+  difficulty: easy
+  type: single
+  question: What is the current name of the technology previously called Windows Defender Application Control (WDAC)?
+  choices:
+  - id: A
+    text: Smart App Control for Servers
+    explanation: Incorrect. Smart App Control is a consumer client feature, not the WDAC successor.
+  - id: B
+    text: Microsoft Defender Application Guard
+    explanation: Incorrect. Application Guard isolated browsing sessions in containers.
+  - id: C
+    text: App Control for Business
+    explanation: Correct. Microsoft renamed WDAC to App Control for Business.
+  - id: D
+    text: AppLocker Enterprise Edition
+    explanation: Incorrect. AppLocker is a separate, older feature without editions.
+  answer:
+  - C
+  explanation: Application Control for Windows is the umbrella term for App Control for Business and AppLocker.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0002
+  difficulty: easy
+  type: single
+  question: Which statement correctly compares App Control for Business with AppLocker?
+  choices:
+  - id: A
+    text: Both technologies apply only to the users in the local Administrators group of a server
+    explanation: Incorrect. neither is limited to administrators.
+  - id: B
+    text: AppLocker policies apply to the whole device, while App Control rules can target specific users or groups
+    explanation: Incorrect. the scopes are reversed in this statement.
+  - id: C
+    text: Both technologies run only in user mode through the Application Identity service
+    explanation: Incorrect. App Control is enforced by kernel code integrity.
+  - id: D
+    text: App Control policies apply to the whole device, while AppLocker rules can target specific users or groups
+    explanation: Correct. App Control has device scope; AppLocker supports per-user rules.
+  answer:
+  - D
+  explanation: Microsoft treats App Control as a security boundary; AppLocker is a defense-in-depth layer.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0003
+  difficulty: easy
+  type: single
+  question: Which App Control rule option puts a policy into audit mode so that blocked files are logged but still allowed to run?
+  choices:
+  - id: A
+    text: Option 3, Enabled:Audit Mode
+    explanation: Correct. removing option 3 switches the policy to enforcement.
+  - id: B
+    text: Option 13, Enabled:Managed Installer
+    explanation: Incorrect. option 13 trusts files installed by a managed installer.
+  - id: C
+    text: Option 0, Enabled:UMCI
+    explanation: Incorrect. option 0 extends the policy to user-mode code.
+  - id: D
+    text: Option 17, Enabled:Allow Supplemental Policies
+    explanation: Incorrect. option 17 allows supplemental policies for a base policy.
+  answer:
+  - A
+  explanation: Use Set-RuleOption -Option 3 to add audit mode and Set-RuleOption -Option 3 -Delete to enforce.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0004
+  difficulty: easy
+  type: single
+  question: In which event log are App Control for Business decisions for executables and drivers recorded?
+  choices:
+  - id: A
+    text: Windows Logs > Security, event 4688
+    explanation: Incorrect. 4688 records process creation only.
+  - id: B
+    text: Microsoft-Windows-CodeIntegrity/Operational
+    explanation: Correct. code integrity events record audit and block decisions.
+  - id: C
+    text: Microsoft-Windows-AppLocker/EXE and DLL
+    explanation: Incorrect. that channel records AppLocker, not App Control decisions for executables.
+  - id: D
+    text: Microsoft-Windows-Security-Mitigations/UserMode
+    explanation: Incorrect. that channel records exploit protection events.
+  answer:
+  - B
+  explanation: Script and MSI decisions of App Control are written to Microsoft-Windows-AppLocker/MSI and Script.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0005
+  difficulty: easy
+  type: single
+  question: Which event ID indicates that App Control in audit mode would have blocked a file?
+  choices:
+  - id: A
+    text: '8004'
+    explanation: Incorrect. 8004 is an AppLocker block event, not a code integrity event.
+  - id: B
+    text: '3077'
+    explanation: Incorrect. 3077 means the file was actually blocked under enforcement.
+  - id: C
+    text: '3076'
+    explanation: Correct. 3076 is the audit-mode "would have been blocked" event.
+  - id: D
+    text: '4625'
+    explanation: Incorrect. 4625 is a failed logon in the Security log.
+  answer:
+  - C
+  explanation: Collect 3076 events during the audit period to build supplemental rules before enforcing.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0006
+  difficulty: easy
+  type: single
+  question: Which service must be running for AppLocker rules to be enforced?
+  choices:
+  - id: A
+    text: Application Identity (AppIDSvc)
+    explanation: Correct. AppLocker relies on the Application Identity service to evaluate rules.
+  - id: B
+    text: Code Integrity Service (CISvc)
+    explanation: Incorrect. no such service exists; code integrity is part of the kernel.
+  - id: C
+    text: Windows Defender Firewall (MpsSvc)
+    explanation: Incorrect. the firewall service is unrelated to AppLocker.
+  - id: D
+    text: Security Accounts Manager (SamSs)
+    explanation: Incorrect. SAM stores local accounts and does not enforce AppLocker.
+  answer:
+  - A
+  explanation: App Control for Business does not depend on this service because it is enforced by the kernel.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0007
+  difficulty: medium
+  type: single
+  question: Which rule level is usually recommended as the balance between security and maintenance for App Control file rules?
+  choices:
+  - id: A
+    text: FilePath for any folder on the system drive
+    explanation: Incorrect. path rules are weak when non-administrators can write to the path.
+  - id: B
+    text: FilePublisher
+    explanation: Correct. it combines the signer with the file name and a minimum version, so updates keep working.
+  - id: C
+    text: PcaCertificate only for every vendor
+    explanation: Incorrect. trusting a whole intermediate CA is broad and less precise.
+  - id: D
+    text: Hash
+    explanation: Incorrect. hashes are precise but must be updated after every file change.
+  answer:
+  - B
+  explanation: A fallback level (for example Hash) covers files that cannot be identified at the primary level.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0008
+  difficulty: medium
+  type: powershell
+  question: Which ConfigCI cmdlet converts an App Control XML policy into the binary file that is deployed to servers?
+  choices:
+  - id: A
+    text: New-CIPolicy
+    explanation: Incorrect. New-CIPolicy creates an XML policy by scanning files or events.
+  - id: B
+    text: Set-CIPolicyIdInfo
+    explanation: Incorrect. it sets the policy name, ID and base policy relationship.
+  - id: C
+    text: Merge-CIPolicy
+    explanation: Incorrect. Merge-CIPolicy combines rules from several XML policies.
+  - id: D
+    text: ConvertFrom-CIPolicy
+    explanation: Correct. it produces the binary policy file (.cip or SIPolicy.p7b) from XML.
+  answer:
+  - D
+  explanation: In multiple-policy format the binary file is named after the policy ID, for example {GUID}.cip.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0009
+  difficulty: medium
+  type: multiple
+  question: A base App Control policy must allow a supplemental policy that adds rules for an in-house application. Which statements are true? (Choose two.)
+  choices:
+  - id: A
+    text: The supplemental policy can deny files that the base policy allows
+    explanation: Incorrect. deny rules in a supplemental do not restrict the base in this way.
+  - id: B
+    text: Supplemental policies require the single-policy format
+    explanation: Incorrect. supplemental policies exist only in the multiple-policy format.
+  - id: C
+    text: The supplemental policy can only expand what the base policy allows
+    explanation: Correct. supplemental policies add allow rules; they cannot further restrict the base.
+  - id: D
+    text: The base policy must contain option 17, Enabled:Allow Supplemental Policies
+    explanation: Correct. without option 17 the base ignores supplemental policies.
+  - id: E
+    text: A supplemental policy must use the same policy ID as its base
+    explanation: Incorrect. it has its own ID and references the base ID.
+  answer:
+  - C
+  - D
+  explanation: Set-CIPolicyIdInfo -SupplementsBasePolicyID links the supplemental policy to its base.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0010
+  difficulty: medium
+  type: single
+  question: On Windows Server 2025, which tool applies a new App Control .cip file and usually activates it without a restart?
+  choices:
+  - id: A
+    text: secedit /configure /db secedit.sdb
+    explanation: Incorrect. secedit applies security templates, not App Control policies.
+  - id: B
+    text: Set-ProcessMitigation -PolicyFilePath
+    explanation: Incorrect. this imports exploit protection XML, not App Control.
+  - id: C
+    text: gpupdate /force /target:computer
+    explanation: Incorrect. Group Policy refresh does not directly apply a loose .cip file.
+  - id: D
+    text: CiTool.exe --update-policy
+    explanation: Correct. CiTool manages active App Control policies on current Windows versions.
+  answer:
+  - D
+  explanation: CiTool --list-policies shows active policies and --remove-policy removes one.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0011
+  difficulty: medium
+  type: single
+  question: Which Group Policy setting deploys an App Control for Business policy, and what is its limitation?
+  choices:
+  - id: A
+    text: Turn on Virtualization Based Security under Device Guard; it supports only audit-mode policies
+    explanation: Incorrect. VBS enables isolation features and does not deploy policies.
+  - id: B
+    text: Deploy App Control for Business under System > Device Guard; it supports only one single-format policy
+    explanation: Correct. multiple-policy deployments use CiTool, file copy, Intune or OSConfig.
+  - id: C
+    text: Software Restriction Policies under Security Settings; it supports only path rules
+    explanation: Incorrect. SRP is a legacy technology unrelated to App Control.
+  - id: D
+    text: Application Control Policies under Security Settings; it supports only AppLocker hash rules
+    explanation: Incorrect. that node configures AppLocker, not App Control.
+  answer:
+  - B
+  explanation: For multiple-policy format, copy {PolicyID}.cip to C:\Windows\System32\CodeIntegrity\CiPolicies\Active or use CiTool.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0012
+  difficulty: medium
+  type: scenario
+  question: On Windows Server 2025 you use OSConfig to apply Microsoft's default App Control policy in audit mode. Which OSConfig scenario name matches this goal?
+  choices:
+  - id: A
+    text: AppControl\WS2025\DefaultPolicy\Audit
+    explanation: Correct. this scenario applies the Microsoft default server policy in audit mode.
+  - id: B
+    text: SecurityBaseline\WS2025\MemberServer
+    explanation: Incorrect. this scenario applies the security baseline, not App Control.
+  - id: C
+    text: AppControl\WS2025\SupplementalPolicy\Audit
+    explanation: Incorrect. this is not a valid OSConfig scenario name.
+  - id: D
+    text: AppControl\WS2025\DefaultPolicy\Enforce
+    explanation: Incorrect. this scenario enforces the policy and blocks untrusted code.
+  answer:
+  - A
+  explanation: OSConfig applies the policy with drift control; verify active policies with citool -lp.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0013
+  difficulty: medium
+  type: single
+  question: Where are the example App Control policy templates such as DefaultWindows_Audit.xml and AllowMicrosoft.xml stored on a Windows server?
+  choices:
+  - id: A
+    text: C:\Windows\PolicyDefinitions\en-US
+    explanation: Incorrect. this folder holds ADMX language files.
+  - id: B
+    text: C:\Windows\System32\CodeIntegrity\CiPolicies\Active
+    explanation: Incorrect. this folder holds active binary policies, not XML templates.
+  - id: C
+    text: C:\Windows\schemas\CodeIntegrity\ExamplePolicies
+    explanation: Correct. the example policies are shipped in this folder.
+  - id: D
+    text: C:\Program Files\Windows Defender\Policies
+    explanation: Incorrect. no example policy folder exists there.
+  answer:
+  - C
+  explanation: Copy a template, adjust rules and options, then convert it with ConvertFrom-CIPolicy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0014
+  difficulty: medium
+  type: single
+  question: Why does Microsoft consider App Control for Business a security boundary but not AppLocker?
+  choices:
+  - id: A
+    text: AppLocker cannot block executables, while App Control can block both executables and scripts
+    explanation: Incorrect. AppLocker can block executables.
+  - id: B
+    text: App Control is enforced by kernel code integrity and Microsoft services its bypasses, unlike AppLocker
+    explanation: Correct. the enforcement point and servicing commitment differ.
+  - id: C
+    text: AppLocker works only on Windows client editions, while App Control works only on servers
+    explanation: Incorrect. both work on clients and servers.
+  - id: D
+    text: App Control requires Defender for Servers Plan 2, while AppLocker is free
+    explanation: Incorrect. App Control is a built-in Windows feature.
+  answer:
+  - B
+  explanation: Use App Control as the base allow list and AppLocker only for per-user exceptions on top of it.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0015
+  difficulty: medium
+  type: powershell
+  question: Which command removes audit mode from an App Control XML policy so that it will enforce after conversion and deployment?
+  choices:
+  - id: A
+    text: Set-RuleOption -FilePath .\Base.xml -Option 16
+    explanation: Incorrect. option 16 allows policy updates without reboot.
+  - id: B
+    text: Set-RuleOption -FilePath .\Base.xml -Option 0 -Delete
+    explanation: Incorrect. deleting option 0 disables user-mode code integrity instead.
+  - id: C
+    text: Set-CIPolicyIdInfo -FilePath .\Base.xml -Enforce
+    explanation: Incorrect. Set-CIPolicyIdInfo has no -Enforce parameter.
+  - id: D
+    text: Set-RuleOption -FilePath .\Base.xml -Option 3 -Delete
+    explanation: Correct. deleting option 3 turns audit mode off.
+  answer:
+  - D
+  explanation: After editing, convert with ConvertFrom-CIPolicy and deploy the new binary.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0016
+  difficulty: medium
+  type: single
+  question: Which App Control rule option trusts applications deployed by an approved software distribution tool such as Configuration Manager?
+  choices:
+  - id: A
+    text: Option 14, Enabled:Intelligent Security Graph Authorization
+    explanation: Incorrect. option 14 trusts files based on Microsoft reputation.
+  - id: B
+    text: Option 10, Enabled:Boot Audit on Failure
+    explanation: Incorrect. option 10 falls back to audit if a boot driver fails.
+  - id: C
+    text: Option 13, Enabled:Managed Installer
+    explanation: Correct. files installed by a designated managed installer are tagged as trusted.
+  - id: D
+    text: Option 6, Enabled:Unsigned System Integrity Policy
+    explanation: Incorrect. option 6 allows the policy itself to be unsigned.
+  answer:
+  - C
+  explanation: Managed installer reduces the need for per-application rules on servers with controlled software deployment.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0017
+  difficulty: hard
+  type: scenario
+  question: An App Control policy is enforced on APP02. A newly installed line-of-business service fails to start. The CodeIntegrity/Operational log shows event 3077 for the service binary. What is the
+    best fix?
+  choices:
+  - id: A
+    text: Create a supplemental policy with a FilePublisher rule for the application and deploy it
+    explanation: Correct. a supplemental policy extends the allow list without changing the base.
+  - id: B
+    text: Add the service account to the local Administrators group
+    explanation: Incorrect. App Control is device-wide and ignores user rights.
+  - id: C
+    text: Run Set-ProcessMitigation -Name service.exe -Disable DEP
+    explanation: Incorrect. this is exploit protection and does not affect App Control.
+  - id: D
+    text: Set the Application Identity service to Automatic and restart it
+    explanation: Incorrect. App Control does not depend on AppIDSvc.
+  answer:
+  - A
+  explanation: Event 3077 means the file was blocked under enforcement; allow it through a signed or publisher-based rule.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0018
+  difficulty: hard
+  type: multiple
+  question: You build an App Control policy for servers from scratch. Which steps reduce the risk of production outages? (Choose two.)
+  choices:
+  - id: A
+    text: Add rules for legitimate software from the audit events before removing option 3
+    explanation: Correct. allowed software must be in the policy before enforcing.
+  - id: B
+    text: Deploy directly in enforcement and rely on 3077 events to add rules later
+    explanation: Incorrect. this blocks production software before rules exist.
+  - id: C
+    text: Use FilePath rules for user-writable folders to avoid hash maintenance
+    explanation: Incorrect. user-writable paths make path rules unsafe.
+  - id: D
+    text: Deploy the policy first with option 3 (audit mode) and review 3076 events
+    explanation: Correct. auditing shows what enforcement would block.
+  - id: E
+    text: Disable option 0 so that user-mode applications are never evaluated
+    explanation: Incorrect. this removes protection for applications instead of testing it.
+  answer:
+  - A
+  - D
+  explanation: The recommended lifecycle is template, audit, refine, enforce, monitor.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0019
+  difficulty: hard
+  type: single
+  question: A policy uses FilePath rules for C:\Tools\*. Standard users can write to C:\Tools. What happens by default?
+  choices:
+  - id: A
+    text: The rule applies normally because App Control ignores NTFS permissions
+    explanation: Incorrect. runtime path checks consider writability.
+  - id: B
+    text: The policy fails to convert because FilePath rules are not supported
+    explanation: Incorrect. FilePath rules are supported in current policies.
+  - id: C
+    text: Only files signed by Microsoft in C:\Tools are allowed
+    explanation: Incorrect. FilePath rules do not depend on signing.
+  - id: D
+    text: App Control checks write permissions at runtime and does not trust the file path rule when non-administrators can write to the path
+    explanation: Correct. user-writable paths are not trusted by default.
+  answer:
+  - D
+  explanation: Option 18 (Disabled:Runtime FilePath Rule Protection) turns this check off, which is not recommended.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0020
+  difficulty: hard
+  type: troubleshooting
+  question: An administrator deployed a multiple-policy-format supplemental policy with the Group Policy setting Deploy App Control for Business, but it does not take effect. What is the most likely reason?
+  choices:
+  - id: A
+    text: That Group Policy setting supports only a single policy in the single-policy format
+    explanation: Correct. multiple-format policies need CiTool, file copy, Intune or OSConfig.
+  - id: B
+    text: Group Policy can deploy App Control policies only to domain controllers
+    explanation: Incorrect. GPO can target any computer.
+  - id: C
+    text: Supplemental policies only apply after the Application Identity service starts
+    explanation: Incorrect. App Control does not depend on AppIDSvc.
+  - id: D
+    text: The supplemental policy must be signed by a public CA before Group Policy can deploy it
+    explanation: Incorrect. signing is optional and not the cause here.
+  answer:
+  - A
+  explanation: Copy {PolicyID}.cip to CiPolicies\Active or use CiTool --update-policy for multiple-format policies.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0021
+  difficulty: hard
+  type: config-task
+  question: Write the PowerShell steps to create an audit-mode App Control base policy from the DefaultWindows_Audit template on a Windows Server 2025 server, allow supplemental policies, convert it, and
+    activate it without a restart.
+  model_answer: |-
+    $tpl = 'C:\Windows\schemas\CodeIntegrity\ExamplePolicies\DefaultWindows_Audit.xml'
+    Copy-Item $tpl C:\AppControl\Base.xml
+    Set-CIPolicyIdInfo -FilePath C:\AppControl\Base.xml -PolicyName 'CORP-Server-Base' -ResetPolicyID
+    Set-RuleOption -FilePath C:\AppControl\Base.xml -Option 3     # audit mode (already in template)
+    Set-RuleOption -FilePath C:\AppControl\Base.xml -Option 17    # allow supplemental policies
+    Set-RuleOption -FilePath C:\AppControl\Base.xml -Option 16    # update policy without reboot
+    [xml]$x = Get-Content C:\AppControl\Base.xml; $id = $x.SiPolicy.PolicyID
+    ConvertFrom-CIPolicy -XmlFilePath C:\AppControl\Base.xml -BinaryFilePath "C:\AppControl\$id.cip"
+    CiTool.exe --update-policy "C:\AppControl\$id.cip"
+    CiTool.exe --list-policies
+    # Review CodeIntegrity/Operational event 3076 before removing option 3.
+  explanation: A base policy in audit mode with options 16 and 17 lets you add supplemental rules and later enforce without restarts.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original
+- id: az-802-6.1.b-q0022
+  difficulty: easy
+  type: multiple
+  question: Which rule conditions can AppLocker use to identify files? (Choose two.)
+  choices:
+  - id: A
+    text: Managed installer origin
+    explanation: Incorrect. managed installer is an App Control rule option.
+  - id: B
+    text: Kernel driver signing level
+    explanation: Incorrect. AppLocker does not control kernel drivers.
+  - id: C
+    text: File hash
+    explanation: Correct. AppLocker supports hash conditions.
+  - id: D
+    text: Intelligent Security Graph reputation
+    explanation: Incorrect. ISG authorization is an App Control option, not an AppLocker condition.
+  - id: E
+    text: Publisher (digital signature attributes)
+    explanation: Correct. AppLocker supports publisher conditions.
+  answer:
+  - C
+  - E
+  explanation: AppLocker uses path, publisher and hash conditions; App Control adds more rule types such as managed installer and ISG.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  - https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/select-types-of-rules-to-create
+  source: original

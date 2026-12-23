@@ -1,0 +1,562 @@
+certification: az-802
+topic: 6.1.g
+questions:
+- id: az-802-6.1.g-q0001
+  difficulty: easy
+  type: single
+  question: Which attack does Windows LAPS mainly reduce?
+  choices:
+  - id: A
+    text: Brute-force guessing of domain administrator passwords against domain controllers
+    explanation: Incorrect. account lockout policies address online guessing.
+  - id: B
+    text: Exploitation of buffer overflows in line-of-business server applications
+    explanation: Incorrect. exploit protection addresses memory exploits.
+  - id: C
+    text: Phishing of domain user passwords through fake websites and spoofed sign-in pages
+    explanation: Incorrect. SmartScreen and user training address phishing.
+  - id: D
+    text: Lateral movement with a shared local administrator password
+    explanation: Correct. unique per-device passwords stop one stolen hash from unlocking every server.
+  answer:
+  - D
+  explanation: LAPS gives each device a random password that rotates automatically and is backed up to AD or Microsoft Entra ID.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0002
+  difficulty: easy
+  type: single
+  question: Which directories can Windows LAPS back up a managed password to?
+  choices:
+  - id: A
+    text: The SYSVOL share of the domain or a DFS namespace used by administrators
+    explanation: Incorrect. LAPS does not write passwords to SYSVOL.
+  - id: B
+    text: Active Directory or Microsoft Entra ID, one per device
+    explanation: Correct. a device backs up to only one directory.
+  - id: C
+    text: Active Directory and Microsoft Entra ID at the same time for redundancy
+    explanation: Incorrect. dual backup is not supported.
+  - id: D
+    text: Azure Key Vault or a local encrypted file on the server's system volume
+    explanation: Incorrect. these are not LAPS backup targets.
+  answer:
+  - B
+  explanation: The policy setting is Configure password backup directory; its default is Disabled.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0003
+  difficulty: easy
+  type: single
+  question: Which cmdlet extends the AD schema for Windows LAPS?
+  choices:
+  - id: A
+    text: Update-LapsADSchema
+    explanation: Correct. it adds the msLAPS-* attributes; run it as a Schema Admins member.
+  - id: B
+    text: Install-WindowsFeature LAPS -IncludeManagementTools
+    explanation: Incorrect. Windows LAPS is built in and is not installed as a feature.
+  - id: C
+    text: Set-LapsADComputerSelfPermission
+    explanation: Incorrect. it grants computers permission to write their own password.
+  - id: D
+    text: Import-Module AdmPwd.PS; Update-AdmPwdADSchema
+    explanation: Incorrect. this extends the schema for legacy Microsoft LAPS.
+  answer:
+  - A
+  explanation: Windows LAPS uses attributes such as msLAPS-Password and msLAPS-EncryptedPassword.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0004
+  difficulty: easy
+  type: single
+  question: Where are Windows LAPS policy settings found in Group Policy?
+  choices:
+  - id: A
+    text: User Configuration > Administrative Templates > Control Panel > User Accounts
+    explanation: Incorrect. LAPS is a computer policy.
+  - id: B
+    text: Computer Configuration > Windows Settings > Security Settings > Account Policies > Password Policy
+    explanation: Incorrect. account policy controls password rules, not LAPS.
+  - id: C
+    text: Computer Configuration > Administrative Templates > System > LAPS
+    explanation: Correct. the Windows LAPS settings are under the System node.
+  - id: D
+    text: Computer Configuration > Administrative Templates > LAPS (AdmPwd)
+    explanation: Incorrect. that node belongs to legacy Microsoft LAPS.
+  answer:
+  - C
+  explanation: Windows LAPS settings can also be delivered by Intune or OSConfig.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0005
+  difficulty: easy
+  type: single
+  question: What are the Windows LAPS default password length and age?
+  choices:
+  - id: A
+    text: 14 characters and 30 days
+    explanation: Correct. these are the defaults in Password Settings.
+  - id: B
+    text: 8 characters and 90 days
+    explanation: Incorrect. these are not the defaults.
+  - id: C
+    text: 12 characters and 42 days
+    explanation: Incorrect. 42 days is the AD default maximum password age, not LAPS.
+  - id: D
+    text: 20 characters and 7 days
+    explanation: Incorrect. these are not the defaults.
+  answer:
+  - A
+  explanation: Default complexity includes uppercase, lowercase, numbers and special characters.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0006
+  difficulty: easy
+  type: single
+  question: Which Windows Server versions include Windows LAPS natively?
+  choices:
+  - id: A
+    text: Windows Server 2016 and later without any update after the RTM release
+    explanation: Incorrect. 2016 is not supported by Windows LAPS.
+  - id: B
+    text: All versions back to Windows Server 2012 R2 after installing RSAT
+    explanation: Incorrect. RSAT does not add Windows LAPS.
+  - id: C
+    text: Only Windows Server 2025, with older versions requiring the LAPS.x64.msi package
+    explanation: Incorrect. Windows LAPS was added to 2019 and 2022 by an update.
+  - id: D
+    text: Windows Server 2019 and 2022 with the April 2023 update, and Windows Server 2025
+    explanation: Correct. Windows LAPS is built into these versions.
+  answer:
+  - D
+  explanation: Legacy Microsoft LAPS used an MSI package and the ms-Mcs-AdmPwd attribute.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0007
+  difficulty: medium
+  type: powershell
+  question: Which command grants computers in OU=Servers,DC=corp,DC=example,DC=com permission to write their own LAPS password to AD?
+  choices:
+  - id: A
+    text: Set-LapsADReadPasswordPermission -Identity 'OU=Servers,DC=corp,DC=example,DC=com' -AllowedPrincipals 'CORP\SELF'
+    explanation: Incorrect. this grants read permission to principals.
+  - id: B
+    text: Set-LapsADResetPasswordPermission -Identity 'OU=Servers,DC=corp,DC=example,DC=com' -AllowedPrincipals 'CORP\Domain Computers'
+    explanation: Incorrect. this lets principals request a reset.
+  - id: C
+    text: Set-LapsADComputerSelfPermission -Identity 'OU=Servers,DC=corp,DC=example,DC=com'
+    explanation: Correct. computers need self-write on their objects.
+  - id: D
+    text: Update-LapsADSchema -Identity 'OU=Servers,DC=corp,DC=example,DC=com' -Self
+    explanation: Incorrect. Update-LapsADSchema has no such parameters.
+  answer:
+  - C
+  explanation: Then grant a support group read access with Set-LapsADReadPasswordPermission.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0008
+  difficulty: medium
+  type: single
+  question: Which requirement must be met to encrypt Windows LAPS passwords in Active Directory?
+  choices:
+  - id: A
+    text: An enterprise certification authority that issues LAPS certificates to members
+    explanation: Incorrect. LAPS encryption does not use a CA.
+  - id: B
+    text: Domain functional level Windows Server 2016 or higher
+    explanation: Correct. encryption, password history and DSRM backup need DFL 2016.
+  - id: C
+    text: Forest functional level Windows Server 2025 or higher on all domains of the forest
+    explanation: Incorrect. 2025 FFL is not required.
+  - id: D
+    text: BitLocker enabled on all domain controllers in the domain
+    explanation: Incorrect. BitLocker is not a requirement.
+  answer:
+  - B
+  explanation: The Configure authorized password decryptors setting defines who can decrypt; the default is Domain Admins.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0009
+  difficulty: medium
+  type: single
+  question: Which group can decrypt an encrypted LAPS password in AD by default?
+  choices:
+  - id: A
+    text: Authenticated Users
+    explanation: Incorrect. everyone authenticated cannot decrypt LAPS passwords.
+  - id: B
+    text: Domain Admins
+    explanation: Correct. Domain Admins is the default authorized decryptor.
+  - id: C
+    text: Server Operators
+    explanation: Incorrect. it is not the default decryptor.
+  - id: D
+    text: Account Operators
+    explanation: Incorrect. it is not the default decryptor.
+  answer:
+  - B
+  explanation: Use Configure authorized password decryptors to delegate decryption to a helpdesk group.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0010
+  difficulty: medium
+  type: single
+  question: Which Windows LAPS feature applies only to domain controllers?
+  choices:
+  - id: A
+    text: Automatic account management in Windows Server 2025
+    explanation: Incorrect. it manages local accounts on non-DC devices.
+  - id: B
+    text: Post-authentication actions after a password is used
+    explanation: Incorrect. these apply to managed local accounts on members.
+  - id: C
+    text: Password rotation of the built-in Administrator account
+    explanation: Incorrect. DCs have no local SAM Administrator to rotate.
+  - id: D
+    text: Backup of the DSRM account password
+    explanation: Correct. DCs can back up their DSRM password with LAPS.
+  answer:
+  - D
+  explanation: DSRM backup requires encryption and DFL 2016.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0011
+  difficulty: medium
+  type: single
+  question: A LAPS-managed password was used to sign in to SRV01. What do default post-authentication actions do after the grace period?
+  choices:
+  - id: A
+    text: Reset the password and sign out the managed account
+    explanation: Correct. the default action resets the password and logs off.
+  - id: B
+    text: Restart the server and keep the same password
+    explanation: Incorrect. the default does not keep the password.
+  - id: C
+    text: Disable the managed account permanently
+    explanation: Incorrect. disabling is not the default action.
+  - id: D
+    text: Send an email to Domain Admins
+    explanation: Incorrect. LAPS does not send email.
+  answer:
+  - A
+  explanation: The default grace period is 24 hours; Windows Server 2025 adds an option to terminate remaining processes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0012
+  difficulty: medium
+  type: multiple
+  question: Which features are new in Windows LAPS on Windows Server 2025? (Choose two.)
+  choices:
+  - id: A
+    text: Encrypted password storage in AD
+    explanation: Incorrect. encryption was already available before 2025.
+  - id: B
+    text: Image rollback detection with msLAPS-CurrentPasswordVersion
+    explanation: Correct. LAPS detects a rollback and rotates the password.
+  - id: C
+    text: Automatic account management
+    explanation: Correct. LAPS can create and manage a local account with a chosen or random name.
+  - id: D
+    text: DSRM password backup
+    explanation: Incorrect. DSRM backup was available before 2025.
+  - id: E
+    text: Backup to Microsoft Entra ID
+    explanation: Incorrect. Entra ID backup was available before 2025.
+  answer:
+  - B
+  - C
+  explanation: Windows Server 2025 also adds passphrases and a readability option.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0013
+  difficulty: medium
+  type: powershell
+  question: Which cmdlet forces Windows LAPS on the local server to process its policy immediately?
+  choices:
+  - id: A
+    text: Update-LapsADSchema -Verbose -Confirm:$false
+    explanation: Incorrect. this extends the schema.
+  - id: B
+    text: gpupdate /target:computer /force /wait:0 /boot
+    explanation: Incorrect. gpupdate refreshes Group Policy but does not trigger the LAPS cycle.
+  - id: C
+    text: Invoke-LapsPolicyProcessing
+    explanation: Correct. it runs the LAPS policy cycle now.
+  - id: D
+    text: Reset-LapsPassword -Identity SRV01 -Force
+    explanation: Incorrect. Reset-LapsPassword rotates the password locally and has no -Identity parameter.
+  answer:
+  - C
+  explanation: LAPS processes its policy in a background cycle about once an hour.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0014
+  difficulty: medium
+  type: single
+  question: Where do you look for Windows LAPS processing events on a managed server?
+  choices:
+  - id: A
+    text: Windows Logs > Application, source AdmPwd
+    explanation: Incorrect. AdmPwd is legacy LAPS.
+  - id: B
+    text: Windows Logs > Security, event 4723 for password change attempts
+    explanation: Incorrect. this logs password change attempts in general.
+  - id: C
+    text: Applications and Services Logs > Microsoft > Windows > GroupPolicy > Operational
+    explanation: Incorrect. it logs GPO processing, not LAPS operations.
+  - id: D
+    text: Applications and Services Logs > Microsoft > Windows > LAPS > Operational
+    explanation: Correct. LAPS logs its processing events here.
+  answer:
+  - D
+  explanation: Use Get-WinEvent -LogName 'Microsoft-Windows-LAPS/Operational' to review events.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0015
+  difficulty: medium
+  type: scenario
+  question: A helpdesk group GG-Tier1-Helpdesk must read LAPS passwords for servers in OU=Tier1,OU=Servers. Passwords are encrypted. Which two configurations are needed?
+  choices:
+  - id: A
+    text: Grant the group Full Control on the domain root and disable encryption
+    explanation: Incorrect. this is excessive and weakens security.
+  - id: B
+    text: Set-LapsADReadPasswordPermission on the OU and add the group to Configure authorized password decryptors
+    explanation: Correct. read permission and decryption rights are separate.
+  - id: C
+    text: Set-LapsADComputerSelfPermission for the group on the OU and enable DSRM backup
+    explanation: Incorrect. self permission and DSRM are unrelated.
+  - id: D
+    text: Add the group to Domain Admins and grant self permission on the OU
+    explanation: Incorrect. Domain Admins is excessive and self permission is for computers.
+  answer:
+  - B
+  explanation: Keep access scoped to the tier the helpdesk supports.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0016
+  difficulty: medium
+  type: single
+  question: Can Windows LAPS and legacy Microsoft LAPS manage the same local account at the same time?
+  choices:
+  - id: A
+    text: No; during migration use legacy emulation mode or separate accounts, but not both managing one account
+    explanation: Correct. both products would fight over the password.
+  - id: B
+    text: Yes, as long as both write to Microsoft Entra ID
+    explanation: Incorrect. legacy LAPS does not support Entra ID.
+  - id: C
+    text: Yes, provided both products use the same password age and complexity settings
+    explanation: Incorrect. matching settings do not prevent both from rotating the password.
+  - id: D
+    text: Yes; Windows LAPS writes encrypted values and legacy LAPS writes plaintext for compatibility
+    explanation: Incorrect. they cannot share one account.
+  answer:
+  - A
+  explanation: Plan the migration so only one product manages each account.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0017
+  difficulty: hard
+  type: troubleshooting
+  question: Windows LAPS is configured to back up to AD, but SRV09 logs that it cannot update its password in AD. Other servers in the same OU work. What should you check first?
+  choices:
+  - id: A
+    text: Whether the forest functional level is 2025
+    explanation: Incorrect. LAPS does not need FFL 2025.
+  - id: B
+    text: Whether SRV09 has Credential Guard enabled
+    explanation: Incorrect. Credential Guard does not block LAPS updates.
+  - id: C
+    text: Whether the computer object of SRV09 is outside the OU where self permission was granted
+    explanation: Correct. self permission applies per OU.
+  - id: D
+    text: Whether Defender SmartScreen blocks the LAPS service
+    explanation: Incorrect. SmartScreen does not affect LAPS.
+  answer:
+  - C
+  explanation: Also verify connectivity to a writable domain controller and review the LAPS/Operational log.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0018
+  difficulty: hard
+  type: scenario
+  question: An administrator restores SRV12 from a snapshot taken two weeks ago. The current LAPS password from AD does not work on SRV12 anymore. On Windows Server 2025 with the latest schema, what happens
+    next?
+  choices:
+  - id: A
+    text: LAPS detects the rollback by comparing msLAPS-CurrentPasswordVersion and rotates the password
+    explanation: Correct. image rollback detection handles this case.
+  - id: B
+    text: The administrator must rebuild the server because LAPS cannot recover
+    explanation: Incorrect. LAPS rotates a new password automatically.
+  - id: C
+    text: The local account is disabled until a Domain Admin reenables it
+    explanation: Incorrect. the account is not disabled.
+  - id: D
+    text: AD restores the older password automatically from history
+    explanation: Incorrect. AD does not push passwords to the device.
+  answer:
+  - A
+  explanation: Rollback detection requires the updated schema; without it LAPS logs a warning and continues.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0019
+  difficulty: hard
+  type: single
+  question: Which command reads the current LAPS password metadata for SRV01 from AD without displaying the password value?
+  choices:
+  - id: A
+    text: Get-ADComputer SRV01 -Properties ms-Mcs-AdmPwd
+    explanation: Incorrect. this reads the legacy attribute.
+  - id: B
+    text: Get-LapsDiagnostics -ComputerName SRV01 -Password
+    explanation: Incorrect. it collects diagnostics and has no -Password switch.
+  - id: C
+    text: Get-ADComputer SRV01 -Properties msLAPS-EncryptedPassword
+    explanation: Incorrect. this returns encrypted bytes, not usable metadata.
+  - id: D
+    text: Get-LapsADPassword -Identity SRV01
+    explanation: Correct. without -AsPlainText the password is returned as a SecureString.
+  answer:
+  - D
+  explanation: The output shows the account, expiration time and source without revealing the password in clear text.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0020
+  difficulty: hard
+  type: multiple
+  question: Which settings control Windows LAPS behavior and are valid policy settings? (Choose three.)
+  choices:
+  - id: A
+    text: Configure password backup directory
+    explanation: Correct. it selects AD, Entra ID or Disabled.
+  - id: B
+    text: Configure size of encrypted password history
+    explanation: Correct. it keeps 0 to 12 previous encrypted passwords.
+  - id: C
+    text: Configure LAPS replication interval
+    explanation: Incorrect. no such setting exists.
+  - id: D
+    text: Do not allow password expiration time longer than required by policy
+    explanation: Correct. it limits manual expiration extensions.
+  - id: E
+    text: Configure LAPS SMTP server
+    explanation: Incorrect. LAPS has no email setting.
+  answer:
+  - A
+  - B
+  - D
+  explanation: Name of administrator account to manage lets LAPS manage a custom local account instead of the built-in one.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0021
+  difficulty: hard
+  type: config-task
+  question: Write the PowerShell steps to prepare AD for Windows LAPS for OU=Servers,DC=corp,DC=example,DC=com with read access for CORP\GG-Server-Admins, and to force processing and an immediate rotation
+    on SRV01 afterwards.
+  model_answer: |-
+    # once per forest, as a member of Schema Admins
+    Update-LapsADSchema
+    Set-LapsADComputerSelfPermission -Identity 'OU=Servers,DC=corp,DC=example,DC=com'
+    Set-LapsADReadPasswordPermission -Identity 'OU=Servers,DC=corp,DC=example,DC=com' -AllowedPrincipals 'CORP\GG-Server-Admins'
+    Set-LapsADResetPasswordPermission -Identity 'OU=Servers,DC=corp,DC=example,DC=com' -AllowedPrincipals 'CORP\GG-Server-Admins'
+    # GPO: Computer Configuration > Administrative Templates > System > LAPS
+    #   Configure password backup directory = Active Directory; Enable password encryption = Enabled;
+    #   Configure authorized password decryptors = CORP\GG-Server-Admins
+    # on SRV01
+    Invoke-LapsPolicyProcessing
+    Reset-LapsPassword
+    Get-LapsADPassword -Identity SRV01      # metadata only; password returned as SecureString
+  explanation: Schema, self permission, read/reset rights, then the GPO; Invoke-LapsPolicyProcessing and Reset-LapsPassword act on the device.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original
+- id: az-802-6.1.g-q0022
+  difficulty: medium
+  type: single
+  question: Which ADUC element shows the LAPS password and expiration for a computer when Windows LAPS is used?
+  choices:
+  - id: A
+    text: The Password Replication Policy tab on the computer object
+    explanation: Incorrect. that tab belongs to RODC objects.
+  - id: B
+    text: The LAPS tab in the computer properties
+    explanation: Correct. Windows LAPS adds a LAPS tab to ADUC.
+  - id: C
+    text: The Attribute Editor value ms-Mcs-AdmPwd on the computer object
+    explanation: Incorrect. that is the legacy attribute.
+  - id: D
+    text: The Delegation tab on the computer object
+    explanation: Incorrect. it configures Kerberos delegation.
+  answer:
+  - B
+  explanation: Access to the tab still depends on read and decryption permissions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  - https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-management-policy-settings
+  source: original

@@ -1,0 +1,563 @@
+certification: az-802
+topic: 6.2.b
+questions:
+- id: az-802-6.2.b-q0001
+  difficulty: easy
+  type: single
+  question: What does Microsoft Entra Password Protection add to an on-premises AD DS domain?
+  choices:
+  - id: A
+    text: It forces multifactor authentication for every interactive logon to domain-joined computers
+    explanation: Incorrect. MFA is a separate control.
+  - id: B
+    text: It replaces the AD password policy with a cloud-managed policy that sets length and history
+    explanation: Incorrect. the AD policy still applies.
+  - id: C
+    text: It rejects known weak passwords and their variants when passwords are changed or set
+    explanation: Correct. it applies banned-password lists on DCs.
+  - id: D
+    text: It synchronizes password hashes from AD DS to Microsoft Entra ID for cloud sign-in
+    explanation: Incorrect. that is password hash sync in Entra Connect.
+  answer:
+  - C
+  explanation: It complements, rather than replaces, the AD password policy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0002
+  difficulty: easy
+  type: multiple
+  question: Which two components are installed on-premises for Entra Password Protection? (Choose two.)
+  choices:
+  - id: A
+    text: The Azure Connected Machine agent
+    explanation: Incorrect. it connects servers to Azure Arc.
+  - id: B
+    text: The Entra Connect Health agent for AD DS
+    explanation: Incorrect. Connect Health monitors sync and AD DS health.
+  - id: C
+    text: The Microsoft Monitoring Agent
+    explanation: Incorrect. MMA is a legacy monitoring agent.
+  - id: D
+    text: The Proxy service
+    explanation: Correct. it forwards policy download requests from DCs to Microsoft Entra ID.
+  - id: E
+    text: The DC Agent service with its password filter DLL
+    explanation: Correct. it evaluates passwords on each writable domain controller.
+  answer:
+  - D
+  - E
+  explanation: Install the proxy on at least two member servers for availability.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0003
+  difficulty: easy
+  type: single
+  question: Where must the DC Agent be installed?
+  choices:
+  - id: A
+    text: On every writable domain controller in the domain
+    explanation: Correct. each writable DC evaluates password changes it processes.
+  - id: B
+    text: On read-only domain controllers only
+    explanation: Incorrect. RODCs forward password changes to writable DCs.
+  - id: C
+    text: On every member server and client computer of the domain
+    explanation: Incorrect. password changes are processed on DCs.
+  - id: D
+    text: On one domain controller that holds the PDC emulator role
+    explanation: Incorrect. other DCs would not enforce the policy.
+  answer:
+  - A
+  explanation: The agent's password filter is loaded at boot, so installing it requires a DC restart.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0004
+  difficulty: easy
+  type: single
+  question: Do domain controllers running the DC Agent need direct Internet access?
+  choices:
+  - id: A
+    text: Yes; each DC must reach Entra ID over HTTPS
+    explanation: Incorrect. the proxy handles Internet communication.
+  - id: B
+    text: Yes; each DC must open inbound TCP 443 from Entra ID
+    explanation: Incorrect. no inbound ports from the Internet are needed.
+  - id: C
+    text: Only the PDC emulator needs Internet access
+    explanation: Incorrect. no DC needs direct Internet access.
+  - id: D
+    text: No; they get the policy through the proxy service
+    explanation: Correct. DCs never contact Microsoft Entra ID directly.
+  answer:
+  - D
+  explanation: The proxy reaches Entra ID over HTTPS; DCs reach the proxy over RPC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0005
+  difficulty: easy
+  type: single
+  question: Which mode is the default when you enable password protection for Windows Server Active Directory?
+  choices:
+  - id: A
+    text: Disabled
+    explanation: Incorrect. enabling the feature turns it on in audit mode by default.
+  - id: B
+    text: Audit
+    explanation: Correct. weak passwords are logged but still accepted.
+  - id: C
+    text: Enforced
+    explanation: Incorrect. enforcement must be selected explicitly.
+  - id: D
+    text: Report-only with MFA
+    explanation: Incorrect. that is a Conditional Access concept.
+  answer:
+  - B
+  explanation: Start in audit mode to see the impact before enforcing.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0006
+  difficulty: easy
+  type: single
+  question: Which license is required to use Entra Password Protection with on-premises AD DS?
+  choices:
+  - id: A
+    text: Microsoft Defender for Servers Plan 1
+    explanation: Incorrect. this licenses server protection.
+  - id: B
+    text: Windows Server CAL only
+    explanation: Incorrect. CALs do not license this Entra feature.
+  - id: C
+    text: Microsoft Entra ID P1 or P2
+    explanation: Correct. on-premises integration requires a premium license.
+  - id: D
+    text: Microsoft Entra ID Free
+    explanation: Incorrect. the free tier covers cloud-only users with the global list.
+  answer:
+  - C
+  explanation: The global banned list protects cloud-only users even with the free tier.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0007
+  difficulty: medium
+  type: single
+  question: How do the DC Agent and the proxy service communicate?
+  choices:
+  - id: A
+    text: HTTPS on TCP 443 from the DC to the proxy
+    explanation: Incorrect. HTTPS is used from the proxy to Entra ID.
+  - id: B
+    text: 'RPC over TCP: port 135 then a dynamic port, or a configured static port'
+    explanation: Correct. the proxy listens on RPC.
+  - id: C
+    text: SMB on TCP 445 through SYSVOL replication only
+    explanation: Incorrect. SYSVOL stores the policy but does not carry requests.
+  - id: D
+    text: LDAP on TCP 389 from the proxy to the DC
+    explanation: Incorrect. the agent initiates RPC to the proxy.
+  answer:
+  - B
+  explanation: Use Set-AzureADPasswordProtectionProxyConfiguration -StaticPort to fix the port, then restart the proxy service.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0008
+  difficulty: medium
+  type: single
+  question: Where is the downloaded password policy stored so that all DCs in the domain receive it?
+  choices:
+  - id: A
+    text: In a folder in SYSVOL, replicated by DFSR
+    explanation: Correct. each DC reads the policy locally.
+  - id: B
+    text: In a new AD schema class added during setup
+    explanation: Incorrect. the feature makes no schema changes.
+  - id: C
+    text: In the registry of the PDC emulator only
+    explanation: Incorrect. the policy is not stored there.
+  - id: D
+    text: On the proxy server's local disk only
+    explanation: Incorrect. DCs do not read files from the proxy.
+  answer:
+  - A
+  explanation: SYSVOL must replicate with DFSR, not FRS, for this feature.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0009
+  difficulty: medium
+  type: single
+  question: What happens when a DC Agent has not yet downloaded any policy and a user changes the password?
+  choices:
+  - id: A
+    text: The change is queued until the proxy responds
+    explanation: Incorrect. the change is processed immediately.
+  - id: B
+    text: The DC contacts Entra ID directly to download the policy
+    explanation: Incorrect. DCs never contact Entra ID directly.
+  - id: C
+    text: The password is rejected until a policy is available
+    explanation: Incorrect. the agent does not fail closed.
+  - id: D
+    text: The password is accepted and a warning is logged
+    explanation: Correct. without a policy the agent fails open.
+  answer:
+  - D
+  explanation: Check proxy registration and connectivity with Test-AzureADPasswordProtectionProxyHealth.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0010
+  difficulty: medium
+  type: calculation
+  question: The custom banned list contains "contoso". Entra Password Protection normalizes and scores the new password "C0ntoso!1". The minimum score is 5 points. What is the result?
+  choices:
+  - id: A
+    text: 'Rejected: 1 point for the banned word and 2 for "!1" gives 3 points'
+    explanation: Correct. normalization turns 0 into o, so "contoso" matches.
+  - id: B
+    text: 'Accepted: 9 characters give 9 points'
+    explanation: Incorrect. banned words count as one point together.
+  - id: C
+    text: 'Accepted: "C0ntoso" does not match because of the zero'
+    explanation: Incorrect. normalization substitutes common characters.
+  - id: D
+    text: 'Rejected: any password that contains a banned word is always rejected'
+    explanation: Incorrect. enough remaining characters can still pass.
+  answer:
+  - A
+  explanation: Each banned word found counts as 1 point and each remaining character as 1 point; at least 5 points are required.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0011
+  difficulty: medium
+  type: calculation
+  question: With "contoso" on the custom list, a user sets "C0ntoso2026!". How many points does it score and is it accepted?
+  choices:
+  - id: A
+    text: 1 point, rejected
+    explanation: Incorrect. the remaining characters also score.
+  - id: B
+    text: 6 points, accepted
+    explanation: Correct. 1 point for contoso plus 5 points for "2026!".
+  - id: C
+    text: 12 points, accepted
+    explanation: Incorrect. the banned word counts as a single point.
+  - id: D
+    text: 3 points, rejected
+    explanation: Incorrect. the remaining characters give more points.
+  answer:
+  - B
+  explanation: This is why the AD minimum length remains important alongside banned lists.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0012
+  difficulty: medium
+  type: single
+  question: How many entries can the custom banned password list contain?
+  choices:
+  - id: A
+    text: Unlimited terms
+    explanation: Incorrect. the list has a limit.
+  - id: B
+    text: Up to 10,000 terms
+    explanation: Incorrect. the limit is lower.
+  - id: C
+    text: Up to 1,000 terms
+    explanation: Correct. the custom list supports up to 1,000 short terms.
+  - id: D
+    text: Up to 100 terms
+    explanation: Incorrect. the limit is higher.
+  answer:
+  - C
+  explanation: Variants such as leetspeak substitutions do not need separate entries.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0013
+  difficulty: medium
+  type: powershell
+  question: Which cmdlet registers the on-premises AD forest with Microsoft Entra ID for password protection?
+  choices:
+  - id: A
+    text: Register-AzureADPasswordProtectionProxy
+    explanation: Incorrect. it registers a proxy server.
+  - id: B
+    text: Set-AzureADPasswordProtectionProxyConfiguration
+    explanation: Incorrect. it configures proxy options such as a static port.
+  - id: C
+    text: Test-AzureADPasswordProtectionProxyHealth
+    explanation: Incorrect. it tests proxy health.
+  - id: D
+    text: Register-AzureADPasswordProtectionForest
+    explanation: Correct. it registers the forest; it requires Enterprise Admin rights on-premises.
+  answer:
+  - D
+  explanation: Register at least one proxy and the forest; use -AuthenticateUsingDeviceCode on Server Core.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0014
+  difficulty: medium
+  type: single
+  question: Where in the Microsoft Entra admin center do you add custom banned passwords and switch the on-premises mode to Enforced?
+  choices:
+  - id: A
+    text: Conditional Access > Named locations
+    explanation: Incorrect. it defines trusted locations.
+  - id: B
+    text: Entra Connect > Password hash synchronization
+    explanation: Incorrect. it configures sync.
+  - id: C
+    text: Authentication methods > Password protection
+    explanation: Correct. it holds the custom list and on-premises settings.
+  - id: D
+    text: Identity Protection > Sign-in risk policy
+    explanation: Incorrect. it handles risky sign-ins.
+  answer:
+  - C
+  explanation: The same page includes Smart Lockout settings for cloud sign-ins.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0015
+  difficulty: medium
+  type: multiple
+  question: Which statements about Entra Password Protection on-premises are true? (Choose two.)
+  choices:
+  - id: A
+    text: It requires DCs to open inbound ports from the Internet
+    explanation: Incorrect. no inbound Internet ports are needed.
+  - id: B
+    text: It evaluates passwords only when they are changed or set
+    explanation: Correct. existing weak passwords stay until changed.
+  - id: C
+    text: It makes no AD schema changes
+    explanation: Correct. the design requires no schema extension.
+  - id: D
+    text: It scans all existing password hashes daily
+    explanation: Incorrect. it does not scan stored passwords.
+  - id: E
+    text: It replaces length and complexity rules in AD
+    explanation: Incorrect. AD rules still apply.
+  answer:
+  - B
+  - C
+  explanation: A password must satisfy every password filter and the AD policy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0016
+  difficulty: medium
+  type: single
+  question: Which requirement applies to the proxy service host?
+  choices:
+  - id: A
+    text: A read-only domain controller in a perimeter network
+    explanation: Incorrect. the proxy is not supported on RODCs.
+  - id: B
+    text: A workgroup server in the DMZ with no domain trust
+    explanation: Incorrect. the proxy must be joined to the forest.
+  - id: C
+    text: Any Windows client running Windows 11
+    explanation: Incorrect. the proxy runs on Windows Server.
+  - id: D
+    text: A domain-joined member server; DCs need Access this computer from the network on it
+    explanation: Correct. DCs must be able to connect to the proxy.
+  answer:
+  - D
+  explanation: Windows Server 2012 R2 or later, .NET 4.7.2 and the Universal C Runtime are required.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0017
+  difficulty: hard
+  type: troubleshooting
+  question: Audit mode has run for weeks, but the DC Agent Admin logs show no policy has ever been downloaded. Test-AzureADPasswordProtectionProxyHealth reports a registration failure. What is the likely
+    cause?
+  choices:
+  - id: A
+    text: The custom banned list is empty
+    explanation: Incorrect. an empty custom list still downloads the global list.
+  - id: B
+    text: The forest or proxy registration with the Entra tenant was not completed
+    explanation: Correct. the proxy cannot download policies without registration.
+  - id: C
+    text: The DC Agent was installed without a DC restart
+    explanation: Incorrect. this would prevent password filtering, not proxy registration.
+  - id: D
+    text: SYSVOL uses DFSR instead of FRS
+    explanation: Incorrect. DFSR is the required replication.
+  answer:
+  - B
+  explanation: Run Register-AzureADPasswordProtectionProxy and Register-AzureADPasswordProtectionForest with an authorized account.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0018
+  difficulty: hard
+  type: scenario
+  question: After switching to Enforced, a new DC promotion fails because the DSRM password provided by the deployment script is rejected. What is the best fix?
+  choices:
+  - id: A
+    text: Use a strong DSRM password that satisfies banned-list scoring
+    explanation: Correct. the DC Agent on existing DCs evaluates it.
+  - id: B
+    text: Uninstall the DC Agent from all DCs before every promotion
+    explanation: Incorrect. this removes protection.
+  - id: C
+    text: Disable the Key Distribution Service on DCs
+    explanation: Incorrect. it is a requirement for the agent.
+  - id: D
+    text: Switch back to Audit permanently
+    explanation: Incorrect. this weakens protection for all users.
+  answer:
+  - A
+  explanation: Weak automation passwords often surface after enforcement; fix the scripts.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0019
+  difficulty: hard
+  type: single
+  question: A user changes their password through an RODC-located branch. Where is the password evaluated by Entra Password Protection?
+  choices:
+  - id: A
+    text: In Microsoft Entra ID directly
+    explanation: Incorrect. evaluation occurs on DCs.
+  - id: B
+    text: On a writable DC with the DC Agent, because the RODC forwards the change
+    explanation: Correct. RODCs do not process password changes themselves.
+  - id: C
+    text: On the RODC by its own DC Agent
+    explanation: Incorrect. the agent is not needed on RODCs.
+  - id: D
+    text: On the proxy service in the branch
+    explanation: Incorrect. the proxy does not evaluate passwords.
+  answer:
+  - B
+  explanation: Install the agent on all writable DCs so every change is evaluated.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0020
+  difficulty: hard
+  type: multiple
+  question: Which actions improve availability of Entra Password Protection on-premises? (Choose two.)
+  choices:
+  - id: A
+    text: Make sure SYSVOL replication is healthy
+    explanation: Correct. policies are distributed through SYSVOL.
+  - id: B
+    text: Register the forest in two different tenants
+    explanation: Incorrect. a forest can register with only one tenant.
+  - id: C
+    text: Install the proxy on RODCs
+    explanation: Incorrect. the proxy is not supported on RODCs.
+  - id: D
+    text: Install at least two proxy servers
+    explanation: Correct. DC agents can use any available registered proxy.
+  - id: E
+    text: Remove the DC Agent from the PDC emulator
+    explanation: Incorrect. every writable DC needs the agent.
+  answer:
+  - A
+  - D
+  explanation: The agent checks the policy age about every hour after startup.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0021
+  difficulty: hard
+  type: config-task
+  question: List the PowerShell and installer steps to deploy the proxy on SRV-PP01 and the DC Agent on DC01 for the forest corp.example.com, and to verify proxy health.
+  model_answer: |-
+    # SRV-PP01 (member server)
+    .\AzureADPasswordProtectionProxySetup.exe /quiet
+    Import-Module AzureADPasswordProtection
+    Register-AzureADPasswordProtectionProxy -AccountUpn 'pp-admin@corp.example.com'
+    Register-AzureADPasswordProtectionForest -AccountUpn 'pp-admin@corp.example.com'
+    Test-AzureADPasswordProtectionProxyHealth -TestAll
+    # DC01 (repeat on every writable DC), then restart in a maintenance window
+    msiexec.exe /i AzureADPasswordProtectionDCAgentSetup.msi /quiet /qn /norestart
+    Restart-Computer
+    # Entra admin center: Authentication methods > Password protection:
+    #   Enable password protection on Windows Server Active Directory = Yes, Mode = Audit
+  explanation: Proxy first, then register, then agents with restarts; start in Audit mode.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original
+- id: az-802-6.2.b-q0022
+  difficulty: hard
+  type: single
+  question: Why does the evaluation algorithm normalize passwords before checking banned words?
+  choices:
+  - id: A
+    text: So that passwords can be stored in reversible form
+    explanation: Incorrect. normalization is only used for evaluation.
+  - id: B
+    text: So that the password can be sent to Entra ID in clear text
+    explanation: Incorrect. clear-text passwords never leave the DC.
+  - id: C
+    text: So that complexity rules no longer need to be enforced by AD
+    explanation: Incorrect. AD rules remain.
+  - id: D
+    text: So that substitutions like 0 for o, @ for a and $ for s still match banned terms
+    explanation: Correct. normalization defeats common character swaps.
+  answer:
+  - D
+  explanation: Fuzzy matching also catches banned words with one character difference.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/concept-password-ban-bad-on-premises
+  - https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-ban-bad-on-premises-deploy
+  source: original

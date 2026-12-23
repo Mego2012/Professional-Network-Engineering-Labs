@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `enarsi-lab-09-01-infrastructure-services` |
 | Track / Module | CCNP ENARSI — [09 Infrastructure Services and Security](../../README.md) |
+| Level | Fundamentals (lab.yaml `level`) |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | GNS3, EVE-NG, CML (IOSv 15.9(3)M, IOSvL2 15.2, Ubuntu server) |
+| Requirements | IOSv, IOSvL2, Ubuntu Server, VPCS/Linux (all free or CML reference images; 7 nodes exceed CML-Free) |
 | Exam mapping | ENARSI 300-410 v1.1 — 3.1–3.4, 4.1–4.6 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -257,3 +259,12 @@ guard. Configs: [ISP](configs/final/ISP.cfg) · [R1](configs/final/R1.cfg) ·
 - IP SLA is only as useful as the track object and route that consume it.
 
 > **ملاحظة:** في DHCPv6 لا يوجد خيار للبوابة الافتراضية؛ يحصل الجهاز عليها دائماً من رسائل Router Advertisement.
+
+## 14. Cleanup and Reset
+
+On SRV1 stop and remove what the lab installed if the VM is reused (`sudo systemctl stop tacacs_plus nfdump`,
+delete `/var/cache/nfdump/*` and the lab lines in `/etc/rsyslog.d/`). On R1, release test leases with
+`clear ip dhcp binding *` and `clear ipv6 dhcp binding *`, clear SLA and flow statistics
+(`clear flow exporter FNF-EXP statistics`), then re-paste `configs/final/` or `write erase` + `reload` every
+device. If you locked yourself out while testing AAA, use the console method list CONSOLE (local only) to recover.
+Finally stop, wipe and delete the lab in CML (or delete the GNS3/EVE-NG project).

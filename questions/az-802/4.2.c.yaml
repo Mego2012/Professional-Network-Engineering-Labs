@@ -1,0 +1,318 @@
+certification: az-802
+topic: "4.2.c"
+questions:
+  - id: az-802-4.2.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which elements does every DHCPv4 scope define at a minimum?"
+    choices:
+      - {id: A, text: "A failover partner and a shared secret", explanation: "Incorrect. Failover is optional."}
+      - {id: B, text: "The MAC addresses of every client allowed", explanation: "Incorrect. MAC filters are optional and server-wide."}
+      - {id: C, text: "A range, a subnet mask and a lease duration", explanation: "Correct. These are required when creating a scope."}
+      - {id: D, text: "A list of DNS zones and their replication scope", explanation: "Incorrect. DNS zones are not part of a scope."}
+    answer: [C]
+    explanation: "Exclusions, reservations and options are added to a scope as needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0002
+    difficulty: easy
+    type: single
+    question: "What is the purpose of an exclusion range in a DHCP scope?"
+    choices:
+      - {id: A, text: "Addresses blocked by the firewall", explanation: "Incorrect. DHCP does not configure firewalls."}
+      - {id: B, text: "Addresses the server will not lease", explanation: "Correct. Use exclusions for statically configured devices inside the range."}
+      - {id: C, text: "Addresses given only to failover partners", explanation: "Incorrect. Failover partners lease from the same scope."}
+      - {id: D, text: "Addresses that only reserved clients can use", explanation: "Incorrect. Reservations are separate objects."}
+    answer: [B]
+    explanation: "Add-DhcpServerv4ExclusionRange -ScopeId 10.30.0.0 -StartRange 10.30.0.1 -EndRange 10.30.0.20."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0003
+    difficulty: easy
+    type: single
+    question: "Which object combines several scopes so that one server can serve multiple logical IP subnets on the same physical segment?"
+    choices:
+      - {id: A, text: "A superscope", explanation: "Correct. Superscopes support multinets on one segment."}
+      - {id: B, text: "A multicast scope", explanation: "Incorrect. Multicast scopes (MADCAP) lease multicast addresses."}
+      - {id: C, text: "A failover relationship", explanation: "Incorrect. Failover adds a partner server, not subnets."}
+      - {id: D, text: "A DHCP policy", explanation: "Incorrect. Policies change options or ranges for groups of clients."}
+    answer: [A]
+    explanation: "Add-DhcpServerv4Superscope -SuperscopeName Floor2 -ScopeId 10.30.0.0,10.31.0.0."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0004
+    difficulty: easy
+    type: single
+    question: "Which scope state stops a scope from leasing new addresses without deleting it?"
+    choices:
+      - {id: A, text: "Reserved", explanation: "Incorrect. Reserved describes addresses, not scope state."}
+      - {id: B, text: "Paused", explanation: "Incorrect. There is no Paused scope state."}
+      - {id: C, text: "Excluded", explanation: "Incorrect. There is no Excluded scope state."}
+      - {id: D, text: "Inactive", explanation: "Correct. Set-DhcpServerv4Scope -State InActive deactivates the scope."}
+    answer: [D]
+    explanation: "Scopes are Active or Inactive; existing clients keep their leases until they try to renew."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0005
+    difficulty: easy
+    type: single
+    question: "Which DHCP option at scope level provides the DNS suffix corp.example.com to clients?"
+    choices:
+      - {id: A, text: "015 DNS Domain Name", explanation: "Correct. Option 15 delivers the connection-specific DNS suffix."}
+      - {id: B, text: "006 DNS Servers", explanation: "Incorrect. Option 6 lists DNS server addresses."}
+      - {id: C, text: "044 WINS/NBNS Servers", explanation: "Incorrect. Option 44 lists WINS servers."}
+      - {id: D, text: "003 Router", explanation: "Incorrect. Option 3 lists gateways."}
+    answer: [A]
+    explanation: "Set-DhcpServerv4OptionValue -ScopeId 10.30.0.0 -DnsDomain corp.example.com."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0006
+    difficulty: medium
+    type: single
+    question: "A scope has the range 10.30.0.10–10.30.0.200 and the exclusion 10.30.0.10–10.30.0.19. How many addresses can be leased?"
+    choices:
+      - {id: A, text: "190", explanation: "Incorrect. The range includes both ends, so it has 191 addresses."}
+      - {id: B, text: "171", explanation: "Incorrect. This subtracts the exclusion twice."}
+      - {id: C, text: "191", explanation: "Incorrect. This ignores the exclusion."}
+      - {id: D, text: "181", explanation: "Correct. 191 addresses in the range minus 10 excluded."}
+    answer: [D]
+    explanation: "Range size = 200 - 10 + 1 = 191; 191 - 10 = 181."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0007
+    difficulty: medium
+    type: single
+    question: "You must change the subnet mask of an existing scope from /24 to /23. What is the supported approach?"
+    choices:
+      - {id: A, text: "Add a second scope with the /23 mask in a superscope", explanation: "Incorrect. That creates overlapping scopes, which is not supported."}
+      - {id: B, text: "Run Set-DhcpServerv4Scope -SubnetMask 255.255.254.0", explanation: "Incorrect. Set-DhcpServerv4Scope has no -SubnetMask parameter."}
+      - {id: C, text: "Delete and recreate the scope with the new mask", explanation: "Correct. The mask of an existing scope cannot be changed."}
+      - {id: D, text: "Edit the mask in scope properties", explanation: "Incorrect. The mask field is read-only after creation."}
+    answer: [C]
+    explanation: "Export reservations and options first (Export-DhcpServer), recreate the scope, then import or re-add them."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0008
+    difficulty: medium
+    type: config-task
+    question: "Create an active IPv4 scope named VLAN30 for 10.30.0.0/24 with the range 10.30.0.20–10.30.0.240, a lease of 4 days, the router 10.30.0.1 and the DNS servers 10.10.0.10 and 10.10.0.11. Write the PowerShell commands."
+    model_answer: |-
+      Add-DhcpServerv4Scope -Name "VLAN30" -StartRange 10.30.0.20 -EndRange 10.30.0.240 `
+          -SubnetMask 255.255.255.0 -LeaseDuration 4.00:00:00 -State Active
+      Set-DhcpServerv4OptionValue -ScopeId 10.30.0.0 -Router 10.30.0.1 -DnsServer 10.10.0.10,10.10.0.11
+      Get-DhcpServerv4Scope -ScopeId 10.30.0.0
+    explanation: "The ScopeId is the network address derived from the range and mask; options are set per scope with Set-DhcpServerv4OptionValue."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. Which statement is correct?
+      ```
+      PS C:\> Get-DhcpServerv4Scope | Format-Table ScopeId,SubnetMask,StartRange,EndRange,LeaseDuration,State
+      ScopeId     SubnetMask      StartRange   EndRange      LeaseDuration  State
+      10.30.0.0   255.255.255.0   10.30.0.20   10.30.0.240   4.00:00:00     Active
+      10.40.0.0   255.255.255.0   10.40.0.20   10.40.0.240   8.00:00:00     InActive
+      ```
+    choices:
+      - {id: A, text: "Both scopes lease 221 addresses each to the same clients", explanation: "Incorrect. Each scope serves its own subnet."}
+      - {id: B, text: "Clients on 10.40.0.0/24 cannot get new leases", explanation: "Correct. The 10.40.0.0 scope is inactive."}
+      - {id: C, text: "10.40.0.0 uses the default lease time of 4 days", explanation: "Incorrect. The default is 8 days, which this scope uses."}
+      - {id: D, text: "Clients on 10.30.0.0/24 renew every 4 hours", explanation: "Incorrect. T1 is 50% of 4 days, which is 2 days."}
+    answer: [B]
+    explanation: "Activate it with Set-DhcpServerv4Scope -ScopeId 10.40.0.0 -State Active."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0010
+    difficulty: medium
+    type: single
+    question: "A scope serves a Wi-Fi guest network where many devices connect briefly. Which change best prevents scope exhaustion?"
+    choices:
+      - {id: A, text: "Shorten the lease to a few hours", explanation: "Correct. Short leases return unused addresses quickly."}
+      - {id: B, text: "Disable conflict detection", explanation: "Incorrect. Conflict detection does not free addresses."}
+      - {id: C, text: "Add exclusions for guest devices", explanation: "Incorrect. Exclusions reduce available addresses."}
+      - {id: D, text: "Lengthen the lease duration to 30 days", explanation: "Incorrect. Long leases keep addresses tied up."}
+    answer: [A]
+    explanation: "Guest and BYOD networks usually use leases of hours instead of days."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0011
+    difficulty: medium
+    type: single
+    question: "What is the purpose of the scope Delay setting (Set-DhcpServerv4Scope -Delay)?"
+    choices:
+      - {id: A, text: "Delay the start of the DHCP service at boot", explanation: "Incorrect. This is not a service start setting."}
+      - {id: B, text: "Delay DNS updates for new leases", explanation: "Incorrect. DNS updates are not delayed by this setting."}
+      - {id: C, text: "Delay the lease renewal at T1", explanation: "Incorrect. Renewal timers are fixed."}
+      - {id: D, text: "Let another server answer first", explanation: "Correct. Used by the secondary server in a split-scope design."}
+    answer: [D]
+    explanation: "Split scopes are a legacy design; DHCP failover is the modern alternative."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about DHCP scopes on Windows Server are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "A scope must be inactive to add reservations", explanation: "Incorrect. Reservations can be added to active scopes."}
+      - {id: B, text: "The address range can be extended within the existing subnet mask", explanation: "Correct. Set-DhcpServerv4Scope -StartRange/-EndRange changes the range."}
+      - {id: C, text: "Scope options override server options for clients in that scope", explanation: "Correct. Scope level is more specific than server level."}
+      - {id: D, text: "The lease duration cannot be changed after creation", explanation: "Incorrect. It can be changed at any time."}
+      - {id: E, text: "One scope can contain addresses from two different subnets", explanation: "Incorrect. A scope covers one subnet only."}
+    answer: [B, C]
+    explanation: "Use superscopes for multiple subnets on one segment."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0013
+    difficulty: medium
+    type: single
+    question: "Which cmdlet creates a DHCPv6 scope for the prefix 2001:db8:30::/64?"
+    choices:
+      - {id: A, text: "Add-DhcpServerv4Scope -Prefix 2001:db8:30::/64", explanation: "Incorrect. The v4 cmdlet does not accept IPv6 prefixes."}
+      - {id: B, text: "New-NetIPAddress -Prefix 2001:db8:30::/64 -Dhcp", explanation: "Incorrect. This configures a local adapter."}
+      - {id: C, text: "Add-DhcpServerv6Scope -Prefix 2001:db8:30:: -Name V6-VLAN30", explanation: "Correct. DHCPv6 scopes are defined by a /64 prefix."}
+      - {id: D, text: "Add-DhcpServerv6Scope -StartRange 2001:db8:30::1 -SubnetMask /64", explanation: "Incorrect. v6 scopes do not use a subnet mask."}
+    answer: [C]
+    explanation: "DHCPv6 scopes use a prefix; exclusions are added with Add-DhcpServerv6ExclusionRange."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0014
+    difficulty: hard
+    type: single
+    question: "A superscope combines 10.30.0.0/24 and 10.31.0.0/24 on one VLAN. The router interface has 10.30.0.1 as primary and 10.31.0.1 as secondary. Which statement is correct?"
+    choices:
+      - {id: A, text: "Only the 10.31.0.0 scope is used until it is exhausted", explanation: "Incorrect. There is no rule that the secondary subnet's scope is used first."}
+      - {id: B, text: "The server can offer addresses from both scopes", explanation: "Correct. Superscopes let the server use all member scopes for the segment."}
+      - {id: C, text: "Clients from both scopes can talk without a router", explanation: "Incorrect. Different subnets still need routing."}
+      - {id: D, text: "The two scopes must use the same address range", explanation: "Incorrect. Scopes in a superscope have different ranges."}
+    answer: [B]
+    explanation: "Superscopes are a multinet workaround; resizing the subnet is often a better long-term fix."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0015
+    difficulty: hard
+    type: single
+    question: "A /22 subnet 172.16.8.0/22 needs one scope. Which range covers all usable host addresses?"
+    choices:
+      - {id: A, text: "172.16.8.1 – 172.16.12.254", explanation: "Incorrect. 172.16.12.x is outside the /22."}
+      - {id: B, text: "172.16.8.1 – 172.16.8.254", explanation: "Incorrect. This covers only the first /24."}
+      - {id: C, text: "172.16.8.1 – 172.16.11.254", explanation: "Correct. A /22 spans four /24 blocks: 8.0 to 11.255."}
+      - {id: D, text: "172.16.8.0 – 172.16.11.255", explanation: "Incorrect. The network and broadcast addresses cannot be leased."}
+    answer: [C]
+    explanation: "A /22 has 1,024 addresses, 1,022 of them usable hosts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0016
+    difficulty: hard
+    type: single
+    question: "Which DHCP feature leases addresses to clients matching a vendor class from a sub-range of a scope (for example IP phones from .200–.240)?"
+    choices:
+      - {id: A, text: "A multicast scope", explanation: "Incorrect. This is for multicast addresses."}
+      - {id: B, text: "An exclusion range", explanation: "Incorrect. Exclusions prevent leasing."}
+      - {id: C, text: "A superscope", explanation: "Incorrect. Superscopes combine scopes."}
+      - {id: D, text: "A scope-level DHCP policy with an IP range", explanation: "Correct. Policies can assign a subset of the scope range."}
+    answer: [D]
+    explanation: "Add-DhcpServerv4Policy -ScopeId ... -Condition OR -VendorClass EQ,... then Add-DhcpServerv4PolicyIPRange."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0017
+    difficulty: medium
+    type: single
+    question: "Which PowerShell cmdlet shows the free and in-use address counts for every scope on a server?"
+    choices:
+      - {id: A, text: "Get-DhcpServerv4ScopeStatistics", explanation: "Correct. It returns Free, InUse, PercentageInUse, Reserved and Pending."}
+      - {id: B, text: "Get-DhcpServerv4Lease -Summary", explanation: "Incorrect. There is no -Summary switch."}
+      - {id: C, text: "Get-DhcpServerv4Statistics -PerScope", explanation: "Incorrect. This returns server-wide counters only."}
+      - {id: D, text: "Get-DhcpServerv4Scope -Usage", explanation: "Incorrect. There is no -Usage switch."}
+    answer: [A]
+    explanation: "Monitor PercentageInUse to catch exhaustion early."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0018
+    difficulty: easy
+    type: single
+    question: "Which DHCP option at scope level tells clients the default gateway 10.30.0.1?"
+    choices:
+      - {id: A, text: "Server identifier (054)", explanation: "Incorrect. This identifies the DHCP server."}
+      - {id: B, text: "Router (003)", explanation: "Correct. Option 3 lists gateways in order of preference."}
+      - {id: C, text: "Time offset (002)", explanation: "Incorrect. This is a legacy UTC offset option."}
+      - {id: D, text: "Broadcast address (028)", explanation: "Incorrect. This tells clients the subnet broadcast."}
+    answer: [B]
+    explanation: "Set it with Set-DhcpServerv4OptionValue -ScopeId 10.30.0.0 -Router 10.30.0.1."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0019
+    difficulty: medium
+    type: single
+    question: "A scope uses 80% of the range on DHCP01 and 20% on DHCP02 (split scope). What is a limitation of this design compared with DHCP failover?"
+    choices:
+      - {id: A, text: "Split scopes require Windows Server 2025", explanation: "Incorrect. Split scopes are a much older technique."}
+      - {id: B, text: "Clients receive two IP addresses", explanation: "Incorrect. A client accepts only one offer."}
+      - {id: C, text: "The servers do not share lease information", explanation: "Correct. Each server only knows its own leases."}
+      - {id: D, text: "Split scopes support only IPv6", explanation: "Incorrect. Split scopes are common for IPv4."}
+    answer: [C]
+    explanation: "With the 80/20 rule, if DHCP01 fails, DHCP02 can serve only 20% of the addresses and cannot renew DHCP01's leases."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0020
+    difficulty: hard
+    type: single
+    question: "A scope 10.30.0.0/24 has range .1–.254, exclusion .1–.20 and 30 reservations within .21–.254. How many addresses remain for dynamic clients?"
+    choices:
+      - {id: A, text: "224", explanation: "Incorrect. This subtracts 10 exclusions instead of 20."}
+      - {id: B, text: "194", explanation: "Incorrect. This subtracts the reservations twice."}
+      - {id: C, text: "234", explanation: "Incorrect. This ignores reservations."}
+      - {id: D, text: "204", explanation: "Correct. 254 - 20 = 234, minus 30 reservations = 204."}
+    answer: [D]
+    explanation: "Reservations stay inside the range but are not available for dynamic leasing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0021
+    difficulty: medium
+    type: single
+    question: "What happens to existing leases when you delete a scope on a Windows DHCP server?"
+    choices:
+      - {id: A, text: "Clients keep renewing from the deleted scope", explanation: "Incorrect. Renewals receive a NAK or no reply."}
+      - {id: B, text: "They are removed from the server; clients cannot renew", explanation: "Correct. Clients must get a new lease from another scope or server."}
+      - {id: C, text: "They move to the server-level lease pool", explanation: "Incorrect. There is no server-level pool."}
+      - {id: D, text: "They are kept until the scope is recreated", explanation: "Incorrect. Deleting a scope removes its leases."}
+    answer: [B]
+    explanation: "Deactivate a scope first to drain it if you are retiring a subnet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.c-q0022
+    difficulty: hard
+    type: multiple
+    question: "A scope must be retired because VLAN 40 is being renumbered. Which two steps avoid cutting off clients abruptly? (Choose two.)"
+    choices:
+      - {id: A, text: "Set the old scope's lease duration to unlimited", explanation: "Incorrect. Clients would never leave the old range."}
+      - {id: B, text: "Deactivate the old scope so it stops issuing new leases", explanation: "Correct. Clients move to the new scope as they renew or reboot."}
+      - {id: C, text: "Convert the old scope into a multicast scope", explanation: "Incorrect. Unicast scopes cannot be converted."}
+      - {id: D, text: "Create and activate the new scope before the old one is deleted", explanation: "Correct. New requests can be served immediately."}
+      - {id: E, text: "Delete the old scope first, then create the new one", explanation: "Incorrect. Clients would lose renewals during the gap."}
+    answer: [B, D]
+    explanation: "Shortening the lease on the old scope a few days before the change also speeds up the migration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original

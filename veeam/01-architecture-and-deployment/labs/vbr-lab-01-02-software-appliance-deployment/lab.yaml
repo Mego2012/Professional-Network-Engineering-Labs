@@ -1,0 +1,53 @@
+id: vbr-lab-01-02-software-appliance-deployment
+title: Deploy the Veeam Software Appliance and Complete Its Initial Configuration
+track: veeam
+module: 01-architecture-and-deployment
+difficulty: intermediate
+estimated_time_minutes: 150
+level: fundamentals
+requirements:
+  - "Veeam Software Appliance ISO for Veeam Backup & Replication v13 (free download from veeam.com after registration)"
+  - "Licence: Veeam Backup & Replication Community Edition (free) or the free 30-day trial licence; confirm on veeam.com which licence the appliance accepts"
+  - "Hyper-V host with nested virtualization or VMware Workstation 17 (Generation 2 / UEFI VM)"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) for HV01 and DC01, reused from lab 01-01"
+  - "TOTP authenticator app on a phone or desktop (for example any RFC 6238 authenticator) for appliance MFA"
+exam_mapping:
+  - "VMCE+ (VBR v13): configure and manage the Veeam Software Appliance; core components (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.3"
+  - "veeam-vmce-plus:1.2"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Install the Linux-based Veeam Software Appliance VSA01 from ISO, complete the initial configuration (host name,
+  static IP, DNS, NTP, Host Administrator with MFA, Security Officer), connect with the web UI and the Windows console,
+  register Hyper-V host HV01 and an appliance-local repository, and prove the component layout with PowerShell from
+  an admin workstation.
+nodes:
+  - name: VSA01
+    type: server
+    image: "Veeam Software Appliance v13 (Linux-based, Veeam-managed OS), Generation 2 / UEFI VM"
+    role: "Backup server on the appliance, Host Management console - 10.0.100.47"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V role (nested virtualization enabled)"
+    role: "Hyper-V host from lab 01-01 with nested APP01/FS01 - 10.0.100.41"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS / NTP source - 10.0.100.10"
+  - name: ADM01
+    type: workstation
+    image: "Windows Server 2025 Standard (admin workstation, workgroup) with the VBR console"
+    role: "Admin workstation with Veeam console and PowerShell module - 10.0.100.30"
+    config: scripts/Test-VsaDeployment.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24, gateway 10.0.100.1"
+links:
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "VSA01:eth0", b: "LAB-SW:port8", subnet: "10.0.100.0/24"}
+  - {a: "ADM01:Ethernet", b: "LAB-SW:port9", subnet: "10.0.100.0/24"}

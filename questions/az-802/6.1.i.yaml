@@ -1,0 +1,564 @@
+certification: az-802
+topic: 6.1.i
+questions:
+- id: az-802-6.1.i-q0001
+  difficulty: easy
+  type: single
+  question: What are the default inbound and outbound actions of each Windows Firewall profile?
+  choices:
+  - id: A
+    text: Inbound and outbound both allowed until the firewall service learns the traffic
+    explanation: Incorrect. the firewall is not a learning device.
+  - id: B
+    text: Inbound blocked unless a rule allows it; outbound allowed
+    explanation: Correct. this is the default for Domain, Private and Public.
+  - id: C
+    text: Inbound and outbound both blocked until rules are created by an administrator
+    explanation: Incorrect. outbound is allowed by default.
+  - id: D
+    text: Inbound allowed and outbound blocked unless a rule allows it on every profile
+    explanation: Incorrect. this reverses the defaults.
+  answer:
+  - B
+  explanation: Change defaults with Set-NetFirewallProfile -DefaultInboundAction / -DefaultOutboundAction.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0002
+  difficulty: easy
+  type: single
+  question: Which firewall profile is applied when a server's network adapter can authenticate to a domain controller of its own domain?
+  choices:
+  - id: A
+    text: Corporate
+    explanation: Incorrect. there is no Corporate profile.
+  - id: B
+    text: Public
+    explanation: Incorrect. Public applies when no domain controller is detected.
+  - id: C
+    text: Domain
+    explanation: Correct. Network Location Awareness assigns the Domain profile in this case.
+  - id: D
+    text: Private
+    explanation: Incorrect. Private is for trusted networks marked by an administrator.
+  answer:
+  - C
+  explanation: If NLA cannot reach a DC at startup, the adapter may fall to Public and Domain-only rules stop applying.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0003
+  difficulty: easy
+  type: single
+  question: What do connection security rules do?
+  choices:
+  - id: A
+    text: They allow or block traffic based on port and program
+    explanation: Incorrect. that is what firewall rules do.
+  - id: B
+    text: They define the default action of each firewall profile
+    explanation: Incorrect. profile defaults are configured separately.
+  - id: C
+    text: They replace all firewall rules on the server as soon as IPsec is enabled in any profile
+    explanation: Incorrect. firewall rules still apply.
+  - id: D
+    text: They require or request IPsec authentication and protection between computers
+    explanation: Correct. they do not allow or block traffic by themselves.
+  answer:
+  - D
+  explanation: Combine them with firewall rules using the Allow the connection if it is secure action.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0004
+  difficulty: easy
+  type: single
+  question: Which firewall rule evaluation order is correct?
+  choices:
+  - id: A
+    text: Authenticated bypass rules, then block rules, then allow rules, then the profile default
+    explanation: Correct. block wins over allow except for authenticated bypass.
+  - id: B
+    text: Profile default first, then allow rules and block rules in alphabetical order of their names
+    explanation: Incorrect. the default applies only when no rule matches.
+  - id: C
+    text: Rules in the order they were created, newest first
+    explanation: Incorrect. creation order does not matter.
+  - id: D
+    text: Allow rules, then block rules, then the profile default
+    explanation: Incorrect. block rules are evaluated before allow rules.
+  answer:
+  - A
+  explanation: Authenticated bypass means Allow the connection if it is secure with Override block rules.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0005
+  difficulty: easy
+  type: single
+  question: What is the default location of the Windows Firewall log file?
+  choices:
+  - id: A
+    text: '%SystemRoot%\System32\winevt\Logs\Firewall.log'
+    explanation: Incorrect. this folder holds event logs in .evtx format.
+  - id: B
+    text: '%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log'
+    explanation: Correct. this is the default log path.
+  - id: C
+    text: '%SystemRoot%\Logs\Firewall\firewall.evtx'
+    explanation: Incorrect. this is not the default path.
+  - id: D
+    text: '%ProgramData%\Microsoft\Windows Defender\Firewall.log'
+    explanation: Incorrect. this is not the default path.
+  answer:
+  - B
+  explanation: Dropped packets and successful connections are not logged by default; enable them per profile.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0006
+  difficulty: easy
+  type: multiple
+  question: Which connection security rule types can you create in Windows Defender Firewall with Advanced Security? (Choose three.)
+  choices:
+  - id: A
+    text: Port forwarding
+    explanation: Incorrect. port forwarding is not a connection security rule type.
+  - id: B
+    text: Isolation
+    explanation: Correct. isolation restricts connections by authentication such as domain membership.
+  - id: C
+    text: Authentication exemption
+    explanation: Correct. it exempts computers that cannot use IPsec.
+  - id: D
+    text: Server-to-server
+    explanation: Correct. it protects traffic between two sets of addresses.
+  - id: E
+    text: Proxy redirection
+    explanation: Incorrect. proxy redirection is not a rule type.
+  answer:
+  - B
+  - C
+  - D
+  explanation: Tunnel and Custom are the other connection security rule types.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0007
+  difficulty: medium
+  type: powershell
+  question: Which command creates an inbound rule allowing TCP 1433 only from 10.10.20.0/24 on the Domain profile?
+  choices:
+  - id: A
+    text: New-NetFirewallRule -DisplayName 'SQL 1433' -Direction Inbound -Protocol TCP -RemotePort 1433 -LocalAddress 10.10.20.0/24 -Profile Domain -Action Allow
+    explanation: Incorrect. the server listens on a local port and the source is a remote address.
+  - id: B
+    text: New-NetIPsecRule -DisplayName 'SQL 1433' -InboundSecurity Require -LocalPort 1433 -RemoteAddress 10.10.20.0/24 -Profile Domain -Action Allow
+    explanation: Incorrect. IPsec rules have no -Action parameter.
+  - id: C
+    text: Set-NetFirewallProfile -Name Domain -AllowInboundRules 1433 -RemoteAddress 10.10.20.0/24 -Enabled True -LogAllowed True
+    explanation: Incorrect. profile settings do not create port rules.
+  - id: D
+    text: New-NetFirewallRule -DisplayName 'SQL 1433' -Direction Inbound -Protocol TCP -LocalPort 1433 -RemoteAddress 10.10.20.0/24 -Profile Domain -Action Allow
+    explanation: Correct. the remote address restricts the source scope.
+  answer:
+  - D
+  explanation: Scope rules by remote address and profile to reduce exposure.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0008
+  difficulty: medium
+  type: single
+  question: Which authentication requirement on a connection security rule is recommended while piloting IPsec so that connections still work if authentication fails?
+  choices:
+  - id: A
+    text: Require inbound and request outbound
+    explanation: Incorrect. inbound connections fail without IPsec.
+  - id: B
+    text: Do not authenticate
+    explanation: Incorrect. it never attempts IPsec, so nothing is tested.
+  - id: C
+    text: Request inbound and outbound
+    explanation: Correct. it attempts IPsec but allows unauthenticated connections.
+  - id: D
+    text: Require inbound and outbound
+    explanation: Incorrect. it drops connections without IPsec.
+  answer:
+  - C
+  explanation: Move to Require after confirming that security associations are established.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0009
+  difficulty: medium
+  type: single
+  question: Which authentication method for connection security rules does Microsoft recommend only for testing?
+  choices:
+  - id: A
+    text: Preshared key
+    explanation: Correct. the key is stored in the policy and is weak for production.
+  - id: B
+    text: Computer Kerberos V5
+    explanation: Incorrect. it is the standard method for domain members.
+  - id: C
+    text: User Kerberos V5 as a second authentication
+    explanation: Incorrect. it adds user-level authorization.
+  - id: D
+    text: Computer certificate from a CA
+    explanation: Incorrect. certificates are suitable for non-domain peers.
+  answer:
+  - A
+  explanation: Kerberos is best for domain members; certificates are used across forests or with workgroup servers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0010
+  difficulty: medium
+  type: powershell
+  question: Which cmdlets show whether IPsec security associations were established between two servers? (Choose the correct pair.)
+  choices:
+  - id: A
+    text: Get-NetIPsecMainModeSA and Get-NetIPsecQuickModeSA
+    explanation: Correct. they list main mode and quick mode SAs.
+  - id: B
+    text: Test-NetConnection and Get-NetTCPConnection
+    explanation: Incorrect. they show connectivity, not IPsec state.
+  - id: C
+    text: Get-NetFirewallRule and Get-NetFirewallProfile
+    explanation: Incorrect. they show rules and profiles, not SAs.
+  - id: D
+    text: Get-NetIPsecRule and Get-NetIPsecPhase1AuthSet
+    explanation: Incorrect. they show configuration, not active SAs.
+  answer:
+  - A
+  explanation: Main mode negotiates keys and authentication; quick mode protects the data.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0011
+  difficulty: medium
+  type: scenario
+  question: Only computers in the group GG-AppServers may connect to SQL01 on TCP 1433, and connections must be authenticated with Kerberos. A connection security rule requiring inbound authentication exists.
+    Which firewall rule completes the design?
+  choices:
+  - id: A
+    text: An inbound block rule for TCP 1433 for all computers except GG-AppServers
+    explanation: Incorrect. block rules cannot exclude groups that way.
+  - id: B
+    text: An outbound rule on SQL01 that allows TCP 1433 toward the GG-AppServers computers with IPsec required for all traffic
+    explanation: Incorrect. the requirement is for inbound connections.
+  - id: C
+    text: An inbound rule for TCP 1433 with Allow the connection if it is secure and Authorized computers = GG-AppServers
+    explanation: Correct. authorization uses the IPsec identity.
+  - id: D
+    text: An inbound rule for TCP 1433 with Allow and RemoteAddress = Any
+    explanation: Incorrect. this allows any computer.
+  answer:
+  - C
+  explanation: Firewall rules can authorize computers and users only when IPsec authentication is used.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0012
+  difficulty: medium
+  type: single
+  question: Which GPO firewall setting makes Group Policy the only source of firewall rules on target servers?
+  choices:
+  - id: A
+    text: Display a notification = No on the Domain, Private and Public profiles
+    explanation: Incorrect. notifications do not affect rule sources.
+  - id: B
+    text: 'Rule merging: Apply local firewall rules = No'
+    explanation: Correct. local rules are then ignored.
+  - id: C
+    text: Inbound connections = Allow on all profiles
+    explanation: Incorrect. this opens all inbound connections.
+  - id: D
+    text: 'Logging: Log dropped packets = Yes'
+    explanation: Incorrect. logging does not affect rule merging.
+  answer:
+  - B
+  explanation: The setting is in the profile's Customize settings dialog in the GPO.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0013
+  difficulty: medium
+  type: powershell
+  question: How can you create a firewall rule directly inside a GPO from PowerShell?
+  choices:
+  - id: A
+    text: Use netsh advfirewall export to SYSVOL and link the file to the OU
+    explanation: Incorrect. export files are not linked to OUs.
+  - id: B
+    text: Use Set-GPRegistryValue with the rule name, port and action as registry values
+    explanation: Incorrect. firewall rules are not written this way.
+  - id: C
+    text: Use New-NetFirewallRule with -GPOName 'SEC-Firewall-Servers' -Domain corp.example.com
+    explanation: Incorrect. no -GPOName parameter exists.
+  - id: D
+    text: Use New-NetFirewallRule with -PolicyStore 'corp.example.com\SEC-Firewall-Servers'
+    explanation: Correct. -PolicyStore targets the GPO.
+  answer:
+  - D
+  explanation: Use Open-NetGPO and Save-NetGPO for many changes in one session.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0014
+  difficulty: medium
+  type: single
+  question: Which Security log events record Windows Filtering Platform decisions when the Filtering Platform Connection subcategory is audited?
+  choices:
+  - id: A
+    text: 7036 for allowed and 7040 for blocked connections
+    explanation: Incorrect. these are Service Control Manager events.
+  - id: B
+    text: 5156 for allowed and 5157 for blocked connections
+    explanation: Correct. these events record WFP connection decisions.
+  - id: C
+    text: 4688 for allowed and 4689 for blocked connections
+    explanation: Incorrect. these are process creation and exit events.
+  - id: D
+    text: 4624 for allowed and 4625 for blocked connections
+    explanation: Incorrect. these are logon events.
+  answer:
+  - B
+  explanation: Event 5152 records dropped packets when Filtering Platform Packet Drop is audited.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0015
+  difficulty: medium
+  type: single
+  question: Which connection security rule type should you use to exempt DHCP and DNS servers that cannot perform IPsec in a domain isolation design?
+  choices:
+  - id: A
+    text: Isolation
+    explanation: Incorrect. isolation requires authentication.
+  - id: B
+    text: Tunnel
+    explanation: Incorrect. tunnel rules protect traffic between gateways.
+  - id: C
+    text: Authentication exemption
+    explanation: Correct. it lets those computers communicate without IPsec.
+  - id: D
+    text: Server-to-server
+    explanation: Incorrect. it requires authentication between two sets.
+  answer:
+  - C
+  explanation: Exemptions avoid breaking infrastructure services in an isolation design.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: After a restart, SRV05 stops accepting connections allowed by rules scoped to the Domain profile. Get-NetConnectionProfile shows the adapter with NetworkCategory Public. What is the most likely
+    cause?
+  choices:
+  - id: A
+    text: NLA could not reach a domain controller during startup
+    explanation: Correct. without DC detection the adapter falls back to Public.
+  - id: B
+    text: The pfirewall.log file reached 4096 KB
+    explanation: Incorrect. a full log does not change profiles.
+  - id: C
+    text: IPsec quick mode failed for the adapter
+    explanation: Incorrect. IPsec does not change the network category.
+  - id: D
+    text: The Domain profile firewall was disabled by a GPO that applied during the restart
+    explanation: Incorrect. the issue is the profile category, not disabled rules.
+  answer:
+  - A
+  explanation: Fix DNS or DC reachability, then restart the NlaSvc service or disable and re-enable the adapter.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0017
+  difficulty: hard
+  type: scenario
+  question: Both rules match RDP from the admin subnet 10.0.50.0/24 to SRV02. Allow RDP Admin was created after the block rule. What happens to RDP from 10.0.50.10?
+  exhibit: |-
+    PS C:\> Get-NetFirewallRule -DisplayName 'Block RDP Internet','Allow RDP Admin' |
+    >>   Format-Table DisplayName, Direction, Action, Enabled
+    DisplayName          Direction Action Enabled
+    -----------          --------- ------ -------
+    Block RDP Internet   Inbound   Block  True
+    Allow RDP Admin      Inbound   Allow  True
+  choices:
+  - id: A
+    text: It is allowed because the newer rule takes precedence
+    explanation: Incorrect. creation order does not matter.
+  - id: B
+    text: It depends on which rule has the lower rule ID
+    explanation: Incorrect. rule IDs do not set precedence.
+  - id: C
+    text: It is allowed because the more specific rule wins
+    explanation: Incorrect. specificity does not change the block-before-allow order.
+  - id: D
+    text: It is blocked because block rules are evaluated before allow rules
+    explanation: Correct. block wins unless an authenticated bypass rule applies.
+  answer:
+  - D
+  explanation: Narrow the block rule's scope or use an authenticated bypass rule.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0018
+  difficulty: hard
+  type: multiple
+  question: You want only authenticated admin workstations to reach WinRM on servers, even though a broad block rule for TCP 5985 exists. Which settings allow this? (Choose two.)
+  choices:
+  - id: A
+    text: Authorized computers set to the admin workstation group on that rule
+    explanation: Correct. override requires specifying authorized computers or users.
+  - id: B
+    text: Placing the allow rule above the block rule in wf.msc
+    explanation: Incorrect. there is no ordering.
+  - id: C
+    text: Setting the profile default inbound action to Allow
+    explanation: Incorrect. this opens everything.
+  - id: D
+    text: An inbound rule with Allow the connection if it is secure and Override block rules
+    explanation: Correct. authenticated bypass is evaluated before block rules.
+  - id: E
+    text: Deleting the IPsec connection security rule so that the allow rule is simpler
+    explanation: Incorrect. the secure rule needs IPsec.
+  answer:
+  - A
+  - D
+  explanation: Override block rules requires IPsec authentication and an authorized computer or user list.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0019
+  difficulty: hard
+  type: single
+  question: Which IPsec phase negotiates authentication and keys between two computers before data protection is set up?
+  choices:
+  - id: A
+    text: Tunnel mode
+    explanation: Incorrect. tunnel mode is an encapsulation type.
+  - id: B
+    text: Transport mode
+    explanation: Incorrect. transport mode is an encapsulation type.
+  - id: C
+    text: Quick mode
+    explanation: Incorrect. quick mode negotiates protection for the data.
+  - id: D
+    text: Main mode
+    explanation: Correct. main mode establishes the authenticated, keyed channel.
+  answer:
+  - D
+  explanation: Quick mode then uses ESP or AH to protect the data packets.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0020
+  difficulty: hard
+  type: config-task
+  question: Write PowerShell for SQL01 to require Kerberos-authenticated IPsec for inbound connections from 10.10.20.0/24, and allow TCP 1433 only if secure from that subnet, then show the SAs.
+  model_answer: |-
+    New-NetIPsecRule -DisplayName 'Require auth from App subnet' -InboundSecurity Require -OutboundSecurity Request `
+      -RemoteAddress 10.10.20.0/24 -Profile Domain
+    New-NetFirewallRule -DisplayName 'SQL 1433 if secure' -Direction Inbound -Protocol TCP -LocalPort 1433 `
+      -RemoteAddress 10.10.20.0/24 -Profile Domain -Action Allow -Authentication Required
+    # optional: -RemoteMachine '<SDDL of GG-AppServers>' to authorize only those computers
+    Get-NetIPsecMainModeSA
+    Get-NetIPsecQuickModeSA
+  explanation: The default authentication set for domain members is computer Kerberos; pilot with Request before Require.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0021
+  difficulty: hard
+  type: single
+  question: On a Server Core installation, which command turns on logging of dropped packets for all profiles?
+  choices:
+  - id: A
+    text: Set-NetFirewallProfile -All -LogBlocked True
+    explanation: Correct. it enables dropped-packet logging for every profile.
+  - id: B
+    text: auditpol /set /subcategory:"Filtering Platform Connection" /success:enable
+    explanation: Incorrect. this writes Security events, not pfirewall.log.
+  - id: C
+    text: Set-NetFirewallSetting -LogDroppedPackets Enabled
+    explanation: Incorrect. no such parameter exists.
+  - id: D
+    text: netsh firewall set logging droppedpackets=enable
+    explanation: Incorrect. netsh firewall is deprecated and not profile-based.
+  answer:
+  - A
+  explanation: Also set -LogMaxSizeKilobytes when the default 4096 KB is too small.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original
+- id: az-802-6.1.i-q0022
+  difficulty: medium
+  type: single
+  question: Which tool is the graphical console for Windows Defender Firewall with Advanced Security?
+  choices:
+  - id: A
+    text: firewall.cpl only
+    explanation: Incorrect. it is the basic Control Panel applet without connection security rules.
+  - id: B
+    text: wf.msc
+    explanation: Correct. it opens the Advanced Security console.
+  - id: C
+    text: ncpa.cpl
+    explanation: Incorrect. it opens network connections.
+  - id: D
+    text: secpol.msc
+    explanation: Incorrect. it opens Local Security Policy.
+  answer:
+  - B
+  explanation: The same settings are available in GPOs under Security Settings.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://learn.microsoft.com/en-us/powershell/module/netsecurity/
+  source: original

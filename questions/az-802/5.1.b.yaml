@@ -1,0 +1,324 @@
+certification: az-802
+topic: "5.1.b"
+questions:
+  - id: az-802-5.1.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which two layers of permissions control what an AD user can do on an Azure file share mounted with identity-based authentication?"
+    choices:
+      - {id: A, text: "Storage account firewall rules and NTFS quotas", explanation: "Incorrect. Firewall rules control network access, not user rights."}
+      - {id: B, text: "Azure Policy and Group Policy", explanation: "Incorrect. Policies do not grant file access."}
+      - {id: C, text: "SAS tokens and storage account keys", explanation: "Incorrect. These are not identity-based permissions."}
+      - {id: D, text: "Share-level RBAC and Windows ACLs", explanation: "Correct. Both are checked; the most restrictive result applies."}
+    answer: [D]
+    explanation: "RBAC at share level is a coarse gate; Windows ACLs give granular directory/file control."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which built-in role grants read, write and delete access to files over SMB, but not the right to change ACLs?"
+    choices:
+      - {id: A, text: "Storage File Data SMB Share Reader", explanation: "Incorrect. Reader is read-only."}
+      - {id: B, text: "Storage Account Contributor", explanation: "Incorrect. This is a management role, not a data role for SMB."}
+      - {id: C, text: "Storage File Data SMB Share Contributor", explanation: "Correct. Contributor allows read, write and delete."}
+      - {id: D, text: "Storage File Data SMB Share Elevated Contributor", explanation: "Incorrect. Elevated Contributor can also modify ACLs."}
+    answer: [C]
+    explanation: "Reader ≈ Read, Contributor ≈ Read/Write/Delete, Elevated Contributor ≈ Change (including ACLs)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which role should be assigned to the IT staff who must set NTFS permissions on folders of an Azure file share?"
+    choices:
+      - {id: A, text: "Storage File Data SMB Share Elevated Contributor", explanation: "Correct. This role includes modify-ACL permissions."}
+      - {id: B, text: "Storage File Data Privileged Reader on the account", explanation: "Incorrect. This role reads data by overriding ACLs; it cannot change them."}
+      - {id: C, text: "Storage File Data SMB Share Reader", explanation: "Incorrect. Reader cannot change ACLs."}
+      - {id: D, text: "Reader on the resource group", explanation: "Incorrect. This is a control-plane role."}
+    answer: [A]
+    explanation: "Admins can also use the Storage File Data SMB Admin role, which gives admin access equivalent to the account key over SMB."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0004
+    difficulty: easy
+    type: single
+    question: "Which identity sources can Azure Files use for SMB identity-based authentication?"
+    choices:
+      - {id: A, text: "Only local accounts of the storage account", explanation: "Incorrect. Azure Files has no local user accounts for SMB."}
+      - {id: B, text: "AD DS, Entra Domain Services or Entra Kerberos", explanation: "Correct. One identity source is enabled per storage account."}
+      - {id: C, text: "LDAP servers of any vendor", explanation: "Incorrect. Arbitrary LDAP servers are not supported."}
+      - {id: D, text: "RADIUS servers through NPS", explanation: "Incorrect. RADIUS is not an Azure Files identity source."}
+    answer: [B]
+    explanation: "Choose the source that matches where the users and clients are joined."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0005
+    difficulty: easy
+    type: single
+    question: "Which PowerShell cmdlet from the AzFilesHybrid module registers a storage account in on-premises AD DS?"
+    choices:
+      - {id: A, text: "New-ADServiceAccount -Storage", explanation: "Incorrect. This creates managed service accounts, not storage identities."}
+      - {id: B, text: "Join-AzStorageAccount", explanation: "Correct. It creates an AD object (computer or service logon account) for the storage account."}
+      - {id: C, text: "Set-AzStorageAccount -JoinDomain", explanation: "Incorrect. There is no -JoinDomain parameter."}
+      - {id: D, text: "Add-Computer -StorageAccount", explanation: "Incorrect. Add-Computer joins Windows computers, and it has no such parameter."}
+    answer: [B]
+    explanation: "After joining, assign share-level roles and configure Windows ACLs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0006
+    difficulty: medium
+    type: single
+    question: "A user has Storage File Data SMB Share Contributor on a share and an NTFS Read permission on a folder. What can the user do in that folder?"
+    choices:
+      - {id: A, text: "Only read files", explanation: "Correct. The effective access is the more restrictive of the two layers."}
+      - {id: B, text: "Read, write and delete files", explanation: "Incorrect. NTFS limits the user to Read."}
+      - {id: C, text: "Nothing, because the layers conflict", explanation: "Incorrect. The layers combine; they do not cancel each other."}
+      - {id: D, text: "Change permissions", explanation: "Incorrect. Neither layer grants modify-ACL rights."}
+    answer: [A]
+    explanation: "Same rule as on-premises: share and NTFS permissions are both evaluated."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-configure-file-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0007
+    difficulty: medium
+    type: single
+    question: "Your AD DS users are not synchronized to Microsoft Entra ID. How can they still pass the share-level permission check?"
+    choices:
+      - {id: A, text: "Use the storage account key in a GPO drive map", explanation: "Incorrect. This bypasses identity and exposes the key."}
+      - {id: B, text: "Assign RBAC roles to their on-premises SIDs", explanation: "Incorrect. RBAC can only target Entra identities."}
+      - {id: C, text: "Use a default share-level permission", explanation: "Correct. It grants a role to every authenticated identity."}
+      - {id: D, text: "Enable anonymous SMB access", explanation: "Incorrect. Anonymous SMB access is not supported."}
+    answer: [C]
+    explanation: "Then use Windows ACLs for granular control; this also helps computer accounts, which have no Entra identity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0008
+    difficulty: medium
+    type: config-task
+    question: "Assign the Storage File Data SMB Share Contributor role to the Entra group Finance-Users (object ID stored in $groupId) at the scope of share finance in storage account sa1corp (resource group rg-files). Write the Azure PowerShell commands."
+    model_answer: |-
+      $sub   = (Get-AzContext).Subscription.Id
+      $scope = "/subscriptions/$sub/resourceGroups/rg-files/providers/Microsoft.Storage/storageAccounts/sa1corp/fileServices/default/fileshares/finance"
+      New-AzRoleAssignment -ObjectId $groupId -RoleDefinitionName "Storage File Data SMB Share Contributor" -Scope $scope
+      Get-AzRoleAssignment -Scope $scope
+    explanation: "Scope the assignment to the share; Windows ACLs then refine access inside it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does this command configure?
+      ```
+      PS C:\> Set-AzStorageAccount -ResourceGroupName rg-files -AccountName sa1corp `
+                -DefaultSharePermission StorageFileDataSmbShareReader
+      ```
+    choices:
+      - {id: A, text: "Read-only access for anonymous users", explanation: "Incorrect. Anonymous access is not enabled by this setting."}
+      - {id: B, text: "NTFS read permission on every folder", explanation: "Incorrect. NTFS ACLs are not changed."}
+      - {id: C, text: "A read-only lock on the storage account", explanation: "Incorrect. Locks are a different feature."}
+      - {id: D, text: "Share-level read for all authenticated users", explanation: "Correct. Default share-level permission applies to all authenticated identities."}
+    answer: [D]
+    explanation: "Explicit role assignments to users or groups still apply in addition to the default."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0010
+    difficulty: medium
+    type: single
+    question: "How are Windows ACLs on an Azure file share best configured?"
+    choices:
+      - {id: A, text: "From a domain-joined client with icacls or Explorer", explanation: "Correct. Standard Windows tools set ACLs over SMB."}
+      - {id: B, text: "Set them in the Azure portal on the share blade", explanation: "Incorrect. The portal does not edit NTFS ACLs."}
+      - {id: C, text: "Use Set-AzRmStorageShare -Acl", explanation: "Incorrect. There is no -Acl parameter."}
+      - {id: D, text: "Use Group Policy File System settings on the storage account", explanation: "Incorrect. Storage accounts do not process GPOs."}
+    answer: [A]
+    explanation: "The admin needs modify-ACL rights (Elevated Contributor or SMB Admin) or mounts with the account key."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-configure-file-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0011
+    difficulty: medium
+    type: single
+    question: "Which management role gives a user the right to read the storage account keys and therefore bypass Windows ACLs?"
+    choices:
+      - {id: A, text: "Reader on the storage account", explanation: "Incorrect. Reader cannot list keys."}
+      - {id: B, text: "Storage File Data SMB Share Reader", explanation: "Incorrect. This data role cannot list keys."}
+      - {id: C, text: "Storage Account Contributor (or Owner/Contributor)", explanation: "Correct. These roles include listKeys, which exposes the keys."}
+      - {id: D, text: "Storage File Data SMB Share Contributor", explanation: "Incorrect. This is a data role without key access."}
+    answer: [C]
+    explanation: "Limit control-plane roles; anyone who can read the key has superuser access to file data."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two requirements apply when using on-premises AD DS as the identity source for Azure Files with per-user RBAC? (Choose two.)"
+    choices:
+      - {id: A, text: "Clients can reach a domain controller", explanation: "Correct. Kerberos tickets come from AD DS."}
+      - {id: B, text: "TCP 3389 is open to the storage account", explanation: "Incorrect. SMB uses TCP 445."}
+      - {id: C, text: "The storage account is in a FileStorage account only", explanation: "Incorrect. HDD and SSD shares both support AD DS authentication."}
+      - {id: D, text: "The clients are joined to Microsoft Entra Domain Services", explanation: "Incorrect. Entra Domain Services is a different identity source."}
+      - {id: E, text: "The users are synchronized to Microsoft Entra ID", explanation: "Correct. RBAC roles are assigned to Entra identities."}
+    answer: [A, E]
+    explanation: "Hybrid identities sync with Entra Connect (or Cloud Sync); the storage account is represented by an AD object."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0013
+    difficulty: hard
+    type: single
+    question: "Users suddenly get access denied on an Azure file share that uses AD DS authentication. The storage account was joined as a service logon account a year ago. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The share snapshot limit was reached", explanation: "Incorrect. Snapshots do not affect authentication."}
+      - {id: B, text: "The share quota is full", explanation: "Incorrect. A full share gives disk-full errors, not access denied."}
+      - {id: C, text: "The access tier was changed to cool", explanation: "Incorrect. Tiers do not affect authentication."}
+      - {id: D, text: "The AD object password expired", explanation: "Correct. The Kerberos key of the storage account must be rotated before max age."}
+    answer: [D]
+    explanation: "Use Update-AzStorageAccountADObjectPassword, and consider an OU without password expiration for these objects."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0014
+    difficulty: hard
+    type: single
+    question: "Which tool runs a set of checks for AD DS authentication problems with Azure Files from a domain-joined client?"
+    choices:
+      - {id: A, text: "dcdiag /test:azurefiles", explanation: "Incorrect. dcdiag has no Azure Files test."}
+      - {id: B, text: "Debug-AzStorageAccountAuth from AzFilesHybrid", explanation: "Correct. It validates the AD object, SPN, Kerberos and permissions."}
+      - {id: C, text: "Get-AzStorageFileHandle -Auth", explanation: "Incorrect. This lists open handles; there is no -Auth switch."}
+      - {id: D, text: "Test-ComputerSecureChannel -Storage", explanation: "Incorrect. This parameter does not exist."}
+    answer: [B]
+    explanation: "Also verify that the client gets a Kerberos ticket for cifs/<account>.file.core.windows.net with klist."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0015
+    difficulty: medium
+    type: single
+    question: "Which Kerberos encryption type should the storage account's AD object use?"
+    choices:
+      - {id: A, text: "DES-CBC-MD5", explanation: "Incorrect. DES is deprecated and disabled."}
+      - {id: B, text: "NTLMv1", explanation: "Incorrect. NTLM is not a Kerberos encryption type."}
+      - {id: C, text: "AES-256", explanation: "Correct. Current AzFilesHybrid versions configure AES-256 only."}
+      - {id: D, text: "RC4-HMAC", explanation: "Incorrect. RC4 is weak; update older configurations to AES-256."}
+    answer: [C]
+    explanation: "Accounts joined with very old module versions defaulted to RC4 and must be updated."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0016
+    difficulty: hard
+    type: single
+    question: "A storage account has AD DS authentication enabled. You try to also enable Microsoft Entra Domain Services authentication on it. What happens?"
+    choices:
+      - {id: A, text: "Both sources work and users choose at mount time", explanation: "Incorrect. Only one source is allowed."}
+      - {id: B, text: "Entra Domain Services replaces AD DS silently", explanation: "Incorrect. The change is blocked, not silent."}
+      - {id: C, text: "AD DS users are migrated to Entra Domain Services", explanation: "Incorrect. No migration occurs."}
+      - {id: D, text: "It fails; only one AD source can be enabled", explanation: "Correct. A storage account supports one AD identity source at a time."}
+    answer: [D]
+    explanation: "Disable the current source before enabling another."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0017
+    difficulty: medium
+    type: single
+    question: "What should an administrator do so that new folders created in an Azure file share inherit the right permissions for Finance-Users?"
+    choices:
+      - {id: A, text: "Set inheritable NTFS ACEs on the parent folder", explanation: "Correct. Windows ACL inheritance works as on file servers."}
+      - {id: B, text: "Use a share snapshot as a template", explanation: "Incorrect. Snapshots are read-only copies."}
+      - {id: C, text: "Assign the RBAC role at subscription scope", explanation: "Incorrect. RBAC does not set folder ACLs."}
+      - {id: D, text: "Enable soft delete on the account", explanation: "Incorrect. Soft delete is unrelated to permissions."}
+    answer: [A]
+    explanation: "Use icacls with (OI)(CI) inheritance flags."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-configure-file-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0018
+    difficulty: easy
+    type: single
+    question: "Which role gives read-only access at share level?"
+    choices:
+      - {id: A, text: "Storage Account Key Operator Service Role", explanation: "Incorrect. This lets an identity list and regenerate keys."}
+      - {id: B, text: "Storage File Data SMB Share Reader", explanation: "Correct. Reader grants read access to files and folders."}
+      - {id: C, text: "Storage File Data Privileged Contributor", explanation: "Incorrect. This overrides ACLs for read and write."}
+      - {id: D, text: "Storage File Data SMB Share Contributor", explanation: "Incorrect. Contributor grants read, write and delete."}
+    answer: [B]
+    explanation: "Share-level roles are coarse; use ACLs for per-folder control."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0019
+    difficulty: hard
+    type: single
+    question: "A backup tool must read every file on an Azure file share through the REST API regardless of NTFS ACLs. Which role fits?"
+    choices:
+      - {id: A, text: "Reader on the storage account", explanation: "Incorrect. This is control-plane read only."}
+      - {id: B, text: "Storage File Data SMB Take Ownership", explanation: "Incorrect. This role lets users take ownership; it does not grant read."}
+      - {id: C, text: "Storage File Data Privileged Reader", explanation: "Correct. It grants read access in Azure Files by overriding existing ACLs."}
+      - {id: D, text: "Storage File Data SMB Share Reader", explanation: "Incorrect. SMB roles are still limited by ACLs."}
+    answer: [C]
+    explanation: "Privileged roles are powerful; scope them narrowly."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0020
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exhibit from a domain-joined client. What does the output prove?
+      ```
+      C:\> klist
+      Cached Tickets: (2)
+      #1>     Client: alice @ CORP.EXAMPLE.COM
+              Server: cifs/sa1corp.file.core.windows.net @ CORP.EXAMPLE.COM
+              KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+      ```
+    choices:
+      - {id: A, text: "The user has the Elevated Contributor role", explanation: "Incorrect. Tickets do not show RBAC roles."}
+      - {id: B, text: "Kerberos with AES-256 works for the account", explanation: "Correct. The storage account's AD object and SPN are working."}
+      - {id: C, text: "NTLM fallback was used", explanation: "Incorrect. A Kerberos ticket shows Kerberos was used."}
+      - {id: D, text: "The share is mounted with the account key", explanation: "Incorrect. Key mounts do not use Kerberos."}
+    answer: [B]
+    explanation: "If no cifs ticket appears, check the SPN of the storage account object and DNS for the account name."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0021
+    difficulty: medium
+    type: single
+    question: "Why can computer accounts (for example an app server running as Network Service) not get share-level RBAC roles on Azure Files with AD DS?"
+    choices:
+      - {id: A, text: "They have no identity in Microsoft Entra ID", explanation: "Correct. Computer accounts are not synchronized as Entra users."}
+      - {id: B, text: "Computers cannot use Kerberos", explanation: "Incorrect. Computers use Kerberos normally."}
+      - {id: C, text: "Computer accounts always use the storage key", explanation: "Incorrect. Keys are not used automatically."}
+      - {id: D, text: "RBAC roles apply only to service principals", explanation: "Incorrect. Roles can target users and groups."}
+    answer: [A]
+    explanation: "Use the default share-level permission for such accounts, with ACLs for granularity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original
+
+  - id: az-802-5.1.b-q0022
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about the Storage File Data SMB Admin role are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It can be assigned only at subscription scope", explanation: "Incorrect. It can be scoped to the storage account or share."}
+      - {id: B, text: "It works only for cloud-only identities", explanation: "Incorrect. It works with supported identity-based authentication."}
+      - {id: C, text: "It can replace mounting with the key for ACL administration", explanation: "Correct. This avoids distributing storage keys."}
+      - {id: D, text: "It gives admin access equivalent to the account key over SMB", explanation: "Correct. Admins can manage ACLs without knowing the key."}
+      - {id: E, text: "It is a control-plane role that lists keys", explanation: "Incorrect. It is a data-plane SMB role."}
+    answer: [C, D]
+    explanation: "Prefer it over key-based admin mounts so that storage account keys are not shared with administrators."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-assign-share-level-permissions", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview"]
+    source: original

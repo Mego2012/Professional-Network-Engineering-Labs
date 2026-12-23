@@ -1,0 +1,325 @@
+certification: az-802
+topic: "4.1.d"
+questions:
+  - id: az-802-4.1.d-q0001
+    difficulty: easy
+    type: single
+    question: "Which IP address is the Azure-provided DNS (Azure Recursive Resolver) used by VMs in a virtual network with default DNS settings?"
+    choices:
+      - {id: A, text: "10.0.0.1", explanation: "Incorrect. The .1 address of a subnet is the default gateway reserved by Azure."}
+      - {id: B, text: "168.63.129.16", explanation: "Correct. This virtual public IP provides DNS, DHCP and health probes to Azure VMs."}
+      - {id: C, text: "192.0.2.53", explanation: "Incorrect. This is a documentation address, not an Azure service."}
+      - {id: D, text: "169.254.169.254", explanation: "Incorrect. This is the Azure Instance Metadata Service endpoint."}
+    answer: [B]
+    explanation: "168.63.129.16 is reachable only from inside Azure; on-premises servers cannot forward to it directly."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/what-is-ip-address-168-63-129-16", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which Azure service provides managed inbound and outbound DNS endpoints for hybrid name resolution without running DNS server VMs?"
+    choices:
+      - {id: A, text: "Azure Firewall application rules", explanation: "Incorrect. Firewall rules filter traffic; DNS proxy is a different feature."}
+      - {id: B, text: "Azure Traffic Manager profiles", explanation: "Incorrect. Traffic Manager is DNS-based global traffic routing for public endpoints."}
+      - {id: C, text: "Azure Front Door with private origins", explanation: "Incorrect. Front Door is an HTTP(S) edge service, not a private resolver."}
+      - {id: D, text: "Azure DNS Private Resolver", explanation: "Correct. It offers inbound endpoints for on-premises queries and outbound endpoints with forwarding rulesets."}
+    answer: [D]
+    explanation: "The resolver is fully managed and highly available, replacing custom DNS forwarder VMs in many designs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0003
+    difficulty: easy
+    type: single
+    question: "Which Azure resource lets VMs in linked virtual networks resolve names such as app01.azure.corp.example.com that are not published on the internet?"
+    choices:
+      - {id: A, text: "An Azure Private DNS zone", explanation: "Correct. Private DNS zones are visible only to linked virtual networks."}
+      - {id: B, text: "A network security group", explanation: "Incorrect. NSGs filter traffic and do not hold DNS records."}
+      - {id: C, text: "A Log Analytics workspace", explanation: "Incorrect. Workspaces store logs, not DNS data."}
+      - {id: D, text: "A public Azure DNS zone", explanation: "Incorrect. Public zones are resolvable from the internet."}
+    answer: [A]
+    explanation: "Private DNS zones are linked to virtual networks; resolution uses Azure DNS (168.63.129.16)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0004
+    difficulty: easy
+    type: single
+    question: "In a hybrid design, on-premises DNS servers must resolve names in an Azure Private DNS zone. Where should their conditional forwarder point?"
+    choices:
+      - {id: A, text: "To the public name servers of Azure DNS", explanation: "Incorrect. Public Azure DNS does not answer for private zones."}
+      - {id: B, text: "To the outbound endpoint of the Private Resolver", explanation: "Incorrect. Outbound endpoints send queries from Azure to other DNS servers."}
+      - {id: C, text: "To the Private Resolver inbound endpoint IP", explanation: "Correct. The inbound endpoint receives queries from on-premises over VPN or ExpressRoute."}
+      - {id: D, text: "Directly to 168.63.129.16 over the internet", explanation: "Incorrect. 168.63.129.16 cannot be reached from outside Azure."}
+    answer: [C]
+    explanation: "Inbound = on-premises to Azure; outbound + ruleset = Azure to on-premises."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0005
+    difficulty: easy
+    type: single
+    question: "Which component of Azure DNS Private Resolver sends queries for corp.example.com from Azure VMs to on-premises DNS servers?"
+    choices:
+      - {id: A, text: "A Private DNS zone named corp.example.com in Azure", explanation: "Incorrect. This would hold Azure records and hide on-premises records."}
+      - {id: B, text: "A route table entry for 168.63.129.16 to the VPN gateway", explanation: "Incorrect. DNS forwarding is not done with route tables."}
+      - {id: C, text: "An outbound endpoint with a DNS forwarding ruleset", explanation: "Correct. The ruleset maps domains to target DNS servers."}
+      - {id: D, text: "An inbound endpoint linked to the on-premises DNS servers", explanation: "Incorrect. Inbound endpoints receive queries; they do not forward them."}
+    answer: [C]
+    explanation: "Link the ruleset to the virtual networks whose VMs need the rule; the target is the on-premises DNS server IP."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0006
+    difficulty: medium
+    type: single
+    question: "What is the minimum subnet size for an Azure DNS Private Resolver inbound or outbound endpoint?"
+    choices:
+      - {id: A, text: "/30", explanation: "Incorrect. A /30 is far too small for the resolver."}
+      - {id: B, text: "/28", explanation: "Correct. The subnet must be between /28 and /24 and delegated to Microsoft.Network/dnsResolvers."}
+      - {id: C, text: "/29", explanation: "Incorrect. A /29 is smaller than the documented minimum."}
+      - {id: D, text: "/26", explanation: "Incorrect. A /26 is allowed, but it is not the minimum."}
+    answer: [B]
+    explanation: "Each endpoint needs its own dedicated, delegated subnet; endpoints cannot share a subnet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0007
+    difficulty: medium
+    type: single
+    question: "You change the DNS servers of an Azure virtual network from Azure-provided to two custom DC IP addresses. What must you do so that running VMs use the new settings?"
+    choices:
+      - {id: A, text: "Edit the DNS settings in each guest OS manually", explanation: "Incorrect. Static DNS settings in the guest are not recommended for Azure VMs."}
+      - {id: B, text: "Link a Private DNS zone to the virtual network", explanation: "Incorrect. Zone links do not change the VM DNS servers."}
+      - {id: C, text: "Recreate every VM network interface", explanation: "Incorrect. Recreating NICs is not required."}
+      - {id: D, text: "Restart the VMs or renew their DHCP lease", explanation: "Correct. VMs receive DNS settings from Azure DHCP at boot or renewal."}
+    answer: [D]
+    explanation: "DNS server settings can be set on the virtual network or overridden on a NIC; VMs pick them up through DHCP."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0008
+    difficulty: medium
+    type: multiple
+    question: "An Azure VM DC01 (10.10.1.4) runs DNS for corp.example.com. Which two settings follow Azure guidance? (Choose two.)"
+    choices:
+      - {id: A, text: "Add 10.10.1.4 as a custom DNS server on the virtual network", explanation: "Correct. The virtual network DNS setting distributes the DC to all VMs."}
+      - {id: B, text: "Disable the Azure DHCP client in the VM", explanation: "Incorrect. Azure VMs must keep DHCP enabled."}
+      - {id: C, text: "Set a static private IP on the NIC in Azure", explanation: "Correct. Static assignment is done on the NIC, not inside Windows."}
+      - {id: D, text: "Point DC01 forwarders to 168.63.129.16 and the VM's NIC to on-premises DNS only", explanation: "Incorrect. Mixing settings this way is not the recommended approach."}
+      - {id: E, text: "Configure a static IP address inside the guest network adapter", explanation: "Incorrect. Setting IPs in the guest can cause lost connectivity."}
+    answer: [A, C]
+    explanation: "Keep DHCP in the guest; the NIC's private IP is static in Azure and the VNet custom DNS points to the DCs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0009
+    difficulty: medium
+    type: single
+    question: "A Private DNS zone is linked to VNet1 with auto-registration enabled. What does auto-registration do?"
+    choices:
+      - {id: A, text: "Maintains A records for VMs in VNet1", explanation: "Correct. VM records follow the VM lifecycle."}
+      - {id: B, text: "Copies the zone to on-premises DNS servers", explanation: "Incorrect. There is no zone transfer from Private DNS zones."}
+      - {id: C, text: "Registers on-premises computers in the zone", explanation: "Incorrect. Only VMs in the registration VNet are registered."}
+      - {id: D, text: "Registers PTR records in public Azure DNS zones", explanation: "Incorrect. Private zones never write to public zones."}
+    answer: [A]
+    explanation: "A virtual network can be linked as a registration network to only one private zone; it can be a resolution network for many."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0010
+    difficulty: medium
+    type: single
+    question: "Which public DNS zone name should an on-premises conditional forwarder use so that clients reach an Azure Files private endpoint (storage account sa1)?"
+    choices:
+      - {id: A, text: "file.core.windows.net", explanation: "Correct. Forward the public service zone; Azure returns the privatelink CNAME and private IP."}
+      - {id: B, text: "privatelink.file.core.windows.net only", explanation: "Incorrect. Clients query sa1.file.core.windows.net, so the forwarder must cover that name."}
+      - {id: C, text: "windows.net", explanation: "Incorrect. Forwarding all of windows.net is broader than needed."}
+      - {id: D, text: "blob.core.windows.net", explanation: "Incorrect. This is the Blob service zone, not Azure Files."}
+    answer: [A]
+    explanation: "On-premises forwards file.core.windows.net to the Private Resolver inbound endpoint; the privatelink zone is linked to the VNet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit from an on-premises client. Which statement is correct?
+      ```
+      PS C:\> Resolve-DnsName sa1.file.core.windows.net
+      Name                             Type   TTL   Section    NameHost
+      ----                             ----   ---   -------    --------
+      sa1.file.core.windows.net        CNAME  60    Answer     sa1.privatelink.file.core.windows.net
+      sa1.privatelink.file.core.windows.net  A  10   Answer    IP4Address: 10.10.5.6
+      ```
+    choices:
+      - {id: A, text: "The name resolves to the public endpoint of the storage account", explanation: "Incorrect. 10.10.5.6 is a private address, not a public endpoint."}
+      - {id: B, text: "SMB traffic will use the private endpoint path", explanation: "Correct. The private IP proves the forwarder and private zone work."}
+      - {id: C, text: "The client must disable SMB 3.x encryption to reach the endpoint", explanation: "Incorrect. Encryption is unrelated to name resolution."}
+      - {id: D, text: "The private DNS zone is missing, so resolution falls back to public DNS", explanation: "Incorrect. A private A record is returned."}
+    answer: [B]
+    explanation: "If the same query returned a public IP, the on-premises forwarder or the privatelink zone link would be the problem."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns"]
+    source: original
+
+  - id: az-802-4.1.d-q0012
+    difficulty: medium
+    type: single
+    question: "Azure VMs use Azure-provided DNS. They must resolve corp.example.com, which is hosted on on-premises DCs. What is the simplest fully managed solution?"
+    choices:
+      - {id: A, text: "Enabling auto-registration on a private zone for corp.example.com", explanation: "Incorrect. Auto-registration adds Azure VM records, not on-premises records."}
+      - {id: B, text: "Adding the on-premises DCs to the VMs' hosts files", explanation: "Incorrect. Hosts files do not scale and cannot resolve SRV records."}
+      - {id: C, text: "An outbound endpoint and a forwarding ruleset", explanation: "Correct. The ruleset forwards that suffix to the on-premises DCs."}
+      - {id: D, text: "A public Azure DNS zone named corp.example.com", explanation: "Incorrect. That would publish internal names on the internet."}
+    answer: [C]
+    explanation: "Link the forwarding ruleset to the VNets; VMs keep using Azure-provided DNS, which applies the ruleset."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0013
+    difficulty: hard
+    type: single
+    question: "A DNS forwarding ruleset has rules for corp.example.com. (to 10.1.0.10) and branch.corp.example.com. (to 10.2.0.10). Where does Azure send a query for fs1.branch.corp.example.com?"
+    choices:
+      - {id: A, text: "10.1.0.10, because rules are evaluated in creation order", explanation: "Incorrect. Order of creation does not matter."}
+      - {id: B, text: "Both servers in parallel", explanation: "Incorrect. Only the matching rule's targets are used."}
+      - {id: C, text: "Azure DNS, because forwarding applies only to exact names", explanation: "Incorrect. Rules match domain suffixes."}
+      - {id: D, text: "10.2.0.10, because the longest matching suffix wins", explanation: "Correct. Ruleset evaluation uses the longest suffix match."}
+    answer: [D]
+    explanation: "If no rule matches, Azure DNS resolves the query; private DNS zones linked to the VNet are checked before the ruleset."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0014
+    difficulty: hard
+    type: single
+    question: "A VNet linked to a Private DNS zone named corp.example.com also uses a forwarding ruleset that sends corp.example.com to on-premises DCs. A VM queries dc01.corp.example.com, which exists only on-premises. What happens?"
+    choices:
+      - {id: A, text: "The private zone answers first, so the VM gets NXDOMAIN", explanation: "Correct. Linked private zones are consulted before ruleset links."}
+      - {id: B, text: "The query is sent to 168.63.129.16 on-premises", explanation: "Incorrect. 168.63.129.16 is not reachable on-premises."}
+      - {id: C, text: "Azure merges both namespaces and returns the on-premises record", explanation: "Incorrect. There is no merging of private zones and forwarding rules."}
+      - {id: D, text: "The ruleset is evaluated first and the DC answers", explanation: "Incorrect. Private DNS zones linked to the VNet take precedence."}
+    answer: [A]
+    explanation: "Avoid creating a private zone with the same name as an on-premises zone unless you intend to shadow it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0015
+    difficulty: hard
+    type: single
+    question: "Which statement about using on-premises DCs as the custom DNS servers of an Azure VNet is correct?"
+    choices:
+      - {id: A, text: "Azure automatically falls back to 168.63.129.16 if the DCs are unreachable", explanation: "Incorrect. There is no automatic fallback to Azure DNS."}
+      - {id: B, text: "The DCs must be added to the AzureDNS service tag", explanation: "Incorrect. Service tags do not configure DNS."}
+      - {id: C, text: "Private DNS zones linked to the VNet are still used by the VMs", explanation: "Incorrect. Custom DNS servers bypass Azure DNS unless they forward to it."}
+      - {id: D, text: "Azure VMs need a working VPN or ExpressRoute path to the DCs to resolve any name", explanation: "Correct. If the link fails, all name resolution for those VMs fails."}
+    answer: [D]
+    explanation: "Placing DCs (or a Private Resolver) inside Azure removes the dependency on the hybrid link."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0016
+    difficulty: hard
+    type: multiple
+    question: "Custom DNS servers on Azure VMs (DC01, DC02) must resolve both corp.example.com and Azure private endpoint names. Which two configurations are required? (Choose two.)"
+    choices:
+      - {id: A, text: "A conditional forwarder on DC01/DC02 for file.core.windows.net to 168.63.129.16", explanation: "Correct. DCs inside Azure can reach Azure DNS, which sees the linked private zones."}
+      - {id: B, text: "Point on-premises clients directly to 168.63.129.16", explanation: "Incorrect. On-premises clients cannot reach that address."}
+      - {id: C, text: "Enable auto-registration on the privatelink zone", explanation: "Incorrect. Private endpoint records are added through the DNS zone group, not auto-registration."}
+      - {id: D, text: "Create a stub zone for file.core.windows.net pointing to the storage account", explanation: "Incorrect. Storage accounts are not DNS servers."}
+      - {id: E, text: "Link privatelink.file.core.windows.net to the VNet that hosts DC01/DC02", explanation: "Correct. Azure DNS resolves the privatelink zone only for linked VNets."}
+    answer: [A, E]
+    explanation: "Pattern: custom DNS in Azure -> conditional forwarder -> 168.63.129.16 -> linked privatelink zone."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns", "https://learn.microsoft.com/en-us/azure/virtual-network/what-is-ip-address-168-63-129-16"]
+    source: original
+
+  - id: az-802-4.1.d-q0017
+    difficulty: medium
+    type: single
+    question: "Why should you avoid configuring public DNS servers as a secondary DNS server on the NIC of a domain-joined Azure VM?"
+    choices:
+      - {id: A, text: "Public resolvers cannot resolve internet names for Azure VMs", explanation: "Incorrect. They resolve public names but not private AD zones."}
+      - {id: B, text: "The VM loses its static private IP address", explanation: "Incorrect. DNS settings do not change IP allocation."}
+      - {id: C, text: "The VM may query them and fail to find AD records", explanation: "Correct. Clients can use either server; public ones cannot resolve AD names."}
+      - {id: D, text: "Azure blocks UDP 53 to all public resolvers", explanation: "Incorrect. Azure does not block outbound DNS by default."}
+    answer: [C]
+    explanation: "All DNS servers configured for domain members must be able to resolve the internal AD zones."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0018
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. On-premises clients cannot resolve app01.azure.corp.example.com hosted in an Azure Private DNS zone. What is missing?
+      ```
+      PS C:\> Get-DnsServerZone -Name azure.corp.example.com
+      Get-DnsServerZone : The zone azure.corp.example.com was not found on server DNS-ONPREM01.
+      PS C:\> Get-DnsServerForwarder | Select-Object -ExpandProperty IPAddress
+      203.0.113.53
+      ```
+    choices:
+      - {id: A, text: "Auto-registration enabled on the on-premises DNS zone", explanation: "Incorrect. Auto-registration is a Private DNS zone feature in Azure."}
+      - {id: B, text: "A conditional forwarder to the inbound endpoint", explanation: "Correct. On-premises DNS needs a path to Azure for that zone."}
+      - {id: C, text: "A public Azure DNS zone named azure.corp.example.com", explanation: "Incorrect. The zone should stay private."}
+      - {id: D, text: "An NSG rule that allows 168.63.129.16 from on-premises clients", explanation: "Incorrect. That address is not reachable from on-premises."}
+    answer: [B]
+    explanation: "Add-DnsServerConditionalForwarderZone -Name azure.corp.example.com -MasterServers <inbound endpoint IP>."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.d-q0019
+    difficulty: hard
+    type: config-task
+    question: "Write the PowerShell command that creates, on on-premises DNS server DNS01, an AD-integrated conditional forwarder (forest scope) that sends queries for file.core.windows.net to the Private Resolver inbound endpoint 10.10.0.4."
+    model_answer: |-
+      Add-DnsServerConditionalForwarderZone -Name "file.core.windows.net" `
+          -MasterServers 10.10.0.4 -ReplicationScope "Forest" -ComputerName DNS01
+      Resolve-DnsName sa1.file.core.windows.net -Server DNS01
+    explanation: "The resolver forwards the query to Azure DNS, which uses the privatelink zone linked to the resolver's VNet and returns the private IP."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0020
+    difficulty: easy
+    type: single
+    question: "Which network connectivity is required between on-premises DNS servers and an Azure DNS Private Resolver inbound endpoint?"
+    choices:
+      - {id: A, text: "Private connectivity such as site-to-site VPN or ExpressRoute", explanation: "Correct. The inbound endpoint has a private IP only."}
+      - {id: B, text: "Azure Front Door routing to the endpoint", explanation: "Incorrect. Front Door handles web traffic, not DNS forwarding."}
+      - {id: C, text: "Internet connectivity on UDP 53 to a public IP of the resolver", explanation: "Incorrect. The inbound endpoint has no public IP."}
+      - {id: D, text: "An Azure Bastion host in the resolver VNet", explanation: "Incorrect. Bastion is for RDP/SSH to VMs."}
+    answer: [A]
+    explanation: "DNS resolution between Azure and on-premises requires ExpressRoute or VPN connectivity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0021
+    difficulty: medium
+    type: single
+    question: "A VNet is already linked as a registration network to private zone azure.corp.example.com. You try to link it with auto-registration to a second private zone. What happens?"
+    choices:
+      - {id: A, text: "It succeeds only if both zones share the same suffix", explanation: "Incorrect. The suffix does not change the limit."}
+      - {id: B, text: "The first link is removed automatically", explanation: "Incorrect. Links are not replaced automatically."}
+      - {id: C, text: "It fails; a VNet can register in only one private zone", explanation: "Correct. Each VNet supports one registration zone."}
+      - {id: D, text: "It succeeds and VMs register in both zones", explanation: "Incorrect. Only one registration zone is allowed per VNet."}
+    answer: [C]
+    explanation: "You can still link the VNet to the second zone as a resolution-only link."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview"]
+    source: original
+
+  - id: az-802-4.1.d-q0022
+    difficulty: medium
+    type: single
+    question: "Where in Azure can you quickly see which DNS servers an Azure VM's network interface is using?"
+    choices:
+      - {id: A, text: "The NSG flow logs of the subnet", explanation: "Incorrect. Flow logs show traffic, not DNS configuration."}
+      - {id: B, text: "The DNS servers page of the VM's NIC", explanation: "Correct. The NIC shows DNS inherited from the VNet or set on the NIC."}
+      - {id: C, text: "The Azure Activity log of the resource group", explanation: "Incorrect. The activity log shows management operations."}
+      - {id: D, text: "The route table of the GatewaySubnet", explanation: "Incorrect. Routes do not show DNS servers."}
+    answer: [B]
+    explanation: "Get-AzNetworkInterface shows DnsSettings (DnsServers and AppliedDnsServers); in the guest, ipconfig /all confirms what DHCP delivered."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances"]
+    source: original

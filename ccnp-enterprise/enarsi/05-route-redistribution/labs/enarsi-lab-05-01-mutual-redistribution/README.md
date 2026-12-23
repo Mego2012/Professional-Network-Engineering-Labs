@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `enarsi-lab-05-01-mutual-redistribution` |
 | Track / Module | CCNP ENARSI — [05 Route Redistribution](../../README.md) |
+| Level | 1 Fundamentals |
 | Difficulty | Expert |
 | Estimated time | 150 minutes |
 | Platforms | GNS3, EVE-NG, CML (IOSv 15.9(3)M) |
+| Requirements | IOSv 15.9(3)M (CML reference image; CML-Free uses IOL-XE). 5 nodes — fits CML-Free |
 | Exam mapping | ENARSI 300-410 v1.1 — 1.1, 1.2, 1.3, 1.4 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -229,3 +231,10 @@ advertises only 10.0.0.0/8 to the partner. Configs: [R1](configs/final/R1.cfg) �
 - If business rules allow, one-way redistribution plus a default route is simpler than any of this.
 
 > **ملاحظة:** إعادة التوزيع تأخذ المسارات من جدول التوجيه فقط؛ إذا فاز بروتوكول آخر بسبب المسافة الإدارية فلن يُعاد توزيع المسار.
+
+## 14. Cleanup and Reset
+
+1. Remove redistribution before the routing processes to avoid a burst of withdrawals: on R2 and R3 `router ospf 1` → `no redistribute eigrp 100` and `router eigrp 100` → `no redistribute ospf 1`; on R1 `no redistribute bgp 65001` and on R4 `no redistribute connected`.
+2. Remove the tag route-maps and `distance ospf external` lines, then `no router ospf 1`, `no router eigrp 100`, `no router bgp <asn>`.
+3. To repeat the lab: `write erase`, `reload` without saving and start again from section 8 Task 1.
+4. GNS3: stop the nodes (R1–R5) and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/enarsi/05-route-redistribution/labs/enarsi-lab-05-01-mutual-redistribution --replace`. CML: Stop → Wipe → Delete the lab.

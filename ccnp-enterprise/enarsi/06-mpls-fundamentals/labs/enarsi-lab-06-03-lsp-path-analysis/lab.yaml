@@ -1,0 +1,35 @@
+id: enarsi-lab-06-03-lsp-path-analysis
+title: End-to-End LSP Analysis - Summarized FECs, Link-Subnet Next Hops, Failover Black Holes, TTL Propagation and Explicit Null
+track: ccnp-enarsi
+module: 06-mpls-fundamentals
+level: advanced
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 2.1 Describe MPLS operations (LSR, LDP, label switching, LSP)"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image (CML reference platform; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL - 5 nodes, exactly the CML-Free limit"
+summary: >-
+  A five-router multi-area MPLS core (PE1 in OSPF area 1, P1 as ABR, P2/P3 ring, PE2) carries iBGP customer prefixes
+  across a BGP-free core. configs/initial hides three design-level faults that break LSPs while every IGP route looks
+  correct: an ABR summary that swallows a PE loopback FEC, a BGP next hop on a link subnet that triggers premature
+  penultimate-hop popping, and an alternate path without LDP that only fails on failover. The learner traces each LSP
+  label by label, uses LSP ping/traceroute return codes, then adds TTL-propagation control, explicit null and LDP session
+  protection and measures their effect.
+nodes:
+  - {name: PE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/PE1.cfg, role: "Site 1 PE in area 1, labels 1000-1999"}
+  - {name: P1, type: router, image: "IOSv 15.9(3)M", config: configs/final/P1.cfg, role: "ABR area 0/1 LSR, labels 2000-2999"}
+  - {name: P2, type: router, image: "IOSv 15.9(3)M", config: configs/final/P2.cfg, role: "Core LSR, penultimate hop for PE2, labels 3000-3999"}
+  - {name: P3, type: router, image: "IOSv 15.9(3)M", config: configs/final/P3.cfg, role: "Alternate-path LSR, labels 5000-5999"}
+  - {name: PE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/PE2.cfg, role: "Site 2 PE, explicit null, labels 4000-4999"}
+links:
+  - {a: "PE1:Gi0/0", b: "P1:Gi0/0", subnet: "10.1.255.0/30", note: "OSPF area 1"}
+  - {a: "P1:Gi0/1", b: "P2:Gi0/0", subnet: "10.255.12.0/30", note: "area 0 primary, cost 100"}
+  - {a: "P1:Gi0/2", b: "P3:Gi0/0", subnet: "10.255.13.0/30", note: "area 0 alternate, cost 200"}
+  - {a: "P3:Gi0/1", b: "P2:Gi0/2", subnet: "10.255.32.0/30", note: "area 0 alternate, cost 200"}
+  - {a: "P2:Gi0/1", b: "PE2:Gi0/0", subnet: "10.255.22.0/30", note: "area 0"}
+objectives:
+  - "enarsi-300-410-v1.1:2.1"

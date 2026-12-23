@@ -1,0 +1,563 @@
+certification: az-802
+topic: 6.1.c
+questions:
+- id: az-802-6.1.c-q0001
+  difficulty: easy
+  type: single
+  question: What does Credential Guard primarily protect against?
+  choices:
+  - id: A
+    text: Execution of unsigned drivers and kernel-mode code on the server at boot time
+    explanation: Incorrect. that is the role of code integrity and HVCI.
+  - id: B
+    text: Brute-force guessing of user passwords against domain controllers over the network
+    explanation: Incorrect. account lockout and password policy address online guessing.
+  - id: C
+    text: Theft of reusable credentials from LSASS memory, such as pass-the-hash and pass-the-ticket
+    explanation: Correct. secrets are isolated so a memory dump of LSASS has no reusable hashes or TGTs.
+  - id: D
+    text: Interception and tampering of SMB traffic between file servers and their clients across the LAN
+    explanation: Incorrect. SMB signing and encryption address that threat.
+  answer:
+  - C
+  explanation: Credential Guard uses virtualization-based security (VBS) to isolate secrets in the LSAIso process.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0002
+  difficulty: easy
+  type: single
+  question: Which isolated process holds secrets when Credential Guard is running?
+  choices:
+  - id: A
+    text: lsass.exe
+    explanation: Incorrect. LSASS stays in the normal OS and asks LsaIso to perform operations.
+  - id: B
+    text: csrss.exe
+    explanation: Incorrect. the client/server runtime process is unrelated to credential isolation.
+  - id: C
+    text: vmms.exe (Virtual Machine Management Service)
+    explanation: Incorrect. the Hyper-V Virtual Machine Management service is not involved.
+  - id: D
+    text: LsaIso.exe
+    explanation: Correct. LSA Isolated runs in the VBS-protected environment and keeps the secrets.
+  answer:
+  - D
+  explanation: The presence of LsaIso.exe in Task Manager is one sign that Credential Guard is running.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0003
+  difficulty: easy
+  type: multiple
+  question: Which secrets does Credential Guard protect? (Choose two.)
+  choices:
+  - id: A
+    text: NTLM password hashes of domain users
+    explanation: Correct. NTLM hashes are isolated in LsaIso.
+  - id: B
+    text: Local account hashes stored in the SAM database
+    explanation: Incorrect. Credential Guard does not protect local SAM accounts.
+  - id: C
+    text: The NTDS.dit database on a domain controller
+    explanation: Incorrect. NTDS is not protected by Credential Guard.
+  - id: D
+    text: Passwords captured by a keylogger while the user types
+    explanation: Incorrect. Credential Guard cannot stop input capture.
+  - id: E
+    text: Kerberos ticket-granting tickets (TGTs)
+    explanation: Correct. TGTs are isolated in LsaIso.
+  answer:
+  - A
+  - E
+  explanation: Use Windows LAPS to reduce the risk of shared local administrator passwords that Credential Guard does not cover.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0004
+  difficulty: easy
+  type: single
+  question: Which hardware or platform features are listed as requirements for Credential Guard?
+  choices:
+  - id: A
+    text: Virtualization-based security (64-bit CPU with virtualization extensions and SLAT) and Secure Boot
+    explanation: Correct. these are the documented requirements; TPM and UEFI lock are recommended.
+  - id: B
+    text: BitLocker on the OS drive and a domain controller role on the server
+    explanation: Incorrect. neither BitLocker nor the DC role is required.
+  - id: C
+    text: An x86 CPU and a Generation 1 virtual machine for virtualized servers
+    explanation: Incorrect. Credential Guard needs 64-bit hardware and Generation 2 VMs.
+  - id: D
+    text: A TPM 2.0 chip, BitLocker on the OS drive, and the Hyper-V role installed on the server
+    explanation: Incorrect. Hyper-V role is not required, and TPM is recommended rather than required.
+  answer:
+  - A
+  explanation: Microsoft also recommends TPM, UEFI lock and DMA protection for stronger protection.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0005
+  difficulty: easy
+  type: single
+  question: Where in Group Policy do you enable Credential Guard?
+  choices:
+  - id: A
+    text: Computer Configuration > Windows Settings > Security Settings > Local Policies > Security Options
+    explanation: Incorrect. Credential Guard is not a security option.
+  - id: B
+    text: Computer Configuration > Administrative Templates > System > Device Guard > Turn On Virtualization Based Security
+    explanation: Correct. the Credential Guard Configuration option is inside this setting.
+  - id: C
+    text: User Configuration > Administrative Templates > System > Credentials Delegation
+    explanation: Incorrect. Credentials Delegation controls CredSSP delegation, not VBS.
+  - id: D
+    text: Computer Configuration > Administrative Templates > Windows Components > Windows Defender Exploit Guard > Exploit Protection
+    explanation: Incorrect. Exploit Guard covers exploit protection and ASR.
+  answer:
+  - B
+  explanation: Choose Enabled with UEFI lock or Enabled without lock in the Credential Guard Configuration list.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0006
+  difficulty: easy
+  type: single
+  question: On which servers does Microsoft recommend not enabling Credential Guard?
+  choices:
+  - id: A
+    text: Domain controllers
+    explanation: Correct. it adds no protection there because the secrets are in NTDS, and it may cause compatibility issues.
+  - id: B
+    text: Member servers running IIS
+    explanation: Incorrect. web servers benefit from credential isolation like other member servers.
+  - id: C
+    text: Servers joined to a domain with a Windows Server 2016 functional level
+    explanation: Incorrect. functional level does not affect support.
+  - id: D
+    text: Hyper-V hosts
+    explanation: Incorrect. Hyper-V hosts can run Credential Guard.
+  answer:
+  - A
+  explanation: Protect domain controllers with tier-0 administration and LSA protection (RunAsPPL).
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0007
+  difficulty: medium
+  type: single
+  question: What is the default Credential Guard behavior on Windows Server 2025?
+  choices:
+  - id: A
+    text: It is enabled only on servers that have Defender for Servers Plan 2 assigned
+    explanation: Incorrect. licensing in Defender for Cloud is not involved.
+  - id: B
+    text: It stays disabled on every server until the Hyper-V role is installed and the server is restarted twice
+    explanation: Incorrect. the Hyper-V role is not needed.
+  - id: C
+    text: It is enabled automatically with UEFI lock on every server, including domain controllers
+    explanation: Incorrect. DCs are excluded and the default has no UEFI lock.
+  - id: D
+    text: It is enabled automatically, without UEFI lock, on domain-joined servers that meet the requirements and are not domain controllers
+    explanation: Correct. this default applies unless it was explicitly disabled before.
+  answer:
+  - D
+  explanation: Earlier Windows Server versions such as 2022 need explicit configuration.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0008
+  difficulty: medium
+  type: single
+  question: Which registry value enables Credential Guard without UEFI lock?
+  choices:
+  - id: A
+    text: HKLM\SYSTEM\CurrentControlSet\Control\Lsa\LsaCfgFlags = 0
+    explanation: Incorrect. value 0 disables Credential Guard.
+  - id: B
+    text: HKLM\SYSTEM\CurrentControlSet\Control\Lsa\LsaCfgFlags = 1
+    explanation: Incorrect. value 1 enables it with UEFI lock.
+  - id: C
+    text: HKLM\SYSTEM\CurrentControlSet\Control\Lsa\LsaCfgFlags = 2
+    explanation: Correct. value 2 enables it without lock.
+  - id: D
+    text: HKLM\SYSTEM\CurrentControlSet\Control\Lsa\RunAsPPL = 2
+    explanation: Incorrect. RunAsPPL controls LSA protection, not Credential Guard.
+  answer:
+  - C
+  explanation: VBS must also be enabled under HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard (EnableVirtualizationBasedSecurity = 1).
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0009
+  difficulty: medium
+  type: scenario
+  question: You need to confirm that Credential Guard is running on APP01. Which output confirms it?
+  exhibit: |-
+    PS C:\> Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard |
+    >>   Select-Object SecurityServicesConfigured, SecurityServicesRunning, VirtualizationBasedSecurityStatus
+  choices:
+  - id: A
+    text: VirtualizationBasedSecurityStatus is 1 and SecurityServicesRunning is 0
+    explanation: Incorrect. status 1 means VBS is enabled but not running.
+  - id: B
+    text: SecurityServicesRunning contains 1 and VirtualizationBasedSecurityStatus is 2
+    explanation: Correct. 1 means Credential Guard is running and status 2 means VBS is running.
+  - id: C
+    text: SecurityServicesConfigured contains 1 and SecurityServicesRunning is empty
+    explanation: Incorrect. it is configured but not running.
+  - id: D
+    text: SecurityServicesRunning contains 2 only and VirtualizationBasedSecurityStatus is 2
+    explanation: Incorrect. 2 represents memory integrity (HVCI), not Credential Guard.
+  answer:
+  - B
+  explanation: 'msinfo32 also shows "Virtualization-based security Services Running: Credential Guard".'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0010
+  difficulty: medium
+  type: multiple
+  question: After enabling Credential Guard, which features stop working because they need the secret itself? (Choose two.)
+  choices:
+  - id: A
+    text: Kerberos DES encryption
+    explanation: Correct. DES is not supported with Credential Guard.
+  - id: B
+    text: Windows Hello for Business sign-in
+    explanation: Incorrect. it is supported with Credential Guard.
+  - id: C
+    text: Kerberos constrained delegation (S4U)
+    explanation: Incorrect. constrained delegation continues to work.
+  - id: D
+    text: NTLMv2 authentication to file servers
+    explanation: Incorrect. NTLMv2 continues to work through LsaIso.
+  - id: E
+    text: Kerberos unconstrained delegation
+    explanation: Correct. unconstrained delegation needs the TGT to leave the protected process.
+  answer:
+  - A
+  - E
+  explanation: NTLMv1 and TGT extraction are also blocked; plan application testing before enabling.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0011
+  difficulty: medium
+  type: single
+  question: Why should you test Credential Guard without UEFI lock before using UEFI lock?
+  choices:
+  - id: A
+    text: UEFI lock disables Secure Boot, so it can only be used on test servers
+    explanation: Incorrect. UEFI lock does not disable Secure Boot.
+  - id: B
+    text: With UEFI lock the setting is stored in firmware, so turning it off needs a special procedure with physical presence at boot
+    explanation: Correct. registry or GPO changes alone cannot disable a locked configuration.
+  - id: C
+    text: UEFI lock can only be removed by reinstalling the OS, because the firmware variables cannot be cleared under any conditions
+    explanation: Incorrect. an opt-out procedure exists; a reinstall is not required.
+  - id: D
+    text: Without UEFI lock Credential Guard works only in audit mode
+    explanation: Incorrect. without lock it enforces protection; there is no audit mode.
+  answer:
+  - B
+  explanation: UEFI lock is stronger against an administrator-level attacker but makes rollback harder.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0012
+  difficulty: medium
+  type: single
+  question: A virtualized server runs on Hyper-V. Which VM configuration is required to run Credential Guard inside the guest?
+  choices:
+  - id: A
+    text: A Generation 1 VM with dynamic memory disabled
+    explanation: Incorrect. Generation 1 VMs are not supported.
+  - id: B
+    text: A Generation 2 VM with the Hyper-V role installed inside the guest
+    explanation: Incorrect. the Hyper-V role is not needed inside the guest.
+  - id: C
+    text: Any VM generation with a pass-through physical TPM
+    explanation: Incorrect. Hyper-V offers a virtual TPM, not physical TPM pass-through.
+  - id: D
+    text: A Generation 2 VM on a host with IOMMU
+    explanation: Correct. Generation 1 VMs are not supported, and the host needs IOMMU.
+  answer:
+  - D
+  explanation: Enable Secure Boot and add a virtual TPM for stronger protection; the guest is protected from attacks inside the VM only.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0013
+  difficulty: medium
+  type: single
+  question: Which statement about Credential Guard and local accounts is true?
+  choices:
+  - id: A
+    text: It protects SAM hashes, so Windows LAPS is no longer needed
+    explanation: Incorrect. SAM is not protected.
+  - id: B
+    text: It forces local accounts to use Kerberos instead of NTLM
+    explanation: Incorrect. local accounts authenticate with NTLM.
+  - id: C
+    text: It does not protect local account hashes in the SAM database, so Windows LAPS is still needed
+    explanation: Correct. SAM is outside the scope of Credential Guard.
+  - id: D
+    text: It disables all local accounts when it is enabled
+    explanation: Incorrect. local accounts keep working.
+  answer:
+  - C
+  explanation: Combine Credential Guard with unique local administrator passwords managed by LAPS.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0014
+  difficulty: medium
+  type: single
+  question: Which authentication protocols prompt the user for credentials again when Credential Guard is enabled, because they cannot use saved credentials?
+  choices:
+  - id: A
+    text: Digest, CredSSP and MS-CHAPv2
+    explanation: Correct. these protocols do not get single sign-on with protected credentials.
+  - id: B
+    text: Certificate logon with smart cards
+    explanation: Incorrect. smart card logon is supported.
+  - id: C
+    text: Kerberos AES and NTLMv2
+    explanation: Incorrect. these continue to work with SSO.
+  - id: D
+    text: LDAP signing and channel binding
+    explanation: Incorrect. these are LDAP transport settings, not SSO protocols.
+  answer:
+  - A
+  explanation: These protocols expose typed credentials, so Microsoft recommends moving away from them.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0015
+  difficulty: medium
+  type: single
+  question: Credential Guard was explicitly disabled by policy on a Windows Server 2022 member server before an in-place upgrade to Windows Server 2025. What happens after the upgrade?
+  choices:
+  - id: A
+    text: The upgrade fails until the policy is removed
+    explanation: Incorrect. the upgrade is not blocked.
+  - id: B
+    text: It is enabled with UEFI lock to prevent future changes
+    explanation: Incorrect. the automatic default never uses UEFI lock.
+  - id: C
+    text: It stays disabled because the explicit configuration is preserved
+    explanation: Correct. the automatic default applies only when no explicit disable exists.
+  - id: D
+    text: It is enabled automatically because 2025 overrides earlier settings
+    explanation: Incorrect. explicit settings are honored.
+  answer:
+  - C
+  explanation: Review the Device Guard GPO and LsaCfgFlags after upgrades.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0016
+  difficulty: hard
+  type: scenario
+  question: 'A Windows Server 2022 member server has this GPO: Turn On Virtualization Based Security = Enabled, Credential Guard Configuration = Enabled with UEFI lock. Security later wants to turn Credential
+    Guard off. They set the GPO to Disabled and restart, but LsaIso.exe is still running. Why?'
+  choices:
+  - id: A
+    text: The GPO needs to be linked with Enforced before Disabled takes effect
+    explanation: Incorrect. precedence is not the cause.
+  - id: B
+    text: With UEFI lock the configuration persists in UEFI variables, so an opt-out procedure at boot is also required
+    explanation: Correct. GPO alone cannot remove the locked setting.
+  - id: C
+    text: Credential Guard can only be disabled from the Defender portal
+    explanation: Incorrect. it is a local OS feature.
+  - id: D
+    text: The server must be removed from the domain before GPO changes apply
+    explanation: Incorrect. domain membership is not the cause.
+  answer:
+  - B
+  explanation: Microsoft documents a procedure that removes the UEFI variables and requires confirmation at boot.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0017
+  difficulty: hard
+  type: troubleshooting
+  question: After Credential Guard is enabled on WEB02, a legacy application that uses Kerberos unconstrained delegation to a back-end service starts failing. What is the recommended fix?
+  choices:
+  - id: A
+    text: Reconfigure the service account for Kerberos constrained or resource-based constrained delegation
+    explanation: Correct. constrained delegation does not need to expose the TGT.
+  - id: B
+    text: Enable DES encryption types for the service account
+    explanation: Incorrect. DES is also blocked under Credential Guard.
+  - id: C
+    text: Disable Credential Guard on all member servers in the domain
+    explanation: Incorrect. this removes protection for every server.
+  - id: D
+    text: Add the service account to Protected Users
+    explanation: Incorrect. Protected Users also blocks delegation.
+  answer:
+  - A
+  explanation: Credential Guard blocks unconstrained delegation by design; constrained delegation is the supported path.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0018
+  difficulty: hard
+  type: multiple
+  question: Which statements about Credential Guard in Windows Server 2025 are true? (Choose two.)
+  choices:
+  - id: A
+    text: It also stops keyloggers from capturing typed passwords
+    explanation: Incorrect. input capture is outside its protection.
+  - id: B
+    text: It is supported on Exchange Server to protect mailbox credentials
+    explanation: Incorrect. Microsoft does not support Credential Guard on Exchange Server.
+  - id: C
+    text: Its default automatic enablement does not use UEFI lock, so administrators can disable it remotely
+    explanation: Correct. the default is enabled without lock.
+  - id: D
+    text: It can optionally extend protection to the machine account password in AD
+    explanation: Correct. Windows Server 2025 adds optional machine account protection.
+  - id: E
+    text: It is automatically enabled on domain controllers to protect NTDS
+    explanation: Incorrect. DCs are excluded.
+  answer:
+  - C
+  - D
+  explanation: Validate application compatibility before relying on the default enablement.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0019
+  difficulty: hard
+  type: single
+  question: An attacker obtained local administrator rights on a member server with Credential Guard running and dumped LSASS memory. What can they obtain?
+  choices:
+  - id: A
+    text: The NTLM hashes of all domain users that logged on since the last restart
+    explanation: Incorrect. hashes are isolated.
+  - id: B
+    text: The TGTs of logged-on users, which they can replay elsewhere
+    explanation: Incorrect. TGTs are isolated.
+  - id: C
+    text: The KRBTGT account key used by the domain
+    explanation: Incorrect. the KRBTGT key is not on member servers.
+  - id: D
+    text: No reusable NTLM hashes or Kerberos TGTs for domain users
+    explanation: Correct. the secrets stay in LsaIso.
+  answer:
+  - D
+  explanation: Local SAM hashes and credentials typed in the future can still be at risk, so combine controls.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0020
+  difficulty: hard
+  type: single
+  question: Which registry value requires both Secure Boot and DMA protection for VBS when configuring Credential Guard manually?
+  choices:
+  - id: A
+    text: RequirePlatformSecurityFeatures = 1
+    explanation: Incorrect. 1 means Secure Boot only.
+  - id: B
+    text: RequirePlatformSecurityFeatures = 3
+    explanation: Correct. 3 means Secure Boot and DMA protection.
+  - id: C
+    text: LsaCfgFlags = 3
+    explanation: Incorrect. LsaCfgFlags uses 0, 1 or 2.
+  - id: D
+    text: EnableVirtualizationBasedSecurity = 3
+    explanation: Incorrect. this value only accepts enable or disable.
+  answer:
+  - B
+  explanation: These values are under HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0021
+  difficulty: hard
+  type: config-task
+  question: Using the registry, enable Credential Guard without UEFI lock on a Windows Server 2022 member server that supports VBS with Secure Boot, and describe how to verify it.
+  model_answer: |-
+    $dg = 'HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard'
+    New-ItemProperty -Path $dg -Name EnableVirtualizationBasedSecurity -PropertyType DWord -Value 1 -Force
+    New-ItemProperty -Path $dg -Name RequirePlatformSecurityFeatures -PropertyType DWord -Value 1 -Force
+    New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name LsaCfgFlags -PropertyType DWord -Value 2 -Force
+    Restart-Computer
+    # Verify after restart:
+    (Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard -ClassName Win32_DeviceGuard).SecurityServicesRunning  # contains 1
+    # msinfo32 shows "Virtualization-based security Services Running: Credential Guard"; LsaIso.exe is running.
+  explanation: LsaCfgFlags 2 enables without lock, RequirePlatformSecurityFeatures 1 requires Secure Boot; a restart is needed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original
+- id: az-802-6.1.c-q0022
+  difficulty: medium
+  type: single
+  question: Which tool shows "Virtualization-based security Services Running" to confirm Credential Guard status?
+  choices:
+  - id: A
+    text: Local Security Policy (secpol.msc)
+    explanation: Incorrect. it shows policy settings, not running VBS services.
+  - id: B
+    text: Reliability Monitor (perfmon /rel)
+    explanation: Incorrect. it shows stability history only.
+  - id: C
+    text: Device Manager (devmgmt.msc)
+    explanation: Incorrect. Device Manager shows hardware devices only.
+  - id: D
+    text: System Information (msinfo32)
+    explanation: Correct. the System Summary lists the running VBS services.
+  answer:
+  - D
+  explanation: The same information is available through the Win32_DeviceGuard CIM class.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/
+  - https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
+  source: original

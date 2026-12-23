@@ -1,0 +1,558 @@
+certification: az-802
+topic: 6.2.h
+questions:
+- id: az-802-6.2.h-q0001
+  difficulty: easy
+  type: single
+  question: What is the main purpose of delegation in AD DS?
+  choices:
+  - id: A
+    text: Move user accounts between domains in the same forest without losing their SID history
+    explanation: Incorrect. that is a migration task.
+  - id: B
+    text: Make helpdesk staff members of Domain Admins for a limited time each day
+    explanation: Incorrect. this grants far more rights than needed.
+  - id: C
+    text: Grant specific admin tasks on part of the directory
+    explanation: Correct. it applies least privilege.
+  - id: D
+    text: Replicate parts of the directory to branch offices that have slow WAN links
+    explanation: Incorrect. replication is not delegation.
+  answer:
+  - C
+  explanation: Design OUs around who manages them, because delegation is granted on OUs and inherited.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0002
+  difficulty: easy
+  type: single
+  question: Where do you start the Delegation of Control Wizard?
+  choices:
+  - id: A
+    text: ADSI Edit > Connection settings > Delegate
+    explanation: Incorrect. ADSI Edit does not host the wizard.
+  - id: B
+    text: Right-click an OU in ADUC and select Delegate Control
+    explanation: Correct. the wizard runs on a container.
+  - id: C
+    text: Group Policy Management > Delegation tab of a GPO
+    explanation: Incorrect. that tab delegates GPO permissions.
+  - id: D
+    text: Server Manager > Tools > Active Directory Sites and Services > Delegate
+    explanation: Incorrect. Sites and Services has its own delegation for sites.
+  answer:
+  - B
+  explanation: The wizard offers common tasks such as resetting passwords and managing user accounts.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0003
+  difficulty: easy
+  type: single
+  question: How do you remove permissions that were granted with the Delegation of Control Wizard?
+  choices:
+  - id: A
+    text: In the OU's advanced security settings
+    explanation: Correct. the wizard has no undo option.
+  - id: B
+    text: Run the wizard again and choose Undo delegation
+    explanation: Incorrect. no undo option exists.
+  - id: C
+    text: Delete and re-create the OU
+    explanation: Incorrect. this is unnecessary and disruptive.
+  - id: D
+    text: Run gpupdate /force on all DCs
+    explanation: Incorrect. delegation is not a Group Policy setting.
+  answer:
+  - A
+  explanation: Enable View > Advanced Features in ADUC to see the Security tab.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0004
+  difficulty: easy
+  type: single
+  question: Which command-line tool displays and edits permissions on AD objects?
+  choices:
+  - id: A
+    text: icacls
+    explanation: Incorrect. it manages NTFS file permissions.
+  - id: B
+    text: netdom
+    explanation: Incorrect. it manages trusts and computer accounts.
+  - id: C
+    text: cacls
+    explanation: Incorrect. it is the deprecated NTFS ACL tool.
+  - id: D
+    text: dsacls
+    explanation: Correct. it shows, grants and removes ACEs on directory objects.
+  answer:
+  - D
+  explanation: 'PowerShell can also manage AD ACLs through the AD: drive with Get-Acl and Set-Acl.'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0005
+  difficulty: easy
+  type: single
+  question: Following AGDLP, which group type should hold the delegated permission on an OU?
+  choices:
+  - id: A
+    text: The individual user accounts
+    explanation: Incorrect. delegating to individuals is hard to manage.
+  - id: B
+    text: A distribution group
+    explanation: Incorrect. distribution groups are not security principals.
+  - id: C
+    text: A domain local group
+    explanation: Correct. the permission is assigned to a domain local group that contains global groups.
+  - id: D
+    text: A global group
+    explanation: Incorrect. global groups hold accounts, not resource permissions in AGDLP.
+  answer:
+  - C
+  explanation: For example, DL-Helpdesk-Sales-ResetPwd contains GG-Helpdesk-Sales.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0006
+  difficulty: easy
+  type: multiple
+  question: Which tools can you use to delegate administrative permissions in AD DS? (Choose two.)
+  choices:
+  - id: A
+    text: The Delegation of Control Wizard in ADUC
+    explanation: Correct. it adds ACEs for common tasks.
+  - id: B
+    text: dsacls
+    explanation: Correct. it edits ACEs precisely from the command line.
+  - id: C
+    text: The Kerberos Policy in Default Domain Policy
+    explanation: Incorrect. it controls tickets.
+  - id: D
+    text: Fine-grained password policies
+    explanation: Incorrect. they control password settings.
+  - id: E
+    text: Restricted Groups in a GPO
+    explanation: Incorrect. it controls local group membership on computers.
+  answer:
+  - A
+  - B
+  explanation: GPMC has its own Delegation tab for GPO permissions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0007
+  difficulty: medium
+  type: single
+  question: Which minimal permissions let helpdesk reset passwords and force a change at next logon for users in an OU?
+  choices:
+  - id: A
+    text: Create and delete user objects on the OU
+    explanation: Incorrect. this creates and deletes accounts.
+  - id: B
+    text: Reset Password extended right plus Write pwdLastSet
+    explanation: Correct. the two ACEs cover both tasks.
+  - id: C
+    text: Full Control on the OU and all child objects
+    explanation: Incorrect. this grants far more than required.
+  - id: D
+    text: Write member on group objects in the OU
+    explanation: Incorrect. this manages group membership.
+  answer:
+  - B
+  explanation: Unlocking accounts needs Write lockoutTime on user objects.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0008
+  difficulty: medium
+  type: single
+  question: Which permission is needed to unlock locked-out user accounts?
+  choices:
+  - id: A
+    text: Write pwdLastSet on user objects
+    explanation: Incorrect. this forces a password change.
+  - id: B
+    text: Reset Password extended right
+    explanation: Incorrect. resetting does not require unlocking rights.
+  - id: C
+    text: Read all properties on user objects
+    explanation: Incorrect. read access cannot unlock.
+  - id: D
+    text: Write lockoutTime on user objects
+    explanation: Correct. unlocking sets lockoutTime to 0.
+  answer:
+  - D
+  explanation: Use descendant User objects as the inheritance scope.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0009
+  difficulty: medium
+  type: powershell
+  question: Which dsacls command grants DL-Helpdesk-Sales the Reset Password right on user objects in OU=Sales?
+  choices:
+  - id: A
+    text: dsacls "OU=Sales,DC=corp,DC=example,DC=com" /I:S /G "CORP\DL-Helpdesk-Sales:CA;Reset Password;user"
+    explanation: Correct. CA grants a control access right on inherited user objects.
+  - id: B
+    text: icacls "OU=Sales,DC=corp,DC=example,DC=com" /grant "CORP\DL-Helpdesk-Sales:(RP)"
+    explanation: Incorrect. icacls works on files.
+  - id: C
+    text: dsacls "OU=Sales,DC=corp,DC=example,DC=com" /R "CORP\DL-Helpdesk-Sales"
+    explanation: Incorrect. /R removes permissions.
+  - id: D
+    text: dsacls "OU=Sales,DC=corp,DC=example,DC=com" /G "CORP\DL-Helpdesk-Sales:GA"
+    explanation: Incorrect. GA grants generic all, which is excessive.
+  answer:
+  - A
+  explanation: /I:S applies the ACE to sub-objects only, here filtered to user objects.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0010
+  difficulty: medium
+  type: single
+  question: Helpdesk has Reset Password on OU=Staff, but cannot reset the password of a Domain Admins member stored in that OU. Why?
+  choices:
+  - id: A
+    text: Reset Password only works for disabled accounts
+    explanation: Incorrect. it works for enabled accounts.
+  - id: B
+    text: SDProp resets the ACL of protected accounts
+    explanation: Correct. delegated OU rights do not reach protected accounts.
+  - id: C
+    text: Domain Admins members must be stored in the Users container
+    explanation: Incorrect. location does not matter.
+  - id: D
+    text: The helpdesk needs to be in Protected Users
+    explanation: Incorrect. Protected Users does not grant rights.
+  answer:
+  - B
+  explanation: This is intentional; do not widen the AdminSDHolder template.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0011
+  difficulty: medium
+  type: single
+  question: Which GPMC feature lets you allow a team to link GPOs to a specific OU?
+  choices:
+  - id: A
+    text: Security filtering of the GPO
+    explanation: Incorrect. it controls who applies the GPO.
+  - id: B
+    text: WMI filtering of the GPO
+    explanation: Incorrect. it targets computers by query.
+  - id: C
+    text: Link GPOs permission on the OU's Delegation tab
+    explanation: Correct. link permission is set on the target.
+  - id: D
+    text: Group Policy Creator Owners membership
+    explanation: Incorrect. it allows creating GPOs, not linking them.
+  answer:
+  - C
+  explanation: Edit permissions on a GPO are delegated on the GPO itself.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0012
+  difficulty: medium
+  type: scenario
+  question: A branch IT team must be able to join computers to the domain only in OU=Branch1,OU=Computers. Which delegation is appropriate?
+  choices:
+  - id: A
+    text: Create/delete Computer objects on that OU
+    explanation: Correct. this scopes joins to the OU.
+  - id: B
+    text: Add them to Domain Admins
+    explanation: Incorrect. this is excessive.
+  - id: C
+    text: Grant them Full Control on the domain root
+    explanation: Incorrect. this is excessive.
+  - id: D
+    text: Add them to Account Operators
+    explanation: Incorrect. this gives broad rights and logon to DCs.
+  answer:
+  - A
+  explanation: Consider reducing ms-DS-MachineAccountQuota so ordinary users cannot add computers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0013
+  difficulty: medium
+  type: single
+  question: What is the default ms-DS-MachineAccountQuota that lets ordinary authenticated users join computers to the domain?
+  choices:
+  - id: A
+    text: Unlimited
+    explanation: Incorrect. the default is limited.
+  - id: B
+    text: '0'
+    explanation: Incorrect. 0 is a hardened value, not the default.
+  - id: C
+    text: '5'
+    explanation: Incorrect. this is not the default.
+  - id: D
+    text: '10'
+    explanation: Correct. users can create up to 10 computer accounts by default.
+  answer:
+  - D
+  explanation: Set it to 0 and delegate join permissions on specific OUs instead.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0014
+  difficulty: medium
+  type: multiple
+  question: Which permissions on sensitive AD objects are common privilege escalation paths that you should review? (Choose three.)
+  choices:
+  - id: A
+    text: GenericAll
+    explanation: Correct. it gives full control.
+  - id: B
+    text: WriteOwner
+    explanation: Correct. it lets the holder take ownership and change permissions.
+  - id: C
+    text: WriteDACL
+    explanation: Correct. it lets the holder grant itself more rights.
+  - id: D
+    text: Read Property
+    explanation: Incorrect. read-only access does not allow changes.
+  - id: E
+    text: List Contents
+    explanation: Incorrect. listing does not allow changes.
+  answer:
+  - A
+  - B
+  - C
+  explanation: Forgotten delegations are a frequent attack path; review them periodically.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0015
+  difficulty: medium
+  type: powershell
+  question: Which PowerShell approach shows the ACEs on OU=Sales?
+  choices:
+  - id: A
+    text: Get-ADOrganizationalUnit 'OU=Sales,DC=corp,DC=example,DC=com' -Properties ACL
+    explanation: Incorrect. ACL is not a returned property name.
+  - id: B
+    text: (Get-Acl 'AD:\OU=Sales,DC=corp,DC=example,DC=com').Access
+    explanation: 'Correct. the AD: drive exposes directory ACLs.'
+  - id: C
+    text: Get-NTFSAccess 'OU=Sales'
+    explanation: Incorrect. it is not an AD cmdlet.
+  - id: D
+    text: Get-GPPermission -Name 'OU=Sales' -All
+    explanation: Incorrect. it shows GPO permissions.
+  answer:
+  - B
+  explanation: Filter by IdentityReference to review delegations to a specific group.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0016
+  difficulty: medium
+  type: single
+  question: Where should delegated permissions normally be granted?
+  choices:
+  - id: A
+    text: On each user object individually
+    explanation: Incorrect. this is hard to maintain.
+  - id: B
+    text: On system containers such as CN=System
+    explanation: Incorrect. these should not be delegated.
+  - id: C
+    text: On OUs designed around admin teams
+    explanation: Correct. inheritance then covers the objects below.
+  - id: D
+    text: On the domain root for every delegated task so that rights are consistent
+    explanation: Incorrect. this is broader than necessary.
+  answer:
+  - C
+  explanation: Keep OU design aligned to administration, not just to the org chart.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0017
+  difficulty: hard
+  type: troubleshooting
+  question: Helpdesk staff can reset passwords in OU=Sales, but the User must change password at next logon checkbox fails with access denied. What is missing?
+  choices:
+  - id: A
+    text: Membership in Protected Users
+    explanation: Incorrect. it grants no permissions.
+  - id: B
+    text: Write lockoutTime on descendant user objects
+    explanation: Incorrect. it is used to unlock accounts.
+  - id: C
+    text: Create user objects on the OU
+    explanation: Incorrect. not needed for this task.
+  - id: D
+    text: Write pwdLastSet on descendant user objects
+    explanation: Correct. the checkbox writes pwdLastSet.
+  answer:
+  - D
+  explanation: The wizard's Reset user passwords task includes both permissions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0018
+  difficulty: hard
+  type: scenario
+  question: An auditor finds that the group GG-OldProject has WriteDACL on the domain root. The project ended two years ago. What should you do?
+  choices:
+  - id: A
+    text: Remove the ACE and review other old delegations
+    explanation: Correct. WriteDACL on the root allows full takeover.
+  - id: B
+    text: Add GG-OldProject to Protected Users
+    explanation: Incorrect. Protected Users is for user accounts.
+  - id: C
+    text: Rename GG-OldProject so it is not obvious
+    explanation: Incorrect. renaming does not change rights.
+  - id: D
+    text: Leave it, because the group has no members
+    explanation: Incorrect. members can be added later.
+  answer:
+  - A
+  explanation: Old delegations are attractive privilege escalation paths.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0019
+  difficulty: hard
+  type: single
+  question: Which JEA scenario complements AD delegation for server administration tasks?
+  choices:
+  - id: A
+    text: A constrained PowerShell endpoint with only approved cmdlets
+    explanation: Correct. JEA limits what remote users can run.
+  - id: B
+    text: Using RDP with shared credentials
+    explanation: Incorrect. this removes accountability.
+  - id: C
+    text: Granting helpdesk Domain Admins at night
+    explanation: Incorrect. this is excessive.
+  - id: D
+    text: Adding helpdesk to local Administrators on all servers
+    explanation: Incorrect. this grants full control.
+  answer:
+  - A
+  explanation: JEA uses role capability and session configuration files with virtual accounts.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0020
+  difficulty: hard
+  type: multiple
+  question: Which statements about delegation and AdminSDHolder are true? (Choose two.)
+  choices:
+  - id: A
+    text: Accounts with adminCount = 1 do not inherit OU delegations
+    explanation: Correct. SDProp disables inheritance on them.
+  - id: B
+    text: You should not edit the AdminSDHolder ACL to give helpdesk access
+    explanation: Correct. that would grant rights on tier 0 accounts.
+  - id: C
+    text: AdminSDHolder delegation is the normal way to allow helpdesk to reset Domain Admins
+    explanation: Incorrect. this is risky and not recommended.
+  - id: D
+    text: adminCount is removed automatically when an account leaves a protected group
+    explanation: Incorrect. it remains until cleaned.
+  - id: E
+    text: SDProp runs once a week
+    explanation: Incorrect. it runs about every 60 minutes.
+  answer:
+  - A
+  - B
+  explanation: Review accounts that still have adminCount = 1 after leaving protected groups.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0021
+  difficulty: hard
+  type: config-task
+  question: Delegate to CORP\DL-Helpdesk-Sales the rights to reset passwords, force change at next logon and unlock users in OU=Sales,DC=corp,DC=example,DC=com using dsacls, then verify.
+  model_answer: |-
+    $ou = 'OU=Sales,DC=corp,DC=example,DC=com'
+    dsacls $ou /I:S /G "CORP\DL-Helpdesk-Sales:CA;Reset Password;user"
+    dsacls $ou /I:S /G "CORP\DL-Helpdesk-Sales:WP;pwdLastSet;user"
+    dsacls $ou /I:S /G "CORP\DL-Helpdesk-Sales:WP;lockoutTime;user"
+    dsacls $ou | Select-String 'DL-Helpdesk-Sales'
+    # Alternative: Delegation of Control Wizard > Reset user passwords and force password change at next logon
+  explanation: The minimal ACEs are Reset Password, Write pwdLastSet and Write lockoutTime on descendant user objects.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original
+- id: az-802-6.2.h-q0022
+  difficulty: medium
+  type: single
+  question: Which setting of the Delegation of Control Wizard is shown only when the wizard is run at the domain root?
+  choices:
+  - id: A
+    text: Modify the membership of a group
+    explanation: Incorrect. it appears on OUs.
+  - id: B
+    text: Join a computer to the domain
+    explanation: Correct. this task appears at the domain level.
+  - id: C
+    text: Reset user passwords and force password change at next logon
+    explanation: Incorrect. it appears on OUs.
+  - id: D
+    text: Create, delete, and manage user accounts
+    explanation: Incorrect. it appears on OUs.
+  answer:
+  - B
+  explanation: For OU-scoped joins, delegate Create Computer objects on the OU.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/delegating-administration-by-using-ou-objects
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dsacls
+  source: original

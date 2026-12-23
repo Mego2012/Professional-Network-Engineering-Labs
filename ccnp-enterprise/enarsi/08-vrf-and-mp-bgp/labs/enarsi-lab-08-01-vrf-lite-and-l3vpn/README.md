@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `enarsi-lab-08-01-vrf-lite-and-l3vpn` |
 | Track / Module | CCNP ENARSI — [08 VRF and MP-BGP](../../README.md) |
+| Level | Fundamentals (lab.yaml `level`) |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | GNS3, EVE-NG, CML (IOSv 15.9(3)M) |
+| Requirements | 5 × IOSv (free option: CML-Free with IOL) |
 | Exam mapping | ENARSI 300-410 v1.1 — 1.7, 2.2 (Part B configuration is supplementary) |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -220,3 +222,11 @@ loopbacks across an OSPF + LDP core, and use OSPF (site 1) and eBGP to AS 65002
 - Overlapping address space is a feature of VRFs, not a problem — but it makes VRF-unaware troubleshooting misleading.
 
 > **ملاحظة:** الأمر `vrf forwarding` يحذف عنوان IP من الواجهة؛ أعد إدخال العنوان دائماً بعده.
+
+## 14. Cleanup and Reset
+
+VRFs are removed with `no vrf definition RED` / `no vrf definition BLUE`, which also strips the IP
+addresses from every interface in the VRF — useful if you want to rebuild Part A from scratch. To reset fully,
+`write erase` and `reload` each router, or stop, wipe and delete the CML lab (GNS3/EVE-NG: delete the project).
+If you stopped after Part A, remember that Part B adds LDP and VPNv4 on PE1, P and PE2; re-paste
+`configs/final/` to get back to a known-good state before repeating the troubleshooting scenarios.

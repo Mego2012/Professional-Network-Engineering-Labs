@@ -1,0 +1,320 @@
+certification: az-802
+topic: "4.2.e"
+questions:
+  - id: az-802-4.2.e-q0001
+    difficulty: easy
+    type: single
+    question: "How many DHCP servers can participate in one DHCP failover relationship?"
+    choices:
+      - {id: A, text: "Two", explanation: "Correct. A failover relationship always has exactly two partners."}
+      - {id: B, text: "Unlimited, through AD replication", explanation: "Incorrect. Failover does not use AD replication."}
+      - {id: C, text: "Up to eight, one per site", explanation: "Incorrect. Failover is limited to two partners."}
+      - {id: D, text: "Up to four", explanation: "Incorrect. Failover is limited to two partners."}
+    answer: [A]
+    explanation: "A server can have relationships with different partners, but each relationship has two servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0002
+    difficulty: easy
+    type: single
+    question: "Which IP version does Windows DHCP failover support?"
+    choices:
+      - {id: A, text: "IPv6 only in stateless mode", explanation: "Incorrect. Stateless DHCPv6 HA uses two servers with identical options, not failover."}
+      - {id: B, text: "Both IPv4 and IPv6", explanation: "Incorrect. DHCPv6 scopes cannot use failover."}
+      - {id: C, text: "IPv6 only", explanation: "Incorrect. Failover is for DHCPv4 scopes."}
+      - {id: D, text: "IPv4 only", explanation: "Correct. Failover is not supported for DHCPv6 scopes."}
+    answer: [D]
+    explanation: "For stateless DHCPv6, configure two servers with the same options."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0003
+    difficulty: easy
+    type: single
+    question: "Which port do DHCP failover partners use to exchange failover messages?"
+    choices:
+      - {id: A, text: "UDP 67", explanation: "Incorrect. UDP 67 is used by DHCP clients to reach servers."}
+      - {id: B, text: "TCP 647", explanation: "Correct. The DHCP role adds firewall rules for TCP 647 in and out."}
+      - {id: C, text: "TCP 445", explanation: "Incorrect. TCP 445 is SMB."}
+      - {id: D, text: "UDP 547", explanation: "Incorrect. UDP 547 is the DHCPv6 server port."}
+    answer: [B]
+    explanation: "Ensure TCP 647 is allowed between the partners across firewalls."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0004
+    difficulty: easy
+    type: single
+    question: "What is the default split between partners in load balance mode?"
+    choices:
+      - {id: A, text: "80% / 20%", explanation: "Incorrect. This is the classic split-scope rule, not the failover default."}
+      - {id: B, text: "100% / 0%", explanation: "Incorrect. That would not balance load."}
+      - {id: C, text: "50% / 50%", explanation: "Correct. Each server answers half of the clients by default."}
+      - {id: D, text: "95% / 5%", explanation: "Incorrect. This resembles the hot standby default reserve."}
+    answer: [C]
+    explanation: "Clients are assigned to a server by a hash of their MAC address; the ratio can be changed with -LoadBalancePercent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0005
+    difficulty: easy
+    type: single
+    question: "Which failover mode is typical for a branch server backed up by a central datacenter server?"
+    choices:
+      - {id: A, text: "Partner down", explanation: "Incorrect. Partner down is a state, not a mode."}
+      - {id: B, text: "Hot standby", explanation: "Correct. The branch server is active; the central server is standby."}
+      - {id: C, text: "Load balance", explanation: "Incorrect. Load balance suits two servers at the same site."}
+      - {id: D, text: "Split scope", explanation: "Incorrect. Split scope is a legacy method, not a failover mode."}
+    answer: [B]
+    explanation: "One central standby server can be partner for many branch servers in separate relationships."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0006
+    difficulty: medium
+    type: single
+    question: "What is the default percentage of addresses reserved for the standby server in hot standby mode?"
+    choices:
+      - {id: A, text: "10%", explanation: "Incorrect. This is not the default."}
+      - {id: B, text: "50%", explanation: "Incorrect. This is the load balance default."}
+      - {id: C, text: "5%", explanation: "Correct. By default 5% of free addresses are reserved for the standby server."}
+      - {id: D, text: "20%", explanation: "Incorrect. This is not the default."}
+    answer: [C]
+    explanation: "The reserve is used for new clients when the active server is unreachable; after MCLT in partner down the standby uses the whole pool."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0007
+    difficulty: medium
+    type: single
+    question: "What is the default Maximum Client Lead Time (MCLT) in a new failover relationship?"
+    choices:
+      - {id: A, text: "1 hour", explanation: "Correct. MCLT defaults to one hour."}
+      - {id: B, text: "8 days", explanation: "Incorrect. This is the default scope lease duration."}
+      - {id: C, text: "5 minutes", explanation: "Incorrect. This is not the default."}
+      - {id: D, text: "24 hours", explanation: "Incorrect. This is not the default."}
+    answer: [A]
+    explanation: "MCLT limits how far one partner can extend a lease beyond what the other knows; temporary leases during outages use the MCLT."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0008
+    difficulty: medium
+    type: single
+    question: "The time difference between two DHCP servers is 3 minutes. What happens when you run the failover configuration wizard?"
+    choices:
+      - {id: A, text: "Setup converts to hot standby", explanation: "Incorrect. Time drift does not change the mode."}
+      - {id: B, text: "Setup succeeds, but load balancing is disabled", explanation: "Incorrect. There is no such partial mode."}
+      - {id: C, text: "Setup succeeds and syncs the clocks itself", explanation: "Incorrect. The wizard does not synchronize time."}
+      - {id: D, text: "Setup stops with a time sync error", explanation: "Correct. The difference must be one minute or less."}
+    answer: [D]
+    explanation: "Keep both servers synchronized with the domain hierarchy (w32time)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two items are replicated automatically between failover partners? (Choose two.)"
+    choices:
+      - {id: A, text: "Server-level options set later on one server", explanation: "Incorrect. Server-level settings are not part of the failover scope."}
+      - {id: B, text: "DNS server zones", explanation: "Incorrect. DNS zones are not DHCP data."}
+      - {id: C, text: "Reservations added after the relationship was created", explanation: "Incorrect. Configuration changes need manual replication."}
+      - {id: D, text: "Lease information", explanation: "Correct. Lease updates are exchanged continuously."}
+      - {id: E, text: "New leases issued during normal operation", explanation: "Correct. Each lease is shared with the partner through binding updates."}
+    answer: [D, E]
+    explanation: "Use Invoke-DhcpServerv4FailoverReplication or Replicate Scope/Relationship after configuration changes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0010
+    difficulty: medium
+    type: config-task
+    question: "Create a load-balance failover relationship named HQ-FO between DHCP01 (local) and DHCP02 for scope 10.30.0.0, with a 70/30 split and a 1-hour MCLT. Write the PowerShell commands."
+    model_answer: |-
+      Add-DhcpServerv4Failover -ComputerName DHCP01 -Name "HQ-FO" -PartnerServer DHCP02 `
+          -ScopeId 10.30.0.0 -LoadBalancePercent 70 -MaxClientLeadTime 01:00:00
+      Get-DhcpServerv4Failover -ComputerName DHCP01 -Name "HQ-FO"
+    explanation: "LoadBalancePercent is the share of the local server; the partner gets the rest. Add -SharedSecret only from a secure source, never typed in a script."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/add-dhcpserverv4failover", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the output show?
+      ```
+      PS C:\> Get-DhcpServerv4Failover -Name BR1-FO | Format-List Name,Mode,ServerRole,ReservePercent,State,AutoStateTransition
+      Name                : BR1-FO
+      Mode                : HotStandby
+      ServerRole          : Active
+      ReservePercent      : 5
+      State               : CommunicationInterrupted
+      AutoStateTransition : False
+      ```
+    choices:
+      - {id: A, text: "No automatic move to Partner Down will occur", explanation: "Correct. AutoStateTransition False needs an admin to set partner down."}
+      - {id: B, text: "The relationship was converted to load balance", explanation: "Incorrect. Mode is still HotStandby."}
+      - {id: C, text: "The standby server has taken over the whole pool", explanation: "Incorrect. That needs Partner Down and MCLT expiry."}
+      - {id: D, text: "The relationship is healthy in hot standby", explanation: "Incorrect. The State is CommunicationInterrupted, not Normal."}
+    answer: [A]
+    explanation: "If the partner is really down, use Set-DhcpServerv4Failover -PartnerDown, or enable -AutoStateTransition with a StateSwitchInterval."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0012
+    difficulty: medium
+    type: single
+    question: "After adding a scope option on DHCP01 for a failover scope, clients that get leases from DHCP02 do not receive it. What should you do?"
+    choices:
+      - {id: A, text: "Switch the relationship to hot standby", explanation: "Incorrect. The mode does not change replication."}
+      - {id: B, text: "Delete and recreate the failover relationship", explanation: "Incorrect. This is unnecessary."}
+      - {id: C, text: "Restart the DHCP Server service on both partners", explanation: "Incorrect. A restart does not replicate configuration."}
+      - {id: D, text: "Replicate the scope configuration to the partner", explanation: "Correct. Configuration changes are not replicated automatically."}
+    answer: [D]
+    explanation: "Invoke-DhcpServerv4FailoverReplication -ScopeId 10.30.0.0 (or right-click the scope > Replicate Scope)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0013
+    difficulty: medium
+    type: single
+    question: "Which state lets a surviving partner, after MCLT has passed, lease from the entire free address pool of a scope?"
+    choices:
+      - {id: A, text: "Communication Interrupted", explanation: "Incorrect. In this state each server uses only its own share or reserve."}
+      - {id: B, text: "Recover Wait", explanation: "Incorrect. Recovery states occur when the partner returns."}
+      - {id: C, text: "Partner Down", explanation: "Correct. In Partner Down the surviving server takes full control after MCLT."}
+      - {id: D, text: "Normal", explanation: "Incorrect. In Normal state each server uses its assigned share."}
+    answer: [C]
+    explanation: "Partner Down is entered manually or automatically after the state switchover interval if auto transition is enabled."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0014
+    difficulty: hard
+    type: single
+    question: "During Communication Interrupted, the standby server in hot standby mode renews an existing client lease. What lease duration does the client receive?"
+    choices:
+      - {id: A, text: "The full scope lease duration", explanation: "Incorrect. The standby gives MCLT-length leases."}
+      - {id: B, text: "The MCLT", explanation: "Correct. Temporary leases during the outage last only the MCLT."}
+      - {id: C, text: "Twice the scope lease duration", explanation: "Incorrect. Leases are never extended this way."}
+      - {id: D, text: "No lease; it sends a DHCPNAK", explanation: "Incorrect. Renewals of existing leases are allowed."}
+    answer: [B]
+    explanation: "Short MCLT leases make clients return soon, when the active server may be back."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0015
+    difficulty: hard
+    type: multiple
+    question: "Both partners perform DNS dynamic updates for clients. Which two settings avoid DNS record problems after a failover? (Choose two.)"
+    choices:
+      - {id: A, text: "Both servers use the same DNS dynamic update credentials", explanation: "Correct. Records created by one server must be updatable by the other."}
+      - {id: B, text: "Only one server is allowed to register PTR records", explanation: "Incorrect. This would leave reverse records stale after failover."}
+      - {id: C, text: "Name Protection is disabled on one partner only", explanation: "Incorrect. Asymmetric settings cause problems."}
+      - {id: D, text: "The same DNS update settings are configured on both servers", explanation: "Correct. Different settings lead to inconsistent records."}
+      - {id: E, text: "Both servers are added to DnsAdmins", explanation: "Incorrect. DnsAdmins is not needed and is a high-privilege group."}
+    answer: [A, D]
+    explanation: "Configure the credentials with Set-DhcpServerDnsCredential on both partners."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0016
+    difficulty: hard
+    type: single
+    question: "A scope is already part of the relationship HQ-FO. You try to add it to a second relationship BR-FO with another partner. What happens?"
+    choices:
+      - {id: A, text: "It succeeds if both use load balance mode", explanation: "Incorrect. The mode does not change the limit."}
+      - {id: B, text: "It succeeds; the scope uses three-way failover", explanation: "Incorrect. Three-way failover does not exist."}
+      - {id: C, text: "It fails; a scope belongs to one relationship only", explanation: "Correct. A scope can be part of a single failover relationship."}
+      - {id: D, text: "It succeeds; BR-FO overrides HQ-FO", explanation: "Incorrect. Relationships are not overridden."}
+    answer: [C]
+    explanation: "Use Add-DhcpServerv4FailoverScope to add scopes to an existing relationship."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0017
+    difficulty: hard
+    type: single
+    question: "Which statement compares DHCP failover with a DHCP failover cluster correctly?"
+    choices:
+      - {id: A, text: "Both need Windows Server Datacenter", explanation: "Incorrect. Neither requires Datacenter."}
+      - {id: B, text: "Failover needs a cluster and shared storage as well", explanation: "Incorrect. Failover partners are independent servers."}
+      - {id: C, text: "A cluster gives DHCPv6 failover partners", explanation: "Incorrect. Clustering is a different technology."}
+      - {id: D, text: "Failover needs no shared storage; a cluster does", explanation: "Correct. Failover replicates leases over TCP 647."}
+    answer: [D]
+    explanation: "Failover (Windows Server 2012+) is simpler and can span sites."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0018
+    difficulty: medium
+    type: single
+    question: "Which cmdlet adds scope 10.40.0.0 to the existing failover relationship HQ-FO?"
+    choices:
+      - {id: A, text: "Add-DhcpServerv4FailoverScope -Name HQ-FO -ScopeId 10.40.0.0", explanation: "Correct. It adds scopes to an existing relationship."}
+      - {id: B, text: "Set-DhcpServerv4Scope -ScopeId 10.40.0.0 -Failover HQ-FO", explanation: "Incorrect. There is no -Failover parameter."}
+      - {id: C, text: "Invoke-DhcpServerv4FailoverReplication -ScopeId 10.40.0.0", explanation: "Incorrect. This replicates scope settings in an existing relationship."}
+      - {id: D, text: "Add-DhcpServerv4Failover -Name HQ-FO -ScopeId 10.40.0.0 -PartnerServer DHCP02", explanation: "Incorrect. This creates a new relationship."}
+    answer: [A]
+    explanation: "Remove-DhcpServerv4FailoverScope removes scopes from a relationship."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0019
+    difficulty: medium
+    type: single
+    question: "What is the default for automatic transition from Communication Interrupted to Partner Down?"
+    choices:
+      - {id: A, text: "Enabled after 8 days", explanation: "Incorrect. This is the default lease duration."}
+      - {id: B, text: "Disabled", explanation: "Correct. An administrator must set Partner Down unless auto transition is enabled."}
+      - {id: C, text: "Enabled after 5 minutes", explanation: "Incorrect. Auto transition is not enabled by default."}
+      - {id: D, text: "Enabled after MCLT", explanation: "Incorrect. MCLT is a different timer."}
+    answer: [B]
+    explanation: "Enable it with Set-DhcpServerv4Failover -AutoStateTransition $true -StateSwitchInterval 01:00:00."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0020
+    difficulty: hard
+    type: single
+    question: "In load balance mode, DHCP02 loses contact with DHCP01. A brand-new client whose MAC hash belongs to DHCP01 requests an address. What does DHCP02 do?"
+    choices:
+      - {id: A, text: "Grants a lease from its own free pool", explanation: "Correct. In load balance mode a server that loses its partner starts serving all clients."}
+      - {id: B, text: "Converts the relationship to hot standby", explanation: "Incorrect. Modes never change automatically."}
+      - {id: C, text: "Renews an old lease of the client for the MCLT", explanation: "Incorrect. The client has no previous lease; MCLT renewals apply to existing leases."}
+      - {id: D, text: "Ignores it until Partner Down is set", explanation: "Incorrect. Clients are still served while communication is interrupted."}
+    answer: [A]
+    explanation: "Existing partner clients get MCLT-length renewals; new clients get addresses from the server's own free pool, then from the partner's pool once its own is exhausted."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0021
+    difficulty: easy
+    type: single
+    question: "Which PowerShell cmdlet shows the mode, state and partner of failover relationships on a server?"
+    choices:
+      - {id: A, text: "Get-DhcpServerSetting -Failover", explanation: "Incorrect. This parameter does not exist."}
+      - {id: B, text: "Get-DhcpServerv4Failover", explanation: "Correct. It lists relationships with Mode, State, PartnerServer and settings."}
+      - {id: C, text: "Get-DhcpServerv4Scope -Failover", explanation: "Incorrect. This parameter does not exist."}
+      - {id: D, text: "Get-ClusterGroup -Dhcp", explanation: "Incorrect. Failover is not a cluster resource."}
+    answer: [B]
+    explanation: "Get-DhcpServerv4ScopeStatistics -Failover adds per-server address use in failover scopes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.e-q0022
+    difficulty: medium
+    type: single
+    question: "Why should you configure a shared secret on a failover relationship?"
+    choices:
+      - {id: A, text: "To encrypt the DHCP leases sent to clients", explanation: "Incorrect. Client traffic is not encrypted."}
+      - {id: B, text: "To join the partners to the same domain", explanation: "Incorrect. Domain membership is separate."}
+      - {id: C, text: "To allow DHCPv6 failover", explanation: "Incorrect. DHCPv6 failover is not supported."}
+      - {id: D, text: "To authenticate failover messages between partners", explanation: "Correct. The secret is used to authenticate the failover traffic."}
+    answer: [D]
+    explanation: "Store the secret securely; if the partner is clustered, set it on the active node with Set-DhcpServerv4Failover."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-failover", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original

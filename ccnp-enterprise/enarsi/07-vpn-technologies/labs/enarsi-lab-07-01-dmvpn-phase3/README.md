@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `enarsi-lab-07-01-dmvpn-phase3` |
 | Track / Module | CCNP ENARSI — [07 VPN Technologies](../../README.md) |
+| Level | Fundamentals (lab.yaml `level`) |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
 | Platforms | GNS3, EVE-NG, CML (IOSv 15.9(3)M with crypto support) |
+| Requirements | 4 × IOSv with crypto (free option: CML-Free with IOL) |
 | Exam mapping | ENARSI 300-410 v1.1 — 2.3.a–e |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -220,3 +222,11 @@ parameters. Configs: [HUB](configs/final/HUB.cfg) · [SPOKE1](configs/final/SPOK
 - Set `ip mtu` and `ip tcp adjust-mss` on every tunnel; most "random" application failures over VPNs are MTU.
 
 > **ملاحظة:** نجاح IKE (QM_IDLE) لا يعني نجاح النفق؛ تحقق دائماً من عدّادات encaps وdecaps في الاتجاهين.
+
+## 14. Cleanup and Reset
+
+Clear the crypto and NHRP state first if you want to keep the nodes (`clear crypto session`,
+`clear ip nhrp`, `clear dmvpn session`), then restore the routers: re-paste `configs/final/` to undo a
+troubleshooting fault, or `write erase` and `reload` to start Task 1 from an empty router. When you are finished,
+stop and wipe the CML lab (or delete the GNS3/EVE-NG project). The pre-shared key in the configs is the
+placeholder `CHANGE_ME_LAB_ONLY`; if you replaced it with your own value, do not save that config outside the lab.

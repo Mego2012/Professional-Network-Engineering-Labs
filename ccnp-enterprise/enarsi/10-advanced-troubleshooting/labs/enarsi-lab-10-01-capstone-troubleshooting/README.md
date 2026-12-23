@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `enarsi-lab-10-01-capstone-troubleshooting` |
 | Track / Module | CCNP ENARSI — [10 Advanced Troubleshooting](../../README.md) |
+| Level | Advanced (lab.yaml `level`) |
 | Difficulty | Expert |
 | Estimated time | 240 minutes |
 | Platforms | GNS3, EVE-NG, CML (IOSv 15.9(3)M with crypto support) |
+| Requirements | 5 × IOSv with crypto (free option: CML-Free with IOL) |
 | Exam mapping | ENARSI 300-410 v1.1 — 1.1, 1.3, 1.4, 1.9, 1.10, 1.11, 2.3, 3.2 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -255,3 +257,11 @@ IKE, NAT-T and ESP; and SSH to HQ-R1 is restricted to 10.0.100.0/24. Final confi
 - Close a ticket only after re-running the user's original test and a regression check.
 
 > **ملاحظة:** ابدأ دائماً بالأعطال في أسفل سلسلة الاعتماد (الشبكة الأساسية وIGP)؛ إصلاحها يزيل كثيراً من الأعراض في الطبقات الأعلى.
+
+## 14. Cleanup and Reset
+
+To repeat the capstone, re-paste `configs/initial/` on all five routers (each file is a complete
+configuration, so start from `write erase` + `reload` to make sure no fix from the previous attempt survives).
+Clear dynamic state as well: `clear crypto session`, `clear ip nhrp`, `clear ip bgp *`, `clear ip ospf process`.
+Keep your ticket notes (symptom, evidence, root cause, fix) — they are the deliverable of this lab. When finished,
+stop, wipe and delete the CML lab or delete the GNS3/EVE-NG project.

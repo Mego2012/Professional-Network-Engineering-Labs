@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `enarsi-lab-01-01-ospf-troubleshooting` |
 | Track / Module | CCNP ENARSI — [01 Advanced OSPF](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Advanced |
 | Estimated time | 120 minutes |
 | Platforms | GNS3, EVE-NG, CML (IOSv 15.9(3)M) |
+| Requirements | IOSv 15.9(3)M (CML reference image; CML-Free uses IOL-XE). 5 nodes — fits CML-Free |
 | Exam mapping | ENARSI 300-410 v1.1 — 1.10.b, 1.10.c, 1.3, 1.5 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -265,3 +267,10 @@ timers, and a uniform reference bandwidth of 100 Gbps. Solution configs:
 - Pin `router-id` everywhere: virtual links are defined by RID and break if it changes.
 
 > **ملاحظة:** اختلاف نوع الشبكة لا يمنع وصول الجوار إلى حالة FULL، لكنه يجعل SPF يتجاهل الرابط؛ قارن دائماً `show ip ospf interface` على الطرفين.
+
+## 14. Cleanup and Reset
+
+1. `undebug all` on R1, R2 and R3 (Task 2 debugs).
+2. Remove OSPF from every router: `no router ospf 1`; on R1–R5 also remove the interface-level OSPF commands (`no ip ospf message-digest-key 1`, `no ip ospf network point-to-point`) or simply reload.
+3. To repeat the ticket hunt: `write erase`, `reload` (answer **no** to save), then paste the `configs/initial` files again.
+4. GNS3: stop the nodes (R1–R5) and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/enarsi/01-advanced-ospf/labs/enarsi-lab-01-01-ospf-troubleshooting --replace`. CML: Stop → Wipe → Delete the lab.

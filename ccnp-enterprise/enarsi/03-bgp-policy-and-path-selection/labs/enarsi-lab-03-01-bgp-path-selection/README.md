@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `enarsi-lab-03-01-bgp-path-selection` |
 | Track / Module | CCNP ENARSI — [03 BGP Policy and Path Selection](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
 | Platforms | GNS3, EVE-NG, CML (IOSv 15.9(3)M) |
+| Requirements | IOSv 15.9(3)M (CML reference image; CML-Free uses IOL-XE). 4 nodes — fits CML-Free |
 | Exam mapping | ENARSI 300-410 v1.1 — 1.11.b, 1.11.c, 1.11.e, 1.2 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -241,3 +243,10 @@ prefixes. Configs: [CE1](configs/final/CE1.cfg) · [CE2](configs/final/CE2.cfg) 
 - Always run a soft clear after changing policy, and confirm with `advertised-routes` / path details.
 
 > **ملاحظة:** الـ Weight لا ينتقل إلى أي جار، لذلك لا يصلح لتوحيد سياسة الخروج على مستوى الـ AS؛ استخدم Local Preference.
+
+## 14. Cleanup and Reset
+
+1. Remove the BGP policy objects in reverse order of creation: `no router bgp <asn>` on each router, then the route-maps, prefix-lists, community-lists and AS-path lists the lab created (`show running-config | include route-map|prefix-list|community-list|as-path` lists them).
+2. On CE1 and CE2 remove OSPF (`no router ospf 1`) if you want to rebuild the iBGP underlay from scratch.
+3. To repeat the lab: `write erase`, `reload` without saving and start again from section 8 Task 1.
+4. GNS3: stop the nodes (CE1, CE2, ISPA and ISPB) and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/labs/enarsi-lab-03-01-bgp-path-selection --replace`. CML: Stop → Wipe → Delete the lab.

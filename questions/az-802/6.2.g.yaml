@@ -1,0 +1,558 @@
+certification: az-802
+topic: 6.2.g
+questions:
+- id: az-802-6.2.g-q0001
+  difficulty: easy
+  type: single
+  question: Which built-in group should normally be empty and only receive members temporarily for forest-wide changes?
+  choices:
+  - id: A
+    text: Remote Desktop Users
+    explanation: Incorrect. it grants RDP rights on computers where it is used.
+  - id: B
+    text: Enterprise Admins
+    explanation: Correct. it has full control of the forest and should be empty by default.
+  - id: C
+    text: Protected Users
+    explanation: Incorrect. it adds protections and should contain admins.
+  - id: D
+    text: Domain Users
+    explanation: Incorrect. it contains every user and is not a privileged group.
+  answer:
+  - B
+  explanation: Schema Admins should also remain empty except during schema extensions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0002
+  difficulty: easy
+  type: single
+  question: In which domain do Enterprise Admins and Schema Admins exist?
+  choices:
+  - id: A
+    text: The forest root domain only
+    explanation: Correct. both groups exist only in the root domain.
+  - id: B
+    text: In the configuration partition, not in any domain
+    explanation: Incorrect. they are group objects in the root domain.
+  - id: C
+    text: Every domain in the forest
+    explanation: Incorrect. they are not created in child domains.
+  - id: D
+    text: Only in child domains
+    explanation: Incorrect. they are created in the root domain.
+  answer:
+  - A
+  explanation: Membership in these root-domain groups affects the whole forest.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0003
+  difficulty: easy
+  type: multiple
+  question: Which built-in operator groups should be kept empty in a well-managed domain? (Choose two.)
+  choices:
+  - id: A
+    text: Protected Users
+    explanation: Incorrect. it should contain admin accounts.
+  - id: B
+    text: Server Operators
+    explanation: Correct. it can manage DC services, shares and shutdown.
+  - id: C
+    text: Domain Users
+    explanation: Incorrect. it contains every user by design.
+  - id: D
+    text: Account Operators
+    explanation: Correct. it can manage most accounts and sign in to DCs.
+  - id: E
+    text: Remote Management Users
+    explanation: Incorrect. it is not one of the built-in operator groups.
+  answer:
+  - B
+  - D
+  explanation: Backup Operators and Print Operators should also be empty or tightly controlled.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0004
+  difficulty: easy
+  type: single
+  question: Why is membership in Backup Operators sensitive on domain controllers?
+  choices:
+  - id: A
+    text: Members can create new domains in the forest
+    explanation: Incorrect. this needs Enterprise Admins.
+  - id: B
+    text: Members can only back up user documents
+    explanation: Incorrect. they can back up any file.
+  - id: C
+    text: Members can back up NTDS.dit and extract all hashes
+    explanation: Correct. backup rights bypass file permissions.
+  - id: D
+    text: Members can change the forest functional level
+    explanation: Incorrect. functional level changes need other rights.
+  answer:
+  - C
+  explanation: Treat backup accounts and systems as tier 0.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0005
+  difficulty: easy
+  type: single
+  question: What is the RID of the built-in domain Administrator account?
+  choices:
+  - id: A
+    text: '525'
+    explanation: Incorrect. 525 is the RID of Protected Users.
+  - id: B
+    text: '519'
+    explanation: Incorrect. 519 is the RID of Enterprise Admins.
+  - id: C
+    text: '512'
+    explanation: Incorrect. 512 is the RID of Domain Admins.
+  - id: D
+    text: '500'
+    explanation: Correct. the built-in Administrator account always has RID 500.
+  answer:
+  - D
+  explanation: Renaming the built-in Administrator does not change its SID.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0006
+  difficulty: easy
+  type: single
+  question: Which mechanism resets the permissions on members of protected groups such as Domain Admins about every 60 minutes?
+  choices:
+  - id: A
+    text: The Netlogon secure channel
+    explanation: Incorrect. it secures computer-to-DC communication.
+  - id: B
+    text: Group Policy security filtering
+    explanation: Incorrect. it controls who reads GPOs.
+  - id: C
+    text: The Knowledge Consistency Checker
+    explanation: Incorrect. the KCC builds replication topology.
+  - id: D
+    text: AdminSDHolder with the SDProp process
+    explanation: Correct. it applies the template ACL and sets adminCount = 1.
+  answer:
+  - D
+  explanation: Delegated OU permissions do not stick on protected accounts because of SDProp.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0007
+  difficulty: medium
+  type: single
+  question: Which user rights should a GPO linked to member server and workstation OUs assign to Domain Admins and Enterprise Admins?
+  choices:
+  - id: A
+    text: The five Deny log on rights
+    explanation: Correct. network, batch, service, local and RDP logons are denied.
+  - id: B
+    text: Back up files and directories and Restore files and directories
+    explanation: Incorrect. these are not logon restrictions.
+  - id: C
+    text: Debug programs and Take ownership of files
+    explanation: Incorrect. these add powerful privileges.
+  - id: D
+    text: Allow log on locally and Allow log on through Remote Desktop Services
+    explanation: Incorrect. these expose tier 0 credentials.
+  answer:
+  - A
+  explanation: This keeps tier 0 credentials off lower-tier machines.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0008
+  difficulty: medium
+  type: single
+  question: Why should you not add the built-in Administrators group to Deny log on rights in a GPO for member servers?
+  choices:
+  - id: A
+    text: The Administrators group does not exist in member server GPOs
+    explanation: Incorrect. it exists as a well-known SID.
+  - id: B
+    text: Deny rights cannot contain built-in groups
+    explanation: Incorrect. built-in groups can be used.
+  - id: C
+    text: Its SID S-1-5-32-544 also matches each local Administrators group
+    explanation: Correct. all local admins, including the LAPS account, would be denied.
+  - id: D
+    text: Administrators is a universal group and cannot be used in user rights
+    explanation: Incorrect. it is a domain local built-in group.
+  answer:
+  - C
+  explanation: Deny specific domain groups such as Domain Admins and Enterprise Admins instead.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0009
+  difficulty: medium
+  type: single
+  question: Which group has historically allowed a member to make the DNS Server service on a DC load an arbitrary DLL running as SYSTEM?
+  choices:
+  - id: A
+    text: Group Policy Creator Owners
+    explanation: Incorrect. it creates GPOs.
+  - id: B
+    text: DnsAdmins
+    explanation: Correct. its members should be treated as tier 0.
+  - id: C
+    text: DHCP Administrators
+    explanation: Incorrect. it manages DHCP, not DNS.
+  - id: D
+    text: Cert Publishers
+    explanation: Incorrect. it publishes certificates to AD.
+  answer:
+  - B
+  explanation: Keep DnsAdmins membership small and monitored.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0010
+  difficulty: medium
+  type: single
+  question: Which Advanced Audit Policy subcategory must be enabled to log members being added to privileged groups?
+  choices:
+  - id: A
+    text: Audit Logon
+    explanation: Incorrect. it logs sign-ins.
+  - id: B
+    text: Audit Security Group Management
+    explanation: Correct. it generates events such as 4728, 4732 and 4756.
+  - id: C
+    text: Audit Directory Service Replication
+    explanation: Incorrect. it logs replication.
+  - id: D
+    text: Audit Kerberos Service Ticket Operations
+    explanation: Incorrect. it logs service tickets.
+  answer:
+  - B
+  explanation: Forward these events to a SIEM and alert on changes to tier 0 groups.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0011
+  difficulty: medium
+  type: single
+  question: Which event ID records a member added to a security-enabled global group such as Domain Admins?
+  choices:
+  - id: A
+    text: '4732'
+    explanation: Incorrect. 4732 is for local (domain local) security groups.
+  - id: B
+    text: '4756'
+    explanation: Incorrect. 4756 is for universal security groups.
+  - id: C
+    text: '4728'
+    explanation: Correct. 4728 logs additions to global security groups.
+  - id: D
+    text: '4720'
+    explanation: Incorrect. 4720 logs user account creation.
+  answer:
+  - C
+  explanation: Enterprise Admins changes generate 4756 because it is a universal group.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0012
+  difficulty: medium
+  type: scenario
+  question: A helpdesk team got Reset Password rights on OU=Staff. They can reset normal users, but not an account that was once a Domain Admin and was later removed from the group. Why?
+  choices:
+  - id: A
+    text: adminCount = 1 and inheritance were left on the account by SDProp
+    explanation: Correct. the old protected ACL remains until cleaned.
+  - id: B
+    text: Password resets need the PDC emulator to be online in the same site
+    explanation: Incorrect. site location is not the cause.
+  - id: C
+    text: The helpdesk needs Enterprise Admins to reset any account
+    explanation: Incorrect. this is excessive and not the cause.
+  - id: D
+    text: The account is still a member of Protected Users
+    explanation: Incorrect. Protected Users does not block password resets by helpdesk.
+  answer:
+  - A
+  explanation: Reset adminCount and re-enable inheritance after reviewing the account.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0013
+  difficulty: medium
+  type: multiple
+  question: Which actions harden the built-in domain Administrator account? (Choose two.)
+  choices:
+  - id: A
+    text: Enable reversible encryption for recovery
+    explanation: Incorrect. this weakens the password.
+  - id: B
+    text: Use it as the daily account for all admins
+    explanation: Incorrect. shared use removes accountability.
+  - id: C
+    text: Deny it logon to member servers and workstations through GPO
+    explanation: Correct. it keeps the credential off lower tiers.
+  - id: D
+    text: Mark it as sensitive and cannot be delegated
+    explanation: Correct. it blocks delegation.
+  - id: E
+    text: Set Do not require Kerberos preauthentication
+    explanation: Incorrect. this enables AS-REP roasting.
+  answer:
+  - C
+  - D
+  explanation: Store its long password securely for emergencies and monitor its use.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0014
+  difficulty: medium
+  type: single
+  question: Which group should contain only Domain Admins, Enterprise Admins and the built-in Administrator account?
+  choices:
+  - id: A
+    text: Pre-Windows 2000 Compatible Access
+    explanation: Incorrect. it controls legacy read access.
+  - id: B
+    text: Remote Desktop Users
+    explanation: Incorrect. it grants RDP rights only.
+  - id: C
+    text: Domain Users
+    explanation: Incorrect. it contains all users.
+  - id: D
+    text: Administrators (Builtin) in the domain
+    explanation: Correct. it controls DCs and the directory.
+  answer:
+  - D
+  explanation: Avoid adding other users or groups directly to Builtin\Administrators.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0015
+  difficulty: medium
+  type: single
+  question: How do you manage local Administrators membership on member servers without granting Domain Admins logon there?
+  choices:
+  - id: A
+    text: Add Domain Admins to every server's local Administrators group
+    explanation: Incorrect. this exposes tier 0 credentials.
+  - id: B
+    text: Add a tier 1 admin group through Restricted Groups or GPP
+    explanation: Correct. tier-specific groups replace Domain Admins.
+  - id: C
+    text: Add Authenticated Users to local Administrators
+    explanation: Incorrect. this grants everyone admin rights.
+  - id: D
+    text: Use the built-in Administrator account on all servers
+    explanation: Incorrect. shared local passwords enable lateral movement.
+  answer:
+  - B
+  explanation: Combine with Windows LAPS for the local administrator account.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: After deploying a GPO that denies logon for Domain Admins on member servers, the backup software on member servers stops working. What is the likely cause?
+  choices:
+  - id: A
+    text: The servers lost their computer account trust
+    explanation: Incorrect. user rights do not affect secure channel.
+  - id: B
+    text: Backup software requires Enterprise Admins
+    explanation: Incorrect. it does not.
+  - id: C
+    text: The GPO disabled the Volume Shadow Copy service
+    explanation: Incorrect. the GPO only set user rights.
+  - id: D
+    text: Its service account is a Domain Admin and is now denied
+    explanation: Correct. services should use dedicated accounts.
+  answer:
+  - D
+  explanation: Use a gMSA or dedicated service account with only the rights it needs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0017
+  difficulty: hard
+  type: scenario
+  question: An auditor finds 14 members in Domain Admins, including service accounts and a shared helpdesk account. What is the best remediation plan?
+  choices:
+  - id: A
+    text: Keep a few named admins and use time-bound membership
+    explanation: Correct. least privilege applies to tier 0.
+  - id: B
+    text: Add all 14 accounts to Protected Users and keep the group membership unchanged
+    explanation: Incorrect. service accounts break and exposure remains.
+  - id: C
+    text: Move Domain Admins to a new OU with stricter GPOs
+    explanation: Incorrect. group location does not limit its rights.
+  - id: D
+    text: Rename the Domain Admins group so attackers cannot find it
+    explanation: Incorrect. renaming does not change its SID or rights.
+  answer:
+  - A
+  explanation: Delegate routine tasks to lower-privileged groups.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0018
+  difficulty: hard
+  type: multiple
+  question: Which statements about AdminSDHolder are true? (Choose two.)
+  choices:
+  - id: A
+    text: SDProp copies the AdminSDHolder ACL to protected accounts
+    explanation: Correct. the template overwrites their ACLs.
+  - id: B
+    text: SDProp runs only when a DC restarts
+    explanation: Incorrect. it runs about every 60 minutes.
+  - id: C
+    text: Protected accounts have adminCount = 1
+    explanation: Correct. SDProp sets this attribute.
+  - id: D
+    text: AdminSDHolder protects all users in the domain
+    explanation: Incorrect. only members of protected groups are affected.
+  - id: E
+    text: AdminSDHolder is stored in each OU
+    explanation: Incorrect. it is a single object in the System container.
+  answer:
+  - A
+  - C
+  explanation: The object is CN=AdminSDHolder,CN=System in each domain.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0019
+  difficulty: hard
+  type: single
+  question: Group Policy Creator Owners members create a new GPO. What can they not do by default?
+  choices:
+  - id: A
+    text: Edit the GPO they created
+    explanation: Incorrect. creators can edit their own GPOs.
+  - id: B
+    text: Delete the GPO they created
+    explanation: Incorrect. creators can delete their own GPOs.
+  - id: C
+    text: Link the GPO to an OU or domain
+    explanation: Correct. linking needs separate permissions on the target.
+  - id: D
+    text: See the GPO in GPMC
+    explanation: Incorrect. they can see it.
+  answer:
+  - C
+  explanation: Delegate the Link GPOs permission on specific OUs when needed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0020
+  difficulty: hard
+  type: config-task
+  question: Write PowerShell to list current members of Domain Admins, Enterprise Admins and Schema Admins, and remove all members from Schema Admins after a schema extension.
+  model_answer: |-
+    'Domain Admins','Enterprise Admins','Schema Admins' | ForEach-Object {
+      [pscustomobject]@{ Group = $_; Members = (Get-ADGroupMember -Identity $_ -Recursive | Select-Object -ExpandProperty SamAccountName) -join ', ' }
+    }
+    Get-ADGroupMember -Identity 'Schema Admins' | ForEach-Object {
+      Remove-ADGroupMember -Identity 'Schema Admins' -Members $_ -Confirm:$false
+    }
+    # Schema Admins and Enterprise Admins exist only in the forest root domain; run there.
+  explanation: Keep Schema Admins and Enterprise Admins empty except during planned changes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0021
+  difficulty: medium
+  type: single
+  question: Which privileged group membership change generates event 4756?
+  choices:
+  - id: A
+    text: Adding a member to Builtin\Administrators
+    explanation: Incorrect. it is domain local (4732).
+  - id: B
+    text: Adding a member to Account Operators
+    explanation: Incorrect. it is a built-in local group (4732).
+  - id: C
+    text: Adding a member to Domain Admins
+    explanation: Incorrect. Domain Admins is global (4728).
+  - id: D
+    text: Adding a member to Enterprise Admins
+    explanation: Correct. Enterprise Admins is a universal group.
+  answer:
+  - D
+  explanation: Monitor 4728, 4732 and 4756 for all tier 0 groups.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original
+- id: az-802-6.2.g-q0022
+  difficulty: easy
+  type: single
+  question: Which group's members can create and modify most user accounts and sign in locally to DCs by default?
+  choices:
+  - id: A
+    text: Event Log Readers
+    explanation: Incorrect. it reads event logs.
+  - id: B
+    text: Account Operators
+    explanation: Correct. it is a powerful built-in group.
+  - id: C
+    text: Performance Log Users
+    explanation: Incorrect. it manages performance logs.
+  - id: D
+    text: Print Operators
+    explanation: Incorrect. it manages printers.
+  answer:
+  - B
+  explanation: Microsoft recommends keeping Account Operators empty and delegating instead.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/implementing-least-privilege-administrative-models
+  source: original

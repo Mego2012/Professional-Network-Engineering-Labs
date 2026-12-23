@@ -1,0 +1,558 @@
+certification: az-802
+topic: 6.2.e
+questions:
+- id: az-802-6.2.e-q0001
+  difficulty: easy
+  type: single
+  question: In which GPO are user rights for domain controllers normally configured?
+  choices:
+  - id: A
+    text: A GPO linked to the Domain Controllers OU
+    explanation: Correct. DC user rights come from GPOs on that OU.
+  - id: B
+    text: A GPO linked to the Users container
+    explanation: Incorrect. containers cannot have GPO links.
+  - id: C
+    text: Default Domain Policy linked at the domain root
+    explanation: Incorrect. it holds account policies, not DC user rights.
+  - id: D
+    text: Local Group Policy on each domain controller
+    explanation: Incorrect. local policy is overridden and inconsistent.
+  answer:
+  - A
+  explanation: Review Allow log on locally and Allow log on through Remote Desktop Services on DCs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0002
+  difficulty: easy
+  type: single
+  question: Which groups are granted Allow log on locally on domain controllers by default, besides Administrators?
+  choices:
+  - id: A
+    text: Domain Users and Authenticated Users
+    explanation: Incorrect. ordinary users cannot sign in locally to DCs.
+  - id: B
+    text: Remote Desktop Users and Guests
+    explanation: Incorrect. these are not granted local logon to DCs.
+  - id: C
+    text: Domain Computers and Enterprise Domain Controllers
+    explanation: Incorrect. computer groups are not for interactive logon.
+  - id: D
+    text: Account, Server, Print and Backup Operators
+    explanation: Correct. operator groups have local logon rights on DCs by default.
+  answer:
+  - D
+  explanation: Microsoft recommends leaving the operator groups empty.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0003
+  difficulty: easy
+  type: single
+  question: What does an authentication policy silo do?
+  choices:
+  - id: A
+    text: It creates a separate forest for tier 0 accounts
+    explanation: Incorrect. silos are objects in the same domain.
+  - id: B
+    text: It encrypts the NTDS.dit database with a separate key
+    explanation: Incorrect. silos do not encrypt data.
+  - id: C
+    text: It binds a set of accounts to authentication policies
+    explanation: Correct. silos control where members can authenticate.
+  - id: D
+    text: It replicates the AD database to an isolated site
+    explanation: Incorrect. silos are not replication objects.
+  answer:
+  - C
+  explanation: Silos are often used to allow tier 0 accounts to get TGTs only from tier 0 devices.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0004
+  difficulty: easy
+  type: single
+  question: Which domain functional level is needed for authentication policies and silos?
+  choices:
+  - id: A
+    text: Windows Server 2008 R2 with the Kerberos armoring update
+    explanation: Incorrect. 2008 does not support them.
+  - id: B
+    text: Windows Server 2012 R2
+    explanation: Correct. authentication policies need DFL 2012 R2.
+  - id: C
+    text: Windows Server 2025
+    explanation: Incorrect. 2025 is higher than required.
+  - id: D
+    text: Windows Server 2016
+    explanation: Incorrect. 2016 is higher than required.
+  answer:
+  - B
+  explanation: Kerberos armoring support must also be enabled on DCs and clients.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0005
+  difficulty: easy
+  type: single
+  question: Which management workstations should be used to administer domain controllers?
+  choices:
+  - id: A
+    text: The helpdesk shared workstation in the IT office
+    explanation: Incorrect. shared devices increase exposure.
+  - id: B
+    text: A personal home PC connected through VPN
+    explanation: Incorrect. unmanaged devices are not trusted.
+  - id: C
+    text: Any domain-joined laptop that has antivirus and disk encryption installed
+    explanation: Incorrect. general-purpose devices risk credential exposure.
+  - id: D
+    text: Tier 0 privileged access workstations
+    explanation: Correct. PAWs are hardened and used only for privileged tasks.
+  answer:
+  - D
+  explanation: PAWs should block email and web browsing and run Credential Guard and App Control.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0006
+  difficulty: easy
+  type: single
+  question: Which feature in AD provides time-limited group membership, such as two hours in Domain Admins?
+  choices:
+  - id: A
+    text: Dynamic Access Control
+    explanation: Incorrect. it controls file access with claims.
+  - id: B
+    text: The PAM optional feature
+    explanation: Correct. PAM supports membership with a time-to-live.
+  - id: C
+    text: AD Recycle Bin
+    explanation: Incorrect. it restores deleted objects.
+  - id: D
+    text: Fine-grained password policies
+    explanation: Incorrect. they control passwords.
+  answer:
+  - B
+  explanation: PAM requires forest functional level 2016 and cannot be disabled once enabled.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0007
+  difficulty: medium
+  type: single
+  question: Which GPO settings must be enabled before authentication policies with device conditions work?
+  choices:
+  - id: A
+    text: KDC and Kerberos client support for claims and armoring
+    explanation: Correct. conditions rely on claims and FAST.
+  - id: B
+    text: 'Network security: Restrict NTLM on all servers'
+    explanation: Incorrect. NTLM restriction is unrelated.
+  - id: C
+    text: Turn on Virtualization Based Security on DCs and clients
+    explanation: Incorrect. VBS is not required.
+  - id: D
+    text: LDAP server signing requirements on DCs and LDAP client signing on devices
+    explanation: Incorrect. LDAP signing is unrelated.
+  answer:
+  - A
+  explanation: The DC setting is under System > KDC; the client setting is under System > Kerberos.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0008
+  difficulty: medium
+  type: powershell
+  question: Which command adds adm.anna to Domain Admins for two hours, after PAM is enabled?
+  choices:
+  - id: A
+    text: Add-ADPrincipalGroupMembership adm.anna -MemberOf 'Domain Admins' -TTL 7200
+    explanation: Incorrect. no -TTL parameter exists.
+  - id: B
+    text: Add-ADGroupMember -Identity 'Domain Admins' -Members adm.anna -MemberExpiration (Get-Date).AddHours(2) -Confirm:$false
+    explanation: Incorrect. no -MemberExpiration parameter exists.
+  - id: C
+    text: Add-ADGroupMember -Identity 'Domain Admins' -Members adm.anna -MemberTimeToLive (New-TimeSpan -Hours 2)
+    explanation: Correct. -MemberTimeToLive sets a TTL.
+  - id: D
+    text: Set-ADUser adm.anna -AccountExpirationDate (Get-Date).AddHours(2)
+    explanation: Incorrect. this expires the account, not the membership.
+  answer:
+  - C
+  explanation: Kerberos tickets issued are limited to the remaining TTL.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0009
+  difficulty: medium
+  type: powershell
+  question: Which command enables the Privileged Access Management feature in the forest corp.example.com?
+  choices:
+  - id: A
+    text: Enable-ADOptionalFeature 'Privileged Access Management Feature' -Scope ForestOrConfigurationSet -Target corp.example.com
+    explanation: Correct. this enables PAM.
+  - id: B
+    text: Enable-ADOptionalFeature 'Recycle Bin Feature' -Scope ForestOrConfigurationSet -Target corp.example.com
+    explanation: Incorrect. that enables the Recycle Bin.
+  - id: C
+    text: Set-ADForestMode -ForestMode PAM
+    explanation: Incorrect. no such forest mode exists.
+  - id: D
+    text: Install-WindowsFeature -Name PAM-Feature -IncludeManagementTools -ComputerName DC01.corp.example.com -Restart
+    explanation: Incorrect. PAM is not a Windows feature.
+  answer:
+  - A
+  explanation: Enabling PAM is irreversible; plan it carefully.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0010
+  difficulty: medium
+  type: single
+  question: Why should you create a new authentication policy and silo without -Enforce first?
+  choices:
+  - id: A
+    text: -Enforce is only accepted after every domain controller in the forest has been restarted once
+    explanation: Incorrect. no restart is needed.
+  - id: B
+    text: -Enforce requires a PSO for each member
+    explanation: Incorrect. PSOs are unrelated.
+  - id: C
+    text: Failures are then only logged, not blocked
+    explanation: Correct. audit mode shows impact before enforcement.
+  - id: D
+    text: Without -Enforce the silo applies only to computers
+    explanation: Incorrect. audit mode applies to all members.
+  answer:
+  - C
+  explanation: Review AuthenticationPolicyFailures-DomainController before enforcing.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0011
+  difficulty: medium
+  type: scenario
+  question: A tier 0 admin's password was phished. The attacker tries to use it from a normal employee workstation. Which control would stop the attacker getting a TGT?
+  choices:
+  - id: A
+    text: Account lockout after 5 attempts
+    explanation: Incorrect. the attacker uses the correct password.
+  - id: B
+    text: A PSO requiring 20-character passwords
+    explanation: Incorrect. the attacker already has the password.
+  - id: C
+    text: LDAP channel binding on DCs
+    explanation: Incorrect. this does not restrict Kerberos logon locations.
+  - id: D
+    text: An enforced authentication policy silo
+    explanation: Correct. the KDC refuses TGTs from other devices.
+  answer:
+  - D
+  explanation: Silo members typically include DCs and tier 0 PAWs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0012
+  difficulty: medium
+  type: multiple
+  question: Which user rights should be used to keep tier 1 and tier 2 accounts off domain controllers? (Choose two.)
+  choices:
+  - id: A
+    text: Deny log on locally
+    explanation: Correct. it blocks interactive logon.
+  - id: B
+    text: Deny log on through Remote Desktop Services
+    explanation: Correct. it blocks RDP logon.
+  - id: C
+    text: Debug programs granted to service accounts
+    explanation: Incorrect. this adds risk.
+  - id: D
+    text: Access this computer from the network removed for Authenticated Users
+    explanation: Incorrect. this breaks authentication for clients.
+  - id: E
+    text: Allow log on locally granted to Domain Users
+    explanation: Incorrect. this opens DCs.
+  answer:
+  - A
+  - B
+  explanation: Also consider Deny log on as a batch job and as a service.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0013
+  difficulty: medium
+  type: single
+  question: Which firewall approach restricts management access to DCs without breaking AD services?
+  choices:
+  - id: A
+    text: Block all inbound traffic to DCs except traffic that comes from the PAW subnet
+    explanation: Incorrect. clients would lose AD services.
+  - id: B
+    text: Scope RDP and WinRM to the PAW subnet only
+    explanation: Correct. clients still need DNS, Kerberos, LDAP, SMB and RPC.
+  - id: C
+    text: Allow RDP from everywhere but require strong passwords
+    explanation: Incorrect. this exposes RDP widely.
+  - id: D
+    text: Disable the Windows Firewall on DCs to avoid replication issues
+    explanation: Incorrect. this removes protection.
+  answer:
+  - B
+  explanation: Combine with connection security rules for authenticated management traffic.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0014
+  difficulty: medium
+  type: single
+  question: Which log shows authentication failures caused by authentication policies on domain controllers?
+  choices:
+  - id: A
+    text: DFS Replication log on DCs
+    explanation: Incorrect. it records SYSVOL replication.
+  - id: B
+    text: Microsoft-Windows-Authentication/AuthenticationPolicyFailures-DomainController
+    explanation: Correct. it records policy and silo failures.
+  - id: C
+    text: Directory Service log on DCs
+    explanation: Incorrect. it records directory service events.
+  - id: D
+    text: Microsoft-Windows-Kerberos/Operational on each client computer that requested a ticket
+    explanation: Incorrect. client logs do not show DC policy decisions.
+  answer:
+  - B
+  explanation: Enable the log on DCs before testing silos.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0015
+  difficulty: medium
+  type: single
+  question: Which Azure options limit management access to a domain controller VM in Azure?
+  choices:
+  - id: A
+    text: A public IP with RDP open to the Internet
+    explanation: Incorrect. this exposes the DC.
+  - id: B
+    text: An NSG rule allowing TCP 3389 from Any
+    explanation: Incorrect. this exposes RDP.
+  - id: C
+    text: Azure Bastion or JIT VM access
+    explanation: Correct. they avoid exposing RDP publicly.
+  - id: D
+    text: A public load balancer with inbound RDP NAT rules for all administrators
+    explanation: Incorrect. this exposes RDP.
+  answer:
+  - C
+  explanation: Also restrict Azure RBAC on the VM and resource group.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: An admin creates Tier0-Silo with -Enforce and assigns the admin accounts. Immediately no tier 0 admin can sign in anywhere. What are likely causes?
+  choices:
+  - id: A
+    text: PAM was not enabled in the forest before the silo was created
+    explanation: Incorrect. PAM is not required for silos.
+  - id: B
+    text: The silo is missing a PSO
+    explanation: Incorrect. PSOs are unrelated.
+  - id: C
+    text: The admins are not in Protected Users
+    explanation: Incorrect. silos do not require Protected Users.
+  - id: D
+    text: Missing silo devices or missing armoring support
+    explanation: Correct. members can only authenticate from allowed devices.
+  answer:
+  - D
+  explanation: Test in audit mode, add devices to the silo and enable claims and armoring first.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0017
+  difficulty: hard
+  type: scenario
+  question: The backup team in tier 1 manages the backup server that stores DC system state backups. What is the issue?
+  choices:
+  - id: A
+    text: The backup system is effectively tier 0
+    explanation: Correct. anyone controlling DC backups can extract AD secrets.
+  - id: B
+    text: System state backups contain no AD data
+    explanation: Incorrect. they contain NTDS.dit.
+  - id: C
+    text: Backups only matter if Recycle Bin is disabled
+    explanation: Incorrect. Recycle Bin is unrelated.
+  - id: D
+    text: The backup server must be a DC
+    explanation: Incorrect. it should not be a DC.
+  answer:
+  - A
+  explanation: Hosts, storage, backup and Azure subscriptions containing DCs are effectively tier 0.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0018
+  difficulty: hard
+  type: multiple
+  question: Which statements about PAM time-bound membership are true? (Choose two.)
+  choices:
+  - id: A
+    text: Kerberos tickets issued are limited to the remaining membership time
+    explanation: Correct. ticket lifetimes are shortened.
+  - id: B
+    text: It requires forest functional level Windows Server 2016
+    explanation: Correct. PAM requires FFL 2016.
+  - id: C
+    text: It works only for universal groups
+    explanation: Incorrect. it works for groups with TTL membership.
+  - id: D
+    text: It requires Microsoft Entra ID P2
+    explanation: Incorrect. PAM in AD is an on-premises feature.
+  - id: E
+    text: It can be disabled after testing
+    explanation: Incorrect. enabling PAM is irreversible.
+  answer:
+  - A
+  - B
+  explanation: Microsoft Entra PIM provides similar just-in-time access for cloud roles.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0019
+  difficulty: hard
+  type: single
+  question: Which statement about Access this computer from the network on domain controllers is correct?
+  choices:
+  - id: A
+    text: It applies only to service accounts
+    explanation: Incorrect. it applies to network logons generally.
+  - id: B
+    text: It controls RDP access to DCs
+    explanation: Incorrect. RDP is controlled by Remote Desktop Services rights.
+  - id: C
+    text: It should be removed for Authenticated Users on all DCs
+    explanation: Incorrect. this would break authentication.
+  - id: D
+    text: It is broad by design; trimming it can break authentication
+    explanation: Correct. clients authenticate to DCs over the network.
+  answer:
+  - D
+  explanation: Use deny rights for specific accounts instead of trimming the allow list blindly.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0020
+  difficulty: hard
+  type: config-task
+  question: Create a tier 0 authentication policy with a 240-minute TGT lifetime that allows TGTs only from silo devices, create the silo in audit mode, and add the admin account adm0-anna and PAW0-01.
+  model_answer: |-
+    $cond = 'O:SYG:SYD:(XA;OICI;CR;;;WD;(@USER.ad://ext/AuthenticationSilo == "Tier0-Silo"))'
+    New-ADAuthenticationPolicy -Name 'Tier0-Policy' -UserTGTLifetimeMins 240 `
+      -UserAllowedToAuthenticateFrom $cond -ProtectedFromAccidentalDeletion $true
+    New-ADAuthenticationPolicySilo -Name 'Tier0-Silo' -UserAuthenticationPolicy 'Tier0-Policy' `
+      -ComputerAuthenticationPolicy 'Tier0-Policy' -ServiceAuthenticationPolicy 'Tier0-Policy' `
+      -ProtectedFromAccidentalDeletion $true          # no -Enforce = audit mode
+    Grant-ADAuthenticationPolicySiloAccess -Identity 'Tier0-Silo' -Account adm0-anna
+    Grant-ADAuthenticationPolicySiloAccess -Identity 'Tier0-Silo' -Account 'PAW0-01$'
+    Set-ADUser adm0-anna -AuthenticationPolicySilo 'Tier0-Silo'
+    Set-ADComputer PAW0-01 -AuthenticationPolicySilo 'Tier0-Silo'
+    # also add DCs; review AuthenticationPolicyFailures-DomainController, then Set-ADAuthenticationPolicySilo -Enforce $true
+  explanation: 'Prerequisites: DFL 2012 R2 and KDC/client claims and armoring support.'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0021
+  difficulty: medium
+  type: single
+  question: Who should be allowed Allow log on through Remote Desktop Services on DCs?
+  choices:
+  - id: A
+    text: Server Operators and Print Operators
+    explanation: Incorrect. operator groups should be empty.
+  - id: B
+    text: Administrators or a tier 0 admin group
+    explanation: Correct. RDP to DCs should be tightly limited.
+  - id: C
+    text: Everyone, as long as Network Level Authentication is required
+    explanation: Incorrect. NLA does not limit who may connect.
+  - id: D
+    text: Remote Desktop Users and Domain Users
+    explanation: Incorrect. this opens DCs to all users.
+  answer:
+  - B
+  explanation: Also restrict the source network with the firewall.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original
+- id: az-802-6.2.e-q0022
+  difficulty: easy
+  type: single
+  question: Which group of administrators is effectively tier 0 even if they never sign in to a DC?
+  choices:
+  - id: A
+    text: Admins of hosts that run DC VMs
+    explanation: Correct. they can copy or modify the DC disks.
+  - id: B
+    text: Administrators of departmental file servers
+    explanation: Incorrect. they do not control DCs.
+  - id: C
+    text: Helpdesk staff who reset user passwords
+    explanation: Incorrect. they are tier 2.
+  - id: D
+    text: Database administrators of line-of-business SQL servers
+    explanation: Incorrect. they are tier 1.
+  answer:
+  - A
+  explanation: Indirect control paths must be secured like the DC itself.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/authentication-policies-and-authentication-policy-silos
+  - https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model
+  source: original

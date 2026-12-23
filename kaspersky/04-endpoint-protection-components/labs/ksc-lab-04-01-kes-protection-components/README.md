@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `ksc-lab-04-01-kes-protection-components` |
 | Track / Module | Kaspersky — [04 Endpoint Protection Components](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — core implementation for this module |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | KSC 15.1 + KES for Windows with a learner-obtained Kaspersky trial licence; Windows Server and Windows 11 evaluations (free); Cisco IOSv — details in lab.yaml `requirements` |
 | Exam mapping | Kaspersky official KES/KSC training — threat protection and security controls (no public exam code) |
 | Validation status | Static review — scripts reviewed, not executed on a hypervisor |
 
@@ -220,3 +222,10 @@ Scripts: [scripts/](scripts/); router: [R1.cfg](configs/final/R1.cfg).
 - Controls (application, device, web, anomaly) are change projects: inventory, test mode, review, enforce.
 - Use EICAR and AMSI samples, never real malware, to prove detections end to end.
 - Licensing and regional builds decide which controls you can use; check before you promise a feature.
+
+## 14. Cleanup and Reset
+
+1. Revert CL01 and KSC01 to the checkpoint taken before the lab.
+2. Without checkpoints: in the KES policy restore the component settings (policy *Revision history → Roll back* to the revision before this lab), delete the Firewall management rules and the Device Control exception group, switch Application Control back to off and disable Adaptive Anomaly Control smart mode if it was not used before.
+3. In KSC delete the EICAR/AMSI detection objects from *Quarantine* and clear the lab events if you do not want them in reports.
+4. On CL01 remove the test folder (`Remove-Item $env:PUBLIC\KesLabTest -Recurse`) and detach the test USB disk.

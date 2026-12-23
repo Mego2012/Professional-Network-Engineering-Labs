@@ -1,0 +1,323 @@
+certification: az-802
+topic: "4.1.e"
+questions:
+  - id: az-802-4.1.e-q0001
+    difficulty: easy
+    type: single
+    question: "Which Windows Server version first introduced DNS policies (query resolution, recursion and zone transfer policies)?"
+    choices:
+      - {id: A, text: "Windows Server 2016", explanation: "Correct. DNS policies were added in Windows Server 2016."}
+      - {id: B, text: "Windows Server 2012 R2", explanation: "Incorrect. 2012 R2 does not support DNS policies."}
+      - {id: C, text: "Windows Server 2019", explanation: "Incorrect. Policies were available before 2019."}
+      - {id: D, text: "Windows Server 2008 R2", explanation: "Incorrect. This version predates DNS policies by several releases."}
+    answer: [A]
+    explanation: "DNS policies support split-brain DNS, geo-location responses, load balancing, filtering and time-of-day redirection."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0002
+    difficulty: easy
+    type: single
+    question: "Which DNS policy object groups client IP ranges so that a policy can match queries from them?"
+    choices:
+      - {id: A, text: "Zone scope", explanation: "Incorrect. A zone scope is a separate set of records within a zone."}
+      - {id: B, text: "Zone delegation", explanation: "Incorrect. Delegations point child zones to other servers."}
+      - {id: C, text: "Recursion scope", explanation: "Incorrect. A recursion scope controls recursion and forwarders."}
+      - {id: D, text: "Client subnet", explanation: "Correct. Created with Add-DnsServerClientSubnet and referenced in -ClientSubnet criteria."}
+    answer: [D]
+    explanation: "Client subnets are named lists of IPv4/IPv6 subnets used as criteria."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0003
+    difficulty: easy
+    type: single
+    question: "What is a zone scope?"
+    choices:
+      - {id: A, text: "The time-to-live applied to all records in a zone", explanation: "Incorrect. TTL is set per record or by the SOA."}
+      - {id: B, text: "The replication scope of an AD-integrated zone", explanation: "Incorrect. That is a different setting (Domain, Forest, Legacy)."}
+      - {id: C, text: "A separate set of records inside one zone", explanation: "Correct. One zone can contain several scopes with different records for the same names."}
+      - {id: D, text: "A list of servers allowed to transfer the zone", explanation: "Incorrect. That is the zone transfer setting."}
+    answer: [C]
+    explanation: "Every zone has a default zone scope with the same name as the zone; extra scopes are added with Add-DnsServerZoneScope."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0004
+    difficulty: easy
+    type: single
+    question: "Which three actions can a DNS query resolution policy take?"
+    choices:
+      - {id: A, text: "ACCEPT, REFUSE and LOG", explanation: "Incorrect. These are not DNS policy action names."}
+      - {id: B, text: "ALLOW, DENY and IGNORE", explanation: "Correct. ALLOW answers, DENY returns a failure, IGNORE drops the query."}
+      - {id: C, text: "FORWARD, CACHE and REJECT", explanation: "Incorrect. These are not DNS policy action names."}
+      - {id: D, text: "PERMIT, DROP and REDIRECT", explanation: "Incorrect. These are not DNS policy action names."}
+    answer: [B]
+    explanation: "DENY sends a REFUSED response; IGNORE sends nothing, so the client times out."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0005
+    difficulty: easy
+    type: single
+    question: "Which criterion lets a policy return different answers during business hours and outside business hours?"
+    choices:
+      - {id: A, text: "InternetProtocol", explanation: "Incorrect. This matches IPv4 or IPv6."}
+      - {id: B, text: "TransportProtocol", explanation: "Incorrect. This matches UDP or TCP."}
+      - {id: C, text: "QType", explanation: "Incorrect. QType matches the record type requested."}
+      - {id: D, text: "TimeOfDay", explanation: "Correct. TimeOfDay matches the server's local time, for example EQ,18:00-21:00."}
+    answer: [D]
+    explanation: "Other criteria: ClientSubnet, TransportProtocol, InternetProtocol, ServerInterfaceIP, FQDN, QType, TimeOfDay."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0006
+    difficulty: medium
+    type: multiple
+    question: "You want internal clients to receive 10.0.0.39 and internet clients to receive 203.0.113.39 for www.corp.example.com from the same DNS server. Which two objects do you need in addition to the records? (Choose two.)"
+    choices:
+      - {id: A, text: "A second zone scope for the external records", explanation: "Correct. Internal records stay in the default scope; external ones in the new scope."}
+      - {id: B, text: "A conditional forwarder for corp.example.com", explanation: "Incorrect. Forwarders do not create split answers."}
+      - {id: C, text: "A stub zone for the external clients", explanation: "Incorrect. Stub zones do not hold A records for clients."}
+      - {id: D, text: "A query resolution policy that maps clients or interfaces to the scope", explanation: "Correct. The policy decides which scope answers."}
+      - {id: E, text: "A second DNS server role instance on the same server", explanation: "Incorrect. One DNS service hosts all scopes."}
+    answer: [A, D]
+    explanation: "Split-brain: Add-DnsServerZoneScope, records with -ZoneScope, then Add-DnsServerQueryResolutionPolicy with -ServerInterfaceIP or -ClientSubnet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/split-brain-dns-deployment", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the effect of this policy?
+      ```
+      PS C:\> Add-DnsServerQueryResolutionPolicy -Name "BlockMalware" -Action IGNORE `
+                -FQDN "EQ,*.malware.example.net"
+      ```
+    choices:
+      - {id: A, text: "Matching queries are silently dropped", explanation: "Correct. IGNORE gives no response to matching queries."}
+      - {id: B, text: "Only TCP queries for malware.example.net are dropped", explanation: "Incorrect. There is no TransportProtocol criterion."}
+      - {id: C, text: "Queries for malware.example.net are answered with REFUSED", explanation: "Incorrect. That would be the DENY action."}
+      - {id: D, text: "Queries for malware.example.net are logged and then answered", explanation: "Incorrect. IGNORE does not answer."}
+    answer: [A]
+    explanation: "Server-level filtering policies like this act as a DNS blocklist."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0008
+    difficulty: medium
+    type: single
+    question: "Which statement about DNS policies on AD-integrated zones is correct?"
+    choices:
+      - {id: A, text: "Neither zone scopes nor policies are supported on AD-integrated zones", explanation: "Incorrect. Both are supported since Windows Server 2016."}
+      - {id: B, text: "Scopes replicate with AD; policies are per server", explanation: "Correct. Policies are stored locally on each DNS server."}
+      - {id: C, text: "Policies and zone scopes both replicate through AD DS", explanation: "Incorrect. Policies are not AD-integrated."}
+      - {id: D, text: "Policies replicate, but zone scopes must be created on each server", explanation: "Incorrect. It is the other way around."}
+    answer: [B]
+    explanation: "Copy policies with Get-DnsServerQueryResolutionPolicy | Add-DnsServerQueryResolutionPolicy -ComputerName <other server>."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-sb-with-ad", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0009
+    difficulty: medium
+    type: single
+    question: "Two zone-level policies match the same query. Which one is applied?"
+    choices:
+      - {id: A, text: "The policy that was created most recently on the server", explanation: "Incorrect. Creation time does not decide."}
+      - {id: B, text: "Both, and the answers are merged", explanation: "Incorrect. Only one policy is applied."}
+      - {id: C, text: "The policy with the lowest ProcessingOrder value", explanation: "Correct. The server applies the first matching policy in processing order."}
+      - {id: D, text: "The policy with the most criteria", explanation: "Incorrect. The number of criteria does not decide."}
+    answer: [C]
+    explanation: "Set the order with -ProcessingOrder; values are unique within a level and type."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0010
+    difficulty: medium
+    type: single
+    question: "How can you make a DNS server answer recursive queries for internal clients only, while still answering authoritative queries for everyone?"
+    choices:
+      - {id: A, text: "Use recursion scopes with a recursion policy", explanation: "Correct. The recursion policy assigns internal clients to the scope with recursion enabled."}
+      - {id: B, text: "Disable recursion on the server entirely", explanation: "Incorrect. Internal clients would also lose recursion."}
+      - {id: C, text: "Use a DENY policy for all external clients", explanation: "Incorrect. External clients would also lose authoritative answers."}
+      - {id: D, text: "Create a zone scope named Internal with all internet names", explanation: "Incorrect. Zone scopes hold authoritative records only."}
+    answer: [A]
+    explanation: "Set-DnsServerRecursionScope -Name . -EnableRecursion $false; Add-DnsServerRecursionScope -Name InternalClients -EnableRecursion $true; Add-DnsServerQueryResolutionPolicy -ApplyOnRecursion -RecursionScope InternalClients."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/split-brain-dns-deployment", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0011
+    difficulty: medium
+    type: config-task
+    question: "On DNS01, create a client subnet BranchSubnet for 10.50.0.0/16, a zone scope Branch in corp.example.com with www = 10.50.0.80, and a zone-level policy that answers BranchSubnet clients from that scope. Write the PowerShell commands."
+    model_answer: |-
+      Add-DnsServerClientSubnet -Name "BranchSubnet" -IPv4Subnet "10.50.0.0/16"
+      Add-DnsServerZoneScope -ZoneName "corp.example.com" -Name "Branch"
+      Add-DnsServerResourceRecord -ZoneName "corp.example.com" -ZoneScope "Branch" -A -Name "www" -IPv4Address "10.50.0.80"
+      Add-DnsServerQueryResolutionPolicy -Name "BranchPolicy" -Action ALLOW `
+          -ClientSubnet "EQ,BranchSubnet" -ZoneScope "Branch,1" -ZoneName "corp.example.com"
+      Get-DnsServerQueryResolutionPolicy -ZoneName "corp.example.com"
+    explanation: "Order: client subnet, zone scope, records in the scope, then the policy that links them."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. How are queries for www answered?
+      ```
+      PS C:\> Add-DnsServerQueryResolutionPolicy -Name "LB" -Action ALLOW -ZoneName "corp.example.com" `
+                -FQDN "EQ,www.corp.example.com" -ZoneScope "DC1Scope,3;DC2Scope,1"
+      ```
+    choices:
+      - {id: A, text: "All answers come from DC1Scope until 3 failures occur", explanation: "Incorrect. No failure counting is involved."}
+      - {id: B, text: "DC2Scope answers only when DC1Scope has no record", explanation: "Incorrect. Weights distribute load; they are not failover."}
+      - {id: C, text: "About three of every four answers come from DC1Scope", explanation: "Correct. Weights 3 and 1 give a 3:1 distribution."}
+      - {id: D, text: "Answers alternate equally between the two scopes", explanation: "Incorrect. The weights are not equal."}
+    answer: [C]
+    explanation: "Weighted zone scopes provide DNS-based application load balancing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0013
+    difficulty: medium
+    type: single
+    question: "Which criterion should you use to apply a policy based on which network interface of a multihomed DNS server received the query?"
+    choices:
+      - {id: A, text: "ClientSubnet", explanation: "Incorrect. This matches the source address of the client."}
+      - {id: B, text: "InternetProtocol", explanation: "Incorrect. This matches IPv4 or IPv6 only."}
+      - {id: C, text: "TransportProtocol", explanation: "Incorrect. This matches UDP or TCP only."}
+      - {id: D, text: "ServerInterfaceIP", explanation: "Correct. It matches the IP address on which the query arrived."}
+    answer: [D]
+    explanation: "ServerInterfaceIP is common for split-brain DNS on a server with an internal and an external interface."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/split-brain-dns-deployment", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0014
+    difficulty: hard
+    type: single
+    question: "A DNS server hosts corp.example.com with an extra zone scope External. Which limitation applies to records in the External scope?"
+    choices:
+      - {id: A, text: "They are visible only to IPv6 clients", explanation: "Incorrect. Visibility depends on the policy, not on the IP version."}
+      - {id: B, text: "No dynamic updates or scavenging in that scope", explanation: "Correct. DDNS and aging work only in the default zone scope."}
+      - {id: C, text: "They require DNSSEC signing", explanation: "Incorrect. Signing is not required for zone scopes."}
+      - {id: D, text: "They cannot contain A records", explanation: "Incorrect. Zone scopes can hold A and other record types."}
+    answer: [B]
+    explanation: "Manage non-default scope records statically with Add-DnsServerResourceRecord -ZoneScope."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-sb-with-ad", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0015
+    difficulty: hard
+    type: single
+    question: "A new query resolution policy was added on a read-only domain controller running DNS, but it has no effect. What should you do?"
+    choices:
+      - {id: A, text: "Restart the DNS Server service on the RODC", explanation: "Correct. RODCs load new DNS policies only after a service restart."}
+      - {id: B, text: "Convert the zone into a file-based primary zone", explanation: "Incorrect. RODCs cannot host writable zones."}
+      - {id: C, text: "Raise the domain functional level to Windows Server 2016", explanation: "Incorrect. Functional levels do not control DNS policies."}
+      - {id: D, text: "Replicate the policy from a writable DC with repadmin", explanation: "Incorrect. Policies are not stored in AD DS."}
+    answer: [A]
+    explanation: "Writable DCs apply new policies immediately; RODCs need a DNS service restart."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview"]
+    source: original
+
+  - id: az-802-4.1.e-q0016
+    difficulty: hard
+    type: single
+    question: "A geo-location policy uses -ClientSubnet \"EQ,EuropeSubnet\". European users who query through their ISP's resolvers still get the default answer. What is the most likely reason?"
+    choices:
+      - {id: A, text: "Client subnet criteria support IPv6 only", explanation: "Incorrect. Both IPv4 and IPv6 subnets are supported."}
+      - {id: B, text: "The server sees the ISP resolver's IP address", explanation: "Correct. Policies match the IP of the client that sends the query to the server."}
+      - {id: C, text: "Geo-location policies require DNSSEC", explanation: "Incorrect. DNSSEC is not required."}
+      - {id: D, text: "ALLOW policies are not supported at zone level", explanation: "Incorrect. ALLOW is the normal zone-level action."}
+    answer: [B]
+    explanation: "Define client subnets that cover the resolvers that query your server, or use ECS-aware designs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/primary-geo-location", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which two policy types exist in Windows Server DNS in addition to query resolution policies? (Choose two.)"
+    choices:
+      - {id: A, text: "Scavenging policies", explanation: "Incorrect. Scavenging is configured with aging settings."}
+      - {id: B, text: "Recursion policies", explanation: "Correct. They are query resolution policies applied on recursion (-ApplyOnRecursion)."}
+      - {id: C, text: "Forwarding policies", explanation: "Incorrect. Forwarding is configured with forwarders and recursion scopes."}
+      - {id: D, text: "Replication policies", explanation: "Incorrect. AD replication is not controlled by DNS policies."}
+      - {id: E, text: "Zone transfer policies", explanation: "Correct. Add-DnsServerZoneTransferPolicy controls who can transfer zones."}
+    answer: [B, E]
+    explanation: "Zone transfer policies can, for example, IGNORE transfer requests from servers outside an allowed subnet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0018
+    difficulty: medium
+    type: single
+    question: "Which cmdlet creates a policy that drops zone transfer requests from servers outside the subnet AllowedSecondaries?"
+    choices:
+      - {id: A, text: "Set-DnsServerPrimaryZone -SecureSecondaries NoTransfer -ClientSubnet NE", explanation: "Incorrect. The cmdlet has no -ClientSubnet parameter."}
+      - {id: B, text: "Add-DnsServerQueryResolutionPolicy -Action IGNORE -QType \"EQ,SOA\"", explanation: "Incorrect. This would affect normal SOA queries, not only transfers."}
+      - {id: C, text: "Add-DnsServerRecursionScope -Name NoTransfer -EnableRecursion $false", explanation: "Incorrect. Recursion scopes do not filter zone transfers."}
+      - {id: D, text: "Add-DnsServerZoneTransferPolicy -Action IGNORE -ClientSubnet \"NE,AllowedSecondaries\"", explanation: "Correct. Zone transfer policies filter AXFR/IXFR requests."}
+    answer: [D]
+    explanation: "Zone transfer policies work at server or zone level and complement the classic zone transfer list."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0019
+    difficulty: medium
+    type: single
+    question: "Which PowerShell cmdlet lists the query resolution policies defined at server level on DNS01?"
+    choices:
+      - {id: A, text: "Get-DnsServerSetting -Policies -ComputerName DNS01", explanation: "Incorrect. There is no -Policies switch."}
+      - {id: B, text: "Get-DnsServerPolicy -Level Server -Type Query -ComputerName DNS01", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: C, text: "Get-DnsServerQueryResolutionPolicy -ComputerName DNS01", explanation: "Correct. Without -ZoneName the cmdlet returns server-level policies."}
+      - {id: D, text: "Get-DnsServerZoneScope -ComputerName DNS01", explanation: "Incorrect. This lists zone scopes and needs a zone name."}
+    answer: [C]
+    explanation: "Add -ZoneName to see zone-level policies for a specific zone."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0020
+    difficulty: easy
+    type: single
+    question: "What happens to a query that matches no DNS policy?"
+    choices:
+      - {id: A, text: "It is dropped silently", explanation: "Incorrect. Only an IGNORE policy drops queries."}
+      - {id: B, text: "It is forwarded to the root servers", explanation: "Incorrect. Authoritative zones are answered locally."}
+      - {id: C, text: "It is refused", explanation: "Incorrect. Only a DENY policy refuses queries."}
+      - {id: D, text: "It is answered normally", explanation: "Correct. Without a matching policy, standard DNS behavior applies."}
+    answer: [D]
+    explanation: "Policies only change behavior for matching queries."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0021
+    difficulty: hard
+    type: single
+    question: "You configure a policy with the criteria -ClientSubnet \"EQ,Branch\" -QType \"EQ,A\" -Condition OR. Which queries match?"
+    choices:
+      - {id: A, text: "Queries meeting either criterion", explanation: "Correct. With OR, meeting either criterion is enough."}
+      - {id: B, text: "No queries, because OR is not supported", explanation: "Incorrect. Policies support AND and OR conditions."}
+      - {id: C, text: "Only non-A queries from clients outside Branch", explanation: "Incorrect. EQ criteria match the listed values, not the opposite."}
+      - {id: D, text: "Only A queries from Branch clients", explanation: "Incorrect. That would be the AND condition."}
+    answer: [A]
+    explanation: "The default condition is AND; use -Condition OR to match any criterion."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original
+
+  - id: az-802-4.1.e-q0022
+    difficulty: medium
+    type: single
+    question: "Which DNS policy scenario redirects users to the nearest datacenter based on where their query comes from?"
+    choices:
+      - {id: A, text: "Query filtering with blocklists", explanation: "Incorrect. Filtering blocks or allows queries by criteria such as FQDN."}
+      - {id: B, text: "Geo-location based traffic management", explanation: "Correct. Client subnets per region map to zone scopes with regional records."}
+      - {id: C, text: "Split-brain DNS", explanation: "Incorrect. Split-brain separates internal and external answers."}
+      - {id: D, text: "Time of day based redirection", explanation: "Incorrect. This uses time, not location."}
+    answer: [B]
+    explanation: "Geo-location: one client subnet per region, one zone scope per region, one policy per region."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/primary-geo-location", "https://learn.microsoft.com/en-us/windows-server/networking/dns/deploy/dns-policies-overview", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/"]
+    source: original

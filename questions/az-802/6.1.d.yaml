@@ -1,0 +1,562 @@
+certification: az-802
+topic: 6.1.d
+questions:
+- id: az-802-6.1.d-q0001
+  difficulty: easy
+  type: single
+  question: How does Microsoft Defender SmartScreen decide whether to warn about a downloaded file?
+  choices:
+  - id: A
+    text: It compares the file hash with an App Control allow list stored on the local server
+    explanation: Incorrect. App Control is a separate allow-listing technology.
+  - id: B
+    text: It scans the file contents locally with antivirus signatures and heuristics before it opens
+    explanation: Incorrect. content scanning is the job of an antivirus engine.
+  - id: C
+    text: It checks the reputation of the file and its source URL with a Microsoft cloud service
+    explanation: Correct. SmartScreen is reputation-based protection.
+  - id: D
+    text: It verifies that the file is signed by Microsoft and blocks every other publisher
+    explanation: Incorrect. SmartScreen allows well-known files from many publishers.
+  answer:
+  - C
+  explanation: A rare, new executable can trigger a warning even if it is not malicious, because low prevalence is itself a risk signal.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0002
+  difficulty: easy
+  type: single
+  question: Which file attribute causes File Explorer to send a file to SmartScreen for an application reputation check?
+  choices:
+  - id: A
+    text: A catalog signature registered in the CatRoot folder
+    explanation: Incorrect. catalog signing is unrelated to SmartScreen checks.
+  - id: B
+    text: The Mark of the Web stored in the Zone.Identifier alternate data stream
+    explanation: Correct. browsers write this stream on downloaded files.
+  - id: C
+    text: The Encrypted attribute set by EFS on the file
+    explanation: Incorrect. EFS encryption does not trigger SmartScreen.
+  - id: D
+    text: The Archive attribute that backup software sets and clears on the downloaded file
+    explanation: Incorrect. the archive bit is used for backups.
+  answer:
+  - B
+  explanation: ZoneId=3 marks a file from the Internet zone; files copied from an internal share or USB usually do not have it.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0003
+  difficulty: easy
+  type: single
+  question: By default, what can a user do when SmartScreen shows a warning for an unrecognized app in File Explorer?
+  choices:
+  - id: A
+    text: Select More info and then Run anyway
+    explanation: Correct. the default warning can be bypassed.
+  - id: B
+    text: Restart in safe mode to run the app
+    explanation: Incorrect. safe mode is unrelated to SmartScreen warnings.
+  - id: C
+    text: Only an administrator can approve the app from the Defender portal
+    explanation: Incorrect. there is no portal approval step by default.
+  - id: D
+    text: Nothing; the app is always blocked with no bypass
+    explanation: Incorrect. blocking without bypass needs a policy.
+  answer:
+  - A
+  explanation: Microsoft recommends preventing bypass in organizations.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0004
+  difficulty: easy
+  type: single
+  question: Which SmartScreen option does Microsoft recommend for File Explorer in organizations?
+  choices:
+  - id: A
+    text: Off, because servers do not browse the Internet
+    explanation: Incorrect. administrators often download tools on servers.
+  - id: B
+    text: Warn only, with the bypass button available
+    explanation: Incorrect. users can still run unrecognized apps.
+  - id: C
+    text: Audit mode with events in CodeIntegrity/Operational
+    explanation: Incorrect. SmartScreen has no such audit mode.
+  - id: D
+    text: Warn and prevent bypass
+    explanation: Correct. users see a warning and cannot choose Run anyway.
+  answer:
+  - D
+  explanation: The setting is Configure Windows Defender SmartScreen under the Explorer node.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0005
+  difficulty: easy
+  type: multiple
+  question: Which items does Microsoft Defender SmartScreen protect against? (Choose two.)
+  choices:
+  - id: A
+    text: Phishing and malicious websites opened in Microsoft Edge
+    explanation: Correct. Edge SmartScreen checks URLs.
+  - id: B
+    text: Pass-the-hash attacks against LSASS memory
+    explanation: Incorrect. Credential Guard addresses this threat.
+  - id: C
+    text: Downloaded files and apps with a bad or unknown reputation
+    explanation: Correct. app and file reputation is a core function.
+  - id: D
+    text: Buffer overflow exploits inside running processes
+    explanation: Incorrect. exploit protection addresses memory exploits.
+  - id: E
+    text: Unsigned kernel drivers loading at boot
+    explanation: Incorrect. code integrity addresses drivers.
+  answer:
+  - A
+  - C
+  explanation: SmartScreen can also block potentially unwanted apps (PUA) in Edge.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0006
+  difficulty: easy
+  type: single
+  question: On which installation option of Windows Server are SmartScreen's File Explorer and Edge components normally present?
+  choices:
+  - id: A
+    text: Nano Server container image
+    explanation: Incorrect. container images do not include these components.
+  - id: B
+    text: Windows Server IoT minimal image
+    explanation: Incorrect. it does not include the desktop components.
+  - id: C
+    text: Desktop Experience
+    explanation: Correct. SmartScreen is tied to File Explorer and Microsoft Edge.
+  - id: D
+    text: Server Core
+    explanation: Incorrect. Server Core does not include File Explorer or Edge.
+  answer:
+  - C
+  explanation: Microsoft documents SmartScreen for Windows clients; verify behavior on your server version.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0007
+  difficulty: medium
+  type: single
+  question: Which Group Policy path configures SmartScreen for files run from File Explorer?
+  choices:
+  - id: A
+    text: Windows Components > Microsoft Defender Antivirus > Real-time Protection > Turn on behavior monitoring
+    explanation: Incorrect. it configures antivirus behavior monitoring.
+  - id: B
+    text: Windows Components > Windows Defender SmartScreen > Explorer > Configure Windows Defender SmartScreen
+    explanation: Correct. this setting turns on app and file reputation for Explorer.
+  - id: C
+    text: Windows Components > Windows Defender Exploit Guard > Network Protection > Prevent users from accessing websites
+    explanation: Incorrect. it configures network protection.
+  - id: D
+    text: System > Device Guard > Turn On Virtualization Based Security > Secure Launch configuration
+    explanation: Incorrect. it configures VBS and its platform options.
+  answer:
+  - B
+  explanation: Older templates place the setting under Windows Components > File Explorer.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0008
+  difficulty: medium
+  type: single
+  question: Which Microsoft Edge policy stops users from ignoring SmartScreen warnings about malicious websites?
+  choices:
+  - id: A
+    text: Prevent bypassing Microsoft Defender SmartScreen prompts for sites
+    explanation: Correct. it removes the option to continue to the site.
+  - id: B
+    text: Configure the list of domains for which SmartScreen won't trigger warnings
+    explanation: Incorrect. this creates exclusions.
+  - id: C
+    text: Prevent bypassing of Microsoft Defender SmartScreen warnings about downloads
+    explanation: Incorrect. this applies to downloads, not sites.
+  - id: D
+    text: Configure Microsoft Defender SmartScreen to block potentially unwanted apps
+    explanation: Incorrect. this blocks PUA downloads.
+  answer:
+  - A
+  explanation: Enable both the sites and the downloads prevent-bypass policies for full coverage.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0009
+  difficulty: medium
+  type: single
+  question: What must be added before Microsoft Edge SmartScreen settings appear in the Group Policy Management Editor?
+  choices:
+  - id: A
+    text: A Defender for Endpoint onboarding package
+    explanation: Incorrect. onboarding is unrelated to ADMX templates.
+  - id: B
+    text: The Microsoft Security Compliance Toolkit baseline GPO backups
+    explanation: Incorrect. baselines do not add new ADMX settings.
+  - id: C
+    text: The Remote Server Administration Tools feature for Group Policy
+    explanation: Incorrect. GPMC alone does not include the Edge templates.
+  - id: D
+    text: The Microsoft Edge ADMX templates in the central store
+    explanation: Correct. Edge policies are delivered as separate administrative templates.
+  answer:
+  - D
+  explanation: Copy msedge.admx and its language files to \\corp.example.com\SYSVOL\corp.example.com\Policies\PolicyDefinitions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0010
+  difficulty: medium
+  type: scenario
+  question: An administrator on SRV01 downloads tool.exe with Edge, then copies a second copy of the same file from \\fs01.corp.example.com\tools. Only the downloaded copy triggers a SmartScreen warning.
+    Why?
+  choices:
+  - id: A
+    text: SmartScreen only checks files from shares when they are larger than 10 MB in size
+    explanation: Incorrect. no such size rule exists.
+  - id: B
+    text: The internal share is automatically added to SmartScreen allow lists
+    explanation: Incorrect. SmartScreen has no automatic share allow list.
+  - id: C
+    text: The download has the Mark of the Web, while the copy from the internal share does not
+    explanation: Correct. Explorer checks files with an Internet zone identifier.
+  - id: D
+    text: The share copy was scanned by Defender Antivirus instead
+    explanation: Incorrect. antivirus scanning does not explain the difference.
+  answer:
+  - C
+  explanation: Files from internal shares or USB normally lack Zone.Identifier, so Explorer does not query SmartScreen.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0011
+  difficulty: medium
+  type: single
+  question: A server in an isolated network has no Internet access. What happens when SmartScreen tries to check a downloaded file?
+  choices:
+  - id: A
+    text: It automatically blocks every file until connectivity returns
+    explanation: Incorrect. it shows an unreachable message instead.
+  - id: B
+    text: It falls back to App Control audit mode
+    explanation: Incorrect. SmartScreen and App Control are unrelated.
+  - id: C
+    text: It uses a local signature database updated by WSUS
+    explanation: Incorrect. SmartScreen does not use a local signature database.
+  - id: D
+    text: It cannot get a reputation verdict and reports that SmartScreen can't be reached
+    explanation: Correct. SmartScreen depends on Microsoft cloud services.
+  answer:
+  - D
+  explanation: Allow SmartScreen endpoints through the proxy, or accept limited protection on isolated networks.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0012
+  difficulty: medium
+  type: single
+  question: Which registry values under HKLM\SOFTWARE\Policies\Microsoft\Windows\System reflect the Explorer SmartScreen policy?
+  choices:
+  - id: A
+    text: LsaCfgFlags and RunAsPPL
+    explanation: Incorrect. these control Credential Guard and LSA protection.
+  - id: B
+    text: EnableSmartScreen and ShellSmartScreenLevel
+    explanation: Correct. the level is Warn or Block.
+  - id: C
+    text: SmartScreenEnabled and PreventSmartScreenPromptOverride
+    explanation: Incorrect. these are Microsoft Edge policy values.
+  - id: D
+    text: EnableLUA and ConsentPromptBehaviorAdmin
+    explanation: Incorrect. these control UAC.
+  answer:
+  - B
+  explanation: ShellSmartScreenLevel = Block corresponds to Warn and prevent bypass.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0013
+  difficulty: medium
+  type: single
+  question: What does the Configure App Install Control policy do?
+  choices:
+  - id: A
+    text: It controls whether apps can be installed only from the Microsoft Store or with a warning
+    explanation: Correct. it applies to app installation sources.
+  - id: B
+    text: It blocks executables from USB drives and internal shares
+    explanation: Incorrect. it does not affect files from the LAN or USB.
+  - id: C
+    text: It forces all installers to be signed by Microsoft
+    explanation: Incorrect. signing enforcement is App Control.
+  - id: D
+    text: It disables SmartScreen checks for every installer started by members of the local Administrators group
+    explanation: Incorrect. it does not disable SmartScreen.
+  answer:
+  - A
+  explanation: Use App Control for Business when you need a true allow list.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0014
+  difficulty: medium
+  type: multiple
+  question: You must stop administrators on Desktop Experience servers from bypassing SmartScreen in both Explorer and Edge. Which policies should you enable? (Choose three.)
+  choices:
+  - id: A
+    text: Turn on behavior monitoring in Defender Antivirus
+    explanation: Incorrect. it is an antivirus setting.
+  - id: B
+    text: Configure Windows Defender SmartScreen with Warn and prevent bypass under Explorer
+    explanation: Correct. this blocks Run anyway in Explorer.
+  - id: C
+    text: Prevent bypassing Microsoft Defender SmartScreen prompts for sites
+    explanation: Correct. this blocks bypass of site warnings in Edge.
+  - id: D
+    text: Prevent bypassing of Microsoft Defender SmartScreen warnings about downloads
+    explanation: Correct. this blocks bypass of download warnings in Edge.
+  - id: E
+    text: Configure App Install Control set to Turn off app recommendations
+    explanation: Incorrect. this does not affect bypass.
+  answer:
+  - B
+  - C
+  - D
+  explanation: Enabled policies cannot be changed by the user.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0015
+  difficulty: medium
+  type: single
+  question: What does it mean when an Edge SmartScreen policy is set to Disabled in Group Policy?
+  choices:
+  - id: A
+    text: SmartScreen is turned off and users cannot turn it on
+    explanation: Correct. Disabled enforces the off state.
+  - id: B
+    text: SmartScreen runs in audit-only mode and logs events
+    explanation: Incorrect. SmartScreen has no audit mode policy.
+  - id: C
+    text: SmartScreen stays on, but users may turn it off
+    explanation: Incorrect. Not configured leaves the choice to users.
+  - id: D
+    text: The policy is ignored and the Edge default applies
+    explanation: Incorrect. that describes Not configured.
+  answer:
+  - A
+  explanation: Enabled forces it on, Disabled forces it off, Not configured leaves it to the user.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0016
+  difficulty: medium
+  type: single
+  question: Which Microsoft Defender for Endpoint feature lets you block specific URLs or files that SmartScreen then enforces in Edge?
+  choices:
+  - id: A
+    text: Automated investigation levels
+    explanation: Incorrect. these control remediation automation.
+  - id: B
+    text: Tamper protection
+    explanation: Incorrect. tamper protection prevents changes to security settings.
+  - id: C
+    text: Custom indicators
+    explanation: Correct. custom URL and file indicators are enforced by SmartScreen in Edge.
+  - id: D
+    text: Device groups
+    explanation: Incorrect. device groups scope policies but do not define block lists.
+  answer:
+  - C
+  explanation: Network protection enforces the same indicators in other browsers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0017
+  difficulty: hard
+  type: troubleshooting
+  question: A GPO sets Configure Windows Defender SmartScreen to Enabled with Warn and prevent bypass, but on SRV05 users still see Run anyway. gpresult shows the GPO is not applied. What should you check
+    first?
+  choices:
+  - id: A
+    text: Whether Credential Guard is enabled on SRV05
+    explanation: Incorrect. Credential Guard is unrelated.
+  - id: B
+    text: Whether the Zone.Identifier stream is present on the GPO file in SYSVOL
+    explanation: Incorrect. SYSVOL files do not use this stream for policy.
+  - id: C
+    text: Whether the Edge ADMX templates are installed on SRV05
+    explanation: Incorrect. Explorer settings do not need Edge templates.
+  - id: D
+    text: Whether SRV05 is in the scope of the GPO, including OU link and security filtering
+    explanation: Correct. the policy is not reaching the server.
+  answer:
+  - D
+  explanation: After fixing scope, run gpupdate /force and verify the registry values.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0018
+  difficulty: hard
+  type: scenario
+  question: Security wants to stop users from bypassing SmartScreen in Edge, yet allow an internal download site intranet.corp.example.com that SmartScreen flags as unknown. Which approach is best?
+  choices:
+  - id: A
+    text: Disable SmartScreen in Edge for all users
+    explanation: Incorrect. this removes protection everywhere.
+  - id: B
+    text: Enable the prevent-bypass policies and add the domain to the SmartScreen allow list policy for Edge
+    explanation: Correct. a domain exception keeps strict mode for all other sites.
+  - id: C
+    text: Add the site to the App Control base policy
+    explanation: Incorrect. App Control does not affect browser reputation checks.
+  - id: D
+    text: Leave bypass allowed so users can click Continue for the intranet site
+    explanation: Incorrect. users would bypass for every site.
+  answer:
+  - B
+  explanation: The Edge policy is Configure the list of domains for which Microsoft Defender SmartScreen won't trigger warnings.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0019
+  difficulty: hard
+  type: single
+  question: An administrator uses PowerShell's Invoke-WebRequest to download a script, then runs it from File Explorer. SmartScreen does not prompt. Which explanation is most likely?
+  choices:
+  - id: A
+    text: Invoke-WebRequest automatically allow-lists the file in SmartScreen
+    explanation: Incorrect. it has no SmartScreen integration.
+  - id: B
+    text: The download tool did not add a Mark of the Web to the file
+    explanation: Correct. Explorer checks only files that carry an Internet zone identifier.
+  - id: C
+    text: SmartScreen checks scripts only when they are digitally signed
+    explanation: Incorrect. signing does not trigger the check.
+  - id: D
+    text: SmartScreen never checks scripts launched by administrators
+    explanation: Incorrect. there is no administrator exemption.
+  answer:
+  - B
+  explanation: Tools that do not write Zone.Identifier bypass the Explorer reputation check, which is why allow-listing technologies are still needed.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0020
+  difficulty: hard
+  type: multiple
+  question: Which statements about SmartScreen on servers are true? (Choose two.)
+  choices:
+  - id: A
+    text: It needs connectivity to Microsoft cloud services for reputation verdicts
+    explanation: Correct. isolated servers cannot get verdicts.
+  - id: B
+    text: It complements but does not replace antivirus and application control
+    explanation: Correct. it is a reputation layer only.
+  - id: C
+    text: It is enforced on Server Core through the same Explorer policy
+    explanation: Incorrect. Server Core has no Explorer component.
+  - id: D
+    text: It replaces Defender Antivirus scanning when enabled
+    explanation: Incorrect. it does not scan file contents.
+  - id: E
+    text: It works only when Defender for Servers Plan 2 is enabled
+    explanation: Incorrect. it is a built-in Windows feature.
+  answer:
+  - A
+  - B
+  explanation: Combine SmartScreen with Defender Antivirus, App Control and exploit protection.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0021
+  difficulty: hard
+  type: config-task
+  question: Write the registry-based equivalent of setting the Explorer SmartScreen policy to Warn and prevent bypass on a lab server, and show how to verify it.
+  model_answer: |-
+    $p = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'
+    New-Item -Path $p -Force | Out-Null
+    New-ItemProperty -Path $p -Name EnableSmartScreen -PropertyType DWord -Value 1 -Force
+    New-ItemProperty -Path $p -Name ShellSmartScreenLevel -PropertyType String -Value 'Block' -Force
+    Get-ItemProperty -Path $p | Select-Object EnableSmartScreen, ShellSmartScreenLevel
+    # In production use the GPO: Windows Components > Windows Defender SmartScreen > Explorer >
+    # Configure Windows Defender SmartScreen = Enabled, Warn and prevent bypass.
+    # Test: download a rare executable with Edge (Mark of the Web present) and run it; no Run anyway button appears.
+  explanation: EnableSmartScreen=1 with ShellSmartScreenLevel=Block equals Warn and prevent bypass; Warn allows bypass.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original
+- id: az-802-6.1.d-q0022
+  difficulty: easy
+  type: single
+  question: Which value in the Zone.Identifier stream identifies a file that came from the Internet zone?
+  choices:
+  - id: A
+    text: ZoneId=0
+    explanation: Incorrect. zone 0 is the local computer.
+  - id: B
+    text: ZoneId=1
+    explanation: Incorrect. zone 1 is the local intranet.
+  - id: C
+    text: ZoneId=3
+    explanation: Correct. zone 3 is the Internet zone.
+  - id: D
+    text: ZoneId=4
+    explanation: Incorrect. zone 4 is restricted sites.
+  answer:
+  - C
+  explanation: You can view it with Get-Content <file> -Stream Zone.Identifier.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings
+  source: original

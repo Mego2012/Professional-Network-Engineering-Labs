@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `ksc-lab-02-01-discovery-and-agent-push` |
 | Track / Module | Kaspersky — [02 Discovery and Agent Deployment](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — core implementation for this module |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | KSC 15.1 + KES for Windows with a learner-obtained Kaspersky trial licence; Windows Server and Windows 11 evaluations (free); Cisco IOSv — details in lab.yaml `requirements` |
 | Exam mapping | Kaspersky official KSC administration training — discovery and deployment (no public exam code) |
 | Validation status | Static review — scripts reviewed, not executed on a hypervisor |
 
@@ -257,3 +259,10 @@ domain account; do not set `LocalAccountTokenFilterPolicy`.
 - Scope SMB/RPC exceptions to the Administration Server (and distribution points) — never to *Any*.
 - `klnagchk` is the first tool for any "device not connected" call; capture its output in the ticket.
 - For cloned images, follow Kaspersky's guidance for preparing a Network Agent in a reference image, or duplicated agent IDs will make devices overwrite each other.
+
+## 14. Cleanup and Reset
+
+1. Revert CL01, CL02, KSC01 and DC01 to the `ksc-lab-01-01-final` checkpoint (or the pre-lab checkpoint), and reset the GNS3 project if used.
+2. Without checkpoints: in KSC delete the remote installation task, the moving rule and the groups `Workstations/HQ`; uninstall KES and Network Agent on CL01/CL02 with a *Uninstall application remotely* task (or locally, with the uninstall password if one was set).
+3. On DC01: unlink and delete the deployment GPO (`Remove-GPO -Name <name used in Task 6>`), remove the deployment share created by `New-KscGpoDeploymentShare.ps1` (`Remove-SmbShare -Force`), and remove the client firewall/local-admin GPO settings added in Task 3.
+4. Run `gpupdate /force` on CL01/CL02 and confirm with `Test-KscRemoteInstallReadiness.ps1` that the prerequisites are back to the baseline you want.

@@ -1,0 +1,552 @@
+certification: az-802
+topic: 6.2.f
+questions:
+- id: az-802-6.2.f-q0001
+  difficulty: easy
+  type: single
+  question: Which account option should be enabled for every administrative account to stop services from impersonating it through delegation?
+  choices:
+  - id: A
+    text: User cannot change password
+    explanation: Incorrect. it stops the user from changing their own password and does not affect delegation.
+  - id: B
+    text: Password never expires
+    explanation: Incorrect. it bypasses the maximum password age and weakens the account.
+  - id: C
+    text: Account is sensitive and cannot be delegated
+    explanation: Correct. it blocks delegation of the account.
+  - id: D
+    text: Store password using reversible encryption
+    explanation: Incorrect. it makes the password recoverable from AD.
+  answer:
+  - C
+  explanation: In PowerShell use Set-ADAccountControl -AccountNotDelegated $true.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0002
+  difficulty: easy
+  type: single
+  question: Which account option enables AS-REP roasting attacks?
+  choices:
+  - id: A
+    text: This account supports Kerberos AES 256 bit encryption
+    explanation: Incorrect. AES support strengthens Kerberos.
+  - id: B
+    text: Do not require Kerberos preauthentication
+    explanation: Correct. the KDC returns data encrypted with the user's key without proof of the password.
+  - id: C
+    text: Smart card is required for interactive logon
+    explanation: Incorrect. smart card logon does not enable AS-REP roasting.
+  - id: D
+    text: Account is sensitive and cannot be delegated
+    explanation: Incorrect. it blocks delegation.
+  answer:
+  - B
+  explanation: 'Search for it regularly: Get-ADUser -Filter ''DoesNotRequirePreAuth -eq $true''.'
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0003
+  difficulty: easy
+  type: single
+  question: Which option should be set on new accounts and after a helpdesk password reset?
+  choices:
+  - id: A
+    text: User cannot change password
+    explanation: Incorrect. the user could never set their own password.
+  - id: B
+    text: Account is disabled
+    explanation: Incorrect. the user could not sign in.
+  - id: C
+    text: Password never expires
+    explanation: Incorrect. it removes expiration.
+  - id: D
+    text: User must change password at next logon
+    explanation: Correct. only the user then knows the password.
+  answer:
+  - D
+  explanation: The option is stored in AD as pwdLastSet = 0 on the user object.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0004
+  difficulty: easy
+  type: single
+  question: What happens to the password of an account when Smart card is required for interactive logon is enabled?
+  choices:
+  - id: A
+    text: It is set to a random value no one knows
+    explanation: Correct. users sign in interactively with the card instead.
+  - id: B
+    text: It is deleted from AD so no hash exists
+    explanation: Incorrect. a hash still exists for the random password.
+  - id: C
+    text: It is changed to the smart card PIN
+    explanation: Incorrect. the PIN is not the AD password.
+  - id: D
+    text: It stays unchanged and can still be typed
+    explanation: Incorrect. interactive password logon is blocked.
+  answer:
+  - A
+  explanation: The random password's hash can still be stolen unless rotation is enabled.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0005
+  difficulty: easy
+  type: single
+  question: Which option should never be enabled because it forces a broken encryption type?
+  choices:
+  - id: A
+    text: This account supports Kerberos AES 128 bit encryption
+    explanation: Incorrect. AES is strong.
+  - id: B
+    text: User must change password at next logon
+    explanation: Incorrect. it is a normal security practice.
+  - id: C
+    text: Account is sensitive and cannot be delegated
+    explanation: Incorrect. it is a security improvement.
+  - id: D
+    text: Use only Kerberos DES encryption types
+    explanation: Correct. DES is broken.
+  answer:
+  - D
+  explanation: Modern Windows versions disable DES by default.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0006
+  difficulty: easy
+  type: single
+  question: Which account restriction limits the computers where an account can sign in, using the userWorkstations attribute?
+  choices:
+  - id: A
+    text: Log On To
+    explanation: Correct. it lists computer names where the account can sign in.
+  - id: B
+    text: Account expires
+    explanation: Incorrect. it sets an end date.
+  - id: C
+    text: Logon Hours
+    explanation: Incorrect. it restricts times, not computers.
+  - id: D
+    text: Primary group
+    explanation: Incorrect. it sets the default group.
+  answer:
+  - A
+  explanation: Log On To is useful for break-glass and special-purpose accounts.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0007
+  difficulty: medium
+  type: powershell
+  question: Which command marks the account adm.lina as sensitive so that it cannot be delegated?
+  choices:
+  - id: A
+    text: Add-ADGroupMember -Identity 'Denied RODC Password Replication Group' -Members adm.lina
+    explanation: Incorrect. this controls RODC caching.
+  - id: B
+    text: Set-ADUser -Identity adm.lina -TrustedForDelegation $false
+    explanation: Incorrect. this controls whether the account itself is trusted for delegation.
+  - id: C
+    text: Set-ADAccountControl -Identity adm.lina -AccountNotDelegated $true
+    explanation: Correct. this sets the NOT_DELEGATED flag.
+  - id: D
+    text: Set-ADAccountControl -Identity adm.lina -TrustedToAuthForDelegation $false
+    explanation: Incorrect. this controls protocol transition for the account.
+  answer:
+  - C
+  explanation: Adding the account to Protected Users also blocks delegation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0008
+  difficulty: medium
+  type: powershell
+  question: Which command finds all user accounts with Do not require Kerberos preauthentication enabled?
+  choices:
+  - id: A
+    text: Search-ADAccount -PasswordNeverExpires -UsersOnly
+    explanation: Incorrect. this finds accounts with non-expiring passwords.
+  - id: B
+    text: Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true'
+    explanation: Correct. the property maps to the DONT_REQ_PREAUTH flag.
+  - id: C
+    text: Get-ADUser -Filter 'SmartcardLogonRequired -eq $true'
+    explanation: Incorrect. this finds smart card accounts.
+  - id: D
+    text: Get-ADUser -Filter 'Enabled -eq $false'
+    explanation: Incorrect. this finds disabled accounts.
+  answer:
+  - B
+  explanation: Clear the flag with Set-ADAccountControl -DoesNotRequirePreAuth $false.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0009
+  difficulty: medium
+  type: powershell
+  question: Which command sets a contractor account to expire at the end of 2026-12-31?
+  choices:
+  - id: A
+    text: Disable-ADAccount -Identity c.sami -After '2026-12-31'
+    explanation: Incorrect. Disable-ADAccount has no -After parameter.
+  - id: B
+    text: Set-ADUser -Identity c.sami -PasswordNeverExpires $false -MaxPasswordAge 30
+    explanation: Incorrect. Set-ADUser has no -MaxPasswordAge parameter.
+  - id: C
+    text: Set-ADUser -Identity c.sami -AccountExpirationDate '2027-01-01'
+    explanation: Correct. the account expires at the start of that date.
+  - id: D
+    text: Set-ADAccountControl -Identity c.sami -AccountExpires 2026-12-31
+    explanation: Incorrect. Set-ADAccountControl has no such parameter.
+  answer:
+  - C
+  explanation: ADUC shows the last working day as End of; the stored value is the following midnight.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0010
+  difficulty: medium
+  type: single
+  question: Which domain-level setting rotates the random password hashes of smart-card-only accounts automatically?
+  choices:
+  - id: A
+    text: Expiring NTLM secrets for smart-card-only accounts
+    explanation: Correct. it rotates hashes according to password age.
+  - id: B
+    text: Kerberos Policy maximum lifetime for user ticket
+    explanation: Incorrect. this controls ticket lifetime.
+  - id: C
+    text: A fine-grained password policy applied to a global group of all smart card users
+    explanation: Incorrect. PSOs do not rotate random hashes.
+  - id: D
+    text: Account lockout threshold
+    explanation: Incorrect. it controls lockout only.
+  answer:
+  - A
+  explanation: The domain attribute is msDS-ExpirePasswordsOnSmartCardOnlyAccounts.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0011
+  difficulty: medium
+  type: single
+  question: Which Security Option should be enabled so that Windows does not keep LM hashes for new passwords?
+  choices:
+  - id: A
+    text: 'Interactive logon: Do not display last signed-in'
+    explanation: Incorrect. it hides the last user name.
+  - id: B
+    text: 'Network security: LAN Manager authentication level'
+    explanation: Incorrect. it controls which responses are sent and accepted.
+  - id: C
+    text: 'Accounts: Limit local account use of blank passwords to console logon only'
+    explanation: Incorrect. it restricts blank passwords.
+  - id: D
+    text: 'Network security: Do not store LAN Manager hash value on next password change'
+    explanation: Correct. it prevents LM hash storage.
+  answer:
+  - D
+  explanation: The setting is enabled by default in modern Windows versions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0012
+  difficulty: medium
+  type: powershell
+  question: Which command lists enabled user accounts that have not signed in for 90 days?
+  choices:
+  - id: A
+    text: Search-ADAccount -LockedOut -UsersOnly
+    explanation: Incorrect. this finds locked accounts.
+  - id: B
+    text: Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly
+    explanation: Correct. Where-Object Enabled | this finds inactive users.
+  - id: C
+    text: Get-ADUser -Filter * -Properties LastLogon
+    explanation: Incorrect. Sort-Object LastLogon | LastLogon is not replicated and needs more processing.
+  - id: D
+    text: Search-ADAccount -AccountExpired -UsersOnly
+    explanation: Incorrect. this finds expired accounts.
+  answer:
+  - B
+  explanation: Disable, move and later delete stale accounts; keep AD Recycle Bin enabled.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0013
+  difficulty: medium
+  type: single
+  question: Which Group Policy security option disconnects network sessions when a user's logon hours end?
+  choices:
+  - id: A
+    text: 'Interactive logon: Machine inactivity limit'
+    explanation: Incorrect. it locks idle sessions.
+  - id: B
+    text: 'Network security: Force logoff when logon hours expire'
+    explanation: Correct. it ends SMB sessions outside logon hours.
+  - id: C
+    text: 'Microsoft network server: Amount of idle time required before suspending session'
+    explanation: Incorrect. it suspends idle SMB sessions.
+  - id: D
+    text: 'Accounts: Administrator account status'
+    explanation: Incorrect. it enables or disables the built-in Administrator.
+  answer:
+  - B
+  explanation: Logon Hours alone only prevent new logons.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0014
+  difficulty: medium
+  type: multiple
+  question: Which flags can be changed with Set-ADAccountControl? (Choose two.)
+  choices:
+  - id: A
+    text: KerberosEncryptionType
+    explanation: Incorrect. it is set with Set-ADUser.
+  - id: B
+    text: PasswordNeverExpires
+    explanation: Correct. it is a userAccountControl flag.
+  - id: C
+    text: DoesNotRequirePreAuth
+    explanation: Correct. it is a userAccountControl flag.
+  - id: D
+    text: AccountExpirationDate
+    explanation: Incorrect. it is set with Set-ADUser.
+  - id: E
+    text: LogonWorkstations
+    explanation: Incorrect. it is set with Set-ADUser.
+  answer:
+  - B
+  - C
+  explanation: Set-ADUser handles attributes such as account expiration, workstations and encryption types.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0015
+  difficulty: medium
+  type: single
+  question: A service account cannot be converted to a gMSA and needs Password never expires. How should you reduce the risk?
+  choices:
+  - id: A
+    text: Enable Do not require Kerberos preauthentication
+    explanation: Incorrect. this enables AS-REP roasting.
+  - id: B
+    text: Add it to Domain Admins so that it never fails when permissions change
+    explanation: Incorrect. this increases risk.
+  - id: C
+    text: Long random password, a PSO and minimal rights
+    explanation: Correct. compensate for the missing rotation.
+  - id: D
+    text: Also enable reversible encryption
+    explanation: Incorrect. this weakens the account.
+  answer:
+  - C
+  explanation: Review such accounts with Search-ADAccount -PasswordNeverExpires.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0016
+  difficulty: medium
+  type: single
+  question: Which Security Option renames the built-in local Administrator account on servers through Group Policy?
+  choices:
+  - id: A
+    text: 'Accounts: Guest account status'
+    explanation: Incorrect. it controls the Guest account.
+  - id: B
+    text: 'Interactive logon: Display user information when the session is locked'
+    explanation: Incorrect. it controls lock screen display.
+  - id: C
+    text: 'Accounts: Administrator account status'
+    explanation: Incorrect. it enables or disables the account.
+  - id: D
+    text: 'Accounts: Rename administrator account'
+    explanation: Correct. it sets a new name for the RID-500 account.
+  answer:
+  - D
+  explanation: Renaming slows simple guessing, but the RID stays 500; LAPS is the real control.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0017
+  difficulty: hard
+  type: scenario
+  question: A penetration tester obtained crackable data for svc-report without knowing its password and without any privileges. Which setting is most likely to blame, and what is the fix?
+  choices:
+  - id: A
+    text: Do not require Kerberos preauthentication; clear it with Set-ADAccountControl
+    explanation: Correct. AS-REP roasting needs this flag.
+  - id: B
+    text: Password never expires; set a maximum password age
+    explanation: Incorrect. expiration does not let attackers request AS-REPs.
+  - id: C
+    text: Smart card is required; disable smart card logon
+    explanation: Incorrect. smart cards do not enable this attack.
+  - id: D
+    text: Account is sensitive and cannot be delegated; clear the flag
+    explanation: Incorrect. this flag improves security.
+  answer:
+  - A
+  explanation: Also set a long, random password for the account.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0018
+  difficulty: hard
+  type: troubleshooting
+  question: After the domain functional level was raised to 2016, an auditor finds that smart-card-only admin accounts still have the same NTLM hash for years. What is missing?
+  choices:
+  - id: A
+    text: The accounts need Password never expires
+    explanation: Incorrect. that prevents rotation.
+  - id: B
+    text: The domain option that expires their NTLM secrets
+    explanation: Correct. rotation is not automatic until enabled.
+  - id: C
+    text: The KDC certificate must be renewed
+    explanation: Incorrect. it does not change user hashes.
+  - id: D
+    text: The accounts must be added to Account Operators
+    explanation: Incorrect. group membership does not rotate hashes.
+  answer:
+  - B
+  explanation: After enabling it, the random password expires according to the maximum password age.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0019
+  difficulty: hard
+  type: multiple
+  question: Which account settings increase risk and should be found and removed? (Choose three.)
+  choices:
+  - id: A
+    text: Do not require Kerberos preauthentication
+    explanation: Correct. it enables AS-REP roasting.
+  - id: B
+    text: Account is sensitive and cannot be delegated
+    explanation: Incorrect. it reduces risk.
+  - id: C
+    text: This account supports Kerberos AES 256 bit encryption
+    explanation: Incorrect. it reduces risk.
+  - id: D
+    text: Use only Kerberos DES encryption types
+    explanation: Correct. DES is broken.
+  - id: E
+    text: Store password using reversible encryption
+    explanation: Correct. the password becomes recoverable.
+  answer:
+  - A
+  - D
+  - E
+  explanation: Audit these risky account flags regularly with PowerShell.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0020
+  difficulty: hard
+  type: single
+  question: An admin account must be usable only on PAW0-01 and PAW0-02 and only between 07:00 and 19:00 on weekdays. Which pair of account settings fits?
+  choices:
+  - id: A
+    text: User cannot change password and Password never expires
+    explanation: Incorrect. they do not restrict location or time.
+  - id: B
+    text: Account expires and Primary group
+    explanation: Incorrect. they set an end date and default group.
+  - id: C
+    text: Log On To and Logon Hours
+    explanation: Correct. they restrict computers and times.
+  - id: D
+    text: Smart card required and Store password using reversible encryption
+    explanation: Incorrect. they do not restrict location or time.
+  answer:
+  - C
+  explanation: For stronger location control, use authentication policy silos.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0021
+  difficulty: hard
+  type: config-task
+  question: 'Write PowerShell to harden the admin account adm.lina: mark it as not delegable, require AES only, require a smart card, and confirm the settings.'
+  model_answer: |-
+    Set-ADAccountControl -Identity adm.lina -AccountNotDelegated $true -DoesNotRequirePreAuth $false -UseDESKeyOnly $false
+    Set-ADUser -Identity adm.lina -KerberosEncryptionType AES128,AES256 -SmartcardLogonRequired $true
+    Get-ADUser -Identity adm.lina -Properties AccountNotDelegated, DoesNotRequirePreAuth, KerberosEncryptionType, SmartcardLogonRequired |
+      Select-Object SamAccountName, AccountNotDelegated, DoesNotRequirePreAuth, KerberosEncryptionType, SmartcardLogonRequired
+  explanation: Use Set-ADAccountControl for UAC flags and Set-ADUser for attributes such as encryption types and smart card logon.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original
+- id: az-802-6.2.f-q0022
+  difficulty: medium
+  type: single
+  question: Which tab in ADUC user properties shows options such as Account is sensitive and cannot be delegated?
+  choices:
+  - id: A
+    text: Member Of
+    explanation: Incorrect. it shows group memberships.
+  - id: B
+    text: General
+    explanation: Incorrect. it shows names and contact details.
+  - id: C
+    text: Profile
+    explanation: Incorrect. it shows profile and home folder paths.
+  - id: D
+    text: Account
+    explanation: Correct. account options are listed on the Account tab.
+  answer:
+  - D
+  explanation: The same options appear in the Account section of Active Directory Administrative Center.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/useraccountcontrol-manipulate-account-properties
+  - https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adaccountcontrol
+  source: original

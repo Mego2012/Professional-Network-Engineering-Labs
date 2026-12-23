@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `enarsi-lab-06-01-mpls-ldp-core` |
 | Track / Module | CCNP ENARSI — [06 MPLS Fundamentals](../../README.md) |
+| Level | Fundamentals (lab.yaml `level`) |
 | Difficulty | Intermediate |
 | Estimated time | 90 minutes |
 | Platforms | GNS3, EVE-NG, CML (IOSv 15.9(3)M) |
+| Requirements | 4 × IOSv (free option: CML-Free with IOL) |
 | Exam mapping | ENARSI 300-410 v1.1 — 2.1 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -202,3 +204,11 @@ prefixes over iBGP while P1 and P2 forward purely on labels. Configs:
 - Keep PE loopbacks as /32 FECs and never summarize them.
 
 > **ملاحظة:** نجاح ping بين عناوين Loopback لا يثبت سلامة LSP؛ اختبر دائماً ببادئات موجودة في BGP فقط.
+
+## 14. Cleanup and Reset
+
+Delete the lab in CML (Stop → Wipe → Delete) or close and delete the GNS3/EVE-NG project, so no LDP
+sessions or label bindings carry over. To repeat the lab on the same nodes, erase the startup configuration on
+every router (`write erase`, then `reload` without saving) and paste only the Task 1 addressing again. If you
+introduced the troubleshooting faults, re-paste the files in `configs/final/` and check `show mpls ldp neighbor`
+shows two `Oper` peers on P1 before you start again.

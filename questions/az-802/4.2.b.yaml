@@ -1,0 +1,327 @@
+certification: az-802
+topic: "4.2.b"
+questions:
+  - id: az-802-4.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "A Windows Server shows the IPv4 address 169.254.37.12 on its LAN adapter. What does this indicate?"
+    choices:
+      - {id: A, text: "It received a lease from a DHCP failover partner", explanation: "Incorrect. Failover partners lease addresses from the scope."}
+      - {id: B, text: "It is using a DHCP reservation for a server", explanation: "Incorrect. Reservations come from the scope range."}
+      - {id: C, text: "It could not reach a DHCP server and used APIPA", explanation: "Correct. Automatic Private IP Addressing assigns 169.254.0.0/16 when DHCP fails."}
+      - {id: D, text: "It is configured with a static address in Azure", explanation: "Incorrect. Azure private IPs come from the VNet subnet range."}
+    answer: [C]
+    explanation: "Check DHCP reachability: relay agent, scope state, scope exhaustion and authorization."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top"]
+    source: original
+
+  - id: az-802-4.2.b-q0002
+    difficulty: easy
+    type: single
+    question: "How many IP addresses does Azure reserve in every virtual network subnet?"
+    choices:
+      - {id: A, text: "5", explanation: "Correct. The network address, .1, .2, .3 and the broadcast address are reserved."}
+      - {id: B, text: "4", explanation: "Incorrect. The last (broadcast) address is also reserved."}
+      - {id: C, text: "2", explanation: "Incorrect. Azure reserves more than the network and broadcast addresses."}
+      - {id: D, text: "3", explanation: "Incorrect. Azure also reserves .2 and .3 for Azure DNS mapping."}
+    answer: [A]
+    explanation: "Example for 10.10.4.0/24: .0 network, .1 gateway, .2/.3 Azure DNS, .255 broadcast."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"]
+    source: original
+
+  - id: az-802-4.2.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which address in an Azure subnet 10.10.4.0/24 is used as the default gateway by VMs?"
+    choices:
+      - {id: A, text: "10.10.4.0", explanation: "Incorrect. This is the network address."}
+      - {id: B, text: "10.10.4.1", explanation: "Correct. Azure reserves the first usable address for the default gateway."}
+      - {id: C, text: "10.10.4.254", explanation: "Incorrect. Azure does not use the last usable address for the gateway."}
+      - {id: D, text: "168.63.129.16", explanation: "Incorrect. This is the Azure platform address for DNS and health probes."}
+    answer: [B]
+    explanation: "Do not configure gateways inside the guest; Azure DHCP provides them."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"]
+    source: original
+
+  - id: az-802-4.2.b-q0004
+    difficulty: easy
+    type: single
+    question: "Where should you configure a static private IP address for an Azure VM running Windows Server?"
+    choices:
+      - {id: A, text: "In the Windows network adapter properties inside the VM", explanation: "Incorrect. Manual IP settings in the guest can disconnect the VM."}
+      - {id: B, text: "In a DHCP reservation on an on-premises server", explanation: "Incorrect. Azure VMs do not use on-premises DHCP servers."}
+      - {id: C, text: "In the Azure DNS private zone", explanation: "Incorrect. DNS records do not assign addresses."}
+      - {id: D, text: "On the VM's network interface in Azure", explanation: "Correct. The NIC IP configuration sets Static allocation."}
+    answer: [D]
+    explanation: "Keep the guest set to DHCP; Azure DHCP always gives the VM the address set on its NIC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"]
+    source: original
+
+  - id: az-802-4.2.b-q0005
+    difficulty: easy
+    type: single
+    question: "Which command shows the IP configuration, DNS servers and DHCP lease details of all adapters on Windows?"
+    choices:
+      - {id: A, text: "netstat -an", explanation: "Incorrect. netstat shows connections and listening ports."}
+      - {id: B, text: "route print -4 -all", explanation: "Incorrect. route print shows the routing table only."}
+      - {id: C, text: "ipconfig /all", explanation: "Correct. It lists addresses, gateways, DNS servers, DHCP server and lease times."}
+      - {id: D, text: "nbtstat -n", explanation: "Incorrect. nbtstat shows NetBIOS names."}
+    answer: [C]
+    explanation: "Get-NetIPConfiguration -Detailed is the PowerShell equivalent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top"]
+    source: original
+
+  - id: az-802-4.2.b-q0006
+    difficulty: medium
+    type: single
+    question: "What is the number of usable VM addresses in an Azure subnet 10.10.4.0/27?"
+    choices:
+      - {id: A, text: "27", explanation: "Correct. 32 addresses minus the 5 reserved by Azure."}
+      - {id: B, text: "30", explanation: "Incorrect. That is the usable count in traditional networking (32 - 2)."}
+      - {id: C, text: "32", explanation: "Incorrect. Azure reserves 5 addresses in every subnet."}
+      - {id: D, text: "29", explanation: "Incorrect. Azure reserves five, not three, addresses."}
+    answer: [A]
+    explanation: "/27 = 32 addresses; Azure reserves .0, .1, .2, .3 and .31."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"]
+    source: original
+
+  - id: az-802-4.2.b-q0007
+    difficulty: medium
+    type: single
+    question: "You plan a site-to-site VPN between the on-premises network 10.20.0.0/16 and an Azure VNet 10.20.128.0/17. What will happen?"
+    choices:
+      - {id: A, text: "Only the first 128 addresses are reachable", explanation: "Incorrect. Overlaps do not limit reachability in this way."}
+      - {id: B, text: "The design fails because the address spaces overlap", explanation: "Correct. Azure cannot route between overlapping prefixes."}
+      - {id: C, text: "Azure translates the overlapping addresses automatically", explanation: "Incorrect. VPN gateways do not perform automatic NAT for overlaps."}
+      - {id: D, text: "Traffic is load-balanced between both networks", explanation: "Incorrect. Overlapping routes are not load-balanced."}
+    answer: [B]
+    explanation: "Plan non-overlapping RFC 1918 ranges for VNets, peering and on-premises networks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"]
+    source: original
+
+  - id: az-802-4.2.b-q0008
+    difficulty: medium
+    type: single
+    question: "A VM cannot reach an on-premises server. Which Network Watcher tool shows whether an NSG rule allows or denies a specific 5-tuple flow?"
+    choices:
+      - {id: A, text: "Next hop", explanation: "Incorrect. Next hop shows the routing decision, not NSG results."}
+      - {id: B, text: "Packet capture", explanation: "Incorrect. Packet capture records traffic, but it does not evaluate rules."}
+      - {id: C, text: "Topology", explanation: "Incorrect. Topology shows resources and relations."}
+      - {id: D, text: "IP flow verify", explanation: "Correct. It tests a source/destination IP, port and protocol against effective NSG rules."}
+    answer: [D]
+    explanation: "Use Next hop and effective routes for routing problems, IP flow verify for NSG problems."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview", "https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview"]
+    source: original
+
+  - id: az-802-4.2.b-q0009
+    difficulty: medium
+    type: single
+    question: "Traffic from an Azure VM to on-premises 10.20.5.10 is sent to the internet instead of the VPN gateway. Which tool helps confirm the routing decision?"
+    choices:
+      - {id: A, text: "Connection Monitor alerts", explanation: "Incorrect. Connection Monitor tracks reachability over time."}
+      - {id: B, text: "IP flow verify", explanation: "Incorrect. This evaluates NSG rules, not routes."}
+      - {id: C, text: "Network Watcher Next hop", explanation: "Correct. It shows the next hop type and the route that was selected."}
+      - {id: D, text: "Azure Advisor recommendations", explanation: "Incorrect. Advisor gives general recommendations."}
+    answer: [C]
+    explanation: "Also check the NIC's effective routes for missing BGP or local network gateway prefixes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview", "https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview"]
+    source: original
+
+  - id: az-802-4.2.b-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit from DHCP01. Clients on 10.30.0.0/24 report APIPA addresses. What is the cause?
+      ```
+      PS C:\> Get-DhcpServerv4ScopeStatistics -ScopeId 10.30.0.0
+      ScopeId     Free  InUse  PercentageInUse  Reserved  Pending
+      -------     ----  -----  ---------------  --------  -------
+      10.30.0.0   0     200    100              10        0
+      ```
+    choices:
+      - {id: A, text: "The scope is exhausted (no free addresses)", explanation: "Correct. Free = 0 and 100% in use."}
+      - {id: B, text: "The scope is deactivated", explanation: "Incorrect. A deactivated scope would not keep leasing at 100%."}
+      - {id: C, text: "The relay agent is misconfigured", explanation: "Incorrect. InUse leases show requests from this subnet arrive."}
+      - {id: D, text: "The DHCP server is not authorized in AD DS", explanation: "Incorrect. An unauthorized server would lease nothing and show no InUse leases."}
+    answer: [A]
+    explanation: "Shorten the lease, reclaim stale leases, or extend the range; check for rogue clients consuming addresses."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.b-q0011
+    difficulty: medium
+    type: single
+    question: "Where does a Windows DHCP server write its daily audit log by default?"
+    choices:
+      - {id: A, text: "In the Security event log only", explanation: "Incorrect. DHCP audit logging is a text log."}
+      - {id: B, text: "%SystemRoot%\\System32\\dhcp\\DhcpSrvLog-<Day>.log", explanation: "Correct. The audit log rotates by weekday."}
+      - {id: C, text: "%SystemRoot%\\Logs\\DHCP\\audit.evtx", explanation: "Incorrect. This is not the default path."}
+      - {id: D, text: "C:\\inetpub\\logs\\dhcp.log", explanation: "Incorrect. IIS logs are not related to DHCP."}
+    answer: [B]
+    explanation: "Audit logs show lease grants, renewals, NACKs and conflicts; the Microsoft-Windows-DHCP Server event logs show service problems."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top"]
+    source: original
+
+  - id: az-802-4.2.b-q0012
+    difficulty: medium
+    type: multiple
+    question: "A new Azure VM has no network connectivity after an administrator set a static IP inside Windows. Which two actions restore a supported configuration? (Choose two.)"
+    choices:
+      - {id: A, text: "Set the guest adapter back to DHCP", explanation: "Correct. Azure delivers the NIC IP through DHCP."}
+      - {id: B, text: "Add a public IP to the VM", explanation: "Incorrect. Public IPs do not fix guest configuration."}
+      - {id: C, text: "Change the subnet mask in the guest to /32", explanation: "Incorrect. The guest must use the subnet prefix from DHCP."}
+      - {id: D, text: "Set the static address on the VM's NIC in Azure", explanation: "Correct. The NIC IP configuration is the supported place."}
+      - {id: E, text: "Disable the Azure guest agent", explanation: "Incorrect. The guest agent is not the cause."}
+    answer: [A, D]
+    explanation: "If the VM is unreachable, use Reset network interface from the portal or the Run Command feature."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"]
+    source: original
+
+  - id: az-802-4.2.b-q0013
+    difficulty: medium
+    type: single
+    question: "In the output of Get-NetIPAddress, which property value shows that an IPv4 address was obtained from DHCP?"
+    choices:
+      - {id: A, text: "AddressState : Preferred", explanation: "Incorrect. Preferred only means the address is valid and usable."}
+      - {id: B, text: "SkipAsSource : False", explanation: "Incorrect. This controls source address selection."}
+      - {id: C, text: "Type : Unicast", explanation: "Incorrect. This only shows the address type."}
+      - {id: D, text: "PrefixOrigin : Dhcp", explanation: "Correct. PrefixOrigin shows where the prefix came from."}
+    answer: [D]
+    explanation: "PrefixOrigin/SuffixOrigin values of Dhcp, Manual or WellKnown help separate DHCP, static and APIPA/link-local addresses."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top"]
+    source: original
+
+  - id: az-802-4.2.b-q0014
+    difficulty: hard
+    type: single
+    question: "Clients behind a router receive leases from the 10.10.0.0/24 scope instead of the 10.30.0.0/24 scope intended for their VLAN. What is the most likely cause?"
+    choices:
+      - {id: A, text: "DNS dynamic updates are disabled", explanation: "Incorrect. DNS updates do not affect scope selection."}
+      - {id: B, text: "Name Protection is enabled on the scope", explanation: "Incorrect. Name Protection affects DNS registration."}
+      - {id: C, text: "The 10.30.0.0/24 scope lease time is too long", explanation: "Incorrect. Lease time does not affect scope selection."}
+      - {id: D, text: "The relay agent sets giaddr to the wrong interface", explanation: "Correct. The server selects the scope that matches giaddr."}
+    answer: [D]
+    explanation: "Verify the relay configuration on the VLAN 30 interface and capture DHCP traffic if needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top"]
+    source: original
+
+  - id: az-802-4.2.b-q0015
+    difficulty: hard
+    type: single
+    question: "An Azure VM uses dynamic private IP allocation. When can its private IP address change?"
+    choices:
+      - {id: A, text: "When the guest OS is restarted", explanation: "Incorrect. A guest restart keeps the address."}
+      - {id: B, text: "Every 8 days when the lease expires", explanation: "Incorrect. Azure does not rotate addresses on lease renewal."}
+      - {id: C, text: "When the VM is stopped (deallocated) and started", explanation: "Correct. Dynamic addresses can change after deallocation."}
+      - {id: D, text: "When an NSG rule is added", explanation: "Incorrect. NSG changes do not change IPs."}
+    answer: [C]
+    explanation: "Use Static allocation for DCs, DNS servers and other infrastructure VMs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"]
+    source: original
+
+  - id: az-802-4.2.b-q0016
+    difficulty: hard
+    type: single
+    question: "Two Azure VNets, 10.1.0.0/16 and 10.2.0.0/16, are peered. You add 10.1.0.0/24 as an extra address space to a third VNet that you want to peer with both. What happens?"
+    choices:
+      - {id: A, text: "Peering succeeds but only to the 10.2.0.0/16 VNet with NAT", explanation: "Incorrect. There is no automatic NAT in peering."}
+      - {id: B, text: "Peering to the 10.1.0.0/16 VNet fails due to overlap", explanation: "Correct. Peered VNets cannot have overlapping address spaces."}
+      - {id: C, text: "Peering succeeds and Azure prefers the more specific route", explanation: "Incorrect. Overlap blocks the peering itself."}
+      - {id: D, text: "Azure automatically renumbers the third VNet", explanation: "Incorrect. Azure never renumbers."}
+    answer: [B]
+    explanation: "Address planning is part of hybrid IP troubleshooting: ranges must be unique across VNets and on-premises."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"]
+    source: original
+
+  - id: az-802-4.2.b-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exhibit. Clients on VLAN 10 (same subnet as DHCP01) get leases normally. What should you check first?
+      ```
+      C:\> ipconfig /all            (client on VLAN 30)
+         DHCP Enabled. . . . . . . . . . . : Yes
+         Autoconfiguration IPv4 Address. . : 169.254.88.4(Preferred)
+
+      PS C:\> Get-DhcpServerv4ScopeStatistics -ScopeId 10.30.0.0     (on DHCP01)
+      ScopeId     Free  InUse  PercentageInUse
+      10.30.0.0   200   0      0
+      ```
+    choices:
+      - {id: A, text: "The DHCP relay (IP helper) on the VLAN 30 router interface", explanation: "Correct. No request from VLAN 30 ever reaches the server, so check broadcast forwarding."}
+      - {id: B, text: "The DHCP server is not authorized in AD DS", explanation: "Incorrect. VLAN 10 clients get leases, so the server is authorized."}
+      - {id: C, text: "The lease duration of the 10.30.0.0 scope is too long", explanation: "Incorrect. Lease time does not stop new clients from getting leases."}
+      - {id: D, text: "The scope is exhausted and needs a larger range", explanation: "Incorrect. Free = 200, so the scope has addresses."}
+    answer: [A]
+    explanation: "A healthy scope with zero leases while local clients work points to the relay path (relay config, ACLs, UDP 67 between router and server)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top", "https://learn.microsoft.com/en-us/powershell/module/dhcpserver/"]
+    source: original
+
+  - id: az-802-4.2.b-q0018
+    difficulty: medium
+    type: single
+    question: "Which Azure feature lets you assign several private IP addresses to one VM network interface?"
+    choices:
+      - {id: A, text: "A second default gateway in the guest", explanation: "Incorrect. Azure provides one gateway per subnet."}
+      - {id: B, text: "Multiple Private DNS zones", explanation: "Incorrect. DNS zones do not assign addresses."}
+      - {id: C, text: "Secondary IP configurations on the NIC", explanation: "Correct. Each IP configuration holds one private (and optional public) IP."}
+      - {id: D, text: "Additional subnets inside the guest OS", explanation: "Incorrect. Subnets are defined in the VNet, not in the guest."}
+    answer: [C]
+    explanation: "Add secondary IP configurations on the NIC in Azure first, then follow the Azure guidance for the guest OS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/virtual-network-network-interface-addresses", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"]
+    source: original
+
+  - id: az-802-4.2.b-q0019
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell commands to check, on client PC1, its IPv4 configuration and then release and renew its DHCP lease on adapter Ethernet."
+    model_answer: |-
+      Get-NetIPConfiguration -InterfaceAlias "Ethernet" -Detailed
+      ipconfig /release "Ethernet"
+      ipconfig /renew "Ethernet"
+      Get-NetIPAddress -InterfaceAlias "Ethernet" -AddressFamily IPv4 | Format-Table IPAddress,PrefixOrigin
+    explanation: "PrefixOrigin Dhcp confirms a lease; WellKnown with 169.254.x.x indicates APIPA."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top"]
+    source: original
+
+  - id: az-802-4.2.b-q0020
+    difficulty: easy
+    type: single
+    question: "Which address range cannot be added to the address space of an Azure virtual network?"
+    choices:
+      - {id: A, text: "10.0.0.0/8", explanation: "Incorrect. This RFC 1918 range is allowed."}
+      - {id: B, text: "169.254.0.0/16", explanation: "Correct. Link-local addresses cannot be added to a VNet."}
+      - {id: C, text: "192.168.0.0/16", explanation: "Incorrect. This RFC 1918 range is allowed."}
+      - {id: D, text: "172.16.0.0/12", explanation: "Incorrect. This RFC 1918 range is allowed."}
+    answer: [B]
+    explanation: "Also blocked: 224.0.0.0/4, 255.255.255.255/32, 127.0.0.0/8 and 168.63.129.16/32."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"]
+    source: original
+
+  - id: az-802-4.2.b-q0021
+    difficulty: medium
+    type: single
+    question: "Which Network Watcher tool tests TCP reachability from an Azure VM to an on-premises server and reports where the path fails?"
+    choices:
+      - {id: A, text: "Connection troubleshoot", explanation: "Correct. It checks reachability and reports issues such as NSG or routing blocks."}
+      - {id: B, text: "Traffic analytics", explanation: "Incorrect. This summarizes flow logs."}
+      - {id: C, text: "Effective security rules", explanation: "Incorrect. This lists rules but does not test a connection."}
+      - {id: D, text: "NSG flow logs", explanation: "Incorrect. Flow logs record traffic after the fact."}
+    answer: [A]
+    explanation: "Connection troubleshoot complements Test-NetConnection inside the guest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview", "https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview"]
+    source: original
+
+  - id: az-802-4.2.b-q0022
+    difficulty: hard
+    type: single
+    question: "A P2S VPN client pool is 10.10.0.0/24 and the Azure VNet is 10.10.0.0/16. Clients connect but cannot reach VMs. What is the problem?"
+    choices:
+      - {id: A, text: "VPN clients must use 168.63.129.16 as gateway", explanation: "Incorrect. This is not a gateway address."}
+      - {id: B, text: "P2S supports only IPv6 client pools", explanation: "Incorrect. IPv4 pools are supported."}
+      - {id: C, text: "The VNet needs a NAT gateway for VPN clients", explanation: "Incorrect. NAT gateway is for outbound internet traffic."}
+      - {id: D, text: "The client pool overlaps the VNet address space", explanation: "Correct. The P2S pool must not overlap the VNet or on-premises ranges."}
+    answer: [D]
+    explanation: "Choose a client address pool that does not overlap any routed range."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/private-ip-addresses"]
+    source: original

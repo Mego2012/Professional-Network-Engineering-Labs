@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `enarsi-lab-02-01-eigrp-named-mode` |
 | Track / Module | CCNP ENARSI — [02 Advanced EIGRP](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Advanced |
 | Estimated time | 120 minutes |
 | Platforms | GNS3, EVE-NG, CML (IOSv 15.9(3)M) |
+| Requirements | IOSv 15.9(3)M (CML reference image; CML-Free uses IOL-XE). 4 nodes — fits CML-Free |
 | Exam mapping | ENARSI 300-410 v1.1 — 1.9.b, 1.9.c, 1.9.d, 1.9.e, 1.3 |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -266,3 +268,10 @@ installs two unequal paths to the branch (share 3:2) with `variance 2` and filte
 - A `distribute-list in` affects only the local router's topology/RIB; downstream routers are unaffected.
 
 > **ملاحظة:** الأمر `variance` لا يستخدم إلا المسارات التي تحقق شرط الجدوى (RD أصغر من FD)، مهما كانت قيمته كبيرة.
+
+## 14. Cleanup and Reset
+
+1. `undebug all` on every router.
+2. Remove the routing policy: `no router eigrp ENT` and `no key chain EIGRP-KEYS` on R1–R4; on R1 also `no ip prefix-list BLOCK-LAB` and `interface GigabitEthernet0/1` → `no delay`.
+3. To repeat the fault hunt: `write erase`, `reload` without saving and paste the `configs/initial` files.
+4. GNS3: stop the nodes (R1–R4) and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode --replace`. CML: Stop → Wipe → Delete the lab.

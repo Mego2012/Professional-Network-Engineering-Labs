@@ -1,0 +1,560 @@
+certification: az-802
+topic: 6.1.e
+questions:
+- id: az-802-6.1.e-q0001
+  difficulty: easy
+  type: single
+  question: Under which Group Policy node are most operating system security settings such as user rights and security options found?
+  choices:
+  - id: A
+    text: Computer Configuration > Policies > Windows Settings > Security Settings
+    explanation: Correct. this node holds account, local, event log, services and other security policies.
+  - id: B
+    text: Computer Configuration > Preferences > Control Panel Settings
+    explanation: Incorrect. preferences are not enforced security policy.
+  - id: C
+    text: User Configuration > Policies > Windows Settings > Scripts (Logon/Logoff)
+    explanation: Incorrect. this node holds logon and logoff scripts.
+  - id: D
+    text: User Configuration > Policies > Administrative Templates > System
+    explanation: Incorrect. user-side templates hold user experience settings.
+  answer:
+  - A
+  explanation: Administrative Templates add more security-related settings such as Device Guard, LAPS and Defender.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0002
+  difficulty: easy
+  type: single
+  question: Which free Microsoft download provides the security baseline GPO backups, Policy Analyzer and LGPO.exe?
+  choices:
+  - id: A
+    text: Remote Server Administration Tools (RSAT)
+    explanation: Incorrect. RSAT provides management consoles, not baselines.
+  - id: B
+    text: Windows Assessment and Deployment Kit (ADK)
+    explanation: Incorrect. the ADK provides deployment tools.
+  - id: C
+    text: Security Compliance Toolkit (SCT)
+    explanation: Correct. SCT contains the baselines and the supporting tools.
+  - id: D
+    text: Microsoft Baseline Security Analyzer (MBSA)
+    explanation: Incorrect. MBSA was retired and did not provide GPO backups.
+  answer:
+  - C
+  explanation: Import the baseline backups into new GPOs with Import-GPO or the GPMC Import Settings wizard.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0003
+  difficulty: easy
+  type: single
+  question: Which tool from the SCT applies a policy to a standalone workgroup server that is not managed by domain Group Policy?
+  choices:
+  - id: A
+    text: dcgpofix.exe
+    explanation: Incorrect. it recreates the default domain GPOs.
+  - id: B
+    text: Policy Analyzer
+    explanation: Incorrect. it compares policies but does not apply them.
+  - id: C
+    text: gpupdate /force
+    explanation: Incorrect. it refreshes policies but cannot import a baseline.
+  - id: D
+    text: LGPO.exe
+    explanation: Correct. LGPO imports settings into the local Group Policy object.
+  answer:
+  - D
+  explanation: Policy Analyzer compares baselines with each other and with the effective local settings.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0004
+  difficulty: easy
+  type: single
+  question: In which order is Group Policy processed, where later settings win when they conflict?
+  choices:
+  - id: A
+    text: OUs from child to parent, then domain, site and local
+    explanation: Incorrect. this order is reversed.
+  - id: B
+    text: Local, site, domain, then OUs from parent to child
+    explanation: Correct. LSDOU; the closest OU wins unless a higher link is enforced.
+  - id: C
+    text: Domain, site, local, then OUs from child to parent
+    explanation: Incorrect. this order is reversed.
+  - id: D
+    text: Site, local, OU, then domain
+    explanation: Incorrect. this is not the processing order.
+  answer:
+  - B
+  explanation: An Enforced link at a higher level overrides conflicting settings from lower levels.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0005
+  difficulty: easy
+  type: single
+  question: How often are security settings reapplied by Group Policy even when the GPO has not changed?
+  choices:
+  - id: A
+    text: Every 5 minutes on all servers
+    explanation: Incorrect. 5 minutes is the domain controller refresh interval.
+  - id: B
+    text: Every 90 minutes only when the GPO version changes
+    explanation: Incorrect. that interval applies to changed policies.
+  - id: C
+    text: Every 16 hours
+    explanation: Correct. the security extension reapplies its settings every 16 hours by default.
+  - id: D
+    text: Only at restart
+    explanation: Incorrect. security settings are also reapplied in the background.
+  answer:
+  - C
+  explanation: Member servers refresh every 90 minutes with up to 30 minutes random offset; DCs every 5 minutes.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0006
+  difficulty: easy
+  type: multiple
+  question: Which Security Settings nodes would you use to control who can sign in to a server and how SMB signing behaves? (Choose two.)
+  choices:
+  - id: A
+    text: Local Policies > Security Options
+    explanation: Correct. it holds SMB signing, LAN Manager level and similar options.
+  - id: B
+    text: Account Policies > Kerberos Policy
+    explanation: Incorrect. it controls ticket lifetimes.
+  - id: C
+    text: Local Policies > User Rights Assignment
+    explanation: Correct. it controls rights such as Allow log on locally and Deny log on through Remote Desktop Services.
+  - id: D
+    text: Registry
+    explanation: Incorrect. it controls permissions on registry keys.
+  - id: E
+    text: Event Log
+    explanation: Incorrect. it controls log sizes and retention.
+  answer:
+  - A
+  - C
+  explanation: In Windows Server 2025, some SMB settings are also under Administrative Templates > Network > Lanman Server and Lanman Workstation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0007
+  difficulty: medium
+  type: single
+  question: Which GPO should hold the domain password and account lockout policy for domain accounts?
+  choices:
+  - id: A
+    text: A GPO linked to the Domain Controllers OU
+    explanation: Incorrect. account policies linked to OUs do not affect domain accounts.
+  - id: B
+    text: A GPO linked at the domain root
+    explanation: Correct. domain account policy comes only from domain-level GPOs.
+  - id: C
+    text: A GPO linked to the OU that contains the users
+    explanation: Incorrect. OU-linked account policies affect only local accounts of computers.
+  - id: D
+    text: The Default Domain Controllers Policy
+    explanation: Incorrect. it is for DC user rights and audit settings.
+  answer:
+  - B
+  explanation: Fine-grained password policies (PSOs) are used for exceptions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0008
+  difficulty: medium
+  type: single
+  question: What is the recommended practice for the two default GPOs?
+  choices:
+  - id: A
+    text: Keep them for their narrow purpose and put other settings in separate GPOs
+    explanation: Correct. this keeps the defaults clean and recoverable.
+  - id: B
+    text: Put all baseline settings in Default Domain Policy so they reach every computer
+    explanation: Incorrect. this mixes purposes and complicates recovery.
+  - id: C
+    text: Link Default Domain Controllers Policy to every server OU
+    explanation: Incorrect. it is designed for domain controllers.
+  - id: D
+    text: Delete both default GPOs and replace them with the role-based SCT baseline GPOs
+    explanation: Incorrect. the defaults should be kept.
+  answer:
+  - A
+  explanation: dcgpofix can recreate the defaults, which loses any extra settings added to them.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0009
+  difficulty: medium
+  type: powershell
+  question: Which command imports a baseline backup from the SCT into a new GPO named SEC-Baseline-MemberServer?
+  choices:
+  - id: A
+    text: New-GPO -Name SEC-Baseline-MemberServer -StarterGpoName 'MSFT Windows Server 2022 - Member Server' -Domain corp.example.com -Comment 'Imported from SCT'
+    explanation: Incorrect. Starter GPOs contain only Administrative Template settings and are not SCT backups.
+  - id: B
+    text: Copy-GPO -SourceName 'MSFT Windows Server 2022 - Member Server' -TargetName SEC-Baseline-MemberServer
+    explanation: Incorrect. Copy-GPO copies existing GPOs in the domain, not backups.
+  - id: C
+    text: Restore-GPO -Name SEC-Baseline-MemberServer -Path C:\SCT\GPOs -CreateIfNeeded
+    explanation: Incorrect. Restore-GPO restores a GPO from its own backup and has no -CreateIfNeeded.
+  - id: D
+    text: Import-GPO -BackupGpoName 'MSFT Windows Server 2022 - Member Server' -TargetName SEC-Baseline-MemberServer -Path C:\SCT\GPOs -CreateIfNeeded
+    explanation: Correct. Import-GPO restores settings from a backup into a target GPO.
+  answer:
+  - D
+  explanation: Then link the GPO to a pilot OU with New-GPLink before production.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0010
+  difficulty: medium
+  type: single
+  question: Which tool lets you compare the Microsoft baseline with your current GPOs and with the effective local policy on a server?
+  choices:
+  - id: A
+    text: gpresult /r
+    explanation: Incorrect. it shows applied GPOs but not baseline differences.
+  - id: B
+    text: LGPO.exe
+    explanation: Incorrect. it applies or exports local policy.
+  - id: C
+    text: Policy Analyzer
+    explanation: Correct. it highlights differences and conflicts between policy sets.
+  - id: D
+    text: auditpol /get
+    explanation: Incorrect. it shows the audit policy only.
+  answer:
+  - C
+  explanation: Policy Analyzer is part of the Security Compliance Toolkit.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0011
+  difficulty: medium
+  type: single
+  question: Which Security Settings node enforces the exact membership of the local Administrators group on servers?
+  choices:
+  - id: A
+    text: System Services
+    explanation: Incorrect. it controls service startup and permissions.
+  - id: B
+    text: Restricted Groups
+    explanation: Correct. it can define the members of a local group and replaces membership at each refresh.
+  - id: C
+    text: User Rights Assignment
+    explanation: Incorrect. user rights control privileges, not group membership.
+  - id: D
+    text: Security Options
+    explanation: Incorrect. security options do not manage group membership.
+  answer:
+  - B
+  explanation: Group Policy Preferences Local Users and Groups can add or remove members without replacing the whole list.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0012
+  difficulty: medium
+  type: scenario
+  question: Tier 0 credentials must never be exposed on Tier 1 member servers. Which User Rights Assignment settings should you configure in the Tier 1 server GPO for Domain Admins and Enterprise Admins?
+  choices:
+  - id: A
+    text: Deny log on locally and Deny log on through Remote Desktop Services
+    explanation: Correct. these deny rights block interactive and RDP logons.
+  - id: B
+    text: Allow log on locally and Allow log on through Remote Desktop Services
+    explanation: Incorrect. these grant access instead of blocking it.
+  - id: C
+    text: Debug programs and Act as part of the operating system
+    explanation: Incorrect. these grant powerful privileges.
+  - id: D
+    text: Access this computer from the network and Log on as a service
+    explanation: Incorrect. these allow network and service logons.
+  answer:
+  - A
+  explanation: Also consider Deny log on as a batch job and Deny log on as a service for tier separation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0013
+  difficulty: medium
+  type: single
+  question: Which Security Settings node can set the Print Spooler service to Disabled on domain controllers?
+  choices:
+  - id: A
+    text: File System
+    explanation: Incorrect. it controls file and folder permissions.
+  - id: B
+    text: Restricted Groups
+    explanation: Incorrect. it controls group membership.
+  - id: C
+    text: Registry
+    explanation: Incorrect. it controls registry key permissions.
+  - id: D
+    text: System Services
+    explanation: Correct. it configures service startup type and permissions.
+  answer:
+  - D
+  explanation: Disabling the Print Spooler on DCs reduces attack surface.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0014
+  difficulty: medium
+  type: single
+  question: A GPO configures Advanced Audit Policy Configuration subcategories, but the legacy Audit Policy categories also apply. Which Security Option makes the subcategory settings take precedence?
+  choices:
+  - id: A
+    text: 'Network security: Restrict NTLM: Audit NTLM authentication in this domain'
+    explanation: Incorrect. this audits NTLM only.
+  - id: B
+    text: 'Audit: Audit the use of Backup and Restore privilege'
+    explanation: Incorrect. this enables a specific audit.
+  - id: C
+    text: 'Audit: Shut down system immediately if unable to log security audits'
+    explanation: Incorrect. this stops the system when the log is full.
+  - id: D
+    text: 'Audit: Force audit policy subcategory settings to override audit policy category settings'
+    explanation: Correct. this makes advanced audit settings win.
+  answer:
+  - D
+  explanation: Do not mix legacy and advanced audit policies.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0015
+  difficulty: medium
+  type: single
+  question: Which command exports the effective security settings of a server into a security template file for comparison?
+  choices:
+  - id: A
+    text: gpresult /x C:\Temp\current.xml
+    explanation: Incorrect. gpresult reports applied GPOs, not a security template.
+  - id: B
+    text: auditpol /backup /file:C:\Temp\current.csv
+    explanation: Incorrect. this backs up only the audit policy.
+  - id: C
+    text: secedit /export /cfg C:\Temp\current.inf
+    explanation: Correct. secedit exports the current security configuration.
+  - id: D
+    text: LGPO.exe /g C:\Temp
+    explanation: Incorrect. /g imports policies from backups.
+  answer:
+  - C
+  explanation: Security Configuration and Analysis can compare a template with the current settings.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0016
+  difficulty: medium
+  type: multiple
+  question: Which actions help roll out a new security baseline GPO safely? (Choose two.)
+  choices:
+  - id: A
+    text: Link the GPO to a pilot OU first and validate applications
+    explanation: Correct. pilot testing finds breaking settings early.
+  - id: B
+    text: Remove Authenticated Users from all GPO security filtering
+    explanation: Incorrect. this can stop GPOs from being read.
+  - id: C
+    text: Link it to the domain root with Enforced on day one
+    explanation: Incorrect. this affects every computer immediately.
+  - id: D
+    text: Edit the Default Domain Policy to include all settings
+    explanation: Incorrect. this mixes purposes.
+  - id: E
+    text: Use gpresult /h on pilot servers to confirm the resulting settings
+    explanation: Correct. this confirms what actually applied.
+  answer:
+  - A
+  - E
+  explanation: Start NTLM restrictions and application control settings in audit mode.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0017
+  difficulty: hard
+  type: troubleshooting
+  question: After a new GPO sets Deny log on through Remote Desktop Services to Authenticated Users, nobody can connect to the Tier 1 servers through RDP. What went wrong?
+  choices:
+  - id: A
+    text: RDP access requires the Remote Desktop Users group to be emptied and repopulated after the change
+    explanation: Incorrect. emptying the group does not explain the lockout.
+  - id: B
+    text: Deny rights override allow rights, and Authenticated Users includes every administrator
+    explanation: Correct. the deny applies to all accounts.
+  - id: C
+    text: The setting only works when linked to the Domain Controllers OU
+    explanation: Incorrect. the setting works wherever it applies.
+  - id: D
+    text: The GPO refresh interval must elapse twice before the deny clears
+    explanation: Incorrect. the deny is the cause, not timing.
+  answer:
+  - B
+  explanation: Deny broad groups only after testing; deny specific tier 0 groups instead.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0018
+  difficulty: hard
+  type: scenario
+  question: SEC-Baseline is linked to OU=Servers. A child OU OU=Web,OU=Servers has a GPO that sets the same security option to a weaker value. Security insists the baseline value must win. What should you
+    do?
+  choices:
+  - id: A
+    text: Set the SEC-Baseline link on OU=Servers to Enforced
+    explanation: Correct. an enforced link wins over conflicting child OU settings.
+  - id: B
+    text: Raise the GPO version number of SEC-Baseline
+    explanation: Incorrect. the version number does not affect precedence.
+  - id: C
+    text: Link SEC-Baseline to the AD site object of the datacenter instead of the OU
+    explanation: Incorrect. site GPOs are processed before OU GPOs and lose.
+  - id: D
+    text: Enable Block Inheritance on OU=Web
+    explanation: Incorrect. this blocks the baseline instead.
+  answer:
+  - A
+  explanation: Without Enforced, the GPO closest to the object wins.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0019
+  difficulty: hard
+  type: single
+  question: A server is in OU=Servers. A GPO linked to that OU sets Minimum password length to 14. What is the effect?
+  choices:
+  - id: A
+    text: It affects only local accounts on the servers in that OU
+    explanation: Correct. domain accounts take password policy from the domain level.
+  - id: B
+    text: It affects domain accounts of users stored in that OU
+    explanation: Incorrect. OU-level account policy does not apply to domain accounts.
+  - id: C
+    text: It overrides the domain policy for all domain accounts
+    explanation: Incorrect. it does not apply to domain accounts.
+  - id: D
+    text: It fails to apply and logs an error
+    explanation: Incorrect. the setting applies to local accounts.
+  answer:
+  - A
+  explanation: Use fine-grained password policies for domain account exceptions.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0020
+  difficulty: hard
+  type: multiple
+  question: Which statements about the Microsoft security baselines are true? (Choose two.)
+  choices:
+  - id: A
+    text: They are delivered as GPO backups for roles such as Domain Controller and Member Server
+    explanation: Correct. the SCT includes role-specific backups.
+  - id: B
+    text: They automatically update when Windows Update installs a new release
+    explanation: Incorrect. baselines are downloaded and imported manually.
+  - id: C
+    text: They should be layered with separate organization-specific GPOs
+    explanation: Correct. keep baseline and custom settings separate for easier updates.
+  - id: D
+    text: They must be linked to the domain root to work
+    explanation: Incorrect. they are linked to role-specific OUs.
+  - id: E
+    text: They replace the need for any testing because Microsoft validated them
+    explanation: Incorrect. baselines must still be tested.
+  answer:
+  - A
+  - C
+  explanation: CIS benchmarks and DISA STIGs are alternative baselines; OSConfig is an option on Windows Server 2025.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0021
+  difficulty: hard
+  type: config-task
+  question: Write PowerShell commands that create a GPO named SEC-Server-Additions, link it to OU=Pilot,OU=Servers,DC=corp,DC=example,DC=com, and produce an HTML report of resulting policy on pilot server
+    SRV10.
+  model_answer: |-
+    Import-Module GroupPolicy
+    New-GPO -Name 'SEC-Server-Additions' -Comment 'Org additions on top of the Microsoft baseline'
+    New-GPLink -Name 'SEC-Server-Additions' -Target 'OU=Pilot,OU=Servers,DC=corp,DC=example,DC=com' -LinkEnabled Yes
+    # Edit settings in GPMC (Security Settings: User Rights Assignment, Security Options, System Services ...)
+    Invoke-GPUpdate -Computer SRV10.corp.example.com -Force
+    Get-GPResultantSetOfPolicy -Computer SRV10.corp.example.com -ReportType Html -Path C:\Reports\SRV10-rsop.html
+    # Alternative on the server itself: gpresult /h C:\Reports\SRV10.html
+  explanation: Separate GPOs, pilot linking and RSoP reporting are the recommended rollout steps.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original
+- id: az-802-6.1.e-q0022
+  difficulty: medium
+  type: single
+  question: Which tool compares current security settings against a security template using a database file?
+  choices:
+  - id: A
+    text: Group Policy Results wizard
+    explanation: Incorrect. it reports applied GPOs.
+  - id: B
+    text: Local Users and Groups snap-in
+    explanation: Incorrect. it manages local accounts.
+  - id: C
+    text: Resultant Set of Policy planning mode
+    explanation: Incorrect. it models GPO application.
+  - id: D
+    text: Security Configuration and Analysis snap-in
+    explanation: Correct. it analyzes the system against an .inf template.
+  answer:
+  - D
+  explanation: secedit /analyze performs the same comparison from the command line.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/security-policy-settings
+  source: original

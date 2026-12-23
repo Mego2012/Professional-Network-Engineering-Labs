@@ -1,0 +1,562 @@
+certification: az-802
+topic: 6.2.d
+questions:
+- id: az-802-6.2.d-q0001
+  difficulty: easy
+  type: single
+  question: Why are domain controllers placed in tier 0 of the administrative model?
+  choices:
+  - id: A
+    text: They are usually the most expensive servers in the datacenter
+    explanation: Incorrect. cost does not define tiers.
+  - id: B
+    text: They host most user file shares and print queues for the domain
+    explanation: Incorrect. DCs should not host these roles.
+  - id: C
+    text: Control of one DC gives control of the whole forest
+    explanation: Correct. NTDS.dit and the krbtgt key are on every writable DC.
+  - id: D
+    text: They are the only servers that can run Windows Server Core
+    explanation: Incorrect. any server can run Core.
+  answer:
+  - C
+  explanation: Systems that control DCs, such as AD CS, Entra Connect, virtualization hosts and backups, are also tier 0.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0002
+  difficulty: easy
+  type: single
+  question: Which installation option does Microsoft recommend for domain controllers where possible to reduce attack surface?
+  choices:
+  - id: A
+    text: Server with Desktop Experience and Internet Explorer Enhanced Security Configuration turned on
+    explanation: Incorrect. the GUI adds attack surface.
+  - id: B
+    text: Server Core
+    explanation: Correct. it has fewer components, a smaller attack surface and fewer updates.
+  - id: C
+    text: Windows Server Essentials with the Essentials Experience role
+    explanation: Incorrect. Essentials is a small-business edition.
+  - id: D
+    text: Nano Server running on a physical host
+    explanation: Incorrect. Nano Server is only a container image now.
+  answer:
+  - B
+  explanation: Run only AD DS and DNS on DCs and avoid other applications.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0003
+  difficulty: easy
+  type: single
+  question: Which service does Microsoft recommend disabling on domain controllers because it is not needed and has a history of serious vulnerabilities?
+  choices:
+  - id: A
+    text: Kerberos Key Distribution Center
+    explanation: Incorrect. the KDC issues Kerberos tickets.
+  - id: B
+    text: Netlogon
+    explanation: Incorrect. Netlogon is required for DC operation.
+  - id: C
+    text: DFS Replication
+    explanation: Incorrect. DFSR replicates SYSVOL.
+  - id: D
+    text: Print Spooler
+    explanation: Correct. the Spooler service should be disabled on DCs.
+  answer:
+  - D
+  explanation: Disable it through a GPO under System Services for consistency.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0004
+  difficulty: easy
+  type: single
+  question: How many times should the krbtgt account password be reset after a suspected compromise, and why?
+  choices:
+  - id: A
+    text: Twice, with an interval longer than the ticket lifetime plus replication time
+    explanation: Correct. AD keeps the current and previous password.
+  - id: B
+    text: Never; the krbtgt password is changed automatically every 30 days
+    explanation: Incorrect. krbtgt is not rotated automatically.
+  - id: C
+    text: Once, because a single reset invalidates all tickets immediately
+    explanation: Incorrect. the previous key still validates tickets.
+  - id: D
+    text: Three times in a row without waiting to clear the password history
+    explanation: Incorrect. rapid resets break authentication.
+  answer:
+  - A
+  explanation: The default TGT lifetime is 10 hours, so wait at least that plus replication time between resets.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0005
+  difficulty: easy
+  type: multiple
+  question: Which tools can apply a security baseline to domain controllers? (Choose two.)
+  choices:
+  - id: A
+    text: Windows Admin Center extensions for file servers
+    explanation: Incorrect. they do not apply DC baselines.
+  - id: B
+    text: LGPO.exe run on each DC instead of domain GPOs
+    explanation: Incorrect. LGPO is for non-domain servers.
+  - id: C
+    text: OSConfig with the DomainController scenario on Windows Server 2025
+    explanation: Correct. OSConfig has a DC baseline.
+  - id: D
+    text: The OSConfig MemberServer scenario applied to all DCs
+    explanation: Incorrect. the member baseline is not for DCs.
+  - id: E
+    text: The SCT Domain Controller baseline GPO linked to the Domain Controllers OU
+    explanation: Correct. SCT provides a DC-specific baseline.
+  answer:
+  - C
+  - E
+  explanation: Use one source for each setting to avoid conflicts.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0006
+  difficulty: easy
+  type: single
+  question: Which feature protects LSASS memory on a domain controller by running it as a protected process?
+  choices:
+  - id: A
+    text: Credential Guard with UEFI lock on the DC
+    explanation: Incorrect. Microsoft does not recommend Credential Guard on DCs.
+  - id: B
+    text: LSA protection (RunAsPPL)
+    explanation: Correct. it blocks non-protected processes from reading LSASS memory.
+  - id: C
+    text: Exploit protection mandatory ASLR set system-wide
+    explanation: Incorrect. ASLR does not stop memory reads.
+  - id: D
+    text: Windows Defender SmartScreen in File Explorer
+    explanation: Incorrect. SmartScreen checks file reputation.
+  answer:
+  - B
+  explanation: Configure HKLM\SYSTEM\CurrentControlSet\Control\Lsa\RunAsPPL = 1 or use the matching policy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0007
+  difficulty: medium
+  type: single
+  question: Before requiring LDAP signing on DCs, how do you identify clients that use unsigned simple or SASL binds?
+  choices:
+  - id: A
+    text: Enable Kerberos logging and review event 4768 for each client
+    explanation: Incorrect. 4768 records TGT requests.
+  - id: B
+    text: Run repadmin /showrepl on every DC
+    explanation: Incorrect. repadmin shows replication status.
+  - id: C
+    text: Run nltest /dsgetdc and compare client sites
+    explanation: Incorrect. it locates DCs, not unsigned binds.
+  - id: D
+    text: Set the 16 LDAP Interface Events diagnostic value to 2 and review event 2889
+    explanation: Correct. 2889 lists each client making unsigned binds.
+  answer:
+  - D
+  explanation: Event 2887 summarizes the number of unsigned binds every 24 hours.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0008
+  difficulty: medium
+  type: single
+  question: Which policy setting requires LDAP signing on a domain controller?
+  choices:
+  - id: A
+    text: 'Domain controller: LDAP server signing requirements = Require signing'
+    explanation: Correct. this rejects unsigned binds.
+  - id: B
+    text: 'Microsoft network server: Digitally sign communications (always)'
+    explanation: Incorrect. this concerns SMB.
+  - id: C
+    text: 'Network security: LDAP client signing requirements = Negotiate signing'
+    explanation: Incorrect. this is the client side.
+  - id: D
+    text: 'Domain member: Digitally encrypt or sign secure channel data (always)'
+    explanation: Incorrect. this concerns the Netlogon secure channel.
+  answer:
+  - A
+  explanation: Pair it with LDAP channel binding token requirements = Always after auditing.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0009
+  difficulty: medium
+  type: single
+  question: What does LDAP channel binding protect against?
+  choices:
+  - id: A
+    text: Expensive LDAP queries that overload DCs
+    explanation: Incorrect. query policies address load.
+  - id: B
+    text: Replication conflicts between DCs
+    explanation: Incorrect. replication is not affected.
+  - id: C
+    text: Relaying LDAPS authentication to a different TLS session
+    explanation: Correct. channel binding ties authentication to the TLS channel.
+  - id: D
+    text: Brute-force password guessing over LDAP
+    explanation: Incorrect. lockout policies address guessing.
+  answer:
+  - C
+  explanation: Set the channel binding requirement to Always after confirming clients support it.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0010
+  difficulty: medium
+  type: single
+  question: Which LAN Manager authentication level should DCs use to refuse LM and NTLMv1?
+  choices:
+  - id: A
+    text: Send NTLM response only
+    explanation: Incorrect. this still accepts LM and NTLMv1 on the server side.
+  - id: B
+    text: Send LM & NTLM responses
+    explanation: Incorrect. this allows LM.
+  - id: C
+    text: Send NTLMv2 response only. Refuse LM & NTLM
+    explanation: Correct. this is the strictest level.
+  - id: D
+    text: Send LM & NTLM - use NTLMv2 session security if negotiated
+    explanation: Incorrect. this still allows LM.
+  answer:
+  - C
+  explanation: Restrict NTLM gradually with audit settings before blocking.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0011
+  difficulty: medium
+  type: scenario
+  question: A Tier 1 Hyper-V administrator manages a host that runs DC03 as a VM. What is the security problem and the fix?
+  choices:
+  - id: A
+    text: The admin can copy the DC's VHDX, so the host is tier 0; restrict host admins to tier 0 and encrypt the VM
+    explanation: Correct. virtualization hosts of DCs are tier 0.
+  - id: B
+    text: Hyper-V cannot run DCs, so move DC03 to physical hardware
+    explanation: Incorrect. DCs can be virtualized.
+  - id: C
+    text: The VM needs more memory to resist attacks
+    explanation: Incorrect. memory size is unrelated.
+  - id: D
+    text: The VM must use Generation 1 so Secure Boot is off
+    explanation: Incorrect. Generation 2 with Secure Boot is preferred.
+  answer:
+  - A
+  explanation: Use a virtual TPM, disk encryption and shielded VMs where supported.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0012
+  difficulty: medium
+  type: single
+  question: How can Windows LAPS help harden domain controllers?
+  choices:
+  - id: A
+    text: It disables the Print Spooler on DCs
+    explanation: Incorrect. LAPS manages passwords only.
+  - id: B
+    text: It rotates the krbtgt key every 30 days
+    explanation: Incorrect. LAPS does not manage krbtgt.
+  - id: C
+    text: It manages the built-in Administrator password in the SAM of each DC
+    explanation: Incorrect. DCs have no local SAM accounts.
+  - id: D
+    text: It can back up and rotate the DSRM password, encrypted in AD
+    explanation: Correct. DSRM backup is a DC-only LAPS feature.
+  answer:
+  - D
+  explanation: DSRM backup requires DFL 2016 and password encryption.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0013
+  difficulty: medium
+  type: multiple
+  question: Which platform controls protect a DC in a branch office? (Choose two.)
+  choices:
+  - id: A
+    text: Secure Boot with TPM and BitLocker for the DC disks
+    explanation: Correct. they protect the boot chain and data at rest.
+  - id: B
+    text: Storing the DSRM password on a sticky note in the rack
+    explanation: Incorrect. this exposes the password.
+  - id: C
+    text: Enabling SMBv1 for legacy branch printers
+    explanation: Incorrect. SMBv1 weakens security.
+  - id: D
+    text: Running a web browser on the DC for local troubleshooting
+    explanation: Incorrect. browsing from DCs adds risk.
+  - id: E
+    text: Deploying an RODC where physical security is weak
+    explanation: Correct. RODCs cache only allowed passwords.
+  answer:
+  - A
+  - E
+  explanation: Physical theft of a writable DC exposes every account's hash.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0014
+  difficulty: medium
+  type: single
+  question: Which service detects attacks such as DCSync and Golden Ticket by monitoring domain controllers with a sensor?
+  choices:
+  - id: A
+    text: Microsoft Defender for Cloud Apps
+    explanation: Incorrect. it monitors SaaS apps.
+  - id: B
+    text: Microsoft Defender for Identity
+    explanation: Correct. it analyzes DC traffic and events.
+  - id: C
+    text: Azure Monitor VM insights
+    explanation: Incorrect. it monitors performance and dependencies.
+  - id: D
+    text: Windows Server Update Services
+    explanation: Incorrect. it distributes updates.
+  answer:
+  - B
+  explanation: Install the sensor on every DC, AD FS and AD CS server.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0015
+  difficulty: medium
+  type: single
+  question: Which events should you forward from DCs to detect changes to privileged group membership?
+  choices:
+  - id: A
+    text: 4624, 4625 and 4634
+    explanation: Incorrect. these are logon and logoff events.
+  - id: B
+    text: 4768, 4769 and 4771
+    explanation: Incorrect. these are Kerberos events.
+  - id: C
+    text: 1102, 4719 and 4907
+    explanation: Incorrect. these concern log clearing and audit policy changes.
+  - id: D
+    text: 4728, 4732 and 4756
+    explanation: Correct. they record members added to global, local and universal groups.
+  answer:
+  - D
+  explanation: Enable Audit Security Group Management in Advanced Audit Policy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0016
+  difficulty: hard
+  type: troubleshooting
+  question: After setting LDAP server signing requirements = Require signing on all DCs, an old application server fails to connect to AD. What should have been done first, and what is the fix now?
+  choices:
+  - id: A
+    text: Audit with event 2889 first; now configure the app for signed binds or LDAPS
+    explanation: Correct. the app is using unsigned binds.
+  - id: B
+    text: Raise the forest functional level
+    explanation: Incorrect. functional level does not affect bind signing.
+  - id: C
+    text: Disable SMB signing on the DCs to compensate
+    explanation: Incorrect. SMB signing is unrelated.
+  - id: D
+    text: Install the Print Spooler on the app server
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: If the app cannot be fixed quickly, temporarily revert and plan the remediation.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0017
+  difficulty: hard
+  type: scenario
+  question: A security review finds that the Backup Operators group and the backup software service account can back up DC system state. Why does this matter?
+  choices:
+  - id: A
+    text: System state backups do not include AD
+    explanation: Incorrect. they include the AD database.
+  - id: B
+    text: Backups slow down replication
+    explanation: Incorrect. performance is not the issue.
+  - id: C
+    text: Backup rights can read NTDS.dit, so they are tier 0
+    explanation: Correct. anyone who can back up a DC can extract all hashes.
+  - id: D
+    text: Backup Operators cannot sign in to DCs
+    explanation: Incorrect. they can sign in locally by default.
+  answer:
+  - C
+  explanation: Protect backup systems and accounts like DCs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0018
+  difficulty: hard
+  type: single
+  question: Which Windows Server 2025 change helps harden new AD DS deployments by default?
+  choices:
+  - id: A
+    text: NTLM is removed completely from domain controllers
+    explanation: Incorrect. NTLM still exists.
+  - id: B
+    text: LDAP signing is required by default for new deployments
+    explanation: Correct. new deployments enforce signing.
+  - id: C
+    text: Kerberos is replaced by certificate authentication only
+    explanation: Incorrect. Kerberos remains.
+  - id: D
+    text: SYSVOL replication uses FRS again for compatibility
+    explanation: Incorrect. FRS is not used.
+  answer:
+  - B
+  explanation: Windows Server 2025 also supports TLS 1.3 for LDAP.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0019
+  difficulty: hard
+  type: multiple
+  question: Which statements about hardening domain controllers are true? (Choose two.)
+  choices:
+  - id: A
+    text: Microsoft does not recommend Credential Guard on DCs
+    explanation: Correct. use LSA protection instead.
+  - id: B
+    text: Disabling Netlogon reduces attack surface
+    explanation: Incorrect. Netlogon is required.
+  - id: C
+    text: DCs should host file shares to reduce server count
+    explanation: Incorrect. additional roles increase attack surface.
+  - id: D
+    text: DCs should not browse the Internet or receive email
+    explanation: Correct. these activities bring untrusted content to tier 0.
+  - id: E
+    text: DCs should be managed from regular user workstations
+    explanation: Incorrect. only tier 0 PAWs should manage DCs.
+  answer:
+  - A
+  - D
+  explanation: Restrict outbound traffic to what DCs need, such as updates.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0020
+  difficulty: hard
+  type: config-task
+  question: Write PowerShell to disable the Print Spooler on DC01 and DC02, enable LDAP interface diagnostic logging on DC01, enable LSA protection, and list unsigned bind events.
+  model_answer: |-
+    Invoke-Command -ComputerName DC01, DC02 -ScriptBlock {
+      Stop-Service -Name Spooler -Force
+      Set-Service -Name Spooler -StartupType Disabled
+      New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' -Name RunAsPPL -PropertyType DWord -Value 1 -Force
+    }
+    Invoke-Command -ComputerName DC01 -ScriptBlock {
+      New-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\NTDS\Diagnostics' `
+        -Name '16 LDAP Interface Events' -PropertyType DWord -Value 2 -Force
+      Get-WinEvent -FilterHashtable @{LogName='Directory Service'; Id=2889} -MaxEvents 50
+    }
+    # RunAsPPL needs a restart; in production deliver these settings through the DC GPO.
+  explanation: Disable unused services, protect LSASS, and audit unsigned LDAP binds before enforcing signing.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0021
+  difficulty: medium
+  type: single
+  question: Which registry value enables LSA protection on a domain controller?
+  choices:
+  - id: A
+    text: HKLM\SYSTEM\CurrentControlSet\Control\Lsa\LsaCfgFlags = 1
+    explanation: Incorrect. LsaCfgFlags controls Credential Guard.
+  - id: B
+    text: HKLM\SYSTEM\CurrentControlSet\Control\Lsa\DisableRestrictedAdmin = 0
+    explanation: Incorrect. it controls Restricted Admin mode.
+  - id: C
+    text: HKLM\SYSTEM\CurrentControlSet\Control\Lsa\RunAsPPL = 1
+    explanation: Correct. RunAsPPL makes LSASS a protected process light.
+  - id: D
+    text: HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Parameters\LDAPServerIntegrity = 2
+    explanation: Incorrect. it controls LDAP signing.
+  answer:
+  - C
+  explanation: Third-party LSA plug-ins must be signed to load into a protected LSASS.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original
+- id: az-802-6.2.d-q0022
+  difficulty: easy
+  type: single
+  question: Which roles should a hardened domain controller normally run?
+  choices:
+  - id: A
+    text: AD DS, IIS and SQL Server
+    explanation: Incorrect. applications should not run on DCs.
+  - id: B
+    text: AD DS and DNS only
+    explanation: Correct. extra roles add attack surface.
+  - id: C
+    text: AD DS and Remote Desktop Session Host
+    explanation: Incorrect. user sessions on DCs add risk.
+  - id: D
+    text: AD DS, DHCP, file server and print server
+    explanation: Incorrect. extra roles add risk.
+  answer:
+  - B
+  explanation: Keep DCs single-purpose and manage them from tier 0 PAWs.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack
+  - https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection
+  source: original

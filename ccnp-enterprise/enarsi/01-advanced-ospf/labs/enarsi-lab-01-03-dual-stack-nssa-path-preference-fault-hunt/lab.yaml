@@ -1,0 +1,46 @@
+id: enarsi-lab-01-03-dual-stack-nssa-path-preference-fault-hunt
+title: Dual-Stack OSPFv3 Fault Hunt - Totally NSSA with Two ABRs, Path Preference, Summaries and BFD
+track: ccnp-enarsi
+module: 01-advanced-ospf
+level: advanced
+difficulty: expert
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.10.a OSPF address families (IPv4, IPv6)"
+  - "ENARSI 300-410 v1.1: 1.10.b OSPF neighbor relationship and authentication"
+  - "ENARSI 300-410 v1.1: 1.10.c Network types, area types and router types"
+  - "ENARSI 300-410 v1.1: 1.10.d Path preference"
+  - "ENARSI 300-410 v1.1: 1.5 Troubleshoot manual summarization"
+  - "ENARSI 300-410 v1.1: 1.8 Bidirectional Forwarding Detection"
+  - "ENARSI 300-410 v1.1: 1.1 Troubleshoot administrative distance"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V IOS XE 17.9 or later (CML reference platform; GNS3/EVE-NG need a legally obtained image), about 4 GB RAM per node - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+  - "Link suspend (GNS3) or link conditioning with 100% loss (CML) for the BFD failover test"
+summary: >-
+  A dual-stack OSPFv3 branch (area 10, totally NSSA) hangs off two ABRs and hosts the primary partner
+  network; HQ keeps a floating backup. The start state hides seven faults that are visible only per
+  address family or only in the forwarding path: an authentication trailer, an area-type mismatch in
+  one AF, a floating static without its distance, an ABR summary with the wrong mask, a missing
+  no-summary, a missing IPv6 default origination and a one-sided BFD configuration.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "HQ backbone router, ASBR (default route, floating backup partner route)"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "Primary ABR area 0/10"}
+  - {name: R3, type: router, image: "Cat8000v 17.9+", config: configs/final/R3.cfg, role: "Backup ABR area 0/10, NSSA translator (highest RID)"}
+  - {name: R4, type: router, image: "Cat8000v 17.9+", config: configs/final/R4.cfg, role: "NSSA internal router and ASBR (primary partner network)"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "R2:GigabitEthernet1", subnet: "10.255.12.0/30", note: "area 0 P2P; 2001:db8:ffff:12::/64"}
+  - {a: "R1:GigabitEthernet2", b: "R3:GigabitEthernet1", subnet: "10.255.13.0/30", note: "area 0 P2P; 2001:db8:ffff:13::/64"}
+  - {a: "R2:GigabitEthernet2", b: "R4:GigabitEthernet1", subnet: "10.255.24.0/30", note: "area 10 primary, BFD; 2001:db8:ffff:24::/64"}
+  - {a: "R3:GigabitEthernet2", b: "R4:GigabitEthernet2", subnet: "10.255.34.0/30", note: "area 10 backup, cost 300, BFD; 2001:db8:ffff:34::/64"}
+objectives:
+  - "enarsi-300-410-v1.1:1.10.a"
+  - "enarsi-300-410-v1.1:1.10.b"
+  - "enarsi-300-410-v1.1:1.10.c"
+  - "enarsi-300-410-v1.1:1.10.d"
+  - "enarsi-300-410-v1.1:1.5"
+  - "enarsi-300-410-v1.1:1.8"
+  - "enarsi-300-410-v1.1:1.1"

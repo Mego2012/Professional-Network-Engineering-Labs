@@ -1,0 +1,563 @@
+certification: az-802
+topic: 6.1.f
+questions:
+- id: az-802-6.1.f-q0001
+  difficulty: easy
+  type: single
+  question: Which Windows Server versions support managing the security baseline with OSConfig?
+  choices:
+  - id: A
+    text: Any version connected to Azure Arc
+    explanation: Incorrect. Arc connectivity does not add OSConfig support to older versions.
+  - id: B
+    text: Windows Server 2019 and later
+    explanation: Incorrect. earlier versions use GPO and SCT baselines instead.
+  - id: C
+    text: Windows Server 2016 and later
+    explanation: Incorrect. OSConfig is not supported on 2016.
+  - id: D
+    text: Windows Server 2025 only
+    explanation: Correct. OSConfig security baselines target Windows Server 2025.
+  answer:
+  - D
+  explanation: For Windows Server 2022 and earlier, use the SCT baselines through Group Policy.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0002
+  difficulty: easy
+  type: single
+  question: How is the OSConfig PowerShell module installed on a Windows Server 2025 server?
+  choices:
+  - id: A
+    text: Install-Module -Name Microsoft.OSConfig from the PowerShell Gallery
+    explanation: Correct. the module is published in PSGallery.
+  - id: B
+    text: It is included in RSAT and is available after Install-WindowsFeature RSAT
+    explanation: Incorrect. it is a separate Gallery module.
+  - id: C
+    text: Install-WindowsFeature -Name OSConfig -IncludeManagementTools
+    explanation: Incorrect. OSConfig is not a server feature.
+  - id: D
+    text: Add-WindowsCapability -Online -Name OSConfig~~~~0.0.1.0
+    explanation: Incorrect. it is not delivered as a capability.
+  answer:
+  - A
+  explanation: On isolated servers, use Save-Module on a connected machine and copy the module.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0003
+  difficulty: easy
+  type: single
+  question: Which cmdlet applies the default OSConfig security baseline for a member server?
+  choices:
+  - id: A
+    text: Get-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WindowsServer/2025/MemberServer -Apply
+    explanation: Incorrect. the Get cmdlet reads the configuration only.
+  - id: B
+    text: Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WindowsServer/2025/MemberServer -Default
+    explanation: Correct. -Default applies all settings of the scenario with default values.
+  - id: C
+    text: New-OSConfigScenario -Name SecurityBaseline/WindowsServer/2025/MemberServer -Role MemberServer -Default
+    explanation: Incorrect. no such cmdlet exists.
+  - id: D
+    text: Invoke-OSConfigBaseline -Role MemberServer -Enforce
+    explanation: Incorrect. no such cmdlet exists.
+  answer:
+  - B
+  explanation: Restart the server after applying the baseline.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0004
+  difficulty: easy
+  type: multiple
+  question: Which role-based security baseline scenarios are available in OSConfig? (Choose three.)
+  choices:
+  - id: A
+    text: MemberServer
+    explanation: Correct. a baseline exists for domain member servers.
+  - id: B
+    text: FileServer
+    explanation: Incorrect. there is no file server-specific baseline scenario.
+  - id: C
+    text: WorkgroupMember
+    explanation: Correct. a baseline exists for workgroup servers.
+  - id: D
+    text: DomainController
+    explanation: Correct. a baseline exists for domain controllers.
+  - id: E
+    text: HyperVHost
+    explanation: Incorrect. there is no Hyper-V host-specific baseline scenario.
+  answer:
+  - A
+  - C
+  - D
+  explanation: Companion scenarios include Secured-core, Defender Antivirus, LAPS and App Control.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0005
+  difficulty: easy
+  type: single
+  question: What does drift control do in OSConfig?
+  choices:
+  - id: A
+    text: It records changes in the Security log but leaves them in place
+    explanation: Incorrect. it actively remediates.
+  - id: B
+    text: It installs Windows updates whenever Microsoft publishes a new baseline version
+    explanation: Incorrect. updates are handled separately.
+  - id: C
+    text: It periodically resets changed settings back to the desired values
+    explanation: Correct. drift control keeps the baseline in place.
+  - id: D
+    text: It blocks administrators from opening the registry editor
+    explanation: Incorrect. it does not block tools.
+  answer:
+  - C
+  explanation: The refresh task runs every four hours by default.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0006
+  difficulty: easy
+  type: single
+  question: Which cmdlet shows the compliance status of each setting in an applied OSConfig scenario?
+  choices:
+  - id: A
+    text: Get-GPResultantSetOfPolicy
+    explanation: Incorrect. it reports Group Policy, not OSConfig compliance.
+  - id: B
+    text: Get-OSConfigDesiredConfiguration
+    explanation: Correct. the output includes a compliance status and reason for each setting.
+  - id: C
+    text: Test-OSConfigCompliance
+    explanation: Incorrect. no such cmdlet exists.
+  - id: D
+    text: Get-ComputerInfo -Property *Baseline*
+    explanation: Incorrect. it shows system information, not compliance.
+  answer:
+  - B
+  explanation: Expand the Compliance property to see Status and Reason.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0007
+  difficulty: medium
+  type: single
+  question: Why can OSConfig be preferable to Group Policy for a workgroup server running Windows Server 2025?
+  choices:
+  - id: A
+    text: It requires a domain controller but processes faster than GPO
+    explanation: Incorrect. OSConfig does not require a domain.
+  - id: B
+    text: It replaces the need to restart the server after changes
+    explanation: Incorrect. applying a baseline requires a restart.
+  - id: C
+    text: It works locally without a domain and reports per-setting compliance
+    explanation: Correct. GPO needs a domain for central management.
+  - id: D
+    text: It works on all Windows Server versions back to 2012 R2 through the same module
+    explanation: Incorrect. it supports only 2025.
+  answer:
+  - C
+  explanation: OSConfig also integrates with Windows Admin Center and Azure Policy for Arc-enabled servers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0008
+  difficulty: medium
+  type: single
+  question: Which change should an administrator expect after applying the MemberServer or WorkgroupMember baseline?
+  choices:
+  - id: A
+    text: The local administrator password must be changed to meet complexity and length requirements
+    explanation: Correct. the baseline enforces a strong password policy.
+  - id: B
+    text: LLMNR is enabled for name resolution resilience
+    explanation: Incorrect. the baseline disables LLMNR.
+  - id: C
+    text: The Windows Firewall is turned off for the domain profile
+    explanation: Incorrect. the firewall stays on with inbound blocked by default.
+  - id: D
+    text: SMBv1 is enabled to keep legacy compatibility
+    explanation: Incorrect. the baseline disables SMBv1.
+  answer:
+  - A
+  explanation: Some RDP features such as file copy may be blocked, and legacy TLS or SMB connections can fail.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0009
+  difficulty: medium
+  type: powershell
+  question: You must change one baseline setting, AuditDetailedFileShare, to value 3 while keeping drift control for the rest. Which command is correct?
+  choices:
+  - id: A
+    text: Set-GPRegistryValue -Name Baseline -ValueName AuditDetailedFileShare -Value 3
+    explanation: Incorrect. this edits a GPO, not OSConfig.
+  - id: B
+    text: Remove-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WindowsServer/2025/MemberServer -Setting AuditDetailedFileShare
+    explanation: Incorrect. removing does not set a new value.
+  - id: C
+    text: auditpol /set /subcategory:"Detailed File Share" /success:enable /failure:enable on the server
+    explanation: Incorrect. a local change would be reverted by drift control.
+  - id: D
+    text: Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WindowsServer/2025/MemberServer -Setting AuditDetailedFileShare -Value 3
+    explanation: Correct. per-setting customization keeps the scenario managed.
+  answer:
+  - D
+  explanation: Verify with Get-OSConfigDesiredConfiguration -Scenario ... -Setting AuditDetailedFileShare.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0010
+  difficulty: medium
+  type: single
+  question: A server is managed by both a GPO and OSConfig for the same setting with different values. What happens?
+  choices:
+  - id: A
+    text: The value flips between the two sources at each refresh
+    explanation: Correct. two managers for one setting fight each other.
+  - id: B
+    text: OSConfig always wins and the GPO value is ignored permanently
+    explanation: Incorrect. GPO reapplies its value at refresh.
+  - id: C
+    text: The GPO always wins and OSConfig stops drift control for all settings
+    explanation: Incorrect. OSConfig continues to remediate.
+  - id: D
+    text: Both values are merged into a combined setting that satisfies the GPO and the scenario
+    explanation: Incorrect. settings are not merged.
+  answer:
+  - A
+  explanation: Choose a single source of truth for each setting.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0011
+  difficulty: medium
+  type: single
+  question: When several authorities manage OSConfig settings on the same server, which one has the highest priority?
+  choices:
+  - id: A
+    text: Any other third-party tool
+    explanation: Incorrect. other tools have the lowest priority.
+  - id: B
+    text: Local PowerShell
+    explanation: Incorrect. local PowerShell is below the cloud authority.
+  - id: C
+    text: Windows Admin Center
+    explanation: Incorrect. WAC is a local authority below Azure Policy.
+  - id: D
+    text: Azure Policy (cloud authority)
+    explanation: Correct. the cloud authority wins, then local authorities such as WAC and PowerShell.
+  answer:
+  - D
+  explanation: Azure Policy and Machine Configuration manage baselines on Arc-enabled servers.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0012
+  difficulty: medium
+  type: single
+  question: Which cmdlet removes an applied OSConfig baseline?
+  choices:
+  - id: A
+    text: Reset-OSConfig -All
+    explanation: Incorrect. no such cmdlet exists.
+  - id: B
+    text: Remove-OSConfigDesiredConfiguration
+    explanation: Correct. it removes the scenario; a restart is required.
+  - id: C
+    text: Clear-OSConfigDesiredConfiguration
+    explanation: Incorrect. no such cmdlet exists.
+  - id: D
+    text: Set-OSConfigDesiredConfiguration -Disable
+    explanation: Incorrect. no -Disable parameter removes the scenario.
+  answer:
+  - B
+  explanation: Removal does not guarantee every setting returns to its previous value.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0013
+  difficulty: medium
+  type: multiple
+  question: Which settings are part of the network-exposure protections in the OSConfig security baseline? (Choose two.)
+  choices:
+  - id: A
+    text: SMB signing set to optional
+    explanation: Incorrect. the baseline requires SMB signing.
+  - id: B
+    text: SMBv1 disabled
+    explanation: Correct. the baseline disables SMBv1.
+  - id: C
+    text: TLS 1.0 allowed for compatibility
+    explanation: Incorrect. the baseline requires TLS 1.2 or later.
+  - id: D
+    text: Windows Firewall enabled on all profiles
+    explanation: Correct. the firewall is turned on with inbound blocked by default.
+  - id: E
+    text: NetBIOS over TCP/IP enabled
+    explanation: Incorrect. the baseline disables NetBIOS.
+  answer:
+  - B
+  - D
+  explanation: Credential protections include Credential Guard, LSASS as PPL and NTLMv2 only.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0014
+  difficulty: medium
+  type: scenario
+  question: After applying the MemberServer baseline, Get-OSConfigDesiredConfiguration shows the following line on a Generation 1 VM. What is the best response?
+  exhibit: |-
+    Name                           Status         Reason
+    ----                           ------         ------
+    CredentialGuardConfiguration   NotCompliant   Hardware requirement not met
+  choices:
+  - id: A
+    text: Remove the whole baseline because one setting failed
+    explanation: Incorrect. the rest of the baseline is still valuable.
+  - id: B
+    text: Enable SMBv1 again so that the Credential Guard dependency is satisfied
+    explanation: Incorrect. SMBv1 is unrelated.
+  - id: C
+    text: Document the exception or rebuild as a Generation 2 VM with Secure Boot and vTPM
+    explanation: Correct. the setting cannot apply on this hardware.
+  - id: D
+    text: Run Set-OSConfigDesiredConfiguration again until it becomes compliant
+    explanation: Incorrect. reapplying does not fix hardware.
+  answer:
+  - C
+  explanation: Read the Reason column first when a setting is NotCompliant.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0015
+  difficulty: medium
+  type: single
+  question: How are OSConfig baselines updated to a new release?
+  choices:
+  - id: A
+    text: Through Windows Update cumulative updates, which replace the scenario automatically
+    explanation: Incorrect. baselines ship with the module.
+  - id: B
+    text: By importing a new GPO backup from SCT
+    explanation: Incorrect. that updates GPO baselines, not OSConfig.
+  - id: C
+    text: Update-Module -Name Microsoft.OSConfig, then reapply the scenario
+    explanation: Correct. baseline versions are in the module.
+  - id: D
+    text: By editing the scenario name to include a version number
+    explanation: Incorrect. scenario names do not contain versions.
+  answer:
+  - C
+  explanation: You may be prompted to remove the earlier version before the new one is applied.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0016
+  difficulty: medium
+  type: single
+  question: How can you monitor OSConfig baseline compliance across many Arc-enabled Windows Server 2025 machines?
+  choices:
+  - id: A
+    text: Performance Monitor data collector sets deployed to every Arc-enabled server
+    explanation: Incorrect. they collect performance counters.
+  - id: B
+    text: Windows Server Update Services reports
+    explanation: Incorrect. WSUS reports update status.
+  - id: C
+    text: gpresult /h on each server
+    explanation: Incorrect. it reports Group Policy only.
+  - id: D
+    text: Azure Policy with Machine Configuration assignments
+    explanation: Correct. Azure Policy reports compliance at scale.
+  answer:
+  - D
+  explanation: If a server's role changes after assignment, remove and reapply the assignment.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0017
+  difficulty: hard
+  type: troubleshooting
+  question: After applying the baseline to FS02, an old Linux NAS share mapped from FS02 stops working. Which baseline changes are the most likely cause?
+  choices:
+  - id: A
+    text: Required SMB signing and a minimum SMB version above what the NAS supports
+    explanation: Correct. the baseline hardens SMB client settings.
+  - id: B
+    text: Credential Guard blocking NTLMv2 to the NAS
+    explanation: Incorrect. Credential Guard does not block NTLMv2.
+  - id: C
+    text: Drift control deleting the mapped drive every four hours
+    explanation: Incorrect. drift control does not remove mappings.
+  - id: D
+    text: The firewall blocking outbound TCP 445 from FS02
+    explanation: Incorrect. the baseline does not block outbound SMB.
+  answer:
+  - A
+  explanation: Update the device or customize the setting with a documented risk acceptance.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0018
+  difficulty: hard
+  type: scenario
+  question: SRV07 was connected to Azure Arc and received the MemberServer baseline through Azure Policy. It was then promoted to a domain controller. What should you do?
+  choices:
+  - id: A
+    text: Nothing, because OSConfig detects the role change and switches baselines
+    explanation: Incorrect. it does not switch automatically.
+  - id: B
+    text: Remove the existing assignment and assign the DomainController baseline
+    explanation: Correct. role changes require a new assignment.
+  - id: C
+    text: Apply the DomainController scenario locally with PowerShell to override Azure Policy
+    explanation: Incorrect. Azure Policy has higher priority.
+  - id: D
+    text: Demote and re-promote the server so the new baseline is picked up
+    explanation: Incorrect. this does not change the assignment.
+  answer:
+  - B
+  explanation: Each role has its own scenario; do not run the member baseline on a DC.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0019
+  difficulty: hard
+  type: single
+  question: An administrator deletes a baseline registry value manually on SRV02. A few hours later the value is back. What explains this?
+  choices:
+  - id: A
+    text: A Windows update restored the registry hive
+    explanation: Incorrect. updates do not restore baseline values.
+  - id: B
+    text: Defender Antivirus quarantined the change as tampering
+    explanation: Incorrect. Defender does not revert baseline settings.
+  - id: C
+    text: Drift control restored the value at its periodic refresh
+    explanation: Correct. this is expected behavior.
+  - id: D
+    text: Volume Shadow Copy rolled back the change
+    explanation: Incorrect. VSS does not roll back registry values automatically.
+  answer:
+  - C
+  explanation: To change a setting, use Set-OSConfigDesiredConfiguration with the new value.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0020
+  difficulty: hard
+  type: multiple
+  question: Which statements about OSConfig are true? (Choose two.)
+  choices:
+  - id: A
+    text: It supports Windows Server 2022 with an extra module
+    explanation: Incorrect. only Windows Server 2025 is supported.
+  - id: B
+    text: It requires a domain controller to store its scenarios
+    explanation: Incorrect. it works locally and in workgroups.
+  - id: C
+    text: It cannot coexist with Windows Admin Center
+    explanation: Incorrect. WAC can manage OSConfig settings.
+  - id: D
+    text: It can apply Microsoft's default App Control policy in audit or enforce mode
+    explanation: Correct. AppControl scenarios exist for WS2025.
+  - id: E
+    text: Applying and removing a baseline requires a restart
+    explanation: Correct. both actions need a restart.
+  answer:
+  - D
+  - E
+  explanation: A Secured-core scenario and a Defender Antivirus scenario are also available.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0021
+  difficulty: hard
+  type: config-task
+  question: On a new Windows Server 2025 domain controller DC03.corp.example.com, install OSConfig, apply the correct baseline, restart and list non-compliant settings.
+  model_answer: |-
+    Install-Module -Name Microsoft.OSConfig -Scope AllUsers -Repository PSGallery -Force
+    Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WindowsServer/2025/DomainController -Default
+    Restart-Computer
+    # after reboot
+    Get-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WindowsServer/2025/DomainController |
+      Where-Object { $_.Compliance.Status -ne 'Compliant' } |
+      Format-Table Name, @{n='Status';e={$_.Compliance.Status}}, @{n='Reason';e={$_.Compliance.Reason}} -AutoSize
+  explanation: Use the DomainController scenario on DCs; the member and workgroup scenarios are for other roles.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original
+- id: az-802-6.1.f-q0022
+  difficulty: medium
+  type: single
+  question: Which tool provides a graphical way to view and apply OSConfig security baselines on Windows Server 2025?
+  choices:
+  - id: A
+    text: Server Manager Roles and Features wizard
+    explanation: Incorrect. it installs roles and features only.
+  - id: B
+    text: Windows Admin Center
+    explanation: Correct. WAC can manage OSConfig security settings.
+  - id: C
+    text: Hyper-V Manager
+    explanation: Incorrect. it manages VMs.
+  - id: D
+    text: Local Security Policy console
+    explanation: Incorrect. it edits local policy, not OSConfig scenarios.
+  answer:
+  - B
+  explanation: Windows Admin Center and PowerShell are local authorities for OSConfig.
+  references:
+  - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-overview
+  - https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  source: original

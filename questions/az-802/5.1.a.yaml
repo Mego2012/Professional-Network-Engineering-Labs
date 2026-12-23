@@ -1,0 +1,317 @@
+certification: az-802
+topic: "5.1.a"
+questions:
+  - id: az-802-5.1.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which TCP port must be open outbound from on-premises clients to mount an Azure file share over SMB?"
+    choices:
+      - {id: A, text: "2049", explanation: "Incorrect. This is NFS."}
+      - {id: B, text: "445", explanation: "Correct. SMB uses TCP 445."}
+      - {id: C, text: "443", explanation: "Incorrect. HTTPS is used by Azure File Sync and REST, not SMB mounts."}
+      - {id: D, text: "3389", explanation: "Incorrect. This is RDP."}
+    answer: [B]
+    explanation: "Many ISPs block 445; alternatives are VPN/ExpressRoute with a private endpoint, SMB over QUIC on a server, or Azure File Sync over 443."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction", "https://learn.microsoft.com/en-us/azure/storage/files/storage-how-to-use-files-windows"]
+    source: original
+
+  - id: az-802-5.1.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which access tiers are available for classic HDD file shares in the pay-as-you-go billing model?"
+    choices:
+      - {id: A, text: "Transaction optimized, hot and cool", explanation: "Correct. All three tiers use the same hardware; they differ in price."}
+      - {id: B, text: "Premium, standard and archive (offline)", explanation: "Incorrect. Archive is a Blob tier; premium is SSD media."}
+      - {id: C, text: "Bronze, silver and gold", explanation: "Incorrect. These are not Azure tiers."}
+      - {id: D, text: "Hot, cool and archive", explanation: "Incorrect. Archive is not an Azure Files tier."}
+    answer: [A]
+    explanation: "Cooler tiers have lower at-rest prices and higher transaction prices; only cool has a data retrieval charge."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/understanding-billing", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"]
+    source: original
+
+  - id: az-802-5.1.a-q0003
+    difficulty: easy
+    type: single
+    question: "What is the maximum size of a single file in an Azure file share?"
+    choices:
+      - {id: A, text: "64 TiB", explanation: "Incorrect. This is not the per-file limit."}
+      - {id: B, text: "100 GiB", explanation: "Incorrect. This is far below the limit."}
+      - {id: C, text: "4 TiB", explanation: "Correct. The per-file limit is 4 TiB for both SSD and HDD shares."}
+      - {id: D, text: "1 TiB", explanation: "Incorrect. Files can be larger than 1 TiB."}
+    answer: [C]
+    explanation: "Check the scale targets page; share limits depend on the media tier and billing model."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-scale-targets"]
+    source: original
+
+  - id: az-802-5.1.a-q0004
+    difficulty: easy
+    type: single
+    question: "Where do Windows users see Azure file share snapshots when the share is mounted over SMB?"
+    choices:
+      - {id: A, text: "In File History settings", explanation: "Incorrect. File History is a client backup feature."}
+      - {id: B, text: "In the Recycle Bin", explanation: "Incorrect. The Recycle Bin is local and does not show share snapshots."}
+      - {id: C, text: "In the Windows Backup console only", explanation: "Incorrect. Snapshots are visible directly in Explorer."}
+      - {id: D, text: "On the Previous Versions tab", explanation: "Correct. Share snapshots are exposed like VSS previous versions."}
+    answer: [D]
+    explanation: "Snapshots are read-only, incremental and capture the whole share at a point in time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-snapshots-files"]
+    source: original
+
+  - id: az-802-5.1.a-q0005
+    difficulty: easy
+    type: single
+    question: "What does soft delete for Azure file shares protect against?"
+    choices:
+      - {id: A, text: "Ransomware encryption of files on clients", explanation: "Incorrect. Soft delete protects deleted shares, not changed files."}
+      - {id: B, text: "Accidental deletion of a whole file share", explanation: "Correct. Deleted shares stay recoverable for the retention period."}
+      - {id: C, text: "Deletion of the storage account", explanation: "Incorrect. Use a resource lock to protect the account."}
+      - {id: D, text: "Accidental overwrite of individual files", explanation: "Incorrect. Use share snapshots or backup for individual files."}
+    answer: [B]
+    explanation: "Soft delete is set per storage account; default retention is 7 days (1–365)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-prevent-file-share-deletion"]
+    source: original
+
+  - id: az-802-5.1.a-q0006
+    difficulty: easy
+    type: single
+    question: "Which storage account kind is used for SSD (premium) classic Azure file shares?"
+    choices:
+      - {id: A, text: "BlobStorage", explanation: "Incorrect. BlobStorage accounts host block blobs only."}
+      - {id: B, text: "StorageV2 with Standard_LRS", explanation: "Incorrect. StorageV2 standard accounts host HDD shares."}
+      - {id: C, text: "FileStorage", explanation: "Correct. FileStorage accounts host SSD file shares."}
+      - {id: D, text: "BlockBlobStorage", explanation: "Incorrect. This is for premium block blobs."}
+    answer: [C]
+    explanation: "HDD (standard) shares live in general-purpose v2 (StorageV2) accounts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"]
+    source: original
+
+  - id: az-802-5.1.a-q0007
+    difficulty: medium
+    type: single
+    question: "Which redundancy option is NOT available for Azure Files because it would give read access to the secondary region?"
+    choices:
+      - {id: A, text: "RA-GRS", explanation: "Correct. Azure Files does not support read access to the secondary region."}
+      - {id: B, text: "LRS", explanation: "Incorrect. LRS is supported."}
+      - {id: C, text: "ZRS", explanation: "Incorrect. ZRS is supported."}
+      - {id: D, text: "GZRS", explanation: "Incorrect. GZRS (without read access) is supported for HDD shares."}
+    answer: [A]
+    explanation: "Supported: LRS, ZRS, GRS and GZRS depending on media tier; failover makes the secondary writable."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"]
+    source: original
+
+  - id: az-802-5.1.a-q0008
+    difficulty: medium
+    type: config-task
+    question: "Create an HDD classic file share named projects with a 1 TiB quota in the hot tier, in the existing StorageV2 account sa1corp in resource group rg-files. Write the Azure PowerShell command and a check."
+    model_answer: |-
+      New-AzRmStorageShare -ResourceGroupName "rg-files" -StorageAccountName "sa1corp" `
+          -Name "projects" -QuotaGiB 1024 -AccessTier Hot
+      Get-AzRmStorageShare -ResourceGroupName "rg-files" -StorageAccountName "sa1corp" -Name "projects"
+    explanation: "New-AzRmStorageShare manages shares through the Microsoft.Storage resource provider (control plane), so no account key is needed in the script."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/az.storage/new-azrmstorageshare", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"]
+    source: original
+
+  - id: az-802-5.1.a-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit from an on-premises server. What is the most likely reason the mount fails?
+      ```
+      PS C:\> Test-NetConnection -ComputerName sa1corp.file.core.windows.net -Port 445
+      ComputerName     : sa1corp.file.core.windows.net
+      RemotePort       : 445
+      TcpTestSucceeded : False
+      ```
+    choices:
+      - {id: A, text: "The share quota is full", explanation: "Incorrect. A full quota does not block TCP connections."}
+      - {id: B, text: "The storage account uses the cool access tier", explanation: "Incorrect. Tiers do not affect connectivity."}
+      - {id: C, text: "SMB 3.1.1 is not supported by Azure Files", explanation: "Incorrect. Azure Files supports SMB 3.1.1."}
+      - {id: D, text: "Outbound TCP 445 is blocked", explanation: "Correct. Without 445 the SMB mount cannot connect."}
+    answer: [D]
+    explanation: "Use a VPN/ExpressRoute with a private endpoint, or Azure File Sync over HTTPS, when 445 cannot be opened."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-how-to-use-files-windows"]
+    source: original
+
+  - id: az-802-5.1.a-q0010
+    difficulty: medium
+    type: single
+    question: "How many share snapshots can a classic Azure file share keep?"
+    choices:
+      - {id: A, text: "64", explanation: "Incorrect. This is the VSS limit of Windows shadow copies per volume."}
+      - {id: B, text: "200", explanation: "Correct. The limit is 200 snapshots per classic file share."}
+      - {id: C, text: "500", explanation: "Incorrect. This exceeds the limit."}
+      - {id: D, text: "Unlimited", explanation: "Incorrect. There is a per-share limit."}
+    answer: [B]
+    explanation: "Azure Backup uses share snapshots, so its retention counts against the same limit."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-scale-targets", "https://learn.microsoft.com/en-us/azure/storage/files/storage-snapshots-files"]
+    source: original
+
+  - id: az-802-5.1.a-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about access tiers of HDD pay-as-you-go file shares are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Changing tiers needs a new storage account", explanation: "Incorrect. The tier is set per share."}
+      - {id: B, text: "The cool tier is stored on tape", explanation: "Incorrect. Cool is online storage."}
+      - {id: C, text: "Hot tier shares use SSD media", explanation: "Incorrect. SSD shares are a different media tier."}
+      - {id: D, text: "All tiers use the same storage hardware", explanation: "Correct. Only prices differ."}
+      - {id: E, text: "You can change the tier of an existing share", explanation: "Correct. Tier changes are allowed and may incur transaction costs."}
+    answer: [D, E]
+    explanation: "Start a migration in transaction optimized and move to hot or cool after the bulk copy."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/understanding-billing"]
+    source: original
+
+  - id: az-802-5.1.a-q0012
+    difficulty: medium
+    type: single
+    question: "A bulk migration of millions of files to a new HDD share is planned. Which tier should the share use during the copy to keep costs low?"
+    choices:
+      - {id: A, text: "Cool", explanation: "Incorrect. Cool has the highest transaction prices."}
+      - {id: B, text: "Archive", explanation: "Incorrect. Archive is not a file share tier."}
+      - {id: C, text: "Hot, then cool after one week", explanation: "Incorrect. Hot and cool transactions cost more than transaction optimized."}
+      - {id: D, text: "Transaction optimized", explanation: "Correct. It has the lowest transaction prices, suited to the many writes of a migration."}
+    answer: [D]
+    explanation: "After migration, move the share to the tier that matches its steady-state use."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/understanding-billing"]
+    source: original
+
+  - id: az-802-5.1.a-q0013
+    difficulty: medium
+    type: single
+    question: "What does a share snapshot capture?"
+    choices:
+      - {id: A, text: "A read-only point-in-time share copy", explanation: "Correct. Snapshots are taken at share level."}
+      - {id: B, text: "A full copy of all data stored again each time", explanation: "Incorrect. Snapshots are incremental."}
+      - {id: C, text: "A copy of the storage account settings", explanation: "Incorrect. Account settings are not captured."}
+      - {id: D, text: "A writable clone of one folder", explanation: "Incorrect. Snapshots are read-only and share-wide."}
+    answer: [A]
+    explanation: "Restore by copying files from the snapshot or with Azure Backup restore."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-snapshots-files"]
+    source: original
+
+  - id: az-802-5.1.a-q0014
+    difficulty: hard
+    type: single
+    question: "A share is deleted while soft delete is enabled with 14 days retention. On day 10 the administrator disables soft delete. What happens to the deleted share?"
+    choices:
+      - {id: A, text: "It is restored automatically", explanation: "Incorrect. Undelete is always manual."}
+      - {id: B, text: "Its retention changes to the 7-day default", explanation: "Incorrect. Retention is fixed at deletion time."}
+      - {id: C, text: "It stays recoverable until expiry", explanation: "Correct. Shares deleted before disabling soft delete stay recoverable."}
+      - {id: D, text: "It is purged immediately", explanation: "Incorrect. Disabling soft delete does not purge already deleted shares."}
+    answer: [C]
+    explanation: "To purge a soft-deleted share early, undelete it, disable soft delete, then delete it again."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-prevent-file-share-deletion"]
+    source: original
+
+  - id: az-802-5.1.a-q0015
+    difficulty: hard
+    type: single
+    question: "Which control protects the storage account sa1corp itself from being deleted by an administrator by mistake?"
+    choices:
+      - {id: A, text: "A daily share snapshot of every share", explanation: "Incorrect. Snapshots are deleted with the account."}
+      - {id: B, text: "A CanNotDelete resource lock", explanation: "Correct. Locks prevent deletion of the resource."}
+      - {id: C, text: "Share soft delete", explanation: "Incorrect. This protects shares, not the account."}
+      - {id: D, text: "An access tier of cool", explanation: "Incorrect. Tiers do not protect resources."}
+    answer: [B]
+    explanation: "Combine a lock on the account with soft delete for shares and snapshots or Azure Backup for data."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-prevent-file-share-deletion"]
+    source: original
+
+  - id: az-802-5.1.a-q0016
+    difficulty: medium
+    type: single
+    question: "Which credential lets an administrator mount a share without identity-based authentication, and why should users not get it?"
+    choices:
+      - {id: A, text: "A managed identity; it cannot write files", explanation: "Incorrect. Managed identities are identity-based."}
+      - {id: B, text: "A SAS token over SMB; it expires after one hour", explanation: "Incorrect. SMB mounts do not use SAS tokens."}
+      - {id: C, text: "The account key; it bypasses all ACLs", explanation: "Correct. The key bypasses identity-based permissions."}
+      - {id: D, text: "Anonymous access; it is read-only", explanation: "Incorrect. Azure Files SMB does not support anonymous access."}
+    answer: [C]
+    explanation: "Use identity-based authentication (AD DS, Entra Kerberos or Entra Domain Services) for users; protect and rotate keys."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"]
+    source: original
+
+  - id: az-802-5.1.a-q0017
+    difficulty: hard
+    type: single
+    question: "A GZRS storage account hosts a file share. The primary region has an outage. Which statement is correct?"
+    choices:
+      - {id: A, text: "Customer failover makes the secondary writable", explanation: "Correct. Geo-redundant Azure Files has no read access before failover."}
+      - {id: B, text: "Clients read the secondary automatically", explanation: "Incorrect. There is no automatic read access to the secondary."}
+      - {id: C, text: "GZRS shares fail over to another zone only", explanation: "Incorrect. GZRS also replicates to a secondary region."}
+      - {id: D, text: "Data in the secondary is lost after 24 hours", explanation: "Incorrect. Data is not discarded."}
+    answer: [A]
+    explanation: "Geo failover can lose recent writes (RPO); plan and test it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"]
+    source: original
+
+  - id: az-802-5.1.a-q0018
+    difficulty: medium
+    type: single
+    question: "Which property must you increase when a share reports that it is full while the storage account still has free capacity?"
+    choices:
+      - {id: A, text: "The number of share snapshots", explanation: "Incorrect. Snapshots consume capacity; they do not add it."}
+      - {id: B, text: "The soft delete retention", explanation: "Incorrect. Retention does not affect capacity."}
+      - {id: C, text: "The storage account access tier", explanation: "Incorrect. Tiers do not set capacity."}
+      - {id: D, text: "The share quota (provisioned size)", explanation: "Correct. Each share has its own quota."}
+    answer: [D]
+    explanation: "Update-AzRmStorageShare -QuotaGiB changes the quota."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/az.storage/update-azrmstorageshare", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"]
+    source: original
+
+  - id: az-802-5.1.a-q0019
+    difficulty: hard
+    type: single
+    question: "Which networking option lets on-premises clients reach an Azure file share over a VPN without using the share's public endpoint?"
+    choices:
+      - {id: A, text: "A public IP rule for 0.0.0.0/0", explanation: "Incorrect. This opens the public endpoint to everyone."}
+      - {id: B, text: "Disabling secure transfer on the account", explanation: "Incorrect. This weakens security and does not create a private path."}
+      - {id: C, text: "A private endpoint for the file service", explanation: "Correct. The share gets a private IP in a VNet reachable over VPN/ExpressRoute."}
+      - {id: D, text: "A service endpoint on the on-premises firewall", explanation: "Incorrect. Service endpoints apply to Azure subnets."}
+    answer: [C]
+    explanation: "Pair the private endpoint with DNS forwarding for privatelink.file.core.windows.net."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"]
+    source: original
+
+  - id: az-802-5.1.a-q0020
+    difficulty: easy
+    type: single
+    question: "Which protocol can Windows clients use to mount an Azure file share natively?"
+    choices:
+      - {id: A, text: "FTP", explanation: "Incorrect. FTP is not supported by Azure Files."}
+      - {id: B, text: "SMB 3.x", explanation: "Correct. Windows mounts Azure file shares over SMB."}
+      - {id: C, text: "iSCSI", explanation: "Incorrect. Azure Files is not a block service."}
+      - {id: D, text: "NFS 4.1", explanation: "Incorrect. NFS shares are intended for Linux clients."}
+    answer: [B]
+    explanation: "SMB 3.x with encryption is required for connections from outside the Azure region."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"]
+    source: original
+
+  - id: az-802-5.1.a-q0021
+    difficulty: medium
+    type: single
+    question: "Which setting on the storage account requires encryption in transit and rejects unencrypted SMB connections?"
+    choices:
+      - {id: A, text: "Allow blob anonymous access", explanation: "Incorrect. This is about Blob storage."}
+      - {id: B, text: "Infrastructure encryption", explanation: "Incorrect. This adds encryption at rest, not in transit."}
+      - {id: C, text: "Large file shares", explanation: "Incorrect. This raises capacity limits."}
+      - {id: D, text: "Secure transfer required", explanation: "Correct. With it enabled, only SMB 3.x with encryption (and HTTPS) are accepted."}
+    answer: [D]
+    explanation: "Secure transfer is enabled by default on new storage accounts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"]
+    source: original
+
+  - id: az-802-5.1.a-q0022
+    difficulty: hard
+    type: multiple
+    question: "A team needs an SMB share with consistent low latency for a database-like workload. Which two choices fit? (Choose two.)"
+    choices:
+      - {id: A, text: "A BlockBlobStorage account", explanation: "Incorrect. This is for block blobs."}
+      - {id: B, text: "RA-GZRS redundancy for read scale-out", explanation: "Incorrect. Azure Files does not support read access to the secondary."}
+      - {id: C, text: "An SSD file share in a FileStorage account", explanation: "Correct. SSD shares provide low latency and provisioned performance."}
+      - {id: D, text: "ZRS redundancy if the region supports it", explanation: "Correct. ZRS keeps copies in several availability zones."}
+      - {id: E, text: "The cool tier of an HDD share", explanation: "Incorrect. Cool is optimized for infrequent access."}
+    answer: [C, D]
+    explanation: "Choose media tier first (SSD vs HDD), then redundancy and billing model."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-planning", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction"]
+    source: original

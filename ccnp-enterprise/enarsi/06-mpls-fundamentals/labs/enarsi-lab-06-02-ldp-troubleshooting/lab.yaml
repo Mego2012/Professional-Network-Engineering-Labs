@@ -1,0 +1,31 @@
+id: enarsi-lab-06-02-ldp-troubleshooting
+title: LDP Troubleshooting Tickets - Missing LDP, Label Allocation Filter, Hello ACL, LDP Router ID and MPLS MTU
+track: ccnp-enarsi
+module: 06-mpls-fundamentals
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 2.1 Describe MPLS operations (LSR, LDP, label switching, LSP)"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image (CML reference platform; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL - 4 nodes, fits CML-Free"
+summary: >-
+  A four-router diamond MPLS core (PE1, P1, P2, PE2) runs OSPF, LDP with LDP-IGP synchronization and an iBGP
+  BGP-free core between the PEs. configs/initial carries five faults behind four user tickets (one-way black hole,
+  failure during P1 maintenance, stalled large transfers, LDP sessions resetting with a physical link). The learner
+  isolates each one with LDP discovery, binding, LFIB, LSP ping and IGP-sync evidence and repairs it.
+nodes:
+  - {name: PE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/PE1.cfg, role: "Site 1 PE, iBGP, labels 1000-1999"}
+  - {name: P1, type: router, image: "IOSv 15.9(3)M", config: configs/final/P1.cfg, role: "Primary-path LSR, label allocation filter, labels 2000-2999"}
+  - {name: P2, type: router, image: "IOSv 15.9(3)M", config: configs/final/P2.cfg, role: "Backup-path LSR, labels 3000-3999"}
+  - {name: PE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/PE2.cfg, role: "Site 2 PE, iBGP, infrastructure ACL, labels 4000-4999"}
+links:
+  - {a: "PE1:Gi0/0", b: "P1:Gi0/0", subnet: "10.255.12.0/30", note: "primary path, OSPF cost 100"}
+  - {a: "PE1:Gi0/1", b: "P2:Gi0/0", subnet: "10.255.13.0/30", note: "backup path, OSPF cost 500"}
+  - {a: "P1:Gi0/1", b: "PE2:Gi0/0", subnet: "10.255.24.0/30", note: "primary path, OSPF cost 100"}
+  - {a: "P2:Gi0/1", b: "PE2:Gi0/1", subnet: "10.255.34.0/30", note: "backup path, OSPF cost 500, INFRA-IN on PE2"}
+objectives:
+  - "enarsi-300-410-v1.1:2.1"

@@ -1,0 +1,55 @@
+id: ksc-lab-01-03-ksc-linux-deployment-fault-hunt
+title: Deploy Kaspersky Security Center Linux 16.x with PostgreSQL and Web Console, then Hunt Five Deployment Faults
+track: kaspersky
+module: 01-architecture-and-deployment
+difficulty: expert
+estimated_time_minutes: 210
+exam_mapping:
+  - "Kaspersky official training - KSC administration: Administration Server for Linux, DBMS preparation, Web Console and troubleshooting (no public exam code)"
+objectives:
+  - "kaspersky-ksc:1.1"
+  - "kaspersky-ksc:1.2"
+  - "kaspersky-ksc:1.12"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Kaspersky Security Center Linux 16.x .deb package and the matching KSC Web Console 16 package, from the official Kaspersky website (where Kaspersky products are available in your country)"
+  - "Kaspersky trial/evaluation licence obtained by the learner from Kaspersky (no keys are supplied by this repository)"
+  - "Linux distribution listed in the KSC Linux 16.x requirements (for example Ubuntu Server 22.04 LTS or Debian 12 - confirm), free"
+  - "PostgreSQL in a version listed as supported for KSC Linux 16.x (free, from the distribution repositories), or MariaDB"
+  - "Network Agent for Windows (from the KSC Linux distribution kit) for CL01"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01; Windows 11 Enterprise evaluation (90-day, free) for CL01"
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1"
+  - "Hypervisor or emulator: GNS3 2.2 (free), Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Prepare an Ubuntu/Debian host with PostgreSQL, service accounts and the IAM database, install KSC Linux 16.x
+  and Web Console 16 with postinstall.pl, open the documented ports in ufw, connect a Windows agent, then
+  diagnose five injected faults (DBMS down, ufw deny on 13000, IAM service stopped, loopback FQDN in
+  /etc/hosts, stale DNS record) from service state, journals, sockets and klnagchk.
+nodes:
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Routes 10.0.100.0/24 (servers) and 10.0.10.0/24 (clients)"
+    config: configs/final/R1.cfg
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DC and DNS for corp.example.com, 10.0.100.10; DNS fault script"
+    config: scripts/Invoke-KsclDnsFault.ps1
+  - name: KSCL01
+    type: server
+    image: "Ubuntu Server 22.04 LTS (or another distribution supported by KSC Linux 16.x)"
+    role: "KSC Linux 16.x Administration Server, PostgreSQL, Web Console 16, 10.0.100.30"
+    config: scripts/kscl-health-check.sh
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise", role: "Managed client and admin browser, 10.0.10.51"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment 10.0.100.0/24"}
+  - {name: LAB-CL, type: switch, image: "Hyper-V private virtual switch", role: "Client segment 10.0.10.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "KSCL01:eth0", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "LAB-CL:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-CL:port2", subnet: "10.0.10.0/24"}

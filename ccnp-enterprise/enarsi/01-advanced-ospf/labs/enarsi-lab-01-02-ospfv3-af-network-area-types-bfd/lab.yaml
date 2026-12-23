@@ -1,0 +1,43 @@
+id: enarsi-lab-01-02-ospfv3-af-network-area-types-bfd
+title: OSPFv3 Address Families - Network Types, Area and Router Types, Path Preference and BFD
+track: ccnp-enarsi
+module: 01-advanced-ospf
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 1.10.a OSPF address families (IPv4, IPv6)"
+  - "ENARSI 300-410 v1.1: 1.10.b OSPF neighbor relationship and authentication"
+  - "ENARSI 300-410 v1.1: 1.10.c Network types, area types and router types"
+  - "ENARSI 300-410 v1.1: 1.10.d Path preference"
+  - "ENARSI 300-410 v1.1: 1.5 Manual summarization"
+  - "ENARSI 300-410 v1.1: 1.8 Bidirectional Forwarding Detection"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V IOS XE 17.9 or later (CML reference platform; GNS3/EVE-NG need a legally obtained image), about 4 GB RAM per node - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+  - "Link suspend (GNS3) or link conditioning with 100% loss (CML) for the BFD measurement in Task 9"
+summary: >-
+  One OSPFv3 process carries both the IPv4 and the IPv6 address family across four routers. The learner
+  builds a broadcast backbone segment with a chosen DR and an HMAC-SHA-256 authentication trailer, a
+  point-to-point NSSA, a point-to-multipoint totally stubby area summarized at the ABR, compares
+  N2/E2/E1 path preference and measures failure detection with and without BFD.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "ABR area 0/1, DR on the backbone segment, NSSA translator"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "ABR area 0/2 (totally stubby) and ASBR (backup partner route)"}
+  - {name: R3, type: router, image: "Cat8000v 17.9+", config: configs/final/R3.cfg, role: "NSSA area 1 internal router and ASBR (primary partner route)"}
+  - {name: R4, type: router, image: "Cat8000v 17.9+", config: configs/final/R4.cfg, role: "Internal router, totally stubby area 2"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "R2:GigabitEthernet1", subnet: "10.255.12.0/29", note: "area 0 broadcast, HMAC-SHA-256 trailer, BFD; 2001:db8:ffff:12::/64"}
+  - {a: "R1:GigabitEthernet2", b: "R3:GigabitEthernet1", subnet: "10.255.13.0/30", note: "area 1 NSSA point-to-point, BFD; 2001:db8:ffff:13::/64"}
+  - {a: "R2:GigabitEthernet2", b: "R4:GigabitEthernet1", subnet: "10.255.24.0/30", note: "area 2 totally stubby point-to-multipoint; 2001:db8:ffff:24::/64"}
+objectives:
+  - "enarsi-300-410-v1.1:1.10.a"
+  - "enarsi-300-410-v1.1:1.10.b"
+  - "enarsi-300-410-v1.1:1.10.c"
+  - "enarsi-300-410-v1.1:1.10.d"
+  - "enarsi-300-410-v1.1:1.5"
+  - "enarsi-300-410-v1.1:1.8"
+  - "encor-350-401-v1.2:3.2.b"

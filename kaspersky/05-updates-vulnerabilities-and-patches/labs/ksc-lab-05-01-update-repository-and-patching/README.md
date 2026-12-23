@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `ksc-lab-05-01-update-repository-and-patching` |
 | Track / Module | Kaspersky — [05 Updates, Vulnerabilities and Patches](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — core implementation for this module |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | KSC 15.1 + KES for Windows with a learner-obtained Kaspersky trial licence; Windows Server and Windows 11 evaluations (free); Cisco IOSv — details in lab.yaml `requirements` |
 | Exam mapping | Kaspersky official KSC administration training — updates and systems management (no public exam code) |
 | Validation status | Static review — scripts and R1 configuration reviewed, not executed on an emulator |
 
@@ -210,3 +212,11 @@ Source         : Microsoft Update (no internal server)
 - Distribution points by network location scale to branches without per-group maintenance.
 - Patch management is a process (inventory → scan → approve → pilot → broad) and a license decision.
 - Two systems controlling Windows Update cause unpredictable patching; choose one.
+
+## 14. Cleanup and Reset
+
+1. Revert KSC01, DC01, CL01 and CL02 to the pre-lab checkpoint and reset the GNS3 project (remove NAT1 if not needed).
+2. Without checkpoints: remove the distribution point assignment of CL02 (Administration Server properties → *Distribution points*), delete the pilot patch task and update approvals, and restore the KES Update task sources to the policy defaults.
+3. In Administration Server properties → *Configure Internet access* remove the lab proxy settings; on DC01 remove DNS forwarders added for the lab (`Remove-DnsServerForwarder`) if the server is reused.
+4. On R1 remove NAT (`no ip nat inside source list NAT-INSIDE interface GigabitEthernet0/2 overload`) or reload the base config.
+5. Updates already installed by the patch task stay on CL01; revert its checkpoint to undo them.

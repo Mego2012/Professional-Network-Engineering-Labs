@@ -1,6 +1,6 @@
 # Module 01 — Advanced OSPF Troubleshooting
 
-**Scope:** Exam — ENARSI 300-410 v1.1 (1.10 Troubleshoot OSPFv2/v3; also 1.3 loop prevention, 1.5 summarization)
+**Scope:** Exam — ENARSI 300-410 v1.1 (1.10 Troubleshoot OSPFv2/v3; also 1.3 loop prevention, 1.5 summarization, 1.8 BFD)
 
 ENARSI does not ask you to *build* OSPF; it asks you to find out why OSPF is not
 doing what the design says. This module revisits OSPF internals only as far as
@@ -20,6 +20,7 @@ After this module you can:
 - Use `area range`, `summary-address`, `area filter-list`, `distribute-list in` and the `not-advertise` option, and predict which of them change the LSDB versus only the RIB.
 - Troubleshoot OSPFv3 with IPv4 and IPv6 address families.
 - Explain OSPF path preference (O → O IA → O E1/N1 → O E2/N2) and forwarding-address behaviour.
+- Describe Bidirectional Forwarding Detection (modes, timers, detection time, clients) and verify BFD sessions for OSPF.
 
 ## Exam Mapping
 
@@ -31,6 +32,7 @@ After this module you can:
 | 1.10.d Path preference | Path selection |
 | 1.3 Loop prevention (filtering) | Filtering |
 | 1.5 Summarization | Summarization |
+| 1.8 Bidirectional Forwarding Detection | Bidirectional Forwarding Detection (BFD); labs 01-02 and 01-03 |
 
 Confirm the current objective list on the official Cisco exam page before booking.
 
@@ -176,6 +178,31 @@ instances (`address-family ipv4 unicast` / `ipv6 unicast`). The IPv4 AF still
 needs IPv6 enabled on the interface. LSA types 8 (link) and 9 (intra-area prefix)
 replace prefix information that OSPFv2 kept in type-1/2. Authentication uses IPsec
 (`ospfv3 authentication ipsec spi ...`) or, on newer releases, RFC 7166 trailers.
+
+### Bidirectional Forwarding Detection (BFD)
+
+Routing-protocol hellos are a slow failure detector: OSPF's default dead interval is 40 s and EIGRP's hold time 15 s.
+When the interface itself goes down the protocol reacts at once, but many failures leave the interface **up** — a
+provider switch in the path, a frozen neighbor control plane, a one-way fibre or a virtual link in an emulator. BFD
+(RFC 5880/5881) is a lightweight, protocol-independent liveness check that runs between two forwarding planes and tells
+its *clients* (OSPF, EIGRP, BGP, IS-IS, HSRP, static routes) that the neighbor is gone. BFD does not discover neighbors;
+the client asks BFD to open a session to a neighbor it already knows.
+
+| Item | Behaviour |
+|---|---|
+| Transport | UDP 3784 for single-hop control packets (RFC 5881), UDP 4784 for multihop (RFC 5883), UDP 3785 for echo packets |
+| Modes | **Asynchronous** (both ends send control packets) — always used; **echo** (packets looped back by the neighbor's forwarding plane) — enabled by default on IOS single-hop sessions, needs `no ip redirects` on the interface and is refused when uRPF would drop the looped packet |
+| Timers | `bfd interval <tx-ms> min_rx <rx-ms> multiplier <n>`; each side transmits at the slower of its own interval and the peer's `min_rx` |
+| Detection time | Negotiated receive interval × the **remote** multiplier — 300 ms × 3 ≈ 0.9 s in this module's labs |
+| States | AdminDown → Down → Init → Up; a session needs a client **and** interval configuration on both ends |
+| Clients | OSPFv2 `ip ospf bfd` or `bfd all-interfaces`; OSPFv3 `ospfv3 bfd`; EIGRP named mode `af-interface … bfd`; BGP `neighbor … fall-over bfd` |
+| Multihop | iBGP between loopbacks needs `bfd-template multi-hop` plus `bfd map`; single-hop sessions use the connected address |
+
+Troubleshooting BFD is a short checklist: is there a session at all (`show bfd neighbors` — empty means a missing client or interval on one side),
+which clients are registered (`show bfd neighbors details` lists "Registered protocols"), do ACLs or CoPP drop UDP 3784/3785, and are the timers
+realistic for the platform? Virtual routers with 50 ms timers flap under CPU load; 300 ms × 3 is a safe lab value. OSPFv3 runs its BFD
+sessions over the IPv6 link-local addresses for both address families, so they appear under "IPv6 Sessions". BFD reports a failure only —
+it never brings a neighbor up — and a flapping BFD session flaps the routing adjacency, which is why production designs add BFD dampening.
 
 ## Configuration Reference
 
@@ -343,11 +370,21 @@ OSPFv3 packets are always sent from the IPv6 link-local address, whatever addres
 
 </details>
 
+**Q11.** BFD is configured with `bfd interval 300 min_rx 300 multiplier 3` on both ends and `ospfv3 bfd` on one end only. What does `show bfd neighbors` show, and how fast is a silent link failure detected?
+
+<details><summary>Answer</summary>
+
+No session is established: BFD needs a registered client and an interval on **both** ends. OSPF therefore detects the failure only when the dead interval expires (40 s by default) instead of after about 0.9 s (300 ms × 3).
+
+</details>
+
 ## Labs
 
-| Lab | Topic |
-|---|---|
-| [enarsi-lab-01-01-ospf-troubleshooting](labs/enarsi-lab-01-01-ospf-troubleshooting/README.md) | Seven injected OSPF faults: auth, MTU, area, timers, network type, virtual link, summary/filter |
+| Lab | Level | Topic |
+|---|---|---|
+| [enarsi-lab-01-02-ospfv3-af-network-area-types-bfd](labs/enarsi-lab-01-02-ospfv3-af-network-area-types-bfd/README.md) | Fundamentals | Build OSPFv3 IPv4/IPv6 AFs: broadcast/P2P/P2MP/non-broadcast, NSSA and totally stubby areas, router types, authentication trailer, area range, N2/E2/E1 path preference, BFD measurement |
+| [enarsi-lab-01-01-ospf-troubleshooting](labs/enarsi-lab-01-01-ospf-troubleshooting/README.md) | Intermediate | Eight injected OSPFv2 faults: auth, MTU, area, timers, network type, virtual link, summary/filter |
+| [enarsi-lab-01-03-dual-stack-nssa-path-preference-fault-hunt](labs/enarsi-lab-01-03-dual-stack-nssa-path-preference-fault-hunt/README.md) | Advanced | Seven dual-stack OSPFv3 faults: per-AF area type, auth trailer, totally NSSA with two ABRs, translator and forwarding address, summary vs more-specific, floating static AD, BFD |
 
 Next module: [02 — Advanced EIGRP](../02-advanced-eigrp/README.md).
 
@@ -359,6 +396,8 @@ Next module: [02 — Advanced EIGRP](../02-advanced-eigrp/README.md).
 - RFC 5340 — OSPF for IPv6: https://www.rfc-editor.org/rfc/rfc5340
 - RFC 5709 — OSPFv2 HMAC-SHA Cryptographic Authentication: https://www.rfc-editor.org/rfc/rfc5709
 - RFC 3101 — OSPF NSSA Option: https://www.rfc-editor.org/rfc/rfc3101
+- RFC 5880 — Bidirectional Forwarding Detection (BFD): https://www.rfc-editor.org/rfc/rfc5880
+- RFC 5881 — BFD for IPv4 and IPv6 (Single Hop): https://www.rfc-editor.org/rfc/rfc5881
 
 ## ملخص بالعربية
 
@@ -367,3 +406,5 @@ Next module: [02 — Advanced EIGRP](../02-advanced-eigrp/README.md).
 اختلاف نوع الشبكة (broadcast مقابل point-to-point) خطير لأنه يسمح بوصول الجوار إلى Full لكن المسارات تختفي بسبب فشل فحص الاتجاهين في خوارزمية SPF. الرابط الافتراضي virtual link يربط منطقة غير متصلة بالمنطقة 0 عبر منطقة عبور عادية، ويُعرَّف بـ Router ID للطرف الآخر، ويرث مصادقة المنطقة 0 لذلك يجب إضافة المفتاح عليه.
 
 التلخيص يتم على ABR بالأمر `area range` وعلى ASBR بالأمر `summary-address`. أداة `distribute-list in` تمنع المسار من جدول التوجيه المحلي فقط ولا تمنع نشر LSA، بينما `area filter-list` على ABR تمنع إنشاء LSA من النوع 3. تفضيل المسارات: O ثم O IA ثم E1 ثم E2 بغض النظر عن التكلفة. وفي OSPFv3 تُحمل عائلتا العناوين IPv4 وIPv6 باستخدام عناوين link-local.
+
+أما BFD فهو بروتوكول خفيف مستقل عن بروتوكولات التوجيه يكتشف انقطاع الجار خلال أقل من ثانية (مثلاً 300 ميلي ثانية × 3) عبر رسائل UDP على المنفذ 3784، ثم يُبلغ العميل مثل OSPF أو EIGRP أو BGP ليُسقط الجوار فوراً بدلاً من انتظار مؤقت Dead. لا تقوم الجلسة إلا إذا ضُبط `bfd interval` والعميل (مثل `ospfv3 bfd`) على الطرفين.

@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `ksc-lab-03-01-policy-profiles-and-tasks` |
 | Track / Module | Kaspersky — [03 Policies, Tasks and Profiles](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — core implementation for this module |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | GNS3 (via tools/gns3_lab.py), Hyper-V, VMware Workstation, VirtualBox |
+| Requirements | KSC 15.1 + KES for Windows with a learner-obtained Kaspersky trial licence; Windows Server and Windows 11 evaluations (free); Cisco IOSv — details in lab.yaml `requirements` |
 | Exam mapping | Kaspersky official KSC administration training — policies, profiles, tasks (no public exam code) |
 | Validation status | Static review — scripts reviewed, not executed on a hypervisor |
 
@@ -214,3 +216,10 @@ Supporting scripts: [scripts/](scripts/), router: [R1.cfg](configs/final/R1.cfg)
 - Activation rules depend on data the server has about the device (owner, tags, AD); stale data is the usual reason a profile does not activate.
 - Narrow exclusions (path + component + comment with change number) keep the protection gap small and reviewable.
 - Randomize task start times; protection should not become an outage generator.
+
+## 14. Cleanup and Reset
+
+1. Revert KSC01, DC01, CL01 and CL02 to the `ksc-lab-02-01-final` checkpoint, or continue with the next lab.
+2. Without checkpoints: in KSC delete the HQ workstation policy, its `Developers` and `Kiosk` profiles, the out-of-office policy and the update/scan tasks created here; unlock settings in the baseline policy or restore it from the policy revision history (*Revision history → Roll back*).
+3. Remove the `Kiosk` tag from CL02 and the lab AD groups `GG-Developers` and `GG-Kiosk-Devices` (`Remove-ADGroup`), then force synchronization on both clients.
+4. Delete the test folder and objects created by `New-KscLabPolicyTestObject.ps1` on CL01.
