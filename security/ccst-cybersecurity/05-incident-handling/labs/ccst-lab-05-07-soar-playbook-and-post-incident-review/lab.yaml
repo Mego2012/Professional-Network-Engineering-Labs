@@ -1,0 +1,38 @@
+id: ccst-lab-05-07-soar-playbook-and-post-incident-review
+title: SOAR-Style Playbook Automation, Wazuh Active Response and Post-Incident Review with IR Metrics
+track: security
+module: ccst-cybersecurity/05-incident-handling
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCST Cybersecurity 100-160 — 5.1 Role of SIEM and SOAR; monitoring and escalation"
+  - "CCST Cybersecurity 100-160 — 5.3 Impact of compliance frameworks on incident handling (notification triggers in playbooks)"
+  - "CCST Cybersecurity 100-160 — 5.4 Elements of cybersecurity incident response (NIST SP 800-61 3.2-3.4, metrics, lessons learned)"
+objectives:
+  - "ccst-cybersecurity-100-160:5.1"
+  - "ccst-cybersecurity-100-160:5.3"
+  - "ccst-cybersecurity-100-160:5.4"
+level: advanced
+requirements:
+  - "Wazuh all-in-one SIEM01 with LNX01 agent from lab 05-01 (Ubuntu Server 24.04 LTS, free)"
+  - "ATT01 Ubuntu 24.04 with sshpass from lab 05-01 for test activity"
+  - "Python 3.10+ on SIEM01 or an analyst VM; no third-party packages"
+  - "Hypervisor: VirtualBox, VMware Workstation Pro or Hyper-V; not CML-Free compatible (Wazuh resource needs)"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v]
+validation_status: static-review
+summary: >-
+  Build a dry-run SOAR-style Python playbook that ingests Wazuh alerts, enriches them with an asset inventory and
+  local IOCs, scores severity, escalates, proposes containment and flags regulatory notification duties; enable
+  Wazuh active response to block SSH brute force automatically, measure detection-to-containment time, compute
+  MTTD/MTTC/MTTR from closed cases and run a structured lessons-learned review.
+nodes:
+  - {name: SIEM01, type: server, image: "Ubuntu Server 24.04 LTS (Wazuh all-in-one)", role: "SIEM and playbook host",
+     config: configs/wazuh-active-response.xml}
+  - {name: LNX01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Protected server with Wazuh agent"}
+  - {name: ATT01, type: workstation, image: "Ubuntu 24.04 LTS", role: "Lab test-activity generator"}
+  - {name: SOC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Isolated lab segment"}
+links:
+  - {a: "SIEM01:ens3", b: "SOC-NET:port1", subnet: "10.0.110.0/24"}
+  - {a: "LNX01:ens3", b: "SOC-NET:port2", subnet: "10.0.110.0/24"}
+  - {a: "ATT01:ens3", b: "SOC-NET:port3", subnet: "10.0.110.0/24"}

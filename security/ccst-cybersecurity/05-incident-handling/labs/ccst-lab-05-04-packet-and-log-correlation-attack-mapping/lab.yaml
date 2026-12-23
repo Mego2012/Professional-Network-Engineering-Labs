@@ -1,0 +1,36 @@
+id: ccst-lab-05-04-packet-and-log-correlation-attack-mapping
+title: Packet and Log Correlation of a Lab Attack Chain with Kill Chain, ATT&CK and Diamond Model Mapping
+track: security
+module: ccst-cybersecurity/05-incident-handling
+difficulty: intermediate
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCST Cybersecurity 100-160 — 5.1 Monitor security events (packet captures, log file entries, identifying suspicious events)"
+  - "CCST Cybersecurity 100-160 — 5.2 Digital forensics and attack attribution (Kill Chain, ATT&CK, Diamond Model, TTP, artifacts, evidence)"
+objectives:
+  - "ccst-cybersecurity-100-160:5.1"
+  - "ccst-cybersecurity-100-160:5.2"
+level: intermediate
+requirements:
+  - "Two Ubuntu 24.04 LTS VMs (free): ATT01 with nmap, hydra, curl; WEB01 with nginx, OpenSSH, tcpdump"
+  - "Wireshark/tshark on WEB01 or an analyst VM (free)"
+  - "Optional: Wazuh SIEM01 and agent from lab 05-01 (free)"
+  - "Temporary Internet to install packages; the exercise runs isolated"
+  - "Hypervisor: VirtualBox, VMware Workstation Pro or Hyper-V; GNS3 or CML with Ubuntu images also work"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3, cml]
+validation_status: static-review
+summary: >-
+  Run a scripted, lab-only attack chain (scan, SSH password guessing with a tiny wordlist, log-in with the guessed
+  lab password, tool download, POST of dummy data), capture it with tcpdump, analyse it with tshark filters,
+  correlate with auth.log, nginx and SIEM alerts, map each step to the Cyber Kill Chain and ATT&CK, build a
+  Diamond Model, and preserve the pcap and logs as hashed evidence.
+nodes:
+  - {name: ATT01, type: workstation, image: "Ubuntu 24.04 LTS", role: "Lab adversary (red team)",
+     config: scripts/run-attack-chain.sh}
+  - {name: WEB01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Victim web server and packet sensor",
+     config: scripts/prepare-web01.sh}
+  - {name: SOC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Isolated lab segment"}
+links:
+  - {a: "ATT01:ens3", b: "SOC-NET:port1", subnet: "10.0.110.0/24"}
+  - {a: "WEB01:ens3", b: "SOC-NET:port2", subnet: "10.0.110.0/24"}

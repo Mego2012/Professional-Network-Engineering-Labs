@@ -1,0 +1,36 @@
+id: ccst-lab-03-06-compromised-endpoint-triage-and-remediation
+title: Compromised Endpoint Triage and Malware Remediation (Benign Simulator)
+track: security
+module: ccst-cybersecurity/03-endpoint-security
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCST Cybersecurity 100-160 — 3.2 Endpoint tools that gather security assessment information (netstat, nslookup, tcpdump)"
+  - "CCST Cybersecurity 100-160 — 3.5 Interpret system logs (identification of anomalies)"
+  - "CCST Cybersecurity 100-160 — 3.6 Malware removal (scanning, scan logs, remediation)"
+objectives:
+  - "ccst-cybersecurity-100-160:3.2"
+  - "ccst-cybersecurity-100-160:3.5"
+  - "ccst-cybersecurity-100-160:3.6"
+level: advanced
+requirements:
+  - "Windows 11 Enterprise evaluation ISO (free 90-day evaluation) with Sysmon from lab 03-04 (free)"
+  - "Ubuntu Server 24.04 LTS ISO (free) with dnsmasq and tcpdump (lab 03-01)"
+  - "EICAR test file and a benign PowerShell simulator only — no real malware"
+  - "Hypervisor with checkpoints: Hyper-V, VMware Workstation Pro or VirtualBox; not CML-Free compatible (no Windows images)"
+scope: exam
+platforms: [hyper-v, vmware-workstation, virtualbox, gns3]
+validation_status: static-review
+summary: >-
+  A benign simulator plants persistence (scheduled task, Run key, hidden admin account), a periodic HTTP
+  beacon and EICAR files. Triage the host with netstat, nslookup, tcpdump, Event Viewer and Sysmon, scan
+  and read Defender scan logs, remove every artefact, rescan, and decide between clean-up and reimage.
+nodes:
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Suspected infected endpoint",
+     config: scripts/Invoke-LabTriage.ps1}
+  - {name: LNX01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Lab DNS, simulated C2 listener, packet capture",
+     config: scripts/start-c2-listener.sh}
+  - {name: LAB-NET, type: switch, image: "Hyper-V private virtual switch / VirtualBox internal network", role: "Isolated lab segment"}
+links:
+  - {a: "CL01:Ethernet", b: "LAB-NET:port1", subnet: "10.0.10.0/24"}
+  - {a: "LNX01:ens3", b: "LAB-NET:port2", subnet: "10.0.10.0/24"}

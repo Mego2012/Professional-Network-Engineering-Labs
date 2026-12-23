@@ -1,0 +1,36 @@
+id: ccst-lab-05-05-regulated-data-breach-tabletop
+title: Regulated Data Breach Tabletop Across the NIST Life Cycle with a Live Containment Inject
+track: security
+module: ccst-cybersecurity/05-incident-handling
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCST Cybersecurity 100-160 — 5.3 Impact of compliance frameworks on incident handling (GDPR, HIPAA, PCI DSS, FERPA, FISMA; reporting and notification)"
+  - "CCST Cybersecurity 100-160 — 5.4 Elements of cybersecurity incident response (NIST SP 800-61 life cycle, plan and procedure use)"
+objectives:
+  - "ccst-cybersecurity-100-160:5.3"
+  - "ccst-cybersecurity-100-160:5.4"
+level: intermediate
+requirements:
+  - "Facilitator pack (this lab) and the policy/plan/procedures written in lab 05-02"
+  - "Windows 11 Enterprise evaluation VM and Ubuntu Server 24.04 LTS VM for the live containment inject (free)"
+  - "Python 3 for the notification-deadline script from lab 05-02"
+  - "Hypervisor: VirtualBox, VMware Workstation Pro or Hyper-V; not CML-Free compatible (Windows image)"
+  - "3-6 participants recommended (incident commander, technical lead, privacy/legal, communications, management, scribe)"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v]
+validation_status: static-review
+summary: >-
+  Facilitated three-hour tabletop for a university-affiliated clinic breach touching PHI, cardholder data, student
+  records, EU personal data and a FISMA-covered grant system. Teams move through preparation, detection and
+  analysis, containment/eradication/recovery and post-incident activity, perform a real network containment on
+  lab VMs, compute notification deadlines, draft notifications and produce an after-action report.
+nodes:
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Billing PC (containment target)",
+     config: scripts/Invoke-LabHostIsolation.ps1}
+  - {name: LNX01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Grant-reporting server (containment target)",
+     config: scripts/isolate-linux-host.sh}
+  - {name: IR-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Isolated lab segment"}
+links:
+  - {a: "CL01:Ethernet", b: "IR-NET:port1", subnet: "10.0.110.0/24"}
+  - {a: "LNX01:ens3", b: "IR-NET:port2", subnet: "10.0.110.0/24"}

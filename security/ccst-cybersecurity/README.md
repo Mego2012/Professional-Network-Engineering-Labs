@@ -29,9 +29,9 @@ network security (14).
 |---|---|---|
 | 1.0 Essential Security Principles | 1.1 – 1.4 | [01 — Essential Security Principles](01-essential-security-principles/README.md) |
 | 2.0 Basic Network Security Concepts | 2.1 – 2.5 | [02 — Basic Network Security Concepts](02-network-security-concepts/README.md) |
-| 3.0 Endpoint Security Concepts | 3.1 – 3.6 | Module 03 (endpoint security) — written in parallel; added to this table when it lands |
-| 4.0 Vulnerability Assessment and Risk Management | 4.1 – 4.4 | Module 04 (vulnerability and risk management) — written in parallel |
-| 5.0 Incident Handling | 5.1 – 5.4 | Module 05 (incident handling) — written in parallel |
+| 3.0 Endpoint Security Concepts | 3.1 – 3.6 | [03 — Endpoint Security Concepts](03-endpoint-security/README.md) |
+| 4.0 Vulnerability Assessment and Risk Management | 4.1 – 4.4 | [04 — Vulnerability Assessment and Risk Management](04-vulnerability-and-risk-management/README.md) |
+| 5.0 Incident Handling | 5.1 – 5.4 | [05 — Incident Handling](05-incident-handling/README.md) |
 
 ### Objective → module → labs (domains 1 and 2)
 

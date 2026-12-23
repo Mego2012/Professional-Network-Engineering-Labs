@@ -1,0 +1,32 @@
+id: ccst-lab-05-03-evidence-hashing-and-chain-of-custody
+title: Evidence Collection in Order of Volatility, Disk Imaging, Hashing and Chain of Custody
+track: security
+module: ccst-cybersecurity/05-incident-handling
+difficulty: beginner
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCST Cybersecurity 100-160 — 5.2 Digital forensics (sources of evidence/artifacts, preserving digital evidence, chain of custody)"
+objectives:
+  - "ccst-cybersecurity-100-160:5.2"
+level: fundamentals
+requirements:
+  - "Ubuntu 24.04 LTS forensic workstation VM with dc3dd, Python 3 (free) and a small extra virtual disk (1 GB) as the 'seized USB stick'"
+  - "Windows 11 Enterprise evaluation VM (free 90-day evaluation) as the evidence source"
+  - "Temporary Internet to install packages; collection runs isolated"
+  - "Hypervisor: VirtualBox, VMware Workstation Pro or Hyper-V; not CML-Free compatible (Windows image)"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v]
+validation_status: static-review
+summary: >-
+  Collect volatile data and event logs from a Windows endpoint in order of volatility, image a virtual 'USB' disk
+  with dc3dd, hash everything with SHA-256, record every transfer in a hash-chained chain-of-custody log,
+  examine the image read-only for artefacts and prove that tampering is detected.
+nodes:
+  - {name: FOR01, type: workstation, image: "Ubuntu 24.04 LTS Desktop", role: "Forensic workstation",
+     config: scripts/coc_log.py}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Evidence source endpoint",
+     config: scripts/Export-LabEvidence.ps1}
+  - {name: IR-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Isolated IR segment"}
+links:
+  - {a: "FOR01:ens3", b: "IR-NET:port1", subnet: "10.0.110.0/24"}
+  - {a: "CL01:Ethernet", b: "IR-NET:port2", subnet: "10.0.110.0/24"}

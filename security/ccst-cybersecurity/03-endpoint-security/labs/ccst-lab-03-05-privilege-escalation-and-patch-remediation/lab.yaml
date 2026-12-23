@@ -1,0 +1,37 @@
+id: ccst-lab-03-05-privilege-escalation-and-patch-remediation
+title: Privilege Escalation Paths, Hardening Verification and Controlled Patch/Driver Remediation
+track: security
+module: ccst-cybersecurity/03-endpoint-security
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCST Cybersecurity 100-160 — 3.1 Operating system security concepts (permissions, privilege escalation)"
+  - "CCST Cybersecurity 100-160 — 3.3 Verify that endpoint systems meet security standards (configuration management, hardening audit)"
+  - "CCST Cybersecurity 100-160 — 3.4 Implement software and hardware updates (patching, drivers, rollback)"
+objectives:
+  - "ccst-cybersecurity-100-160:3.1"
+  - "ccst-cybersecurity-100-160:3.3"
+  - "ccst-cybersecurity-100-160:3.4"
+level: advanced
+requirements:
+  - "Windows 11 Enterprise evaluation ISO (free 90-day evaluation)"
+  - "Ubuntu Server 24.04 LTS ISO (free); Lynis from the Ubuntu archive (free, GPL)"
+  - "Temporary NAT/Internet for apt and Windows Update"
+  - "Hypervisor with checkpoints/snapshots: Hyper-V, VMware Workstation Pro or VirtualBox; not CML-Free compatible (no Windows images)"
+scope: exam
+platforms: [hyper-v, vmware-workstation, virtualbox, gns3]
+validation_status: static-review
+summary: >-
+  Plant realistic privilege-escalation misconfigurations on lab VMs (sudo rule, writable root cron script,
+  stray SUID binary, unquoted service path, extra admin, AlwaysInstallElevated), find them as a low-privileged
+  user, demonstrate one on the lab VM only, fix all of them, then run a held-package and driver
+  update/rollback through a change record and prove improvement with a Lynis hardening index.
+nodes:
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Windows endpoint with planted misconfigurations",
+     config: scripts/Find-LabWindowsPrivEsc.ps1}
+  - {name: LNX01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Linux server with planted misconfigurations",
+     config: scripts/find-linux-privesc.sh}
+  - {name: LAB-NET, type: switch, image: "Hyper-V private virtual switch / VirtualBox internal network", role: "Isolated lab segment"}
+links:
+  - {a: "CL01:Ethernet", b: "LAB-NET:port1", subnet: "10.0.10.0/24"}
+  - {a: "LNX01:ens3", b: "LAB-NET:port2", subnet: "10.0.10.0/24"}

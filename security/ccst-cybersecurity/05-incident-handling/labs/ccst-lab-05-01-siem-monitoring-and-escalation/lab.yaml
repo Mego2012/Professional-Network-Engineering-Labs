@@ -1,0 +1,35 @@
+id: ccst-lab-05-01-siem-monitoring-and-escalation
+title: SIEM Monitoring with Wazuh, Alert Triage and Escalation
+track: security
+module: ccst-cybersecurity/05-incident-handling
+difficulty: beginner
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCST Cybersecurity 100-160 — 5.1 Monitor security events and know when escalation is required (SIEM, log entries, packet captures)"
+objectives:
+  - "ccst-cybersecurity-100-160:5.1"
+level: fundamentals
+requirements:
+  - "Ubuntu Server 24.04 LTS VM for the Wazuh all-in-one server: 4 vCPU, 8 GB RAM, 50 GB disk (Wazuh is free and open source)"
+  - "Windows 11 Enterprise evaluation VM (free 90-day evaluation) and Ubuntu Server 24.04 LTS VMs for agents and the lab 'attacker'"
+  - "Temporary Internet access to download Wazuh packages; monitoring runs isolated"
+  - "Hypervisor: VirtualBox, VMware Workstation Pro or Hyper-V; not CML-Free compatible (Windows image, Wazuh resource needs)"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3]
+validation_status: static-review
+summary: >-
+  Install the Wazuh all-in-one SIEM, enrol a Windows and a Linux agent, generate failed log-ins, a new admin
+  account and a file-integrity change, watch alerts arrive in near real time, confirm the network side with
+  tcpdump, triage each alert on a form and decide escalation with a severity matrix.
+nodes:
+  - {name: SIEM01, type: server, image: "Ubuntu Server 24.04 LTS (Wazuh all-in-one)", role: "SIEM: manager, indexer, dashboard"}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Monitored Windows endpoint (Wazuh agent)"}
+  - {name: LNX01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Monitored Linux server (Wazuh agent)"}
+  - {name: ATT01, type: workstation, image: "Ubuntu 24.04 LTS", role: "Lab 'attacker' generating test activity",
+     config: scripts/generate-auth-failures.sh}
+  - {name: SOC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Isolated lab segment"}
+links:
+  - {a: "SIEM01:ens3", b: "SOC-NET:port1", subnet: "10.0.110.0/24"}
+  - {a: "CL01:Ethernet", b: "SOC-NET:port2", subnet: "10.0.110.0/24"}
+  - {a: "LNX01:ens3", b: "SOC-NET:port3", subnet: "10.0.110.0/24"}
+  - {a: "ATT01:ens3", b: "SOC-NET:port4", subnet: "10.0.110.0/24"}

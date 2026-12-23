@@ -15,8 +15,8 @@ $since = (Get-Date).AddHours(-$Hours)
 function Get-Ev([string]$Log, [int[]]$Id) {
     Get-WinEvent -FilterHashtable @{ LogName = $Log; Id = $Id; StartTime = $since } -ErrorAction SilentlyContinue
 }
-function Get-Field($Event, [string]$Name) {
-    ([xml]$Event.ToXml()).Event.EventData.Data | Where-Object Name -eq $Name | Select-Object -ExpandProperty '#text'
+function Get-Field($LogEvent, [string]$Name) {
+    ([xml]$LogEvent.ToXml()).Event.EventData.Data | Where-Object Name -eq $Name | Select-Object -ExpandProperty '#text'
 }
 
 '== 4625 failed logons by account and source =='
