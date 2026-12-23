@@ -7,8 +7,8 @@
 | Level | 3 Advanced |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
-| Platforms | Any host with Python 3.10+ (offline mock with fault injection); optional DevNet sandboxes |
-| Requirements | Python 3.10+, requests, jsonschema, pytest (free); optional free Cisco DevNet Catalyst Center / SD-WAN sandboxes — see section 3 |
+| Platforms | Any host with Python 3.10+ (offline mock with fault injection); optional DevNet sandboxes; optional CML, EVE-NG or GNS3 for Task 9 |
+| Requirements | Python 3.10+, requests, jsonschema, pytest (free); optional free Cisco DevNet Catalyst Center / SD-WAN sandboxes; optional Catalyst 8000V 17.9+ (CML reference image or own licence) — see section 3 |
 | Exam mapping | ENCOR 350-401 v1.2 — 6.4 Catalyst Center and SD-WAN Manager APIs; 6.5 Interpret response codes and payloads; 6.2 Construct valid JSON |
 | Validation status | Static review — client, reconciliation tool and 18 pytest tests run offline against the mock and pass `ruff`; sandbox steps not executed |
 
@@ -39,6 +39,7 @@ mock that injects the same failures.
 |---|---|---|---|---|
 | AUTOMATION | Runs the mock, the client library, the tool and the tests | Ubuntu 22.04/24.04 (or macOS/WSL), Python 3.10+ | 1 | Yes |
 | SANDBOX | Optional real APIs | Cisco DevNet Catalyst Center and Catalyst SD-WAN sandboxes | — | Free Cisco account |
+| BR2-CE1 | Optional device to check report evidence against (Task 9) | Catalyst 8000V 17.9+ | 1 | CML reference image or own licence |
 
 `scripts/ccsd_mock.py` is the same teaching mock as in Lab 17-02 (localhost, plain HTTP, documented paths and codes,
 invented texts). Fault flags: `rate-limit` (every 3rd call → 429), `expire-token` (token dies after 5 calls → 401),
@@ -78,6 +79,8 @@ flowchart TD
 |---|---|---|---|
 | AUTOMATION | lo | 127.0.0.1:8443 | Mock serving both controller APIs |
 | AUTOMATION | eth0 | DHCP / NAT | Optional Internet for sandboxes |
+| AUTOMATION | eth1 | 10.2.99.50/24 | Optional, to BR2-CE1 (Task 9) |
+| BR2-CE1 | GigabitEthernet1 | 10.2.99.1/24 | Optional device, same address as its record in the mock |
 
 Data inside the mock: Catalyst Center routers `10.1.99.1` (BR1-CE1) and `10.2.99.1` (BR2-CE1); SD-WAN system IPs
 `10.255.1.1`, `10.255.2.1`, `10.255.3.1` (sites 100, 200, 300).
@@ -96,6 +99,7 @@ Not applicable — the lab works with controller northbound APIs only.
 | [scripts/schemas/site-list.schema.json](scripts/schemas/site-list.schema.json), [scripts/payloads/remediation-sites.json](scripts/payloads/remediation-sites.json) | Request-body contract and a reference body |
 | [scripts/ccsd_mock.py](scripts/ccsd_mock.py) | Fault-injecting mock |
 | [tests/test_17_03_client.py](tests/test_17_03_client.py) | 18 offline tests |
+| [configs/final/BR2-CE1.cfg](configs/final/BR2-CE1.cfg) | Optional Task 9: the device behind one inventory record |
 
 ## 8. Implementation Steps
 
@@ -188,6 +192,21 @@ python3 scripts/reconcile.py -v -o /tmp/sandbox.json
 Sandbox inventories rarely share hostnames, so expect every device to be flagged; the point is that pagination,
 authentication and the report contract work unchanged.
 
+**Task 9 (optional) — Verify evidence at the source.** Build BR2-CE1 from
+[configs/final/BR2-CE1.cfg](configs/final/BR2-CE1.cfg) (replace every `CHANGE_ME_LAB_ONLY`; AUTOMATION gets
+10.2.99.50/24 on a second interface). The report's command-runner evidence for BR2-CE1 (collected because of its version
+mismatch, Task 2 with `--collect`) comes from the mock and is labelled representative. Run the same commands on the real device and compare:
+
+```bash
+python3 -c "import json;r=json.load(open('/tmp/reconcile.json'));print(json.dumps(r,indent=2))" | grep -n -A3 BR2-CE1
+ssh netadmin@10.2.99.1 "show version | include Version"
+ssh netadmin@10.2.99.1 "show ip interface brief"
+```
+
+Then write the rule your tool should follow when a controller and the device disagree (for example version or
+reachability): which source is authoritative for which field, and how the report should show the conflict. Check the
+controller prerequisites on the device too: `show snmp user`, `show netconf-yang status`, `show ip ssh`.
+
 ## 9. Verification
 
 | Check | Command / evidence | Expected |
@@ -199,6 +218,7 @@ authentication and the report contract work unchanged.
 | Request body contract | Task 6 | `body VALID`, `matches reference`, POST → `listId`, repeat → `ApiError ... 400 ... Duplicate list name` |
 | Exit codes | Task 7 | 1 with issues, 2 when a controller is unreachable |
 | Lint | `ruff check scripts tests` | `All checks passed!` |
+| Device evidence (optional) | Task 9 | Mock evidence vs real CLI compared; authority rule written; SNMPv3 user and NETCONF present |
 
 ## 10. Expected Output
 

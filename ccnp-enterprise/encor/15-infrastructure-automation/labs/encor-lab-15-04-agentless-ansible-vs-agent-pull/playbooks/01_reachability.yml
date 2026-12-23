@@ -1,0 +1,30 @@
+---
+# Task 2: what does each managed node need? Run with -vvv and read where modules execute.
+- name: Linux - Python module copied to and executed on the target over SSH
+  hosts: linux_servers
+  gather_facts: false
+  tasks:
+    - name: Ping module (needs Python on LINUX1)
+      ansible.builtin.ping:
+
+    - name: Python interpreter discovered on the managed node
+      ansible.builtin.setup:
+        gather_subset: [min]
+
+    - name: Show interpreter and OS
+      ansible.builtin.debug:
+        msg: >-
+          {{ inventory_hostname }}: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }},
+          python {{ ansible_facts['python_version'] }}
+
+- name: IOS XE - module executes on the control node, sends CLI over SSH
+  hosts: ios_routers
+  gather_facts: false
+  tasks:
+    - name: Minimal facts over network_cli
+      cisco.ios.ios_facts:
+        gather_subset: [min]
+
+    - name: Show platform
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: {{ ansible_net_model | default('unknown model') }} {{ ansible_net_version }}"

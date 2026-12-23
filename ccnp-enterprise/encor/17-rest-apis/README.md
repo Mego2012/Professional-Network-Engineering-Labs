@@ -320,6 +320,8 @@ It disables TLS certificate validation, so the script would send credentials or 
 | Lab | Description |
 |---|---|
 | [encor-lab-17-01-restconf-requests-json](labs/encor-lab-17-01-restconf-requests-json/README.md) | Python `requests` against IOS-XE RESTCONF: read and parse interface data and statistics, create/modify/delete a loopback with correct status-code handling, plus an optional Catalyst Center sandbox inventory script with token auth and pagination. |
+| [encor-lab-17-02-controller-api-codes-mock](labs/encor-lab-17-02-controller-api-codes-mock/README.md) | Fundamentals: a local mock of Catalyst Center and SD-WAN Manager APIs; authenticate and interpret 200/201/202/204/400/401/403/404/409/429/5xx responses, async tasks and CSRF tokens. |
+| [encor-lab-17-03-catalyst-center-sdwan-api-client](labs/encor-lab-17-03-catalyst-center-sdwan-api-client/README.md) | Advanced: a reusable Catalyst Center + SD-WAN Manager client (token renewal, retries with Retry-After, pagination, task polling, CSRF) and a schema-validated reconciliation report, with tests. |
 
 ## References
 

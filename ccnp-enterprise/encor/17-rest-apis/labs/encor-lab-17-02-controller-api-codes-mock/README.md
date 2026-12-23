@@ -7,8 +7,8 @@
 | Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 90 minutes |
-| Platforms | Any host with Python 3.10+ and curl (offline mock); optional DevNet sandboxes |
-| Requirements | Python 3.10+, requests, pytest, curl (free); optional free Cisco DevNet Catalyst Center / SD-WAN sandboxes — see section 3 |
+| Platforms | Any host with Python 3.10+ and curl (offline mock); optional DevNet sandboxes; optional CML, EVE-NG or GNS3 for Task 11 |
+| Requirements | Python 3.10+, requests, pytest, curl (free); optional free Cisco DevNet Catalyst Center / SD-WAN sandboxes; optional Catalyst 8000V 17.9+ (CML reference image or own licence) — see section 3 |
 | Exam mapping | ENCOR 350-401 v1.2 — 6.4 APIs for Catalyst Center and SD-WAN Manager; 6.5 Interpret REST API response codes and results in payload |
 | Validation status | Static review — the mock, explorer and 6 pytest tests run offline and pass `ruff`; DevNet sandbox steps not executed |
 
@@ -36,6 +36,7 @@ repeat the exercise against Cisco's free DevNet sandboxes.
 |---|---|---|---|---|
 | AUTOMATION | Runs `controller_mock.py`, curl and the Python explorer | Ubuntu 22.04/24.04 (or macOS/WSL) with Python 3.10+ | 1 | Yes |
 | SANDBOX | Optional real APIs | Cisco DevNet Catalyst Center and Catalyst SD-WAN sandboxes | — | Free Cisco account; always-on or reservable |
+| BR1-CE1 | Optional managed device (Task 11) | Catalyst 8000V 17.9+ | 1 | CML reference image or own licence |
 
 **About the mock.** It listens on `127.0.0.1:8443` over **plain HTTP** (real controllers use HTTPS with a certificate
 you must verify). Paths, methods, headers, wrapper keys and status codes follow the public API documentation;
@@ -82,6 +83,8 @@ sequenceDiagram
 |---|---|---|---|
 | AUTOMATION | lo | 127.0.0.1:8443 | Mock controller (Catalyst Center and SD-WAN Manager paths on one port) |
 | AUTOMATION | eth0 | DHCP / NAT | Optional Internet access for DevNet sandboxes |
+| AUTOMATION | eth1 | 10.1.99.50/24 | Optional, to BR1-CE1 (Task 11) |
+| BR1-CE1 | GigabitEthernet1 | 10.1.99.1/24 | Optional device, same address as its record in the mock |
 
 Device data inside the mock uses `10.0.99.0/24`, `10.1.99.0/24`, `10.2.99.0/24` (Catalyst Center inventory) and
 system IPs `10.255.x.x` with TLOC addresses in `198.51.100.0/24` and `203.0.113.0/24` (SD-WAN).
@@ -99,7 +102,9 @@ Not applicable — the lab exercises controller northbound APIs only; no switchi
 | [scripts/requirements.txt](scripts/requirements.txt) | requests, pytest |
 | [tests/test_17_02_status_codes.py](tests/test_17_02_status_codes.py) | Offline tests that pin every status code used in the worksheet |
 
-No device configuration is needed.
+| [configs/final/BR1-CE1.cfg](configs/final/BR1-CE1.cfg) | Optional Task 11: device-side prerequisites for controller management |
+
+Tasks 1–10 need no device configuration.
 
 ## 8. Implementation Steps
 
@@ -221,6 +226,28 @@ wrappers: `python3 scripts/api_explorer.py --base-url https://<sandbox-host> --a
 Use the sandbox credentials from your DevNet reservation via `LAB_CTRL_PASSWORD`. Expect different data and
 error texts, and do not run write steps on shared always-on sandboxes.
 
+**Task 11 (optional) — The device behind the API record.** Build BR1-CE1 from
+[configs/final/BR1-CE1.cfg](configs/final/BR1-CE1.cfg) (replace every `CHANGE_ME_LAB_ONLY`) and give AUTOMATION
+10.1.99.50/24 on a second interface. A controller can only report what it can reach, so check the credentials
+Catalyst Center discovery would use, then compare with the mock's record from Task 3:
+
+```text
+BR1-CE1# show ip ssh
+BR1-CE1# show snmp user
+BR1-CE1# show snmp group
+BR1-CE1# show netconf-yang status
+BR1-CE1# show version | include Version|uptime
+```
+
+```bash
+ssh netadmin@10.1.99.1 "show version | include Version"
+curl -s -H "$H" "$API/network-device?hostname=BR1-CE1" | python3 -m json.tool      # $H and $API from Tasks 2-3
+```
+
+Map each JSON field (`hostname`, `managementIpAddress`, `softwareVersion`, `reachabilityStatus`) to the CLI output
+that a real controller would have derived it from, and note which field in the mock will not match your lab device
+(the mock's `platformId` and version are invented).
+
 ## 9. Verification
 
 | Step | Expected code | What it proves |
@@ -232,6 +259,7 @@ error texts, and do not run write steps on shared always-on sandboxes.
 | Task 6 | 503 then 429, each with `Retry-After: 1` | Retry only these, after waiting |
 | Task 7 | 200 HTML, 200 + `Set-Cookie`, 200 token, 200, 400, 200, 403, 200 `listId`, 400 duplicate | Session + CSRF model; `data` wrapper |
 | Task 8 | Explorer output matches; `6 passed` | Same semantics from Python |
+| Task 11 (optional) | — | `show snmp user` lists `ctrl-snmp` in group `CTRL-RO` with SHA/AES128; `show netconf-yang status` enabled; JSON fields mapped to CLI |
 
 ## 10. Expected Output
 

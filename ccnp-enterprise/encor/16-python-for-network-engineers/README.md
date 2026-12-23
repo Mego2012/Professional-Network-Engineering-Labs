@@ -294,6 +294,8 @@ Execution jumps to the matching `except` block; the rest of the `try` block is s
 | Lab | Description |
 |---|---|
 | [encor-lab-16-01-netmiko-paramiko-automation](labs/encor-lab-16-01-netmiko-paramiko-automation/README.md) | Concurrent show-command collection with Netmiko (TextFSM, JSON output), a dry-run-by-default config pusher with backup and diff, a raw Paramiko client with strict host keys, and an offline regex parser. |
+| [encor-lab-16-02-python-components-json-files](labs/encor-lab-16-02-python-components-json-files/README.md) | Fundamentals: Python data types, functions, exceptions and the standard library applied to RESTCONF JSON fixtures; build a schema-validated JSON VLAN plan from CSV and repair broken JSON files. |
+| [encor-lab-16-03-python-audit-tool-package-tests](labs/encor-lab-16-03-python-audit-tool-package-tests/README.md) | Advanced: a packaged config-audit tool (dataclasses, enums, generators, rule registry, JSON-schema reports, threaded Netmiko collection) with pytest tests and four classic Python bugs to troubleshoot. |
 
 ## References
 

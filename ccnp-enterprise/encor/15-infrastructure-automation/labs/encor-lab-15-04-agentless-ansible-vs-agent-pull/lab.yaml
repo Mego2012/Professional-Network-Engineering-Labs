@@ -1,0 +1,37 @@
+id: encor-lab-15-04-agentless-ansible-vs-agent-pull
+title: Agentless Push vs Agent-Based Pull - Ansible, Puppet and Chef on a Router and a Server
+track: ccnp-encor
+module: 15-infrastructure-automation
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 6.7 Compare agent vs. agentless configuration management tools, such as Chef, Puppet, Ansible, and Terraform"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Ubuntu 22.04/24.04 control node with ansible-core 2.15+ and the cisco.ios and ansible.netcommon collections (free)"
+  - >-
+    Ubuntu 24.04 VM as managed server LINUX1 (free cloud image); Puppet from the Ubuntu archive (puppet-agent on
+    24.04, puppet on 22.04) - needs package access once
+  - "Cisco Catalyst 8000V 17.9+ (CML reference platform image or own licensed image); IOL-XE on CML-Free works with Ethernet0/0"
+  - "Optional: Cinc Client (free Chef Infra Client build) on LINUX1 for the Chef task"
+summary: >-
+  Learners apply one baseline intent (NTP, syslog, banner/motd, a baseline file) to an IOS XE router and a Linux server
+  with Ansible, then to the server with Puppet run as a periodic local agent, and optionally with Chef (Cinc). They
+  observe with -vvv where modules execute, what each target must have installed, push vs pull timing, idempotency,
+  and how each model reacts to a manual change, and record the evidence in a comparison matrix.
+nodes:
+  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04 + ansible-core", role: "Ansible control node 10.0.99.50 (also NTP/syslog)"}
+  - {name: R1, type: router, image: "Catalyst 8000V 17.9", config: configs/final/R1.cfg, role: "Agentless managed node (network_cli)"}
+  - {name: LINUX1, type: server, image: "Ubuntu 24.04 cloud image", role: "Managed server - Ansible over SSH, Puppet/Chef local agent"}
+  - {name: SW-MGMT, type: switch, image: "Unmanaged emulator switch / bridge", role: "Management segment 10.0.99.0/24"}
+  - {name: EXT, type: cloud, image: "Emulator NAT / external connector", role: "Package downloads for Puppet/Cinc (once)"}
+links:
+  - {a: "AUTOMATION:eth0", b: "SW-MGMT:port1", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet1", b: "SW-MGMT:port2", subnet: "10.0.99.0/24"}
+  - {a: "LINUX1:eth0", b: "SW-MGMT:port3", subnet: "10.0.99.0/24"}
+  - {a: "LINUX1:eth1", b: "EXT:port0", subnet: "DHCP from emulator NAT"}
+objectives:
+  - "encor-350-401-v1.2:6.7"

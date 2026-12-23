@@ -1,0 +1,70 @@
+module campus-vlans-qos {
+  yang-version 1.1;
+  namespace "urn:example:yang:campus-vlans-qos";
+  prefix cvq;
+
+  import campus-vlans {
+    prefix cv;
+    revision-date 2027-03-01;
+  }
+
+  organization
+    "Professional Network Engineering Labs (teaching module)";
+  contact
+    "Not maintained as a standard; for encor-lab-19-03 only.";
+  description
+    "Adds per-VLAN QoS trust settings to campus-vlans without changing that module.";
+
+  revision 2027-03-01 {
+    description
+      "Initial revision.";
+    reference
+      "encor-lab-19-03 README.";
+  }
+
+  grouping trust-settings {
+    description
+      "Trust boundary settings reused wherever QoS is configured.";
+    leaf trust {
+      type enumeration {
+        enum untrusted {
+          description
+            "Re-mark all traffic to best effort.";
+        }
+        enum cos {
+          description
+            "Trust 802.1p CoS.";
+        }
+        enum dscp {
+          description
+            "Trust DSCP.";
+        }
+      }
+      default "untrusted";
+      description
+        "Which marking the access port trusts.";
+    }
+    leaf policy-name {
+      type string {
+        length "1..40";
+        pattern '[A-Z][A-Z0-9_-]*';
+      }
+      must "../trust != 'untrusted'" {
+        error-message
+          "A policy needs a trusted marking (cos or dscp).";
+      }
+      description
+        "MQC service-policy applied to the VLAN's access ports.";
+    }
+  }
+
+  augment "/cv:campus/cv:vlan" {
+    description
+      "QoS settings per VLAN.";
+    container qos {
+      description
+        "QoS trust and policy for the VLAN's access ports.";
+      uses trust-settings;
+    }
+  }
+}

@@ -1,0 +1,26 @@
+---
+# No secrets here:
+#   export LAB_NET_USER=netadmin
+#   read -rsp "Router password: " LAB_NET_PASSWORD && export LAB_NET_PASSWORD
+ansible_connection: ansible.netcommon.network_cli
+ansible_network_os: cisco.ios.ios
+ansible_user: "{{ lookup('ansible.builtin.env', 'LAB_NET_USER') }}"
+ansible_password: "{{ lookup('ansible.builtin.env', 'LAB_NET_PASSWORD') }}"
+ansible_become: true
+ansible_become_method: enable
+ansible_become_password: "{{ lookup('ansible.builtin.env', 'LAB_NET_PASSWORD') }}"
+
+# Site-wide intent
+intended_ntp:
+  servers:
+    - server: 10.0.99.50
+intended_logging:
+  buffered:
+    size: 64000
+    severity: informational
+  hosts:
+    - host: 10.0.99.50
+
+# Pipeline behaviour
+fail_on_drift: false
+checkpoint_file: bootflash:pre-ansible.cfg

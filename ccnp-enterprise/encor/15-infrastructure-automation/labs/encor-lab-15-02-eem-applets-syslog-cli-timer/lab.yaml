@@ -1,0 +1,34 @@
+id: encor-lab-15-02-eem-applets-syslog-cli-timer
+title: EEM Applets - Syslog, CLI, Timer and Manual Events on IOS XE
+track: ccnp-encor
+module: 15-infrastructure-automation
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 6.6 Construct an EEM applet to automate configuration, troubleshooting, or data collection"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - >-
+    Two Cisco Catalyst 8000V 17.9+ (CML reference platform image or own licensed image, 4 GB RAM each); IOSv 15.9
+    also works (rename interfaces to GigabitEthernet0/x); CML-Free can use IOL-XE (Ethernet0/x names)
+  - "Optional Ubuntu VM 10.0.99.50 as syslog/NTP server (free; rsyslog)"
+summary: >-
+  Learners build five EEM applets on R1 from a clean start, one per event detector: a syslog-triggered evidence
+  collector for a link failure, a synchronous CLI applet that blocks reload and logs who tried, a watchdog timer that
+  counts OSPF neighbours with a regular expression, a cron backup, and a manual (event none) applet that configures a
+  loopback. Each applet is triggered on purpose and verified with show event manager commands, flash files and syslog.
+nodes:
+  - {name: R1, type: router, image: "Catalyst 8000V 17.9", config: configs/final/R1.cfg, role: "EEM applets"}
+  - {name: R2, type: router, image: "Catalyst 8000V 17.9", config: configs/final/R2.cfg, role: "OSPF peer whose link is shut to trigger events"}
+  - {name: SW-MGMT, type: switch, image: "Unmanaged emulator switch / bridge", role: "Management segment 10.0.99.0/24"}
+  - {name: SYSLOG, type: server, image: "Ubuntu 22.04/24.04 with rsyslog (optional)", role: "10.0.99.50 syslog and NTP"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "SW-MGMT:port1", subnet: "10.0.99.0/24"}
+  - {a: "R2:GigabitEthernet1", b: "SW-MGMT:port2", subnet: "10.0.99.0/24"}
+  - {a: "SYSLOG:eth0", b: "SW-MGMT:port3", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet2", b: "R2:GigabitEthernet2", subnet: "10.255.12.0/30"}
+objectives:
+  - "encor-350-401-v1.2:6.6"

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -101,8 +102,13 @@ def check_value(leaf, value, path: str) -> list[str]:
     val = spec.str_to_val(errors, leaf.pos, text, leaf.i_module)
     if val is not None:
         spec.validate(errors, leaf.pos, val, "")
-    return [f"{path}: value {json.dumps(value)}: {err[2][2] if len(err[2]) > 2 else err[1]}".rstrip()
-            for err in errors]
+    return [f"{path}: value {json.dumps(value)}: {tidy(err[2][2] if len(err[2]) > 2 else err[1])}" for err in errors]
+
+
+def tidy(message: str) -> str:
+    """'pattern mismatch  for pattern defined at /long/path/x.yang:36' -> '... defined at x.yang:36'."""
+    message = re.sub(r"defined at \S*/([^/\s]+\.yang)", r"defined at \1", str(message))
+    return " ".join(message.split())
 
 
 def check_members(schema_children: list, obj, parent_module: str, path: str) -> list[str]:

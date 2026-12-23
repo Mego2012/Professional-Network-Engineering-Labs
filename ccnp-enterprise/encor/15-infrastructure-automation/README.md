@@ -323,6 +323,11 @@ It copies running-config to startup-config only if the running configuration cha
 | Lab | Description |
 |---|---|
 | [encor-lab-15-01-ansible-config-management](labs/encor-lab-15-01-ansible-config-management/README.md) | Ansible project for three IOSv routers: facts report, backups, templated baseline with check/diff, resource modules for interfaces and OSPF, verification with assertions, plus an EEM applet. |
+| [encor-lab-15-02-eem-applets-syslog-cli-timer](labs/encor-lab-15-02-eem-applets-syslog-cli-timer/README.md) | Fundamentals: five EEM applets on IOS XE, one per event detector (syslog, synchronous CLI, timer watchdog with regexp, cron, manual), each triggered and verified with `show event manager`. |
+| [encor-lab-15-03-eem-troubleshooting-automation](labs/encor-lab-15-03-eem-troubleshooting-automation/README.md) | Advanced: dual-WAN IP SLA and tracking drive EEM evidence capture, ping verdicts, correlated double-failure alarms and counter/audit applets; then a fault ticket with five broken applets. |
+| [encor-lab-15-04-agentless-ansible-vs-agent-pull](labs/encor-lab-15-04-agentless-ansible-vs-agent-pull/README.md) | Fundamentals: one baseline pushed by Ansible to IOS XE and Linux, then enforced on Linux by Puppet as a periodic agent (Chef/Cinc optional); evidence-based agent vs agentless matrix. |
+| [encor-lab-15-05-ansible-terraform-puppet-same-intent](labs/encor-lab-15-05-ansible-terraform-puppet-same-intent/README.md) | Intermediate: the same YAML intent rendered by Ansible, Terraform (local provider) and Puppet; compare preview, idempotency, state, drift and removal; optional push to IOS XE. |
+| [encor-lab-15-06-orchestration-drift-and-failure-modes](labs/encor-lab-15-06-orchestration-drift-and-failure-modes/README.md) | Advanced: offline drift audit with resource-module `parsed`, merged/replaced/overridden blast radius in check mode, serial rollout with checkpoint and rollback, failure modes, optional Terraform on the same router. |
 
 ## References
 

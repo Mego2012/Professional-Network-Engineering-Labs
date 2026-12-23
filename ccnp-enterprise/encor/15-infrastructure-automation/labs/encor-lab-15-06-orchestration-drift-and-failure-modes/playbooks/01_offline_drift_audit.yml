@@ -1,0 +1,116 @@
+---
+# Task 1: offline drift audit. No device is contacted: resource modules in state "parsed" turn saved
+# running-config text into structured data, which is compared with the intent in host_vars/group_vars.
+#   ansible-playbook playbooks/01_offline_drift_audit.yml
+#   ansible-playbook playbooks/01_offline_drift_audit.yml -e source=live    (Task 3: compare the live device)
+- name: Drift audit - intended vs actual
+  hosts: ios_routers
+  gather_facts: false
+  vars:
+    source: fixtures
+    report_dir: "{{ playbook_dir }}/../reports"
+  tasks:
+    - name: Load saved running configuration
+      ansible.builtin.set_fact:
+        running_text: "{{ lookup('ansible.builtin.file', playbook_dir ~ '/../fixtures/running/' ~ inventory_hostname ~ '.txt') }}"
+      when: source == 'fixtures'
+
+    - name: Read running configuration from the device
+      cisco.ios.ios_command:
+        commands: show running-config
+      register: live_run
+      when: source == 'live'
+
+    - name: Use live running configuration
+      ansible.builtin.set_fact:
+        running_text: "{{ live_run.stdout[0] }}"
+      when: source == 'live'
+
+    - name: Parse interfaces
+      cisco.ios.ios_interfaces:
+        running_config: "{{ running_text }}"
+        state: parsed
+      register: p_intf
+
+    - name: Parse L3 interfaces
+      cisco.ios.ios_l3_interfaces:
+        running_config: "{{ running_text }}"
+        state: parsed
+      register: p_l3
+
+    - name: Parse NTP
+      cisco.ios.ios_ntp_global:
+        running_config: "{{ running_text }}"
+        state: parsed
+      register: p_ntp
+
+    - name: Parse logging
+      cisco.ios.ios_logging_global:
+        running_config: "{{ running_text }}"
+        state: parsed
+      register: p_log
+
+    - name: Split interfaces into managed and unmanaged
+      ansible.builtin.set_fact:
+        managed_names: "{{ intended_interfaces | map(attribute='name') | list }}"
+        unmanaged_names: >-
+          {{ p_intf.parsed | map(attribute='name') | reject('in', intended_interfaces | map(attribute='name') | list) | list }}
+
+    - name: Diff - interfaces (managed only)
+      ansible.utils.fact_diff:
+        before: "{{ {'interfaces': p_intf.parsed | selectattr('name', 'in', managed_names) | sort(attribute='name')} | to_json(sort_keys=true) | from_json }}"
+        after: "{{ {'interfaces': intended_interfaces | sort(attribute='name')} | to_json(sort_keys=true) | from_json }}"
+      register: d_intf
+
+    - name: Diff - L3 interfaces (managed only)
+      ansible.utils.fact_diff:
+        before: "{{ {'l3_interfaces': p_l3.parsed | selectattr('name', 'in', managed_names) | sort(attribute='name')} | to_json(sort_keys=true) | from_json }}"
+        after: "{{ {'l3_interfaces': intended_l3 | sort(attribute='name')} | to_json(sort_keys=true) | from_json }}"
+      register: d_l3
+
+    - name: Diff - NTP
+      ansible.utils.fact_diff:
+        before: "{{ p_ntp.parsed | to_json(sort_keys=true) | from_json }}"
+        after: "{{ intended_ntp | to_json(sort_keys=true) | from_json }}"
+      register: d_ntp
+
+    - name: Diff - logging
+      ansible.utils.fact_diff:
+        before: "{{ p_log.parsed | to_json(sort_keys=true) | from_json }}"
+        after: "{{ intended_logging | to_json(sort_keys=true) | from_json }}"
+      register: d_log
+
+    - name: Summarise
+      ansible.builtin.set_fact:
+        drift:
+          host: "{{ inventory_hostname }}"
+          source: "{{ source }}"
+          interfaces: "{{ d_intf.changed }}"
+          l3_interfaces: "{{ d_l3.changed }}"
+          ntp: "{{ d_ntp.changed }}"
+          logging: "{{ d_log.changed }}"
+          unmanaged_interfaces: "{{ unmanaged_names }}"
+
+    - name: Write report
+      delegate_to: localhost
+      block:
+        - name: Report directory
+          ansible.builtin.file:
+            path: "{{ report_dir }}"
+            state: directory
+            mode: "0755"
+          run_once: true
+
+        - name: Report file
+          ansible.builtin.copy:
+            content: "{{ drift | to_nice_json }}\n"
+            dest: "{{ report_dir }}/drift-{{ inventory_hostname }}.json"
+            mode: "0644"
+
+    - name: Gate
+      ansible.builtin.assert:
+        that: >-
+          not (fail_on_drift | bool) or
+          not (drift.interfaces or drift.l3_interfaces or drift.ntp or drift.logging)
+        fail_msg: "{{ inventory_hostname }} has drifted from the intent - see reports/drift-{{ inventory_hostname }}.json"
+        success_msg: "{{ inventory_hostname }}: gate passed (fail_on_drift={{ fail_on_drift }})"

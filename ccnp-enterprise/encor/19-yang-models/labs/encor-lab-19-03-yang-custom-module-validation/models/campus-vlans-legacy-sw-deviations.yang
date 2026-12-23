@@ -1,0 +1,41 @@
+module campus-vlans-legacy-sw-deviations {
+  yang-version 1.1;
+  namespace "urn:example:yang:campus-vlans-legacy-sw-deviations";
+  prefix cvdev;
+
+  import campus-vlans {
+    prefix cv;
+    revision-date 2027-03-01;
+  }
+
+  organization
+    "Professional Network Engineering Labs (teaching module)";
+  contact
+    "Not maintained as a standard; for encor-lab-19-03 only.";
+  description
+    "How a legacy access-switch platform deviates from campus-vlans: it supports only the
+     normal VLAN range and cannot report member ports through the model.";
+
+  revision 2027-03-01 {
+    description
+      "Initial revision.";
+    reference
+      "encor-lab-19-03 README.";
+  }
+
+  deviation "/cv:campus/cv:vlan/cv:id" {
+    description
+      "Only normal-range VLANs 1-1001 are supported.";
+    deviate replace {
+      type uint16 {
+        range "1..1001";
+      }
+    }
+  }
+
+  deviation "/cv:campus/cv:vlan/cv:member-ports" {
+    description
+      "Port membership is configured per interface, not reported here.";
+    deviate not-supported;
+  }
+}

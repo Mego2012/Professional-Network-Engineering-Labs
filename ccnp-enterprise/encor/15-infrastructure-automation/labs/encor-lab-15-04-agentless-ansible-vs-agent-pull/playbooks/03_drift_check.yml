@@ -1,0 +1,31 @@
+---
+# Task 5: Ansible only sees drift when someone runs it. Use: ansible-playbook playbooks/03_drift_check.yml -K
+- name: Report drift without changing anything
+  hosts: linux_servers
+  gather_facts: false
+  tasks:
+    - name: Login message (check mode, diff)
+      ansible.builtin.copy:
+        dest: /etc/motd
+        content: "{{ baseline_banner }}\n"
+        owner: root
+        group: root
+        mode: "0644"
+      check_mode: true
+      diff: true
+      register: motd
+
+    - name: Baseline file (check mode, diff)
+      ansible.builtin.template:
+        src: ../templates/lab-baseline.conf.j2
+        dest: /etc/lab-baseline.conf
+        owner: root
+        group: root
+        mode: "0644"
+      check_mode: true
+      diff: true
+      register: baseline
+
+    - name: Summary
+      ansible.builtin.debug:
+        msg: "drift detected: motd={{ motd.changed }} baseline={{ baseline.changed }}"

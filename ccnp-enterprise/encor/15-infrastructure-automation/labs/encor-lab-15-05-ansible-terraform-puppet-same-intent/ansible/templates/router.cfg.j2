@@ -1,0 +1,17 @@
+! Rendered by Ansible from data/routers.yml - site {{ site }}
+hostname {{ item.name }}
+!
+ntp server {{ ntp_server }}
+logging host {{ syslog_server }}
+!
+interface Loopback0
+ description Router ID
+ ip address {{ item.router_id }} 255.255.255.255
+!
+{% for svc in item.services %}
+interface Loopback{{ svc.id }}
+ description {{ svc.description }}
+ ip address {{ svc.ip }} 255.255.255.255
+!
+{% endfor %}
+end

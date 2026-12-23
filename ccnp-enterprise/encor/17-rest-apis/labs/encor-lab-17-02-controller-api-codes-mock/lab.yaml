@@ -14,6 +14,7 @@ validation_status: static-review
 requirements:
   - "Linux, macOS or WSL host with Python 3.10+, requests and pytest, plus curl (all free); the included mock controller runs offline on 127.0.0.1"
   - "Optional: Cisco DevNet Catalyst Center and Catalyst SD-WAN sandboxes (free Cisco account, Internet access; reservable sandboxes need a booking)"
+  - "Optional Task 11: Cisco Catalyst 8000V 17.9+ (CML reference platform image or own licence)"
 summary: >-
   A local mock that follows the documented Catalyst Center Intent API and SD-WAN Manager REST flows lets learners
   authenticate with a token (X-Auth-Token) and with a session cookie plus X-XSRF-TOKEN, list devices with pagination,
@@ -23,8 +24,10 @@ summary: >-
 nodes:
   - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04, Python 3.10+, curl", role: "Runs controller_mock.py on 127.0.0.1:8443 and the API clients"}
   - {name: SANDBOX, type: cloud, image: "Cisco DevNet Catalyst Center / SD-WAN sandboxes (optional, Internet)", role: "Real controller APIs"}
+  - {name: BR1-CE1, type: router, image: "Catalyst 8000V 17.9", config: configs/final/BR1-CE1.cfg, role: "Optional device behind the API record (Task 11)"}
 links:
   - {a: "AUTOMATION:eth0", b: "SANDBOX:internet", note: "optional Internet access for the DevNet sandboxes"}
+  - {a: "AUTOMATION:eth1", b: "BR1-CE1:GigabitEthernet1", subnet: "10.1.99.0/24", note: "optional Task 11"}
 objectives:
   - "encor-350-401-v1.2:6.4"
   - "encor-350-401-v1.2:6.5"

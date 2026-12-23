@@ -320,6 +320,8 @@ A statement (often in a separate vendor module) declaring how an implementation 
 | Lab | Description |
 |---|---|
 | [encor-lab-19-01-yang-pyang-models-xpath](labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) | Read pyang trees, download schemas with `<get-schema>`, explore example XML/JSON payloads offline, compare native vs IETF vs OpenConfig views of the same interface over RESTCONF, and write XPath/subtree filters. |
+| [encor-lab-19-02-yang-module-json-instance](labs/encor-lab-19-02-yang-module-json-instance/README.md) | Fundamentals: write a small YANG module, lint it with pyang, construct RFC 7951 JSON instances and validate them, fix five broken instances, and render IOS configuration from valid data. |
+| [encor-lab-19-03-yang-custom-module-validation](labs/encor-lab-19-03-yang-custom-module-validation/README.md) | Advanced: augment, deviation, features and `must`; validate JSON under different device capabilities, prove revision compatibility with `--check-update-from`, and read live NETCONF capabilities. |
 
 ## References
 

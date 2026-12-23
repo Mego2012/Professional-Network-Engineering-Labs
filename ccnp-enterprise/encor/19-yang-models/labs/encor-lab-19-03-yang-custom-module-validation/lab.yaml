@@ -1,0 +1,32 @@
+id: encor-lab-19-03-yang-custom-module-validation
+title: YANG Advanced - Augment, Deviation, Features, must and Safe Model Revisions
+track: ccnp-encor
+module: 19-yang-models
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 6.3 Describe the high-level principles and benefits of a data modeling language, such as YANG"
+  - "ENCOR 350-401 v1.2: 6.2 Construct valid JSON-encoded files"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Python 3.10+, pyang 2.6+ and pytest (free); Tasks 1-7 run offline"
+  - >-
+    Optional Task 8: Cisco Catalyst 8000V 17.9+ with NETCONF (CML reference platform image or own licensed image,
+    4 GB RAM) or a free Cisco DevNet IOS XE sandbox, plus ncclient (free); CML-Free has no Catalyst 8000V
+summary: >-
+  Learners extend a teaching model the way vendors and operators do in practice: an augmenting module with a grouping
+  and a must constraint, a platform deviation module (deviate replace / not-supported), an if-feature branch that
+  devices may not implement, and a new revision checked for backward compatibility with pyang --check-update-from
+  against a candidate that breaks three RFC 7950 section 11 rules. JSON instances are validated under each schema
+  combination, and an optional task reads the features and deviations a Catalyst 8000V announces in its NETCONF hello.
+nodes:
+  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04, Python 3.10+, pyang, ncclient", role: "10.0.99.50 YANG workstation and NETCONF client"}
+  - {name: R1, type: router, image: "Catalyst 8000V 17.9", config: configs/final/R1.cfg, role: "Optional NETCONF server for Task 8"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "AUTOMATION:eth0", subnet: "10.0.99.0/24"}
+objectives:
+  - "encor-350-401-v1.2:6.3"
+  - "encor-350-401-v1.2:6.2"

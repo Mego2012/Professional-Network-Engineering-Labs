@@ -1,0 +1,17 @@
+! Rendered by Terraform from data/routers.yml - site ${site}
+hostname ${r.name}
+!
+ntp server ${ntp_server}
+logging host ${syslog_server}
+!
+interface Loopback0
+ description Router ID
+ ip address ${r.router_id} 255.255.255.255
+!
+%{ for svc in r.services ~}
+interface Loopback${svc.id}
+ description ${svc.description}
+ ip address ${svc.ip} 255.255.255.255
+!
+%{ endfor ~}
+end

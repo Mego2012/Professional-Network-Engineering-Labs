@@ -1,0 +1,30 @@
+id: encor-lab-15-05-ansible-terraform-puppet-same-intent
+title: One Intent, Three Tools - Ansible, Terraform and Puppet Compared on Idempotency, State, Drift and Deletion
+track: ccnp-encor
+module: 15-infrastructure-automation
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 6.7 Compare agent vs. agentless configuration management tools, such as Chef, Puppet, Ansible, and Terraform"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Ubuntu 22.04/24.04 workstation with ansible-core 2.15+ (free)"
+  - "Terraform 1.5+ (HashiCorp, BSL licence) or OpenTofu 1.6+ (MPL, free) - downloads the hashicorp/local provider from the registry once"
+  - "Puppet 7+ from the Ubuntu archive or Puppet packages (free) for masterless puppet apply"
+  - "Optional Task 8: Cisco Catalyst 8000V 17.9+ (CML reference platform image or own licence) and the cisco.ios collection"
+summary: >-
+  A single YAML data model for three routers is rendered into intended configuration files by an Ansible playbook, a
+  Terraform configuration using the local provider and a masterless Puppet manifest with Hiera and EPP. Learners prove
+  the outputs are identical, then compare the tools on preview, idempotency, state, drift detection and - most
+  revealing - what happens when a router is removed from the data. An optional task pushes the Terraform-rendered file
+  to an IOS XE router with Ansible.
+nodes:
+  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04 + ansible-core, Terraform/OpenTofu, Puppet", role: "All three tools; 10.0.99.50"}
+  - {name: R1, type: router, image: "Catalyst 8000V 17.9", config: configs/final/R1.cfg, role: "Optional push target (Task 8)"}
+links:
+  - {a: "AUTOMATION:eth0", b: "R1:GigabitEthernet1", subnet: "10.0.99.0/24"}
+objectives:
+  - "encor-350-401-v1.2:6.7"

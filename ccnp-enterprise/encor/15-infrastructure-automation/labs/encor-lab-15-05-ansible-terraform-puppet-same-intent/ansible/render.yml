@@ -1,0 +1,26 @@
+---
+# Render one intended configuration file per router. Runs on the control node only.
+#   ansible-playbook ansible/render.yml            (from the lab directory)
+- name: Render intended router configurations with Ansible
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars_files:
+    - ../data/routers.yml
+  vars:
+    build_dir: "{{ playbook_dir }}/../build/ansible"
+  tasks:
+    - name: Output directory
+      ansible.builtin.file:
+        path: "{{ build_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: One file per router
+      ansible.builtin.template:
+        src: templates/router.cfg.j2
+        dest: "{{ build_dir }}/{{ item.name }}.cfg"
+        mode: "0644"
+      loop: "{{ routers }}"
+      loop_control:
+        label: "{{ item.name }}"

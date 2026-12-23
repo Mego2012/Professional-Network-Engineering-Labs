@@ -1,0 +1,30 @@
+! Saved output of "show running-config" from R1 (excerpt used by the offline audit)
+hostname R1
+!
+interface Loopback0
+ description Router ID
+ ip address 10.0.0.1 255.255.255.255
+!
+interface GigabitEthernet1
+ description MGMT to SW-MGMT
+ ip address 10.0.99.11 255.255.255.0
+ negotiation auto
+!
+interface GigabitEthernet2
+ description temp change INC0042 - revert later
+ mtu 1400
+ ip address 10.255.12.1 255.255.255.252
+ negotiation auto
+!
+interface GigabitEthernet3
+ no ip address
+ shutdown
+ negotiation auto
+!
+logging buffered 64000 informational
+logging host 10.0.99.50
+logging host 192.0.2.99
+ntp server 10.0.99.50
+ntp server 10.0.99.51
+!
+end

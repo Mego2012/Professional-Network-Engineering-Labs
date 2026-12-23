@@ -1,0 +1,30 @@
+id: encor-lab-19-02-yang-module-json-instance
+title: YANG Fundamentals - Read a Module, Interpret the Tree, Write and Validate RFC 7951 JSON
+track: ccnp-encor
+module: 19-yang-models
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 6.3 Describe the high-level principles and benefits of a data modeling language, such as YANG"
+  - "ENCOR 350-401 v1.2: 6.2 Construct valid JSON-encoded files"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Linux, macOS or WSL host with Python 3.10+, pyang 2.6+ (bundles ietf-inet-types) and pytest - all free"
+  - "Optional (Task 7 step 4 only): Cisco Catalyst 9000V 17.12+ (CML reference platform image or own licence)"
+summary: >-
+  Learners read a small teaching YANG module statement by statement, lint it with pyang, map every tree-diagram symbol
+  (rw, !, *, ?, [key], typedef names) to the statements that produced it, write an RFC 7951 JSON instance document by
+  hand, validate it with a pyang-based checker, repair five instances that break the model in different ways (namespace
+  qualification, JSON types, ranges/patterns/enums, keys/mandatory leaves, unknown members), derive RESTCONF paths and
+  render validated data into IOS XE configuration to see why model-driven data is portable. All offline, 9 pytest tests.
+nodes:
+  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04, Python 3.10+, pyang", role: "Offline YANG and JSON workstation"}
+  - {name: SW1, type: multilayer-switch, image: "Catalyst 9000V 17.12", config: configs/final/SW1.cfg, role: "Optional target for the rendered configuration"}
+links:
+  - {a: "AUTOMATION:eth0", b: "SW1:GigabitEthernet0/0", subnet: "192.168.255.0/24", note: "optional, Mgmt-vrf"}
+objectives:
+  - "encor-350-401-v1.2:6.3"
+  - "encor-350-401-v1.2:6.2"

@@ -1,0 +1,60 @@
+---
+# Task 5: one router at a time, checkpoint on the device, change, verify, save - or roll back and stop.
+#   ansible-playbook playbooks/03_safe_change.yml
+- name: Safe change with checkpoint, verification and rollback
+  hosts: ios_routers
+  gather_facts: false
+  serial: 1
+  max_fail_percentage: 0
+  vars:
+    remediation_state: replaced
+  tasks:
+    - name: Checkpoint the running configuration on the device
+      cisco.ios.ios_command:
+        commands:
+          - "copy running-config {{ checkpoint_file }}"
+
+    - name: Change and verify
+      block:
+        - name: Interfaces
+          cisco.ios.ios_interfaces:
+            config: "{{ intended_interfaces }}"
+            state: "{{ remediation_state }}"
+
+        - name: L3 interfaces
+          cisco.ios.ios_l3_interfaces:
+            config: "{{ intended_l3 }}"
+            state: "{{ remediation_state }}"
+
+        - name: NTP
+          cisco.ios.ios_ntp_global:
+            config: "{{ intended_ntp }}"
+            state: replaced
+
+        - name: Logging
+          cisco.ios.ios_logging_global:
+            config: "{{ intended_logging }}"
+            state: replaced
+
+        - name: Verify - point-to-point peer answers
+          cisco.ios.ios_command:
+            commands:
+              - "ping {{ verify_peer }} repeat 5 timeout 1"
+            wait_for:
+              - result[0] contains !!!!!
+            retries: 3
+            interval: 5
+
+        - name: Save only after successful verification
+          cisco.ios.ios_config:
+            save_when: modified
+
+      rescue:
+        - name: Roll back to the checkpoint
+          cisco.ios.ios_command:
+            commands:
+              - "configure replace {{ checkpoint_file }} force"
+
+        - name: Stop the rollout
+          ansible.builtin.fail:
+            msg: "{{ inventory_hostname }}: verification failed, configuration rolled back to {{ checkpoint_file }}; remaining hosts not changed"

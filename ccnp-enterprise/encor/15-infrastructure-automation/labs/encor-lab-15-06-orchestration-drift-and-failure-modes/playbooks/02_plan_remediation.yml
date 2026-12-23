@@ -1,0 +1,50 @@
+---
+# Task 4: see what each resource-module state would send. ALWAYS run with --check first:
+#   ansible-playbook playbooks/02_plan_remediation.yml --check -e remediation_state=merged
+#   ansible-playbook playbooks/02_plan_remediation.yml --check -e remediation_state=replaced
+#   ansible-playbook playbooks/02_plan_remediation.yml --check -e remediation_state=overridden
+- name: Plan remediation per resource-module state
+  hosts: ios_routers
+  gather_facts: false
+  vars:
+    remediation_state: merged
+    allow_unsafe_override: false
+    global_state: "{{ 'merged' if remediation_state == 'merged' else 'replaced' }}"
+  tasks:
+    - name: Guard - overridden touches every interface not listed (including management)
+      ansible.builtin.assert:
+        that: remediation_state != 'overridden' or ansible_check_mode or (allow_unsafe_override | bool)
+        fail_msg: "overridden is only allowed with --check (or allow_unsafe_override=true) - read the commands first"
+
+    - name: Interfaces
+      cisco.ios.ios_interfaces:
+        config: "{{ intended_interfaces }}"
+        state: "{{ remediation_state }}"
+      register: r_intf
+
+    - name: L3 interfaces
+      cisco.ios.ios_l3_interfaces:
+        config: "{{ intended_l3 }}"
+        state: "{{ remediation_state }}"
+      register: r_l3
+
+    - name: NTP
+      cisco.ios.ios_ntp_global:
+        config: "{{ intended_ntp }}"
+        state: "{{ global_state }}"
+      register: r_ntp
+
+    - name: Logging
+      cisco.ios.ios_logging_global:
+        config: "{{ intended_logging }}"
+        state: "{{ global_state }}"
+      register: r_log
+
+    - name: Commands per module
+      ansible.builtin.debug:
+        msg:
+          state: "{{ remediation_state }}"
+          interfaces: "{{ r_intf.commands | default([]) }}"
+          l3_interfaces: "{{ r_l3.commands | default([]) }}"
+          ntp: "{{ r_ntp.commands | default([]) }}"
+          logging: "{{ r_log.commands | default([]) }}"

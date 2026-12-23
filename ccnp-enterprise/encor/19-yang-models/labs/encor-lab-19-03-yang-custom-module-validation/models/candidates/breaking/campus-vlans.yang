@@ -1,0 +1,181 @@
+module campus-vlans {
+  yang-version 1.1;
+  namespace "urn:example:yang:campus-vlans";
+  prefix cv;
+
+  import ietf-inet-types {
+    prefix inet;
+  }
+
+  organization
+    "Professional Network Engineering Labs (teaching module)";
+  contact
+    "Not maintained as a standard; for encor-lab-19-02 only.";
+  description
+    "VLAN plan of one campus site. Used to practise reading YANG, pyang tree diagrams
+     and RFC 7951 JSON instance documents.";
+
+  revision 2027-03-01 {
+    description
+      "Added feature private-vlan with container private-vlan, and the
+       optional leaf description. Backward compatible with 2026-12-01.";
+    reference
+      "encor-lab-19-03 README.";
+  }
+  revision 2026-12-01 {
+    description
+      "Initial revision.";
+    reference
+      "encor-lab-19-02 README.";
+  }
+
+  feature private-vlan {
+    description
+      "The device supports private VLANs (RFC 5517 style isolation).";
+  }
+
+  typedef vlan-id {
+    type uint16 {
+      range "1..4094";
+    }
+    description
+      "IEEE 802.1Q VLAN identifier.";
+  }
+
+  typedef vlan-name {
+    type string {
+      length "1..32";
+      pattern '[A-Za-z0-9_-]+';
+    }
+    description
+      "VLAN name: letters, digits, underscore and hyphen.";
+  }
+
+  container campus {
+    presence
+      "The site is configured. Without presence, the mandatory leaf site
+       would make this top-level container mandatory (RFC 8407 section 4.10).";
+    description
+      "Configuration of one campus site.";
+    leaf site {
+      type string {
+        length "2..16";
+      }
+      mandatory true;
+      description
+        "Site code, for example HQ.";
+    }
+    container stp {
+      description
+        "Spanning-tree settings that apply to every VLAN.";
+      leaf mode {
+        type enumeration {
+          enum rapid-pvst {
+            description
+              "Rapid per-VLAN spanning tree.";
+          }
+          enum mst {
+            description
+              "Multiple spanning tree.";
+          }
+        }
+        default "rapid-pvst";
+        description
+          "Spanning-tree mode.";
+      }
+      leaf priority {
+        type uint16 {
+          range "0..61440";
+        }
+        default "32768";
+        description
+          "Bridge priority; IOS accepts multiples of 4096.";
+      }
+    }
+    list vlan {
+      key "id";
+      description
+        "One VLAN of the site.";
+      leaf id {
+        type vlan-id;
+        description
+          "VLAN identifier (list key).";
+      }
+      leaf name {
+        type vlan-name;
+        mandatory true;
+        description
+          "VLAN name.";
+      }
+      leaf description {
+        type string {
+          length "0..80";
+        }
+        description
+          "Free text.";
+      }
+      container private-vlan {
+        if-feature "private-vlan";
+        description
+          "Private-VLAN role of this VLAN.";
+        leaf type {
+          type enumeration {
+            enum primary {
+              description
+                "Primary VLAN.";
+            }
+            enum isolated {
+              description
+                "Isolated secondary VLAN.";
+            }
+            enum community {
+              description
+                "Community secondary VLAN.";
+            }
+          }
+          description
+            "Private-VLAN type.";
+        }
+      }
+      leaf status {
+        type enumeration {
+          enum active {
+            description
+              "VLAN forwards traffic.";
+          }
+          enum suspended {
+            description
+              "VLAN exists but does not forward.";
+          }
+        }
+        default "active";
+        description
+          "Administrative state.";
+      }
+      leaf prefix-length {
+        type uint8 {
+          range "16..30";
+        }
+        description
+          "Prefix length of the VLAN subnet.";
+      }
+      leaf owner {
+        type string;
+        mandatory true;
+        description
+          "Team that owns the VLAN.";
+      }
+      leaf dhcp-snooping {
+        type boolean;
+        default "false";
+        description
+          "Enable DHCP snooping on the VLAN.";
+      }
+      leaf-list member-ports {
+        type string;
+        description
+          "Access ports, for example GigabitEthernet1/0/5.";
+      }
+    }
+  }
+}

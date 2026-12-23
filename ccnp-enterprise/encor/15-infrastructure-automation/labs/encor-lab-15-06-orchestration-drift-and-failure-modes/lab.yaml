@@ -1,0 +1,37 @@
+id: encor-lab-15-06-orchestration-drift-and-failure-modes
+title: Configuration Drift and Failure Modes - Ansible Resource Modules, Safe Rollouts and a Second Tool (Terraform)
+track: ccnp-encor
+module: 15-infrastructure-automation
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 6.7 Compare agent vs. agentless configuration management tools, such as Chef, Puppet, Ansible, and Terraform"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Ubuntu 22.04/24.04 control node with ansible-core 2.15+ and the cisco.ios, ansible.netcommon and ansible.utils collections (free)"
+  - >-
+    Two Cisco Catalyst 8000V 17.9+ (CML reference platform image or own licensed image, 4 GB RAM each); IOL-XE on
+    CML-Free for the Ansible tasks (rename interfaces)
+  - "Optional Task 7: Terraform 1.5+ or OpenTofu 1.6+ with the CiscoDevNet/iosxe provider (RESTCONF on Catalyst 8000V)"
+summary: >-
+  An offline drift audit parses saved running configurations with Ansible resource modules (state parsed) and compares
+  them with the intent, producing JSON reports and a CI-style gate. Learners then preview merged, replaced and overridden
+  remediation in check mode against two IOS XE routers and discover that overridden would remove the management
+  address, build a serial rollout with an on-device checkpoint, verification and configure-replace rollback, inject a
+  failure to watch the rollout stop, study unreachable-host behaviour, and optionally let Terraform manage a loopback
+  on the same router to observe state-based drift and two-tool ownership conflicts.
+nodes:
+  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04 + ansible-core (+ Terraform/OpenTofu)", role: "Control node 10.0.99.50, NTP/syslog"}
+  - {name: R1, type: router, image: "Catalyst 8000V 17.9", config: configs/final/R1.cfg, role: "Managed router (starts drifted)"}
+  - {name: R2, type: router, image: "Catalyst 8000V 17.9", config: configs/final/R2.cfg, role: "Managed router"}
+  - {name: SW-MGMT, type: switch, image: "Unmanaged emulator switch / bridge", role: "Management segment 10.0.99.0/24"}
+links:
+  - {a: "AUTOMATION:eth0", b: "SW-MGMT:port1", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet1", b: "SW-MGMT:port2", subnet: "10.0.99.0/24"}
+  - {a: "R2:GigabitEthernet1", b: "SW-MGMT:port3", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet2", b: "R2:GigabitEthernet2", subnet: "10.255.12.0/30"}
+objectives:
+  - "encor-350-401-v1.2:6.7"

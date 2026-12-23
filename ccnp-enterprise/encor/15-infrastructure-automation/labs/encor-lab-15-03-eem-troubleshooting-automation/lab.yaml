@@ -1,0 +1,39 @@
+id: encor-lab-15-03-eem-troubleshooting-automation
+title: EEM for Troubleshooting Automation - Track, Interface Counters, Correlation, Variables and a Fault Ticket
+track: ccnp-encor
+module: 15-infrastructure-automation
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 6.6 Construct an EEM applet to automate configuration, troubleshooting, or data collection"
+  - "ENCOR 350-401 v1.2: 4.4 Configure and verify IPSLA (used as the trigger source)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - >-
+    Cisco Catalyst 8000V 17.9+ for R1 (CML reference platform image or own licensed image, 4 GB RAM); IOL-XE on
+    CML-Free supports the same applets with Ethernet0/x names
+  - "Two Cisco IOSv 15.9 routers for ISP1 and ISP2 (CML reference image or own licence; IOL on CML-Free)"
+  - "Optional Ubuntu VM 10.0.99.50 with rsyslog (free)"
+summary: >-
+  A dual-WAN branch router uses IP SLA and object tracking for failover; learners build EEM applets that react to track
+  state, interface error counters, configuration changes and a correlated double failure, using environment variables,
+  timestamped evidence files, foreach loops, regexp, if/else, ratelimit and maxrun. They then work a ticket on an
+  inherited router whose applets fail for five reasons (string-sorted labels, maxrun, missing environment variable,
+  wrong tracked object, missing directory) and fix it using EEM history, statistics and action debugging.
+nodes:
+  - {name: R1, type: router, image: "Catalyst 8000V 17.9", config: configs/final/R1.cfg, role: "Branch router with EEM"}
+  - {name: ISP1, type: isp, image: "IOSv 15.9", config: configs/final/ISP1.cfg, role: "WAN1 provider"}
+  - {name: ISP2, type: isp, image: "IOSv 15.9", config: configs/final/ISP2.cfg, role: "WAN2 provider"}
+  - {name: SW-MGMT, type: switch, image: "Unmanaged emulator switch / bridge", role: "Management segment 10.0.99.0/24"}
+  - {name: SYSLOG, type: server, image: "Ubuntu 22.04/24.04 with rsyslog (optional)", role: "10.0.99.50 syslog and NTP"}
+links:
+  - {a: "R1:GigabitEthernet1", b: "SW-MGMT:port1", subnet: "10.0.99.0/24"}
+  - {a: "SYSLOG:eth0", b: "SW-MGMT:port2", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet2", b: "ISP1:GigabitEthernet0/0", subnet: "203.0.113.0/30"}
+  - {a: "R1:GigabitEthernet3", b: "ISP2:GigabitEthernet0/0", subnet: "198.51.100.0/30"}
+objectives:
+  - "encor-350-401-v1.2:6.6"
+  - "encor-350-401-v1.2:4.4"

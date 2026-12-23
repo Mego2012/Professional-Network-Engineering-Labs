@@ -1,0 +1,9 @@
+# Masterless stand-in for the Puppet agent's periodic pull: apply the local catalog and log the result.
+# A real agent would instead fetch its catalog from a Puppet server over HTTPS (port 8140).
+[Unit]
+Description=Lab Puppet periodic apply (stand-in for puppet agent)
+
+[Service]
+Type=oneshot
+Environment=PATH=/opt/puppetlabs/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/sh -c 'puppet apply --logdest syslog /opt/lab-puppet/manifests/site.pp'
