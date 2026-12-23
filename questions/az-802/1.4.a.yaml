@@ -1,0 +1,322 @@
+certification: az-802
+topic: "1.4.a"
+questions:
+  - id: az-802-1.4.a-q0001
+    difficulty: easy
+    type: single
+    question: "In which order are GPOs processed?"
+    choices:
+      - {id: A, text: "Domain, site, OU, local, with local winning every conflict", explanation: "Incorrect. Local is processed first and has the lowest precedence."}
+      - {id: B, text: "Site, local, OU, domain, depending on the link order", explanation: "Incorrect. The order is fixed as LSDOU."}
+      - {id: C, text: "Local, site, domain, OU (LSDOU)", explanation: "Correct. Later GPOs override earlier ones when settings conflict."}
+      - {id: D, text: "OU, domain, site, local, so that the OU is evaluated first", explanation: "Incorrect. Processing starts with the local policy."}
+    answer: [C]
+    explanation: "The GPO closest to the object (the deepest OU) wins conflicts, unless Enforced or Block Inheritance changes the result."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0002
+    difficulty: easy
+    type: single
+    question: "Within a single OU, several GPOs are linked. Which one has the highest precedence?"
+    choices:
+      - {id: A, text: "The GPO with the most configured settings in it", explanation: "Incorrect. Setting count does not matter."}
+      - {id: B, text: "Link order 1", explanation: "Correct. Link order 1 is processed last and wins."}
+      - {id: C, text: "The link with the highest link order number", explanation: "Incorrect. Higher numbers are processed first and lose."}
+      - {id: D, text: "The GPO that was created most recently in the domain", explanation: "Incorrect. Creation time does not matter."}
+    answer: [B]
+    explanation: "Change the order with Set-GPLink -Order or in GPMC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink"]
+    source: original
+
+  - id: az-802-1.4.a-q0003
+    difficulty: easy
+    type: single
+    question: "How often do domain member computers refresh Group Policy in the background by default?"
+    choices:
+      - {id: A, text: "Only at startup and logon, never in the background", explanation: "Incorrect. Background refresh is enabled by default."}
+      - {id: B, text: "Every 5 minutes, the same interval as domain controllers", explanation: "Incorrect. DCs refresh every 5 minutes."}
+      - {id: C, text: "Every 16 hours, even when nothing has changed", explanation: "Incorrect. That is the forced security settings reapply."}
+      - {id: D, text: "Every 90 minutes plus a random 0-30 minutes", explanation: "Correct. The offset avoids every computer contacting DCs at once."}
+    answer: [D]
+    explanation: "Security settings are reapplied every 16 hours even if the GPO did not change."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0004
+    difficulty: medium
+    type: single
+    question: "A parent OU has Block Inheritance. A domain-linked GPO is set to Enforced. Does the GPO apply to objects in the OU?"
+    choices:
+      - {id: A, text: "Yes; Enforced overrides Block Inheritance", explanation: "Correct. Enforced links cannot be blocked."}
+      - {id: B, text: "Only if loopback processing is also enabled", explanation: "Incorrect. Loopback is unrelated."}
+      - {id: C, text: "Only to computer settings, not user settings", explanation: "Incorrect. Enforced applies to both."}
+      - {id: D, text: "No; Block Inheritance always overrides Enforced links", explanation: "Incorrect. The reverse is true."}
+    answer: [A]
+    explanation: "Use both features sparingly; they make results hard to predict."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0005
+    difficulty: medium
+    type: single
+    question: "Password length settings in a GPO linked to an OU do not affect domain user accounts. Why?"
+    choices:
+      - {id: A, text: "Password settings apply only to computers running Server Core", explanation: "Incorrect. Not a restriction."}
+      - {id: B, text: "The OU GPO must be Enforced to apply password policy", explanation: "Incorrect. Enforcing does not change this behavior."}
+      - {id: C, text: "Domain password policy comes only from domain-linked GPOs", explanation: "Correct. OU-linked password settings affect only local accounts of computers in the OU."}
+      - {id: D, text: "Password settings work only in the Default Domain Controllers Policy", explanation: "Incorrect. That policy is linked to the DC OU."}
+    answer: [C]
+    explanation: "Use fine-grained password policies for different requirements on specific users or groups."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0006
+    difficulty: medium
+    type: single
+    question: "After installing security update MS16-072, a GPO filtered to a user group no longer applies. Authenticated Users was removed from the GPO's delegation. What fixes it?"
+    choices:
+      - {id: A, text: "Give Domain Computers Read on the GPO", explanation: "Correct. User policies are now retrieved with the computer's context."}
+      - {id: B, text: "Disable the user configuration part of the GPO", explanation: "Incorrect. This stops the settings from applying."}
+      - {id: C, text: "Give the user group Full Control on the GPO", explanation: "Incorrect. Too much permission, and the computer still cannot read the GPO."}
+      - {id: D, text: "Move the users into the Domain Controllers OU", explanation: "Incorrect. Wrong and dangerous."}
+    answer: [A]
+    explanation: "Security filtering requires Read and Apply group policy for the target, and Read for the computer."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2016/ms16-072"]
+    source: original
+
+  - id: az-802-1.4.a-q0007
+    difficulty: medium
+    type: single
+    question: "Users in a kiosk OU should get the user settings of GPOs linked to the kiosk computers' OU, replacing their normal user settings. What should you configure?"
+    choices:
+      - {id: A, text: "Loopback processing in Merge mode", explanation: "Incorrect. Merge combines both sets, with the computer's GPOs winning conflicts."}
+      - {id: B, text: "Block Inheritance on the kiosk users' OU", explanation: "Incorrect. This blocks the users' inherited GPOs only."}
+      - {id: C, text: "Enforced on all GPOs linked to the domain", explanation: "Incorrect. This raises their precedence but does not apply computer-OU user settings."}
+      - {id: D, text: "Loopback processing in Replace mode", explanation: "Correct. User settings come only from GPOs that apply to the computer."}
+    answer: [D]
+    explanation: "Loopback is a computer setting: Computer Configuration > Administrative Templates > System > Group Policy > Configure user Group Policy loopback processing mode."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0008
+    difficulty: medium
+    type: single
+    question: "What is the Central Store for ADMX files?"
+    choices:
+      - {id: A, text: "A Windows Update catalog for Group Policy extensions", explanation: "Incorrect. No such catalog exists."}
+      - {id: B, text: "A PolicyDefinitions folder in SYSVOL used by all editors", explanation: "Correct. \\\\corp.example.com\\SYSVOL\\corp.example.com\\Policies\\PolicyDefinitions."}
+      - {id: C, text: "A database on the PDC emulator that stores GPO links", explanation: "Incorrect. Links are stored on the domain or OU objects."}
+      - {id: D, text: "The local C:\\Windows\\PolicyDefinitions folder of each admin", explanation: "Incorrect. That is the local store used when no central store exists."}
+    answer: [B]
+    explanation: "Copy updated ADMX and ADML files to the central store so every editor sees the same templates."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-client/group-policy/create-and-manage-central-store"]
+    source: original
+
+  - id: az-802-1.4.a-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. Why is the GPO 'Kiosk-Lockdown' not applied to KIOSK01?
+      ```
+      C:\> gpresult /scope computer /r
+      ...
+          The following GPOs were not applied because they were filtered out
+          -------------------------------------------------------------------
+              Kiosk-Lockdown
+                  Filtering:  Denied (WMI Filter)
+      ```
+    choices:
+      - {id: A, text: "The GPO has no computer settings configured", explanation: "Incorrect. That would show Empty."}
+      - {id: B, text: "The WMI filter linked to the GPO evaluated to false on KIOSK01", explanation: "Correct. WMI filters are evaluated on the client."}
+      - {id: C, text: "The GPO is linked to a site instead of to the OU of KIOSK01", explanation: "Incorrect. Link location is not reported as a WMI denial."}
+      - {id: D, text: "KIOSK01 lacks Read and Apply permission on the GPO", explanation: "Incorrect. That would show Denied (Security)."}
+    answer: [B]
+    explanation: "Test the WMI query locally with Get-CimInstance -Query '<query>'."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0010
+    difficulty: easy
+    type: single
+    question: "Which command applies new GPO settings immediately on the local computer?"
+    choices:
+      - {id: A, text: "gpupdate /force", explanation: "Correct. It reapplies all settings, not just changed ones."}
+      - {id: B, text: "Invoke-GPUpdate -Local -Report", explanation: "Incorrect. No such parameters."}
+      - {id: C, text: "secedit /refreshpolicy machine_policy", explanation: "Incorrect. This was the Windows 2000 method."}
+      - {id: D, text: "gpresult /force", explanation: "Incorrect. gpresult only reports results."}
+    answer: [A]
+    explanation: "Invoke-GPUpdate -Computer <name> -RandomDelayInMinutes 0 refreshes policy on remote computers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/grouppolicy/invoke-gpupdate"]
+    source: original
+
+  - id: az-802-1.4.a-q0011
+    difficulty: medium
+    type: single
+    question: "Which statement about a GPO's two parts is correct?"
+    choices:
+      - {id: A, text: "The GPT is stored in the registry of each client", explanation: "Incorrect. Clients store only applied results."}
+      - {id: B, text: "The GPC and GPT are both stored only in SYSVOL", explanation: "Incorrect. The container part is in AD."}
+      - {id: C, text: "GPC in AD, GPT in SYSVOL", explanation: "Correct. Both must replicate for the GPO to work."}
+      - {id: D, text: "The GPC is stored on the PDC emulator only", explanation: "Incorrect. The GPC replicates to all DCs."}
+    answer: [C]
+    explanation: "Version mismatches between GPC and GPT usually point to SYSVOL (DFSR) replication issues."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0012
+    difficulty: medium
+    type: single
+    question: "What does Backup-GPO NOT save?"
+    choices:
+      - {id: A, text: "The GPO's settings in the Computer Configuration part", explanation: "Incorrect. Settings are backed up."}
+      - {id: B, text: "The GPO's security filtering", explanation: "Incorrect. Delegation is backed up."}
+      - {id: C, text: "The GPO's WMI filter link", explanation: "Incorrect. The filter link is recorded, although the filter itself is separate."}
+      - {id: D, text: "The GPO's links to sites, domains and OUs", explanation: "Correct. Links are stored on the linked containers."}
+    answer: [D]
+    explanation: "Document links separately, for example with Get-GPInheritance or a GPO report."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/grouppolicy/backup-gpo"]
+    source: original
+
+  - id: az-802-1.4.a-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two cmdlets create a new GPO and link it, enforced, to OU=Servers? (Choose two.)"
+    choices:
+      - {id: A, text: "Set-GPInheritance -Target \"OU=Servers,DC=corp,DC=example,DC=com\" -IsBlocked Yes", explanation: "Incorrect. This blocks inheritance."}
+      - {id: B, text: "Import-GPO -BackupGpoName Srv-Baseline -CreateIfNeeded -Link", explanation: "Incorrect. Import-GPO has no -Link parameter."}
+      - {id: C, text: "New-GPO -Name Srv-Baseline", explanation: "Correct. Creates the GPO."}
+      - {id: D, text: "New-GPLink -Name Srv-Baseline -Target \"OU=Servers,DC=corp,DC=example,DC=com\" -Enforced Yes", explanation: "Correct. Links and enforces it."}
+      - {id: E, text: "Get-GPResultantSetOfPolicy -ReportType Html", explanation: "Incorrect. This produces an RSoP report."}
+    answer: [C, D]
+    explanation: "Use Set-GPPermission to apply security filtering."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink"]
+    source: original
+
+  - id: az-802-1.4.a-q0014
+    difficulty: hard
+    type: single
+    question: "A GPO is linked to CN=Computers, but computers in that container do not get it. Why?"
+    choices:
+      - {id: A, text: "CN=Computers is excluded by a default WMI filter", explanation: "Incorrect. No such default filter exists."}
+      - {id: B, text: "CN=Computers is not an OU", explanation: "Correct. Only sites, domains and OUs accept links."}
+      - {id: C, text: "Computers in that container process only user settings", explanation: "Incorrect. Not true."}
+      - {id: D, text: "The GPO must be linked to Domain Computers instead", explanation: "Incorrect. GPOs cannot be linked to groups."}
+    answer: [B]
+    explanation: "Redirect new computers to an OU with redircmp, or move them."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0015
+    difficulty: hard
+    type: single
+    question: "Event 1058 appears on many clients: Group Policy failed to read gpt.ini from SYSVOL. Which areas should you investigate?"
+    choices:
+      - {id: A, text: "SYSVOL access, DFSR health and permissions", explanation: "Correct. The client cannot read the GPT."}
+      - {id: B, text: "The Password Replication Policy of the branch RODC", explanation: "Incorrect. PRP concerns password caching."}
+      - {id: C, text: "The WMI repository of each client", explanation: "Incorrect. This would cause WMI filter issues."}
+      - {id: D, text: "The schema version of the forest and the RID pool", explanation: "Incorrect. Not related."}
+    answer: [A]
+    explanation: "Test with dir \\\\corp.example.com\\SYSVOL\\corp.example.com\\Policies and check DFS Replication events."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0016
+    difficulty: easy
+    type: single
+    question: "Which GPO setting area is applied when a user signs in, regardless of the computer used?"
+    choices:
+      - {id: A, text: "Computer Configuration", explanation: "Incorrect. Computer settings follow the computer account."}
+      - {id: B, text: "Preferences only", explanation: "Incorrect. Preferences exist in both parts."}
+      - {id: C, text: "User Configuration", explanation: "Correct. User settings follow the user account's OU."}
+      - {id: D, text: "Starter GPO", explanation: "Incorrect. Starter GPOs are templates."}
+    answer: [C]
+    explanation: "Loopback changes which user settings apply based on the computer."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0017
+    difficulty: medium
+    type: single
+    question: "What is the purpose of a Starter GPO?"
+    choices:
+      - {id: A, text: "A GPO that applies only to domain controllers during promotion", explanation: "Incorrect. Not a starter GPO."}
+      - {id: B, text: "A GPO processed before the local policy at startup", explanation: "Incorrect. No such processing stage."}
+      - {id: C, text: "A GPO that stores backups of all other GPOs", explanation: "Incorrect. Backups are files, not GPOs."}
+      - {id: D, text: "A template for creating new GPOs", explanation: "Correct. New GPOs can be created from it."}
+    answer: [D]
+    explanation: "Starter GPOs contain only Administrative Template settings."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0018
+    difficulty: hard
+    type: single
+    question: "A user setting in a GPO linked to OU=Servers is not applied to admins who sign in to servers. The admins' accounts are in OU=Admins. What should you do?"
+    choices:
+      - {id: A, text: "Enable loopback processing in a GPO that applies to the servers", explanation: "Correct. User settings normally follow the user's OU."}
+      - {id: B, text: "Block Inheritance on OU=Admins and on OU=Servers", explanation: "Incorrect. This blocks more GPOs instead of adding."}
+      - {id: C, text: "Raise the link order of the GPO on OU=Servers to 1", explanation: "Incorrect. Link order only matters for objects in the OU."}
+      - {id: D, text: "Enforce the GPO link on OU=Servers so that it wins", explanation: "Incorrect. Enforcement does not change the target object type."}
+    answer: [A]
+    explanation: "With Merge mode, the admins keep their normal settings plus the server OU's user settings."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0019
+    difficulty: medium
+    type: single
+    question: "Which tool predicts the effect of moving a user to another OU before you move it?"
+    choices:
+      - {id: A, text: "Get-GPInheritance for the current OU", explanation: "Incorrect. This shows link inheritance only."}
+      - {id: B, text: "Group Policy Modeling in GPMC", explanation: "Correct. It simulates RSoP for a hypothetical location or membership."}
+      - {id: C, text: "Group Policy Results in GPMC", explanation: "Incorrect. Results reports what was actually applied."}
+      - {id: D, text: "gpresult /h on the user's computer", explanation: "Incorrect. This reports current applied policy."}
+    answer: [B]
+    explanation: "Modeling runs on a DC (Windows Server 2003 or later) and supports slow link and loopback simulation."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0020
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that creates the GPO 'Srv-Firewall', links it to OU=Servers,DC=corp,DC=example,DC=com with link order 1, filters it to the group Web-Servers, and forces a refresh on WEB01."
+    model_answer: |-
+      New-GPO -Name Srv-Firewall
+      New-GPLink -Name Srv-Firewall -Target "OU=Servers,DC=corp,DC=example,DC=com" -Order 1
+      Set-GPPermission -Name Srv-Firewall -TargetName "Authenticated Users" -TargetType Group `
+          -PermissionLevel GpoRead -Replace
+      Set-GPPermission -Name Srv-Firewall -TargetName Web-Servers -TargetType Group `
+          -PermissionLevel GpoApply
+      Invoke-GPUpdate -Computer WEB01 -RandomDelayInMinutes 0 -Force
+    explanation: "Authenticated Users keeps Read (needed after MS16-072) but loses Apply; Web-Servers gets Read and Apply."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink", "https://learn.microsoft.com/en-us/powershell/module/grouppolicy/set-gppermission"]
+    source: original
+
+  - id: az-802-1.4.a-q0021
+    difficulty: medium
+    type: single
+    question: "How often do domain controllers refresh Group Policy in the background?"
+    choices:
+      - {id: A, text: "Every 90 minutes, like other domain members", explanation: "Incorrect. That is the member default."}
+      - {id: B, text: "Only when they restart or when an administrator runs gpupdate", explanation: "Incorrect. Background refresh occurs."}
+      - {id: C, text: "Every 5 minutes", explanation: "Correct. DCs refresh more frequently than members."}
+      - {id: D, text: "Every 16 hours, like the security settings reapply", explanation: "Incorrect. That is the forced security reapply."}
+    answer: [C]
+    explanation: "The interval can be changed with Group Policy refresh interval settings for DCs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original
+
+  - id: az-802-1.4.a-q0022
+    difficulty: hard
+    type: single
+    question: "A computer is on a slow link (below 500 kbps by default). Which processing is still always applied?"
+    choices:
+      - {id: A, text: "Scripts and disk quota settings only", explanation: "Incorrect. These can be skipped on slow links."}
+      - {id: B, text: "Software installation and folder redirection", explanation: "Incorrect. These are skipped on slow links by default."}
+      - {id: C, text: "No policy is applied on slow links", explanation: "Incorrect. Core extensions still apply."}
+      - {id: D, text: "Security and registry settings", explanation: "Correct. These extensions cannot be turned off on slow links."}
+    answer: [D]
+    explanation: "Slow link detection threshold is configurable in Group Policy slow link detection."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing"]
+    source: original

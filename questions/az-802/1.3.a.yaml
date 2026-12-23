@@ -1,0 +1,335 @@
+certification: az-802
+topic: "1.3.a"
+questions:
+  - id: az-802-1.3.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which group scope can contain members only from its own domain but can be granted permissions in any trusting domain?"
+    choices:
+      - {id: A, text: "Global", explanation: "Correct. Global groups hold accounts from their own domain."}
+      - {id: B, text: "Universal", explanation: "Incorrect. Universal groups can hold members from any domain in the forest."}
+      - {id: C, text: "Domain local", explanation: "Incorrect. Domain local groups can hold members from any trusted domain."}
+      - {id: D, text: "Local (computer)", explanation: "Incorrect. Local groups exist on a single computer."}
+    answer: [A]
+    explanation: "AGDLP: Accounts go into Global groups, Global groups into Domain Local groups, and Permissions are granted to Domain Local groups."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.a-q0002
+    difficulty: easy
+    type: single
+    question: "Following AGDLP, to which group should you grant NTFS permissions on a file share?"
+    choices:
+      - {id: A, text: "The individual user accounts directly", explanation: "Incorrect. Direct permissions are hard to manage."}
+      - {id: B, text: "A global group that contains the users", explanation: "Incorrect. Global groups are nested into domain local groups."}
+      - {id: C, text: "The Domain Users universal group", explanation: "Incorrect. Domain Users is a global group, and broad groups break least privilege."}
+      - {id: D, text: "A domain local group", explanation: "Correct. Permissions are assigned to domain local groups."}
+    answer: [D]
+    explanation: "In multi-domain forests, AGUDLP adds universal groups between global and domain local."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which group type cannot be used to assign permissions?"
+    choices:
+      - {id: A, text: "Security universal group", explanation: "Incorrect. Security groups can be assigned permissions."}
+      - {id: B, text: "Security global group", explanation: "Incorrect. Security groups can be assigned permissions."}
+      - {id: C, text: "Distribution", explanation: "Correct. Distribution groups are for email lists only."}
+      - {id: D, text: "Security domain local group", explanation: "Incorrect. These are meant for permissions."}
+    answer: [C]
+    explanation: "A distribution group can be converted to a security group if needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.a-q0004
+    difficulty: easy
+    type: single
+    question: "What is the maximum length of the sAMAccountName (pre-Windows 2000 logon name) of a user?"
+    choices:
+      - {id: A, text: "256 characters", explanation: "Incorrect. Not the limit for this attribute."}
+      - {id: B, text: "20 characters", explanation: "Correct. The logon name is limited to 20 characters."}
+      - {id: C, text: "64 characters", explanation: "Incorrect. Not the limit; user logon names are restricted to 20 characters."}
+      - {id: D, text: "15 characters", explanation: "Incorrect. 15 is the NetBIOS computer name limit."}
+    answer: [B]
+    explanation: "sAMAccountName must be unique in the domain; the UPN must be unique in the forest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser"]
+    source: original
+
+  - id: az-802-1.3.a-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is wrong with the script?
+      ```
+      New-ADUser -Name "Lina Haddad" -SamAccountName lhaddad `
+          -UserPrincipalName lhaddad@corp.example.com `
+          -Path "OU=Staff,DC=corp,DC=example,DC=com" `
+          -Enabled $true
+      ```
+    choices:
+      - {id: A, text: "-UserPrincipalName must use the NetBIOS domain name", explanation: "Incorrect. UPNs use a DNS-style suffix."}
+      - {id: B, text: "The account has no password, so it is created disabled", explanation: "Correct. Without -AccountPassword, New-ADUser cannot enable the account in a domain with a password policy."}
+      - {id: C, text: "-Name cannot contain a space unless it is quoted twice", explanation: "Incorrect. Names can contain spaces."}
+      - {id: D, text: "-Path must point to CN=Users and cannot use an OU", explanation: "Incorrect. Any OU can be the path."}
+    answer: [B]
+    explanation: "Add -AccountPassword (Read-Host -AsSecureString 'Initial password') -ChangePasswordAtLogon $true."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser"]
+    source: original
+
+  - id: az-802-1.3.a-q0006
+    difficulty: medium
+    type: single
+    question: "A global group in corp.example.com must include users from child.corp.example.com. What should you do?"
+    choices:
+      - {id: A, text: "Use a universal or domain local group instead", explanation: "Correct. Global groups accept members only from their own domain."}
+      - {id: B, text: "Create a shortcut trust between the two domains first", explanation: "Incorrect. Trust changes do not alter group scope rules."}
+      - {id: C, text: "Convert the users to contacts in corp.example.com", explanation: "Incorrect. Contacts are not security principals."}
+      - {id: D, text: "Add the users directly; global groups accept any forest member", explanation: "Incorrect. This is the rule for universal groups."}
+    answer: [A]
+    explanation: "Typical design: users into global groups in their own domain, global groups into a universal or domain local group."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.a-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two group scope conversions are allowed directly? (Choose two.)"
+    choices:
+      - {id: A, text: "Domain local to global directly", explanation: "Incorrect. Not allowed; convert to universal first and the group must not contain domain local groups."}
+      - {id: B, text: "Global to universal, if the group is not a member of another global group", explanation: "Correct. This is a valid conversion."}
+      - {id: C, text: "Universal to domain local, at any time", explanation: "Correct. This conversion has no restrictions."}
+      - {id: D, text: "Global to domain local directly", explanation: "Incorrect. It must go through universal first."}
+      - {id: E, text: "Universal to global when it contains another universal group", explanation: "Incorrect. It must contain no universal groups."}
+    answer: [B, C]
+    explanation: "Domain local to universal is allowed if it contains no other domain local groups."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.a-q0008
+    difficulty: medium
+    type: single
+    question: "Which cmdlet finds user accounts that have not logged on in the last 90 days?"
+    choices:
+      - {id: A, text: "Search-ADAccount -LockedOut -TimeSpan 90 -UsersOnly", explanation: "Incorrect. -LockedOut finds locked accounts."}
+      - {id: B, text: "Get-ADUser -Filter * -Properties LastLogon -Inactive 90", explanation: "Incorrect. No -Inactive parameter exists."}
+      - {id: C, text: "Get-ADComputer -Filter 'Enabled -eq $false' -Users -TimeSpan 90", explanation: "Incorrect. That targets computers."}
+      - {id: D, text: "Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly", explanation: "Correct. It uses lastLogonTimestamp."}
+    answer: [D]
+    explanation: "lastLogonTimestamp replicates with a 9-14 day lag, so it is accurate enough for stale-account reports but not real-time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/search-adaccount"]
+    source: original
+
+  - id: az-802-1.3.a-q0009
+    difficulty: medium
+    type: single
+    question: "A user was added to a security group but still cannot access a share. What should the user do?"
+    choices:
+      - {id: A, text: "Wait for the KCC to run on the file server", explanation: "Incorrect. The KCC builds replication topology."}
+      - {id: B, text: "Run ipconfig /registerdns on the client", explanation: "Incorrect. DNS registration is unrelated."}
+      - {id: C, text: "Sign out and sign in again to get a new token", explanation: "Correct. Group SIDs are added to the token at logon."}
+      - {id: D, text: "Run gpupdate /force to refresh the group membership", explanation: "Incorrect. gpupdate does not refresh tokens."}
+    answer: [C]
+    explanation: "Check with whoami /groups; for network sessions, klist purge clears Kerberos tickets."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.a-q0010
+    difficulty: medium
+    type: single
+    question: "How many computers can an authenticated user join to the domain by default?"
+    choices:
+      - {id: A, text: "5, after which a domain admin must approve", explanation: "Incorrect. Not the default."}
+      - {id: B, text: "Unlimited when they are members of Domain Users", explanation: "Incorrect. The quota limits it to 10."}
+      - {id: C, text: "10", explanation: "Correct. Controlled by ms-DS-MachineAccountQuota on the domain object."}
+      - {id: D, text: "0, only Domain Admins can join computers", explanation: "Incorrect. Users can join up to the quota by default."}
+    answer: [C]
+    explanation: "Many organizations set the quota to 0 and delegate the right to create computer objects in specific OUs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/default-workstation-numbers-join-domain"]
+    source: original
+
+  - id: az-802-1.3.a-q0011
+    difficulty: medium
+    type: single
+    question: "Which tool shows the PowerShell equivalent of the actions you perform in its GUI?"
+    choices:
+      - {id: A, text: "Active Directory Administrative Center", explanation: "Correct. ADAC logs the cmdlets for each action."}
+      - {id: B, text: "Group Policy Management Console with the Status tab", explanation: "Incorrect. Not PowerShell history."}
+      - {id: C, text: "Active Directory Sites and Services in its default view", explanation: "Incorrect. No history pane."}
+      - {id: D, text: "Active Directory Users and Computers in Advanced Features view", explanation: "Incorrect. ADUC does not show PowerShell."}
+    answer: [A]
+    explanation: "ADAC also manages the AD Recycle Bin and fine-grained password policies."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/introduction-to-active-directory-administrative-center-enhancements--level-100-"]
+    source: original
+
+  - id: az-802-1.3.a-q0012
+    difficulty: medium
+    type: single
+    question: "Finance users need a stricter password policy than the rest of the domain. What should you use?"
+    choices:
+      - {id: A, text: "A GPO with password settings linked to the Finance OU", explanation: "Incorrect. Domain account password policy is read only from domain-linked GPOs."}
+      - {id: B, text: "A fine-grained password policy for a Finance group", explanation: "Correct. PSOs apply to users and global security groups."}
+      - {id: C, text: "A WMI filter on the Default Domain Policy for Finance computers", explanation: "Incorrect. WMI filters target computers, not accounts."}
+      - {id: D, text: "A second domain with its own Default Domain Policy for Finance", explanation: "Incorrect. A new domain is unnecessary."}
+    answer: [B]
+    explanation: "New-ADFineGrainedPasswordPolicy then Add-ADFineGrainedPasswordPolicySubject; the lowest precedence number wins."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies"]
+    source: original
+
+  - id: az-802-1.3.a-q0013
+    difficulty: hard
+    type: single
+    question: "A user is subject to two PSOs: one applied directly with precedence 20 and one through a group with precedence 10. Which PSO applies?"
+    choices:
+      - {id: A, text: "Neither; the Default Domain Policy applies on conflicts", explanation: "Incorrect. A conflict does not revert to the domain policy."}
+      - {id: B, text: "Both PSOs are merged, taking the strictest settings", explanation: "Incorrect. PSOs are not merged."}
+      - {id: C, text: "The group PSO with precedence 10", explanation: "Incorrect. Lower precedence wins only among group-linked PSOs."}
+      - {id: D, text: "The directly applied PSO with precedence 20", explanation: "Correct. A PSO linked directly to the user wins over group-linked PSOs."}
+    answer: [D]
+    explanation: "Check the result with Get-ADUserResultantPasswordPolicy -Identity <user>."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/fine-grained-password-policies"]
+    source: original
+
+  - id: az-802-1.3.a-q0014
+    difficulty: medium
+    type: single
+    question: "An OU cannot be deleted because 'Protect object from accidental deletion' is enabled. How do you remove the protection in PowerShell?"
+    choices:
+      - {id: A, text: "Remove-ADOrganizationalUnit -Identity <OU DN> -Force", explanation: "Incorrect. -Force does not override the deny ACE."}
+      - {id: B, text: "Disable-ADOptionalFeature 'Recycle Bin Feature'", explanation: "Incorrect. The Recycle Bin cannot be disabled and is unrelated."}
+      - {id: C, text: "Set-ADObject <OU DN> -ProtectedFromAccidentalDeletion $false", explanation: "Correct. Then Remove-ADOrganizationalUnit works."}
+      - {id: D, text: "Set-ADOrganizationalUnit -Identity <OU DN> -Recursive $true", explanation: "Incorrect. No such parameter."}
+    answer: [C]
+    explanation: "Protection is an Everyone Deny Delete ACE; in ADUC enable Advanced Features to see the Object tab."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adobject"]
+    source: original
+
+  - id: az-802-1.3.a-q0015
+    difficulty: medium
+    type: single
+    question: "An account is locked out repeatedly. Where do you find the computer causing the bad password attempts?"
+    choices:
+      - {id: A, text: "Security event 4740 on the PDC emulator", explanation: "Correct. The event shows the caller computer name."}
+      - {id: B, text: "System event 1058 on the user's workstation", explanation: "Incorrect. 1058 is a Group Policy SYSVOL access error."}
+      - {id: C, text: "Directory Service event 2042 on any DC", explanation: "Incorrect. 2042 is about tombstone lifetime."}
+      - {id: D, text: "Netlogon event 5807 on the local DC", explanation: "Incorrect. 5807 is about clients without a site."}
+    answer: [A]
+    explanation: "Unlock with Unlock-ADAccount and find locked accounts with Search-ADAccount -LockedOut."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/unlock-adaccount"]
+    source: original
+
+  - id: az-802-1.3.a-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two practices are recommended when an employee leaves? (Choose two.)"
+    choices:
+      - {id: A, text: "Delete the account later, after data and services are reviewed", explanation: "Correct. Deletion is permanent for the SID."}
+      - {id: B, text: "Disable the account first and move it to a disabled-users OU", explanation: "Correct. Disabling keeps the SID and data intact."}
+      - {id: C, text: "Delete the account immediately and recreate it if needed", explanation: "Incorrect. A recreated account has a new SID."}
+      - {id: D, text: "Rename the account to the next employee's name", explanation: "Incorrect. Reusing accounts breaks auditing."}
+      - {id: E, text: "Reset the password to a value known by the help desk", explanation: "Incorrect. Shared knowledge of passwords is insecure."}
+    answer: [A, B]
+    explanation: "Disable-ADAccount and Move-ADObject are the usual commands."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/disable-adaccount"]
+    source: original
+
+  - id: az-802-1.3.a-q0017
+    difficulty: hard
+    type: single
+    question: "New users must be created in bulk from users.csv. Which approach meets security guidance?"
+    choices:
+      - {id: A, text: "dsadd user with -pwd typed in a batch file", explanation: "Incorrect. Passwords in batch files are exposed."}
+      - {id: B, text: "Import-Csv with a Password column in plain text converted inside the script", explanation: "Incorrect. Plain-text passwords in files are a risk."}
+      - {id: C, text: "csvde -i -f users.csv including unicodePwd values in clear text", explanation: "Incorrect. csvde cannot set passwords and plain text is unsafe."}
+      - {id: D, text: "Import-Csv to New-ADUser with passwords as SecureString", explanation: "Correct. Avoid storing passwords in the file or script."}
+    answer: [D]
+    explanation: "Prompt once (Read-Host -AsSecureString) or generate per-user random passwords delivered by a secure channel; set -ChangePasswordAtLogon $true."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser"]
+    source: original
+
+  - id: az-802-1.3.a-q0018
+    difficulty: easy
+    type: single
+    question: "Which group is the built-in way to give stronger credential protections (no NTLM, no delegation, no cached credentials) to privileged users?"
+    choices:
+      - {id: A, text: "Remote Management Users", explanation: "Incorrect. This grants WinRM access."}
+      - {id: B, text: "Protected Users", explanation: "Correct. Members get non-configurable protections."}
+      - {id: C, text: "Allowed RODC Password Replication Group", explanation: "Incorrect. This controls RODC caching."}
+      - {id: D, text: "Account Operators", explanation: "Incorrect. This group grants privileges, not protections."}
+    answer: [B]
+    explanation: "Do not add service or computer accounts to Protected Users."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group"]
+    source: original
+
+  - id: az-802-1.3.a-q0019
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that creates the global security group BR1-Users in OU=Groups,DC=corp,DC=example,DC=com, creates user Omar (omar@corp.example.com) in OU=Staff with a prompted initial password that must be changed, and adds Omar to the group."
+    model_answer: |-
+      New-ADGroup -Name BR1-Users -GroupScope Global -GroupCategory Security `
+          -Path "OU=Groups,DC=corp,DC=example,DC=com"
+      New-ADUser -Name Omar -SamAccountName omar -UserPrincipalName omar@corp.example.com `
+          -Path "OU=Staff,DC=corp,DC=example,DC=com" `
+          -AccountPassword (Read-Host -AsSecureString "Initial password") `
+          -ChangePasswordAtLogon $true -Enabled $true
+      Add-ADGroupMember -Identity BR1-Users -Members omar
+    explanation: "The password is never written in the script; group scope and category are explicit."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adgroup"]
+    source: original
+
+  - id: az-802-1.3.a-q0020
+    difficulty: hard
+    type: single
+    question: "Creating a user fails with an error that the name already exists, but no user with that sAMAccountName exists in the domain. What else must be unique?"
+    choices:
+      - {id: A, text: "The display name across the domain", explanation: "Incorrect. Display names need not be unique."}
+      - {id: B, text: "The UPN across the forest", explanation: "Correct. UPNs must be unique in the forest; search the Global Catalog."}
+      - {id: C, text: "The description across the domain", explanation: "Incorrect. Descriptions are free text."}
+      - {id: D, text: "The manager attribute across the forest", explanation: "Incorrect. Not a uniqueness constraint."}
+    answer: [B]
+    explanation: "Search: Get-ADUser -Filter \"UserPrincipalName -eq 'x@corp.example.com'\" -Server dc01.corp.example.com:3268."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-aduser"]
+    source: original
+
+  - id: az-802-1.3.a-q0021
+    difficulty: medium
+    type: single
+    question: "Which delegation method lets help-desk staff reset passwords only for users in OU=Staff?"
+    choices:
+      - {id: A, text: "Delegation of Control Wizard on OU=Staff", explanation: "Correct. It writes the needed ACEs on the OU."}
+      - {id: B, text: "Link a GPO with the password policy to OU=Staff", explanation: "Incorrect. GPOs do not delegate AD permissions."}
+      - {id: C, text: "Add help desk to Account Operators in the domain", explanation: "Incorrect. Account Operators has domain-wide rights."}
+      - {id: D, text: "Add help desk to Domain Admins with logon restrictions", explanation: "Incorrect. Far too much privilege."}
+    answer: [A]
+    explanation: "Test the effective rights with a help-desk account, and review ACLs with dsacls or the Security tab."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.a-q0022
+    difficulty: hard
+    type: single
+    question: "A help-desk user who was delegated 'Reset user passwords' on OU=Staff cannot reset the password of an administrator whose account is in OU=Staff. Why?"
+    choices:
+      - {id: A, text: "OU delegation works only for users that are members of Domain Users in the OU", explanation: "Incorrect. Primary group does not affect delegation."}
+      - {id: B, text: "Delegation applies only to accounts created after the delegation was configured", explanation: "Incorrect. Delegation applies to existing and new objects."}
+      - {id: C, text: "AdminSDHolder protection replaced the delegated ACEs on the protected account", explanation: "Correct. SDProp resets ACLs of protected accounts every 60 minutes."}
+      - {id: D, text: "Password resets require the PDC emulator to be located in the same site as the user", explanation: "Incorrect. Resets are forwarded to the PDC emulator from any site."}
+    answer: [C]
+    explanation: "Members of protected groups (adminCount=1) get the AdminSDHolder ACL with inheritance disabled; manage them with privileged accounts only."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory"]
+    source: original
+
+  - id: az-802-1.3.a-q0023
+    difficulty: hard
+    type: single
+    question: "Group G1 is a domain local group that contains another domain local group. You try to convert G1 to universal. What happens?"
+    choices:
+      - {id: A, text: "The conversion succeeds and the nested group is silently removed", explanation: "Incorrect. AD does not silently remove members."}
+      - {id: B, text: "The conversion succeeds and the nested group is converted as well", explanation: "Incorrect. Nested groups are not converted automatically."}
+      - {id: C, text: "The conversion succeeds only on the PDC emulator of the domain", explanation: "Incorrect. Any writable DC can process it if the rules are met."}
+      - {id: D, text: "The conversion fails until the nested domain local group is removed", explanation: "Correct. Universal groups cannot contain domain local groups."}
+    answer: [D]
+    explanation: "Rules: domain local to universal only if it has no domain local members; global to universal only if it is not a member of another global group."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original

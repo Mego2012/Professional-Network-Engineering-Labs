@@ -1,0 +1,324 @@
+certification: az-802
+topic: "2.1.b"
+questions:
+  - id: az-802-2.1.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which TCP ports do WinRM listeners use by default?"
+    choices:
+      - {id: A, text: "5985 (HTTP), 5986 (HTTPS)", explanation: "Correct. Traffic over HTTP is still encrypted by Kerberos or NTLM at message level."}
+      - {id: B, text: "22 for SSH and 5986 for HTTPS", explanation: "Incorrect. 22 is SSH."}
+      - {id: C, text: "80 for HTTP and 443 for HTTPS", explanation: "Incorrect. These were used by very old WinRM versions."}
+      - {id: D, text: "3389 for RDP and 5985 for HTTP", explanation: "Incorrect. 3389 is RDP."}
+    answer: [A]
+    explanation: "Enable-PSRemoting configures the service, listener and firewall rules; it is enabled by default on Windows Server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/winrm-security"]
+    source: original
+
+  - id: az-802-2.1.b-q0002
+    difficulty: easy
+    type: single
+    question: "Which cmdlet opens an interactive remote PowerShell session to SRV01?"
+    choices:
+      - {id: A, text: "Invoke-Command -Interactive SRV01", explanation: "Incorrect. No -Interactive parameter."}
+      - {id: B, text: "New-PSDrive -Remote -ComputerName SRV01", explanation: "Incorrect. Not a remoting session."}
+      - {id: C, text: "Enter-PSSession -ComputerName SRV01", explanation: "Correct. Opens a one-to-one interactive session."}
+      - {id: D, text: "Connect-PSHost -ComputerName SRV01", explanation: "Incorrect. No such cmdlet."}
+    answer: [C]
+    explanation: "Invoke-Command runs commands on one or many computers; New-PSSession creates persistent sessions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/enter-pssession"]
+    source: original
+
+  - id: az-802-2.1.b-q0003
+    difficulty: easy
+    type: single
+    question: "From a domain workstation you connect to SRV01 by IP address instead of name, and remoting fails. Why?"
+    choices:
+      - {id: A, text: "IP connections require port 22", explanation: "Incorrect. Port 22 is for SSH."}
+      - {id: B, text: "Kerberos cannot be used with an IP address", explanation: "Correct. With an IP, NTLM is used and the server cannot be authenticated."}
+      - {id: C, text: "WinRM does not accept IP addresses on any listener", explanation: "Incorrect. It accepts them with HTTPS or TrustedHosts."}
+      - {id: D, text: "The workstation must be a domain controller to use IPs", explanation: "Incorrect. Not required."}
+    answer: [B]
+    explanation: "Prefer names; if IPs are unavoidable, use an HTTPS listener with a certificate."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/winrm-security"]
+    source: original
+
+  - id: az-802-2.1.b-q0004
+    difficulty: medium
+    type: single
+    question: "What is the 'second hop' problem in PowerShell remoting?"
+    choices:
+      - {id: A, text: "A session times out after the second command", explanation: "Incorrect. Not related."}
+      - {id: B, text: "You cannot nest Enter-PSSession inside a script block", explanation: "Incorrect. Not the definition."}
+      - {id: C, text: "WinRM accepts only two concurrent sessions per user", explanation: "Incorrect. Not the problem."}
+      - {id: D, text: "Credentials are not delegated to a third computer", explanation: "Correct. Kerberos tickets are not delegated by default."}
+    answer: [D]
+    explanation: "Example: in a session on ServerB, accessing \\\\ServerC\\share fails with access denied."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop"]
+    source: original
+
+  - id: az-802-2.1.b-q0005
+    difficulty: medium
+    type: single
+    question: "Which second-hop solution is recommended for accessing a file share on FS01 from a session on SRV01?"
+    choices:
+      - {id: A, text: "Unconstrained delegation on SRV01's account", explanation: "Incorrect. Insecure; any service can impersonate users."}
+      - {id: B, text: "Adding SRV01 to TrustedHosts on FS01", explanation: "Incorrect. TrustedHosts does not delegate."}
+      - {id: C, text: "Resource-based constrained delegation on FS01", explanation: "Correct. No domain admin rights needed and credentials are not exposed."}
+      - {id: D, text: "CredSSP enabled on the client and on SRV01", explanation: "Incorrect. CredSSP exposes reusable credentials to SRV01."}
+    answer: [C]
+    explanation: "Set-ADComputer FS01 -PrincipalsAllowedToDelegateToAccount (Get-ADComputer SRV01); then clear SRV01's tickets: klist purge -li 0x3e7."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop"]
+    source: original
+
+  - id: az-802-2.1.b-q0006
+    difficulty: medium
+    type: single
+    question: "Which second-hop scenario is NOT supported by resource-based Kerberos constrained delegation?"
+    choices:
+      - {id: A, text: "A second hop to an SMB file share", explanation: "Incorrect. SMB works with RBCD."}
+      - {id: B, text: "A second hop to WinRM", explanation: "Correct. Docs state RBCD does not work for WinRM second hops."}
+      - {id: C, text: "A second hop across a forest trust", explanation: "Incorrect. RBCD works across trusts."}
+      - {id: D, text: "A second hop configured without domain admin rights", explanation: "Incorrect. RBCD can be set by delegated admins."}
+    answer: [B]
+    explanation: "For WinRM, pass credentials inside the script block (with $using:), or use JEA with a gMSA or RunAs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop"]
+    source: original
+
+  - id: az-802-2.1.b-q0007
+    difficulty: medium
+    type: single
+    question: "Which second-hop approach should be used only as a last resort because it sends reusable credentials to the intermediate server?"
+    choices:
+      - {id: A, text: "CredSSP", explanation: "Correct. The intermediate server holds credentials that an attacker could steal."}
+      - {id: B, text: "JEA with a group managed service account", explanation: "Incorrect. The gMSA gives network identity without user credentials."}
+      - {id: C, text: "Passing credentials with $using: inside Invoke-Command", explanation: "Incorrect. Credentials are passed only to the specific command."}
+      - {id: D, text: "Resource-based constrained delegation", explanation: "Incorrect. The recommended option."}
+    answer: [A]
+    explanation: "Enable-WSManCredSSP -Role Client / -Role Server enables it; disable when finished."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop"]
+    source: original
+
+  - id: az-802-2.1.b-q0008
+    difficulty: easy
+    type: single
+    question: "What does JEA (Just Enough Administration) provide?"
+    choices:
+      - {id: A, text: "A GUI for WinRM listener management", explanation: "Incorrect. Not a GUI."}
+      - {id: B, text: "An encryption layer for SSH", explanation: "Incorrect. Not related."}
+      - {id: C, text: "A replacement for Active Directory groups", explanation: "Incorrect. JEA uses AD groups."}
+      - {id: D, text: "Endpoints exposing only approved commands", explanation: "Correct. Users get just the commands their role needs."}
+    answer: [D]
+    explanation: "JEA runs commands as a privileged virtual account or gMSA while the user remains non-admin."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/overview"]
+    source: original
+
+  - id: az-802-2.1.b-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two files define a JEA endpoint? (Choose two.)"
+    choices:
+      - {id: A, text: "A session configuration file (.pssc)", explanation: "Correct. Maps users/groups to roles and sets the run-as identity."}
+      - {id: B, text: "A GPO backup (.pol)", explanation: "Incorrect. Not related."}
+      - {id: C, text: "A module manifest (.psd1) for every role", explanation: "Incorrect. The module holds role capabilities but is not a JEA definition by itself."}
+      - {id: D, text: "An sshd_config file", explanation: "Incorrect. SSH config is unrelated."}
+      - {id: E, text: "A role capability file (.psrc)", explanation: "Correct. Defines visible cmdlets, functions and parameters."}
+    answer: [A, E]
+    explanation: "Register with Register-PSSessionConfiguration -Name HelpDesk -Path .\\HelpDesk.pssc."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/session-configurations"]
+    source: original
+
+  - id: az-802-2.1.b-q0010
+    difficulty: medium
+    type: single
+    question: "Where must a .psrc file be placed so that a JEA session configuration finds it?"
+    choices:
+      - {id: A, text: "Next to the .pssc file in any folder", explanation: "Incorrect. Not searched unless inside a module's RoleCapabilities folder."}
+      - {id: B, text: "In a module's RoleCapabilities folder", explanation: "Correct. JEA searches module folders for RoleCapabilities."}
+      - {id: C, text: "In the SYSVOL Scripts folder", explanation: "Incorrect. SYSVOL is not used."}
+      - {id: D, text: "In C:\\Windows\\System32\\WindowsPowerShell\\JEA", explanation: "Incorrect. Not the search location."}
+    answer: [B]
+    explanation: "Example: C:\\Program Files\\WindowsPowerShell\\Modules\\HelpDeskJEA\\RoleCapabilities\\Maintenance.psrc."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities"]
+    source: original
+
+  - id: az-802-2.1.b-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the session configuration do?
+      ```
+      New-PSSessionConfigurationFile -Path .\HelpDesk.pssc `
+          -SessionType RestrictedRemoteServer -RunAsVirtualAccount `
+          -TranscriptDirectory C:\JEA\Transcripts `
+          -RoleDefinitions @{ 'CORP\HelpDesk' = @{ RoleCapabilities = 'Maintenance' } }
+      ```
+    choices:
+      - {id: A, text: "Maps HelpDesk to Maintenance, run as a virtual account", explanation: "Correct. Typical JEA endpoint configuration."}
+      - {id: B, text: "HelpDesk becomes a member of the local Administrators group", explanation: "Incorrect. Users never get admin rights; only the virtual account does."}
+      - {id: C, text: "The configuration is registered and active immediately", explanation: "Incorrect. It must still be registered."}
+      - {id: D, text: "All users get a full language session with transcription", explanation: "Incorrect. RestrictedRemoteServer limits language and commands."}
+    answer: [A]
+    explanation: "Register-PSSessionConfiguration -Name HelpDesk -Path .\\HelpDesk.pssc activates it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/session-configurations"]
+    source: original
+
+  - id: az-802-2.1.b-q0012
+    difficulty: medium
+    type: single
+    question: "How does a help-desk user connect to the JEA endpoint 'HelpDesk' on SRV01?"
+    choices:
+      - {id: A, text: "Enter-PSSession -ComputerName SRV01 -JEA", explanation: "Incorrect. No -JEA switch."}
+      - {id: B, text: "ssh helpdesk@SRV01 -s HelpDesk", explanation: "Incorrect. JEA uses WinRM endpoints, not SSH subsystems."}
+      - {id: C, text: "Enter-PSSession SRV01 -ConfigurationName HelpDesk", explanation: "Correct. The configuration name selects the endpoint."}
+      - {id: D, text: "Enter-PSSession -ComputerName SRV01 -RoleName HelpDesk", explanation: "Incorrect. No -Role parameter."}
+    answer: [C]
+    explanation: "Without -ConfigurationName, the default Microsoft.PowerShell endpoint (admins only) is used."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/overview"]
+    source: original
+
+  - id: az-802-2.1.b-q0013
+    difficulty: hard
+    type: single
+    question: "A JEA user must copy logs to a file share on another server. The endpoint uses RunAsVirtualAccount. Why does the copy fail, and what fixes it?"
+    choices:
+      - {id: A, text: "The user must be added to Domain Admins", explanation: "Incorrect. Defeats JEA."}
+      - {id: B, text: "RunAsVirtualAccount must be set to false and CredSSP enabled", explanation: "Incorrect. CredSSP is not required."}
+      - {id: C, text: "JEA blocks all network access by design", explanation: "Incorrect. Network access works with a gMSA."}
+      - {id: D, text: "Use a gMSA instead of a virtual account", explanation: "Correct. -GroupManagedServiceAccount gives network access."}
+    answer: [D]
+    explanation: "Virtual accounts appear as the computer account on the network; a gMSA gives a dedicated identity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/session-configurations"]
+    source: original
+
+  - id: az-802-2.1.b-q0014
+    difficulty: hard
+    type: single
+    question: "Which command shows exactly which commands user CORP\\lina will have in the JEA endpoint HelpDesk?"
+    choices:
+      - {id: A, text: "Get-Command -Module JEA -User CORP\\lina", explanation: "Incorrect. Not valid."}
+      - {id: B, text: "Test-PSSessionConfigurationFile -User CORP\\lina", explanation: "Incorrect. Validates the syntax only."}
+      - {id: C, text: "Get-PSSessionConfiguration -Name HelpDesk -User CORP\\lina", explanation: "Incorrect. No -User parameter; shows endpoint info."}
+      - {id: D, text: "Get-PSSessionCapability HelpDesk -Username CORP\\lina", explanation: "Correct. Shows the effective command set."}
+    answer: [D]
+    explanation: "Use it to verify role mapping before handing the endpoint to users."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-pssessioncapability"]
+    source: original
+
+  - id: az-802-2.1.b-q0015
+    difficulty: medium
+    type: single
+    question: "You must connect to the workgroup server WG01 over HTTP with NTLM. What must be configured on the client?"
+    choices:
+      - {id: A, text: "Add WG01 to the WinRM TrustedHosts list", explanation: "Correct. Set-Item WSMan:\\localhost\\Client\\TrustedHosts -Value WG01 -Concatenate."}
+      - {id: B, text: "Enable CredSSP on WG01", explanation: "Incorrect. Not needed."}
+      - {id: C, text: "Add WG01 to the client's hosts file only", explanation: "Incorrect. Name resolution alone does not allow NTLM."}
+      - {id: D, text: "Join the client to the WG01 workgroup", explanation: "Incorrect. Not required."}
+    answer: [A]
+    explanation: "Never use * for TrustedHosts; prefer HTTPS when possible."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/winrm-security"]
+    source: original
+
+  - id: az-802-2.1.b-q0016
+    difficulty: medium
+    type: single
+    question: "Which event log records PowerShell script block logging (event 4104)?"
+    choices:
+      - {id: A, text: "Security log, as a logon audit event", explanation: "Incorrect. Security log records logons."}
+      - {id: B, text: "Microsoft-Windows-WinRM/Operational", explanation: "Incorrect. This records WinRM connection events."}
+      - {id: C, text: "Microsoft-Windows-PowerShell/Operational", explanation: "Correct. Script block logging writes event 4104 there."}
+      - {id: D, text: "Directory Service log on the domain controllers", explanation: "Incorrect. AD DS log."}
+    answer: [C]
+    explanation: "JEA transcripts in TranscriptDirectory record what users did in a session."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/overview"]
+    source: original
+
+  - id: az-802-2.1.b-q0017
+    difficulty: easy
+    type: single
+    question: "Which cmdlet enables PowerShell remoting on a server where it was disabled?"
+    choices:
+      - {id: A, text: "Set-ExecutionPolicy RemoteSigned", explanation: "Incorrect. Execution policy is unrelated."}
+      - {id: B, text: "Enable-PSRemoting", explanation: "Correct. Configures WinRM, the listener and firewall exceptions."}
+      - {id: C, text: "Start-Service sshd", explanation: "Incorrect. That starts SSH."}
+      - {id: D, text: "Install-Module PSRemoting", explanation: "Incorrect. Not a module."}
+    answer: [B]
+    explanation: "Use -SkipNetworkProfileCheck on clients with Public networks if needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/enable-psremoting"]
+    source: original
+
+  - id: az-802-2.1.b-q0018
+    difficulty: hard
+    type: config-task
+    question: "Write PowerShell that runs on SRV01 and lets the virtual account-based JEA endpoint 'HelpDesk' expose only Restart-Service limited to the Spooler and W32Time services, Get-Service and Get-EventLog, for CORP\\HelpDesk."
+    model_answer: |-
+      $mod = 'C:\Program Files\WindowsPowerShell\Modules\HelpDeskJEA'
+      New-Item -ItemType Directory -Path "$mod\RoleCapabilities" -Force | Out-Null
+      New-ModuleManifest -Path "$mod\HelpDeskJEA.psd1"
+      New-PSRoleCapabilityFile -Path "$mod\RoleCapabilities\Maintenance.psrc" `
+          -VisibleCmdlets 'Get-Service', 'Get-EventLog',
+              @{ Name = 'Restart-Service'; Parameters = @{ Name = 'Name'; ValidateSet = 'Spooler', 'W32Time' } }
+      New-PSSessionConfigurationFile -Path C:\JEA\HelpDesk.pssc -SessionType RestrictedRemoteServer `
+          -RunAsVirtualAccount -TranscriptDirectory C:\JEA\Transcripts `
+          -RoleDefinitions @{ 'CORP\HelpDesk' = @{ RoleCapabilities = 'Maintenance' } }
+      Register-PSSessionConfiguration -Name HelpDesk -Path C:\JEA\HelpDesk.pssc -Force
+      Get-PSSessionCapability -ConfigurationName HelpDesk -Username CORP\helpdesk1
+    explanation: "Constrain parameters (ValidateSet) to prevent abuse; register the endpoint and verify capabilities."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/session-configurations"]
+    source: original
+
+  - id: az-802-2.1.b-q0019
+    difficulty: hard
+    type: single
+    question: "Inside a remote session on SRV01 you need to run a command on SRV02 with your own credentials without CredSSP. Which pattern works?"
+    choices:
+      - {id: A, text: "Pass -Credential $using:cred to Invoke-Command", explanation: "Correct. Credentials are passed explicitly to the second hop."}
+      - {id: B, text: "Configuring RBCD on SRV02 that trusts SRV01", explanation: "Incorrect. RBCD does not support a WinRM second hop."}
+      - {id: C, text: "Running Enter-PSSession SRV02 inside the remote session", explanation: "Incorrect. Still no delegated credentials."}
+      - {id: D, text: "Adding SRV02 to TrustedHosts on SRV01", explanation: "Incorrect. Does not delegate credentials."}
+    answer: [A]
+    explanation: "Collect $cred = Get-Credential on the client first; never hard-code passwords."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop"]
+    source: original
+
+  - id: az-802-2.1.b-q0020
+    difficulty: medium
+    type: single
+    question: "Which command lists the WinRM listeners on a server?"
+    choices:
+      - {id: A, text: "netsh http show sslcert", explanation: "Incorrect. Shows HTTP.sys certificate bindings."}
+      - {id: B, text: "Get-NetTCPConnection -State Listen -Port 5985 -Listener", explanation: "Incorrect. Get-NetTCPConnection has no -Listener parameter."}
+      - {id: C, text: "Get-Item WSMan:\\localhost\\Listener\\*", explanation: "Correct. Shows transport, port and addresses."}
+      - {id: D, text: "Get-PSSessionCapability", explanation: "Incorrect. Shows JEA capabilities."}
+    answer: [C]
+    explanation: "winrm enumerate winrm/config/listener is the classic equivalent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/winrm-security"]
+    source: original
+
+  - id: az-802-2.1.b-q0021
+    difficulty: medium
+    type: single
+    question: "What does SessionType RestrictedRemoteServer set in a JEA session configuration?"
+    choices:
+      - {id: A, text: "A session that runs only on domain controllers", explanation: "Incorrect. Not related."}
+      - {id: B, text: "An empty session with no commands at all", explanation: "Incorrect. That is Empty session type."}
+      - {id: C, text: "FullLanguage mode with all modules loaded", explanation: "Incorrect. That is Default session type."}
+      - {id: D, text: "NoLanguage mode with core cmdlets", explanation: "Correct. Users get only the basic commands plus what roles add."}
+    answer: [D]
+    explanation: "Default commands include Get-Command, Get-Help, Exit-PSSession, Measure-Object, Select-Object and a few others."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/session-configurations"]
+    source: original
+
+  - id: az-802-2.1.b-q0022
+    difficulty: easy
+    type: single
+    question: "Which group grants non-administrators permission to connect to the default WinRM endpoint on Windows Server?"
+    choices:
+      - {id: A, text: "Performance Log Users on the server", explanation: "Incorrect. Grants performance logging rights."}
+      - {id: B, text: "Remote Management Users", explanation: "Correct. Members can use WinRM/WMI management."}
+      - {id: C, text: "Event Log Readers on the server", explanation: "Incorrect. Grants event log read access."}
+      - {id: D, text: "Remote Desktop Users on the server", explanation: "Incorrect. Grants RDP logon."}
+    answer: [B]
+    explanation: "For constrained administration, prefer JEA endpoints over broad remote access."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/winrm-security"]
+    source: original

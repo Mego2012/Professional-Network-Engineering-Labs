@@ -1,0 +1,324 @@
+certification: az-802
+topic: "2.2.b"
+questions:
+  - id: az-802-2.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "What does Azure Machine Configuration (formerly Guest Configuration) do?"
+    choices:
+      - {id: A, text: "Backs up machine configuration files to a storage account", explanation: "Incorrect. Not a backup service."}
+      - {id: B, text: "Replaces Group Policy for domain-joined clients in Entra ID", explanation: "Incorrect. It is not a GPO replacement for clients."}
+      - {id: C, text: "Configures only Azure resource properties such as tags and SKUs", explanation: "Incorrect. That is regular Azure Policy on the control plane."}
+      - {id: D, text: "Audits and configures settings inside the OS", explanation: "Correct. For Azure VMs and Arc-enabled servers."}
+    answer: [D]
+    explanation: "It uses Azure Policy assignments and a guest agent to evaluate DSC-based packages."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview"]
+    source: original
+
+  - id: az-802-2.2.b-q0002
+    difficulty: easy
+    type: single
+    question: "What must you install on an Arc-enabled server to use Machine Configuration?"
+    choices:
+      - {id: A, text: "Nothing extra", explanation: "Correct. The guest configuration agent is part of the Connected Machine agent."}
+      - {id: B, text: "The Machine Configuration VM extension and a managed identity", explanation: "Incorrect. That is needed on Azure VMs."}
+      - {id: C, text: "PowerShell DSC 1.1 with a pull server", explanation: "Incorrect. Not used by Machine Configuration."}
+      - {id: D, text: "The Azure Monitor Agent with a data collection rule", explanation: "Incorrect. AMA is for monitoring data."}
+    answer: [A]
+    explanation: "GCArcService on the Arc server runs the assignments."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview"]
+    source: original
+
+  - id: az-802-2.2.b-q0003
+    difficulty: medium
+    type: single
+    question: "What is required on Azure VMs (not Arc servers) for Machine Configuration?"
+    choices:
+      - {id: A, text: "Only a public IP to reach the policy service", explanation: "Incorrect. Not required."}
+      - {id: B, text: "The Connected Machine agent installed in the VM", explanation: "Incorrect. Not on Azure VMs."}
+      - {id: C, text: "The extension and a system-assigned identity", explanation: "Correct. Built-in initiatives can deploy both."}
+      - {id: D, text: "A Log Analytics workspace linked to the VM", explanation: "Incorrect. Not required."}
+    answer: [C]
+    explanation: "Use the initiative 'Deploy prerequisites to enable Guest Configuration policies on virtual machines'."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview"]
+    source: original
+
+  - id: az-802-2.2.b-q0004
+    difficulty: medium
+    type: multiple
+    question: "Which two are valid Machine Configuration assignment types besides Audit? (Choose two.)"
+    choices:
+      - {id: A, text: "DeployIfNotExists", explanation: "Incorrect. That is a policy effect, not an assignment type."}
+      - {id: B, text: "AuditAndRollback", explanation: "Incorrect. Not a type."}
+      - {id: C, text: "EnforceAndLock", explanation: "Incorrect. Not a type."}
+      - {id: D, text: "ApplyAndMonitor", explanation: "Correct. Applies once and reports drift."}
+      - {id: E, text: "ApplyAndAutoCorrect", explanation: "Correct. Applies and corrects drift."}
+    answer: [D, E]
+    explanation: "Audit only reports; ApplyAndMonitor applies but does not fix drift; ApplyAndAutoCorrect fixes drift."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/concepts/assignments"]
+    source: original
+
+  - id: az-802-2.2.b-q0005
+    difficulty: medium
+    type: single
+    question: "A DeployIfNotExists policy for Machine Configuration was assigned, but existing servers remain non-compliant. What is missing?"
+    choices:
+      - {id: A, text: "A second assignment with the Audit effect", explanation: "Incorrect. Audit does not deploy anything."}
+      - {id: B, text: "A remediation task", explanation: "Correct. DINE applies automatically only to new or updated resources."}
+      - {id: C, text: "A resource lock on the resource group", explanation: "Incorrect. Locks block changes."}
+      - {id: D, text: "Raising the policy's version number", explanation: "Incorrect. Not required."}
+    answer: [B]
+    explanation: "Remediation uses the assignment's managed identity, which needs the required roles."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources"]
+    source: original
+
+  - id: az-802-2.2.b-q0006
+    difficulty: medium
+    type: single
+    question: "Which identity does Azure Policy use to deploy resources for a DeployIfNotExists assignment?"
+    choices:
+      - {id: A, text: "The subscription's Owner account", explanation: "Incorrect. Not used directly."}
+      - {id: B, text: "The server's local SYSTEM account", explanation: "Incorrect. Not an Azure identity."}
+      - {id: C, text: "The assignment's managed identity", explanation: "Correct. It needs roles to create the resources."}
+      - {id: D, text: "The identity of the user who opened the portal", explanation: "Incorrect. Not used for remediation."}
+    answer: [C]
+    explanation: "The portal can assign the needed roles to the identity when creating the assignment."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources"]
+    source: original
+
+  - id: az-802-2.2.b-q0007
+    difficulty: medium
+    type: single
+    question: "Which tools are used to build a custom Machine Configuration package?"
+    choices:
+      - {id: A, text: "Azure CLI with the connectedmachine extension only", explanation: "Incorrect. The module is PowerShell-based."}
+      - {id: B, text: "Windows PowerShell 5.1 and DSC 1.1 pull server", explanation: "Incorrect. Not the current toolchain."}
+      - {id: C, text: "Group Policy Management Console", explanation: "Incorrect. GPOs are not packages."}
+      - {id: D, text: "PowerShell 7 and the GuestConfiguration module", explanation: "Correct. Packages use PSDSC version 2 resources; then run New-GuestConfigurationPackage."}
+    answer: [D]
+    explanation: "Create the MOF from a DSC configuration, package it, test it locally, then create the policy definition."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/how-to/develop-custom-package/2-create-package"]
+    source: original
+
+  - id: az-802-2.2.b-q0008
+    difficulty: hard
+    type: single
+    question: "How can you test a custom package locally before publishing it?"
+    choices:
+      - {id: A, text: "Test-DscConfiguration -Package .\\TimeZone.zip -Detailed", explanation: "Incorrect. No package parameter."}
+      - {id: B, text: "Get-GuestConfigurationPackageComplianceStatus", explanation: "Correct. Evaluates the package on the local machine."}
+      - {id: C, text: "Invoke-AzPolicyEvaluation -Local", explanation: "Incorrect. Not a valid local test."}
+      - {id: D, text: "Test-AzPolicyDefinition -LocalPackage .\\pkg.zip", explanation: "Incorrect. No such cmdlet."}
+    answer: [B]
+    explanation: "Start-GuestConfigurationPackageRemediation applies it locally for testing. Packages require PowerShell 7 and PSDSC 2."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/how-to/develop-custom-package/2-create-package"]
+    source: original
+
+  - id: az-802-2.2.b-q0009
+    difficulty: medium
+    type: single
+    question: "Where can you see why a server is non-compliant with a Machine Configuration policy?"
+    choices:
+      - {id: A, text: "Azure Policy compliance details", explanation: "Correct. Each setting shows current versus expected."}
+      - {id: B, text: "The Activity log of the subscription only", explanation: "Incorrect. Shows control-plane operations."}
+      - {id: C, text: "The Directory Service log on DCs", explanation: "Incorrect. Not related."}
+      - {id: D, text: "Azure Advisor recommendations only", explanation: "Incorrect. Not detailed per setting."}
+    answer: [A]
+    explanation: "Also see the machine's Machine Configuration page."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview"]
+    source: original
+
+  - id: az-802-2.2.b-q0010
+    difficulty: hard
+    type: single
+    question: "A setting is controlled both by a GPO and by an ApplyAndAutoCorrect assignment with different values. What happens?"
+    choices:
+      - {id: A, text: "Machine Configuration disables the GPO", explanation: "Incorrect. It cannot."}
+      - {id: B, text: "The two systems keep overwriting each other", explanation: "Correct. Avoid managing the same setting twice."}
+      - {id: C, text: "Azure merges both values", explanation: "Incorrect. No merging."}
+      - {id: D, text: "Group Policy always wins and Machine Configuration stops", explanation: "Incorrect. No such priority."}
+    answer: [B]
+    explanation: "Choose one source of truth for each setting."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/concepts/assignments"]
+    source: original
+
+  - id: az-802-2.2.b-q0011
+    difficulty: medium
+    type: single
+    question: "Where are Machine Configuration agent logs on an Arc-enabled Windows server?"
+    choices:
+      - {id: A, text: "C:\\ProgramData\\GuestConfig\\arc_policy_logs", explanation: "Correct. gc_agent.log contains assignment processing."}
+      - {id: B, text: "Security event log", explanation: "Incorrect. Not used."}
+      - {id: C, text: "C:\\Windows\\debug\\dcpromo.log", explanation: "Incorrect. Promotion log."}
+      - {id: D, text: "C:\\Program Files\\AzureConnectedMachineAgent\\GC", explanation: "Incorrect. Not the log path."}
+    answer: [A]
+    explanation: "Azure VMs use C:\\ProgramData\\GuestConfig\\gc_agent_logs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview"]
+    source: original
+
+  - id: az-802-2.2.b-q0012
+    difficulty: easy
+    type: single
+    question: "Which Azure service is used to assign Machine Configuration to servers at scale?"
+    choices:
+      - {id: A, text: "Microsoft Entra ID", explanation: "Incorrect. Identity."}
+      - {id: B, text: "Azure Automation State Configuration only", explanation: "Incorrect. Legacy service."}
+      - {id: C, text: "Azure Update Manager", explanation: "Incorrect. Patching."}
+      - {id: D, text: "Azure Policy", explanation: "Correct. Assign definitions or initiatives at management group, subscription or resource group scope."}
+    answer: [D]
+    explanation: "Machine Configuration replaces Azure Automation State Configuration for new deployments."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview"]
+    source: original
+
+  - id: az-802-2.2.b-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the command produce?
+      ```
+      New-GuestConfigurationPackage -Name 'TimeZoneBaseline' `
+          -Configuration '.\TimeZoneBaseline\localhost.mof' `
+          -Type AuditAndSet -Force
+      ```
+    choices:
+      - {id: A, text: "A policy definition published to Azure", explanation: "Incorrect. Use New-GuestConfigurationPolicy for that."}
+      - {id: B, text: "A DSC MOF file compiled from a configuration script", explanation: "Incorrect. The MOF is the input."}
+      - {id: C, text: "A .zip package that can audit and set", explanation: "Correct. AuditAndSet allows apply assignments."}
+      - {id: D, text: "An Azure Automation runbook", explanation: "Incorrect. Not produced."}
+    answer: [C]
+    explanation: "Upload the package to storage and reference its URI and hash in the policy."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/how-to/develop-custom-package/2-create-package"]
+    source: original
+
+  - id: az-802-2.2.b-q0014
+    difficulty: medium
+    type: single
+    question: "A custom package is stored in a storage account and referenced by a SAS URL. Months later, assignments fail to download it. Why?"
+    choices:
+      - {id: A, text: "The package hash changed automatically", explanation: "Incorrect. Hashes do not change by themselves."}
+      - {id: B, text: "The policy was converted to Audit", explanation: "Incorrect. Not related."}
+      - {id: C, text: "The Arc agent was upgraded", explanation: "Incorrect. Upgrades do not break downloads."}
+      - {id: D, text: "The SAS token expired", explanation: "Correct. Use a long-lived SAS carefully or managed identity access."}
+    answer: [D]
+    explanation: "Machine Configuration supports user-assigned managed identity for package access in newer versions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/how-to/develop-custom-package/2-create-package"]
+    source: original
+
+  - id: az-802-2.2.b-q0015
+    difficulty: medium
+    type: single
+    question: "Which statement about the 'Audit' assignment type is correct?"
+    choices:
+      - {id: A, text: "It only reports compliance", explanation: "Correct. No changes are made."}
+      - {id: B, text: "It deletes non-compliant machines", explanation: "Incorrect. Never."}
+      - {id: C, text: "It corrects drift every evaluation", explanation: "Incorrect. That is ApplyAndAutoCorrect."}
+      - {id: D, text: "It applies the settings once", explanation: "Incorrect. That is ApplyAndMonitor."}
+    answer: [A]
+    explanation: "Start with Audit to measure impact before applying."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/concepts/assignments"]
+    source: original
+
+  - id: az-802-2.2.b-q0016
+    difficulty: hard
+    type: single
+    question: "A tag policy shows compliant, but Windows security settings are wrong on the server. Why?"
+    choices:
+      - {id: A, text: "Arc servers cannot be evaluated by policy", explanation: "Incorrect. They can."}
+      - {id: B, text: "Tag policies do not evaluate the OS", explanation: "Correct. OS settings need Machine Configuration."}
+      - {id: C, text: "Tag policies run only every 30 days", explanation: "Incorrect. Frequency is not the cause."}
+      - {id: D, text: "Compliance results are cached forever", explanation: "Incorrect. Not true."}
+    answer: [B]
+    explanation: "Distinguish control-plane compliance from in-guest compliance."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview"]
+    source: original
+
+  - id: az-802-2.2.b-q0017
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that creates a policy definition from a Machine Configuration package stored at a URI, for Windows, with the ApplyAndAutoCorrect mode, and creates it in Azure."
+    model_answer: |-
+      $params = @{
+          PolicyId      = (New-Guid).Guid
+          ContentUri    = 'https://packages.example.com/machine-config/TimeZoneBaseline.zip'
+          DisplayName   = 'Time zone baseline'
+          Description   = 'Sets and corrects the server time zone'
+          Path          = '.\policies'
+          Platform      = 'Windows'
+          PolicyVersion = '1.0.0'
+          Mode          = 'ApplyAndAutoCorrect'
+      }
+      New-GuestConfigurationPolicy @params
+      New-AzPolicyDefinition -Name 'tz-baseline' -Policy '.\policies\TimeZoneBaseline_DeployIfNotExists.json'
+    explanation: "New-GuestConfigurationPolicy writes a DeployIfNotExists definition; assign it and create remediation tasks for existing machines."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/how-to/create-policy-definition"]
+    source: original
+
+  - id: az-802-2.2.b-q0018
+    difficulty: easy
+    type: single
+    question: "Which Arc agent service runs Machine Configuration assignments?"
+    choices:
+      - {id: A, text: "ExtensionService", explanation: "Incorrect. Manages extensions."}
+      - {id: B, text: "WinRM", explanation: "Incorrect. Remote management."}
+      - {id: C, text: "GCArcService", explanation: "Correct. Guest Configuration Arc Service."}
+      - {id: D, text: "himds", explanation: "Incorrect. Identity and metadata."}
+    answer: [C]
+    explanation: "Ensure the service runs when troubleshooting pending assignments."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-overview"]
+    source: original
+
+  - id: az-802-2.2.b-q0019
+    difficulty: medium
+    type: single
+    question: "What can disable Machine Configuration on an Arc server locally, even if Azure assigns policies?"
+    choices:
+      - {id: A, text: "Removing the server's tags", explanation: "Incorrect. Tags do not disable the agent."}
+      - {id: B, text: "Stopping WinRM", explanation: "Incorrect. Not related."}
+      - {id: C, text: "Disabling guestconfiguration in azcmagent", explanation: "Correct. Local control overrides Azure."}
+      - {id: D, text: "Deleting the Log Analytics workspace", explanation: "Incorrect. Not related."}
+    answer: [C]
+    explanation: "Command: azcmagent config set guestconfiguration.enabled false. Local agent configuration lets server owners limit what Azure can do."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview"]
+    source: original
+
+  - id: az-802-2.2.b-q0020
+    difficulty: hard
+    type: single
+    question: "You need Azure to audit the Windows security baseline on Arc and Azure servers. What is the fastest approach?"
+    choices:
+      - {id: A, text: "Assign the built-in baseline policy", explanation: "Correct. Built-in Machine Configuration definitions exist."}
+      - {id: B, text: "Write a new DSC package from scratch", explanation: "Incorrect. Unnecessary."}
+      - {id: C, text: "Deploy GPOs to Azure VMs", explanation: "Incorrect. Not cloud-native auditing."}
+      - {id: D, text: "Use Azure Advisor cost and reliability recommendations", explanation: "Incorrect. Not security baselines."}
+    answer: [A]
+    explanation: "Built-in Machine Configuration definitions such as 'Windows machines should meet requirements of the Azure compute security baseline'."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview"]
+    source: original
+
+  - id: az-802-2.2.b-q0021
+    difficulty: easy
+    type: single
+    question: "Which assignment type should you choose if settings must be applied once and drift should only be reported?"
+    choices:
+      - {id: A, text: "DeployIfNotExists", explanation: "Incorrect. A policy effect."}
+      - {id: B, text: "Audit", explanation: "Incorrect. Never applies."}
+      - {id: C, text: "ApplyAndAutoCorrect", explanation: "Incorrect. Corrects drift."}
+      - {id: D, text: "ApplyAndMonitor", explanation: "Correct. Applies and then reports."}
+    answer: [D]
+    explanation: "After the first application, drift is reported as non-compliant but not corrected."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/machine-configuration/concepts/assignments"]
+    source: original
+
+  - id: az-802-2.2.b-q0022
+    difficulty: medium
+    type: single
+    question: "Which permission model applies when Azure Policy remediates Arc servers with Machine Configuration?"
+    choices:
+      - {id: A, text: "Kerberos delegation from the portal", explanation: "Incorrect. Not used."}
+      - {id: B, text: "RBAC on the assignment identity", explanation: "Correct. It needs rights to create guest assignments."}
+      - {id: C, text: "Domain Admins membership", explanation: "Incorrect. Not used."}
+      - {id: D, text: "Local Administrators membership of the user", explanation: "Incorrect. Not used."}
+    answer: [B]
+    explanation: "The guest agent applies settings locally as SYSTEM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/governance/policy/how-to/remediate-resources"]
+    source: original

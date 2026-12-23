@@ -1,0 +1,316 @@
+certification: az-802
+topic: "1.3.b"
+questions:
+  - id: az-802-1.3.b-q0001
+    difficulty: easy
+    type: single
+    question: "Users from the trusted forest fabrikam must get read access to a share in corp. Which corp group scope can contain them?"
+    choices:
+      - {id: A, text: "Universal", explanation: "Incorrect. Universal groups accept members from the same forest only."}
+      - {id: B, text: "Distribution global", explanation: "Incorrect. Wrong type and scope."}
+      - {id: C, text: "Domain local", explanation: "Correct. Domain local groups accept members from trusted forests."}
+      - {id: D, text: "Global", explanation: "Incorrect. Global groups accept only members from their own domain."}
+    answer: [C]
+    explanation: "Members from another forest appear as foreign security principals in the domain local group."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0002
+    difficulty: easy
+    type: single
+    question: "Where does AD DS store objects that represent security principals from a trusted external forest added to local groups?"
+    choices:
+      - {id: A, text: "OU=Domain Controllers", explanation: "Incorrect. This OU contains DC computer objects."}
+      - {id: B, text: "CN=ForeignSecurityPrincipals", explanation: "Correct. FSP objects are named by the foreign SID."}
+      - {id: C, text: "CN=Users in the forest root domain", explanation: "Incorrect. Users holds local domain accounts."}
+      - {id: D, text: "CN=Builtin of the resource domain", explanation: "Incorrect. Builtin holds built-in local groups."}
+    answer: [B]
+    explanation: "In ADUC, enable Advanced Features to see the container."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which group scope is replicated with its membership to every Global Catalog in the forest?"
+    choices:
+      - {id: A, text: "Domain local", explanation: "Incorrect. Domain local groups are not replicated to the GC with members."}
+      - {id: B, text: "Local computer group", explanation: "Incorrect. Local groups exist only on one computer."}
+      - {id: C, text: "Global", explanation: "Incorrect. Only the group, not its members, is in the GC."}
+      - {id: D, text: "Universal", explanation: "Correct. Universal group membership is stored in the GC."}
+    answer: [D]
+    explanation: "Large or frequently changing universal groups increase GC replication; nest global groups instead of users."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0004
+    difficulty: medium
+    type: single
+    question: "Why is a Global Catalog (or UGMC) needed at logon in a multi-domain forest?"
+    choices:
+      - {id: A, text: "To evaluate universal group membership for the user's token", explanation: "Correct. Logon needs universal group SIDs, which come from the GC."}
+      - {id: B, text: "To obtain a RID for the user's new session from the RID master", explanation: "Incorrect. Logons do not need RIDs."}
+      - {id: C, text: "To download Group Policy objects from all domains in the forest", explanation: "Incorrect. GPOs come from SYSVOL of the user's domain."}
+      - {id: D, text: "To verify the user's password hash from the forest root domain", explanation: "Incorrect. Passwords are verified by a DC of the user's domain."}
+    answer: [A]
+    explanation: "UPN logon also uses the GC to find the user's domain."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0005
+    difficulty: medium
+    type: single
+    question: "Users must log on as user@corp.example.org although the forest root is corp.example.com. What must you do first?"
+    choices:
+      - {id: A, text: "Add corp.example.org as an alternative UPN suffix on the forest", explanation: "Correct. Set-ADForest -UPNSuffixes @{Add='corp.example.org'}."}
+      - {id: B, text: "Add an AD-integrated DNS zone corp.example.org on every DC", explanation: "Incorrect. DNS zones are not needed for UPN suffixes."}
+      - {id: C, text: "Create a new tree domain named corp.example.org in the forest", explanation: "Incorrect. A domain is not required."}
+      - {id: D, text: "Rename the forest root domain to corp.example.org with rendom", explanation: "Incorrect. Renaming is not needed for UPN suffixes."}
+    answer: [A]
+    explanation: "Then set the users' UserPrincipalName to the new suffix; for cross-forest logons the suffix must be routed over the forest trust."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adforest"]
+    source: original
+
+  - id: az-802-1.3.b-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. An administrator in corp.example.com runs this command to find a user in child.corp.example.com. It returns nothing. Why?
+      ```
+      PS C:\> Get-ADUser -Filter "SamAccountName -eq 'tariq'"
+      ```
+    choices:
+      - {id: A, text: "Get-ADUser cannot query child domains under any condition", explanation: "Incorrect. It can, with -Server or a GC query."}
+      - {id: B, text: "It queried the local domain; -Server is needed", explanation: "Correct. Without -Server the cmdlet queries the current domain."}
+      - {id: C, text: "tariq must be in a universal group to be visible", explanation: "Incorrect. Group scope does not affect visibility."}
+      - {id: D, text: "The filter must use LDAP syntax for cross-domain queries", explanation: "Incorrect. PowerShell filter syntax works."}
+    answer: [B]
+    explanation: "Alternatively query the Global Catalog with -Server dc01.corp.example.com:3268 for forest-wide searches (partial attributes)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser"]
+    source: original
+
+  - id: az-802-1.3.b-q0007
+    difficulty: medium
+    type: single
+    question: "Which design follows AGUDLP for giving users from three domains of one forest access to a share in domain A?"
+    choices:
+      - {id: A, text: "Users from all domains directly into a global group in domain A", explanation: "Incorrect. Global groups cannot contain users from other domains."}
+      - {id: B, text: "Users from all domains directly into a universal group with permissions on the share", explanation: "Incorrect. This works but inflates GC replication and bypasses AGUDLP."}
+      - {id: C, text: "Users in global groups, nested in a universal group, nested in a domain local group in A", explanation: "Correct. Permissions go to the domain local group."}
+      - {id: D, text: "Users into domain local groups in their own domains, nested into a global group in A", explanation: "Incorrect. Domain local groups cannot be nested into global groups."}
+    answer: [C]
+    explanation: "AGUDLP keeps universal group membership stable (few global group members)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0008
+    difficulty: medium
+    type: single
+    question: "What is the result of Move-ADObject -Identity <user DN> -TargetPath <OU in other domain> -TargetServer <DC in other domain> within the same forest?"
+    choices:
+      - {id: A, text: "A copy is created and the original stays in the source domain", explanation: "Incorrect. It is a move, not a copy."}
+      - {id: B, text: "The user keeps the same SID in the new domain", explanation: "Incorrect. The SID contains the domain identifier and must change."}
+      - {id: C, text: "The command fails because objects can move only between OUs of one domain", explanation: "Incorrect. -TargetServer enables cross-domain moves."}
+      - {id: D, text: "The user moves and gets a new SID; the old one goes to sIDHistory", explanation: "Correct. Cross-domain moves in a forest are supported."}
+    answer: [D]
+    explanation: "Cross-forest moves are not possible with Move-ADObject; use a migration tool."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-adobject"]
+    source: original
+
+  - id: az-802-1.3.b-q0009
+    difficulty: medium
+    type: single
+    question: "Which statement about SID filtering on forest trusts is correct?"
+    choices:
+      - {id: A, text: "It applies only to Kerberos realm trusts and never to forest trusts", explanation: "Incorrect. It applies to forest and external trusts."}
+      - {id: B, text: "It is on by default and drops SIDs foreign to the trusted forest", explanation: "Correct. This blocks SID history abuse across forests."}
+      - {id: C, text: "It is disabled by default and must be enabled for each user account", explanation: "Incorrect. It is enabled per trust, not per user."}
+      - {id: D, text: "It removes the user's primary SID on every cross-forest logon", explanation: "Incorrect. Primary SIDs from the trusted forest are kept."}
+    answer: [B]
+    explanation: "Migrated users with sIDHistory need filtering relaxed only temporarily."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.3.b-q0010
+    difficulty: medium
+    type: multiple
+    question: "A user from forest fabrikam cannot access a corp server although the FSP is a member of the correct domain local group. Which two causes are plausible? (Choose two.)"
+    choices:
+      - {id: A, text: "The user's token was issued before the group change", explanation: "Correct. The user must get new tickets."}
+      - {id: B, text: "corp's RID master is offline", explanation: "Incorrect. RID master is unrelated to access."}
+      - {id: C, text: "The domain local group should have been global", explanation: "Incorrect. Global groups cannot contain foreign users."}
+      - {id: D, text: "The user is not a member of corp's Domain Users group", explanation: "Incorrect. Foreign users cannot be in global groups of corp."}
+      - {id: E, text: "The trust uses selective authentication and the server lacks Allowed to Authenticate", explanation: "Correct. Selective authentication blocks access to the server."}
+    answer: [A, E]
+    explanation: "Check with nltest /sc_verify:fabrikam.example.net and review security event 4625 or 4771 on the server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.3.b-q0011
+    difficulty: hard
+    type: single
+    question: "An FSP in a corp group shows only a SID instead of fabrikam\\GroupName. What does this indicate?"
+    choices:
+      - {id: A, text: "corp cannot resolve the SID through the trust", explanation: "Correct. Name lookup across the trust fails."}
+      - {id: B, text: "The fabrikam account was converted into a contact object in corp", explanation: "Incorrect. Contacts are not FSPs."}
+      - {id: C, text: "The user is in the Protected Users group in fabrikam", explanation: "Incorrect. Protected Users does not block name resolution."}
+      - {id: D, text: "The FSP was created by an RODC in a branch office", explanation: "Incorrect. RODCs cannot create objects."}
+    answer: [A]
+    explanation: "Test the trust (netdom trust /verify) and name resolution of the other forest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.3.b-q0012
+    difficulty: hard
+    type: single
+    question: "A branch in a five-domain forest has one DC and no GC. During WAN outages users cannot log on. Which change fixes this with the least replication traffic?"
+    choices:
+      - {id: A, text: "Add all users to a global group in their own domain", explanation: "Incorrect. This does not remove the need for universal group lookup."}
+      - {id: B, text: "Create shortcut trusts between all five domains of the forest", explanation: "Incorrect. Trusts do not affect GC lookups."}
+      - {id: C, text: "Enable Universal Group Membership Caching for the branch site", explanation: "Correct. Membership is cached for users who logged on before."}
+      - {id: D, text: "Make the branch DC a Global Catalog server for all five domains", explanation: "Incorrect. This works but replicates partial copies of all five domains."}
+    answer: [C]
+    explanation: "UGMC caches only for users who have logged on at least once; it refreshes from a GC every 8 hours."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0013
+    difficulty: medium
+    type: single
+    question: "Which group must exist only in the forest root domain?"
+    choices:
+      - {id: A, text: "Account Operators", explanation: "Incorrect. Each domain has its own built-in group."}
+      - {id: B, text: "Domain Admins", explanation: "Incorrect. Each domain has its own Domain Admins."}
+      - {id: C, text: "Domain Users", explanation: "Incorrect. Each domain has its own Domain Users."}
+      - {id: D, text: "Enterprise Admins", explanation: "Correct. Enterprise Admins and Schema Admins are created only in the forest root."}
+    answer: [D]
+    explanation: "Enterprise Admins is a universal group and is a member of the Administrators group in every domain."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0014
+    difficulty: hard
+    type: single
+    question: "A user who is a member of more than 1,000 groups cannot log on and gets Kerberos errors. What is the most likely cause?"
+    choices:
+      - {id: A, text: "Token size (token bloat) exceeds the Kerberos limit", explanation: "Correct. Many groups, especially with SID history, enlarge the PAC."}
+      - {id: B, text: "The user's sAMAccountName is longer than 20 characters", explanation: "Incorrect. Longer names are rejected at creation."}
+      - {id: C, text: "The user exceeded ms-DS-MachineAccountQuota", explanation: "Incorrect. The quota relates to computer joins."}
+      - {id: D, text: "The user's UPN suffix is not routed through the trust", explanation: "Incorrect. This would cause cross-forest failures, not token errors."}
+    answer: [A]
+    explanation: "Reduce group nesting, use universal and domain local groups carefully, and clean up sIDHistory."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/kerberos-authentication-problems-if-user-belongs-to-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0015
+    difficulty: easy
+    type: single
+    question: "Which port is used to query the Global Catalog over LDAP?"
+    choices:
+      - {id: A, text: "TCP 88", explanation: "Incorrect. 88 is Kerberos."}
+      - {id: B, text: "TCP 636", explanation: "Incorrect. 636 is LDAPS for the domain partition."}
+      - {id: C, text: "TCP 3268", explanation: "Correct. TCP 3269 is used for GC over TLS."}
+      - {id: D, text: "TCP 389, the default LDAP port of all DCs", explanation: "Incorrect. 389 queries the domain partition of one DC."}
+    answer: [C]
+    explanation: "GC queries return a partial set of attributes for objects of all domains in the forest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0016
+    difficulty: medium
+    type: single
+    question: "In which direction must a forest trust work so that users in fabrikam can be added to a domain local group in corp?"
+    choices:
+      - {id: A, text: "fabrikam must trust corp", explanation: "Incorrect. That allows corp users into fabrikam resources."}
+      - {id: B, text: "Neither; group membership does not use trusts", explanation: "Incorrect. Adding foreign principals requires a trust."}
+      - {id: C, text: "Both directions are always required", explanation: "Incorrect. One-way is enough for this case."}
+      - {id: D, text: "corp must trust fabrikam", explanation: "Correct. The resource forest (corp) trusts the account forest (fabrikam)."}
+    answer: [D]
+    explanation: "Access flows against the trust direction."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.3.b-q0017
+    difficulty: medium
+    type: single
+    question: "During a cross-forest migration, what is the role of sIDHistory?"
+    choices:
+      - {id: A, text: "It records the history of password changes for compliance", explanation: "Incorrect. That is password history."}
+      - {id: B, text: "It keeps the old SID for access to old resources", explanation: "Correct. The old SID is added to the token."}
+      - {id: C, text: "It allows the user to log on with the old UPN and old domain name", explanation: "Incorrect. UPN logon does not use sIDHistory."}
+      - {id: D, text: "It stores previous group memberships of the user", explanation: "Incorrect. Memberships are not stored there."}
+    answer: [B]
+    explanation: "Clear sIDHistory after resources have been re-permissioned, and keep SID filtering enabled on trusts when no longer needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.3.b-q0018
+    difficulty: medium
+    type: single
+    question: "Which group should you use to grant administrators of all domains in a forest rights on a resource in one domain, while keeping membership managed centrally?"
+    choices:
+      - {id: A, text: "The Builtin Administrators group of each domain directly", explanation: "Incorrect. This grants far too much in every domain."}
+      - {id: B, text: "A global group in the resource domain with administrators from each domain", explanation: "Incorrect. Global groups hold only local-domain members."}
+      - {id: C, text: "A local group on the resource server with forest root users only", explanation: "Incorrect. This misses other domains and is not central."}
+      - {id: D, text: "A universal group nested into a domain local group in the resource domain", explanation: "Correct. Universal groups can hold global groups from all domains."}
+    answer: [D]
+    explanation: "Nest each domain's admin global group into the universal group."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0019
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that adds the UPN suffix corp.example.org to the forest, and then sets it on all users in OU=Sales,DC=corp,DC=example,DC=com."
+    model_answer: |-
+      Set-ADForest -Identity corp.example.com -UPNSuffixes @{Add = "corp.example.org"}
+      Get-ADUser -Filter * -SearchBase "OU=Sales,DC=corp,DC=example,DC=com" |
+          ForEach-Object {
+              Set-ADUser $_ -UserPrincipalName ("{0}@corp.example.org" -f $_.SamAccountName)
+          }
+      Get-ADForest | Select-Object -ExpandProperty UPNSuffixes
+    explanation: "UPN suffixes are a forest property; remember to enable the suffix in name suffix routing on forest trusts if other forests use it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adforest"]
+    source: original
+
+  - id: az-802-1.3.b-q0020
+    difficulty: medium
+    type: single
+    question: "Which group scope should you avoid filling with thousands of user accounts in a large multi-domain forest?"
+    choices:
+      - {id: A, text: "Domain local groups in each resource domain", explanation: "Incorrect. Domain local membership is not replicated to the GC."}
+      - {id: B, text: "Global groups in each account domain", explanation: "Incorrect. Global group membership stays in its domain."}
+      - {id: C, text: "Universal", explanation: "Correct. Every membership change replicates to all GCs."}
+      - {id: D, text: "Local groups on member servers", explanation: "Incorrect. Local groups are not replicated."}
+    answer: [C]
+    explanation: "Put users into global groups and nest those into universal groups."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0021
+    difficulty: hard
+    type: single
+    question: "A user from child.corp.example.com logs on with a UPN in a branch site whose only DC belongs to the root domain and is not a GC. The WAN is down. What happens?"
+    choices:
+      - {id: A, text: "Logon fails because no GC is reachable", explanation: "Correct. Cached credentials on the client may still allow an interactive logon."}
+      - {id: B, text: "Logon succeeds because UPN logons never need a GC", explanation: "Incorrect. UPN resolution uses the GC."}
+      - {id: C, text: "Logon succeeds because the root DC holds all child domain passwords", explanation: "Incorrect. DCs store passwords only for their own domain."}
+      - {id: D, text: "The root DC authenticates the user by NTLM pass-through", explanation: "Incorrect. It cannot reach the child domain without the WAN."}
+    answer: [A]
+    explanation: "Place a DC of each domain in the branch, or a GC, or use cached credentials knowingly."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/understand-security-groups"]
+    source: original
+
+  - id: az-802-1.3.b-q0022
+    difficulty: easy
+    type: single
+    question: "Which tool or method reaches a DC in another domain of the forest when running ActiveDirectory module cmdlets?"
+    choices:
+      - {id: A, text: "Running the cmdlet only from the forest root DC", explanation: "Incorrect. Any computer can target any domain."}
+      - {id: B, text: "The -Server parameter with a DC name or domain name", explanation: "Correct. For example -Server child.corp.example.com."}
+      - {id: C, text: "Changing the computer's primary DNS suffix", explanation: "Incorrect. Not needed."}
+      - {id: D, text: "The -Domain parameter, which every cmdlet in the module accepts", explanation: "Incorrect. Most cmdlets do not have a -Domain parameter."}
+    answer: [B]
+    explanation: "Many cmdlets also accept -Credential (Get-Credential) for the target domain."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser"]
+    source: original

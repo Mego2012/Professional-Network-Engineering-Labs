@@ -1,0 +1,317 @@
+certification: az-802
+topic: "2.1.a"
+questions:
+  - id: az-802-2.1.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which protocol does Windows Admin Center use to manage target servers?"
+    choices:
+      - {id: A, text: "A WAC agent service installed on every managed server", explanation: "Incorrect. WAC is agentless."}
+      - {id: B, text: "SNMP queries from the gateway to each target server", explanation: "Incorrect. WAC does not use SNMP."}
+      - {id: C, text: "WinRM / PowerShell remoting", explanation: "Correct. No agent is installed on managed servers."}
+      - {id: D, text: "RDP sessions started in the background by the gateway", explanation: "Incorrect. WAC does not use RDP to run management tasks."}
+    answer: [C]
+    explanation: "If WinRM is broken or blocked on a server, WAC cannot connect to it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview"]
+    source: original
+
+  - id: az-802-2.1.a-q0002
+    difficulty: easy
+    type: single
+    question: "Where is Windows Admin Center installed when it is enabled from the Azure portal for an Azure VM?"
+    choices:
+      - {id: A, text: "On the administrator's workstation as a desktop app", explanation: "Incorrect. That is the local-client mode."}
+      - {id: B, text: "On an Azure Bastion host in the hub VNet", explanation: "Incorrect. Bastion provides RDP/SSH brokering."}
+      - {id: C, text: "On a gateway server that you deploy in the same VNet", explanation: "Incorrect. No separate gateway is required."}
+      - {id: D, text: "As a VM extension on the VM itself", explanation: "Correct. WAC runs on the machine and is opened from the portal."}
+    answer: [D]
+    explanation: "The same extension model is used for Azure Arc-enabled servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/manage-vm"]
+    source: original
+
+  - id: az-802-2.1.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which Azure RBAC role, in addition to Reader, lets a user connect to a machine through Windows Admin Center in the Azure portal?"
+    choices:
+      - {id: A, text: "Windows Admin Center Administrator Login", explanation: "Correct. Assigned at resource, resource group or subscription scope."}
+      - {id: B, text: "Log Analytics Reader on the machine's workspace", explanation: "Incorrect. This reads monitoring data."}
+      - {id: C, text: "Azure Connected Machine Onboarding", explanation: "Incorrect. This only onboards Arc servers."}
+      - {id: D, text: "Virtual Machine Contributor on the resource group", explanation: "Incorrect. This manages the VM resource but does not grant OS login through WAC."}
+    answer: [A]
+    explanation: "Owner or Contributor alone does not grant access to the OS through WAC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/manage-vm", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/manage-arc-hybrid-machines"]
+    source: original
+
+  - id: az-802-2.1.a-q0004
+    difficulty: easy
+    type: single
+    question: "Which two groups control access to a Windows Admin Center gateway?"
+    choices:
+      - {id: A, text: "WinRMRemoteWMIUsers__ and Event Log Readers", explanation: "Incorrect. These are unrelated local groups."}
+      - {id: B, text: "Gateway users and gateway administrators", explanation: "Correct. Configured on the Access page of the gateway settings."}
+      - {id: C, text: "Remote Desktop Users and Remote Management Users", explanation: "Incorrect. These are local groups on target servers."}
+      - {id: D, text: "Domain Admins and Enterprise Admins only", explanation: "Incorrect. Any security group can be configured."}
+    answer: [B]
+    explanation: "Local administrators on the gateway machine are always gateway administrators."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/configure/user-access-control"]
+    source: original
+
+  - id: az-802-2.1.a-q0005
+    difficulty: medium
+    type: single
+    question: "Administrators are prompted for credentials for every server they open through the WAC gateway WAC01. What should you configure for single sign-on?"
+    choices:
+      - {id: A, text: "CredSSP on the browser computers of all administrators", explanation: "Incorrect. CredSSP exposes credentials and is not the WAC SSO method."}
+      - {id: B, text: "Unconstrained delegation on every target server account", explanation: "Incorrect. Unconstrained delegation is a security risk and set on the wrong account."}
+      - {id: C, text: "Resource-based constrained delegation (RBCD)", explanation: "Correct. Set-ADComputer <target> -PrincipalsAllowedToDelegateToAccount WAC01."}
+      - {id: D, text: "An HTTPS listener on the administrators' workstations", explanation: "Incorrect. The workstations are not the WinRM targets."}
+    answer: [C]
+    explanation: "This solves the second hop from browser to gateway to target server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/configure/user-access-control"]
+    source: original
+
+  - id: az-802-2.1.a-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. SRV01 was accessible through gateways WAC01 and WAC02. After the command, WAC02 users get credential prompts for SRV01. Why?
+      ```
+      PS C:\> Set-ADComputer -Identity SRV01 -PrincipalsAllowedToDelegateToAccount (Get-ADComputer WAC01)
+      ```
+    choices:
+      - {id: A, text: "WAC02 must be in the same site as SRV01", explanation: "Incorrect. Site placement is not a requirement."}
+      - {id: B, text: "The parameter replaced the list, removing WAC02", explanation: "Correct. Pass both gateway accounts together."}
+      - {id: C, text: "SRV01 must be restarted before RBCD takes effect", explanation: "Incorrect. A restart does not restore WAC02."}
+      - {id: D, text: "RBCD supports only one gateway per domain", explanation: "Incorrect. Multiple principals are allowed."}
+    answer: [B]
+    explanation: "Use -PrincipalsAllowedToDelegateToAccount (Get-ADComputer WAC01),(Get-ADComputer WAC02)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adcomputer"]
+    source: original
+
+  - id: az-802-2.1.a-q0007
+    difficulty: medium
+    type: single
+    question: "What should you use in production for the gateway's TLS certificate?"
+    choices:
+      - {id: A, text: "The self-signed certificate created by the installer", explanation: "Incorrect. It is for evaluation and expires after 60 days."}
+      - {id: B, text: "A code-signing certificate from the internal CA", explanation: "Incorrect. Wrong purpose; TLS needs Server Authentication."}
+      - {id: C, text: "No certificate, by publishing WAC over HTTP", explanation: "Incorrect. WAC requires HTTPS."}
+      - {id: D, text: "A trusted TLS certificate matching the gateway name", explanation: "Correct. For example from an internal AD CS."}
+    answer: [D]
+    explanation: "Users who see constant warnings learn to ignore certificate errors, which is a security risk."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview"]
+    source: original
+
+  - id: az-802-2.1.a-q0008
+    difficulty: medium
+    type: single
+    question: "Help-desk users must restart services through WAC on SRV01 without being local administrators. What should you use?"
+    choices:
+      - {id: A, text: "WAC role-based access control on SRV01", explanation: "Correct. WAC applies JEA-based roles: Administrators, Hyper-V Administrators and Readers."}
+      - {id: B, text: "Add help desk to the gateway administrators group only", explanation: "Incorrect. Gateway rights do not grant rights on target servers."}
+      - {id: C, text: "Add help desk to Remote Desktop Users on SRV01", explanation: "Incorrect. This grants RDP, not WAC management."}
+      - {id: D, text: "Add help desk to Domain Admins temporarily", explanation: "Incorrect. Far too much privilege."}
+    answer: [A]
+    explanation: "Applying RBAC creates a JEA endpoint and local groups on the server; it may restart WinRM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/configure/user-access-control"]
+    source: original
+
+  - id: az-802-2.1.a-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about WAC deployment are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Installing WAC on a domain controller is not supported", explanation: "Correct. Use a member server."}
+      - {id: B, text: "WAC must be installed on every managed server", explanation: "Incorrect. Managed servers need only WinRM."}
+      - {id: C, text: "A dedicated member server gateway is typical for teams", explanation: "Correct. Admins connect with a browser from anywhere."}
+      - {id: D, text: "WAC supports only Internet Explorer 11", explanation: "Incorrect. Edge or Chrome is supported."}
+      - {id: E, text: "WAC requires an Azure subscription even on-premises", explanation: "Incorrect. On-premises use does not need Azure."}
+    answer: [A, C]
+    explanation: "A failover cluster deployment gives a highly available gateway."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview"]
+    source: original
+
+  - id: az-802-2.1.a-q0010
+    difficulty: medium
+    type: single
+    question: "Which port does Windows Admin Center use on Azure VMs when installed from the Azure portal by default?"
+    choices:
+      - {id: A, text: "6516", explanation: "Correct. The portal installation uses port 6516 by default."}
+      - {id: B, text: "3389", explanation: "Incorrect. That is RDP."}
+      - {id: C, text: "22", explanation: "Incorrect. That is SSH."}
+      - {id: D, text: "5985", explanation: "Incorrect. That is WinRM HTTP."}
+    answer: [A]
+    explanation: "Access the port privately (VPN) or restrict the NSG rule to admin IP ranges."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/manage-vm"]
+    source: original
+
+  - id: az-802-2.1.a-q0011
+    difficulty: medium
+    type: single
+    question: "Why is WAC for an Azure Arc-enabled server reachable from the portal without opening an inbound port on the corporate firewall?"
+    choices:
+      - {id: A, text: "WAC on Arc uses RDP over port 443", explanation: "Incorrect. WAC does not use RDP."}
+      - {id: B, text: "The portal connects through the on-premises VPN gateway", explanation: "Incorrect. No VPN is needed."}
+      - {id: C, text: "Arc servers receive a public IP address from Azure", explanation: "Incorrect. Arc does not assign public IPs."}
+      - {id: D, text: "The connection uses Arc's outbound hybrid connectivity", explanation: "Correct. The Microsoft.HybridConnectivity service relays it."}
+    answer: [D]
+    explanation: "Requirements include the Connected Machine agent, outbound HTTPS and the WAC extension."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/manage-arc-hybrid-machines"]
+    source: original
+
+  - id: az-802-2.1.a-q0012
+    difficulty: hard
+    type: single
+    question: "WAC in the Azure portal fails for an Arc server. Which command on the server confirms that the agent is connected?"
+    choices:
+      - {id: A, text: "azcmagent logs --full", explanation: "Incorrect. This collects logs, it does not show status directly."}
+      - {id: B, text: "azcmagent show", explanation: "Correct. It shows Agent Status and last heartbeat."}
+      - {id: C, text: "Get-Service WinRM", explanation: "Incorrect. WinRM status is not Arc status."}
+      - {id: D, text: "Test-NetConnection portal.azure.com -Port 6516", explanation: "Incorrect. The portal is not the target of that port."}
+    answer: [B]
+    explanation: "Also run azcmagent check to test outbound connectivity to required endpoints."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent-show"]
+    source: original
+
+  - id: az-802-2.1.a-q0013
+    difficulty: medium
+    type: single
+    question: "A Contributor on an Azure VM cannot connect through WAC in the portal. What is missing?"
+    choices:
+      - {id: A, text: "A public IP address on the VM", explanation: "Incorrect. Private access is possible."}
+      - {id: B, text: "The Owner role on the subscription", explanation: "Incorrect. Owner also lacks OS login through WAC without the role."}
+      - {id: C, text: "The Windows Admin Center Administrator Login role", explanation: "Correct. Contributor manages the resource but not OS login."}
+      - {id: D, text: "Membership in the VM's local Remote Desktop Users group", explanation: "Incorrect. WAC in Azure uses Azure RBAC for login."}
+    answer: [C]
+    explanation: "Separation of control plane and OS access is deliberate."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/manage-vm"]
+    source: original
+
+  - id: az-802-2.1.a-q0014
+    difficulty: hard
+    type: single
+    question: "Users authenticate to the WAC gateway with Windows credentials, and you must require MFA. What can you configure?"
+    choices:
+      - {id: A, text: "Microsoft Entra authentication for the gateway", explanation: "Correct. Entra ID adds MFA and Conditional Access."}
+      - {id: B, text: "Anonymous access with an NSG rule", explanation: "Incorrect. Not secure."}
+      - {id: C, text: "Smart card group as the only gateway user group", explanation: "Incorrect. Smart cards are an option, but the requirement mentions MFA with Entra."}
+      - {id: D, text: "Basic authentication on the WinRM listeners", explanation: "Incorrect. Weakens security."}
+    answer: [A]
+    explanation: "Entra authentication is an additional layer; Windows credentials are still needed for target servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/configure/user-access-control"]
+    source: original
+
+  - id: az-802-2.1.a-q0015
+    difficulty: hard
+    type: single
+    question: "WAC shows 'You can't connect to this server' for SRV05. Test-WSMan SRV05 from the gateway fails. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The gateway TLS certificate expired yesterday", explanation: "Incorrect. That would affect all connections from browsers."}
+      - {id: B, text: "SRV05 lacks the WAC agent service and its port", explanation: "Incorrect. There is no agent."}
+      - {id: C, text: "WinRM is unavailable on SRV05", explanation: "Correct. WAC depends on WinRM."}
+      - {id: D, text: "SRV05 is not in the gateway users group", explanation: "Incorrect. That group contains users."}
+    answer: [C]
+    explanation: "Fix with Enable-PSRemoting on SRV05 and allow 'Windows Remote Management (HTTP-In)'."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview"]
+    source: original
+
+  - id: az-802-2.1.a-q0016
+    difficulty: easy
+    type: single
+    question: "Which browsers are supported for Windows Admin Center?"
+    choices:
+      - {id: A, text: "Only the Edge app on Windows Server Core", explanation: "Incorrect. Server Core has no browser."}
+      - {id: B, text: "Microsoft Edge and Google Chrome", explanation: "Correct. Current Chromium-based browsers are supported."}
+      - {id: C, text: "Any browser including text-mode browsers", explanation: "Incorrect. Not supported."}
+      - {id: D, text: "Internet Explorer 11 only", explanation: "Incorrect. Not supported."}
+    answer: [B]
+    explanation: "Install WAC on a server and browse to it from a supported browser."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview"]
+    source: original
+
+  - id: az-802-2.1.a-q0017
+    difficulty: medium
+    type: single
+    question: "How do you add tools such as vendor hardware management to Windows Admin Center?"
+    choices:
+      - {id: A, text: "Install RSAT on every managed server", explanation: "Incorrect. RSAT does not add WAC tools."}
+      - {id: B, text: "Enable the Azure Arc extension manager", explanation: "Incorrect. Arc extensions are separate."}
+      - {id: C, text: "Copy MMC snap-ins into the gateway folder", explanation: "Incorrect. WAC does not host MMC snap-ins."}
+      - {id: D, text: "Install extensions in WAC settings", explanation: "Correct. From the public feed or an internal feed."}
+    answer: [D]
+    explanation: "In disconnected environments, point WAC to an internal file-share feed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview"]
+    source: original
+
+  - id: az-802-2.1.a-q0018
+    difficulty: hard
+    type: single
+    question: "A manually installed WAC gateway on Arc server BR-FS01 manages ten other servers. What happens if you enable WAC on BR-FS01 from the Azure portal?"
+    choices:
+      - {id: A, text: "Both installations run side by side on different ports", explanation: "Incorrect. Documentation warns the portal install replaces it."}
+      - {id: B, text: "The portal installation replaces the local gateway", explanation: "Correct. You lose the existing gateway configuration for other servers."}
+      - {id: C, text: "The portal blocks the installation automatically", explanation: "Incorrect. No automatic block is documented."}
+      - {id: D, text: "The ten servers are onboarded to Arc automatically", explanation: "Incorrect. Onboarding is separate."}
+    answer: [B]
+    explanation: "Use a separate gateway server or skip the portal extension on that machine."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/manage-arc-hybrid-machines"]
+    source: original
+
+  - id: az-802-2.1.a-q0019
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that configures RBCD so that gateways WAC01 and WAC02 can delegate to SRV01 and SRV02, and then shows the setting for SRV01."
+    model_answer: |-
+      $gws = Get-ADComputer WAC01, WAC02
+      foreach ($t in 'SRV01', 'SRV02') {
+          Set-ADComputer -Identity $t -PrincipalsAllowedToDelegateToAccount $gws
+      }
+      Get-ADComputer SRV01 -Properties PrincipalsAllowedToDelegateToAccount |
+          Select-Object Name, PrincipalsAllowedToDelegateToAccount
+      # On the gateways, purge cached tickets if earlier attempts failed: klist purge -li 0x3e7
+    explanation: "The property is set on the target (resource) and replaces the list, so pass all gateway accounts together."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/set-adcomputer", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/configure/user-access-control"]
+    source: original
+
+  - id: az-802-2.1.a-q0020
+    difficulty: medium
+    type: single
+    question: "After you add RBCD for the gateway, credential prompts continue for some minutes. Why?"
+    choices:
+      - {id: A, text: "RBCD needs a forest functional level of 2025", explanation: "Incorrect. Supported since Windows Server 2012."}
+      - {id: B, text: "The targets must be rebooted twice", explanation: "Incorrect. Not required."}
+      - {id: C, text: "The browser must be restarted on the gateway server", explanation: "Incorrect. Users do not browse from the gateway; the cache is on the gateway system account."}
+      - {id: D, text: "The gateway cached the earlier denial", explanation: "Correct. Purge system tickets on the gateway or wait."}
+    answer: [D]
+    explanation: "Run klist purge -li 0x3e7 on the gateway."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/configure/user-access-control"]
+    source: original
+
+  - id: az-802-2.1.a-q0021
+    difficulty: easy
+    type: single
+    question: "What does the WAC 'Readers' RBAC role allow on a managed server?"
+    choices:
+      - {id: A, text: "Managing Hyper-V only", explanation: "Incorrect. That is the Hyper-V Administrators role."}
+      - {id: B, text: "Changing gateway settings", explanation: "Incorrect. Gateway settings are for gateway administrators."}
+      - {id: C, text: "Viewing only", explanation: "Correct. It is read-only."}
+      - {id: D, text: "Full administration except Hyper-V", explanation: "Incorrect. That is close to the Administrators role."}
+    answer: [C]
+    explanation: "The three WAC RBAC roles are Administrators, Hyper-V Administrators and Readers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/configure/user-access-control"]
+    source: original
+
+  - id: az-802-2.1.a-q0022
+    difficulty: medium
+    type: single
+    question: "Which WAC deployment type gives a highly available gateway for a large team?"
+    choices:
+      - {id: A, text: "A gateway installed on a failover cluster", explanation: "Correct. The gateway service fails over between nodes."}
+      - {id: B, text: "A desktop (local client) installation on each admin's Windows 11 PC", explanation: "Incorrect. This serves one administrator only."}
+      - {id: C, text: "An installation on two domain controllers behind DNS round robin", explanation: "Incorrect. Installing WAC on DCs is not supported."}
+      - {id: D, text: "An installation on each managed server with its own certificate", explanation: "Incorrect. This gives many separate gateways, not HA."}
+    answer: [A]
+    explanation: "Use a shared certificate and cluster storage for the HA gateway."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview"]
+    source: original

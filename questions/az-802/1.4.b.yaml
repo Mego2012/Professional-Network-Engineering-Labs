@@ -1,0 +1,316 @@
+certification: az-802
+topic: "1.4.b"
+questions:
+  - id: az-802-1.4.b-q0001
+    difficulty: easy
+    type: single
+    question: "What is the key behavioral difference between Group Policy preferences and policy settings?"
+    choices:
+      - {id: A, text: "Preferences apply only to computers running Windows Server", explanation: "Incorrect. They apply to clients and servers."}
+      - {id: B, text: "Users can change them and they remain after removal", explanation: "Correct. Preferences set a value without locking it."}
+      - {id: C, text: "Preferences are applied only once at domain join time", explanation: "Incorrect. They are reapplied at every refresh by default."}
+      - {id: D, text: "Preferences are enforced and greyed out in the user interface", explanation: "Incorrect. That describes policy settings."}
+    answer: [B]
+    explanation: "Policy settings are written to Policies registry keys and removed when out of scope; preferences 'tattoo' the setting."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0002
+    difficulty: easy
+    type: single
+    question: "What is the default action of a new preference item such as a mapped drive?"
+    choices:
+      - {id: A, text: "Update", explanation: "Correct. Update modifies an existing item or creates it if missing."}
+      - {id: B, text: "Delete", explanation: "Incorrect. Delete removes the item."}
+      - {id: C, text: "Replace", explanation: "Incorrect. Replace deletes and recreates the item."}
+      - {id: D, text: "Create", explanation: "Incorrect. Create only adds an item if it does not exist."}
+    answer: [A]
+    explanation: "Actions: Create, Replace, Update and Delete; for some items (for example services) only selected actions apply."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which preference feature filters a single item, such as a drive map, by security group without creating another GPO?"
+    choices:
+      - {id: A, text: "WMI filtering on the GPO", explanation: "Incorrect. WMI filters apply to the whole GPO."}
+      - {id: B, text: "Security filtering on the GPO", explanation: "Incorrect. This also applies to the whole GPO."}
+      - {id: C, text: "Item-level targeting", explanation: "Correct. Targeting can use groups, OUs, IP ranges, OS, WMI and more."}
+      - {id: D, text: "Loopback processing", explanation: "Incorrect. Loopback changes user policy source."}
+    answer: [C]
+    explanation: "ILT reduces the number of GPOs; avoid many heavy WMI targets, which slow logon."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0004
+    difficulty: medium
+    type: single
+    question: "The option 'Remove this item when it is no longer applied' is greyed out. What must you change?"
+    choices:
+      - {id: A, text: "Enable item-level targeting", explanation: "Incorrect. Targeting does not enable the option."}
+      - {id: B, text: "Enable 'Apply once and do not reapply'", explanation: "Incorrect. This is a different Common option."}
+      - {id: C, text: "Set the action to Update", explanation: "Incorrect. Update does not support this option."}
+      - {id: D, text: "Set the action to Replace", explanation: "Correct. The option is available only with Replace."}
+    answer: [D]
+    explanation: "When the GPO or item goes out of scope, Replace items with this option are removed from the client."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0005
+    difficulty: medium
+    type: single
+    question: "Users should get a default wallpaper registry value once, but be free to change it afterward. Which Common tab option should you use?"
+    choices:
+      - {id: A, text: "Run in logged-on user's security context", explanation: "Incorrect. This affects which credentials are used."}
+      - {id: B, text: "Remove this item when it is no longer applied", explanation: "Incorrect. This removes the item when out of scope."}
+      - {id: C, text: "Stop processing items in this extension if an error occurs", explanation: "Incorrect. This affects error handling."}
+      - {id: D, text: "Apply once and do not reapply", explanation: "Correct. The item applies once per user or computer."}
+    answer: [D]
+    explanation: "Without Apply once, the preference reapplies at every refresh and overwrites user changes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0006
+    difficulty: medium
+    type: single
+    question: "A mapped drive preference needs the user's own credentials to access the share. Which Common option ensures this?"
+    choices:
+      - {id: A, text: "Item-level targeting by security group", explanation: "Incorrect. Targeting controls scope."}
+      - {id: B, text: "Run in logged-on user's security context", explanation: "Correct. Otherwise user preferences run as SYSTEM for some extensions."}
+      - {id: C, text: "Apply once and do not reapply", explanation: "Incorrect. This controls frequency, not credentials."}
+      - {id: D, text: "Remove this item when it is no longer applied", explanation: "Incorrect. This controls cleanup."}
+    answer: [B]
+    explanation: "Drive maps for users typically need the user context so the connection uses their token."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0007
+    difficulty: medium
+    type: single
+    question: "Why were passwords removed from Group Policy preferences (MS14-025)?"
+    choices:
+      - {id: A, text: "The SYSVOL cpassword value was easily decrypted", explanation: "Correct. Any authenticated user could read SYSVOL."}
+      - {id: B, text: "Preferences stored passwords in the AD Recycle Bin", explanation: "Incorrect. Not related."}
+      - {id: C, text: "Preferences could set only blank passwords on local accounts", explanation: "Incorrect. Not the issue."}
+      - {id: D, text: "Passwords were sent in clear text over SMB during each refresh", explanation: "Incorrect. The problem was the static encryption key in SYSVOL files."}
+    answer: [A]
+    explanation: "Search SYSVOL for 'cpassword' and remove old XML files; use Windows LAPS for local admin passwords."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2014/ms14-025", "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"]
+    source: original
+
+  - id: az-802-1.4.b-q0008
+    difficulty: medium
+    type: single
+    question: "You must add the group CORP\\Srv-Admins to the local Administrators group on servers without removing existing members. Which method fits?"
+    choices:
+      - {id: A, text: "A Delete action for the Administrators group", explanation: "Incorrect. This would delete the group."}
+      - {id: B, text: "Restricted Groups policy listing only Srv-Admins in Members", explanation: "Incorrect. Restricted Groups 'Members' replaces the membership."}
+      - {id: C, text: "Local Users and Groups preference with action Update and the group added", explanation: "Correct. Update adds members without removing others."}
+      - {id: D, text: "Local Users and Groups preference with Replace and 'Delete all member users'", explanation: "Incorrect. This removes existing members."}
+    answer: [C]
+    explanation: "Restricted Groups 'This group is a member of' can also add without replacing, but preferences offer more control."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the command configure?
+      ```
+      PS C:\> Set-GPPrefRegistryValue -Name "Srv-Baseline" -Context Computer -Action Update `
+                -Key "HKLM\SOFTWARE\Contoso\Agent" -ValueName "Server" `
+                -Value "agent.corp.example.com" -Type String
+      ```
+    choices:
+      - {id: A, text: "A registry preference in the computer part of the GPO", explanation: "Correct. Set-GPPrefRegistryValue creates registry preference items."}
+      - {id: B, text: "A local registry change on the computer running the command", explanation: "Incorrect. It writes into the GPO."}
+      - {id: C, text: "A WMI filter for computers that have the registry value", explanation: "Incorrect. WMI filters are separate objects."}
+      - {id: D, text: "A registry policy setting that is locked and removed when out of scope", explanation: "Incorrect. That is Set-GPRegistryValue."}
+    answer: [A]
+    explanation: "Registry is the only preference type with PowerShell cmdlets in the GroupPolicy module."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/grouppolicy/set-gpprefregistryvalue"]
+    source: original
+
+  - id: az-802-1.4.b-q0010
+    difficulty: easy
+    type: single
+    question: "Which preference extension can create a scheduled task on target computers?"
+    choices:
+      - {id: A, text: "Folder Options", explanation: "Incorrect. Configures Explorer options."}
+      - {id: B, text: "Scheduled Tasks", explanation: "Correct. Available under Control Panel Settings in preferences."}
+      - {id: C, text: "Regional Options", explanation: "Incorrect. Configures locale settings."}
+      - {id: D, text: "Power Options", explanation: "Incorrect. Configures power plans."}
+    answer: [B]
+    explanation: "Preferences also manage services, printers, shortcuts, files, folders, environment variables and more."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0011
+    difficulty: hard
+    type: single
+    question: "A drive map preference with action Update and 'Remove this item...' unavailable was deleted from the GPO. What happens to existing mapped drives on clients?"
+    choices:
+      - {id: A, text: "They are removed at the next refresh automatically", explanation: "Incorrect. Only Replace items with the option are removed."}
+      - {id: B, text: "They are removed at next restart only", explanation: "Incorrect. No removal happens."}
+      - {id: C, text: "They stay mapped on the clients", explanation: "Correct. Use Replace with the remove option, or a Delete item."}
+      - {id: D, text: "They are converted to persistent policy settings", explanation: "Incorrect. No conversion occurs."}
+    answer: [C]
+    explanation: "To clean up, create a Delete action for the same drive letter."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0012
+    difficulty: hard
+    type: single
+    question: "Logons became slow after adding preference items with many WMI query targets. What is the best improvement?"
+    choices:
+      - {id: A, text: "Enforce the GPO at the domain level", explanation: "Incorrect. Precedence does not affect evaluation cost."}
+      - {id: B, text: "Move the GPO into the Default Domain Policy", explanation: "Incorrect. Same evaluation cost."}
+      - {id: C, text: "Convert all items to Apply once and do not reapply", explanation: "Incorrect. This changes behavior and does not fix evaluation cost for new items."}
+      - {id: D, text: "Use security group or OU targets instead of WMI", explanation: "Correct. WMI queries are evaluated per item at each refresh."}
+    answer: [D]
+    explanation: "Use Group Policy logging and tracing for preference extensions to measure time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0013
+    difficulty: medium
+    type: single
+    question: "Which action deletes and recreates an item each time policy refreshes?"
+    choices:
+      - {id: A, text: "Update", explanation: "Incorrect. Update modifies only configured properties."}
+      - {id: B, text: "Create", explanation: "Incorrect. Create does nothing if the item exists."}
+      - {id: C, text: "Delete", explanation: "Incorrect. Delete only removes."}
+      - {id: D, text: "Replace", explanation: "Correct. Replace removes the existing item and creates it again."}
+    answer: [D]
+    explanation: "Replace resets attributes that the item does not define."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two of these targeting types are available in item-level targeting? (Choose two.)"
+    choices:
+      - {id: A, text: "IP address range", explanation: "Correct. Targets computers by IP range."}
+      - {id: B, text: "Organizational unit", explanation: "Correct. Targets by OU of user or computer."}
+      - {id: C, text: "Site link cost", explanation: "Incorrect. Not a targeting item."}
+      - {id: D, text: "Trust direction", explanation: "Incorrect. Not a targeting item."}
+      - {id: E, text: "FSMO role holder", explanation: "Incorrect. Not a targeting item."}
+    answer: [A, B]
+    explanation: "Other ILT types include security group, operating system, WMI query, registry match, file match and battery present."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0015
+    difficulty: medium
+    type: single
+    question: "In which GPO part do preferences exist?"
+    choices:
+      - {id: A, text: "Only User Configuration", explanation: "Incorrect. Computers have preferences too."}
+      - {id: B, text: "Only in Starter GPOs", explanation: "Incorrect. Starter GPOs contain Administrative Templates."}
+      - {id: C, text: "In both configuration parts", explanation: "Correct. Each part has its own Preferences node."}
+      - {id: D, text: "Only Computer Configuration", explanation: "Incorrect. Users have preferences too."}
+    answer: [C]
+    explanation: "Some extensions, such as Drive Maps, exist only in User Configuration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0016
+    difficulty: hard
+    type: single
+    question: "A preference item does not apply although the GPO appears as applied in gpresult. Where do you look next?"
+    choices:
+      - {id: A, text: "The preference extension's event log entries", explanation: "Correct. Each preference CSE logs its own result."}
+      - {id: B, text: "The Directory Service log on the PDC emulator", explanation: "Incorrect. That covers AD DS, not client preferences."}
+      - {id: C, text: "The KDS operational log on DCs", explanation: "Incorrect. KDS concerns gMSAs."}
+      - {id: D, text: "The DFS Replication event log on the client computer", explanation: "Incorrect. Clients do not run DFSR for SYSVOL."}
+    answer: [A]
+    explanation: "Also check ILT conditions, and enable tracing under Administrative Templates > System > Group Policy > Logging and tracing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0017
+    difficulty: medium
+    type: single
+    question: "What is the recommended replacement for setting local administrator passwords with preferences?"
+    choices:
+      - {id: A, text: "A preference with the password encrypted with cpassword", explanation: "Incorrect. This is insecure and blocked."}
+      - {id: B, text: "Windows LAPS", explanation: "Correct. LAPS sets unique random passwords and stores them in AD or Entra ID."}
+      - {id: C, text: "Restricted Groups with the Administrator password field", explanation: "Incorrect. Restricted Groups has no password field."}
+      - {id: D, text: "A startup script that sets the same password everywhere", explanation: "Incorrect. A shared password enables lateral movement."}
+    answer: [B]
+    explanation: "Windows LAPS is built into Windows Server 2025 and supported Windows versions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview"]
+    source: original
+
+  - id: az-802-1.4.b-q0018
+    difficulty: easy
+    type: single
+    question: "Which preference type creates a shortcut on users' desktops?"
+    choices:
+      - {id: A, text: "Files", explanation: "Incorrect. Copies files."}
+      - {id: B, text: "Ini Files", explanation: "Incorrect. Edits ini file values."}
+      - {id: C, text: "Shortcuts", explanation: "Correct. Found under Windows Settings in Preferences."}
+      - {id: D, text: "Data Sources", explanation: "Incorrect. Creates ODBC data sources."}
+    answer: [C]
+    explanation: "Shortcut targets can be file system objects, URLs or shell objects."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0019
+    difficulty: medium
+    type: single
+    question: "A setting must be locked so that users cannot change it, and it must be removed when the computer leaves the OU. Which should you use?"
+    choices:
+      - {id: A, text: "A policy setting", explanation: "Correct. Policy settings are enforced and not tattooed."}
+      - {id: B, text: "A registry preference with action Update", explanation: "Incorrect. Preferences can be changed and are tattooed."}
+      - {id: C, text: "A registry preference with Apply once", explanation: "Incorrect. Users can change it after one application."}
+      - {id: D, text: "A logon script that writes the value", explanation: "Incorrect. Scripts do not lock values."}
+    answer: [A]
+    explanation: "Preferences are for defaults, policies for enforcement."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0020
+    difficulty: medium
+    type: single
+    question: "What does the Common option 'Stop processing items in this extension if an error occurs' do?"
+    choices:
+      - {id: A, text: "Rolls back every item already applied", explanation: "Incorrect. There is no rollback."}
+      - {id: B, text: "Stops all Group Policy processing for the computer", explanation: "Incorrect. Only the extension's remaining items in that GPO are skipped."}
+      - {id: C, text: "Retries the item every five minutes", explanation: "Incorrect. No retry behavior is defined by this option."}
+      - {id: D, text: "Skips that extension's remaining items in the GPO", explanation: "Correct. Other extensions and GPOs continue."}
+    answer: [D]
+    explanation: "Use it when later items depend on earlier ones."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.4.b-q0021
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that adds a computer registry preference to the GPO 'Srv-Baseline' that sets HKLM\\SOFTWARE\\Contoso\\Agent value Port (DWord) to 8443 with action Replace, and then shows the item."
+    model_answer: |-
+      Set-GPPrefRegistryValue -Name "Srv-Baseline" -Context Computer -Action Replace `
+          -Key "HKLM\SOFTWARE\Contoso\Agent" -ValueName "Port" -Value 8443 -Type DWord
+      Get-GPPrefRegistryValue -Name "Srv-Baseline" -Context Computer `
+          -Key "HKLM\SOFTWARE\Contoso\Agent"
+    explanation: "Registry preferences are the only preference type with GroupPolicy module cmdlets."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/grouppolicy/set-gpprefregistryvalue"]
+    source: original
+
+  - id: az-802-1.4.b-q0022
+    difficulty: hard
+    type: single
+    question: "Local Users and Groups preference uses action Update on the Administrators group with 'Delete all member users' checked. What happens?"
+    choices:
+      - {id: A, text: "Nothing, because Update ignores member options", explanation: "Incorrect. Update honors the delete options."}
+      - {id: B, text: "Existing users are removed, then listed ones added", explanation: "Correct. The delete options remove members before adding."}
+      - {id: C, text: "The Administrators group is deleted and recreated", explanation: "Incorrect. Built-in groups are not deleted."}
+      - {id: D, text: "Only the listed members are added; others stay", explanation: "Incorrect. The delete option removes others."}
+    answer: [B]
+    explanation: "Use these options carefully; they can remove required accounts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn581922(v=ws.11)"]
+    source: original

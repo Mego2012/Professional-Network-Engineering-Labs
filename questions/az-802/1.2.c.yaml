@@ -1,0 +1,327 @@
+certification: az-802
+topic: "1.2.c"
+questions:
+  - id: az-802-1.2.c-q0001
+    difficulty: easy
+    type: single
+    question: "How does AD DS replication work between writable DCs?"
+    choices:
+      - {id: A, text: "Single-master push replication from the PDC emulator to all DCs", explanation: "Incorrect. Only some operations are single-master (FSMO)."}
+      - {id: B, text: "Multi-master push replication in which every DC sends full copies", explanation: "Incorrect. Replication pulls only changes, not full copies."}
+      - {id: C, text: "Multi-master, pull-based replication", explanation: "Correct. Each DC pulls changes from its partners; any writable DC accepts changes."}
+      - {id: D, text: "Snapshot replication of NTDS.dit every 180 minutes", explanation: "Incorrect. Replication is attribute-level, not file copies."}
+    answer: [C]
+    explanation: "Intra-site replication is triggered by change notification; inter-site replication follows the site link schedule."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts"]
+    source: original
+
+  - id: az-802-1.2.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which tool gives a quick summary of replication results for all DCs in the forest?"
+    choices:
+      - {id: A, text: "nltest /dsgetsite on each DC in turn", explanation: "Incorrect. This only shows a DC's site name."}
+      - {id: B, text: "repadmin /showobjmeta * \"DC=corp,DC=example,DC=com\"", explanation: "Incorrect. This shows the metadata of one object."}
+      - {id: C, text: "dcdiag /test:dns /dnsbasic on the local DC", explanation: "Incorrect. This tests DNS only."}
+      - {id: D, text: "repadmin /replsummary", explanation: "Correct. It shows largest deltas and failures per source and destination DC."}
+    answer: [D]
+    explanation: "Drill down with repadmin /showrepl <DC> and export everything with repadmin /showrepl * /csv."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc770963(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.2.c-q0003
+    difficulty: easy
+    type: single
+    question: "How is SYSVOL replicated on modern domain controllers?"
+    choices:
+      - {id: A, text: "By the AD DS replication engine together with the domain partition", explanation: "Incorrect. SYSVOL is a file system share replicated separately."}
+      - {id: B, text: "By DFS Replication (DFSR)", explanation: "Correct. SYSVOL uses DFSR, not the AD replication engine."}
+      - {id: C, text: "By Robocopy jobs created by the KCC every 15 minutes", explanation: "Incorrect. The KCC does not create copy jobs."}
+      - {id: D, text: "By File Replication Service (FRS), which is still the default", explanation: "Incorrect. FRS is deprecated and must be migrated to DFSR."}
+    answer: [B]
+    explanation: "Migrate FRS SYSVOL with dfsrmig /setglobalstate 1, 2 and 3 before adding newer DCs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/migrate-sysvol-to-dfsr"]
+    source: original
+
+  - id: az-802-1.2.c-q0004
+    difficulty: medium
+    type: single
+    question: "What is the default tombstone lifetime in forests created on Windows Server 2003 SP1 or later?"
+    choices:
+      - {id: A, text: "180 days", explanation: "Correct. Deleted objects are kept as tombstones for 180 days."}
+      - {id: B, text: "365 days, to cover yearly backups", explanation: "Incorrect. Not the default value."}
+      - {id: C, text: "60 days, the original Windows 2000 default value", explanation: "Incorrect. That was the older default."}
+      - {id: D, text: "30 days, after which the AD Recycle Bin purges objects", explanation: "Incorrect. This is not the default."}
+    answer: [A]
+    explanation: "A DC that has not replicated for longer than the tombstone lifetime must not be reconnected; demote or rebuild it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts"]
+    source: original
+
+  - id: az-802-1.2.c-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the most likely cause of the failure?
+      ```
+      C:\> repadmin /showrepl DC02
+      HQ\DC02
+      DC=corp,DC=example,DC=com
+          HQ\DC01 via RPC
+              Last attempt @ 2026-12-21 08:12:44 failed, result 8524 (0x214c):
+                  The DSA operation is unable to proceed because of a DNS lookup failure.
+      ```
+    choices:
+      - {id: A, text: "DC01 is running out of RID pool and refuses replication", explanation: "Incorrect. RID pools do not cause 8524."}
+      - {id: B, text: "The tombstone lifetime has expired on DC02 and replication is quarantined", explanation: "Incorrect. That is error 8614."}
+      - {id: C, text: "DC02 cannot resolve DC01's CNAME record in _msdcs", explanation: "Correct. Error 8524 is a DNS lookup failure."}
+      - {id: D, text: "The schema master is offline so replication of the domain partition stops", explanation: "Incorrect. The schema master does not gate domain replication."}
+    answer: [C]
+    explanation: "Check that <DSA GUID>._msdcs.corp.example.com resolves to DC01's address, and the DNS client settings of DC02."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/replication-error-8524", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc770963(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.2.c-q0006
+    difficulty: medium
+    type: single
+    question: "repadmin reports error 1722 between two DCs. What does it usually indicate?"
+    choices:
+      - {id: A, text: "The RPC server is unavailable: a network, firewall or service problem", explanation: "Correct. 1722 is an RPC connectivity error."}
+      - {id: B, text: "The source DC has a lingering object that strict consistency blocked", explanation: "Incorrect. That is error 8606 or event 1988."}
+      - {id: C, text: "The destination DC has a USN rollback", explanation: "Incorrect. USN rollback is reported by event 2095."}
+      - {id: D, text: "Access was denied because of an invalid Kerberos ticket", explanation: "Incorrect. That is error 5 or 8453."}
+    answer: [A]
+    explanation: "Test TCP 135 and the dynamic RPC range, and check that the DC is reachable by name."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc770963(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.2.c-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two cmdlets show replication status in PowerShell? (Choose two.)"
+    choices:
+      - {id: A, text: "Get-ADReplicationFailure", explanation: "Correct. Lists current replication failures for a DC, site or forest."}
+      - {id: B, text: "Get-ADReplicationSubnet", explanation: "Incorrect. This reads subnet objects."}
+      - {id: C, text: "Get-ADDomainControllerPasswordReplicationPolicy", explanation: "Incorrect. This reads RODC PRP entries."}
+      - {id: D, text: "Get-ADReplicationSiteLinkBridge", explanation: "Incorrect. This reads site link bridge objects."}
+      - {id: E, text: "Get-ADReplicationPartnerMetadata", explanation: "Correct. Shows last attempt and last success per partner."}
+    answer: [A, E]
+    explanation: "Example: Get-ADReplicationFailure -Scope Forest; Get-ADReplicationPartnerMetadata -Target DC02."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationpartnermetadata"]
+    source: original
+
+  - id: az-802-1.2.c-q0008
+    difficulty: medium
+    type: single
+    question: "Which repadmin command forces DC01 to replicate all partitions with all partners, across sites, and push changes outward?"
+    choices:
+      - {id: A, text: "repadmin /replicate DC01 /full /all", explanation: "Incorrect. /replicate needs source, destination and a naming context."}
+      - {id: B, text: "repadmin /kcc DC01 /async /all", explanation: "Incorrect. /kcc recalculates topology; it does not replicate data."}
+      - {id: C, text: "repadmin /queue DC01 /AdeP", explanation: "Incorrect. /queue shows pending requests only."}
+      - {id: D, text: "repadmin /syncall DC01 /AdeP", explanation: "Correct. A = all partitions, d = DNs, e = enterprise (across sites), P = push."}
+    answer: [D]
+    explanation: "Without e, /syncall stays within the site; without P it pulls instead of pushing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc770963(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.2.c-q0009
+    difficulty: medium
+    type: single
+    question: "Event ID 2095 appears in the Directory Service log of DC03 after a VM snapshot was reverted on an older hypervisor. What does it indicate?"
+    choices:
+      - {id: A, text: "A lingering object detected with strict replication consistency", explanation: "Incorrect. That is event 1988."}
+      - {id: B, text: "A USN rollback", explanation: "Correct. Partners rejected changes because DC03's USNs went backward."}
+      - {id: C, text: "The KCC could not build a spanning tree", explanation: "Incorrect. That is event 1311."}
+      - {id: D, text: "The tombstone lifetime has been exceeded", explanation: "Incorrect. That is event 2042."}
+    answer: [B]
+    explanation: "The supported fix is to demote (forcibly if needed) and rebuild the DC, or restore it from a supported backup."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts"]
+    source: original
+
+  - id: az-802-1.2.c-q0010
+    difficulty: medium
+    type: single
+    question: "What happens when two administrators rename different objects to the same name in the same container on different DCs at nearly the same time?"
+    choices:
+      - {id: A, text: "One object is renamed with CNF: and its GUID", explanation: "Correct. AD resolves name conflicts by mangling one name."}
+      - {id: B, text: "The later change overwrites the earlier object completely", explanation: "Incorrect. Both objects are kept."}
+      - {id: C, text: "Replication stops until an administrator chooses a version", explanation: "Incorrect. AD resolves conflicts automatically."}
+      - {id: D, text: "Both changes are rejected and logged as event 2042", explanation: "Incorrect. 2042 is about tombstone lifetime."}
+    answer: [A]
+    explanation: "Attribute conflicts are resolved by version, then timestamp, then originating DSA GUID."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts"]
+    source: original
+
+  - id: az-802-1.2.c-q0011
+    difficulty: hard
+    type: single
+    question: "DC04 was offline for 200 days. What is the correct action?"
+    choices:
+      - {id: A, text: "Disable strict replication consistency so that it can replicate", explanation: "Incorrect. This spreads deleted objects back into the forest."}
+      - {id: B, text: "Reconnect it and run repadmin /syncall /AdeP", explanation: "Incorrect. This may reintroduce lingering objects."}
+      - {id: C, text: "Seize all FSMO roles to DC04 so it becomes authoritative", explanation: "Incorrect. It holds the oldest data."}
+      - {id: D, text: "Do not reconnect it; forcibly demote or reinstall it and clean up its metadata", explanation: "Correct. It exceeded the 180-day tombstone lifetime."}
+    answer: [D]
+    explanation: "Use Uninstall-ADDSDomainController -ForceRemoval offline, then metadata cleanup on a healthy DC, then promote again if needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts"]
+    source: original
+
+  - id: az-802-1.2.c-q0012
+    difficulty: medium
+    type: single
+    question: "Within a site, how long does a DC wait by default before notifying its first partner of a change (Windows Server 2003 and later)?"
+    choices:
+      - {id: A, text: "180 minutes, the default site link interval", explanation: "Incorrect. That applies between sites."}
+      - {id: B, text: "15 seconds", explanation: "Correct. Then 3 seconds between subsequent partners."}
+      - {id: C, text: "1 second for all partners at the same time", explanation: "Incorrect. Notifications are staggered."}
+      - {id: D, text: "5 minutes, followed by 30 seconds between each partner", explanation: "Incorrect. These were the Windows 2000 defaults."}
+    answer: [B]
+    explanation: "Urgent changes such as account lockouts replicate immediately within a site."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts"]
+    source: original
+
+  - id: az-802-1.2.c-q0013
+    difficulty: medium
+    type: single
+    question: "Which type of change is replicated urgently, without waiting for the normal notification delay?"
+    choices:
+      - {id: A, text: "A new GPO link created on an organizational unit", explanation: "Incorrect. GPO link changes are normal changes."}
+      - {id: B, text: "A new subnet object added to the configuration partition", explanation: "Incorrect. Subnet objects replicate normally."}
+      - {id: C, text: "Account lockout", explanation: "Correct. Lockouts and some security changes trigger urgent replication."}
+      - {id: D, text: "A new description on a user account in the domain", explanation: "Incorrect. Normal attribute changes follow the regular delay."}
+    answer: [C]
+    explanation: "Password changes are also sent immediately to the PDC emulator."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts"]
+    source: original
+
+  - id: az-802-1.2.c-q0014
+    difficulty: hard
+    type: single
+    question: "Event 1988 is logged on DC02 with strict replication consistency enabled. What should you do?"
+    choices:
+      - {id: A, text: "Increase the tombstone lifetime to 365 days and restart", explanation: "Incorrect. This does not remove existing lingering objects."}
+      - {id: B, text: "Disable strict replication consistency permanently", explanation: "Incorrect. This lets lingering objects spread."}
+      - {id: C, text: "Perform an authoritative restore of the entire domain", explanation: "Incorrect. This is far beyond what is needed."}
+      - {id: D, text: "Remove the lingering objects with repadmin /removelingeringobjects", explanation: "Correct. The source contains objects deleted elsewhere."}
+    answer: [D]
+    explanation: "Run with /advisory_mode first to list the objects, then without it to delete them."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc770963(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.2.c-q0015
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exhibit. Why does DC02 not receive changes?
+      ```
+      C:\> repadmin /options DC02
+      Current DSA Options: IS_GC DISABLE_INBOUND_REPL
+      ```
+    choices:
+      - {id: A, text: "Inbound replication was disabled; run repadmin /options DC02 -DISABLE_INBOUND_REPL", explanation: "Correct. The flag blocks pulling changes."}
+      - {id: B, text: "DC02 is an RODC and cannot receive changes", explanation: "Incorrect. IS_RODC is not shown and RODCs replicate inbound."}
+      - {id: C, text: "DC02 is a Global Catalog, which blocks domain partition replication", explanation: "Incorrect. GC status does not block replication."}
+      - {id: D, text: "Outbound replication must be enabled first on DC02", explanation: "Incorrect. Outbound is not disabled."}
+    answer: [A]
+    explanation: "Administrators sometimes disable replication during maintenance and forget to re-enable it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc770963(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.2.c-q0016
+    difficulty: medium
+    type: single
+    question: "Which tool or method recalculates the replication topology immediately on DC01?"
+    choices:
+      - {id: A, text: "gpupdate /force on DC01", explanation: "Incorrect. Group Policy refresh is unrelated."}
+      - {id: B, text: "repadmin /kcc DC01", explanation: "Correct. Forces the KCC to run instead of waiting for its 15-minute cycle."}
+      - {id: C, text: "Restart-Service DNS on DC01", explanation: "Incorrect. DNS does not build topology."}
+      - {id: D, text: "repadmin /syncall DC01 /AdeP", explanation: "Incorrect. This replicates data along the existing topology."}
+    answer: [B]
+    explanation: "In Sites and Services: NTDS Settings > All Tasks > Check Replication Topology."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc770963(v=ws.11)"]
+    source: original
+
+  - id: az-802-1.2.c-q0017
+    difficulty: hard
+    type: single
+    question: "AD replication is healthy, but a GPO change shows different versions on DC01 and DC02. What should you check?"
+    choices:
+      - {id: A, text: "The schema version of the forest on both DCs", explanation: "Incorrect. Schema version does not affect GPO files."}
+      - {id: B, text: "Universal Group Membership Caching on the site", explanation: "Incorrect. UGMC does not affect SYSVOL."}
+      - {id: C, text: "DFSR replication of SYSVOL", explanation: "Correct. The GPT lives in SYSVOL, which DFSR replicates."}
+      - {id: D, text: "The tombstone lifetime of the domain partition", explanation: "Incorrect. Not related to GPO version mismatch."}
+    answer: [C]
+    explanation: "Use the DFS Replication event log and dfsrdiag replicationstate; compare gpt.ini versions on each DC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfsr-overview"]
+    source: original
+
+  - id: az-802-1.2.c-q0018
+    difficulty: easy
+    type: single
+    question: "Which feature allows deleted AD objects to be restored with all attributes, including group memberships, without an authoritative restore?"
+    choices:
+      - {id: A, text: "The AD Recycle Bin", explanation: "Correct. Restore with Restore-ADObject or ADAC."}
+      - {id: B, text: "The Filtered Attribute Set", explanation: "Incorrect. FAS concerns RODC replication."}
+      - {id: C, text: "The tombstone reanimation feature of ntdsutil", explanation: "Incorrect. Tombstones lose most attributes."}
+      - {id: D, text: "Strict replication consistency on all DCs", explanation: "Incorrect. This blocks lingering objects."}
+    answer: [A]
+    explanation: "Enable with Enable-ADOptionalFeature 'Recycle Bin Feature' -Scope ForestOrConfigurationSet -Target corp.example.com; it cannot be disabled."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/enable-adoptionalfeature"]
+    source: original
+
+  - id: az-802-1.2.c-q0019
+    difficulty: hard
+    type: multiple
+    question: "A user object was deleted, and the AD Recycle Bin is not enabled. Which two steps restore it with its group memberships from backup? (Choose two.)"
+    choices:
+      - {id: A, text: "Boot a DC into DSRM and perform a non-authoritative system state restore", explanation: "Correct. The backup brings the object back locally."}
+      - {id: B, text: "Run repadmin /removelingeringobjects on the DC", explanation: "Incorrect. This removes objects, not restores them."}
+      - {id: C, text: "Seize the RID master to the restored DC", explanation: "Incorrect. FSMO roles are unrelated."}
+      - {id: D, text: "Run Restore-ADObject on the tombstone with the Recycle Bin disabled", explanation: "Incorrect. Without the Recycle Bin, attributes are already stripped."}
+      - {id: E, text: "Mark the object authoritative with ntdsutil before restarting normally", explanation: "Correct. Authoritative restore raises its version so it wins replication."}
+    answer: [A, E]
+    explanation: "ntdsutil: activate instance ntds, authoritative restore, restore object <DN>; then restore back-links using the generated LDF file."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts"]
+    source: original
+
+  - id: az-802-1.2.c-q0020
+    difficulty: medium
+    type: single
+    question: "Which command migrates SYSVOL replication from FRS to the Eliminated state on DFSR?"
+    choices:
+      - {id: A, text: "repadmin /syncall /AdeP /dfsr", explanation: "Incorrect. repadmin has no DFSR migration option."}
+      - {id: B, text: "dfsrmig /setglobalstate 0", explanation: "Incorrect. State 0 is Start (FRS still in use)."}
+      - {id: C, text: "dfsrmig /setglobalstate 3", explanation: "Correct. State 3 (Eliminated) completes the migration."}
+      - {id: D, text: "dfsrdiag replicationstate /migrate", explanation: "Incorrect. This shows replication state only."}
+    answer: [C]
+    explanation: "States: 1 Prepared, 2 Redirected, 3 Eliminated; check with dfsrmig /getmigrationstate."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/migrate-sysvol-to-dfsr"]
+    source: original
+
+  - id: az-802-1.2.c-q0021
+    difficulty: medium
+    type: config-task
+    question: "Write commands that (1) show forest-wide replication failures, (2) list partner metadata for DC02, and (3) replicate one user object from DC01 to DC02 immediately."
+    model_answer: |-
+      Get-ADReplicationFailure -Scope Forest -Target corp.example.com
+      Get-ADReplicationPartnerMetadata -Target DC02 |
+          Select-Object Partner, LastReplicationAttempt, LastReplicationSuccess, LastReplicationResult
+      Sync-ADObject -Object "CN=Lina,OU=Staff,DC=corp,DC=example,DC=com" `
+          -Source DC01 -Destination DC02
+      # Equivalent CLI: repadmin /replsummary ; repadmin /showrepl DC02
+    explanation: "Sync-ADObject replicates a single object, useful after urgent changes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adreplicationfailure", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/sync-adobject"]
+    source: original
+
+  - id: az-802-1.2.c-q0022
+    difficulty: medium
+    type: single
+    question: "Inter-site replication traffic differs from intra-site traffic in which way?"
+    choices:
+      - {id: A, text: "It is uncompressed and triggered by change notification", explanation: "Incorrect. That describes intra-site replication."}
+      - {id: B, text: "It is compressed and follows the site link schedule", explanation: "Correct. Compression saves WAN bandwidth."}
+      - {id: C, text: "It uses SMB to copy NTDS.dit between sites", explanation: "Incorrect. Replication is RPC-based."}
+      - {id: D, text: "It replicates only the schema partition", explanation: "Incorrect. All partitions replicate between sites."}
+    answer: [B]
+    explanation: "Change notification can be enabled on a site link if lower latency is needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts"]
+    source: original

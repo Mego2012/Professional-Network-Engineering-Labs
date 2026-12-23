@@ -1,0 +1,330 @@
+certification: az-802
+topic: "2.1.c"
+questions:
+  - id: az-802-2.1.c-q0001
+    difficulty: easy
+    type: single
+    question: "On Windows Server 2022, how is the OpenSSH server installed?"
+    choices:
+      - {id: A, text: "Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0", explanation: "Correct. It is an optional capability (Feature on Demand)."}
+      - {id: B, text: "Install-WindowsFeature OpenSSH-Server -IncludeManagementTools", explanation: "Incorrect. It is not a server role or feature."}
+      - {id: C, text: "Install-Module OpenSSH from the PowerShell Gallery", explanation: "Incorrect. The server is not delivered as a gallery module."}
+      - {id: D, text: "Enable-PSRemoting -Transport SSH", explanation: "Incorrect. No such parameter."}
+    answer: [A]
+    explanation: "On Windows Server 2025, OpenSSH Server is installed by default but disabled; enable it in Server Manager or by starting the service."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse"]
+    source: original
+
+  - id: az-802-2.1.c-q0002
+    difficulty: easy
+    type: single
+    question: "What is the default TCP port of the OpenSSH server on Windows?"
+    choices:
+      - {id: A, text: "5986", explanation: "Incorrect. WinRM HTTPS."}
+      - {id: B, text: "2222", explanation: "Incorrect. Commonly used alternative, not default."}
+      - {id: C, text: "3389", explanation: "Incorrect. RDP."}
+      - {id: D, text: "22", explanation: "Correct. Change it with the Port directive in sshd_config."}
+    answer: [D]
+    explanation: "Installation creates the firewall rule OpenSSH-Server-In-TCP."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse"]
+    source: original
+
+  - id: az-802-2.1.c-q0003
+    difficulty: easy
+    type: single
+    question: "Where is the OpenSSH server configuration file on Windows Server?"
+    choices:
+      - {id: A, text: "C:\\Windows\\System32\\OpenSSH\\sshd_config", explanation: "Incorrect. The binaries are there, not the configuration."}
+      - {id: B, text: "HKLM:\\SOFTWARE\\OpenSSH\\sshd_config", explanation: "Incorrect. The registry holds only some settings like DefaultShell."}
+      - {id: C, text: "C:\\ProgramData\\ssh\\sshd_config", explanation: "Correct. Created when sshd first starts."}
+      - {id: D, text: "C:\\Users\\Administrator\\.ssh\\config", explanation: "Incorrect. That is a per-user client config."}
+    answer: [C]
+    explanation: "Validate syntax with sshd -t before restarting sshd."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_server_configuration"]
+    source: original
+
+  - id: az-802-2.1.c-q0004
+    difficulty: medium
+    type: single
+    question: "An administrator's public key is in C:\\Users\\admin\\.ssh\\authorized_keys, but ssh still asks for a password. The account is in local Administrators. Why?"
+    choices:
+      - {id: A, text: "Port 22 must be changed before keys work", explanation: "Incorrect. Unrelated."}
+      - {id: B, text: "Admins' keys are read from administrators_authorized_keys", explanation: "Correct. The default Match Group administrators block points there."}
+      - {id: C, text: "Key authentication works only for domain accounts", explanation: "Incorrect. It works for local and domain accounts."}
+      - {id: D, text: "The key must be in the registry under HKLM:\\SOFTWARE\\OpenSSH", explanation: "Incorrect. Keys are files."}
+    answer: [B]
+    explanation: "File: C:\\ProgramData\\ssh\\administrators_authorized_keys with ACL limited to Administrators and SYSTEM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement"]
+    source: original
+
+  - id: az-802-2.1.c-q0005
+    difficulty: medium
+    type: single
+    question: "Keys in administrators_authorized_keys are ignored. Which fix is most likely needed?"
+    choices:
+      - {id: A, text: "Restrict the file ACL to Administrators and SYSTEM", explanation: "Correct. sshd ignores files with permissive ACLs."}
+      - {id: B, text: "Move the file to C:\\Windows\\System32\\OpenSSH", explanation: "Incorrect. Wrong location."}
+      - {id: C, text: "Save the file as UTF-16 with a byte order mark", explanation: "Incorrect. Wrong encoding breaks the file."}
+      - {id: D, text: "Grant Everyone Read so that the sshd service can open it", explanation: "Incorrect. Too permissive; sshd rejects it."}
+    answer: [A]
+    explanation: "icacls.exe administrators_authorized_keys /inheritance:r /grant Administrators:F /grant SYSTEM:F."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement"]
+    source: original
+
+  - id: az-802-2.1.c-q0006
+    difficulty: medium
+    type: single
+    question: "Which change makes PowerShell 7 the default shell for SSH sessions on Windows?"
+    choices:
+      - {id: A, text: "Add 'Shell pwsh' to sshd_config", explanation: "Incorrect. No such directive."}
+      - {id: B, text: "Set DefaultShell under HKLM:\\SOFTWARE\\OpenSSH", explanation: "Correct. Points to pwsh.exe."}
+      - {id: C, text: "Set the ComSpec variable to pwsh.exe for the SYSTEM account", explanation: "Incorrect. Not supported."}
+      - {id: D, text: "Rename pwsh.exe to cmd.exe", explanation: "Incorrect. Never."}
+    answer: [B]
+    explanation: "Default shell without configuration is cmd.exe."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_server_configuration"]
+    source: original
+
+  - id: az-802-2.1.c-q0007
+    difficulty: medium
+    type: single
+    question: "What is required to use PowerShell remoting over SSH to a Windows server?"
+    choices:
+      - {id: A, text: "JEA endpoints registered for SSH", explanation: "Incorrect. JEA is WinRM-based."}
+      - {id: B, text: "Windows PowerShell 5.1 and the WinRM HTTPS listener", explanation: "Incorrect. SSH remoting needs PowerShell 6+."}
+      - {id: C, text: "CredSSP on both computers", explanation: "Incorrect. Not used with SSH."}
+      - {id: D, text: "PowerShell 7 and a powershell Subsystem line", explanation: "Correct. Enables the PowerShell subsystem."}
+    answer: [D]
+    explanation: "Example: Subsystem powershell c:/progra~1/powershell/7/pwsh.exe -sshs -nologo (8.3 path to avoid spaces)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ssh-remoting-in-powershell"]
+    source: original
+
+  - id: az-802-2.1.c-q0008
+    difficulty: medium
+    type: single
+    question: "Which parameter is used by New-PSSession to connect over SSH instead of WinRM?"
+    choices:
+      - {id: A, text: "-SSHTransport only", explanation: "Incorrect. SSHTransport is used with Invoke-Command, along with -HostName."}
+      - {id: B, text: "-ComputerName", explanation: "Incorrect. This uses WinRM."}
+      - {id: C, text: "-HostName", explanation: "Correct. Combined with -UserName and optionally -KeyFilePath."}
+      - {id: D, text: "-UseSSL", explanation: "Incorrect. Uses WinRM HTTPS."}
+    answer: [C]
+    explanation: "Example: New-PSSession -HostName srv-core01.corp.example.com -UserName corp\\admin."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ssh-remoting-in-powershell"]
+    source: original
+
+  - id: az-802-2.1.c-q0009
+    difficulty: medium
+    type: single
+    question: "Why should you not disable PasswordAuthentication in sshd_config before testing key-based login on a remote Server Core machine?"
+    choices:
+      - {id: A, text: "sshd fails to start without passwords", explanation: "Incorrect. sshd starts fine."}
+      - {id: B, text: "Keys only work when passwords are enabled", explanation: "Incorrect. Keys work independently."}
+      - {id: C, text: "You could lock yourself out", explanation: "Correct. Test keys first, then disable passwords."}
+      - {id: D, text: "Windows requires passwords for local logons", explanation: "Incorrect. Unrelated."}
+    answer: [C]
+    explanation: "Keep an alternative access path such as WAC, console or Bastion when tightening authentication."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_server_configuration"]
+    source: original
+
+  - id: az-802-2.1.c-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit from sshd_config. Domain user corp\lina, a member of the group 'corp\ssh users', is rejected. What is wrong?
+      ```
+      AllowGroups "corp\SSH Users" administrators
+      ```
+    choices:
+      - {id: A, text: "Group names must be lowercase in AllowGroups", explanation: "Correct. Windows OpenSSH requires lowercase names."}
+      - {id: B, text: "The group must be listed with its SID only", explanation: "Incorrect. Names work."}
+      - {id: C, text: "AllowGroups must be followed by a DenyUsers line in the file", explanation: "Incorrect. Not required."}
+      - {id: D, text: "Domain groups cannot be used in AllowGroups", explanation: "Incorrect. They can, in domain\\group format."}
+    answer: [A]
+    explanation: "Use: AllowGroups \"corp\\ssh users\" administrators, then restart sshd."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_server_configuration"]
+    source: original
+
+  - id: az-802-2.1.c-q0011
+    difficulty: hard
+    type: single
+    question: "Which command runs sshd in debug mode in the foreground to see why logins fail?"
+    choices:
+      - {id: A, text: "ssh -d localhost", explanation: "Incorrect. -d is not the client verbose flag."}
+      - {id: B, text: "sshd -t -v", explanation: "Incorrect. -t tests configuration syntax."}
+      - {id: C, text: "Get-Service -Name sshd -Debug -Verbose", explanation: "Incorrect. Shows service state only."}
+      - {id: D, text: "sshd -d", explanation: "Correct. Debug output shows the rejection reason."}
+    answer: [D]
+    explanation: "From the client, ssh -v (or -vvv) shows which authentication methods were tried."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_server_configuration"]
+    source: original
+
+  - id: az-802-2.1.c-q0012
+    difficulty: medium
+    type: single
+    question: "Which client command creates a modern key pair for SSH authentication?"
+    choices:
+      - {id: A, text: "New-SelfSignedCertificate -Type SSH", explanation: "Incorrect. Not valid."}
+      - {id: B, text: "ssh-keygen -t ed25519", explanation: "Correct. Creates id_ed25519 and id_ed25519.pub."}
+      - {id: C, text: "certreq -new ssh.inf", explanation: "Incorrect. Creates certificate requests."}
+      - {id: D, text: "ssh-add -t ed25519", explanation: "Incorrect. ssh-add loads keys into the agent."}
+    answer: [B]
+    explanation: "Protect the private key with a passphrase and the ssh-agent service."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement"]
+    source: original
+
+  - id: az-802-2.1.c-q0013
+    difficulty: easy
+    type: single
+    question: "Which Windows service stores decrypted private keys for the user session?"
+    choices:
+      - {id: A, text: "WinRM", explanation: "Incorrect. PowerShell remoting service."}
+      - {id: B, text: "sshd (OpenSSH SSH Server)", explanation: "Incorrect. The server daemon."}
+      - {id: C, text: "Key Distribution Center (KDC)", explanation: "Incorrect. Kerberos Key Distribution Center on DCs."}
+      - {id: D, text: "ssh-agent", explanation: "Correct. Set it to Automatic and add keys with ssh-add."}
+    answer: [D]
+    explanation: "Private keys are stored protected by the user's Windows profile."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement"]
+    source: original
+
+  - id: az-802-2.1.c-q0014
+    difficulty: medium
+    type: single
+    question: "What is required to connect with 'az ssh arc' to an Arc-enabled Windows server?"
+    choices:
+      - {id: A, text: "HybridConnectivity and port 22 allowed in the agent", explanation: "Correct. No inbound firewall rule is needed."}
+      - {id: B, text: "A public IP on the server and an inbound NSG rule", explanation: "Incorrect. Arc servers are not in Azure VNets."}
+      - {id: C, text: "A site-to-site VPN to the subscription", explanation: "Incorrect. Not required."}
+      - {id: D, text: "Azure Bastion deployed in the on-premises network", explanation: "Incorrect. Bastion is for Azure VNets."}
+    answer: [A]
+    explanation: "Allow the port with azcmagent config set incomingconnections.ports 22."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/ssh-arc-overview"]
+    source: original
+
+  - id: az-802-2.1.c-q0015
+    difficulty: hard
+    type: single
+    question: "Can JEA be used to restrict commands for PowerShell remoting sessions over SSH?"
+    choices:
+      - {id: A, text: "Yes; JEA endpoints are automatically available over SSH", explanation: "Incorrect. Not supported."}
+      - {id: B, text: "Yes, but only with PowerShell 5.1", explanation: "Incorrect. PowerShell 5.1 does not support SSH remoting."}
+      - {id: C, text: "No; JEA works with WinRM endpoints", explanation: "Correct. SSH remoting does not use PSSessionConfiguration endpoints."}
+      - {id: D, text: "Yes, if Subsystem points to the JEA .pssc file", explanation: "Incorrect. Not supported."}
+    answer: [C]
+    explanation: "Use WinRM for JEA; restrict SSH via AllowGroups and least privilege accounts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ssh-remoting-in-powershell", "https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/overview"]
+    source: original
+
+  - id: az-802-2.1.c-q0016
+    difficulty: medium
+    type: single
+    question: "Which authentication methods does OpenSSH for Windows support for server logons?"
+    choices:
+      - {id: A, text: "Only NTLM hashes", explanation: "Incorrect. Not the case."}
+      - {id: B, text: "Password and public key", explanation: "Correct. Microsoft Entra login is not supported for Windows."}
+      - {id: C, text: "Only Microsoft Entra ID tokens", explanation: "Incorrect. Not supported for Windows."}
+      - {id: D, text: "Only certificates issued by AD CS", explanation: "Incorrect. Not the native method."}
+    answer: [B]
+    explanation: "Domain and local accounts can log on with password or keys."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_server_configuration"]
+    source: original
+
+  - id: az-802-2.1.c-q0017
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that installs OpenSSH Server on Windows Server 2022, starts it automatically, and checks that the firewall rule exists."
+    model_answer: |-
+      Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+      Set-Service -Name sshd -StartupType Automatic
+      Start-Service sshd
+      Get-NetFirewallRule -Name OpenSSH-Server-In-TCP |
+          Select-Object Name, Enabled, Direction, Action
+      # Optional: Get-WindowsCapability -Online -Name OpenSSH.Server*
+    explanation: "On Windows Server 2025 skip the capability step: enable the preinstalled server and start sshd."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse"]
+    source: original
+
+  - id: az-802-2.1.c-q0018
+    difficulty: hard
+    type: single
+    question: "After editing sshd_config, sshd fails to start. Which command finds the syntax error?"
+    choices:
+      - {id: A, text: "sshd -t", explanation: "Correct. Tests configuration and keys."}
+      - {id: B, text: "icacls sshd_config /verify", explanation: "Incorrect. Checks ACL integrity."}
+      - {id: C, text: "Test-NetConnection -Port 22", explanation: "Incorrect. Tests connectivity."}
+      - {id: D, text: "ssh -G localhost", explanation: "Incorrect. Prints client configuration."}
+    answer: [A]
+    explanation: "Also check the OpenSSH/Operational event log."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_server_configuration"]
+    source: original
+
+  - id: az-802-2.1.c-q0019
+    difficulty: easy
+    type: single
+    question: "Which Windows event log records OpenSSH server events?"
+    choices:
+      - {id: A, text: "System, Service Control Manager only", explanation: "Incorrect. Only start/stop events."}
+      - {id: B, text: "OpenSSH/Operational", explanation: "Correct. Under Applications and Services Logs."}
+      - {id: C, text: "Microsoft-Windows-WinRM/Operational", explanation: "Incorrect. WinRM log."}
+      - {id: D, text: "Security, event 4624 only", explanation: "Incorrect. Logon events appear there but not sshd details."}
+    answer: [B]
+    explanation: "Use LogLevel in sshd_config to adjust verbosity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_server_configuration"]
+    source: original
+
+  - id: az-802-2.1.c-q0020
+    difficulty: medium
+    type: single
+    question: "Where can you manage SSH access for Windows Server 2025 from the GUI?"
+    choices:
+      - {id: A, text: "Settings > Apps > Optional features only", explanation: "Incorrect. This is used on earlier versions."}
+      - {id: B, text: "Group Policy > Administrative Templates > SSH", explanation: "Incorrect. No such template."}
+      - {id: C, text: "Server Manager: Remote SSH Access", explanation: "Correct. Enables the preinstalled OpenSSH server."}
+      - {id: D, text: "Windows Admin Center > SSH extension", explanation: "Incorrect. Not the documented method."}
+    answer: [C]
+    explanation: "Windows Server 2025 includes OpenSSH Server, disabled by default."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse"]
+    source: original
+
+  - id: az-802-2.1.c-q0021
+    difficulty: hard
+    type: single
+    question: "Remote SSH from the internet to a Windows server must be avoided. Which approaches provide SSH management without exposing port 22 publicly?"
+    choices:
+      - {id: A, text: "Allowing all source addresses but requiring keys", explanation: "Incorrect. Still exposed."}
+      - {id: B, text: "Disabling sshd logging", explanation: "Incorrect. Reduces visibility."}
+      - {id: C, text: "Changing the port to 2222 on a public IP", explanation: "Incorrect. Obscurity is not protection."}
+      - {id: D, text: "Arc SSH or Azure Bastion, depending on location", explanation: "Correct. Both avoid a public SSH listener."}
+    answer: [D]
+    explanation: "Restrict firewall rules to admin networks when direct access is needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/ssh-arc-overview", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview"]
+    source: original
+
+  - id: az-802-2.1.c-q0022
+    difficulty: medium
+    type: single
+    question: "Which file holds a user's trusted host keys on the SSH client?"
+    choices:
+      - {id: A, text: "C:\\ProgramData\\ssh\\ssh_host_ed25519_key", explanation: "Incorrect. That is the server's private host key."}
+      - {id: B, text: "C:\\ProgramData\\ssh\\sshd_config", explanation: "Incorrect. Server config."}
+      - {id: C, text: "%USERPROFILE%\\.ssh\\known_hosts", explanation: "Correct. Stores server host key fingerprints."}
+      - {id: D, text: "%USERPROFILE%\\.ssh\\authorized_keys", explanation: "Incorrect. That is on the server side."}
+    answer: [C]
+    explanation: "A changed host key triggers a warning about a possible man-in-the-middle."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement"]
+    source: original
+
+  - id: az-802-2.1.c-q0023
+    difficulty: medium
+    type: multiple
+    question: "Which two steps are needed for key-based SSH logon of a standard (non-admin) domain user to SRV-CORE01? (Choose two.)"
+    choices:
+      - {id: A, text: "Install the private key on the server in C:\\ProgramData\\ssh", explanation: "Incorrect. Private keys never leave the client."}
+      - {id: B, text: "Generate a key pair on the client with ssh-keygen", explanation: "Correct. The public key is copied to the server."}
+      - {id: C, text: "Append the public key to administrators_authorized_keys", explanation: "Incorrect. That file is only for members of Administrators."}
+      - {id: D, text: "Append the public key to the user's .ssh\\authorized_keys on the server", explanation: "Correct. Standard users' keys go in their profile."}
+      - {id: E, text: "Disable password authentication before copying the key", explanation: "Incorrect. Disable it only after keys are tested."}
+    answer: [B, D]
+    explanation: "Keep the private key on the client, protected by a passphrase and ssh-agent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement"]
+    source: original

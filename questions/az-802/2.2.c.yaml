@@ -1,0 +1,321 @@
+certification: az-802
+topic: "2.2.c"
+questions:
+  - id: az-802-2.2.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which Connected Machine agent service installs and manages VM extensions on an Arc server?"
+    choices:
+      - {id: A, text: "GCArcService", explanation: "Incorrect. It runs Machine Configuration policies."}
+      - {id: B, text: "ExtensionService", explanation: "Correct. It downloads, installs, updates and removes extensions."}
+      - {id: C, text: "himds (metadata service)", explanation: "Incorrect. It provides identity and metadata, not extension management."}
+      - {id: D, text: "TermService (Remote Desktop)", explanation: "Incorrect. It provides Remote Desktop."}
+    answer: [B]
+    explanation: "Extension logs are under C:\\ProgramData\\GuestConfig\\extension_logs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions"]
+    source: original
+
+  - id: az-802-2.2.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which agent is the current Azure Monitor agent for collecting logs and performance data from Arc servers?"
+    choices:
+      - {id: A, text: "Microsoft Monitoring Agent (MMA)", explanation: "Incorrect. Retired in August 2024."}
+      - {id: B, text: "Dependency agent alone", explanation: "Incorrect. Maps dependencies; it is not the data collector."}
+      - {id: C, text: "Azure Monitor Agent (AMA)", explanation: "Correct. It replaces the retired Log Analytics agent (MMA)."}
+      - {id: D, text: "System Center Operations Manager agent only", explanation: "Incorrect. SCOM is a separate product."}
+    answer: [C]
+    explanation: "AMA collects data according to data collection rules (DCRs)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0003
+    difficulty: easy
+    type: single
+    question: "AMA is installed on an Arc server, but no data arrives in the workspace. What is most likely missing?"
+    choices:
+      - {id: A, text: "A second AMA installed on the server for Windows events", explanation: "Incorrect. One AMA is enough."}
+      - {id: B, text: "The Log Analytics agent (MMA) as a dependency", explanation: "Incorrect. AMA does not depend on MMA."}
+      - {id: C, text: "An inbound port from the workspace to the server", explanation: "Incorrect. AMA sends data outbound."}
+      - {id: D, text: "A data collection rule associated with the server", explanation: "Correct. AMA collects nothing without a DCR."}
+    answer: [D]
+    explanation: "Create a DCR that defines data sources and destinations, then associate it with the machine."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0004
+    difficulty: medium
+    type: single
+    question: "Which Az PowerShell cmdlet installs an extension on an Arc-enabled server?"
+    choices:
+      - {id: A, text: "New-AzConnectedMachineExtension", explanation: "Correct. From the Az.ConnectedMachine module."}
+      - {id: B, text: "Install-AzExtension -MachineType Arc", explanation: "Incorrect. No such cmdlet exists in Az PowerShell."}
+      - {id: C, text: "Set-AzVMExtension -VMName BR-FS01", explanation: "Incorrect. This targets Azure VMs."}
+      - {id: D, text: "Add-AzArcServerExtension -Name AMA", explanation: "Incorrect. No such cmdlet."}
+    answer: [A]
+    explanation: "Azure CLI equivalent: az connectedmachine extension create."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/az.connectedmachine/new-azconnectedmachineextension"]
+    source: original
+
+  - id: az-802-2.2.c-q0005
+    difficulty: medium
+    type: single
+    question: "Where must secrets used by a Custom Script Extension be placed?"
+    choices:
+      - {id: A, text: "The script file name", explanation: "Incorrect. Not a secret store."}
+      - {id: B, text: "protectedSettings", explanation: "Correct. Encrypted and not returned in resource reads."}
+      - {id: C, text: "tags", explanation: "Incorrect. Tags are visible metadata."}
+      - {id: D, text: "settings", explanation: "Incorrect. Public settings are visible to anyone with read access."}
+    answer: [B]
+    explanation: "Better yet, let the script fetch secrets using the server's managed identity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions"]
+    source: original
+
+  - id: az-802-2.2.c-q0006
+    difficulty: medium
+    type: single
+    question: "Which local agent setting restricts which extensions may be installed, regardless of Azure permissions?"
+    choices:
+      - {id: A, text: "proxy.bypass", explanation: "Incorrect. Controls proxy bypass."}
+      - {id: B, text: "guestconfiguration.enabled", explanation: "Incorrect. Controls Machine Configuration."}
+      - {id: C, text: "extensions.allowlist", explanation: "Correct. Only listed extensions can install."}
+      - {id: D, text: "incomingconnections.ports", explanation: "Incorrect. Controls SSH/WAC ports."}
+    answer: [C]
+    explanation: "Set with azcmagent config set extensions.allowlist \"<publisher>/<type>\"; an allowlist is stronger than a blocklist."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0007
+    difficulty: medium
+    type: single
+    question: "How should you deploy AMA to all current and future Arc servers in a subscription?"
+    choices:
+      - {id: A, text: "Add it to the Arc onboarding script only", explanation: "Incorrect. Existing servers are not covered."}
+      - {id: B, text: "Use a GPO software installation package only", explanation: "Incorrect. Does not associate DCRs."}
+      - {id: C, text: "Install it manually on each server", explanation: "Incorrect. New servers would be missed."}
+      - {id: D, text: "Azure Policy with remediation", explanation: "Correct. New servers are covered automatically."}
+    answer: [D]
+    explanation: "Built-in initiatives deploy AMA and associate DCRs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0008
+    difficulty: hard
+    type: single
+    question: "A Custom Script Extension is allowed on sensitive Arc servers. What is the risk?"
+    choices:
+      - {id: A, text: "Azure writers can run code as SYSTEM", explanation: "Correct. Azure RBAC becomes local admin."}
+      - {id: B, text: "It deletes the server's managed identity", explanation: "Incorrect. No."}
+      - {id: C, text: "It disables the Windows firewall", explanation: "Incorrect. Not inherent."}
+      - {id: D, text: "It forces the agent offline", explanation: "Incorrect. No."}
+    answer: [A]
+    explanation: "Block it locally with an allowlist or config.mode monitor on sensitive servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0009
+    difficulty: medium
+    type: single
+    question: "What does setting the agent to monitor mode (config.mode monitor) do?"
+    choices:
+      - {id: A, text: "Turns the server into an Azure Monitor gateway", explanation: "Incorrect. No."}
+      - {id: B, text: "Disables all extensions including monitoring", explanation: "Incorrect. Monitoring extensions still work."}
+      - {id: C, text: "Sends the server's logs to Microsoft support", explanation: "Incorrect. No."}
+      - {id: D, text: "Allows only monitoring-related extensions", explanation: "Correct. A Microsoft-managed allowlist applies and remote access features are disabled."}
+    answer: [D]
+    explanation: "Use for servers that must be monitored but not managed remotely."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the most likely reason the installation failed?
+      ```
+      PS C:\> Get-AzConnectedMachineExtension -ResourceGroupName rg-arc -MachineName BR-FS01 |
+                Select-Object Name, ProvisioningState, StatusMessage
+      Name                   ProvisioningState StatusMessage
+      ----                   ----------------- -------------
+      CustomScriptExtension  Failed            Extension is blocked by local configuration (allowlist)
+      ```
+    choices:
+      - {id: A, text: "The server is an Azure VM", explanation: "Incorrect. Arc resources are machines outside Azure."}
+      - {id: B, text: "A local allowlist blocks it", explanation: "Correct. Only an admin on the server can change it."}
+      - {id: C, text: "The extension version is too new", explanation: "Incorrect. Not indicated."}
+      - {id: D, text: "The user lacks Owner rights in Azure", explanation: "Incorrect. Even Owner cannot override local config."}
+    answer: [B]
+    explanation: "Review azcmagent config list on the server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0011
+    difficulty: medium
+    type: single
+    question: "How are extensions on Arc servers updated?"
+    choices:
+      - {id: A, text: "Automatic extension upgrade", explanation: "Correct. Minor versions update automatically by default when enabled."}
+      - {id: B, text: "Only by reinstalling the Connected Machine agent", explanation: "Incorrect. The agent and extensions are updated separately."}
+      - {id: C, text: "Through Windows Update only", explanation: "Incorrect. Agent updates may come from Microsoft Update; extensions do not."}
+      - {id: D, text: "Extensions never update after the first install", explanation: "Incorrect. They do."}
+    answer: [A]
+    explanation: "The Connected Machine agent itself updates through Microsoft Update, WSUS or your deployment tool."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-automatic-vm-extension-upgrade"]
+    source: original
+
+  - id: az-802-2.2.c-q0012
+    difficulty: easy
+    type: single
+    question: "Which extension enables the Hybrid Runbook Worker role on an Arc server?"
+    choices:
+      - {id: A, text: "CustomScriptExtension", explanation: "Incorrect. Runs scripts."}
+      - {id: B, text: "AzureMonitorWindowsAgent", explanation: "Incorrect. AMA."}
+      - {id: C, text: "HybridWorkerForWindows", explanation: "Correct. Extension-based worker for Azure Automation."}
+      - {id: D, text: "MDE.Windows", explanation: "Incorrect. Defender for Endpoint."}
+    answer: [C]
+    explanation: "Agent-based (MMA) hybrid workers are retired."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/extension-based-hybrid-runbook-worker-install"]
+    source: original
+
+  - id: az-802-2.2.c-q0013
+    difficulty: medium
+    type: single
+    question: "Which file location helps troubleshoot extension installation on an Arc server?"
+    choices:
+      - {id: A, text: "C:\\Windows\\debug\\netlogon.log", explanation: "Incorrect. Netlogon."}
+      - {id: B, text: "GuestConfig\\extension_logs", explanation: "Correct. Full path: C:\\ProgramData\\GuestConfig\\extension_logs, written by the extension manager."}
+      - {id: C, text: "C:\\inetpub\\logs\\LogFiles\\W3SVC1", explanation: "Incorrect. IIS logs."}
+      - {id: D, text: "C:\\ProgramData\\ssh\\logs", explanation: "Incorrect. SSH."}
+    answer: [B]
+    explanation: "Extension packages and their own logs are under C:\\Packages\\Plugins."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions"]
+    source: original
+
+  - id: az-802-2.2.c-q0014
+    difficulty: hard
+    type: single
+    question: "An extension is stuck in Creating. The fix was applied on the server. What should you do?"
+    choices:
+      - {id: A, text: "Delete the Arc resource and the server", explanation: "Incorrect. Too drastic."}
+      - {id: B, text: "Disable automatic upgrades", explanation: "Incorrect. Not related."}
+      - {id: C, text: "Remove the extension and reinstall it", explanation: "Correct. Remove-AzConnectedMachineExtension, then New-…."}
+      - {id: D, text: "Restart only the browser", explanation: "Incorrect. No effect."}
+    answer: [C]
+    explanation: "Check the StatusMessage first to find the cause."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions"]
+    source: original
+
+  - id: az-802-2.2.c-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two Azure services can be delivered to Arc servers through extensions? (Choose two.)"
+    choices:
+      - {id: A, text: "Azure Front Door", explanation: "Incorrect. Not an extension."}
+      - {id: B, text: "ExpressRoute circuits", explanation: "Incorrect. Not an extension."}
+      - {id: C, text: "Azure Monitor data collection with AMA", explanation: "Correct. Delivered as the AMA extension."}
+      - {id: D, text: "Azure DNS private zones", explanation: "Incorrect. Not an extension."}
+      - {id: E, text: "Microsoft Defender for Endpoint integration", explanation: "Correct. Delivered as the MDE extension."}
+    answer: [C, E]
+    explanation: "Other examples: Key Vault certificate sync, Custom Script, Hybrid Worker, Dependency agent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions"]
+    source: original
+
+  - id: az-802-2.2.c-q0016
+    difficulty: medium
+    type: single
+    question: "AMA sends no data although the DCR is associated. azcmagent check passes. What should you check?"
+    choices:
+      - {id: A, text: "RDP availability", explanation: "Incorrect. Not related."}
+      - {id: B, text: "The DNS SRV records of the domain", explanation: "Incorrect. Not related."}
+      - {id: C, text: "The Kerberos ticket of the server", explanation: "Incorrect. Not related."}
+      - {id: D, text: "Access to Azure Monitor endpoints", explanation: "Correct. AMA needs its own endpoints besides Arc endpoints."}
+    answer: [D]
+    explanation: "Check the AMA extension status and its logs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0017
+    difficulty: medium
+    type: config-task
+    question: "Write Azure PowerShell that installs the Azure Monitor Agent extension on Arc server BR-FS01 in rg-arc (westeurope) and lists its status."
+    model_answer: |-
+      New-AzConnectedMachineExtension -Name AzureMonitorWindowsAgent `
+          -ExtensionType AzureMonitorWindowsAgent -Publisher Microsoft.Azure.Monitor `
+          -ResourceGroupName rg-arc -MachineName BR-FS01 -Location westeurope `
+          -EnableAutomaticUpgrade
+      Get-AzConnectedMachineExtension -ResourceGroupName rg-arc -MachineName BR-FS01 |
+          Select-Object Name, ProvisioningState
+      # Then associate a DCR with the machine (New-AzDataCollectionRuleAssociation)
+    explanation: "Without a DCR association, AMA collects nothing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/az.connectedmachine/new-azconnectedmachineextension", "https://learn.microsoft.com/en-us/azure/azure-monitor/data-collection/data-collection-rule-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0018
+    difficulty: easy
+    type: single
+    question: "Which tool can deploy extensions to Arc servers from the command line besides PowerShell?"
+    choices:
+      - {id: A, text: "az connectedmachine extension create", explanation: "Correct. Azure CLI command group."}
+      - {id: B, text: "azcmagent extension install", explanation: "Incorrect. Not the documented way."}
+      - {id: C, text: "kubectl apply -f extension.yaml", explanation: "Incorrect. Kubernetes."}
+      - {id: D, text: "az vm extension set --machine-type arc", explanation: "Incorrect. az vm extension set targets Azure VMs and has no Arc option."}
+    answer: [A]
+    explanation: "Arc servers support portal, CLI, PowerShell, ARM templates and Policy."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-vm-extensions"]
+    source: original
+
+  - id: az-802-2.2.c-q0019
+    difficulty: hard
+    type: single
+    question: "Which statement about the Custom Script Extension and the Run command feature on Arc servers is correct?"
+    choices:
+      - {id: A, text: "They are available only on Linux", explanation: "Incorrect. Also on Windows."}
+      - {id: B, text: "They require WinRM to be open inbound", explanation: "Incorrect. They use the agent."}
+      - {id: C, text: "They run code only as the logged-on user", explanation: "Incorrect. They run as SYSTEM."}
+      - {id: D, text: "Both can run code as SYSTEM", explanation: "Correct. Restrict them on sensitive servers."}
+    answer: [D]
+    explanation: "Use allowlists and least-privilege RBAC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0020
+    difficulty: medium
+    type: single
+    question: "Which RBAC role is the least privileged for deploying extensions to Arc servers in a resource group?"
+    choices:
+      - {id: A, text: "Azure Connected Machine Resource Administrator", explanation: "Correct. Manages Arc machines and their extensions."}
+      - {id: B, text: "Reader on the resource group and Key Vault Secrets User", explanation: "Incorrect. Cannot write."}
+      - {id: C, text: "Azure Connected Machine Onboarding", explanation: "Incorrect. Only onboarding."}
+      - {id: D, text: "Owner on the subscription that holds the machines", explanation: "Incorrect. More than needed."}
+    answer: [A]
+    explanation: "Assign at the narrowest scope that works."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles"]
+    source: original
+
+  - id: az-802-2.2.c-q0021
+    difficulty: medium
+    type: single
+    question: "When was the Log Analytics agent (MMA) retired?"
+    choices:
+      - {id: A, text: "December 2026", explanation: "Incorrect. Too late."}
+      - {id: B, text: "It is still supported", explanation: "Incorrect. Retired."}
+      - {id: C, text: "August 2024", explanation: "Correct. Migrate to AMA."}
+      - {id: D, text: "January 2022", explanation: "Incorrect. Too early."}
+    answer: [C]
+    explanation: "After retirement, MMA receives no support or updates."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-monitor/agents/azure-monitor-agent-overview"]
+    source: original
+
+  - id: az-802-2.2.c-q0022
+    difficulty: hard
+    type: single
+    question: "Why prefer an extension allowlist over a blocklist on Arc servers?"
+    choices:
+      - {id: A, text: "Allowlists also disable the agent", explanation: "Incorrect. No."}
+      - {id: B, text: "New types are blocked by default", explanation: "Correct. Only approved extensions run."}
+      - {id: C, text: "Allowlists remove existing extensions", explanation: "Incorrect. No."}
+      - {id: D, text: "Blocklists are not supported by the agent", explanation: "Incorrect. They are supported."}
+    answer: [B]
+    explanation: "Combine with config.mode monitor where appropriate."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/security-overview"]
+    source: original

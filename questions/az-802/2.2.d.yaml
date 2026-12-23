@@ -1,0 +1,320 @@
+certification: az-802
+topic: "2.2.d"
+questions:
+  - id: az-802-2.2.d-q0001
+    difficulty: easy
+    type: single
+    question: "Which machines can Azure Update Manager manage?"
+    choices:
+      - {id: A, text: "Azure VMs and Arc-enabled servers", explanation: "Correct. One service for cloud and on-premises machines."}
+      - {id: B, text: "Only Azure VMs in the same region", explanation: "Incorrect. Arc servers are supported."}
+      - {id: C, text: "Only Windows Server 2025 machines", explanation: "Incorrect. Many Windows and Linux versions are supported."}
+      - {id: D, text: "Only machines with the Log Analytics agent", explanation: "Incorrect. No agent dependency on MMA."}
+    answer: [A]
+    explanation: "It needs no Log Analytics workspace or Automation account."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/overview"]
+    source: original
+
+  - id: az-802-2.2.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which object defines a recurring patch schedule in Azure Update Manager?"
+    choices:
+      - {id: A, text: "A runbook schedule in Automation", explanation: "Incorrect. That was the old Update Management."}
+      - {id: B, text: "A Windows Update GPO", explanation: "Incorrect. Local policy, not Update Manager."}
+      - {id: C, text: "An Azure Policy initiative", explanation: "Incorrect. Policy can enable assessment but is not the schedule."}
+      - {id: D, text: "A maintenance configuration", explanation: "Correct. With the InGuestPatch scope."}
+    answer: [D]
+    explanation: "The configuration sets the time window, recurrence, classifications and reboot behavior."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/scheduled-patching"]
+    source: original
+
+  - id: az-802-2.2.d-q0003
+    difficulty: easy
+    type: single
+    question: "How often does periodic assessment check machines for missing updates?"
+    choices:
+      - {id: A, text: "Only when an administrator clicks Check for updates", explanation: "Incorrect. That is on-demand assessment."}
+      - {id: B, text: "Once a month on Patch Tuesday", explanation: "Incorrect. Not the interval."}
+      - {id: C, text: "About every 24 hours", explanation: "Correct. Enable it per machine or at scale with Azure Policy."}
+      - {id: D, text: "Every 15 minutes", explanation: "Incorrect. Too frequent."}
+    answer: [C]
+    explanation: "On-demand assessment can be run any time from the portal."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/assessment-options"]
+    source: original
+
+  - id: az-802-2.2.d-q0004
+    difficulty: medium
+    type: single
+    question: "A scheduled maintenance configuration is assigned to Azure VMs, but updates never install. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The VMs have no Log Analytics workspace", explanation: "Incorrect. Not required."}
+      - {id: B, text: "The VMs' patch orchestration is not Customer Managed Schedules", explanation: "Correct. Required for Azure VMs."}
+      - {id: C, text: "The maintenance configuration uses a dynamic scope", explanation: "Incorrect. Dynamic scopes are supported."}
+      - {id: D, text: "The VMs lack the Connected Machine agent", explanation: "Incorrect. Azure VMs do not use it."}
+    answer: [B]
+    explanation: "Set patch mode AutomaticByPlatform with BypassPlatformSafetyChecksOnUserSchedule (Customer Managed Schedules)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/prerequisites"]
+    source: original
+
+  - id: az-802-2.2.d-q0005
+    difficulty: medium
+    type: single
+    question: "New servers tagged Patch=Wave1 must be included in the schedule automatically. What should you use?"
+    choices:
+      - {id: A, text: "A dynamic scope filtered on the tag", explanation: "Correct. Membership is evaluated at run time."}
+      - {id: B, text: "A static list of machines", explanation: "Incorrect. New machines would be missed."}
+      - {id: C, text: "A separate maintenance configuration per server", explanation: "Incorrect. Not scalable."}
+      - {id: D, text: "A GPO linked to the Wave1 OU", explanation: "Incorrect. Not part of Update Manager."}
+    answer: [A]
+    explanation: "Dynamic scopes can filter by subscription, resource group, location, OS type and tags."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/dynamic-scope-overview"]
+    source: original
+
+  - id: az-802-2.2.d-q0006
+    difficulty: medium
+    type: single
+    question: "Servers point to WSUS through Group Policy. Where do they download updates from when Update Manager installs them?"
+    choices:
+      - {id: A, text: "From the Azure portal", explanation: "Incorrect. Not a source."}
+      - {id: B, text: "From WSUS, the configured source", explanation: "Correct. Update Manager respects the source."}
+      - {id: C, text: "Always from Microsoft Update", explanation: "Incorrect. It does not override the configured source."}
+      - {id: D, text: "From an Azure storage cache", explanation: "Incorrect. No such cache."}
+    answer: [B]
+    explanation: "Approve updates in WSUS or they will not be available."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/overview"]
+    source: original
+
+  - id: az-802-2.2.d-q0007
+    difficulty: medium
+    type: single
+    question: "Which reboot setting in a maintenance configuration reboots only when updates require it?"
+    choices:
+      - {id: A, text: "Reboot at next logon", explanation: "Incorrect. Not an option."}
+      - {id: B, text: "Always reboot", explanation: "Incorrect. Reboots even without need."}
+      - {id: C, text: "Never reboot", explanation: "Incorrect. May leave updates pending."}
+      - {id: D, text: "Reboot if required", explanation: "Correct. Default choice for most schedules."}
+    answer: [D]
+    explanation: "Allow enough window time for installs and the reboot."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/scheduled-patching"]
+    source: original
+
+  - id: az-802-2.2.d-q0008
+    difficulty: hard
+    type: single
+    question: "Servers reboot at unexpected times even though Update Manager schedules are used. What should you check?"
+    choices:
+      - {id: A, text: "The VM SKU size and its disk caching mode", explanation: "Incorrect. Not related."}
+      - {id: B, text: "The data collection rule of the Azure Monitor Agent", explanation: "Incorrect. Not related."}
+      - {id: C, text: "Local Windows Update automatic install settings", explanation: "Correct. Disable automatic installation when using schedules."}
+      - {id: D, text: "The dynamic scope filter", explanation: "Incorrect. Defines membership, not reboots."}
+    answer: [C]
+    explanation: "Configure Windows Update to not auto-install where Update Manager orchestrates patching."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/prerequisites"]
+    source: original
+
+  - id: az-802-2.2.d-q0009
+    difficulty: medium
+    type: single
+    question: "Which feature runs a runbook to stop an application before patching and start it afterward?"
+    choices:
+      - {id: A, text: "Dynamic scopes", explanation: "Incorrect. Selects machines."}
+      - {id: B, text: "Pre and post events", explanation: "Correct. Triggered through Event Grid."}
+      - {id: C, text: "Periodic assessment", explanation: "Incorrect. Only assessment."}
+      - {id: D, text: "Hotpatch", explanation: "Incorrect. Reduces reboots."}
+    answer: [B]
+    explanation: "Event Grid can call Automation runbooks, Functions or webhooks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/pre-post-scripts-overview"]
+    source: original
+
+  - id: az-802-2.2.d-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit from Update Manager history. What is the most likely cause?
+      ```
+      Machine     Operation       Status       Error
+      SRV-DB01    Install (sched) Failed       Maintenance window exceeded
+      SRV-APP02   Install (sched) Succeeded
+      ```
+    choices:
+      - {id: A, text: "The schedule had no reboot setting", explanation: "Incorrect. Not this error."}
+      - {id: B, text: "SRV-APP02 held a lock that blocked SRV-DB01", explanation: "Incorrect. Machines are independent."}
+      - {id: C, text: "The window was too short for SRV-DB01's updates", explanation: "Correct. Lengthen the window or split waves."}
+      - {id: D, text: "SRV-DB01 is not in the dynamic scope", explanation: "Incorrect. It ran, so it was in scope."}
+    answer: [C]
+    explanation: "Large cumulative updates and reboots need enough time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/scheduled-patching"]
+    source: original
+
+  - id: az-802-2.2.d-q0011
+    difficulty: hard
+    type: single
+    question: "What does Hotpatch for Windows Server 2025 provide?"
+    choices:
+      - {id: A, text: "Security updates without reboot most months", explanation: "Correct. Baseline months still require a reboot."}
+      - {id: B, text: "Feature upgrades without any reboot forever", explanation: "Incorrect. Baseline updates need reboots."}
+      - {id: C, text: "Updates for Windows Server 2012 R2", explanation: "Incorrect. Not supported."}
+      - {id: D, text: "Driver updates only", explanation: "Incorrect. Security updates."}
+    answer: [A]
+    explanation: "On Arc-enabled servers it requires VBS and enrollment through Azure Arc."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/get-started/hotpatch"]
+    source: original
+
+  - id: az-802-2.2.d-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two methods trigger an update assessment for an Arc server? (Choose two.)"
+    choices:
+      - {id: A, text: "Restarting himds", explanation: "Incorrect. Not an assessment trigger."}
+      - {id: B, text: "On-demand Check for updates", explanation: "Correct. Run from the portal or API."}
+      - {id: C, text: "Running repadmin /syncall", explanation: "Incorrect. AD replication."}
+      - {id: D, text: "Creating a DCR", explanation: "Incorrect. Monitoring config."}
+      - {id: E, text: "Periodic assessment", explanation: "Correct. Automatic, about every 24 hours."}
+    answer: [B, E]
+    explanation: "Assessment results are stored in Azure Resource Graph."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/assessment-options"]
+    source: original
+
+  - id: az-802-2.2.d-q0013
+    difficulty: easy
+    type: single
+    question: "Does Azure Update Manager require an Automation account or Log Analytics workspace?"
+    choices:
+      - {id: A, text: "Only a workspace", explanation: "Incorrect. Not required."}
+      - {id: B, text: "Yes, both", explanation: "Incorrect. That was Automation Update Management."}
+      - {id: C, text: "Only an Automation account", explanation: "Incorrect. Not required."}
+      - {id: D, text: "No", explanation: "Correct. It is a native Azure service."}
+    answer: [D]
+    explanation: "The legacy Automation Update Management was retired."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/overview"]
+    source: original
+
+  - id: az-802-2.2.d-q0014
+    difficulty: medium
+    type: single
+    question: "How can periodic assessment be enabled on all Arc servers at scale?"
+    choices:
+      - {id: A, text: "A Windows scheduled task", explanation: "Incorrect. Not the method."}
+      - {id: B, text: "Azure Policy with remediation", explanation: "Correct. Built-in policy configures periodic assessment."}
+      - {id: C, text: "Group Policy refresh", explanation: "Incorrect. Not Azure."}
+      - {id: D, text: "Manual portal clicks per server", explanation: "Incorrect. Not scalable."}
+    answer: [B]
+    explanation: "Policy also enforces it for new machines."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/assessment-options"]
+    source: original
+
+  - id: az-802-2.2.d-q0015
+    difficulty: medium
+    type: single
+    question: "Which classification options can a maintenance configuration include for Windows?"
+    choices:
+      - {id: A, text: "Critical, Security, Update Rollup, and others", explanation: "Correct. Plus include/exclude KB lists."}
+      - {id: B, text: "Only Feature Packs", explanation: "Incorrect. Not the only option."}
+      - {id: C, text: "Only drivers and firmware from OEM catalogs", explanation: "Incorrect. Not the only option."}
+      - {id: D, text: "Only Linux package names with wildcards", explanation: "Incorrect. Windows uses classifications and KBs."}
+    answer: [A]
+    explanation: "Use KB exclusions for known bad updates."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/scheduled-patching"]
+    source: original
+
+  - id: az-802-2.2.d-q0016
+    difficulty: hard
+    type: single
+    question: "A tag in the dynamic scope reads 'Patch:wave1' but servers are tagged 'Patch:Wave-1'. What happens?"
+    choices:
+      - {id: A, text: "They are included because tags are fuzzy matched", explanation: "Incorrect. No fuzzy matching."}
+      - {id: B, text: "Update Manager renames the tags", explanation: "Incorrect. No."}
+      - {id: C, text: "The servers are not in scope", explanation: "Correct. Filters must match exactly."}
+      - {id: D, text: "They are included in the next month only", explanation: "Incorrect. No."}
+    answer: [C]
+    explanation: "Verify membership from the maintenance configuration's preview."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/dynamic-scope-overview"]
+    source: original
+
+  - id: az-802-2.2.d-q0017
+    difficulty: easy
+    type: single
+    question: "Where do you see the result of past update installations per machine?"
+    choices:
+      - {id: A, text: "Activity log only", explanation: "Incorrect. Not detailed per update."}
+      - {id: B, text: "Entra sign-in logs", explanation: "Incorrect. Identity logs."}
+      - {id: C, text: "Defender for Cloud cost view", explanation: "Incorrect. Not related."}
+      - {id: D, text: "Update Manager History", explanation: "Correct. Shows each run and status."}
+    answer: [D]
+    explanation: "Drill into each machine for update-level details."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/overview"]
+    source: original
+
+  - id: az-802-2.2.d-q0018
+    difficulty: medium
+    type: config-task
+    question: "Write Azure PowerShell that creates a maintenance configuration 'mc-wave1' in rg-patch (westeurope) with the InGuestPatch scope, a weekly Sunday 02:00 window of 3 hours in W. Europe Standard Time, Critical and Security updates for Windows, and reboot if required."
+    model_answer: |-
+      New-AzMaintenanceConfiguration -ResourceGroupName rg-patch -Name mc-wave1 `
+          -Location westeurope -MaintenanceScope InGuestPatch `
+          -StartDateTime "2027-01-03 02:00" -TimeZone "W. Europe Standard Time" `
+          -Duration "03:00" -RecurEvery "Week Sunday" `
+          -WindowParameterClassificationToInclude "Critical","Security" `
+          -InstallPatchRebootSetting "IfRequired" `
+          -ExtensionProperty @{ "InGuestPatchMode" = "User" }
+      # Then assign machines or a dynamic scope to the configuration
+    explanation: "The InGuestPatch scope with User patch mode is required for Update Manager schedules."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/az.maintenance/new-azmaintenanceconfiguration", "https://learn.microsoft.com/en-us/azure/update-manager/scheduled-patching"]
+    source: original
+
+  - id: az-802-2.2.d-q0019
+    difficulty: medium
+    type: single
+    question: "What should you do before relying on Update Manager schedules for Arc servers?"
+    choices:
+      - {id: A, text: "Join Arc servers to Entra ID", explanation: "Incorrect. Not required."}
+      - {id: B, text: "Set patch mode to Customer Managed Schedules on each Arc server", explanation: "Incorrect. This prerequisite is for Azure VMs."}
+      - {id: C, text: "Ensure the Arc agent is connected", explanation: "Correct. Schedules run through the Arc agent and extensions."}
+      - {id: D, text: "Install MMA", explanation: "Incorrect. Not used."}
+    answer: [C]
+    explanation: "Check azcmagent show and the update extension status."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/prerequisites"]
+    source: original
+
+  - id: az-802-2.2.d-q0020
+    difficulty: hard
+    type: single
+    question: "Which statement compares Update Manager and the retired Automation Update Management correctly?"
+    choices:
+      - {id: A, text: "Both rely on MMA", explanation: "Incorrect. Update Manager does not."}
+      - {id: B, text: "Update Manager works only with WSUS", explanation: "Incorrect. Not required."}
+      - {id: C, text: "Automation Update Management is the recommended service", explanation: "Incorrect. Retired."}
+      - {id: D, text: "Update Manager needs no MMA or workspace", explanation: "Correct. Automation Update Management depended on MMA."}
+    answer: [D]
+    explanation: "Migrate schedules to maintenance configurations."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/overview"]
+    source: original
+
+  - id: az-802-2.2.d-q0021
+    difficulty: medium
+    type: single
+    question: "Which action installs updates immediately on a single server outside any schedule?"
+    choices:
+      - {id: A, text: "One-time update", explanation: "Correct. Run from the portal."}
+      - {id: B, text: "Periodic assessment", explanation: "Incorrect. Only assesses."}
+      - {id: C, text: "Hotpatch enrollment", explanation: "Incorrect. Changes patch type."}
+      - {id: D, text: "Dynamic scope", explanation: "Incorrect. Defines membership."}
+    answer: [A]
+    explanation: "Choose classifications, KBs and reboot option for the one-time run."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/update-manager/overview"]
+    source: original
+
+  - id: az-802-2.2.d-q0022
+    difficulty: easy
+    type: single
+    question: "Which Windows Server 2025 feature reduces reboots for security updates?"
+    choices:
+      - {id: A, text: "Storage Spaces Direct", explanation: "Incorrect. Storage feature."}
+      - {id: B, text: "Hotpatch", explanation: "Correct. Patches in memory without restart in most months."}
+      - {id: C, text: "Credential Guard", explanation: "Incorrect. Credential protection."}
+      - {id: D, text: "Dynamic Access Control", explanation: "Incorrect. File access."}
+    answer: [B]
+    explanation: "Baseline months, roughly once per quarter, still require a reboot."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/get-started/hotpatch"]
+    source: original

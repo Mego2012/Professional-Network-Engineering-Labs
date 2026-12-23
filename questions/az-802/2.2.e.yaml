@@ -1,0 +1,321 @@
+certification: az-802
+topic: "2.2.e"
+questions:
+  - id: az-802-2.2.e-q0001
+    difficulty: easy
+    type: single
+    question: "Which runbook version runs when a schedule or webhook starts a runbook?"
+    choices:
+      - {id: A, text: "The first version ever created", explanation: "Incorrect. Not how versions work."}
+      - {id: B, text: "The draft version", explanation: "Incorrect. Drafts run only in the test pane."}
+      - {id: C, text: "The published version", explanation: "Correct. Drafts must be published first."}
+      - {id: D, text: "The most recently edited version", explanation: "Incorrect. Edits stay in draft."}
+    answer: [C]
+    explanation: "Edit, test, then publish; schedules then use the new version."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/manage-runbooks"]
+    source: original
+
+  - id: az-802-2.2.e-q0002
+    difficulty: easy
+    type: single
+    question: "What is the recommended way for a runbook to authenticate to Azure?"
+    choices:
+      - {id: A, text: "A Run As account certificate", explanation: "Incorrect. Run As accounts were retired in 2023."}
+      - {id: B, text: "The account's managed identity", explanation: "Correct. Connect-AzAccount -Identity."}
+      - {id: C, text: "The subscription owner's credentials", explanation: "Incorrect. Avoid personal accounts."}
+      - {id: D, text: "A user name and password in the script", explanation: "Incorrect. Never store secrets in scripts."}
+    answer: [B]
+    explanation: "Assign the identity RBAC roles with the least privilege needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/enable-managed-identity-for-automation"]
+    source: original
+
+  - id: az-802-2.2.e-q0003
+    difficulty: easy
+    type: single
+    question: "Where do runbooks run when they must reach on-premises servers?"
+    choices:
+      - {id: A, text: "On a Hybrid Runbook Worker", explanation: "Correct. Runs on your server with local network access."}
+      - {id: B, text: "On the Automation account's storage", explanation: "Incorrect. Not an execution host."}
+      - {id: C, text: "In Cloud Shell", explanation: "Incorrect. Interactive shell, not runbook execution."}
+      - {id: D, text: "In the Azure sandbox", explanation: "Incorrect. No access to on-premises networks."}
+    answer: [A]
+    explanation: "Workers are grouped in Hybrid Worker groups."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/automation-hybrid-runbook-worker"]
+    source: original
+
+  - id: az-802-2.2.e-q0004
+    difficulty: medium
+    type: single
+    question: "A runbook in the Azure sandbox stops after three hours. Why?"
+    choices:
+      - {id: A, text: "The job was stopped by Azure Policy", explanation: "Incorrect. Policy does not stop jobs."}
+      - {id: B, text: "The managed identity token expired", explanation: "Incorrect. Tokens refresh."}
+      - {id: C, text: "Runbooks can run for only 30 minutes", explanation: "Incorrect. Not the limit."}
+      - {id: D, text: "The fair share limit", explanation: "Correct. Long jobs should use Hybrid Workers or checkpoints."}
+    answer: [D]
+    explanation: "PowerShell Workflow checkpoints or a Hybrid Worker avoid the limit."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/automation-runbook-execution"]
+    source: original
+
+  - id: az-802-2.2.e-q0005
+    difficulty: medium
+    type: single
+    question: "Which type of Hybrid Runbook Worker is current and supported?"
+    choices:
+      - {id: A, text: "Extension-based worker", explanation: "Correct. Installed as a VM extension on Azure VMs or Arc servers."}
+      - {id: B, text: "A worker in an Azure Container Instance only", explanation: "Incorrect. Not the hybrid worker model."}
+      - {id: C, text: "A worker on an RODC only", explanation: "Incorrect. Not a requirement."}
+      - {id: D, text: "Agent-based worker using MMA", explanation: "Incorrect. Retired in August 2024."}
+    answer: [A]
+    explanation: "Migrate agent-based workers to extension-based ones."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/extension-based-hybrid-runbook-worker-install"]
+    source: original
+
+  - id: az-802-2.2.e-q0006
+    difficulty: medium
+    type: single
+    question: "How does a runbook read a stored credential asset named SqlAdmin?"
+    choices:
+      - {id: A, text: "Get-Credential SqlAdmin", explanation: "Incorrect. Prompts interactively."}
+      - {id: B, text: "Read-Host -AsSecureString SqlAdmin", explanation: "Incorrect. Interactive input is not possible in jobs."}
+      - {id: C, text: "Get-AutomationVariable -Name SqlAdmin -Decrypt", explanation: "Incorrect. Variables are separate; no -Decrypt."}
+      - {id: D, text: "Get-AutomationPSCredential -Name SqlAdmin", explanation: "Correct. Returns a PSCredential object."}
+    answer: [D]
+    explanation: "Credential assets are encrypted; also consider Key Vault with the managed identity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/shared-resources/credentials"]
+    source: original
+
+  - id: az-802-2.2.e-q0007
+    difficulty: medium
+    type: single
+    question: "What is special about the URL of an Automation webhook?"
+    choices:
+      - {id: A, text: "It requires Entra ID authentication", explanation: "Incorrect. The token in the URL is the authentication."}
+      - {id: B, text: "It is shown only once at creation", explanation: "Correct. Save it securely; it acts as a secret."}
+      - {id: C, text: "It never expires", explanation: "Incorrect. It has an expiration date."}
+      - {id: D, text: "It can be retrieved later from the portal", explanation: "Incorrect. Not retrievable."}
+    answer: [B]
+    explanation: "Default expiry is one year; renew before it expires."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/automation-webhooks"]
+    source: original
+
+  - id: az-802-2.2.e-q0008
+    difficulty: medium
+    type: single
+    question: "A runbook on a Hybrid Worker group stays in Queued. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The webhook that started it expired", explanation: "Incorrect. The job was already created."}
+      - {id: B, text: "The runbook is not published", explanation: "Incorrect. Then it could not be started from a schedule."}
+      - {id: C, text: "No worker is available", explanation: "Correct. Check workers and their extension status."}
+      - {id: D, text: "The Azure sandbox pool is full", explanation: "Incorrect. Queued on a hybrid group concerns workers."}
+    answer: [C]
+    explanation: "On Arc servers check the HybridWorkerForWindows extension and agent connectivity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/automation-hybrid-runbook-worker"]
+    source: original
+
+  - id: az-802-2.2.e-q0009
+    difficulty: hard
+    type: single
+    question: "A runbook on a Hybrid Worker fails: module not found. The module is imported in the Automation account. Why?"
+    choices:
+      - {id: A, text: "The worker needs the module locally", explanation: "Correct. Hybrid workers use locally installed modules."}
+      - {id: B, text: "Hybrid workers cannot use any modules", explanation: "Incorrect. They can."}
+      - {id: C, text: "The runbook must be converted to Python", explanation: "Incorrect. Not needed."}
+      - {id: D, text: "Modules in the account work only on Linux", explanation: "Incorrect. Not true."}
+    answer: [A]
+    explanation: "Install the module on every worker in the group."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/automation-hybrid-runbook-worker"]
+    source: original
+
+  - id: az-802-2.2.e-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the runbook do?
+      ```
+      Connect-AzAccount -Identity | Out-Null
+      Get-AzVM -ResourceGroupName rg-dev -Status |
+          Where-Object { $_.PowerState -eq 'VM running' } |
+          Stop-AzVM -Force
+      ```
+    choices:
+      - {id: A, text: "Uses a Run As account to stop VMs", explanation: "Incorrect. It uses the managed identity."}
+      - {id: B, text: "Deletes the running VMs in rg-dev", explanation: "Incorrect. Stop-AzVM deallocates, it does not delete."}
+      - {id: C, text: "Stops the running VMs in rg-dev", explanation: "Correct. Typical cost-saving runbook."}
+      - {id: D, text: "Starts all stopped VMs in rg-dev", explanation: "Incorrect. It stops them."}
+    answer: [C]
+    explanation: "Grant the identity Virtual Machine Contributor on rg-dev only."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/enable-managed-identity-for-automation"]
+    source: original
+
+  - id: az-802-2.2.e-q0011
+    difficulty: medium
+    type: single
+    question: "Which role should a managed identity get if a runbook only starts and stops VMs in rg-dev?"
+    choices:
+      - {id: A, text: "Owner on the subscription for simplicity", explanation: "Incorrect. Too broad."}
+      - {id: B, text: "Virtual Machine Contributor on rg-dev", explanation: "Correct. Least privilege at the needed scope."}
+      - {id: C, text: "Reader and Monitoring Reader on rg-dev", explanation: "Incorrect. Cannot start/stop VMs."}
+      - {id: D, text: "Contributor on the subscription", explanation: "Incorrect. Too broad."}
+    answer: [B]
+    explanation: "Scope roles to the smallest resource set possible."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/enable-managed-identity-for-automation"]
+    source: original
+
+  - id: az-802-2.2.e-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two ways can start a runbook automatically? (Choose two.)"
+    choices:
+      - {id: A, text: "A site link schedule", explanation: "Incorrect. AD replication."}
+      - {id: B, text: "A schedule linked to the runbook", explanation: "Correct. Runs at defined times."}
+      - {id: C, text: "A GPO link", explanation: "Incorrect. Not related."}
+      - {id: D, text: "A DCR association", explanation: "Incorrect. Monitoring config."}
+      - {id: E, text: "A webhook called by an external system", explanation: "Correct. HTTP POST starts the runbook."}
+    answer: [B, E]
+    explanation: "Runbooks can also be started by alerts and Update Manager pre/post events."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/automation-runbook-execution"]
+    source: original
+
+  - id: az-802-2.2.e-q0013
+    difficulty: easy
+    type: single
+    question: "Which runbook types are available in Azure Automation?"
+    choices:
+      - {id: A, text: "Only Bash scripts run on Linux workers", explanation: "Incorrect. Not a runbook type."}
+      - {id: B, text: "Only ARM and Bicep templates", explanation: "Incorrect. Templates are deployments, not runbooks."}
+      - {id: C, text: "Only C# runbooks", explanation: "Incorrect. Not supported."}
+      - {id: D, text: "PowerShell, Python and graphical", explanation: "Correct. Plus PowerShell Workflow in some versions."}
+    answer: [D]
+    explanation: "Choose the runtime version (for example PowerShell 7.x) when creating the runbook."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/automation-runbook-types"]
+    source: original
+
+  - id: az-802-2.2.e-q0014
+    difficulty: medium
+    type: single
+    question: "How do you add an Arc-enabled server as a Hybrid Runbook Worker?"
+    choices:
+      - {id: A, text: "Run azcmagent connect --hybrid-worker", explanation: "Incorrect. No such option."}
+      - {id: B, text: "Add it to a Hybrid Worker group", explanation: "Correct. The extension is deployed to the server."}
+      - {id: C, text: "Install MMA and link the workspace", explanation: "Incorrect. Agent-based, retired."}
+      - {id: D, text: "Create a webhook on the server", explanation: "Incorrect. Not the method."}
+    answer: [B]
+    explanation: "Requires the server to be connected to Arc and outbound access to Automation endpoints."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/extension-based-hybrid-runbook-worker-install"]
+    source: original
+
+  - id: az-802-2.2.e-q0015
+    difficulty: hard
+    type: single
+    question: "Hybrid jobs are Suspended when a custom credential is used for the worker group. What is a likely cause?"
+    choices:
+      - {id: A, text: "The credential must be a Global Admin", explanation: "Incorrect. Not required."}
+      - {id: B, text: "Custom credentials are not supported", explanation: "Incorrect. They are supported."}
+      - {id: C, text: "It lacks read access to worker folders", explanation: "Correct. Grant read permissions on worker folders."}
+      - {id: D, text: "The worker must be a domain controller", explanation: "Incorrect. Not required."}
+    answer: [C]
+    explanation: "Folders include the hybrid worker extension paths and, on Arc, the agent's token folder."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/extension-based-hybrid-runbook-worker-install"]
+    source: original
+
+  - id: az-802-2.2.e-q0016
+    difficulty: medium
+    type: single
+    question: "Which cmdlet starts a runbook from PowerShell?"
+    choices:
+      - {id: A, text: "Start-Job -Runbook -AutomationAccount", explanation: "Incorrect. Local job, not Automation."}
+      - {id: B, text: "Invoke-AzAutomationRunbookJob", explanation: "Incorrect. No such cmdlet."}
+      - {id: C, text: "New-AzAutomationJob", explanation: "Incorrect. Not the cmdlet."}
+      - {id: D, text: "Start-AzAutomationRunbook", explanation: "Correct. Can target a Hybrid Worker group with -RunOn."}
+    answer: [D]
+    explanation: "Example: Start-AzAutomationRunbook -AutomationAccountName aa-ops -ResourceGroupName rg-ops -Name Restart-Spooler -RunOn hwg-branch."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/az.automation/start-azautomationrunbook"]
+    source: original
+
+  - id: az-802-2.2.e-q0017
+    difficulty: hard
+    type: single
+    question: "A webhook-triggered runbook needs data from the caller. How does it receive it?"
+    choices:
+      - {id: A, text: "Through the $WebhookData parameter", explanation: "Correct. Contains headers and body."}
+      - {id: B, text: "Through the Automation variable asset", explanation: "Incorrect. Assets are static."}
+      - {id: C, text: "Through a file in the storage account", explanation: "Incorrect. Not automatic."}
+      - {id: D, text: "Through environment variables of the sandbox", explanation: "Incorrect. Not populated by webhook."}
+    answer: [A]
+    explanation: "Parse $WebhookData.RequestBody (often JSON)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/automation-webhooks"]
+    source: original
+
+  - id: az-802-2.2.e-q0018
+    difficulty: medium
+    type: config-task
+    question: "Write a PowerShell runbook that authenticates with the Automation account's system-assigned managed identity and restarts the Spooler service on on-premises server FS01 when run on a Hybrid Worker, using the credential asset 'FsAdmin'."
+    model_answer: |-
+      param()
+      $cred = Get-AutomationPSCredential -Name 'FsAdmin'
+      Invoke-Command -ComputerName FS01 -Credential $cred -ScriptBlock {
+          Restart-Service -Name Spooler -Force
+          Get-Service -Name Spooler | Select-Object Name, Status
+      }
+      # Azure resources (if needed): Connect-AzAccount -Identity
+      # Start: Start-AzAutomationRunbook -Name Restart-Spooler -RunOn hwg-branch ...
+    explanation: "Secrets come from assets, not from the script text; the job runs on the hybrid worker to reach FS01."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/shared-resources/credentials", "https://learn.microsoft.com/en-us/azure/automation/automation-hybrid-runbook-worker"]
+    source: original
+
+  - id: az-802-2.2.e-q0019
+    difficulty: medium
+    type: single
+    question: "Run As accounts in Azure Automation were retired. When?"
+    choices:
+      - {id: A, text: "December 2027", explanation: "Incorrect. Not the date."}
+      - {id: B, text: "They were never retired", explanation: "Incorrect. They were retired."}
+      - {id: C, text: "January 2020", explanation: "Incorrect. Too early."}
+      - {id: D, text: "September 2023", explanation: "Correct. Use managed identities."}
+    answer: [D]
+    explanation: "Existing runbooks must switch to managed identity authentication."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/enable-managed-identity-for-automation"]
+    source: original
+
+  - id: az-802-2.2.e-q0020
+    difficulty: easy
+    type: single
+    question: "Which Automation feature stores reusable values such as a resource group name?"
+    choices:
+      - {id: A, text: "Hybrid worker groups", explanation: "Incorrect. Execution hosts."}
+      - {id: B, text: "Variables", explanation: "Correct. Read with Get-AutomationVariable."}
+      - {id: C, text: "Schedules", explanation: "Incorrect. Timing."}
+      - {id: D, text: "Webhooks", explanation: "Incorrect. Start runbooks."}
+    answer: [B]
+    explanation: "Variables can be encrypted and are read with Get-AutomationVariable."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/shared-resources/variables"]
+    source: original
+
+  - id: az-802-2.2.e-q0021
+    difficulty: medium
+    type: single
+    question: "Where do you see the output and errors of a runbook job?"
+    choices:
+      - {id: A, text: "In the webhook URL", explanation: "Incorrect. No."}
+      - {id: B, text: "Only in the Windows Security log of the worker", explanation: "Incorrect. Not used."}
+      - {id: C, text: "The job details under Jobs", explanation: "Correct. Per job details."}
+      - {id: D, text: "Only in the Activity log", explanation: "Incorrect. Not detailed."}
+    answer: [C]
+    explanation: "Send job logs to Log Analytics with diagnostic settings for long-term analysis."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/automation-runbook-execution"]
+    source: original
+
+  - id: az-802-2.2.e-q0022
+    difficulty: hard
+    type: single
+    question: "A runbook must run longer than 3 hours and access Azure only. What is the best option?"
+    choices:
+      - {id: A, text: "Run it on a Hybrid Worker", explanation: "Correct. No fair-share limit applies."}
+      - {id: B, text: "Increase the sandbox timeout in settings", explanation: "Incorrect. Not configurable."}
+      - {id: C, text: "Start it from a webhook instead of a schedule", explanation: "Incorrect. Webhooks start jobs; they do not extend runtime."}
+      - {id: D, text: "Use a Run As account", explanation: "Incorrect. Retired and unrelated."}
+    answer: [A]
+    explanation: "Alternatively, split the work into smaller runbooks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/automation/automation-runbook-execution"]
+    source: original

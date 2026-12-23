@@ -1,0 +1,324 @@
+certification: az-802
+topic: "1.2.b"
+questions:
+  - id: az-802-1.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "What does an Active Directory site represent?"
+    choices:
+      - {id: A, text: "An OU that contains the computers of one physical location", explanation: "Incorrect. OUs are logical containers, unrelated to network topology."}
+      - {id: B, text: "A security boundary that isolates administration between branches", explanation: "Incorrect. The forest is the security boundary."}
+      - {id: C, text: "A set of well-connected IP subnets", explanation: "Correct. Sites map AD to the physical network."}
+      - {id: D, text: "A group of domains that share one DNS namespace in the forest", explanation: "Incorrect. That describes a tree."}
+    answer: [C]
+    explanation: "Sites control DC location for clients, replication topology and site-linked GPOs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0002
+    difficulty: easy
+    type: single
+    question: "How does a client computer determine which site it belongs to?"
+    choices:
+      - {id: A, text: "By matching its IP address to the subnets defined in AD DS", explanation: "Correct. Subnet objects are associated with sites."}
+      - {id: B, text: "By reading the site name stored in its computer object in the domain", explanation: "Incorrect. Site membership is not stored on the computer object."}
+      - {id: C, text: "By pinging every DC and choosing the one with the lowest latency", explanation: "Incorrect. DC locator uses subnet-to-site mapping."}
+      - {id: D, text: "By using the OU in which its computer account is located", explanation: "Incorrect. OUs are not related to sites."}
+    answer: [A]
+    explanation: "If several subnets match, the most specific (longest prefix) subnet wins."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0003
+    difficulty: easy
+    type: single
+    question: "What are the default cost and replication interval of DEFAULTIPSITELINK?"
+    choices:
+      - {id: A, text: "Cost 1, every 15 minutes, which is the minimum interval", explanation: "Incorrect. 15 minutes is the minimum, not the default."}
+      - {id: B, text: "Cost 100, every 180 minutes", explanation: "Correct. These are the defaults for new site links too."}
+      - {id: C, text: "Cost 10, every 60 minutes, with compression disabled", explanation: "Incorrect. These are not the defaults."}
+      - {id: D, text: "Cost 100, every 15 seconds through change notification", explanation: "Incorrect. Change notification is used within a site."}
+    answer: [B]
+    explanation: "The interval can be set from 15 minutes up to one week; the schedule limits when replication may occur."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adreplicationsitelink", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0004
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. Client 10.20.5.40 logs on. Which site does it belong to?
+      ```
+      Subnet            Site
+      10.20.0.0/16      BR1
+      10.20.5.0/24      BR2
+      10.0.0.0/8        HQ
+      ```
+    choices:
+      - {id: A, text: "HQ", explanation: "Incorrect. 10.0.0.0/8 matches, but it is the least specific."}
+      - {id: B, text: "No site, because the address matches several subnets", explanation: "Incorrect. Overlapping subnets are allowed; the longest prefix wins."}
+      - {id: C, text: "BR1", explanation: "Incorrect. 10.20.0.0/16 matches, but the /24 is more specific."}
+      - {id: D, text: "BR2", explanation: "Correct. The most specific matching subnet (/24) wins."}
+    answer: [D]
+    explanation: "Longest-prefix matching lets you define a broad subnet for a region and a specific one for a site."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0005
+    difficulty: medium
+    type: single
+    question: "Netlogon event 5807 appears on several DCs. What does it indicate?"
+    choices:
+      - {id: A, text: "Clients connected from IP addresses that are not mapped to any site", explanation: "Correct. Details are in netlogon.log as NO_CLIENT_SITE entries."}
+      - {id: B, text: "A site link has a cost greater than 100 and was ignored by the KCC", explanation: "Incorrect. Costs above 100 are valid."}
+      - {id: C, text: "A DC is in a site that has no Global Catalog server", explanation: "Incorrect. This is not what event 5807 reports."}
+      - {id: D, text: "Two sites are connected by more than one site link", explanation: "Incorrect. Multiple links are valid."}
+    answer: [A]
+    explanation: "Open %windir%\\debug\\netlogon.log, find the client addresses, and create matching subnet objects."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0006
+    difficulty: medium
+    type: single
+    question: "HQ-BR1 has cost 100, BR1-BR2 cost 50, and HQ-BR2 cost 200. With site link bridging enabled, which path does the KCC prefer for replication between HQ and BR2?"
+    choices:
+      - {id: A, text: "Directly over HQ-BR2 (cost 200), because direct links always win", explanation: "Incorrect. The KCC uses the lowest total cost."}
+      - {id: B, text: "Through BR1, because it has the shortest replication interval", explanation: "Incorrect. Interval does not determine the path."}
+      - {id: C, text: "No path is selected because the costs are not equal", explanation: "Incorrect. Unequal costs are normal."}
+      - {id: D, text: "Through BR1 (total cost 150)", explanation: "Correct. 100 + 50 = 150 is lower than the direct cost of 200."}
+    answer: [D]
+    explanation: "Bridge all site links (enabled by default) makes links transitive so that costs can be summed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0007
+    difficulty: medium
+    type: single
+    question: "When should you disable 'Bridge all site links' on the IP transport?"
+    choices:
+      - {id: A, text: "Whenever a site contains an RODC instead of a writable DC", explanation: "Incorrect. RODCs do not require disabling bridging."}
+      - {id: B, text: "Whenever more than three sites exist in the forest", explanation: "Incorrect. Number of sites alone is not a reason."}
+      - {id: C, text: "When some sites cannot route traffic directly to each other", explanation: "Correct. Then define site link bridges manually."}
+      - {id: D, text: "Whenever change notification is enabled on any site link", explanation: "Incorrect. Change notification is unrelated."}
+    answer: [C]
+    explanation: "Disabling bridging stops the KCC from assuming transitive connectivity between all sites."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0008
+    difficulty: medium
+    type: single
+    question: "A DC was promoted before its branch site and subnet existed. Where is its server object, and how do you correct it?"
+    choices:
+      - {id: A, text: "In no site; it must be demoted and promoted again", explanation: "Incorrect. Demotion is not needed."}
+      - {id: B, text: "In another site; move it with Move-ADDirectoryServer", explanation: "Correct. DCs are placed by subnet at promotion and do not move automatically."}
+      - {id: C, text: "In the correct site automatically once the subnet is created later", explanation: "Incorrect. DC server objects are not moved automatically."}
+      - {id: D, text: "In the Default-First-Site-Name site; delete and recreate the site", explanation: "Incorrect. Deleting the site is not required."}
+    answer: [B]
+    explanation: "Example: Move-ADDirectoryServer -Identity BR1-DC1 -Site BR1."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-addirectoryserver"]
+    source: original
+
+  - id: az-802-1.2.b-q0009
+    difficulty: medium
+    type: single
+    question: "A small branch with no Global Catalog must allow logons in a multi-domain forest when the WAN is down. Which feature helps?"
+    choices:
+      - {id: A, text: "Universal Group Membership Caching", explanation: "Correct. The branch DC caches users' universal group memberships."}
+      - {id: B, text: "A preferred bridgehead server in the branch site", explanation: "Incorrect. Bridgeheads affect inter-site replication."}
+      - {id: C, text: "Bridge all site links on the IP transport of the forest", explanation: "Incorrect. Bridging affects replication topology."}
+      - {id: D, text: "Site link change notification on the branch link", explanation: "Incorrect. This speeds inter-site replication only."}
+    answer: [A]
+    explanation: "Enable UGMC in the NTDS Site Settings of the branch site; caches are refreshed every 8 hours by default."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0010
+    difficulty: medium
+    type: single
+    question: "Which component automatically generates the inter-site replication topology for a site?"
+    choices:
+      - {id: A, text: "The preferred bridgehead server configured by the administrator", explanation: "Incorrect. Bridgeheads carry traffic; the ISTG builds topology."}
+      - {id: B, text: "The Inter-Site Topology Generator (ISTG)", explanation: "Correct. One DC per site acts as ISTG and creates inter-site connections."}
+      - {id: C, text: "The PDC emulator of the forest root domain for every site", explanation: "Incorrect. The PDC emulator has no topology role."}
+      - {id: D, text: "The schema master, which stores the replication schedule", explanation: "Incorrect. The schema master does not create connections."}
+    answer: [B]
+    explanation: "Find it with repadmin /istg; the KCC on every DC builds intra-site connections."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0011
+    difficulty: easy
+    type: single
+    question: "Which PowerShell cmdlet maps the subnet 10.30.0.0/16 to the site BR3?"
+    choices:
+      - {id: A, text: "New-ADReplicationSiteLink -Name BR3 -Subnet 10.30.0.0/16", explanation: "Incorrect. Site links connect sites, not subnets."}
+      - {id: B, text: "Set-ADReplicationSite -Identity BR3 -AddSubnet 10.30.0.0/16", explanation: "Incorrect. No -AddSubnet parameter exists."}
+      - {id: C, text: "New-ADReplicationSite -Name BR3 -Subnet 10.30.0.0/16", explanation: "Incorrect. New-ADReplicationSite has no subnet parameter."}
+      - {id: D, text: "New-ADReplicationSubnet -Name 10.30.0.0/16 -Site BR3", explanation: "Correct. The subnet name is the network in CIDR notation."}
+    answer: [D]
+    explanation: "Create the site with New-ADReplicationSite first, then the subnets, then a site link."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adreplicationsubnet"]
+    source: original
+
+  - id: az-802-1.2.b-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the result?
+      ```
+      PS C:\> New-ADReplicationSiteLink -Name "HQ-BR1" -SitesIncluded HQ, BR1 `
+                -Cost 50 -ReplicationFrequencyInMinutes 30 -InterSiteTransportProtocol IP
+      ```
+    choices:
+      - {id: A, text: "A site link bridge that joins every link that contains HQ or BR1", explanation: "Incorrect. Bridges use New-ADReplicationSiteLinkBridge."}
+      - {id: B, text: "An SMTP link that replicates only the schema and configuration partitions", explanation: "Incorrect. The transport is IP."}
+      - {id: C, text: "An IP site link, cost 50, replicating every 30 minutes", explanation: "Correct. The cmdlet creates the link with these values."}
+      - {id: D, text: "A manual connection object from BR1 to HQ that bypasses the KCC", explanation: "Incorrect. Connection objects are separate."}
+    answer: [C]
+    explanation: "Lower cost is preferred; the interval cannot be lower than 15 minutes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adreplicationsitelink"]
+    source: original
+
+  - id: az-802-1.2.b-q0013
+    difficulty: medium
+    type: single
+    question: "Why is it important to define subnets for VPN client pools and guest Wi-Fi ranges?"
+    choices:
+      - {id: A, text: "So that VPN users get Group Policy from the site instead of the domain", explanation: "Incorrect. Subnets do not change Group Policy scope this way."}
+      - {id: B, text: "So that DHCP can lease addresses from the AD subnet objects", explanation: "Incorrect. DHCP does not use AD subnet objects."}
+      - {id: C, text: "So that those clients find DCs in an appropriate site", explanation: "Correct. Undefined addresses lead to clients without a site."}
+      - {id: D, text: "So that the KCC creates connection objects to the VPN server", explanation: "Incorrect. VPN servers are not replication partners."}
+    answer: [C]
+    explanation: "Clients without a site may authenticate against any DC, including ones across slow links."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0014
+    difficulty: hard
+    type: single
+    question: "The only preferred bridgehead server for the domain partition in BR1 failed. What is the effect on inter-site replication of that partition?"
+    choices:
+      - {id: A, text: "Replication continues over SMTP until the bridgehead returns", explanation: "Incorrect. The domain partition cannot use SMTP."}
+      - {id: B, text: "Intra-site replication also stops for all DCs in BR1", explanation: "Incorrect. Intra-site replication is unaffected."}
+      - {id: C, text: "The ISTG immediately selects another DC in BR1 as the new bridgehead", explanation: "Incorrect. That happens only when no preferred bridgeheads are defined."}
+      - {id: D, text: "It stops, because the ISTG will not choose another server", explanation: "Correct. Defining preferred bridgeheads disables automatic failover."}
+    answer: [D]
+    explanation: "Define at least two preferred bridgeheads per partition, or none at all."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0015
+    difficulty: hard
+    type: single
+    question: "Which partitions can replicate over the SMTP inter-site transport?"
+    choices:
+      - {id: A, text: "Only the domain partition between DCs in different domains", explanation: "Incorrect. Domains do not replicate across domains."}
+      - {id: B, text: "Schema, configuration and GC partial replicas only", explanation: "Correct. SMTP replication cannot carry domain partitions."}
+      - {id: C, text: "Only application partitions such as DomainDnsZones", explanation: "Incorrect. This is not the rule."}
+      - {id: D, text: "All partitions, including the domain partition of every domain", explanation: "Incorrect. Domain partitions require IP (RPC) replication."}
+    answer: [B]
+    explanation: "SMTP is rarely used and requires an enterprise CA; IP transport is the norm."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two items can be linked to a site? (Choose two.)"
+    choices:
+      - {id: A, text: "A forest trust", explanation: "Incorrect. Trusts are between domains or forests."}
+      - {id: B, text: "An organizational unit", explanation: "Incorrect. OUs belong to domains, not sites."}
+      - {id: C, text: "A user account", explanation: "Incorrect. User accounts are not placed in sites."}
+      - {id: D, text: "A subnet object", explanation: "Correct. Subnets are associated with exactly one site."}
+      - {id: E, text: "A Group Policy Object", explanation: "Correct. GPOs can be linked to sites, domains and OUs."}
+    answer: [D, E]
+    explanation: "Site-linked GPOs are stored in one domain and must be read from that domain's DCs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0017
+    difficulty: easy
+    type: single
+    question: "Which nltest command shows the site that a client belongs to?"
+    choices:
+      - {id: A, text: "nltest /dsgetsite", explanation: "Correct. It returns the site name of the local computer."}
+      - {id: B, text: "nltest /dclist:corp.example.com", explanation: "Incorrect. This lists the DCs of the domain."}
+      - {id: C, text: "nltest /sc_query:corp.example.com", explanation: "Incorrect. This queries the secure channel."}
+      - {id: D, text: "nltest /domain_trusts /all_trusts", explanation: "Incorrect. This lists trusts."}
+    answer: [A]
+    explanation: "nltest /dsgetdc:corp.example.com shows which DC the client found and its site."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0018
+    difficulty: hard
+    type: single
+    question: "Branch BR4 has no DC. Which mechanism lets the DCs in the closest site serve BR4's clients efficiently?"
+    choices:
+      - {id: A, text: "Moving BR4's subnets to Default-First-Site-Name", explanation: "Incorrect. That would hide the real topology."}
+      - {id: B, text: "Universal Group Membership Caching enabled in the BR4 NTDS Site Settings", explanation: "Incorrect. UGMC needs a DC in the site."}
+      - {id: C, text: "Automatic site coverage by DCs in the lowest-cost site", explanation: "Correct. DCs cover sites that have none, based on link costs."}
+      - {id: D, text: "A preferred bridgehead assigned in BR4 to a DC in another site", explanation: "Incorrect. Bridgeheads must be in their own site."}
+    answer: [C]
+    explanation: "Site coverage uses the lowest-cost site link; it can also be configured manually with SiteCoverage settings."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0019
+    difficulty: easy
+    type: single
+    question: "Where is Universal Group Membership Caching enabled?"
+    choices:
+      - {id: A, text: "In the properties of the site link to the hub", explanation: "Incorrect. Site links do not have this setting."}
+      - {id: B, text: "In the properties of each universal group in the forest", explanation: "Incorrect. UGMC is not set per group."}
+      - {id: C, text: "In the Default Domain Controllers Policy GPO", explanation: "Incorrect. It is not a Group Policy setting."}
+      - {id: D, text: "In the NTDS Site Settings properties of the branch site", explanation: "Correct. It is configured per site."}
+    answer: [D]
+    explanation: "You can also choose the site from which the cache is refreshed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0020
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that creates the site BR2, maps 10.40.0.0/16 to it, creates the IP site link HQ-BR2 with cost 200 that replicates every 60 minutes, and moves the DC BR2-DC1 into BR2."
+    model_answer: |-
+      New-ADReplicationSite -Name BR2
+      New-ADReplicationSubnet -Name 10.40.0.0/16 -Site BR2
+      New-ADReplicationSiteLink -Name HQ-BR2 -SitesIncluded HQ, BR2 `
+          -Cost 200 -ReplicationFrequencyInMinutes 60 -InterSiteTransportProtocol IP
+      Move-ADDirectoryServer -Identity BR2-DC1 -Site BR2
+      Get-ADReplicationSite -Filter * | Select-Object Name
+    explanation: "Order: site, subnets, site link, then DC placement."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adreplicationsitelink", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adreplicationsubnet"]
+    source: original
+
+  - id: az-802-1.2.b-q0021
+    difficulty: hard
+    type: single
+    question: "Clients in BR2 receive DCs from HQ although BR2 has a DC. Resolve-DnsName -Type SRV _ldap._tcp.BR2._sites.dc._msdcs.corp.example.com returns no records. What is the most likely cause?"
+    choices:
+      - {id: A, text: "Bridge all site links is enabled for the IP transport", explanation: "Incorrect. Bridging does not affect DNS registration."}
+      - {id: B, text: "The BR2 DC failed to register its site-specific SRV records", explanation: "Correct. Without site records clients fall back to other DCs."}
+      - {id: C, text: "The BR2 DC is the ISTG of its site and therefore does not register records", explanation: "Incorrect. The ISTG registers records normally."}
+      - {id: D, text: "BR2 has a site link cost of 100, which is too high for the DC locator", explanation: "Incorrect. Cost does not affect SRV registration."}
+    answer: [B]
+    explanation: "Check the DC's DNS settings and its site placement, then restart Netlogon to re-register."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.2.b-q0022
+    difficulty: medium
+    type: single
+    question: "What is the minimum replication interval that can be configured on a site link?"
+    choices:
+      - {id: A, text: "15 minutes", explanation: "Correct. Values below 15 are not accepted."}
+      - {id: B, text: "1 minute", explanation: "Incorrect. Too low; inter-site replication is scheduled."}
+      - {id: C, text: "5 minutes", explanation: "Incorrect. Too low for a site link."}
+      - {id: D, text: "180 minutes", explanation: "Incorrect. That is the default, not the minimum."}
+    answer: [A]
+    explanation: "Enabling change notification on a site link (options attribute) can replicate faster than the schedule but increases traffic."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/new-adreplicationsitelink"]
+    source: original

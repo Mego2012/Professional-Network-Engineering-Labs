@@ -152,7 +152,7 @@ questions:
       - {id: D, text: "Enabled only if selective authentication was also selected", explanation: "Incorrect. SID filtering does not depend on the authentication scope."}
     answer: [A]
     explanation: "SID filtering removes foreign SIDs, such as sIDHistory values, from authorization data, which blocks SID-history elevation attacks."
-    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/sid-filtering"]
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc772633(v=ws.10)"]
     source: original
 
   - id: az-802-1.2.a-q0012
@@ -162,11 +162,11 @@ questions:
     choices:
       - {id: A, text: "Add the migrated users to the Allowed RODC Password Replication Group", explanation: "Incorrect. PRP is unrelated to trusts."}
       - {id: B, text: "Enable selective authentication on the trusting domain's side of the trust", explanation: "Incorrect. This restricts access further and does not keep SID history."}
-      - {id: C, text: "Disable SID filtering (quarantine) on the trust and re-enable it after the migration", explanation: "Correct. Filtering strips the historical SIDs at the trust."}
+      - {id: C, text: "Disable SID filtering on the trust until the migration ends", explanation: "Correct. Filtering strips the historical SIDs at the trust."}
       - {id: D, text: "Convert the external trust to a shortcut trust between the two forests", explanation: "Incorrect. Shortcut trusts cannot cross forests."}
     answer: [C]
     explanation: "Example: netdom trust olddomain /domain:newdomain /quarantine:No. Leave filtering disabled only as long as necessary."
-    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/sid-filtering"]
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc772633(v=ws.10)"]
     source: original
 
   - id: az-802-1.2.a-q0013
@@ -212,7 +212,7 @@ questions:
     choices:
       - {id: A, text: "Realm trust with the transitive option, which creates both sides", explanation: "Incorrect. Realm trusts target non-Windows realms."}
       - {id: B, text: "Outgoing trust only, which is then mirrored by the trusted forest", explanation: "Incorrect. No automatic mirroring exists."}
-      - {id: C, text: "Both this domain and the specified domain, with credentials for the other forest", explanation: "Correct. The wizard can create both sides if you provide an admin account of the other forest."}
+      - {id: C, text: "Both this domain and the specified domain", explanation: "Correct. The wizard can create both sides if you provide an admin account of the other forest."}
       - {id: D, text: "This domain only, followed by an automatic copy to the other forest", explanation: "Incorrect. With this choice the other side must be created separately."}
     answer: [C]
     explanation: "If you create only one side, the other administrator creates the matching side using the same trust password."
@@ -255,7 +255,7 @@ questions:
     choices:
       - {id: A, text: "Raise both forest functional levels, which regenerates the trust password", explanation: "Incorrect. Functional levels do not touch trust secrets."}
       - {id: B, text: "Run repadmin /syncall /AdeP in both forests to resynchronize the password", explanation: "Incorrect. Forests do not replicate with each other."}
-      - {id: C, text: "Reset the trust password on both sides with netdom trust ... /reset (or reset one side with a matching password)", explanation: "Correct. netdom can reset the trust secret."}
+      - {id: C, text: "Reset the trust password with netdom trust ... /reset", explanation: "Correct. netdom can reset the trust secret."}
       - {id: D, text: "Run Test-ComputerSecureChannel -Repair on each forest root DC", explanation: "Incorrect. This repairs a computer's domain secure channel, not inter-forest trusts."}
     answer: [C]
     explanation: "If reset fails, delete and recreate the trust on both sides."
@@ -272,7 +272,7 @@ questions:
       - {id: C, text: "The trusting domain that hosts the shared folders", explanation: "Incorrect. The trusting domain holds the resources."}
       - {id: D, text: "Always the forest root domain of the trusting forest", explanation: "Incorrect. Accounts can be in any trusted domain."}
     answer: [B]
-    explanation: "Remember: resources trust accounts."
+    explanation: "Remember: the trusting domain holds resources and trusts the account domain."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
     source: original
 

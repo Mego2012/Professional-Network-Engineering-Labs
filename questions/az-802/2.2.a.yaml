@@ -1,0 +1,322 @@
+certification: az-802
+topic: "2.2.a"
+questions:
+  - id: az-802-2.2.a-q0001
+    difficulty: easy
+    type: single
+    question: "What does Azure Arc-enabled servers provide for an on-premises Windows Server?"
+    choices:
+      - {id: A, text: "An Azure resource that Azure services manage", explanation: "Correct. Policy, RBAC, tags, extensions, monitoring and updates."}
+      - {id: B, text: "A migration of the server into an Azure VM", explanation: "Incorrect. Arc does not migrate the server."}
+      - {id: C, text: "A backup copy of the server's disks in Azure", explanation: "Incorrect. Not provided by Arc itself."}
+      - {id: D, text: "A VPN between the server and an Azure VNet", explanation: "Incorrect. No network tunnel is built."}
+    answer: [A]
+    explanation: "The server stays where it is; the Connected Machine agent connects it to Azure Resource Manager."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview"]
+    source: original
+
+  - id: az-802-2.2.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which Azure resource type represents an Arc-enabled server?"
+    choices:
+      - {id: A, text: "Microsoft.Compute/virtualMachines", explanation: "Incorrect. That is an Azure VM."}
+      - {id: B, text: "Microsoft.HybridCompute/machines", explanation: "Correct. Has RBAC, tags and a system-assigned managed identity."}
+      - {id: C, text: "Microsoft.Automation/automationAccounts", explanation: "Incorrect. That is an Automation account."}
+      - {id: D, text: "Microsoft.Network/networkInterfaces", explanation: "Incorrect. That is a NIC."}
+    answer: [B]
+    explanation: "Extensions on Arc servers are Microsoft.HybridCompute/machines/extensions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview"]
+    source: original
+
+  - id: az-802-2.2.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which network connectivity does the Connected Machine agent require?"
+    choices:
+      - {id: A, text: "A site-to-site VPN to Azure", explanation: "Incorrect. Optional only with Private Link."}
+      - {id: B, text: "Inbound RDP from the portal", explanation: "Incorrect. Not required."}
+      - {id: C, text: "Inbound TCP 5986 from Azure", explanation: "Incorrect. Not required."}
+      - {id: D, text: "Outbound HTTPS (TCP 443)", explanation: "Correct. No inbound ports are needed."}
+    answer: [D]
+    explanation: "Use a proxy (azcmagent config set proxy.url) or Private Link Scope if direct internet is not allowed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/network-requirements"]
+    source: original
+
+  - id: az-802-2.2.a-q0004
+    difficulty: medium
+    type: single
+    question: "You must onboard 300 servers to Arc with a script. Which identity should the script use?"
+    choices:
+      - {id: A, text: "The local Administrator account of each server", explanation: "Incorrect. Not an Azure identity."}
+      - {id: B, text: "A Global Administrator user account in Entra ID", explanation: "Incorrect. Too much privilege, interactive."}
+      - {id: C, text: "A service principal with the onboarding role", explanation: "Correct. Least privilege for onboarding."}
+      - {id: D, text: "A service principal with Contributor on the subscription", explanation: "Incorrect. More than needed."}
+    answer: [C]
+    explanation: "Scope the role to the target resource group and protect the secret; prefer a certificate or short-lived secret."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-service-principal"]
+    source: original
+
+  - id: az-802-2.2.a-q0005
+    difficulty: medium
+    type: multiple
+    question: "Which two of these are services of the Connected Machine agent on Windows? (Choose two.)"
+    choices:
+      - {id: A, text: "WinRM", explanation: "Incorrect. Windows remote management."}
+      - {id: B, text: "sshd", explanation: "Incorrect. OpenSSH server."}
+      - {id: C, text: "GCArcService (Guest Configuration Arc Service)", explanation: "Correct. Runs Machine Configuration policies."}
+      - {id: D, text: "himds (Hybrid Instance Metadata Service)", explanation: "Correct. Core service: identity and connection to Azure."}
+      - {id: E, text: "HealthService (Microsoft Monitoring Agent)", explanation: "Incorrect. Legacy MMA service, retired."}
+    answer: [C, D]
+    explanation: "The third service is ExtensionService, which installs and manages VM extensions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/agent-overview"]
+    source: original
+
+  - id: az-802-2.2.a-q0006
+    difficulty: medium
+    type: single
+    question: "Which command shows the agent status, the resource ID and the last heartbeat on an Arc server?"
+    choices:
+      - {id: A, text: "azcmagent check", explanation: "Incorrect. Tests network connectivity."}
+      - {id: B, text: "azcmagent show", explanation: "Correct. Displays agent status and configuration."}
+      - {id: C, text: "azcmagent version", explanation: "Incorrect. Shows version only."}
+      - {id: D, text: "azcmagent logs", explanation: "Incorrect. Collects logs into a zip."}
+    answer: [B]
+    explanation: "Use azcmagent check to test required endpoints."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent"]
+    source: original
+
+  - id: az-802-2.2.a-q0007
+    difficulty: medium
+    type: single
+    question: "Corporate policy forbids servers from using public endpoints. How can Arc servers connect?"
+    choices:
+      - {id: A, text: "Azure Bastion in the on-premises datacenter", explanation: "Incorrect. Bastion is an Azure VNet service."}
+      - {id: B, text: "Inbound port 443 on each server from Azure", explanation: "Incorrect. Arc does not need inbound ports."}
+      - {id: C, text: "A public IP on each server", explanation: "Incorrect. Opposite of the requirement."}
+      - {id: D, text: "An Azure Arc Private Link Scope", explanation: "Correct. Traffic to Arc services goes to private endpoints."}
+    answer: [D]
+    explanation: "Pass --private-link-scope during azcmagent connect and configure private DNS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/private-link-security"]
+    source: original
+
+  - id: az-802-2.2.a-q0008
+    difficulty: medium
+    type: single
+    question: "azcmagent connect fails with an error that the subscription is not registered. What is missing?"
+    choices:
+      - {id: A, text: "A VNet in the target region", explanation: "Incorrect. Not required."}
+      - {id: B, text: "A Log Analytics workspace in the subscription", explanation: "Incorrect. Not required to onboard."}
+      - {id: C, text: "Registered Arc resource providers", explanation: "Correct. Also Microsoft.GuestConfiguration and Microsoft.HybridConnectivity."}
+      - {id: D, text: "An Automation account in the resource group", explanation: "Incorrect. Not required."}
+    answer: [C]
+    explanation: "Register-AzResourceProvider -ProviderNamespace Microsoft.HybridCompute."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites"]
+    source: original
+
+  - id: az-802-2.2.a-q0009
+    difficulty: hard
+    type: single
+    question: "An Arc server shows status Expired after a long offline period. What should you do?"
+    choices:
+      - {id: A, text: "Disconnect and reconnect the agent", explanation: "Correct. Delete the old resource if a local disconnect was forced."}
+      - {id: B, text: "Restart the himds service only", explanation: "Incorrect. Expired identity certificates are not renewed this way."}
+      - {id: C, text: "Run azcmagent check and wait for the next heartbeat", explanation: "Incorrect. It tests networking only."}
+      - {id: D, text: "Assign Contributor to the server's managed identity", explanation: "Incorrect. Not related."}
+    answer: [A]
+    explanation: "Use azcmagent disconnect, or --force-local-only if Azure cannot be reached, then reconnect."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-agent"]
+    source: original
+
+  - id: az-802-2.2.a-q0010
+    difficulty: hard
+    type: single
+    question: "Two on-premises servers alternate between Connected and Disconnected and share one Azure resource. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The firewall blocks TCP 443 intermittently", explanation: "Incorrect. Would not merge resources."}
+      - {id: B, text: "Both servers use the same proxy server", explanation: "Incorrect. Proxies are shared commonly."}
+      - {id: C, text: "One server is a clone of the other", explanation: "Correct. They share the same agent identity."}
+      - {id: D, text: "The resource group has a delete lock", explanation: "Incorrect. Locks do not cause this."}
+    answer: [C]
+    explanation: "Disconnect the clone, clear its identity and reconnect, or onboard images only after cloning."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-agent"]
+    source: original
+
+  - id: az-802-2.2.a-q0011
+    difficulty: medium
+    type: single
+    question: "Which statement about Azure VMs and Arc is correct?"
+    choices:
+      - {id: A, text: "Every Azure VM must be onboarded to Arc for Azure Policy", explanation: "Incorrect. Policy works natively on Azure VMs."}
+      - {id: B, text: "Azure VMs are managed natively and are not onboarded to Arc", explanation: "Correct. Arc is for machines outside Azure."}
+      - {id: C, text: "Arc must be installed before an Azure VM can use extensions", explanation: "Incorrect. Azure VMs have their own extension support."}
+      - {id: D, text: "Azure VMs require Arc to use Update Manager", explanation: "Incorrect. Update Manager supports Azure VMs directly."}
+    answer: [B]
+    explanation: "Installing the agent on an Azure VM is supported only for testing scenarios with special steps."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview"]
+    source: original
+
+  - id: az-802-2.2.a-q0012
+    difficulty: easy
+    type: single
+    question: "Which tool is the command-line interface of the Connected Machine agent?"
+    choices:
+      - {id: A, text: "az arc agent", explanation: "Incorrect. Not the local agent tool."}
+      - {id: B, text: "arcctl", explanation: "Incorrect. No such tool."}
+      - {id: C, text: "hcsdiag", explanation: "Incorrect. Hyper-V container diagnostics."}
+      - {id: D, text: "azcmagent", explanation: "Correct. Used for connect, disconnect, show, check and config."}
+    answer: [D]
+    explanation: "Configuration examples: azcmagent config set proxy.url, extensions.allowlist, incomingconnections.ports."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent"]
+    source: original
+
+  - id: az-802-2.2.a-q0013
+    difficulty: medium
+    type: single
+    question: "Which Arc capability lets Windows Server 2012 R2 receive security updates after end of support?"
+    choices:
+      - {id: A, text: "ESU enabled by Azure Arc", explanation: "Correct. ESU licenses are linked to Arc servers."}
+      - {id: B, text: "Azure Hybrid Benefit applied to on-premises servers", explanation: "Incorrect. Licensing benefit, not updates."}
+      - {id: C, text: "Machine Configuration remediation tasks for patches", explanation: "Incorrect. Does not provide updates."}
+      - {id: D, text: "Hotpatch for Windows Server 2012 R2", explanation: "Incorrect. Not available for 2012 R2."}
+    answer: [A]
+    explanation: "ESU licenses are created and linked in the Azure portal, then delivered through Windows Update."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/prepare-extended-security-updates"]
+    source: original
+
+  - id: az-802-2.2.a-q0014
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the status of the agent?
+      ```
+      PS C:\> azcmagent show
+      Resource Name          : BR-FS01
+      Resource Group Name    : rg-arc-branch
+      Location               : westeurope
+      Agent Status           : Disconnected
+      Agent Last Heartbeat   : 2026-12-21T06:02:17Z
+      ```
+    choices:
+      - {id: A, text: "The agent certificate is valid and the server is healthy", explanation: "Incorrect. Disconnected means no heartbeats."}
+      - {id: B, text: "No recent heartbeat reached Azure", explanation: "Correct. Check outbound connectivity with azcmagent check."}
+      - {id: C, text: "The server was deleted from Azure", explanation: "Incorrect. The resource still exists."}
+      - {id: D, text: "The agent was never onboarded", explanation: "Incorrect. It has a resource and location."}
+    answer: [B]
+    explanation: "Disconnected appears after about 15 minutes without a heartbeat; Expired after long offline periods."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent"]
+    source: original
+
+  - id: az-802-2.2.a-q0015
+    difficulty: medium
+    type: single
+    question: "Where does the Connected Machine agent write its logs on Windows?"
+    choices:
+      - {id: A, text: "C:\\Packages\\Plugins\\Microsoft.Azure.Arc only", explanation: "Incorrect. Extension files, not agent logs."}
+      - {id: B, text: "C:\\Windows\\Logs\\Arc", explanation: "Incorrect. Not the path."}
+      - {id: C, text: "%ProgramData%\\AzureConnectedMachineAgent\\Log", explanation: "Correct. himds.log and azcmagent.log."}
+      - {id: D, text: "The Security event log of the server only", explanation: "Incorrect. Not where agent logs are."}
+    answer: [C]
+    explanation: "azcmagent logs zips everything for support."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-agent"]
+    source: original
+
+  - id: az-802-2.2.a-q0016
+    difficulty: medium
+    type: single
+    question: "How do you configure the agent to use the proxy http://proxy.corp.example.com:8080?"
+    choices:
+      - {id: A, text: "Add the proxy to the hosts file of the server", explanation: "Incorrect. Does not configure a proxy."}
+      - {id: B, text: "Set-AzConnectedMachine -Proxy", explanation: "Incorrect. Not a valid parameter."}
+      - {id: C, text: "netsh winhttp set proxy only", explanation: "Incorrect. The agent uses its own configuration."}
+      - {id: D, text: "azcmagent config set proxy.url", explanation: "Correct. Stored in agent configuration."}
+    answer: [D]
+    explanation: "Full command: azcmagent config set proxy.url \"http://proxy.corp.example.com:8080\"; verify with azcmagent check."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/manage-agent"]
+    source: original
+
+  - id: az-802-2.2.a-q0017
+    difficulty: easy
+    type: single
+    question: "Which identity does an Arc server have in Microsoft Entra ID?"
+    choices:
+      - {id: A, text: "A system-assigned managed identity", explanation: "Correct. Used by extensions and scripts to access Azure."}
+      - {id: B, text: "A user-assigned identity created by you", explanation: "Incorrect. Arc servers use system-assigned."}
+      - {id: C, text: "A computer account in Entra Domain Services", explanation: "Incorrect. Not related."}
+      - {id: D, text: "No identity", explanation: "Incorrect. It has one."}
+    answer: [A]
+    explanation: "Grant RBAC roles to the identity, such as reading secrets from Key Vault."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview"]
+    source: original
+
+  - id: az-802-2.2.a-q0018
+    difficulty: hard
+    type: single
+    question: "A script on an Arc server needs a Key Vault secret without storing credentials. What should it use?"
+    choices:
+      - {id: A, text: "The local Administrator password", explanation: "Incorrect. Not an Azure identity."}
+      - {id: B, text: "The server's managed identity", explanation: "Correct. Get a token, then call Key Vault."}
+      - {id: C, text: "A service principal secret saved in the script", explanation: "Incorrect. Stores credentials."}
+      - {id: D, text: "Anonymous access to Key Vault", explanation: "Incorrect. Not allowed."}
+    answer: [B]
+    explanation: "Assign the identity a Key Vault role such as Key Vault Secrets User."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/managed-identity-authentication"]
+    source: original
+
+  - id: az-802-2.2.a-q0019
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that registers the required resource providers for Arc in the current subscription and onboards the local server interactively to resource group rg-arc-branch in westeurope."
+    model_answer: |-
+      Connect-AzAccount
+      'Microsoft.HybridCompute','Microsoft.GuestConfiguration','Microsoft.HybridConnectivity' |
+          ForEach-Object { Register-AzResourceProvider -ProviderNamespace $_ }
+      # Install the Connected Machine agent (from the portal-generated script or MSI), then:
+      azcmagent connect --resource-group rg-arc-branch --location westeurope `
+          --subscription-id <subscription-id> --tenant-id <tenant-id>
+      azcmagent show
+    explanation: "Interactive onboarding uses device code or browser login; at scale use a service principal with the onboarding role."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-service-principal", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/prerequisites"]
+    source: original
+
+  - id: az-802-2.2.a-q0020
+    difficulty: medium
+    type: single
+    question: "Which onboarding method is suitable for many domain-joined servers without logging on to each one?"
+    choices:
+      - {id: A, text: "Group Policy-based onboarding", explanation: "Correct. Arc supports GPO onboarding."}
+      - {id: B, text: "Assigning an Azure Policy to on-premises AD", explanation: "Incorrect. Policy cannot reach unmanaged servers."}
+      - {id: C, text: "Creating Azure VMs with the same names", explanation: "Incorrect. Not onboarding."}
+      - {id: D, text: "Manually running the interactive script on each server", explanation: "Incorrect. Not scalable."}
+    answer: [A]
+    explanation: "Configuration Manager, Ansible and WAC can also deploy the agent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/onboard-group-policy-powershell"]
+    source: original
+
+  - id: az-802-2.2.a-q0021
+    difficulty: medium
+    type: single
+    question: "Which azcmagent command tests reachability of the required endpoints before onboarding?"
+    choices:
+      - {id: A, text: "azcmagent connect --test", explanation: "Incorrect. No such switch."}
+      - {id: B, text: "azcmagent version", explanation: "Incorrect. Only shows the version."}
+      - {id: C, text: "azcmagent show", explanation: "Incorrect. Status of a connected agent."}
+      - {id: D, text: "azcmagent check", explanation: "Correct. Reports reachable and failed endpoints."}
+    answer: [D]
+    explanation: "Use --location and --enable-pls-check options as needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/azure-arc/servers/azcmagent"]
+    source: original
+
+  - id: az-802-2.2.a-q0022
+    difficulty: hard
+    type: single
+    question: "Which license model does Azure Arc enable for Windows Server 2025 outside Azure?"
+    choices:
+      - {id: A, text: "Licensing through the Connected Machine agent's MSI key", explanation: "Incorrect. Not how it works."}
+      - {id: B, text: "Only CALs through Arc", explanation: "Incorrect. Not the model."}
+      - {id: C, text: "Pay-as-you-go billing through Azure", explanation: "Correct. Billed per core through the Azure subscription."}
+      - {id: D, text: "Free licensing for all Arc servers", explanation: "Incorrect. Not free."}
+    answer: [C]
+    explanation: "Pay-as-you-go is selected during setup or later from the Arc resource."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/get-started/windows-server-pay-as-you-go"]
+    source: original

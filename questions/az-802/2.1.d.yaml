@@ -1,0 +1,328 @@
+certification: az-802
+topic: "2.1.d"
+questions:
+  - id: az-802-2.1.d-q0001
+    difficulty: easy
+    type: single
+    question: "Which TCP port does RDP use by default?"
+    choices:
+      - {id: A, text: "5985", explanation: "Incorrect. WinRM HTTP."}
+      - {id: B, text: "22", explanation: "Incorrect. SSH."}
+      - {id: C, text: "443", explanation: "Incorrect. Used by RD Gateway."}
+      - {id: D, text: "3389", explanation: "Correct. RDP also uses UDP 3389 for better performance."}
+    answer: [D]
+    explanation: "Do not publish 3389 directly to the internet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which registry value enables Remote Desktop connections when set to 0?"
+    choices:
+      - {id: A, text: "fAllowUnsolicited", explanation: "Incorrect. Relates to Remote Assistance."}
+      - {id: B, text: "UserAuthentication", explanation: "Incorrect. Controls NLA."}
+      - {id: C, text: "fDenyTSConnections", explanation: "Correct. Under HKLM:\\System\\CurrentControlSet\\Control\\Terminal Server."}
+      - {id: D, text: "PortNumber", explanation: "Incorrect. Changes the RDP port."}
+    answer: [C]
+    explanation: "Also enable the firewall rules: Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0003
+    difficulty: easy
+    type: single
+    question: "Which local group should you use to give non-administrators RDP access to a server?"
+    choices:
+      - {id: A, text: "Remote Desktop Users", explanation: "Correct. Members get the right to log on through RDS."}
+      - {id: B, text: "Network Configuration Operators", explanation: "Incorrect. Network settings rights only."}
+      - {id: C, text: "Administrators", explanation: "Incorrect. Grants far more than RDP."}
+      - {id: D, text: "Remote Management Users", explanation: "Incorrect. Grants WinRM access."}
+    answer: [A]
+    explanation: "The 'Allow log on through Remote Desktop Services' user right must also include the group (default includes it)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0004
+    difficulty: easy
+    type: single
+    question: "How many simultaneous RDP sessions does Windows Server allow for administration without the RDS role and licenses?"
+    choices:
+      - {id: A, text: "Ten", explanation: "Incorrect. Not the limit."}
+      - {id: B, text: "Two", explanation: "Correct. Remote administration mode allows two concurrent sessions."}
+      - {id: C, text: "Unlimited", explanation: "Incorrect. More than two requires RDS and CALs."}
+      - {id: D, text: "One", explanation: "Incorrect. Windows client allows one session."}
+    answer: [B]
+    explanation: "For more users, install the RD Session Host and RD Licensing with RDS CALs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-client-access-license"]
+    source: original
+
+  - id: az-802-2.1.d-q0005
+    difficulty: medium
+    type: single
+    question: "What does Network Level Authentication (NLA) do?"
+    choices:
+      - {id: A, text: "Lets clients connect without credentials and log on at the screen", explanation: "Incorrect. That is what NLA prevents."}
+      - {id: B, text: "Authenticates the user before a full session is created", explanation: "Correct. Reduces exposure to unauthenticated attacks."}
+      - {id: C, text: "Forwards the session through an RD Gateway automatically", explanation: "Incorrect. Gateway is separate."}
+      - {id: D, text: "Encrypts the session with SSH instead of TLS", explanation: "Incorrect. RDP uses TLS."}
+    answer: [B]
+    explanation: "Enforce it with the policy 'Require user authentication for remote connections by using Network Level Authentication'."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0006
+    difficulty: medium
+    type: single
+    question: "Which RDP mode prevents the administrator's reusable credentials from being sent to the target server, while still allowing the session to use Kerberos to reach other resources by redirecting requests back to the client?"
+    choices:
+      - {id: A, text: "CredSSP with saved credentials", explanation: "Incorrect. Sends credentials to the server."}
+      - {id: B, text: "Restricted Admin mode", explanation: "Incorrect. Restricted Admin does not send credentials, but the session uses the computer identity for network access."}
+      - {id: C, text: "Remote Credential Guard", explanation: "Correct. mstsc /remoteGuard; requires Kerberos."}
+      - {id: D, text: "Network Level Authentication alone", explanation: "Incorrect. NLA does not protect credentials on the server."}
+    answer: [C]
+    explanation: "Remote Credential Guard needs Kerberos and connections by name to domain-joined targets."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/identity-protection/remote-credential-guard"]
+    source: original
+
+  - id: az-802-2.1.d-q0007
+    difficulty: medium
+    type: single
+    question: "An administrator uses mstsc /remoteGuard to 10.0.10.21 and it fails. Why?"
+    choices:
+      - {id: A, text: "The server must have NLA disabled", explanation: "Incorrect. NLA should stay enabled."}
+      - {id: B, text: "Remote Credential Guard works only with RD Gateway", explanation: "Incorrect. Not required."}
+      - {id: C, text: "The client must be a domain controller", explanation: "Incorrect. Not required."}
+      - {id: D, text: "It requires Kerberos, so use the server name", explanation: "Correct. IP connections fall back to NTLM."}
+    answer: [D]
+    explanation: "Connect with mstsc /remoteGuard /v:srv-app01.corp.example.com."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/identity-protection/remote-credential-guard"]
+    source: original
+
+  - id: az-802-2.1.d-q0008
+    difficulty: medium
+    type: single
+    question: "Which component lets users connect to internal RDP hosts from the internet over HTTPS 443?"
+    choices:
+      - {id: A, text: "RD Gateway", explanation: "Correct. It tunnels RDP over HTTPS with authorization policies."}
+      - {id: B, text: "RD Connection Broker", explanation: "Incorrect. Balances and reconnects sessions."}
+      - {id: C, text: "RD Licensing server", explanation: "Incorrect. Manages CALs."}
+      - {id: D, text: "RD Web Access server", explanation: "Incorrect. Publishes resources in a web page, not a tunnel."}
+    answer: [A]
+    explanation: "RD CAP and RD RAP (or Network Policy Server) control who may connect to which hosts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remote-desktop-gateway-role"]
+    source: original
+
+  - id: az-802-2.1.d-q0009
+    difficulty: medium
+    type: single
+    question: "Which Azure service provides RDP to Azure VMs through the portal without a public IP on the VM?"
+    choices:
+      - {id: A, text: "Azure Firewall DNAT rule for 3389", explanation: "Incorrect. Still publishes RDP."}
+      - {id: B, text: "Azure Traffic Manager", explanation: "Incorrect. DNS-based routing."}
+      - {id: C, text: "Azure Front Door", explanation: "Incorrect. Global HTTP load balancer."}
+      - {id: D, text: "Azure Bastion", explanation: "Correct. Bastion brokers RDP/SSH over TLS."}
+    answer: [D]
+    explanation: "Just-in-time VM access in Defender for Cloud is another option."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview"]
+    source: original
+
+  - id: az-802-2.1.d-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit from SRV-APP01. Users cannot connect with RDP. What is the cause?
+      ```
+      PS C:\> Get-ItemProperty 'HKLM:\System\CurrentControlSet\Control\Terminal Server' |
+                Select-Object fDenyTSConnections
+      fDenyTSConnections
+      ------------------
+                       0
+
+      PS C:\> Get-NetFirewallRule -DisplayGroup "Remote Desktop" | Select-Object DisplayName, Enabled
+      DisplayName                          Enabled
+      -----------                          -------
+      Remote Desktop - User Mode (TCP-In)    False
+      Remote Desktop - User Mode (UDP-In)    False
+      ```
+    choices:
+      - {id: A, text: "NLA must be disabled first", explanation: "Incorrect. NLA is not the issue."}
+      - {id: B, text: "Its firewall rules are disabled", explanation: "Correct. RDP is enabled but blocked by the firewall."}
+      - {id: C, text: "RDP is disabled in the registry", explanation: "Incorrect. 0 means connections are allowed."}
+      - {id: D, text: "The RDS Session Host role is missing", explanation: "Incorrect. Admin mode needs no role."}
+    answer: [B]
+    explanation: "Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0011
+    difficulty: hard
+    type: single
+    question: "A user in Remote Desktop Users gets 'The connection was denied because the user account is not authorized for remote login'. What should you check next?"
+    choices:
+      - {id: A, text: "A Deny log on through RDS user right", explanation: "Correct. Deny rights override group membership."}
+      - {id: B, text: "The RDP port number in the registry", explanation: "Incorrect. Wrong port gives a connection failure, not an authorization error."}
+      - {id: C, text: "The RDS CAL count on the license server", explanation: "Incorrect. Admin mode does not use CALs."}
+      - {id: D, text: "The NLA setting of the client", explanation: "Incorrect. Gives a different error."}
+    answer: [A]
+    explanation: "Use gpresult /h to see the effective user rights assignments."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0012
+    difficulty: medium
+    type: single
+    question: "Which log records that a user's network authentication for RDP succeeded (event 1149)?"
+    choices:
+      - {id: A, text: "TerminalServices-LocalSessionManager/Operational log", explanation: "Incorrect. Logs session logon, disconnect and reconnect."}
+      - {id: B, text: "Security log, event 4740", explanation: "Incorrect. Account lockout."}
+      - {id: C, text: "RemoteConnectionManager/Operational", explanation: "Correct. Logged when the network connection authenticates."}
+      - {id: D, text: "System log, event 6005", explanation: "Incorrect. Event Log service started."}
+    answer: [C]
+    explanation: "Event 4624 with logon type 10 in the Security log records the interactive RDP logon."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0013
+    difficulty: hard
+    type: single
+    question: "Which logon type in Security event 4624 indicates an RDP logon?"
+    choices:
+      - {id: A, text: "2", explanation: "Incorrect. Console (Interactive) logons."}
+      - {id: B, text: "10", explanation: "Correct. RDP sessions log type 10."}
+      - {id: C, text: "5", explanation: "Incorrect. Service logons."}
+      - {id: D, text: "3", explanation: "Incorrect. Network logons such as SMB."}
+    answer: [B]
+    explanation: "Type 7 (Unlock) can appear when reconnecting to a locked session."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0014
+    difficulty: medium
+    type: single
+    question: "What is the main limitation of Restricted Admin mode?"
+    choices:
+      - {id: A, text: "The user must be a local admin there", explanation: "Correct. And the session uses the computer identity on the network."}
+      - {id: B, text: "It works only over RD Gateway", explanation: "Incorrect. Not required."}
+      - {id: C, text: "It sends the user's password to the target server", explanation: "Incorrect. It does not send credentials."}
+      - {id: D, text: "It requires NLA to be disabled", explanation: "Incorrect. It requires NLA."}
+    answer: [A]
+    explanation: "Start it with mstsc /restrictedAdmin; the target must allow Restricted Admin mode."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/identity-protection/remote-credential-guard"]
+    source: original
+
+  - id: az-802-2.1.d-q0015
+    difficulty: medium
+    type: multiple
+    question: "Which two actions are required to enable RDP on a Server Core installation with PowerShell? (Choose two.)"
+    choices:
+      - {id: A, text: "Install the RDS Session Host role", explanation: "Incorrect. Not needed for admin access."}
+      - {id: B, text: "Start the sshd service", explanation: "Incorrect. Unrelated to RDP."}
+      - {id: C, text: "Enable the 'Remote Desktop' firewall rule group", explanation: "Correct. Opens the ports."}
+      - {id: D, text: "Set fDenyTSConnections to 0", explanation: "Correct. Allows connections."}
+      - {id: E, text: "Disable NLA", explanation: "Incorrect. Should stay enabled."}
+    answer: [C, D]
+    explanation: "sconfig option 7 (Remote Desktop) does the same on Server Core."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0016
+    difficulty: hard
+    type: single
+    question: "How long is the RDS licensing grace period after installing the RD Session Host role?"
+    choices:
+      - {id: A, text: "60 days", explanation: "Incorrect. Not the period."}
+      - {id: B, text: "180 days", explanation: "Incorrect. Not the period."}
+      - {id: C, text: "120 days", explanation: "Correct. After that, RD Licensing with CALs is required."}
+      - {id: D, text: "30 days", explanation: "Incorrect. Not the period."}
+    answer: [C]
+    explanation: "Configure the license server and mode (Per User or Per Device) before the grace period ends."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/rds-client-access-license"]
+    source: original
+
+  - id: az-802-2.1.d-q0017
+    difficulty: medium
+    type: single
+    question: "Why is changing the RDP port from 3389 not a sufficient security control?"
+    choices:
+      - {id: A, text: "Only port 3389 supports TLS", explanation: "Incorrect. TLS works on any port."}
+      - {id: B, text: "Windows ignores port changes", explanation: "Incorrect. Changes are honored after a restart."}
+      - {id: C, text: "NLA stops working on other ports", explanation: "Incorrect. It does not."}
+      - {id: D, text: "Scanners find RDP on any port", explanation: "Correct. Obscurity does not replace access control."}
+    answer: [D]
+    explanation: "Use RD Gateway, VPN, Bastion or JIT, and keep NLA and MFA."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0018
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that enables RDP with NLA on SRV-APP01 remotely, opens the firewall rules, and adds CORP\\App-Support to Remote Desktop Users."
+    model_answer: |-
+      Invoke-Command -ComputerName SRV-APP01 -ScriptBlock {
+          Set-ItemProperty 'HKLM:\System\CurrentControlSet\Control\Terminal Server' `
+              -Name fDenyTSConnections -Value 0
+          Set-ItemProperty 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' `
+              -Name UserAuthentication -Value 1
+          Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'
+          Add-LocalGroupMember -Group 'Remote Desktop Users' -Member 'CORP\App-Support'
+      }
+    explanation: "UserAuthentication = 1 enforces NLA; use GPO for many servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0019
+    difficulty: easy
+    type: single
+    question: "Which service must be running on a server for RDP to listen?"
+    choices:
+      - {id: A, text: "WinRM", explanation: "Incorrect. Remote management service."}
+      - {id: B, text: "sshd", explanation: "Incorrect. OpenSSH server."}
+      - {id: C, text: "TermService", explanation: "Correct. It hosts the RDP listener."}
+      - {id: D, text: "RemoteRegistry", explanation: "Incorrect. Remote registry access."}
+    answer: [C]
+    explanation: "Check listening with Get-NetTCPConnection -LocalPort 3389."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/clients/remote-desktop-allow-access"]
+    source: original
+
+  - id: az-802-2.1.d-q0020
+    difficulty: medium
+    type: single
+    question: "From Windows Admin Center, how can you open an RDP session to a managed server?"
+    choices:
+      - {id: A, text: "WAC does not support RDP connections", explanation: "Incorrect. It does."}
+      - {id: B, text: "Only via RD Gateway configured in WAC", explanation: "Incorrect. Not required."}
+      - {id: C, text: "By installing the RDS role on the gateway", explanation: "Incorrect. Not required."}
+      - {id: D, text: "Use the Remote Desktop tool in WAC", explanation: "Correct. WAC provides an HTML5 RDP client."}
+    answer: [D]
+    explanation: "The target must allow RDP and the user needs RDP rights."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/overview"]
+    source: original
+
+  - id: az-802-2.1.d-q0021
+    difficulty: hard
+    type: single
+    question: "Remote Credential Guard and Restricted Admin both avoid sending credentials. What differs for network access from the remote session?"
+    choices:
+      - {id: A, text: "RCG uses the user identity; Restricted Admin the computer", explanation: "Correct. That makes RCG better for accessing other resources."}
+      - {id: B, text: "Restricted Admin uses the user's identity; RCG has no network access", explanation: "Incorrect. Reversed."}
+      - {id: C, text: "Both use the computer account", explanation: "Incorrect. RCG redirects Kerberos to the client."}
+      - {id: D, text: "Both send the NTLM hash to the server", explanation: "Incorrect. Neither sends reusable credentials."}
+    answer: [A]
+    explanation: "RCG supports non-admin users; Restricted Admin requires local admin."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/identity-protection/remote-credential-guard"]
+    source: original
+
+  - id: az-802-2.1.d-q0022
+    difficulty: medium
+    type: single
+    question: "Which Azure feature opens RDP to an Azure VM only for a requested time window and source IP?"
+    choices:
+      - {id: A, text: "Azure Arc Machine Configuration", explanation: "Incorrect. Configuration auditing."}
+      - {id: B, text: "Just-in-time (JIT) VM access", explanation: "Correct. In Microsoft Defender for Cloud."}
+      - {id: C, text: "Azure Update Manager", explanation: "Incorrect. Patching."}
+      - {id: D, text: "Azure Policy DeployIfNotExists", explanation: "Incorrect. Deploys resources."}
+    answer: [B]
+    explanation: "JIT changes NSG rules temporarily on request."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-usage"]
+    source: original
