@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `encor-lab-05-01-ebgp-ibgp-path-selection` |
 | Track / Module | CCNP ENCOR — [05 BGP Fundamentals](../../README.md) |
+| Level | 3 Advanced |
 | Difficulty | Advanced |
 | Estimated time | 120 minutes |
 | Platforms | GNS3, EVE-NG, CML |
+| Requirements | IOSv 15.9 (CML reference image; CML-Free uses IOL-XE). 4 nodes — fits CML-Free |
 | Image | Cisco IOSv 15.9(3)M (all routers) |
 | Exam mapping | ENCOR 350-401 v1.2 — Infrastructure / Layer 3: eBGP between directly connected neighbours, best-path selection, neighbour relationships |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
@@ -282,3 +284,10 @@ Configs: [CE1](configs/final/CE1.cfg) · [CE2](configs/final/CE2.cfg) ·
 - iBGP over loopbacks needs the loopbacks in the IGP, `update-source`, and usually `next-hop-self`.
 
 > **ملاحظة:** الـ Weight يؤثر على الراوتر المحلي فقط، أما الـ Local Preference فينتقل عبر iBGP إلى كل الراوترات داخل الـ AS.
+
+## 14. Cleanup and Reset
+
+1. Remove the path-selection policy first (weight, local preference and prepend route-maps), then run `clear ip bgp * soft` so the table returns to defaults.
+2. Remove BGP completely with `no router bgp 65001` on the enterprise routers and `no router bgp 65101` / `no router bgp 65102` on the ISP routers, and delete the route-maps and prefix-lists the lab created.
+3. Full reset: `write erase` and `reload` without saving on all routers.
+4. GNS3: stop the nodes and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/05-bgp/labs/encor-lab-05-01-ebgp-ibgp-path-selection --replace`. CML: Stop → Wipe → Delete the lab.

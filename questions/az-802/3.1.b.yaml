@@ -1,0 +1,324 @@
+certification: az-802
+topic: "3.1.b"
+questions:
+  - id: az-802-3.1.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which parameter turns Enter-PSSession into a PowerShell Direct session instead of a WinRM session?"
+    choices:
+      - {id: A, text: "-ComputerName", explanation: "Incorrect. -ComputerName connects over the network through WinRM."}
+      - {id: B, text: "-UseSSL", explanation: "Incorrect. -UseSSL selects WinRM over HTTPS (5986), still a network connection."}
+      - {id: C, text: "-VMName", explanation: "Correct. -VMName (or -VMId) connects from the host to the guest over the VMBus."}
+      - {id: D, text: "-HostName", explanation: "Incorrect. -HostName selects PowerShell remoting over SSH, which is also a network connection."}
+    answer: [C]
+    explanation: "PowerShell Direct cmdlets: Enter-PSSession, Invoke-Command and New-PSSession with -VMName or -VMId."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0002
+    difficulty: easy
+    type: single
+    question: "Where must a PowerShell Direct command be run?"
+    choices:
+      - {id: A, text: "On the Hyper-V host that is running the VM", explanation: "Correct. PowerShell Direct finds the VM on the local host and talks to it over the VMBus."}
+      - {id: B, text: "On any domain-joined management workstation", explanation: "Incorrect. the workstation has no VMBus connection to the guest."}
+      - {id: C, text: "On a domain controller in the guest's domain", explanation: "Incorrect. domain controllers have no role in PowerShell Direct."}
+      - {id: D, text: "Inside the guest operating system", explanation: "Incorrect. the guest is the target of the session, not its source."}
+    answer: [A]
+    explanation: "The VM must run locally on the host, and you must be logged on to the host as a Hyper-V administrator."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0003
+    difficulty: easy
+    type: single
+    question: "Which credentials does PowerShell Direct require?"
+    choices:
+      - {id: A, text: "The computer account of the Hyper-V host", explanation: "Incorrect. the host computer account is not accepted by the guest."}
+      - {id: B, text: "No credentials, because the host owns the VM", explanation: "Incorrect. the guest authenticates the session itself."}
+      - {id: C, text: "A certificate mapped to the VMBus channel", explanation: "Incorrect. PowerShell Direct does not use certificates."}
+      - {id: D, text: "Valid credentials for an account in the guest", explanation: "Correct. a local or domain account that the guest OS accepts must be provided."}
+    answer: [D]
+    explanation: "Hyper-V Administrators membership on the host is necessary but not sufficient; you also authenticate to the guest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0004
+    difficulty: easy
+    type: single
+    question: "Which guest operating systems support PowerShell Direct?"
+    choices:
+      - {id: A, text: "Windows Server 2012 R2 and later", explanation: "Incorrect. 2012 R2 does not support PowerShell Direct; use VMConnect or the network."}
+      - {id: B, text: "Windows 10, Windows Server 2016 and later", explanation: "Correct. both host and guest must run Windows 10, Windows Server 2016 or later."}
+      - {id: C, text: "Any Windows guest with integration services installed", explanation: "Incorrect. older guests do not have the PowerShell Direct service."}
+      - {id: D, text: "Windows and Linux guests with PowerShell 7", explanation: "Incorrect. Linux guests use SSH Direct; PowerShell Direct is Windows only."}
+    answer: [B]
+    explanation: "For older guests, use VMConnect or a network connection."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0005
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. An administrator runs the command on management workstation ADM01. Why does it fail?"
+    exhibit: |-
+      PS C:\> Invoke-Command -VMName VM-APP01 -Credential $cred -ScriptBlock { hostname }
+      Invoke-Command : The input VMName VM-APP01 does not resolve to a single virtual machine.
+          + CategoryInfo          : InvalidArgument: (VM-APP01:String) [Invoke-Command], ArgumentException
+    choices:
+      - {id: A, text: "The guest firewall blocks TCP 5985", explanation: "Incorrect. PowerShell Direct does not use the network, so the firewall is not involved."}
+      - {id: B, text: "The credential is a domain account instead of a local guest account", explanation: "Incorrect. domain or local guest accounts are both valid."}
+      - {id: C, text: "The VM is not running Windows Server 2016 or later", explanation: "Incorrect. the error says the VM cannot be found, not that it is unsupported."}
+      - {id: D, text: "PowerShell Direct only finds VMs on the local Hyper-V host", explanation: "Correct. ADM01 is not the host, so the VM name is not found."}
+    answer: [D]
+    explanation: "Run the command on HV01, or first Enter-PSSession -ComputerName HV01 and use -VMName there."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0006
+    difficulty: medium
+    type: single
+    question: "A guest's Windows Firewall policy now blocks all inbound traffic, and the guest has no other console access. What is the fastest way to run PowerShell inside it to fix the policy?"
+    choices:
+      - {id: A, text: "Enter-PSSession -VMName on the host with guest credentials", explanation: "Correct. PowerShell Direct uses the VMBus and is not affected by the guest firewall."}
+      - {id: B, text: "Enter-PSSession -ComputerName with -UseSSL", explanation: "Incorrect. this still needs inbound WinRM on the guest network."}
+      - {id: C, text: "Run Enable-PSRemoting -Force on the host, then connect to the guest", explanation: "Incorrect. this configures WinRM on the host, not in the guest."}
+      - {id: D, text: "Restart the guest in Directory Services Restore Mode", explanation: "Incorrect. DSRM is for domain controllers and does not bypass the firewall."}
+    answer: [A]
+    explanation: "PowerShell Direct is the standard recovery path for guests with broken networking or firewall settings."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0007
+    difficulty: medium
+    type: powershell
+    question: "Which command copies C:\\Logs\\app.log from guest VM-APP01 to D:\\Collect on the host without any network connection?"
+    choices:
+      - {id: A, text: "Copy-VMFile -Name VM-APP01 -SourcePath C:\\Logs\\app.log -DestinationPath D:\\Collect", explanation: "Incorrect. Copy-VMFile only copies from the host into the guest."}
+      - {id: B, text: "Copy-Item -Path \\\\VM-APP01\\C$\\Logs\\app.log -Destination D:\\Collect", explanation: "Incorrect. an administrative share needs SMB over the network."}
+      - {id: C, text: "Copy-Item -Path C:\\Logs\\app.log -Destination D:\\Collect -FromSession $s", explanation: "Correct. with $s from New-PSSession -VMName VM-APP01, Copy-Item works over PowerShell Direct."}
+      - {id: D, text: "Receive-PSSession -Session $s -Path C:\\Logs\\app.log", explanation: "Incorrect. Receive-PSSession reconnects to disconnected sessions; it does not copy files."}
+    answer: [C]
+    explanation: "Create $s = New-PSSession -VMName VM-APP01 -Credential $cred, then use -ToSession or -FromSession with Copy-Item."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0008
+    difficulty: medium
+    type: single
+    question: "Which tool on a Hyper-V host opens an SSH session to a Linux guest over Hyper-V sockets instead of TCP/IP?"
+    choices:
+      - {id: A, text: "ssh.exe with -o ProxyCommand=vmbus", explanation: "Incorrect. there is no such built-in transport option."}
+      - {id: B, text: "Enter-PSSession -VMName", explanation: "Incorrect. PowerShell Direct is for Windows guests."}
+      - {id: C, text: "vmconnect.exe /ssh", explanation: "Incorrect. VMConnect has no SSH mode."}
+      - {id: D, text: "hvc ssh user@vmname", explanation: "Correct. hvc.exe carries SSH over Hyper-V sockets, so the guest needs no network."}
+    answer: [D]
+    explanation: "SSH Direct = hvc ssh on the host; the guest needs a kernel with Hyper-V socket support and an SSH server configured for it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about PowerShell Direct are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It works when the guest has no network adapter", explanation: "Correct. the session runs over the VMBus."}
+      - {id: B, text: "It can target a VM on a remote host with -ComputerName and -VMName together", explanation: "Incorrect. the VM must be on the local host; first open a session on that host."}
+      - {id: C, text: "The guest must be running and its OS fully started", explanation: "Correct. the session fails while the VM is off or still booting."}
+      - {id: D, text: "It authenticates with the host's Hyper-V Administrators membership only", explanation: "Incorrect. guest credentials are always required."}
+      - {id: E, text: "It needs the WinRM listener in the guest", explanation: "Incorrect. WinRM is not used."}
+    answer: [A, C]
+    explanation: "Typical errors such as 'A remote session might have ended' mean the VM is not running, the guest OS is unsupported, or it has not finished booting."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0010
+    difficulty: medium
+    type: single
+    question: "What is the transport difference between Get-VM -ComputerName HV02 and Enter-PSSession -VMName VM1?"
+    choices:
+      - {id: A, text: "Both use the VMBus between the host and the guest partitions", explanation: "Incorrect. only the second uses the VMBus; the first goes over the network."}
+      - {id: B, text: "The first manages HV02 over the network; the second uses the VMBus", explanation: "Correct. remote host management uses the network, PowerShell Direct uses the local VMBus."}
+      - {id: C, text: "The first uses SSH and the second uses WinRM", explanation: "Incorrect. neither command uses SSH by default."}
+      - {id: D, text: "Both use WinRM on TCP 5985", explanation: "Incorrect. PowerShell Direct does not use WinRM."}
+    answer: [B]
+    explanation: "Hyper-V module cmdlets accept -ComputerName to manage a remote host; -VMName targets a guest on the local host."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0011
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit, run on host HV01. Get-VM shows VM-APP01 as Running. What is the most likely cause of the error?"
+    exhibit: |-
+      PS C:\> Enter-PSSession -VMName VM-APP01 -Credential $cred
+      Enter-PSSession : An error occurred that Windows PowerShell cannot handle. A remote session might have ended.
+    choices:
+      - {id: A, text: "The host firewall blocks the VMBus", explanation: "Incorrect. the VMBus is not filtered by Windows Firewall."}
+      - {id: B, text: "The guest is Windows Server 2022, which requires -UseSSL for every remote session it accepts", explanation: "Incorrect. -UseSSL is a WinRM option and does not apply."}
+      - {id: C, text: "The guest OS has not finished booting or PowerShell is not yet available", explanation: "Correct. this generic error appears while the guest is starting."}
+      - {id: D, text: "The user is not in Remote Desktop Users in the guest", explanation: "Incorrect. that membership is for RDP, not PowerShell Direct."}
+    answer: [C]
+    explanation: "Wait for the guest to finish booting, check Get-VMIntegrationService, and verify the guest OS version."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0012
+    difficulty: hard
+    type: single
+    question: "An administrator opens Enter-PSSession -ComputerName HV01, then from inside that session runs Get-ChildItem \\\\FS01\\Share and gets Access denied. What is the cause?"
+    choices:
+      - {id: A, text: "PowerShell Direct cannot reach file shares", explanation: "Incorrect. this is a WinRM session to the host, not PowerShell Direct."}
+      - {id: B, text: "SMB is blocked on the VMBus", explanation: "Incorrect. SMB to FS01 uses the network, not the VMBus."}
+      - {id: C, text: "Credentials are not delegated from HV01 to FS01 (second hop)", explanation: "Correct. resource-based Kerberos constrained delegation or explicit credentials are needed."}
+      - {id: D, text: "FS01 requires SMB signing", explanation: "Incorrect. a signing mismatch does not produce this behavior only from the remote session."}
+    answer: [C]
+    explanation: "The double-hop problem appears whenever a remote session tries to reach a third resource."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0013
+    difficulty: medium
+    type: single
+    question: "Which in-guest service does PowerShell Direct depend on?"
+    choices:
+      - {id: A, text: "Hyper-V Guest Service Interface (vmicguestinterface)", explanation: "Incorrect. that service supports Copy-VMFile."}
+      - {id: B, text: "Windows Remote Management (WinRM)", explanation: "Incorrect. WinRM is for network remoting."}
+      - {id: C, text: "Remote Desktop Services (TermService)", explanation: "Incorrect. that service supports the enhanced session."}
+      - {id: D, text: "Hyper-V PowerShell Direct Service (vmicvmsession)", explanation: "Correct. this integration service handles PowerShell Direct sessions in the guest."}
+    answer: [D]
+    explanation: "vmicvmsession may show as Stopped when idle; it starts when a session is requested."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0014
+    difficulty: easy
+    type: single
+    question: "On which ports does standard PowerShell remoting (WinRM) listen?"
+    choices:
+      - {id: A, text: "5985 for HTTP and 5986 for HTTPS", explanation: "Correct. these are the default WinRM listener ports."}
+      - {id: B, text: "2179 for HTTP and 2180 for HTTPS", explanation: "Incorrect. 2179 is VMConnect to a remote host; 2180 is not a WinRM port."}
+      - {id: C, text: "3389 for HTTP and 3391 for HTTPS", explanation: "Incorrect. 3389 is RDP."}
+      - {id: D, text: "443 for HTTP and 80 for HTTPS", explanation: "Incorrect. these are web ports and are reversed."}
+    answer: [A]
+    explanation: "PowerShell remoting needs network connectivity, an enabled listener (Enable-PSRemoting) and firewall rules."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0015
+    difficulty: medium
+    type: single
+    question: "Which command opens a persistent PowerShell Direct session that can be reused for several commands and file copies?"
+    choices:
+      - {id: A, text: "Enter-PSSession -VMName VM-APP01 -Persist", explanation: "Incorrect. -Persist is not a parameter of Enter-PSSession."}
+      - {id: B, text: "New-PSSession -VMName VM-APP01 -Credential $cred", explanation: "Correct. the session object can be passed to Invoke-Command and Copy-Item."}
+      - {id: C, text: "Connect-VMNetworkAdapter -VMName VM-APP01 -Session", explanation: "Incorrect. this connects a virtual NIC to a switch."}
+      - {id: D, text: "Start-VMSession -Name VM-APP01", explanation: "Incorrect. there is no Start-VMSession cmdlet."}
+    answer: [B]
+    explanation: "Remove the session with Remove-PSSession when finished."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0016
+    difficulty: medium
+    type: single
+    question: "When does an administrator prefer Copy-VMFile over Copy-Item -ToSession to put a file into a Windows guest?"
+    choices:
+      - {id: A, text: "When the file must be copied from the guest back to the host", explanation: "Incorrect. Copy-VMFile only copies host to guest."}
+      - {id: B, text: "When the guest runs Windows Server 2012 R2 and the Guest Service Interface is disabled", explanation: "Incorrect. Copy-VMFile needs Guest Service Interface enabled."}
+      - {id: C, text: "When the guest has no credentials available", explanation: "Incorrect. both methods need a running guest; Copy-VMFile skips a guest logon but still needs integration services."}
+      - {id: D, text: "When no guest logon is wanted and Guest Service Interface is enabled", explanation: "Correct. Copy-VMFile uses the Guest Service Interface and does not open a PowerShell session in the guest."}
+    answer: [D]
+    explanation: "Copy-VMFile -FileSource Host needs the Guest Service Interface integration service; PowerShell Direct needs guest credentials."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services"]
+    source: original
+
+  - id: az-802-3.1.b-q0017
+    difficulty: hard
+    type: single
+    question: "SSH Direct fails to a Linux guest, but ssh over the network to the same guest succeeds with the same key. What should be checked first?"
+    choices:
+      - {id: A, text: "The guest's sshd authorized_keys file", explanation: "Incorrect. authentication works over the network, so keys are fine."}
+      - {id: B, text: "Hyper-V socket support and the guest SSH server configuration", explanation: "Correct. the network test isolates the problem to the Hyper-V socket transport."}
+      - {id: C, text: "The host's WinRM listener", explanation: "Incorrect. SSH Direct does not use WinRM."}
+      - {id: D, text: "The VM's Enhanced Session Transport Type", explanation: "Incorrect. that setting affects xrdp, not SSH Direct."}
+    answer: [B]
+    explanation: "Comparing network SSH with hvc ssh separates authentication problems from transport problems."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which two methods let an administrator run commands in a Windows guest that has no network connectivity? (Choose two.)"
+    choices:
+      - {id: A, text: "Invoke-Command -ComputerName with Kerberos", explanation: "Incorrect. this needs the network."}
+      - {id: B, text: "Invoke-Command -VMName from the host", explanation: "Correct. PowerShell Direct uses the VMBus."}
+      - {id: C, text: "Enter-PSSession -HostName over SSH", explanation: "Incorrect. SSH remoting is a network connection."}
+      - {id: D, text: "An enhanced or basic VMConnect session", explanation: "Correct. VMConnect gives console access over the VMBus."}
+      - {id: E, text: "Windows Admin Center PowerShell tool to the guest's FQDN", explanation: "Incorrect. WAC connects to the guest over the network."}
+    answer: [B, D]
+    explanation: "VMBus-based paths: VMConnect, PowerShell Direct, and hvc ssh for Linux."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0019
+    difficulty: hard
+    type: single
+    question: "In a failover cluster, Invoke-Command -VMName SQL01 fails on node HV01 with a message that the VM is not found. Get-ClusterGroup shows SQL01 owned by HV02. What should the administrator do?"
+    choices:
+      - {id: A, text: "Use -VMId instead of -VMName on HV01", explanation: "Incorrect. the VM still is not on HV01."}
+      - {id: B, text: "Run the command on HV02, the current owner node", explanation: "Correct. PowerShell Direct only reaches VMs running on the local host."}
+      - {id: C, text: "Enable CredSSP on HV01", explanation: "Incorrect. CredSSP does not let PowerShell Direct cross hosts."}
+      - {id: D, text: "Add the HV01 computer account to Hyper-V Administrators on HV02", explanation: "Incorrect. the VMBus is still local to HV02."}
+    answer: [B]
+    explanation: "In a cluster, locate the owner node first, then run PowerShell Direct there (directly or via a remote session)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview"]
+    source: original
+
+  - id: az-802-3.1.b-q0020
+    difficulty: hard
+    type: single
+    question: "PowerShell Direct authentication fails for CORP\\adm-hyperv because the guest lost its domain trust. Which credential format is a good next test?"
+    choices:
+      - {id: A, text: "adm-hyperv@corp.example.com", explanation: "Incorrect. this is still the domain account, which the guest cannot verify."}
+      - {id: B, text: "HV01\\Administrator", explanation: "Incorrect. that is a host account, unknown to the guest."}
+      - {id: C, text: "VM-APP01\\Administrator (a local guest account)", explanation: "Correct. a local account is verified by the guest itself."}
+      - {id: D, text: "NT AUTHORITY\\SYSTEM", explanation: "Incorrect. SYSTEM cannot be supplied as a credential."}
+    answer: [C]
+    explanation: "A local guest account isolates domain trust problems from PowerShell Direct problems."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0021
+    difficulty: easy
+    type: single
+    question: "Which statement best describes SSH Direct for Linux guests?"
+    choices:
+      - {id: A, text: "It needs a guest IP address reachable from the host", explanation: "Incorrect. SSH Direct does not use TCP/IP."}
+      - {id: B, text: "It replaces SSH authentication with Hyper-V Administrators membership", explanation: "Incorrect. normal SSH password or key authentication still applies."}
+      - {id: C, text: "It only works with Generation 1 VMs", explanation: "Incorrect. the VM generation is not the requirement."}
+      - {id: D, text: "It runs SSH over Hyper-V sockets from the host", explanation: "Correct. the hvc ssh command uses Hyper-V sockets instead of the network."}
+    answer: [D]
+    explanation: "SSH Direct is the Linux counterpart of PowerShell Direct."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.b-q0022
+    difficulty: medium
+    type: config-task
+    question: "From management workstation ADM01, connect to host HV01.corp.example.com, then without using the guest network: give guest VM-APP01 the static address 10.0.150.11/24 with gateway 10.0.150.1 and DNS 10.0.100.10, copy C:\\Tools\\agent.msi from HV01 into C:\\Temp in the guest, and close the session. Never put a password in the script."
+    model_answer: |-
+      Enter-PSSession -ComputerName HV01.corp.example.com
+      $cred = Get-Credential -UserName 'CORP\adm-hyperv' -Message 'Guest credentials'
+      $s = New-PSSession -VMName VM-APP01 -Credential $cred
+      Invoke-Command -Session $s -ScriptBlock {
+          New-NetIPAddress -InterfaceAlias 'Ethernet' -IPAddress 10.0.150.11 -PrefixLength 24 -DefaultGateway 10.0.150.1
+          Set-DnsClientServerAddress -InterfaceAlias 'Ethernet' -ServerAddresses 10.0.100.10
+      }
+      Copy-Item -Path C:\Tools\agent.msi -Destination C:\Temp\ -ToSession $s
+      Remove-PSSession $s
+      Exit-PSSession
+    explanation: "Use WinRM to reach the host, then PowerShell Direct (-VMName) from the host to the guest; credentials come from Get-Credential."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original

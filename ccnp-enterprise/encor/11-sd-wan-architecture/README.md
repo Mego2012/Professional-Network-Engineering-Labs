@@ -346,6 +346,8 @@ Examples: extra controller infrastructure and licensing; reduced MTU from IPsec/
 | Lab | Description |
 |---|---|
 | [encor-lab-11-01-sdwan-underlay-and-policy-design](labs/encor-lab-11-01-sdwan-underlay-and-policy-design/README.md) | Dual-transport underlay, per-transport tunnels with BFD, app-aware-style path steering with IP SLA, DIA with NAT, and a written SD-WAN policy design. Controller steps documented for dCloud/DevNet sandbox. |
+| [encor-lab-11-02-sdwan-control-data-plane-model](labs/encor-lab-11-02-sdwan-control-data-plane-model/README.md) | Classify control/data plane elements, repair overlay identifiers, predict control connections, OMP peers and the BFD/IPsec mesh (restrict, site ID, hub-and-spoke) with a Python model, interpret `show sdwan` output, quantify scale benefits and limits. |
+| [encor-lab-11-03-sdwan-data-plane-limits-and-troubleshooting](labs/encor-lab-11-03-sdwan-data-plane-limits-and-troubleshooting/README.md) | Per-colour IPsec + BFD replica: measure overhead/MTU and failover with and without BFD; five fabric tickets (DCONFAIL, SERNTPRES, CTORGNMMIS, unresolved TLOC, symmetric NAT); migration decision record. |
 
 ## References
 

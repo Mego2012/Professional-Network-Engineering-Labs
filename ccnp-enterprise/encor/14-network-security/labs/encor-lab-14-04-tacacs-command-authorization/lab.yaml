@@ -1,0 +1,36 @@
+id: encor-lab-14-04-tacacs-command-authorization
+title: Centralized Device Administration — TACACS+ Command Authorization and Accounting vs RADIUS
+track: ccnp-encor
+module: 14-network-security
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — lines and local user authentication"
+  - "ENCOR 350-401 v1.2: Security — authentication and authorization using AAA"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Two Cisco Catalyst 8000V 17.x routers (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Ubuntu Server 22.04 with the tacacs+ package (tac_plus F4.0.4) and freeradius 3 (free); on releases without the tacacs+ package build tac_plus-ng from source and translate the groups"
+  - "Ubuntu/Linux ADMIN-PC with OpenSSH client and Wireshark or tcpdump (free)"
+summary: >-
+  R1 is administered through TACACS+ with per-command authorization (levels 1 and 15 plus configuration commands),
+  TACACS+ enable authentication and command accounting; R2 uses RADIUS for comparison. The learner builds a NOC role
+  that runs at privilege 15 but may only use a short allow-list of commands, reads the accounting log, captures both
+  protocols to compare what is encrypted, and proves the local break-glass fallback and the if-authenticated behaviour
+  when the server fails mid-session.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.x", config: configs/final/R1.cfg, role: "TACACS+ client"}
+  - {name: R2, type: router, image: "Cat8000v 17.x", config: configs/final/R2.cfg, role: "RADIUS client (comparison)"}
+  - {name: ADMIN-PC, type: workstation, image: "Ubuntu Linux 22.04 (OpenSSH, Wireshark)", role: "10.0.99.50 administrator"}
+  - {name: SRV-AAA, type: server, image: "Ubuntu Linux 22.04 + tac_plus + FreeRADIUS 3", role: "10.0.100.20 TACACS+/RADIUS/syslog"}
+links:
+  - {a: "R1:Gi1", b: "ADMIN-PC:eth0", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi2", b: "SRV-AAA:eth0", subnet: "10.0.100.0/24"}
+  - {a: "R1:Gi3", b: "R2:Gi1", subnet: "10.255.0.0/30"}
+objectives:
+  - "encor-350-401-v1.2:5.1.a"
+  - "encor-350-401-v1.2:5.1.b"
+  - "enarsi-300-410-v1.1:3.1"

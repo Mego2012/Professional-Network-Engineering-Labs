@@ -1,0 +1,32 @@
+id: encor-lab-17-03-catalyst-center-sdwan-api-client
+title: Resilient Catalyst Center and SD-WAN Manager API Client - Retries, Token Renewal, Tasks and Reconciliation
+track: ccnp-encor
+module: 17-rest-apis
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 6.4 Describe APIs for Cisco Catalyst Center and SD-WAN Manager"
+  - "ENCOR 350-401 v1.2: 6.5 Interpret REST API response codes and results in payload using Cisco Catalyst Center and RESTCONF"
+  - "ENCOR 350-401 v1.2: 6.2 Construct valid JSON-encoded files"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Python 3.10+ with requests, jsonschema and pytest (free); the included fault-injecting mock controller runs offline on 127.0.0.1"
+  - "Optional: Cisco DevNet Catalyst Center and Catalyst SD-WAN sandboxes (free Cisco account, Internet access); read-only steps only on shared always-on sandboxes"
+summary: >-
+  Learners finish and harden a two-controller API client: per-status-code behaviour (retry 429/503 honouring
+  Retry-After with a bound, renew an expired Catalyst Center token once on 401, never retry other 4xx, detect the
+  SD-WAN Manager 200-with-HTML failed login, carry the X-XSRF-TOKEN), 1-based pagination and command-runner task
+  polling with a deadline. A reconciliation tool joins WAN edges from both controllers, validates its JSON report
+  and a constructed site-list payload against JSON Schemas, and four injected faults are diagnosed from logs.
+nodes:
+  - {name: AUTOMATION, type: vm, image: "Ubuntu 22.04/24.04, Python 3.10+", role: "Runs ccsd_mock.py on 127.0.0.1:8443, ccsd_client.py and reconcile.py"}
+  - {name: SANDBOX, type: cloud, image: "Cisco DevNet Catalyst Center / SD-WAN sandboxes (optional, Internet)", role: "Real controller APIs"}
+links:
+  - {a: "AUTOMATION:eth0", b: "SANDBOX:internet", note: "optional Internet access for the DevNet sandboxes"}
+objectives:
+  - "encor-350-401-v1.2:6.4"
+  - "encor-350-401-v1.2:6.5"
+  - "encor-350-401-v1.2:6.2"

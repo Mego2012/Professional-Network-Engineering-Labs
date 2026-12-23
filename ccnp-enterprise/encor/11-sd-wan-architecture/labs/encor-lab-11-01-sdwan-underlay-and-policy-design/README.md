@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `encor-lab-11-01-sdwan-underlay-and-policy-design` |
 | Track / Module | CCNP ENCOR — [11 SD-WAN Architecture](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level`) |
 | Difficulty | Advanced |
 | Estimated time | 150 minutes |
 | Platforms | CML, EVE-NG, GNS3 (Cat8000v + IOSv) |
+| Requirements | See lab.yaml `requirements`: Cisco Catalyst 8000V 17.9+ in autonomous mode for the WAN edges (CML reference platform or a legally obtained image); Cisco IOSv 15.9 for the simulated MPLS and Internet providers (CML reference platform) |
 | Exam mapping | ENCOR 350-401 v1.2 — Architecture: SD-WAN control/data plane, benefits and limitations |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -352,3 +354,9 @@ stays under 150 ms, and NAT-based DIA for non-corporate destinations. Configs:
 - Be explicit about which steps require licensed controllers; use the DevNet SD-WAN sandbox for them.
 
 > **ملاحظة:** هذا المختبر لا يشغّل OMP ولا SD-WAN IPsec الحقيقيين؛ هو يحاكي الفكرة (نفق لكل وسيط نقل + قياس جودة المسار) لتفهم ما يؤتمته الـ Controller لاحقاً.
+
+## 14. Cleanup and Reset
+
+1. Delete the GNS3/CML project, or remove the tunnels, BFD, IP SLA, route-maps and NAT configuration from HQ-EDGE1 and BR1-EDGE1 (`no interface Tunnel100`, `no interface Tunnel200`, `no ip sla 20`, `no route-map AAR-STEER`, `no ip nat inside source list NAT-DIA interface GigabitEthernet2 overload`).
+2. If you used the DevNet SD-WAN sandbox, release the reservation so the next user gets a clean fabric; do not leave templates or policies attached that you created.
+3. Reload the providers from `configs/final` if you changed them during troubleshooting.

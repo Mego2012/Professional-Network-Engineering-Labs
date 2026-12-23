@@ -1,0 +1,37 @@
+id: encor-lab-03-02-ospfv2-v3-multi-area-basics
+title: Dual-Stack Multi-Area OSPFv2 and OSPFv3 Basics
+track: ccnp-encor
+module: 03-ospf-advanced
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 75
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.2.b Configure simple OSPFv2/v3 environments, including multiple normal areas (neighbor adjacency, point-to-point and broadcast network types, passive interface)"
+  - "ENCOR 350-401 v1.2: 3.2.a Compare routing concepts of EIGRP and OSPF (link state, path selection)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Four routers in three normal areas run OSPFv2 and OSPFv3 side by side with interface-level configuration:
+  router IDs, a DR/BDR election on the broadcast backbone, point-to-point links, passive LAN loopbacks,
+  and reading intra-area, inter-area and LSA type 1/2/3 information for both address families.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Area 1 internal router"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "ABR area 0/1, DR on the backbone segment"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "ABR area 0/2, BDR"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "Area 2 internal router"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "area 1, point-to-point"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/1", subnet: "10.255.0.0/24", note: "area 0, broadcast (DR/BDR)"}
+  - {a: "R3:Gi0/0", b: "R4:Gi0/0", subnet: "10.255.34.0/30", note: "area 2, point-to-point"}
+objectives:
+  - "encor-350-401-v1.2:3.2.b"
+  - "encor-350-401-v1.2:3.2.a"
+  - "ccna-200-301-v1.1:3.4.a"
+  - "ccna-200-301-v1.1:3.4.b"
+  - "ccna-200-301-v1.1:3.4.c"
+  - "ccna-200-301-v1.1:3.4.d"
+  - "enarsi-300-410-v1.1:1.10.a"

@@ -1,0 +1,330 @@
+certification: az-802
+topic: "1.1.e"
+questions:
+  - id: az-802-1.1.e-q0001
+    difficulty: easy
+    type: multiple
+    question: "Which two FSMO roles exist once per forest? (Choose two.)"
+    choices:
+      - {id: A, text: "Domain naming master", explanation: "Correct. Controls adding and removing domains and application partitions."}
+      - {id: B, text: "PDC emulator", explanation: "Incorrect. There is one PDC emulator in each domain."}
+      - {id: C, text: "RID master", explanation: "Incorrect. There is one RID master in each domain."}
+      - {id: D, text: "Infrastructure master", explanation: "Incorrect. There is one infrastructure master in each domain."}
+      - {id: E, text: "Schema master", explanation: "Correct. Controls updates to the schema partition."}
+    answer: [A, E]
+    explanation: "Forest-wide: schema master and domain naming master. Per domain: RID master, PDC emulator and infrastructure master."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles"]
+    source: original
+
+  - id: az-802-1.1.e-q0002
+    difficulty: easy
+    type: single
+    question: "Which FSMO role allocates pools of relative identifiers to DCs so that they can create security principals?"
+    choices:
+      - {id: A, text: "Domain naming master", explanation: "Incorrect. It controls domain additions and removals in the forest."}
+      - {id: B, text: "Infrastructure master", explanation: "Incorrect. It updates references to objects in other domains."}
+      - {id: C, text: "PDC emulator", explanation: "Incorrect. The PDC emulator handles time, password changes and lockouts."}
+      - {id: D, text: "RID master", explanation: "Correct. It hands out RID pools, normally 500 RIDs at a time."}
+    answer: [D]
+    explanation: "If the RID master is offline, DCs continue to create objects until their current RID pool is exhausted."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles"]
+    source: original
+
+  - id: az-802-1.1.e-q0003
+    difficulty: easy
+    type: single
+    question: "Which DC is the authoritative time source for the whole forest by default?"
+    choices:
+      - {id: A, text: "The DC that was promoted first in each child domain", explanation: "Incorrect. Promotion order does not determine the time source."}
+      - {id: B, text: "The Global Catalog server with the lowest IP address", explanation: "Incorrect. GC status and addresses do not affect time hierarchy."}
+      - {id: C, text: "The PDC emulator of the forest root domain", explanation: "Correct. Other DCs and members follow the domain hierarchy up to it."}
+      - {id: D, text: "The schema master of the forest, wherever it is placed", explanation: "Incorrect. The schema master has no time role."}
+    answer: [C]
+    explanation: "Configure only the forest root PDC emulator with an external NTP source: w32tm /config /manualpeerlist:<peers> /syncfromflags:manual /reliable:yes /update."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles", "https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-top"]
+    source: original
+
+  - id: az-802-1.1.e-q0004
+    difficulty: easy
+    type: single
+    question: "Which command shows all five FSMO role holders in one output?"
+    choices:
+      - {id: A, text: "repadmin /showrepl * /fsmo", explanation: "Incorrect. showrepl has no /fsmo option and reports replication."}
+      - {id: B, text: "netdom query fsmo", explanation: "Correct. It lists the schema, naming, PDC, RID and infrastructure owners."}
+      - {id: C, text: "nltest /dsgetdc:corp.example.com /pdc", explanation: "Incorrect. This finds only the PDC emulator of the domain."}
+      - {id: D, text: "dcdiag /test:fsmo /all", explanation: "Incorrect. No such test name; dcdiag uses knowsofroleholders and fsmocheck."}
+    answer: [B]
+    explanation: "In PowerShell, Get-ADForest shows SchemaMaster and DomainNamingMaster; Get-ADDomain shows PDCEmulator, RIDMaster and InfrastructureMaster."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles"]
+    source: original
+
+  - id: az-802-1.1.e-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the command do?
+      ```
+      PS C:\> Move-ADDirectoryServerOperationMasterRole -Identity DC02 `
+                -OperationMasterRole PDCEmulator, RIDMaster
+      ```
+    choices:
+      - {id: A, text: "It transfers the PDC emulator and RID master roles to DC02", explanation: "Correct. Without -Force this is a graceful transfer from the current owner."}
+      - {id: B, text: "It transfers the roles away from DC02 to the next available DC", explanation: "Incorrect. -Identity names the target DC."}
+      - {id: C, text: "It moves DC02 into the site of the current PDC emulator", explanation: "Incorrect. Site moves use Move-ADDirectoryServer."}
+      - {id: D, text: "It seizes both roles to DC02 even if the current owner is online", explanation: "Incorrect. Seizing requires -Force and is for failed owners."}
+    answer: [A]
+    explanation: "Role numbers can also be used: PDCEmulator 0, RIDMaster 1, InfrastructureMaster 2, SchemaMaster 3, DomainNamingMaster 4."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-addirectoryserveroperationmasterrole"]
+    source: original
+
+  - id: az-802-1.1.e-q0006
+    difficulty: medium
+    type: single
+    question: "When is seizing an FSMO role, instead of transferring it, appropriate?"
+    choices:
+      - {id: A, text: "Whenever a transfer would take longer than 15 minutes because of replication", explanation: "Incorrect. Waiting for replication is safer than seizing."}
+      - {id: B, text: "When moving a role between two healthy DCs in different sites", explanation: "Incorrect. Healthy owners should always transfer gracefully."}
+      - {id: C, text: "After any reboot of the role owner during business hours", explanation: "Incorrect. A short outage does not justify a seizure."}
+      - {id: D, text: "When the current owner has failed and will not return", explanation: "Correct. Seizing is for permanent failures only."}
+    answer: [D]
+    explanation: "After seizing, the old owner must not come back online with the role; rebuild or clean it up first."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/transfer-or-seize-operation-master-roles-in-ad-ds"]
+    source: original
+
+  - id: az-802-1.1.e-q0007
+    difficulty: medium
+    type: single
+    question: "DC01, which held the RID master role, failed permanently. Which command seizes the role to DC02?"
+    choices:
+      - {id: A, text: "ntdsutil roles \"transfer RID master\" quit on DC01", explanation: "Incorrect. DC01 is dead and a transfer needs the current owner."}
+      - {id: B, text: "Move-ADDirectoryServerOperationMasterRole -Identity DC01 -OperationMasterRole RIDMaster -Force", explanation: "Incorrect. The identity must be the new owner, DC02."}
+      - {id: C, text: "Move-ADDirectoryServerOperationMasterRole -Identity DC02 -OperationMasterRole RIDMaster -Force", explanation: "Correct. -Force seizes the role when a transfer is impossible."}
+      - {id: D, text: "Set-ADDomain -Identity corp.example.com -RIDMaster DC02 -Confirm:$false", explanation: "Incorrect. Set-ADDomain cannot change role ownership."}
+    answer: [C]
+    explanation: "With -Force the cmdlet tries a transfer first and seizes only if the transfer fails. ntdsutil's 'seize RID master' is the alternative."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-addirectoryserveroperationmasterrole", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/transfer-or-seize-operation-master-roles-in-ad-ds"]
+    source: original
+
+  - id: az-802-1.1.e-q0008
+    difficulty: medium
+    type: single
+    question: "Which FSMO role should normally NOT be placed on a Global Catalog server in a multi-domain forest?"
+    choices:
+      - {id: A, text: "Schema master", explanation: "Incorrect. The schema master is unaffected by GC status."}
+      - {id: B, text: "Infrastructure master", explanation: "Correct. A GC already has partial replicas of all objects, so it never sees outdated cross-domain references."}
+      - {id: C, text: "PDC emulator", explanation: "Incorrect. The PDC emulator works fine on a GC."}
+      - {id: D, text: "RID master", explanation: "Incorrect. The RID master is unaffected by GC status."}
+    answer: [B]
+    explanation: "The rule does not apply if every DC is a GC, if the forest has one domain, or if the AD Recycle Bin is enabled."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles"]
+    source: original
+
+  - id: az-802-1.1.e-q0009
+    difficulty: medium
+    type: single
+    question: "Users report that new accounts cannot be created on DC03, and dcdiag shows a RID pool problem. Which test displays the current and next RID pools on DC03?"
+    choices:
+      - {id: A, text: "dcdiag /s:DC03 /test:ridmanager /v", explanation: "Correct. The verbose ridmanager test shows the available RID pool and the RID master."}
+      - {id: B, text: "repadmin /showrepl DC03 /verbose /all", explanation: "Incorrect. This shows replication partners only."}
+      - {id: C, text: "dcdiag /s:DC03 /test:knowsofroleholders", explanation: "Incorrect. It checks that DC03 knows the role holders but not its RID pool."}
+      - {id: D, text: "netdom query fsmo /server:DC03 /rid", explanation: "Incorrect. netdom lists role owners and has no RID pool detail."}
+    answer: [A]
+    explanation: "If DC03 cannot reach the RID master, it cannot obtain a new pool when the current one is exhausted."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag"]
+    source: original
+
+  - id: az-802-1.1.e-q0010
+    difficulty: medium
+    type: single
+    question: "Which FSMO role does Group Policy Management Console target by default when editing GPOs?"
+    choices:
+      - {id: A, text: "Schema master, because GPOs are stored in the schema partition", explanation: "Incorrect. GPOs are in the domain partition and SYSVOL."}
+      - {id: B, text: "PDC emulator", explanation: "Correct. GPMC connects to the PDC emulator to avoid edit conflicts."}
+      - {id: C, text: "RID master, because new GPOs need RIDs from the RID pool", explanation: "Incorrect. GPOs are not security principals."}
+      - {id: D, text: "Infrastructure master, because GPO links reference other domains", explanation: "Incorrect. This is not how GPMC selects a DC."}
+    answer: [B]
+    explanation: "The PDC emulator also receives urgent password changes and processes account lockouts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles"]
+    source: original
+
+  - id: az-802-1.1.e-q0011
+    difficulty: hard
+    type: single
+    question: "After the PDC emulator role was moved from DC01 to DC02 in the forest root domain, clients drift in time. What was most likely missed?"
+    choices:
+      - {id: A, text: "Rebooting every member server and DC in the domain after the role transfer", explanation: "Incorrect. Members follow the hierarchy automatically."}
+      - {id: B, text: "Transferring the schema master to DC02 at the same time", explanation: "Incorrect. The schema master has no time responsibility."}
+      - {id: C, text: "Pointing DC02 to an external NTP source and DC01 back to domhier", explanation: "Correct. Time configuration does not follow the role."}
+      - {id: D, text: "Raising the forest functional level after the transfer", explanation: "Incorrect. Functional levels do not control time."}
+    answer: [C]
+    explanation: "On DC01: w32tm /config /syncfromflags:domhier /update. On DC02: configure manualpeerlist, /reliable:yes and restart w32time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles"]
+    source: original
+
+  - id: az-802-1.1.e-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exhibit. Which conclusion is correct?
+      ```
+      C:\> netdom query fsmo
+      Schema master               DC01.corp.example.com
+      Domain naming master        DC01.corp.example.com
+      PDC                         DC02.corp.example.com
+      RID pool manager            DC02.corp.example.com
+      Infrastructure master       DC09.corp.example.com
+      The command completed successfully.
+
+      C:\> nslookup DC09.corp.example.com
+      *** dns01 can't find DC09.corp.example.com: Non-existent domain
+      ```
+    choices:
+      - {id: A, text: "The infrastructure master points to a removed DC and must be seized to a live DC", explanation: "Correct. A role owner that no longer exists cannot transfer the role."}
+      - {id: B, text: "The PDC emulator and RID master must never share a DC", explanation: "Incorrect. Placing them together is a common recommendation."}
+      - {id: C, text: "The schema master and domain naming master must be on different DCs", explanation: "Incorrect. Both forest roles are commonly on the same DC."}
+      - {id: D, text: "DC09 is an RODC that was promoted with a staged account and is fine", explanation: "Incorrect. RODCs cannot hold FSMO roles."}
+    answer: [A]
+    explanation: "Seize with Move-ADDirectoryServerOperationMasterRole -Identity DC02 -OperationMasterRole InfrastructureMaster -Force, then clean up DC09's metadata."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-addirectoryserveroperationmasterrole", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/transfer-or-seize-operation-master-roles-in-ad-ds"]
+    source: original
+
+  - id: az-802-1.1.e-q0013
+    difficulty: medium
+    type: single
+    question: "You need to transfer the schema master by using a graphical tool. Which preparatory step is required?"
+    choices:
+      - {id: A, text: "Enable the AD Recycle Bin to allow schema changes", explanation: "Incorrect. The Recycle Bin is unrelated."}
+      - {id: B, text: "Open Active Directory Domains and Trusts on the schema master", explanation: "Incorrect. Domains and Trusts transfers the domain naming master."}
+      - {id: C, text: "Open Active Directory Users and Computers and choose Operations Masters", explanation: "Incorrect. ADUC handles only RID, PDC and infrastructure roles."}
+      - {id: D, text: "Register schmmgmt.dll so that the Active Directory Schema snap-in is available", explanation: "Correct. The snap-in is not registered by default."}
+    answer: [D]
+    explanation: "Run regsvr32 schmmgmt.dll, add the Active Directory Schema snap-in to MMC, then use Operations Master. Requires Schema Admins."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/transfer-or-seize-operation-master-roles-in-ad-ds"]
+    source: original
+
+  - id: az-802-1.1.e-q0014
+    difficulty: easy
+    type: single
+    question: "Which FSMO role must be online to add a new child domain to the forest?"
+    choices:
+      - {id: A, text: "Domain naming master", explanation: "Correct. It ensures domain names are unique in the forest."}
+      - {id: B, text: "Schema master of the forest", explanation: "Incorrect. It controls schema changes only."}
+      - {id: C, text: "RID master of the parent domain", explanation: "Incorrect. RIDs are domain-specific."}
+      - {id: D, text: "PDC emulator of the parent domain", explanation: "Incorrect. The PDC is not used to add domains."}
+    answer: [A]
+    explanation: "The domain naming master also controls adding and removing application directory partitions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles"]
+    source: original
+
+  - id: az-802-1.1.e-q0015
+    difficulty: medium
+    type: single
+    question: "Running adprep /forestprep fails with an error about the schema master. What is required?"
+    choices:
+      - {id: A, text: "Disable inbound replication on the schema master for the duration of the update", explanation: "Incorrect. The schema master must replicate normally."}
+      - {id: B, text: "Run it on any RODC in the forest root domain to reduce the load", explanation: "Incorrect. RODCs cannot write to the schema."}
+      - {id: C, text: "Seize the schema master to the local DC before every run", explanation: "Incorrect. Seizing is only for failed owners."}
+      - {id: D, text: "Run it as Schema Admins and Enterprise Admins with the owner reachable", explanation: "Correct. forestprep writes to the schema."}
+    answer: [D]
+    explanation: "Check the owner with Get-ADForest | Select-Object SchemaMaster and verify connectivity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles"]
+    source: original
+
+  - id: az-802-1.1.e-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two tools verify that all DCs agree on the FSMO role holders? (Choose two.)"
+    choices:
+      - {id: A, text: "nltest /sc_query:corp.example.com", explanation: "Incorrect. This queries the secure channel."}
+      - {id: B, text: "dcdiag /test:fsmocheck", explanation: "Correct. Checks that role holders can be located and are responsive."}
+      - {id: C, text: "repadmin /bridgeheads", explanation: "Incorrect. This lists bridgehead servers."}
+      - {id: D, text: "gpresult /scope computer /v", explanation: "Incorrect. This is a Group Policy report."}
+      - {id: E, text: "dcdiag /test:knowsofroleholders", explanation: "Correct. Checks that each DC can reach the role holders it knows."}
+    answer: [B, E]
+    explanation: "Run netdom query fsmo on several DCs; differing answers indicate replication problems."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag"]
+    source: original
+
+  - id: az-802-1.1.e-q0017
+    difficulty: hard
+    type: single
+    question: "You seized the RID master to DC02 after DC01 failed. Later the hardware of DC01 is repaired. What should you do with DC01?"
+    choices:
+      - {id: A, text: "Boot it in DSRM and run repadmin /syncall to rejoin", explanation: "Incorrect. DSRM cannot fix the duplicate-owner condition."}
+      - {id: B, text: "Keep it offline, rebuild it, and promote it again if needed", explanation: "Correct. A DC that held a seized role must not return with stale role data."}
+      - {id: C, text: "Boot it and seize the RID master back to DC01", explanation: "Incorrect. This is not needed and risks duplicate RID pools."}
+      - {id: D, text: "Boot it normally; it will hand the role back to DC02 automatically", explanation: "Incorrect. It may still believe it owns the role and cause duplicates."}
+    answer: [B]
+    explanation: "Clean up its metadata if not done, reinstall the OS and promote it as a new DC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/transfer-or-seize-operation-master-roles-in-ad-ds"]
+    source: original
+
+  - id: az-802-1.1.e-q0018
+    difficulty: medium
+    type: single
+    question: "Which role processes account lockouts and receives password changes urgently from other DCs in its domain?"
+    choices:
+      - {id: A, text: "Infrastructure master of the domain", explanation: "Incorrect. It handles cross-domain references."}
+      - {id: B, text: "RID master of the domain", explanation: "Incorrect. It allocates RID pools."}
+      - {id: C, text: "PDC emulator", explanation: "Correct. Failed logons with a bad password are rechecked against the PDC emulator."}
+      - {id: D, text: "Domain naming master of the forest", explanation: "Incorrect. It controls domains in the forest."}
+    answer: [C]
+    explanation: "Security event 4740 on the PDC emulator shows the caller computer for a lockout."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/fsmo-roles"]
+    source: original
+
+  - id: az-802-1.1.e-q0019
+    difficulty: easy
+    type: single
+    question: "Which tool transfers the domain naming master role through the GUI?"
+    choices:
+      - {id: A, text: "Active Directory Domains and Trusts", explanation: "Correct. Right-click the root and choose Operations Master."}
+      - {id: B, text: "Active Directory Users and Computers > Operations Masters", explanation: "Incorrect. ADUC handles only the three domain roles."}
+      - {id: C, text: "Active Directory Sites and Services > NTDS Settings", explanation: "Incorrect. Sites and Services does not transfer roles."}
+      - {id: D, text: "Group Policy Management > Domain Controllers", explanation: "Incorrect. GPMC does not manage FSMO roles."}
+    answer: [A]
+    explanation: "GUI mapping: ADUC (RID, PDC, infrastructure), Domains and Trusts (domain naming), Schema snap-in (schema)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/transfer-or-seize-operation-master-roles-in-ad-ds"]
+    source: original
+
+  - id: az-802-1.1.e-q0020
+    difficulty: medium
+    type: single
+    question: "Before demoting DC01, which holds the PDC emulator and RID master roles, what should you do?"
+    choices:
+      - {id: A, text: "Nothing; demotion always discards the roles", explanation: "Incorrect. Demotion moves roles, but a planned transfer is cleaner and controlled."}
+      - {id: B, text: "Raise the domain functional level to the newest level", explanation: "Incorrect. Functional levels are unrelated."}
+      - {id: C, text: "Seize the roles to DC02 with -Force before shutting DC01 down", explanation: "Incorrect. Seizing a healthy owner is unnecessary and risky."}
+      - {id: D, text: "Transfer its roles to another DC", explanation: "Correct. A graceful transfer avoids seizure later."}
+    answer: [D]
+    explanation: "Demotion tries to move roles to another DC, but explicitly transferring them lets you choose the target."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-addirectoryserveroperationmasterrole"]
+    source: original
+
+  - id: az-802-1.1.e-q0021
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that transfers the schema master and domain naming master to DC02 and then displays the forest-wide and domain-wide role holders."
+    model_answer: |-
+      Move-ADDirectoryServerOperationMasterRole -Identity DC02 `
+          -OperationMasterRole SchemaMaster, DomainNamingMaster -Confirm:$false
+      Get-ADForest | Select-Object SchemaMaster, DomainNamingMaster
+      Get-ADDomain | Select-Object PDCEmulator, RIDMaster, InfrastructureMaster
+      # or: netdom query fsmo
+    explanation: "Transfer without -Force is graceful; forest-wide roles are read from Get-ADForest and domain roles from Get-ADDomain."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-addirectoryserveroperationmasterrole"]
+    source: original
+
+  - id: az-802-1.1.e-q0022
+    difficulty: hard
+    type: single
+    question: "DC05 was offline for two days and still holds the infrastructure master role. An administrator wants to seize it immediately. Why is this a poor choice?"
+    choices:
+      - {id: A, text: "Seizing requires a forest functional level of 2025", explanation: "Incorrect. There is no such requirement."}
+      - {id: B, text: "Infrastructure master can only be transferred to an RODC", explanation: "Incorrect. RODCs cannot hold roles."}
+      - {id: C, text: "A short outage of a recoverable DC does not justify seizing; wait or transfer", explanation: "Correct. Seizing creates a risk of two owners when DC05 returns."}
+      - {id: D, text: "The infrastructure master cannot be seized under any condition", explanation: "Incorrect. It can be seized when needed."}
+    answer: [C]
+    explanation: "The temporary loss of most roles has little immediate effect; repair the DC or transfer gracefully when it returns."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/transfer-or-seize-operation-master-roles-in-ad-ds"]
+    source: original

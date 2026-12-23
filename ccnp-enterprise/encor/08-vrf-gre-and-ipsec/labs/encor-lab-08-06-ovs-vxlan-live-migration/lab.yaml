@@ -1,0 +1,48 @@
+id: encor-lab-08-06-ovs-vxlan-live-migration
+title: Two-Host Virtualization Fabric - OVS VXLAN Tenant Overlay, VM Live Migration and Multi-Fault Troubleshooting
+track: ccnp-encor
+module: 08-vrf-gre-and-ipsec
+difficulty: expert
+level: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 2.1.a Describe device virtualization technologies - Hypervisor type 1 and 2"
+  - "ENCOR 350-401 v1.2: 2.1.b Describe device virtualization technologies - Virtual machine"
+  - "ENCOR 350-401 v1.2: 2.1.c Describe device virtualization technologies - Virtual switching"
+  - "ENCOR 350-401 v1.2: 2.3.b Describe network virtualization concepts - VXLAN"
+scope: exam
+platforms: [gns3, eve-ng, physical]
+validation_status: static-review
+requirements:
+  - "Two Ubuntu 24.04 LTS KVM hosts with VT-x/AMD-V, 8 GB RAM each (bare metal, or QEMU nodes in GNS3/EVE-NG with nested virtualization enabled - free)"
+  - "KVM/libvirt and Open vSwitch from the Ubuntu archive (free); Ubuntu 24.04 cloud image (free) for the three guest VMs"
+  - "Cisco Catalyst 8000V 17.9+ (CML/own licensed image) or IOSv 15.9(3)M for the underlay router R1; any Linux router with ip_forward works as a free substitute"
+  - "Wireshark (free) on the workstation to open the VXLAN capture"
+summary: >-
+  Two KVM hosts in different underlay subnets, joined by router R1 with a 1600-byte MTU, each run an Open vSwitch
+  integration bridge. OVS VXLAN ports map VLAN 10 to VNI 5010 (tenant A) and VLAN 20 to VNI 5020 (tenant B) so
+  tenant VMs on different hosts share a Layer 2 segment, isolated from each other even with identical subnets.
+  VM1 is live-migrated between hosts under a continuous ping. The learner writes a hypervisor selection memo, then
+  fixes four injected faults (VNI mismatch, underlay MTU, CPU model blocking migration, wrong access tag).
+nodes:
+  - {name: HOST-A, type: server, image: "Ubuntu 24.04 LTS (KVM + Open vSwitch, nested virtualization)", role: "Hypervisor A, VTEP 10.255.1.10"}
+  - {name: HOST-B, type: server, image: "Ubuntu 24.04 LTS (KVM + Open vSwitch, nested virtualization)", role: "Hypervisor B, VTEP 10.255.2.10"}
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Routed underlay between the hosts, MTU 1600"}
+  - {name: BRINT-A, type: switch, image: "Open vSwitch br-int on HOST-A (vswitch)", role: "Integration bridge, VXLAN 5010/5020"}
+  - {name: BRINT-B, type: switch, image: "Open vSwitch br-int on HOST-B (vswitch)", role: "Integration bridge, VXLAN 5010/5020"}
+  - {name: VM1, type: vm, image: "Ubuntu 24.04 cloud image (KVM guest)", role: "Tenant A 10.0.10.11/24, live-migrated A to B"}
+  - {name: VM2, type: vm, image: "Ubuntu 24.04 cloud image (KVM guest)", role: "Tenant A 10.0.10.12/24 on HOST-B"}
+  - {name: VM3, type: vm, image: "Ubuntu 24.04 cloud image (KVM guest)", role: "Tenant B 10.0.10.13/24 on HOST-A (overlapping subnet)"}
+links:
+  - {a: "HOST-A:eth1", b: "R1:Gi2", subnet: "10.255.1.0/24", note: "underlay, MTU 1600"}
+  - {a: "HOST-B:eth1", b: "R1:Gi3", subnet: "10.255.2.0/24", note: "underlay, MTU 1600"}
+  - {a: "HOST-A:br-int", b: "BRINT-A:local", note: "OVS bridge on HOST-A"}
+  - {a: "HOST-B:br-int", b: "BRINT-B:local", note: "OVS bridge on HOST-B"}
+  - {a: "VM1:enp7s0", b: "BRINT-A:vnet-vm1", subnet: "10.0.10.0/24", note: "portgroup tenant-a (tag 10) - moves to BRINT-B after migration"}
+  - {a: "VM2:enp7s0", b: "BRINT-B:vnet-vm2", subnet: "10.0.10.0/24", note: "portgroup tenant-a (tag 10)"}
+  - {a: "VM3:enp7s0", b: "BRINT-A:vnet-vm3", subnet: "10.0.10.0/24", note: "portgroup tenant-b (tag 20)"}
+objectives:
+  - "encor-350-401-v1.2:2.1.a"
+  - "encor-350-401-v1.2:2.1.b"
+  - "encor-350-401-v1.2:2.1.c"
+  - "encor-350-401-v1.2:2.3.b"

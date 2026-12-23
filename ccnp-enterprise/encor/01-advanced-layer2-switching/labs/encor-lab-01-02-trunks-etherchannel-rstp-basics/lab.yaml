@@ -1,0 +1,46 @@
+id: encor-lab-01-02-trunks-etherchannel-rstp-basics
+title: 802.1Q Trunk Negotiation, Static/PAgP/LACP EtherChannels and Rapid PVST+ Basics
+track: ccnp-encor
+module: 01-advanced-layer2-switching
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.1.a Troubleshoot static and dynamic 802.1q trunking protocols"
+  - "ENCOR 350-401 v1.2: 3.1.b Troubleshoot static and dynamic EtherChannels"
+  - "ENCOR 350-401 v1.2: 3.1.c Configure and verify common Spanning Tree Protocols (RSTP)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-L2"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as hosts"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Two distribution switches and one access switch: the learner watches DTP negotiate (and refuse) trunks,
+  builds a static EtherChannel, converts it to PAgP and LACP, hardens every trunk, and reads Rapid PVST+
+  roles with per-VLAN root placement.
+nodes:
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW1.cfg, role: "RSTP root VLAN 10/99, gateway 10.0.x.1"}
+  - {name: DSW2, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW2.cfg, role: "RSTP root VLAN 20"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW1.cfg}
+  - {name: PC1, type: workstation, image: "VPCS", role: "VLAN 10 USERS 10.0.10.11/24"}
+  - {name: PC2, type: workstation, image: "VPCS", role: "VLAN 20 VOICE 10.0.20.12/24"}
+links:
+  - {a: "DSW1:Gi0/0", b: "DSW2:Gi0/0", note: "Po1 LACP member (DSW1 active, DSW2 passive)"}
+  - {a: "DSW1:Gi0/1", b: "DSW2:Gi0/1", note: "Po1 LACP member"}
+  - {a: "DSW1:Gi0/2", b: "ASW1:Gi0/0", note: "Po2 PAgP member (DSW1 desirable, ASW1 auto)"}
+  - {a: "DSW1:Gi0/3", b: "ASW1:Gi0/1", note: "Po2 PAgP member"}
+  - {a: "DSW2:Gi0/2", b: "ASW1:Gi0/2", note: "single trunk, DTP exercise then static"}
+  - {a: "ASW1:Gi1/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW1:Gi1/1", b: "PC2:eth0", subnet: "10.0.20.0/24"}
+objectives:
+  - "encor-350-401-v1.2:3.1.a"
+  - "encor-350-401-v1.2:3.1.b"
+  - "encor-350-401-v1.2:3.1.c"
+  - "ccna-200-301-v1.1:2.2.a"
+  - "ccna-200-301-v1.1:2.2.c"
+  - "ccna-200-301-v1.1:2.4"
+  - "ccna-200-301-v1.1:2.5.a"
+  - "ccna-200-301-v1.1:2.5.b"
+  - "ccna-200-301-v1.1:2.5.c"

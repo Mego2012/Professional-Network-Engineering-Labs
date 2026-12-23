@@ -1,0 +1,36 @@
+id: encor-lab-14-05-edge-iacl-ipv6-copp-tuning
+title: Internet Edge Protection — Object-Group iACL, IPv6 Traffic Filter and a Tuned Dual-Stack CoPP Policy
+track: ccnp-encor
+module: 14-network-security
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — infrastructure security features: ACLs"
+  - "ENCOR 350-401 v1.2: Security — infrastructure security features: CoPP"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Three Cisco Catalyst 8000V 17.x routers (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Ubuntu 22.04/24.04 node (free) with hping3, nmap, iputils-ping and tcpdump as Internet host / traffic generator"
+summary: >-
+  A dual-stack Internet edge running eBGP (with MD5 and GTSM) and OSPF is protected with an object-group based IPv4
+  infrastructure ACL, an IPv6 traffic filter that keeps neighbor discovery alive, and a six-class dual-stack CoPP
+  policy. The learner baselines punt traffic, floods the router from a simulated Internet host, uses TTL-based
+  classification so spoofed BGP floods land in class-default, and tunes police rates from measured counters.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.x", config: configs/final/R1.cfg, role: "Internet edge AS 65001"}
+  - {name: ISP, type: isp, image: "Cat8000v 17.x", config: configs/final/ISP.cfg, role: "Provider AS 64500"}
+  - {name: R2, type: router, image: "Cat8000v 17.x", config: configs/final/R2.cfg, role: "Internal router, NTP, public LAN"}
+  - {name: INET, type: server, image: "Ubuntu Linux 22.04 (hping3, nmap)", role: "198.51.100.10 Internet host / attacker"}
+links:
+  - {a: "R1:Gi1", b: "ISP:Gi1", subnet: "203.0.113.0/30, 2001:db8:ffff:1::/64"}
+  - {a: "R1:Gi2", b: "R2:Gi1", subnet: "10.255.0.0/30, 2001:db8:ffff:3::/64"}
+  - {a: "ISP:Gi2", b: "INET:eth0", subnet: "198.51.100.0/24, 2001:db8:ffff:2::/64"}
+objectives:
+  - "encor-350-401-v1.2:5.2.a"
+  - "encor-350-401-v1.2:5.2.b"
+  - "enarsi-300-410-v1.1:3.2.a"
+  - "enarsi-300-410-v1.1:3.2.b"
+  - "enarsi-300-410-v1.1:3.3"

@@ -1,0 +1,40 @@
+id: encor-lab-02-05-ntp-auth-ptp-and-nat-services
+title: Authenticated NTP, PTP Configuration Interpretation and NAT Pools with Port Forwarding
+track: ccnp-encor
+module: 02-advanced-layer3-routing
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.3.a Interpret network time protocol configurations such as NTP and PTP"
+  - "ENCOR 350-401 v1.2: 3.3.b Configure NAT/PAT"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Ubuntu 22.04/24.04 (free) for SRV1 with chrony, openssl and python3 from the distribution repositories"
+  - "VPCS (free) for PC1"
+  - "PTP part: no emulator implements PTP; it uses the representative outputs in ptp/ (real practice needs PTP-capable Catalyst 9000 hardware)"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  The edge router authenticates NTP to the ISP, peers with the core router and serves an authenticated chrony
+  client under NTP access groups; the learner interprets a PTP boundary/transparent clock design from
+  representative outputs, then builds dynamic NAT from a routed pool (exhaustion, then overload), interface
+  PAT for servers and static port forwarding for an HTTPS service.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP.cfg, role: "Upstream, NTP source, routes 203.0.113.16/28"}
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Edge: NAT pool/PAT/port forwarding, NTP client, peer and server"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Inside router, NTP peer of R1"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "User 10.1.10.11/24"}
+  - {name: SRV1, type: server, image: "Ubuntu 22.04/24.04", config: configs/linux/SRV1-setup.sh, role: "chrony client, HTTPS as 203.0.113.30:443"}
+links:
+  - {a: "R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/29", note: "ip nat outside on R1"}
+  - {a: "R1:Gi0/0", b: "R2:Gi0/1", subnet: "10.255.1.0/30", note: "ip nat inside on R1"}
+  - {a: "R2:Gi0/0", b: "PC1:eth0", subnet: "10.1.10.0/24"}
+  - {a: "R2:Gi0/2", b: "SRV1:eth0", subnet: "10.0.100.0/24"}
+objectives:
+  - "encor-350-401-v1.2:3.3.a"
+  - "encor-350-401-v1.2:3.3.b"
+  - "ccna-200-301-v1.1:4.1"
+  - "ccna-200-301-v1.1:4.2"

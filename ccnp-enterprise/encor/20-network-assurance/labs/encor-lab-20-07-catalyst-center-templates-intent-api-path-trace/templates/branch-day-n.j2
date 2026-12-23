@@ -1,0 +1,27 @@
+{# Catalyst Center regular (Day-N) CLI template, Jinja2 language. Variables come from vars-*.yaml here;
+   in Catalyst Center they are bound in the Template Editor or entered at provisioning time. #}
+banner motd ^ {{ site_name }} - authorised access only ^
+ntp server {{ ntp_server }}
+ip name-server {{ dns_server }}
+{% for host in syslog_hosts %}
+logging host {{ host }}
+{% endfor %}
+logging trap {{ syslog_level }}
+snmp-server location {{ site_name }}
+snmp-server contact {{ noc_contact }}
+!
+ip access-list standard MGMT-STATIONS
+{% for station in mgmt_stations %}
+ permit host {{ station }}
+{% endfor %}
+!
+{% for port in user_ports %}
+interface {{ port.name }}
+ description USERS {{ port.desc }}
+ ip address {{ port.ip }} {{ port.mask }}
+ no shutdown
+{% endfor %}
+!
+line vty 0 4
+ access-class MGMT-STATIONS in
+ transport input ssh

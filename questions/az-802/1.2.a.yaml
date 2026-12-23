@@ -1,0 +1,320 @@
+certification: az-802
+topic: "1.2.a"
+questions:
+  - id: az-802-1.2.a-q0001
+    difficulty: easy
+    type: single
+    question: "Users in forest A (fabrikam) must access file servers in forest B (corp). Which direction of trust is required?"
+    choices:
+      - {id: A, text: "No trust; create matching user accounts with the same passwords in corp", explanation: "Incorrect. Duplicate accounts are not a trust and are hard to manage securely."}
+      - {id: B, text: "corp trusts fabrikam (one-way: corp is trusting, fabrikam is trusted)", explanation: "Correct. Access flows opposite to the trust: the resource side trusts the account side."}
+      - {id: C, text: "A two-way trust is mandatory for any cross-forest access in AD DS", explanation: "Incorrect. One-way trusts are fully supported for this case."}
+      - {id: D, text: "fabrikam trusts corp (one-way: fabrikam is trusting, corp is trusted)", explanation: "Incorrect. This would let corp users reach fabrikam resources, the reverse of the requirement."}
+    answer: [B]
+    explanation: "Trusting domain = resources; trusted domain = accounts. Access direction is the reverse of trust direction."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which trust type is created automatically when you add a child domain to a forest?"
+    choices:
+      - {id: A, text: "Parent-child trust, two-way and transitive", explanation: "Correct. Every child domain gets this trust with its parent."}
+      - {id: B, text: "External trust, one-way and non-transitive, toward the forest root", explanation: "Incorrect. External trusts are created manually."}
+      - {id: C, text: "Realm trust, two-way and non-transitive, toward the parent domain", explanation: "Incorrect. Realm trusts are for non-Windows Kerberos realms."}
+      - {id: D, text: "Shortcut trust, one-way and transitive, toward the parent domain", explanation: "Incorrect. Shortcut trusts are created manually to optimize paths."}
+    answer: [A]
+    explanation: "A new tree in the forest gets a tree-root trust, also two-way transitive."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which trust type connects an AD DS domain with a non-Windows Kerberos V5 realm?"
+    choices:
+      - {id: A, text: "Forest trust between two forest root domains", explanation: "Incorrect. Forest trusts connect two AD DS forests."}
+      - {id: B, text: "External trust to a domain in another AD DS forest", explanation: "Incorrect. External trusts connect Windows domains in different forests."}
+      - {id: C, text: "Shortcut trust between two domains in the same forest", explanation: "Incorrect. Shortcut trusts are between domains of the same forest."}
+      - {id: D, text: "Realm trust", explanation: "Correct. It can be transitive or non-transitive and one- or two-way."}
+    answer: [D]
+    explanation: "Realm trusts are used with MIT Kerberos realms, for example on UNIX/Linux systems."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0004
+    difficulty: medium
+    type: single
+    question: "Two forests need Kerberos authentication between all of their domains and UPN logon with their suffixes. Which trust should you create?"
+    choices:
+      - {id: A, text: "Realm trusts between every pair of domains in both forests", explanation: "Incorrect. Realm trusts are for non-Windows Kerberos realms."}
+      - {id: B, text: "A shortcut trust between the two largest domains of each forest", explanation: "Incorrect. Shortcut trusts work only within one forest."}
+      - {id: C, text: "A forest trust between the two forest root domains", explanation: "Correct. Forest trusts are transitive between all domains of both forests."}
+      - {id: D, text: "An external trust between the two forest root domains only", explanation: "Incorrect. External trusts are non-transitive and use NTLM-oriented lookups."}
+    answer: [C]
+    explanation: "A forest trust requires forest functional level 2003 or higher in both forests and name resolution between them."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0005
+    difficulty: medium
+    type: single
+    question: "Forest A trusts forest B, and forest B trusts forest C, with forest trusts. Can users from forest C access resources in forest A through these trusts?"
+    choices:
+      - {id: A, text: "Only if forest B is configured with selective authentication on both trusts", explanation: "Incorrect. Selective authentication restricts access further; it does not extend it."}
+      - {id: B, text: "No; forest trusts are not transitive to a third forest", explanation: "Correct. A separate trust between A and C is needed."}
+      - {id: C, text: "Yes, but only users whose UPN suffix is routed through forest B", explanation: "Incorrect. Name suffix routing does not create third-forest transitivity."}
+      - {id: D, text: "Yes; forest trusts are fully transitive across any number of forests", explanation: "Incorrect. Transitivity applies only between the domains of the two forests."}
+    answer: [B]
+    explanation: "Forest trust transitivity is limited to the two forests that are directly connected."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0006
+    difficulty: medium
+    type: single
+    question: "What must be configured before creating a forest trust between corp.example.com and fabrikam.example.net?"
+    choices:
+      - {id: A, text: "Name resolution in both directions, for example DNS conditional forwarders", explanation: "Correct. Each forest must locate the other's DCs."}
+      - {id: B, text: "A Global Catalog server in the other forest's root domain site", explanation: "Incorrect. GCs belong to their own forest."}
+      - {id: C, text: "A site link between the two forests for replication of the trust", explanation: "Incorrect. Forests do not replicate with each other."}
+      - {id: D, text: "Identical Domain Admins passwords in both forest root domains", explanation: "Incorrect. Trusts use a trust password, not admin passwords."}
+    answer: [A]
+    explanation: "Conditional forwarders or stub zones are the usual way; trust creation fails if the other forest cannot be found."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0007
+    difficulty: medium
+    type: single
+    question: "You create a forest trust with selective authentication. Users from the trusted forest are denied access to FS01 although NTFS permissions allow them. What is missing?"
+    choices:
+      - {id: A, text: "SID history on the users' accounts in the trusted forest", explanation: "Incorrect. SID history is a migration feature, not an access requirement."}
+      - {id: B, text: "A shortcut trust between the domain of FS01 and the users' domain", explanation: "Incorrect. Shortcut trusts are within a forest only."}
+      - {id: C, text: "The Allowed to Authenticate permission on FS01's computer object", explanation: "Correct. Selective authentication requires this permission on each resource computer."}
+      - {id: D, text: "Membership of the users in the Domain Users group of the trusting domain", explanation: "Incorrect. Foreign users cannot be members of that global group."}
+    answer: [C]
+    explanation: "With forest-wide authentication, trusted users can authenticate to any computer; with selective authentication, only to computers that grant Allowed to Authenticate."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0008
+    difficulty: medium
+    type: single
+    question: "Why would you create a shortcut trust between two domains in the same forest?"
+    choices:
+      - {id: A, text: "To allow users of the forest to access resources in another forest", explanation: "Incorrect. Shortcut trusts cannot cross forests."}
+      - {id: B, text: "To enable SID filtering between domains that are inside the same forest", explanation: "Incorrect. SID filtering between domains of one forest is not the purpose."}
+      - {id: C, text: "To allow child domains to replicate the domain partition with each other", explanation: "Incorrect. Domain partitions do not replicate between domains."}
+      - {id: D, text: "To shorten the authentication path between deep, distant domains", explanation: "Correct. It avoids walking the trust path through the forest root."}
+    answer: [D]
+    explanation: "Shortcut trusts are transitive and can be one-way or two-way."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0009
+    difficulty: easy
+    type: single
+    question: "Which PowerShell cmdlet lists the existing trusts of the current domain?"
+    choices:
+      - {id: A, text: "Get-ADForest | Select-Object Trusts on the domain controller", explanation: "Incorrect. Get-ADForest has no Trusts property listing trust objects."}
+      - {id: B, text: "Test-ComputerSecureChannel -Trusts on the domain controller", explanation: "Incorrect. That cmdlet tests the computer's secure channel."}
+      - {id: C, text: "New-ADTrust -List from the ActiveDirectory module", explanation: "Incorrect. There is no New-ADTrust cmdlet in the module."}
+      - {id: D, text: "Get-ADTrust -Filter *", explanation: "Correct. It shows direction, type, transitivity and other properties."}
+    answer: [D]
+    explanation: "Trusts are created in Active Directory Domains and Trusts or with netdom trust; no ActiveDirectory module cmdlet creates them."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adtrust"]
+    source: original
+
+  - id: az-802-1.2.a-q0010
+    difficulty: medium
+    type: single
+    question: "Which command verifies an existing trust from corp.example.com to fabrikam.example.net?"
+    choices:
+      - {id: A, text: "nltest /dsgetsite /domain:fabrikam.example.net", explanation: "Incorrect. This shows the local computer's site."}
+      - {id: B, text: "netdom trust corp.example.com /domain:fabrikam.example.net /verify", explanation: "Correct. netdom verifies the trust and its secure channel."}
+      - {id: C, text: "Get-ADTrust -Identity fabrikam.example.net -Verify", explanation: "Incorrect. Get-ADTrust reads trust objects and has no -Verify parameter."}
+      - {id: D, text: "repadmin /showtrust corp.example.com fabrikam.example.net", explanation: "Incorrect. repadmin has a /showtrust option, but it lists trusts; it does not verify them."}
+    answer: [B]
+    explanation: "The GUI equivalent is the Validate button on the Trusts tab of the domain's properties; nltest /domain_trusts /all_trusts /v lists trusts in detail."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0011
+    difficulty: medium
+    type: single
+    question: "What is the default state of SID filtering on an external trust created on Windows Server?"
+    choices:
+      - {id: A, text: "Enabled", explanation: "Correct. SID filter quarantining is applied by default to external trusts."}
+      - {id: B, text: "It is not available on external trusts, only on realm trusts", explanation: "Incorrect. External trusts support SID filtering."}
+      - {id: C, text: "Disabled until an administrator enables quarantine with netdom", explanation: "Incorrect. It is already enabled by default."}
+      - {id: D, text: "Enabled only if selective authentication was also selected", explanation: "Incorrect. SID filtering does not depend on the authentication scope."}
+    answer: [A]
+    explanation: "SID filtering removes foreign SIDs, such as sIDHistory values, from authorization data, which blocks SID-history elevation attacks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/sid-filtering"]
+    source: original
+
+  - id: az-802-1.2.a-q0012
+    difficulty: hard
+    type: single
+    question: "During a migration, users with sIDHistory from the old domain cannot access old resources across an external trust. Which temporary action allows SID history to work?"
+    choices:
+      - {id: A, text: "Add the migrated users to the Allowed RODC Password Replication Group", explanation: "Incorrect. PRP is unrelated to trusts."}
+      - {id: B, text: "Enable selective authentication on the trusting domain's side of the trust", explanation: "Incorrect. This restricts access further and does not keep SID history."}
+      - {id: C, text: "Disable SID filtering (quarantine) on the trust and re-enable it after the migration", explanation: "Correct. Filtering strips the historical SIDs at the trust."}
+      - {id: D, text: "Convert the external trust to a shortcut trust between the two forests", explanation: "Incorrect. Shortcut trusts cannot cross forests."}
+    answer: [C]
+    explanation: "Example: netdom trust olddomain /domain:newdomain /quarantine:No. Leave filtering disabled only as long as necessary."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/sid-filtering"]
+    source: original
+
+  - id: az-802-1.2.a-q0013
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exhibit. Users with the UPN suffix @partner.example.org from forest fabrikam cannot log on to computers in corp. Users with @fabrikam.example.net can. What should you check?
+      ```
+      PS C:\> Get-ADTrust -Identity fabrikam.example.net |
+                Select-Object Direction, ForestTransitive, SelectiveAuthentication
+      Direction  ForestTransitive SelectiveAuthentication
+      ---------  ---------------- -----------------------
+      BiDirectional          True                   False
+      ```
+    choices:
+      - {id: A, text: "Whether the trust is a realm trust instead of a forest trust", explanation: "Incorrect. ForestTransitive True shows it is a forest trust."}
+      - {id: B, text: "Whether the trust direction must be changed to outgoing only for UPN logons", explanation: "Incorrect. The trust is already two-way."}
+      - {id: C, text: "Whether selective authentication blocks the users from all computers", explanation: "Incorrect. SelectiveAuthentication is False."}
+      - {id: D, text: "Name suffix routing for *.partner.example.org on the forest trust", explanation: "Correct. New UPN suffixes may need to be enabled for routing."}
+    answer: [D]
+    explanation: "Open the trust's properties > Name Suffix Routing and enable the suffix; conflicts or newly added suffixes may be disabled."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adtrust", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0014
+    difficulty: medium
+    type: single
+    question: "Which requirement applies to creating a forest trust?"
+    choices:
+      - {id: A, text: "Both forests at functional level Windows Server 2003 or higher", explanation: "Correct. Forest trusts were introduced with that level."}
+      - {id: B, text: "Both forests must use the same DNS namespace and the same NetBIOS name", explanation: "Incorrect. Namespaces and NetBIOS names must not conflict."}
+      - {id: C, text: "Both forests must share the same schema version and Enterprise Admins", explanation: "Incorrect. Each forest keeps its own schema and admin groups."}
+      - {id: D, text: "Both forests must have an RODC in the site that hosts the trust", explanation: "Incorrect. RODCs are not required for trusts."}
+    answer: [A]
+    explanation: "Also required: name resolution between forests and Enterprise Admins (or delegated) rights in each forest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0015
+    difficulty: medium
+    type: single
+    question: "When you create a two-way forest trust in Active Directory Domains and Trusts, which option lets you create both sides at once?"
+    choices:
+      - {id: A, text: "Realm trust with the transitive option, which creates both sides", explanation: "Incorrect. Realm trusts target non-Windows realms."}
+      - {id: B, text: "Outgoing trust only, which is then mirrored by the trusted forest", explanation: "Incorrect. No automatic mirroring exists."}
+      - {id: C, text: "Both this domain and the specified domain, with credentials for the other forest", explanation: "Correct. The wizard can create both sides if you provide an admin account of the other forest."}
+      - {id: D, text: "This domain only, followed by an automatic copy to the other forest", explanation: "Incorrect. With this choice the other side must be created separately."}
+    answer: [C]
+    explanation: "If you create only one side, the other administrator creates the matching side using the same trust password."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about external trusts are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "They are non-transitive", explanation: "Correct. They connect only the two named domains."}
+      - {id: B, text: "They require forest functional level 2025", explanation: "Incorrect. No such requirement exists."}
+      - {id: C, text: "They are transitive across all domains of both forests", explanation: "Incorrect. This describes forest trusts."}
+      - {id: D, text: "They can connect to a domain in another forest or to an NT 4.0-style domain", explanation: "Correct. They are used where a forest trust is not possible or not needed."}
+      - {id: E, text: "They are created automatically when a tree is added to the forest", explanation: "Incorrect. Tree-root trusts are created automatically, not external trusts."}
+    answer: [A, D]
+    explanation: "SID filtering is enabled by default on external trusts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0017
+    difficulty: hard
+    type: single
+    question: "A trust between corp and fabrikam fails validation with a time-related Kerberos error. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The two forests use different forest functional levels on their root domains", explanation: "Incorrect. Different levels are fine if both are 2003 or higher."}
+      - {id: B, text: "The clocks of the two forests differ by more than 5 minutes", explanation: "Correct. Kerberos default maximum skew is 5 minutes."}
+      - {id: C, text: "SID filtering is enabled on the trust between the two forest root domains", explanation: "Incorrect. SID filtering does not affect clock checks."}
+      - {id: D, text: "The trusting forest has more domains than the trusted forest has", explanation: "Incorrect. Domain count is irrelevant."}
+    answer: [B]
+    explanation: "Synchronize both forest root PDC emulators with reliable external time sources."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0018
+    difficulty: hard
+    type: single
+    question: "The trust password between corp and fabrikam is out of sync and validation fails. Which approach repairs it without deleting the trust?"
+    choices:
+      - {id: A, text: "Raise both forest functional levels, which regenerates the trust password", explanation: "Incorrect. Functional levels do not touch trust secrets."}
+      - {id: B, text: "Run repadmin /syncall /AdeP in both forests to resynchronize the password", explanation: "Incorrect. Forests do not replicate with each other."}
+      - {id: C, text: "Reset the trust password on both sides with netdom trust ... /reset (or reset one side with a matching password)", explanation: "Correct. netdom can reset the trust secret."}
+      - {id: D, text: "Run Test-ComputerSecureChannel -Repair on each forest root DC", explanation: "Incorrect. This repairs a computer's domain secure channel, not inter-forest trusts."}
+    answer: [C]
+    explanation: "If reset fails, delete and recreate the trust on both sides."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0019
+    difficulty: easy
+    type: single
+    question: "In trust terminology, which domain contains the user accounts?"
+    choices:
+      - {id: A, text: "The domain that holds the PDC emulator of the forest", explanation: "Incorrect. Every domain has its own PDC emulator."}
+      - {id: B, text: "The trusted domain", explanation: "Correct. The trusting domain trusts the account domain to authenticate its users."}
+      - {id: C, text: "The trusting domain that hosts the shared folders", explanation: "Incorrect. The trusting domain holds the resources."}
+      - {id: D, text: "Always the forest root domain of the trusting forest", explanation: "Incorrect. Accounts can be in any trusted domain."}
+    answer: [B]
+    explanation: "Remember: resources trust accounts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0020
+    difficulty: medium
+    type: single
+    question: "Which trust authentication scope lets trusted users authenticate to any computer in the trusting forest?"
+    choices:
+      - {id: A, text: "Forest-wide authentication", explanation: "Correct. Access is then controlled only by resource permissions."}
+      - {id: B, text: "SID filtering with quarantine on the forest trust", explanation: "Incorrect. SID filtering is a different control."}
+      - {id: C, text: "Selective authentication with Allowed to Authenticate on the domain object", explanation: "Incorrect. Selective authentication requires the permission per computer."}
+      - {id: D, text: "Domain-wide authentication on a realm trust", explanation: "Incorrect. Realm trusts are for non-Windows realms."}
+    answer: [A]
+    explanation: "Domain-wide authentication is the equivalent term for external trusts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original
+
+  - id: az-802-1.2.a-q0021
+    difficulty: hard
+    type: config-task
+    question: "Write PowerShell that creates a DNS conditional forwarder on the corp DNS servers for fabrikam.example.net (DNS at 192.0.2.10 and 192.0.2.11), replicated to all DNS servers of the forest, and then lists the domain's trusts after the trust has been created."
+    model_answer: |-
+      Add-DnsServerConditionalForwarderZone -Name fabrikam.example.net `
+          -MasterServers 192.0.2.10, 192.0.2.11 -ReplicationScope Forest
+      Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.fabrikam.example.net
+      # Create the forest trust in AD Domains and Trusts (or netdom trust), then:
+      Get-ADTrust -Filter * | Select-Object Name, Direction, ForestTransitive, SelectiveAuthentication
+    explanation: "Name resolution must work in both directions before the trust wizard can locate the other forest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverconditionalforwarderzone", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adtrust"]
+    source: original
+
+  - id: az-802-1.2.a-q0022
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about trusts in a single forest are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "You must create external trusts between child domains of the same forest", explanation: "Incorrect. Intra-forest trusts already exist."}
+      - {id: B, text: "Domain trusts within a forest are non-transitive by default", explanation: "Incorrect. Parent-child and tree-root trusts are transitive."}
+      - {id: C, text: "Each child domain needs a forest trust with the forest root", explanation: "Incorrect. Forest trusts are only between forests."}
+      - {id: D, text: "All domains in a forest trust each other transitively through parent-child and tree-root trusts", explanation: "Correct. Transitive trusts connect every domain."}
+      - {id: E, text: "A shortcut trust can reduce authentication delay between two child domains in different trees", explanation: "Correct. It avoids the path through the roots."}
+    answer: [D, E]
+    explanation: "Intra-forest trusts cannot be removed while the domains exist."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/concepts-forest-trust"]
+    source: original

@@ -1,0 +1,24 @@
+! Sample "show running-config" excerpt captured from BR1-R1 (written for this lab).
+! Replace this file with the output of your own R1 in Task 4.
+hostname BR1-R1
+service timestamps log datetime msec
+ntp server 10.0.99.20
+logging trap warnings
+logging host 10.0.99.20
+snmp-server group CC-GRP v3 priv read CC-VIEW access CC-MGMT
+snmp-server host 10.0.99.20 version 3 priv ccsnmp
+flow exporter CC-EXP
+ destination 10.0.99.20
+ source Loopback0
+ transport udp 2055
+ export-protocol ipfix
+flow monitor CC-MON
+ exporter CC-EXP
+ record CC-APP-REC
+interface Loopback0
+ ip address 10.0.0.1 255.255.255.255
+interface GigabitEthernet1
+ ip address 10.0.99.1 255.255.255.0
+interface GigabitEthernet2
+ ip address 10.0.10.1 255.255.255.0
+end

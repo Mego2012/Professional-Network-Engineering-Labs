@@ -1,0 +1,38 @@
+id: encor-lab-20-02-diagnostic-toolkit-ping-debug-snmp
+title: Diagnostic Toolkit — Extended Ping/Traceroute, Syslog, SNMPv3, Conditional Debugs and a First IP SLA
+track: ccnp-encor
+module: 20-network-assurance
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 4.1 Diagnose network problems using debugs, conditional debugs, traceroute, ping, SNMP and syslog"
+  - "ENCOR 350-401 v1.2: 4.4 Configure and verify IP SLA (icmp-echo and path-echo basics)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.9+ for R1 (CML reference platform image or your own licensed image; about 4 GB RAM); IOSv can replace it for every task in this lab"
+  - "Cisco IOSv 15.9 for R2 and R3 (CML reference image; CML-Free can use IOL-XE instead)"
+  - "Ubuntu 22.04/24.04 VM or container for NMS with chrony, rsyslog, snmp, snmptrapd and tcpdump (all free)"
+  - "Alpine or Ubuntu container for SRV1 (free)"
+  - "5 nodes: fits the CML-Free node limit"
+summary: >-
+  Three OSPF routers and a server form a path with a hidden 1400-byte MTU bottleneck and a legacy ACL that silently drops
+  traceroute probes. The learner builds a baseline with NTP, syslog and SNMPv3, then works two tickets with extended ping
+  (source, repeat, DF-bit size sweep), extended traceroute, ACL-limited and interface-conditioned debugs, and a first
+  icmp-echo and path-echo IP SLA that keeps measuring after the engineer logs off.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "HQ edge, SNMPv3 agent, IP SLA source"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "Transit, owns the 1400-byte MTU link"}
+  - {name: R3, type: router, image: "IOSv 15.9", config: configs/final/R3.cfg, role: "Server-site router"}
+  - {name: SRV1, type: server, image: "Alpine/Ubuntu container", role: "10.0.30.10/24 application server"}
+  - {name: NMS, type: server, image: "Ubuntu 22.04/24.04: chrony, rsyslog, snmp, snmptrapd", role: "10.0.99.50 NTP, syslog, SNMP manager"}
+links:
+  - {a: "R1:Gi1", b: "R2:Gi0/0", subnet: "10.255.12.0/30"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.23.0/30"}
+  - {a: "R3:Gi0/1", b: "SRV1:eth0", subnet: "10.0.30.0/24"}
+  - {a: "R1:Gi2", b: "NMS:eth0", subnet: "10.0.99.0/24"}
+objectives:
+  - "encor-350-401-v1.2:4.1"
+  - "encor-350-401-v1.2:4.4"

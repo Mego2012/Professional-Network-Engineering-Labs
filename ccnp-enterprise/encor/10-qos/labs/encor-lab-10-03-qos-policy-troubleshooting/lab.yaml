@@ -1,0 +1,34 @@
+id: encor-lab-10-03-qos-policy-troubleshooting
+title: QoS Policy Troubleshooting — Five Tickets on a Branch HQoS Edge
+track: ccnp-encor
+module: 10-qos
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 1.4 Interpret wired QoS configurations (QoS components, QoS policy)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.x (CML reference platform; GNS3/EVE-NG need a legally obtained image)"
+  - "Three Linux hosts with iperf3 (Alpine or Ubuntu, free)"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  R1 is loaded with an initial configuration that contains five QoS faults (marking policy in the wrong
+  direction, class-order shadowing, a queue matching the wrong DSCP, a shaper typed in the wrong unit and an
+  undersized voice policer). R2 polices the 20 Mbps contract and audits DSCP. The learner works five user
+  tickets by interpreting counters and configuration, fixes each fault and proves the fix.
+nodes:
+  - {name: R1, type: router, image: "Catalyst 8000V 17.x", config: configs/final/R1.cfg, role: "Branch edge - starts from configs/initial/R1.cfg (faulty)"}
+  - {name: R2, type: router, image: "Catalyst 8000V 17.x", config: configs/final/R2.cfg, role: "Provider PE - 20 Mbps policer + DSCP audit"}
+  - {name: PC1, type: workstation, image: "Linux + iperf3", role: "Data user 10.1.10.11/24 gw 10.1.10.1"}
+  - {name: PHONE1, type: workstation, image: "Linux + iperf3", role: "Voice segment 10.1.20.11/24 gw 10.1.20.1"}
+  - {name: SRV1, type: server, image: "Linux + iperf3", role: "HQ server 10.0.100.10/24 gw 10.0.100.1"}
+links:
+  - {a: "R1:Gi1", b: "R2:Gi1", subnet: "10.255.2.0/30", note: "R1 out PM-WAN-PARENT; R2 in PM-PROVIDER-20M"}
+  - {a: "R1:Gi2", b: "PC1:eth0", subnet: "10.1.10.0/24", note: "R1 in PM-MARK-DATA"}
+  - {a: "R1:Gi3", b: "PHONE1:eth0", subnet: "10.1.20.0/24", note: "R1 in PM-MARK-VOICE"}
+  - {a: "R2:Gi2", b: "SRV1:eth0", subnet: "10.0.100.0/24"}
+objectives:
+  - "encor-350-401-v1.2:1.4"

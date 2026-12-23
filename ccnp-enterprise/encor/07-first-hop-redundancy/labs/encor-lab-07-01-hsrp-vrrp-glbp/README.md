@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `encor-lab-07-01-hsrp-vrrp-glbp` |
 | Track / Module | CCNP ENCOR — [07 First Hop Redundancy](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Intermediate |
 | Estimated time | 90 minutes |
 | Platforms | GNS3, EVE-NG, CML |
+| Requirements | IOSv 15.9 and IOSvL2 15.2 (CML reference images; CML-Free uses IOL-XE/IOL-L2), VPCS (free). 7 nodes — drop two PCs and R3 to fit CML-Free |
 | Image | Cisco IOSv 15.9(3)M (R1, R2, R3); IOSvL2 15.2 (SW1); VPCS hosts |
 | Exam mapping | ENCOR 350-401 v1.2 — IP Services: HSRP, VRRP; Architecture: high availability (FHRP) |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
@@ -274,3 +276,10 @@ native VLAN 999. Configs: [R1](configs/final/R1.cfg) · [R2](configs/final/R2.cf
 - Interface line-protocol tracking misses failures beyond the next hop; in production consider tracking a route or an IP SLA probe.
 
 > **ملاحظة:** خفض الأولوية بالـ tracking لا ينقل دور الـ Active إلا إذا كان الـ preempt مفعّلاً على الراوتر الآخر.
+
+## 14. Cleanup and Reset
+
+1. Restore any interface shut for the failover tests (`no shutdown`) and remove the track objects created for HSRP (`no track 1`).
+2. Remove the FHRP groups: `no standby <group>`, `no vrrp <group>` and `no glbp <group>` lines under each gateway interface (check with `show running-config | include standby|vrrp|glbp`).
+3. Full reset: `write erase` and `reload` without saving on R1–R3 and SW1; `clear ip` on the hosts.
+4. GNS3: stop the nodes and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/07-first-hop-redundancy/labs/encor-lab-07-01-hsrp-vrrp-glbp --replace`. CML: Stop → Wipe → Delete the lab.

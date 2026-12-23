@@ -1,0 +1,37 @@
+id: encor-lab-02-06-time-and-nat-fault-hunt
+title: Time and NAT Fault Hunt — NTP Authentication and Reachability, NAT Order of Operations, PTP Incident
+track: ccnp-encor
+module: 02-advanced-layer3-routing
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.3.a Interpret network time protocol configurations such as NTP and PTP"
+  - "ENCOR 350-401 v1.2: 3.3.b Configure NAT/PAT"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as PC1 and SRV1"
+  - "PTP incident: no emulator implements PTP; it uses the representative outputs of Lab 02-05 (section D)"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  An Internet edge is handed over with seven time and NAT faults (missing trusted key, NTP access-group typo,
+  unadvertised NTP source, misleading time zone, NAT ACL wildcard, inbound ACL written for inside local
+  addresses, pool exhaustion without overload). The learner restores service and writes a root-cause analysis
+  of a PTP domain incident from representative outputs.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP.cfg, role: "Upstream, authenticated NTP source, routes 203.0.113.16/28"}
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Edge: NAT, outside ACL, NTP client/server"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Inside router, authenticated NTP client"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "User 10.1.10.11/24"}
+  - {name: SRV1, type: server, image: "VPCS", role: "Server 10.0.100.10/24, static NAT 203.0.113.30"}
+links:
+  - {a: "R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/29", note: "ip nat outside + ACL-OUTSIDE-IN on R1"}
+  - {a: "R1:Gi0/0", b: "R2:Gi0/1", subnet: "10.255.1.0/30", note: "ip nat inside on R1"}
+  - {a: "R2:Gi0/0", b: "PC1:eth0", subnet: "10.1.10.0/24"}
+  - {a: "R2:Gi0/2", b: "SRV1:eth0", subnet: "10.0.100.0/24"}
+objectives:
+  - "encor-350-401-v1.2:3.3.a"
+  - "encor-350-401-v1.2:3.3.b"

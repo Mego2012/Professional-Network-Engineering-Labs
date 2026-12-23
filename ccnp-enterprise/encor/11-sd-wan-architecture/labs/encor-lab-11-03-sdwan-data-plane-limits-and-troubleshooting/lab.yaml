@@ -1,0 +1,39 @@
+id: encor-lab-11-03-sdwan-data-plane-limits-and-troubleshooting
+title: SD-WAN Data Plane Limits and Control Plane Troubleshooting — Overhead, Failover and Five Fabric Tickets
+track: ccnp-encor
+module: 11-sd-wan-architecture
+level: advanced
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 1.2.a SD-WAN control and data plane elements"
+  - "ENCOR 350-401 v1.2: 1.2.b Benefits and limitations of the Catalyst SD-WAN solution"
+  - "ENCOR 350-401 v1.2: 2.2.b GRE and IPsec tunneling"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.9+ in autonomous mode (CML reference platform; GNS3/EVE-NG need a legally obtained image)"
+  - "Cisco IOSv 15.9 for the two simulated providers (CML reference platform)"
+  - "4 nodes: fits the 5-node CML-Free limit"
+  - "Optional: Cisco DevNet Catalyst SD-WAN sandbox (free reservation) to reproduce the control plane tickets on live controllers"
+summary: >-
+  Two autonomous-mode edges build one IKEv2/IPsec VTI per transport colour with BFD and OSPF as an OMP stand-in.
+  The learner measures the encapsulation overhead and effective MTU, measures failover time with and without
+  BFD, and quantifies those limitations. Then five control and data plane tickets from a live fabric
+  (DCONFAIL, CTORGNMMIS, SERNTPRES, unresolved TLOC, NAT-blocked BFD) are diagnosed from representative
+  show sdwan output, and a migration decision record is written against fixed criteria.
+nodes:
+  - {name: EDGE-A, type: router, image: "Cat8000v 17.9+ (autonomous mode)", config: configs/final/EDGE-A.cfg, role: "HQ WAN edge, system-ip 10.0.0.1"}
+  - {name: EDGE-B, type: router, image: "Cat8000v 17.9+ (autonomous mode)", config: configs/final/EDGE-B.cfg, role: "Branch WAN edge, system-ip 10.1.0.1"}
+  - {name: MPLS-PE, type: isp, image: "IOSv 15.9", config: configs/final/MPLS-PE.cfg, role: "Simulated MPLS transport"}
+  - {name: INET, type: isp, image: "IOSv 15.9", config: configs/final/INET.cfg, role: "Simulated Internet transport"}
+links:
+  - {a: "EDGE-A:Gi1", b: "MPLS-PE:Gi0/0", subnet: "100.64.1.0/30", note: "colour mpls"}
+  - {a: "EDGE-B:Gi1", b: "MPLS-PE:Gi0/1", subnet: "100.64.1.4/30", note: "colour mpls"}
+  - {a: "EDGE-A:Gi2", b: "INET:Gi0/0", subnet: "203.0.113.0/30", note: "colour biz-internet"}
+  - {a: "EDGE-B:Gi2", b: "INET:Gi0/1", subnet: "198.51.100.0/30", note: "colour biz-internet"}
+objectives:
+  - "encor-350-401-v1.2:1.2.a"
+  - "encor-350-401-v1.2:1.2.b"
+  - "encor-350-401-v1.2:2.2.b"

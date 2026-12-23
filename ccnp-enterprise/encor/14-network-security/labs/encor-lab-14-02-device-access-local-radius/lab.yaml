@@ -1,0 +1,33 @@
+id: encor-lab-14-02-device-access-local-radius
+title: Device Access Fundamentals — Lines, Local Users, Privilege Levels and RADIUS AAA
+track: ccnp-encor
+module: 14-network-security
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — lines and local user authentication"
+  - "ENCOR 350-401 v1.2: Security — authentication and authorization using AAA"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.x (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE, IOSv 15.9 also works"
+  - "Ubuntu Server 22.04/24.04 with the freeradius and freeradius-utils packages (free)"
+  - "Ubuntu/Linux desktop or server with an OpenSSH client as ADMIN-PC (free)"
+summary: >-
+  A single IOS XE router is secured from a clean start: scrypt local users, a privilege-5 help-desk role, console
+  and VTY line hardening (timeouts, SSH v2 only, access-class, login block-for with a quiet-mode exception), then
+  AAA with a FreeRADIUS server for SSH logins, RADIUS-assigned privilege levels, exec accounting and local fallback.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.x", config: configs/final/R1.cfg, role: "Managed router / RADIUS client"}
+  - {name: ADMIN-PC, type: workstation, image: "Ubuntu Linux 22.04 (OpenSSH client)", role: "10.0.99.50 administrator"}
+  - {name: SRV-AAA, type: server, image: "Ubuntu Linux 22.04 + FreeRADIUS 3", role: "10.0.100.20 RADIUS server"}
+links:
+  - {a: "R1:Gi1", b: "ADMIN-PC:eth0", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi2", b: "SRV-AAA:eth0", subnet: "10.0.100.0/24"}
+objectives:
+  - "encor-350-401-v1.2:5.1.a"
+  - "encor-350-401-v1.2:5.1.b"
+  - "enarsi-300-410-v1.1:3.1"
+  - "ccna-200-301-v1.1:5.3"

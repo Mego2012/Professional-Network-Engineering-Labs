@@ -1,0 +1,37 @@
+id: encor-lab-08-03-fvrf-ikev2-svti
+title: Front-Door VRF with an IKEv2 Static VTI and OSPF inside the Customer VRF
+track: ccnp-encor
+module: 08-vrf-gre-and-ipsec
+difficulty: advanced
+level: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 2.2.a Configure and verify data path virtualization technologies - VRF"
+  - "ENCOR 350-401 v1.2: 2.2.b Configure and verify data path virtualization technologies - GRE and IPsec tunneling"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.9+ (CML-Free/Personal reference image or your own licensed copy) for HQ-R1 and BR1-R1; CSR1000v 17.3 also works"
+  - "Cisco IOSv 15.9(3)M (CML reference image) for INET, or a third Catalyst 8000V"
+  - "Alpine Linux container or VPCS (free) for PC1 and PC2"
+summary: >-
+  Both site routers put their Internet interface into a front-door VRF (INTERNET) so the global table holds no
+  Internet routes, and their LAN into an inside VRF (CORP). An IKEv2 static VTI (tunnel mode ipsec ipv4) with
+  tunnel vrf INTERNET joins the sites, and OSPF runs inside VRF CORP across the tunnel. Operational tasks cover
+  DPD, rekeying, per-VRF crypto session views and an FVRF troubleshooting ticket.
+nodes:
+  - {name: HQ-R1, type: router, image: "Cat8000v 17.9+", config: configs/final/HQ-R1.cfg, role: "HQ router, FVRF INTERNET, IVRF CORP"}
+  - {name: BR1-R1, type: router, image: "Cat8000v 17.9+", config: configs/final/BR1-R1.cfg, role: "Branch router, FVRF INTERNET, IVRF CORP"}
+  - {name: INET, type: isp, image: "IOSv 15.9(3)M", config: configs/final/INET.cfg, role: "Simulated Internet"}
+  - {name: PC1, type: workstation, image: "Alpine Linux / VPCS", role: "HQ host 10.0.10.10/24 gw 10.0.10.1"}
+  - {name: PC2, type: workstation, image: "Alpine Linux / VPCS", role: "Branch host 10.1.10.10/24 gw 10.1.10.1"}
+links:
+  - {a: "HQ-R1:Gi1", b: "INET:Gi0/0", subnet: "203.0.113.0/30", note: "FVRF INTERNET"}
+  - {a: "BR1-R1:Gi1", b: "INET:Gi0/1", subnet: "203.0.113.4/30", note: "FVRF INTERNET"}
+  - {a: "HQ-R1:Gi2", b: "PC1:eth0", subnet: "10.0.10.0/24", note: "IVRF CORP"}
+  - {a: "BR1-R1:Gi2", b: "PC2:eth0", subnet: "10.1.10.0/24", note: "IVRF CORP"}
+  - {a: "HQ-R1:Tunnel1", b: "BR1-R1:Tunnel1", subnet: "172.16.1.0/30", note: "IKEv2 sVTI, overlay in CORP, transport in INTERNET"}
+objectives:
+  - "encor-350-401-v1.2:2.2.a"
+  - "encor-350-401-v1.2:2.2.b"

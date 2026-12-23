@@ -1,0 +1,333 @@
+certification: az-802
+topic: "3.1.d"
+questions:
+  - id: az-802-3.1.d-q0001
+    difficulty: easy
+    type: single
+    question: "What is the default memory buffer for a VM that uses Dynamic Memory?"
+    choices:
+      - {id: A, text: "20 percent", explanation: "Correct. Hyper-V tries to keep 20% more memory than current demand by default."}
+      - {id: B, text: "5 percent of the host's free memory", explanation: "Incorrect. the buffer is a percentage of the VM's own demand, and the default is 20%."}
+      - {id: C, text: "50 percent", explanation: "Incorrect. 50 is the default memory weight (priority), not the buffer."}
+      - {id: D, text: "0 percent, the buffer is disabled until configured", explanation: "Incorrect. a buffer is configured by default."}
+    answer: [A]
+    explanation: "Dynamic Memory settings: Startup, Minimum, Maximum, Buffer (default 20%) and Weight/Priority (0-100, default 50)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which Dynamic Memory value is the amount a VM receives when it boots?"
+    choices:
+      - {id: A, text: "Minimum RAM", explanation: "Incorrect. Minimum is the lowest value the VM can be reduced to after boot."}
+      - {id: B, text: "Startup RAM", explanation: "Correct. the guest boots with Startup RAM because it cannot receive more until its integration components load."}
+      - {id: C, text: "Maximum RAM", explanation: "Incorrect. Maximum is the ceiling the VM can grow to."}
+      - {id: D, text: "Memory buffer", explanation: "Incorrect. the buffer is extra memory above demand while running."}
+    answer: [B]
+    explanation: "Startup must be enough to boot the guest; Minimum may be lower than Startup."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0003
+    difficulty: easy
+    type: single
+    question: "Which mechanism does Hyper-V use to reclaim memory from an idle VM with Dynamic Memory?"
+    choices:
+      - {id: A, text: "Hot-remove of virtual DIMMs through the guest firmware", explanation: "Incorrect. Hyper-V does not remove virtual DIMMs from a running guest."}
+      - {id: B, text: "Smart Paging, which moves the guest's pages to a host file", explanation: "Incorrect. Smart Paging only bridges a startup gap during a restart."}
+      - {id: C, text: "Ballooning by a driver in the guest", explanation: "Correct. the integration components' balloon driver gives memory back to the host."}
+      - {id: D, text: "Page combining across all VMs on the host", explanation: "Incorrect. page combining is not the Dynamic Memory mechanism."}
+    answer: [C]
+    explanation: "Memory is added with hot-add and reclaimed with ballooning down to the Minimum value."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0004
+    difficulty: medium
+    type: multiple
+    question: "VM APP01 uses Dynamic Memory and is running. Which two changes can be made without shutting it down? (Choose two.)"
+    choices:
+      - {id: A, text: "Change Startup RAM from 2 GB to 4 GB", explanation: "Incorrect. Startup RAM can only be changed while the VM is off."}
+      - {id: B, text: "Increase Maximum RAM", explanation: "Correct. raising the maximum is allowed while the VM runs."}
+      - {id: C, text: "Switch to static memory", explanation: "Incorrect. switching the memory type requires the VM to be off."}
+      - {id: D, text: "Decrease Minimum RAM", explanation: "Correct. lowering the minimum is allowed while the VM runs."}
+      - {id: E, text: "Disable Dynamic Memory for the whole host", explanation: "Incorrect. Dynamic Memory is a per-VM setting."}
+    answer: [B, D]
+    explanation: "Weight and buffer can also be changed at runtime. Startup RAM and the memory type need the VM to be off."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0005
+    difficulty: medium
+    type: single
+    question: "Which feature introduced in Windows Server 2016 lets an administrator add memory to a running VM that uses static memory?"
+    choices:
+      - {id: A, text: "Smart Paging with a larger paging file", explanation: "Incorrect. Smart Paging only helps during restarts."}
+      - {id: B, text: "Memory weight adjustment while the VM runs", explanation: "Incorrect. weight only matters when VMs compete for memory."}
+      - {id: C, text: "NUMA spanning on the host", explanation: "Incorrect. NUMA spanning lets a VM use memory from several NUMA nodes; it does not resize memory."}
+      - {id: D, text: "Runtime memory resize", explanation: "Correct. static memory can be increased or decreased while running for supported guests."}
+    answer: [D]
+    explanation: "Supported guests are Windows 10 / Windows Server 2016 and later."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0006
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. Host HV01 has very little free memory. When does Hyper-V use Smart Paging for VM WEB01?"
+    exhibit: |-
+      PS C:\> Get-VMMemory -VMName WEB01 | Format-List DynamicMemoryEnabled, Startup, Minimum, Maximum, Buffer
+
+      DynamicMemoryEnabled : True
+      Startup              : 4294967296
+      Minimum              : 1073741824
+      Maximum              : 8589934592
+      Buffer               : 20
+    choices:
+      - {id: A, text: "When WEB01 restarts without 4 GB of free host memory", explanation: "Correct. Smart Paging bridges the gap between Minimum and Startup during a restart."}
+      - {id: B, text: "Whenever WEB01's demand exceeds 8 GB while it runs", explanation: "Incorrect. the VM can never exceed its Maximum; Smart Paging is not used for running VMs."}
+      - {id: C, text: "Whenever any VM on HV01 is live-migrated", explanation: "Incorrect. live migration does not use Smart Paging."}
+      - {id: D, text: "Never, because Smart Paging needs static memory", explanation: "Incorrect. Smart Paging applies to Dynamic Memory VMs with Startup higher than Minimum."}
+    answer: [A]
+    explanation: "Smart Paging is temporary disk paging used only to restart a VM; frequent use indicates chronic memory pressure."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0007
+    difficulty: medium
+    type: powershell
+    question: "Which command configures VM SQL01 with Dynamic Memory: 4 GB startup, 2 GB minimum, 16 GB maximum and a 25% buffer?"
+    choices:
+      - {id: A, text: "Set-VM -Name SQL01 -MemoryStartup 4GB -MemoryMin 2GB -MemoryMax 16GB -Buffer 25", explanation: "Incorrect. Set-VM uses -MemoryStartupBytes/-MemoryMinimumBytes and has no -Buffer parameter."}
+      - {id: B, text: "Set-VMMemory -VMName SQL01 -DynamicMemoryEnabled $true -StartupBytes 4GB -MinimumBytes 2GB -MaximumBytes 16GB -Buffer 25", explanation: "Correct. these are the Set-VMMemory parameter names."}
+      - {id: C, text: "Set-VMMemory -VMName SQL01 -Dynamic -Startup 4GB -Min 2GB -Max 16GB -BufferPercent 25", explanation: "Incorrect. these parameter names do not exist."}
+      - {id: D, text: "New-VMMemory -VMName SQL01 -Startup 4GB -Minimum 2GB -Maximum 16GB -Buffer 25", explanation: "Incorrect. there is no New-VMMemory cmdlet."}
+    answer: [B]
+    explanation: "Set-VMMemory also takes -Priority (0-100) for memory weight."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0008
+    difficulty: medium
+    type: single
+    question: "Two VMs compete for memory on a host that has run out. Which setting decides which VM gets memory first?"
+    choices:
+      - {id: A, text: "Memory buffer percentage", explanation: "Incorrect. the buffer sets spare memory above demand, not precedence."}
+      - {id: B, text: "Maximum RAM", explanation: "Incorrect. the maximum is a ceiling, not a priority."}
+      - {id: C, text: "Memory weight (Priority)", explanation: "Correct. the VM with the higher weight is preferred when memory is scarce."}
+      - {id: D, text: "Startup RAM", explanation: "Incorrect. startup only matters at boot."}
+    answer: [C]
+    explanation: "In PowerShell the weight is Set-VMMemory -Priority with a value from 0 to 100."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0009
+    difficulty: easy
+    type: single
+    question: "What is the maximum memory for a Generation 2 VM on a Windows Server 2025 Hyper-V host?"
+    choices:
+      - {id: A, text: "1 TB", explanation: "Incorrect. 1 TB is the Generation 1 limit."}
+      - {id: B, text: "12 TB", explanation: "Incorrect. 12 TB was the Generation 2 limit on Windows Server 2016 and 2019."}
+      - {id: C, text: "2,048 TB", explanation: "Incorrect. 2,048 is the Generation 2 virtual processor limit on Windows Server 2025, not a memory size."}
+      - {id: D, text: "240 TB", explanation: "Correct. Windows Server 2022 and 2025 support 240 TB for Generation 2 VMs."}
+    answer: [D]
+    explanation: "The guest OS might support less than the Hyper-V maximum; the effective limit is the lower one."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0010
+    difficulty: medium
+    type: single
+    question: "Why is static memory preferred for some SQL Server or Exchange VMs?"
+    choices:
+      - {id: A, text: "They manage their own memory and react badly when it is reclaimed", explanation: "Correct. ballooning can starve applications that size caches themselves."}
+      - {id: B, text: "Static memory is required for Generation 2 VMs", explanation: "Incorrect. Generation 2 VMs support Dynamic Memory."}
+      - {id: C, text: "Static memory is faster because guest memory access then bypasses the hypervisor", explanation: "Incorrect. memory access is virtualized in both modes."}
+      - {id: D, text: "Dynamic Memory cannot exceed 4 GB", explanation: "Incorrect. Dynamic Memory can grow to the configured maximum."}
+    answer: [A]
+    explanation: "Follow the application vendor guidance; many database workloads use static memory with runtime resize available if needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0011
+    difficulty: hard
+    type: single
+    question: "A large VM uses Dynamic Memory. A database team reports it no longer sees the NUMA topology inside the guest. Why?"
+    choices:
+      - {id: A, text: "NUMA spanning is enabled on the host", explanation: "Incorrect. spanning affects placement on the host, not what the guest sees."}
+      - {id: B, text: "Virtual NUMA is not exposed when Dynamic Memory is enabled", explanation: "Correct. Hyper-V presents virtual NUMA only for VMs without Dynamic Memory."}
+      - {id: C, text: "The VM is Generation 2", explanation: "Incorrect. Generation 2 VMs can use virtual NUMA."}
+      - {id: D, text: "The buffer is above 20%", explanation: "Incorrect. the buffer does not affect NUMA."}
+    answer: [B]
+    explanation: "NUMA-aware applications benefit from static memory so that virtual NUMA can be projected into the guest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0012
+    difficulty: hard
+    type: single
+    question: "An administrator disables NUMA spanning on HV01 with Set-VMHost -NumaSpanningEnabled $false. What is a possible side effect?"
+    choices:
+      - {id: A, text: "All VMs switch to Dynamic Memory automatically", explanation: "Incorrect. the memory type is not changed by the host setting."}
+      - {id: B, text: "Smart Paging becomes disabled on the host", explanation: "Incorrect. Smart Paging is not affected by NUMA spanning."}
+      - {id: C, text: "A VM that does not fit in one NUMA node may fail to start", explanation: "Correct. without spanning, a VM must get its memory from a single node."}
+      - {id: D, text: "Live migration to HV01 is blocked", explanation: "Incorrect. migration still works if resources fit."}
+    answer: [C]
+    explanation: "Disabling spanning favors performance but can prevent large VMs from starting; the change needs the VM management service restarted."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0013
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. The administrator wants to lower WEB02's Startup RAM to 1 GB while it keeps running. What happens?"
+    exhibit: |-
+      PS C:\> Get-VM WEB02 | Select-Object Name, State, DynamicMemoryEnabled, MemoryStartup, MemoryMinimum, MemoryMaximum
+
+      Name  State   DynamicMemoryEnabled MemoryStartup MemoryMinimum MemoryMaximum
+      ----  -----   -------------------- ------------- ------------- -------------
+      WEB02 Running                 True    2147483648     536870912    8589934592
+    choices:
+      - {id: A, text: "The change is applied and takes effect immediately", explanation: "Incorrect. Startup RAM cannot be changed while the VM is running."}
+      - {id: B, text: "The change is accepted and applied silently at the next live migration", explanation: "Incorrect. Hyper-V does not queue memory changes for migration."}
+      - {id: C, text: "The change is applied only if the buffer is lowered first", explanation: "Incorrect. the buffer is unrelated."}
+      - {id: D, text: "The command fails; the VM must be off to change Startup RAM", explanation: "Correct. startup memory and memory type changes require the VM to be off."}
+    answer: [D]
+    explanation: "Maximum can be raised and Minimum lowered at runtime; Startup and the Dynamic/static switch require the VM off."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0014
+    difficulty: medium
+    type: single
+    question: "Which command moves the Smart Paging file of VM WEB01 to a faster volume?"
+    choices:
+      - {id: A, text: "Set-VM -Name WEB01 -SmartPagingFilePath E:\\Paging", explanation: "Correct. the Smart Paging path is a VM property set with Set-VM."}
+      - {id: B, text: "Set-VMMemory -VMName WEB01 -SmartPagingPath E:\\Paging", explanation: "Incorrect. Set-VMMemory has no Smart Paging path parameter."}
+      - {id: C, text: "Set-VMHost -VirtualMachinePath E:\\Paging", explanation: "Incorrect. this changes the default location for new VM configuration files."}
+      - {id: D, text: "Move-VMStorage -VMName WEB01 -PagingPath E:\\Paging", explanation: "Incorrect. Move-VMStorage has no PagingPath parameter; use Set-VM."}
+    answer: [A]
+    explanation: "Place the Smart Paging file on fast storage; regular use of it signals memory pressure."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.d-q0015
+    difficulty: hard
+    type: single
+    question: "Which VMs cannot use Dynamic Memory in practice?"
+    choices:
+      - {id: A, text: "Generation 2 VMs with Secure Boot and a virtual TPM enabled", explanation: "Incorrect. Secure Boot does not prevent Dynamic Memory."}
+      - {id: B, text: "VMs with a DDA device or running nested Hyper-V", explanation: "Correct. DDA VMs cannot use Dynamic Memory, and nested hosts do not fluctuate."}
+      - {id: C, text: "VMs with more than four virtual processors", explanation: "Incorrect. the processor count is unrelated."}
+      - {id: D, text: "VMs stored on Cluster Shared Volumes", explanation: "Incorrect. storage location is unrelated."}
+    answer: [B]
+    explanation: "Use static memory for DDA and nested hosts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization"]
+    source: original
+
+  - id: az-802-3.1.d-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about Minimum RAM in Dynamic Memory are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It can be lower than Startup RAM", explanation: "Correct. the VM boots with Startup and can later shrink to Minimum."}
+      - {id: B, text: "It must equal Startup RAM on Windows Server guests", explanation: "Incorrect. no such rule exists."}
+      - {id: C, text: "It can be lowered while the VM runs", explanation: "Correct. decreasing Minimum is a supported runtime change."}
+      - {id: D, text: "It is the amount Smart Paging reserves on disk", explanation: "Incorrect. Smart Paging covers the gap between available memory and Startup."}
+      - {id: E, text: "It is also the default buffer", explanation: "Incorrect. the buffer is a separate percentage setting."}
+    answer: [A, C]
+    explanation: "Startup must be enough to boot; Minimum can be lower to free memory from idle VMs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0017
+    difficulty: easy
+    type: single
+    question: "Which inside-guest component must be present for Dynamic Memory to add and reclaim memory?"
+    choices:
+      - {id: A, text: "The Hyper-V Guest Service Interface", explanation: "Incorrect. that service copies files from the host."}
+      - {id: B, text: "The Remote Desktop Services service", explanation: "Incorrect. RDS is for the enhanced session."}
+      - {id: C, text: "Hyper-V integration components with the Dynamic Memory driver", explanation: "Correct. the integration components handle hot-add and ballooning in the guest."}
+      - {id: D, text: "The Windows Time service synchronized with the host clock", explanation: "Incorrect. time service is unrelated."}
+    answer: [C]
+    explanation: "Before integration components load, the guest only has its Startup RAM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0018
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit. VM FILE01 (Dynamic Memory) shows memory status 'Warning'. What does it indicate and what is a reasonable action?"
+    exhibit: |-
+      PS C:\> Get-VM FILE01 | Select-Object Name, State, MemoryAssigned, MemoryDemand, MemoryMaximum, MemoryStatus
+
+      Name   State   MemoryAssigned MemoryDemand MemoryMaximum MemoryStatus
+      ----   -----   -------------- ------------ ------------- ------------
+      FILE01 Running     4294967296   5368709120    4294967296 Warning
+    choices:
+      - {id: A, text: "The buffer is too large for the host; lower it from 20% to 5%", explanation: "Incorrect. a large buffer does not create a warning; the VM lacks memory."}
+      - {id: B, text: "Smart Paging is active; move the paging file", explanation: "Incorrect. Smart Paging is only used during restarts."}
+      - {id: C, text: "The VM is in a saved state; resume it", explanation: "Incorrect. the VM is running."}
+      - {id: D, text: "Demand exceeds assigned memory; raise Maximum or free host memory", explanation: "Correct. Assigned has reached the Maximum, so the guest cannot get more."}
+    answer: [D]
+    explanation: "Warning/Low status means demand is not met. Raise MaximumBytes (allowed at runtime) or reduce pressure on the host."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0019
+    difficulty: medium
+    type: single
+    question: "Which value is the Dynamic Memory weight (Priority) of a VM if an administrator never changes it?"
+    choices:
+      - {id: A, text: "50", explanation: "Correct. the default weight is the middle of the 0-100 range."}
+      - {id: B, text: "0", explanation: "Incorrect. 0 would give the lowest precedence."}
+      - {id: C, text: "20", explanation: "Incorrect. 20 is the default buffer percentage."}
+      - {id: D, text: "100", explanation: "Incorrect. 100 is the highest weight."}
+    answer: [A]
+    explanation: "Raise the weight of critical VMs so they receive memory first under pressure."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0020
+    difficulty: hard
+    type: single
+    question: "A static-memory VM runs Windows Server 2012 R2 as a guest. An administrator tries runtime memory resize and it fails. Why?"
+    choices:
+      - {id: A, text: "Runtime resize only works for VMs that use Dynamic Memory with ballooning", explanation: "Incorrect. runtime resize is specifically for static memory."}
+      - {id: B, text: "The guest OS does not support runtime memory resize", explanation: "Correct. Windows 10 / Windows Server 2016 or later guests are needed."}
+      - {id: C, text: "Runtime resize needs Generation 1 VMs", explanation: "Incorrect. the generation is not the constraint."}
+      - {id: D, text: "Runtime resize needs Smart Paging enabled", explanation: "Incorrect. Smart Paging is unrelated."}
+    answer: [B]
+    explanation: "Runtime memory resize needs a Windows Server 2016+ host and a supporting guest OS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0021
+    difficulty: easy
+    type: single
+    question: "Which memory type reserves the full Startup RAM on the host while the VM runs and never changes it automatically?"
+    choices:
+      - {id: A, text: "Dynamic Memory with the buffer set to 0 percent", explanation: "Incorrect. the VM still grows and shrinks with demand between Minimum and Maximum."}
+      - {id: B, text: "Smart Paging", explanation: "Incorrect. Smart Paging is a restart aid."}
+      - {id: C, text: "Static memory", explanation: "Correct. the full amount is allocated for the whole runtime."}
+      - {id: D, text: "Virtual NUMA", explanation: "Incorrect. virtual NUMA is topology, not allocation."}
+    answer: [C]
+    explanation: "Static memory can still be resized manually at runtime on supported guests."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.d-q0022
+    difficulty: hard
+    type: config-task
+    question: "On HV01, configure VM WEB03 (currently running, Windows Server 2022 guest) for Dynamic Memory with 2 GB startup, 1 GB minimum, 8 GB maximum, 20% buffer and a higher-than-default weight of 80; put its Smart Paging file on E:\\SmartPaging; then show the settings."
+    model_answer: |-
+      Stop-VM -Name WEB03
+      Set-VMMemory -VMName WEB03 -DynamicMemoryEnabled $true -StartupBytes 2GB `
+          -MinimumBytes 1GB -MaximumBytes 8GB -Buffer 20 -Priority 80
+      Set-VM -Name WEB03 -SmartPagingFilePath E:\SmartPaging
+      Start-VM -Name WEB03
+      Get-VMMemory -VMName WEB03 | Format-List DynamicMemoryEnabled, Startup, Minimum, Maximum, Buffer, Priority
+    explanation: "Switching to Dynamic Memory and changing Startup require the VM to be off; later Maximum can be raised and Minimum lowered at runtime."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vmmemory", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original

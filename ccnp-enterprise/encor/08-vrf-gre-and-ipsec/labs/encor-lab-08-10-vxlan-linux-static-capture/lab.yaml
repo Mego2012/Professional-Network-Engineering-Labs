@@ -1,0 +1,35 @@
+id: encor-lab-08-10-vxlan-linux-static-capture
+title: VXLAN Fundamentals - Static Linux VTEPs over a Routed Underlay, Flood-and-Learn and Header Dissection
+track: ccnp-encor
+module: 08-vrf-gre-and-ipsec
+difficulty: intermediate
+level: fundamentals
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 2.3.b Describe network virtualization concepts - VXLAN"
+scope: exam
+platforms: [cml, gns3, eve-ng, containerlab]
+validation_status: static-review
+requirements:
+  - "Two Linux nodes with iproute2 and tcpdump for VTEP1/VTEP2: Ubuntu 24.04 VM or container image (free); containers need NET_ADMIN and a host kernel with the vxlan module"
+  - "Two Alpine Linux nodes or VPCS (free) for H1 and H2"
+  - "Cisco Catalyst 8000V 17.9+ for R1 (CML-Free reference image or own licensed copy); any Linux router with ip_forward is a free substitute"
+  - "Wireshark (free)"
+summary: >-
+  Two Linux VTEPs in different underlay subnets, routed by R1, stretch one Layer 2 segment (VNI 100) with a static
+  unicast VXLAN tunnel and a Linux bridge. The learner verifies flood-and-learn in the VXLAN forwarding database,
+  dissects the encapsulation in Wireshark, accounts for the 50-byte overhead and observes what happens when the
+  underlay MTU is too small with and without the DF bit.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Underlay router, MTU 1600"}
+  - {name: VTEP1, type: server, image: "Ubuntu 24.04 (iproute2)", role: "VTEP 10.255.1.10, bridge br100 + vxlan100"}
+  - {name: VTEP2, type: server, image: "Ubuntu 24.04 (iproute2)", role: "VTEP 10.255.2.10, bridge br100 + vxlan100"}
+  - {name: H1, type: workstation, image: "Alpine Linux / VPCS", role: "10.0.100.11/24 (VNI 100)"}
+  - {name: H2, type: workstation, image: "Alpine Linux / VPCS", role: "10.0.100.12/24 (VNI 100)"}
+links:
+  - {a: "VTEP1:eth1", b: "R1:Gi2", subnet: "10.255.1.0/24", note: "underlay"}
+  - {a: "VTEP2:eth1", b: "R1:Gi3", subnet: "10.255.2.0/24", note: "underlay"}
+  - {a: "H1:eth0", b: "VTEP1:eth2", subnet: "10.0.100.0/24", note: "access port in br100 (VNI 100)"}
+  - {a: "H2:eth0", b: "VTEP2:eth2", subnet: "10.0.100.0/24", note: "access port in br100 (VNI 100)"}
+objectives:
+  - "encor-350-401-v1.2:2.3.b"

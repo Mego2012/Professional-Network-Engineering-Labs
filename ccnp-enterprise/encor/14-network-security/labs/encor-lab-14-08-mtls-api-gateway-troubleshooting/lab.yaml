@@ -1,0 +1,34 @@
+id: encor-lab-14-08-mtls-api-gateway-troubleshooting
+title: Mutual-TLS API Gateway with a Private CA in Front of RESTCONF — Build and Troubleshoot
+track: ccnp-encor
+module: 14-network-security
+level: advanced
+difficulty: expert
+estimated_time_minutes: 240
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — describe REST API security"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.x (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - RESTCONF needs IOS XE"
+  - "Ubuntu 22.04/24.04 gateway (free) with nginx 1.18+, openssl 3 and chrony; two network interfaces"
+  - "Ubuntu 22.04/24.04 automation host and PC1 (free) with curl, openssl and jq"
+summary: >-
+  The learner builds a private CA with OpenSSL, enrols the IOS XE RESTCONF server through terminal enrolment, and puts
+  an nginx gateway in front of it that requires client certificates, checks a CRL, authorises per certificate and HTTP
+  method, rate-limits per certificate, verifies the router's certificate upstream and writes an audit log. R1 accepts
+  API connections only from the gateway. Six tickets then break the chain (revoked, expired, wrong EKU, stale CRL,
+  upstream name mismatch, router clock) for the learner to diagnose from client errors, gateway logs and IOS output.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.x", config: configs/final/R1.cfg, role: "RESTCONF server r1.lab.example.com"}
+  - {name: GW, type: server, image: "Ubuntu Linux 22.04 + nginx", role: "mTLS API gateway api.lab.example.com, NTP"}
+  - {name: AUTOMATION, type: vm, image: "Ubuntu Linux 22.04 (curl, openssl)", role: "10.0.99.50 API client with client certificates"}
+  - {name: PC1, type: workstation, image: "Ubuntu Linux 22.04 (curl)", role: "10.0.10.10 attempts to bypass the gateway"}
+links:
+  - {a: "AUTOMATION:eth0", b: "GW:eth0", subnet: "10.0.99.0/24"}
+  - {a: "GW:eth1", b: "R1:Gi1", subnet: "10.0.100.0/24"}
+  - {a: "R1:Gi2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+objectives:
+  - "encor-350-401-v1.2:5.3"
+  - "encor-350-401-v1.2:4.6"

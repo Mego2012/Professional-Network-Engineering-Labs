@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `encor-lab-08-01-vrf-lite-gre-ipsec-vti` |
 | Track / Module | CCNP ENCOR — [08 Virtualization: VRF, GRE, IPsec, LISP and VXLAN](../../README.md) |
+| Level | 3 Advanced |
 | Difficulty | Advanced |
 | Estimated time | 120 minutes |
 | Platforms | GNS3, EVE-NG, CML |
+| Requirements | Cisco IOSv 15.9(3)M with crypto (CML reference image or own licensed copy); VPCS (free) |
 | Image | Cisco IOSv 15.9(3)M (all routers; includes the crypto feature set); VPCS hosts |
 | Exam mapping | ENCOR 350-401 v1.2 — Virtualization: data path virtualization (VRF, GRE and IPsec tunnelling) |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
@@ -317,3 +319,10 @@ table. Configs: [HQ-R1](configs/final/HQ-R1.cfg) · [BR1-R1](configs/final/BR1-R
 - Keep underlay and overlay routing separate to avoid recursive routing.
 
 > **ملاحظة:** الأمر `vrf forwarding` على واجهة النفق يضع حركة العملاء داخل الـ VRF، بينما يبقى عنوان مصدر ووجهة النفق في جدول التوجيه العام.
+
+## 14. Cleanup and Reset
+
+- On HQ-R1 and BR1-R1 remove the overlay first: `no interface Tunnel10`, `no interface Tunnel20`, `no router ospf 10 vrf CUST-A`, `no router ospf 20 vrf CUST-B`.
+- Remove crypto objects: `no crypto ipsec profile PROF-GRE`, `no crypto ipsec profile PROF-VTI`, both transform sets, `no crypto isakmp policy 10` and the per-peer `crypto isakmp key` lines; then `clear crypto session`.
+- Remove the VRFs last (`no vrf definition CUST-A`, `no vrf definition CUST-B`) — this also deletes the LAN interface addresses.
+- Alternatively `write erase` and `reload` each router, or delete the GNS3/EVE-NG/CML project to free host resources.

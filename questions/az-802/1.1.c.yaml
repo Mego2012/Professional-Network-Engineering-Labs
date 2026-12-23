@@ -1,0 +1,332 @@
+certification: az-802
+topic: "1.1.c"
+questions:
+  - id: az-802-1.1.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which statement best describes the replication of a read-only domain controller (RODC)?"
+    choices:
+      - {id: A, text: "It replicates in both directions with every DC in its site", explanation: "Incorrect. Bidirectional replication is the behavior of writable DCs."}
+      - {id: B, text: "It replicates outbound only, so that the branch can update the hub", explanation: "Incorrect. An RODC never sources changes for other DCs."}
+      - {id: C, text: "It replicates only through SMTP site links to the hub site", explanation: "Incorrect. RODCs use normal RPC over IP replication."}
+      - {id: D, text: "It replicates inbound only, from writable DCs", explanation: "Correct. No changes originate on an RODC, so nothing replicates outbound from it."}
+    answer: [D]
+    explanation: "RODCs pull changes from writable DCs; writes such as password changes are referred or forwarded to a writable DC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which ADDSDeployment parameter promotes a server directly as an RODC?"
+    choices:
+      - {id: A, text: "-ReadOnlyReplica", explanation: "Correct. Used with Install-ADDSDomainController to create an RODC."}
+      - {id: B, text: "-UseExistingAccount", explanation: "Incorrect. This attaches to a pre-created account; it is used for staged installs."}
+      - {id: C, text: "-NoGlobalCatalog", explanation: "Incorrect. This only stops the new DC from being a Global Catalog server."}
+      - {id: D, text: "-CriticalReplicationOnly", explanation: "Incorrect. This replicates only critical data during promotion."}
+    answer: [A]
+    explanation: "Direct install: Install-ADDSDomainController -DomainName corp.example.com -ReadOnlyReplica -SiteName BR1 -InstallDns."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/addsdeployment/install-addsdomaincontroller", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0003
+    difficulty: easy
+    type: single
+    question: "What is the main security benefit of an RODC in a branch with poor physical security?"
+    choices:
+      - {id: A, text: "It holds all FSMO roles so that the hub cannot be attacked from the branch", explanation: "Incorrect. RODCs cannot hold FSMO roles."}
+      - {id: B, text: "By default it caches no account passwords, limiting what a thief obtains", explanation: "Correct. Only secrets allowed by the Password Replication Policy are cached."}
+      - {id: C, text: "It cannot be logged on to by any user, including administrators", explanation: "Incorrect. Delegated administrators and users can log on."}
+      - {id: D, text: "It encrypts the whole disk automatically with BitLocker during promotion", explanation: "Incorrect. BitLocker must be enabled separately, although it is recommended."}
+    answer: [B]
+    explanation: "RODC features: read-only AD DS database, unidirectional replication, credential caching controlled by PRP, a dedicated krbtgt account, read-only DNS and administrator role separation."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0004
+    difficulty: medium
+    type: multiple
+    question: "A branch technician who is not a domain administrator must finish installing an RODC. Which two steps support this staged installation? (Choose two.)"
+    choices:
+      - {id: A, text: "The technician runs Install-ADDSDomainController -UseExistingAccount on a server with the same name", explanation: "Correct. The server attaches to the pre-created account."}
+      - {id: B, text: "The technician is added to Domain Admins until the install is complete", explanation: "Incorrect. Staged installation exists to avoid this."}
+      - {id: C, text: "The technician runs adprep /rodcprep on the RODC", explanation: "Incorrect. rodcprep is run once per forest when upgrading old forests, not by the branch technician."}
+      - {id: D, text: "A domain admin runs Add-ADDSReadOnlyDomainControllerAccount with -DelegatedAdministratorAccountName", explanation: "Correct. This pre-creates the account and delegates the attach step."}
+      - {id: E, text: "A domain admin runs Install-ADDSForest on the branch server", explanation: "Incorrect. That would create a new forest."}
+    answer: [A, D]
+    explanation: "In ADUC, the same first step is 'Pre-create Read-only Domain Controller account' on the Domain Controllers OU."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/addsdeployment/add-addsreadonlydomaincontrolleraccount", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the command do?
+      ```
+      PS C:\> Add-ADDSReadOnlyDomainControllerAccount -DomainControllerAccountName BR1-RODC1 `
+                -DomainName corp.example.com -SiteName BR1 `
+                -DelegatedAdministratorAccountName "CORP\BR1-Admins"
+      ```
+    choices:
+      - {id: A, text: "It promotes the local server as BR1-RODC1 and reboots it into the BR1 site", explanation: "Incorrect. Promotion happens later with -UseExistingAccount."}
+      - {id: B, text: "It adds BR1-Admins to the Allowed RODC Password Replication Group", explanation: "Incorrect. That changes the PRP, not the account delegation."}
+      - {id: C, text: "It pre-creates an RODC account in BR1 and delegates the install to BR1-Admins", explanation: "Correct. This is the first stage of a staged RODC install."}
+      - {id: D, text: "It moves an existing writable DC called BR1-RODC1 into the BR1 site", explanation: "Incorrect. Moving DCs between sites uses Move-ADDirectoryServer."}
+    answer: [C]
+    explanation: "The delegated group appears in the Managed By attribute of the RODC computer object and gets local administrator rights on the RODC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/addsdeployment/add-addsreadonlydomaincontrolleraccount"]
+    source: original
+
+  - id: az-802-1.1.c-q0006
+    difficulty: medium
+    type: single
+    question: "Which requirement must be met before you deploy the first RODC in a domain?"
+    choices:
+      - {id: A, text: "All DCs in the domain must run Windows Server 2025", explanation: "Incorrect. No such requirement exists."}
+      - {id: B, text: "The branch site must have a second RODC for redundancy first", explanation: "Incorrect. A single RODC is supported."}
+      - {id: C, text: "The PDC emulator must be moved into the branch site temporarily", explanation: "Incorrect. FSMO placement is not part of RODC deployment."}
+      - {id: D, text: "A reachable writable DC running Windows Server 2008 or later", explanation: "Correct. The RODC replicates from a writable DC."}
+    answer: [D]
+    explanation: "Also, the forest functional level must be at least Windows Server 2003, and adprep /rodcprep is needed only in forests upgraded from older versions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0007
+    difficulty: medium
+    type: single
+    question: "A branch client registers a new A record while its only nearby DNS server is an RODC that hosts the AD-integrated zone. What happens?"
+    choices:
+      - {id: A, text: "The update is referred to a writable DNS server and replicates back later", explanation: "Correct. RODCs host read-only copies of AD-integrated zones."}
+      - {id: B, text: "The RODC converts the zone to a primary zone stored in a local file", explanation: "Incorrect. Zones are not converted automatically."}
+      - {id: C, text: "The RODC writes the record locally and replicates it outbound to the hub", explanation: "Incorrect. An RODC cannot originate directory changes."}
+      - {id: D, text: "The update fails permanently until the client is moved to the hub site", explanation: "Incorrect. The update is referred to a writable DNS server."}
+    answer: [A]
+    explanation: "The RODC also attempts to replicate the single record from the writable server to reduce the delay."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0008
+    difficulty: medium
+    type: single
+    question: "What is the purpose of the Filtered Attribute Set (FAS) in an environment with RODCs?"
+    choices:
+      - {id: A, text: "It defines which attributes are replicated to the Global Catalog", explanation: "Incorrect. That is the Partial Attribute Set."}
+      - {id: B, text: "It lists the passwords that an RODC may cache", explanation: "Incorrect. Password caching is controlled by the PRP."}
+      - {id: C, text: "It prevents chosen attributes from replicating to any RODC", explanation: "Correct. Sensitive application attributes can be kept off RODCs."}
+      - {id: D, text: "It hides chosen attributes from users on writable DCs", explanation: "Incorrect. FAS does not affect writable DCs."}
+    answer: [C]
+    explanation: "Attributes are added to the FAS by setting a bit in searchFlags of the attribute in the schema; system-critical attributes cannot be filtered."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0009
+    difficulty: easy
+    type: single
+    question: "Which FSMO roles can an RODC hold?"
+    choices:
+      - {id: A, text: "All five roles, but only when the hub site is offline", explanation: "Incorrect. Roles cannot be placed on an RODC under any condition."}
+      - {id: B, text: "None", explanation: "Correct. RODCs cannot hold any operations master role."}
+      - {id: C, text: "Only the infrastructure master role, when the RODC is a Global Catalog", explanation: "Incorrect. Even this role must be on a writable DC."}
+      - {id: D, text: "Only the PDC emulator role for its branch site", explanation: "Incorrect. The PDC emulator must be writable."}
+    answer: [B]
+    explanation: "Any operation that needs a writable master is referred to a writable DC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0010
+    difficulty: medium
+    type: single
+    question: "How is administrator role separation configured on an RODC?"
+    choices:
+      - {id: A, text: "Grant the branch admins Full Control on the Domain Controllers OU", explanation: "Incorrect. That would allow them to change any DC object."}
+      - {id: B, text: "Add the branch admins to the Administrators group of the domain", explanation: "Incorrect. That makes them administrators of all DCs."}
+      - {id: C, text: "Add the branch admins to the Server Operators group of the domain", explanation: "Incorrect. That gives rights on every DC in the domain."}
+      - {id: D, text: "Set Managed By on the RODC account, or use dsmgmt local roles", explanation: "Correct. This grants local admin rights without domain admin rights."}
+    answer: [D]
+    explanation: "Delegated RODC administrators can install updates and drivers and restart the server but have no domain-wide privileges."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0011
+    difficulty: medium
+    type: single
+    question: "Why does every RODC have its own krbtgt account (for example krbtgt_12345)?"
+    choices:
+      - {id: A, text: "So that tickets issued by a compromised RODC can be isolated", explanation: "Correct. Writable DCs can identify RODC-issued tickets."}
+      - {id: B, text: "Because RODCs use NTLM and need a separate account for it", explanation: "Incorrect. RODCs support Kerberos."}
+      - {id: C, text: "So that the RODC can replicate the domain krbtgt password outbound", explanation: "Incorrect. RODCs never replicate outbound."}
+      - {id: D, text: "So that the RODC can issue tickets without contacting any DC for the lifetime of the forest", explanation: "Incorrect. That is not the purpose of the separate account."}
+    answer: [A]
+    explanation: "When an RODC is deleted, its krbtgt account is also deleted, which invalidates tickets it issued."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two practices are recommended when you deploy an RODC in an insecure branch? (Choose two.)"
+    choices:
+      - {id: A, text: "Let it replicate from another RODC to reduce hub traffic", explanation: "Incorrect. RODCs cannot replicate from other RODCs."}
+      - {id: B, text: "Make it a writable DC so that it can register DNS records locally", explanation: "Incorrect. That defeats the purpose of an RODC."}
+      - {id: C, text: "Install it on Server Core", explanation: "Correct. Server Core reduces the attack surface and servicing."}
+      - {id: D, text: "Protect its volumes with BitLocker", explanation: "Correct. Encryption protects the database if the server is stolen."}
+      - {id: E, text: "Add Domain Users to its Allowed list so that WAN outages do not affect logons", explanation: "Incorrect. This exposes every user's secret if the RODC is stolen."}
+    answer: [C, D]
+    explanation: "Keep the PRP minimal: cache only users and computers of that branch."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0013
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. Which statement is correct?
+      ```
+      C:\> repadmin /showrepl BR1-RODC1
+      BR1\BR1-RODC1
+      DSA Options: IS_GC DISABLE_OUTBOUND_REPL IS_RODC
+      ...
+      ==== INBOUND NEIGHBORS ======================================
+      DC=corp,DC=example,DC=com
+          HQ\DC01 via RPC
+              Last attempt @ 2026-12-21 09:14:02 was successful.
+      ```
+    choices:
+      - {id: A, text: "Outbound replication was disabled by an administrator and must be enabled", explanation: "Incorrect. An RODC never replicates outbound, so the flag is expected."}
+      - {id: B, text: "The output is normal: an RODC replicates inbound from writable DC01", explanation: "Correct. IS_RODC and DISABLE_OUTBOUND_REPL are expected on an RODC."}
+      - {id: C, text: "Replication failed because the last attempt shows only inbound partners", explanation: "Incorrect. The last attempt was successful."}
+      - {id: D, text: "The RODC is not a Global Catalog and cannot serve logons", explanation: "Incorrect. IS_GC shows that it is a GC."}
+    answer: [B]
+    explanation: "An RODC shows only inbound neighbors; writable DCs show no outbound connection to it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repadmin"]
+    source: original
+
+  - id: az-802-1.1.c-q0014
+    difficulty: hard
+    type: single
+    question: "A staged RODC installation fails when the branch technician runs the promotion. The pre-created account is BR1-RODC1 and the server's name is BR1-DC1. What is wrong?"
+    choices:
+      - {id: A, text: "The technician must be a member of Enterprise Admins", explanation: "Incorrect. The delegated administrator does not need domain rights."}
+      - {id: B, text: "The RODC must be a Global Catalog to use a staged install", explanation: "Incorrect. GC status is independent of staging."}
+      - {id: C, text: "The server name must match the pre-created account name", explanation: "Correct. The staged install attaches only to a server with the same name."}
+      - {id: D, text: "The account must be created in the Computers container", explanation: "Incorrect. The account is created in the Domain Controllers OU."}
+    answer: [C]
+    explanation: "Rename the server to BR1-RODC1 and run Install-ADDSDomainController -UseExistingAccount."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/addsdeployment/add-addsreadonlydomaincontrolleraccount", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0015
+    difficulty: hard
+    type: single
+    question: "In a forest that was upgraded from Windows Server 2003 DCs, the first RODC promotion fails with a message about permissions on DNS application partitions. Which command fixes it?"
+    choices:
+      - {id: A, text: "dcpromo /forceremoval", explanation: "Incorrect. This forcibly removes AD DS from a DC."}
+      - {id: B, text: "adprep /forestprep", explanation: "Incorrect. forestprep extends the schema; it does not prepare the partitions for RODCs."}
+      - {id: C, text: "adprep /rodcprep", explanation: "Correct. It updates permissions on DNS application partitions so that RODCs can replicate them."}
+      - {id: D, text: "adprep /domainprep /gpprep", explanation: "Incorrect. This updates GPO permissions for RSoP planning."}
+    answer: [C]
+    explanation: "rodcprep is needed only once in forests that had older DCs; new forests created on Windows Server 2008 or later do not need it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0016
+    difficulty: hard
+    type: single
+    question: "Users in branch BR1 log on slowly when the WAN link is down even though an RODC is in the site. The RODC is healthy. What is the most likely cause?"
+    choices:
+      - {id: A, text: "The branch subnet is assigned to the BR1 site", explanation: "Incorrect. That is the correct configuration."}
+      - {id: B, text: "Their passwords are not cached on the RODC", explanation: "Correct. Without cached secrets, the RODC must forward authentication to a writable DC."}
+      - {id: C, text: "The RODC is not the PDC emulator of the domain", explanation: "Incorrect. RODCs cannot be PDC emulators and do not need to be."}
+      - {id: D, text: "Inbound replication on the RODC is enabled", explanation: "Incorrect. Inbound replication is normal."}
+    answer: [B]
+    explanation: "Allow the branch users and their computers in the RODC's PRP, then prepopulate the passwords."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0017
+    difficulty: medium
+    type: single
+    question: "Which DNS behavior does an RODC that runs the DNS Server role provide?"
+    choices:
+      - {id: A, text: "Read-only AD-integrated zones; updates are referred elsewhere", explanation: "Correct. This prevents tampering with zone data in the branch."}
+      - {id: B, text: "Primary standard zones that use zone transfers to the hub", explanation: "Incorrect. AD-integrated zones are replicated through AD, not zone transfers."}
+      - {id: C, text: "Writable copies of all zones, replicated outbound to the hub site", explanation: "Incorrect. RODCs cannot originate changes."}
+      - {id: D, text: "Only a caching-only DNS service with no zone data stored locally", explanation: "Incorrect. RODCs host the read-only zones."}
+    answer: [A]
+    explanation: "Clients that try to update a record get a referral (SOA naming a writable server)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0018
+    difficulty: hard
+    type: config-task
+    question: "Write PowerShell, run on BR1-RODC1 by the delegated branch technician, that completes a staged RODC installation for corp.example.com with DNS and Global Catalog. Do not include any password text."
+    model_answer: |-
+      Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+      Install-ADDSDomainController -DomainName corp.example.com `
+          -UseExistingAccount `
+          -Credential (Get-Credential CORP\br1tech) `
+          -SafeModeAdministratorPassword (Read-Host -AsSecureString "DSRM password") `
+          -InstallDns -Confirm:$false
+      # The site, RODC role and delegation come from the pre-created account BR1-RODC1
+    explanation: "With -UseExistingAccount, the server takes the site, PRP and delegation settings from the pre-created account; the server name must match."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/addsdeployment/install-addsdomaincontroller", "https://learn.microsoft.com/en-us/powershell/module/addsdeployment/add-addsreadonlydomaincontrolleraccount"]
+    source: original
+
+  - id: az-802-1.1.c-q0019
+    difficulty: medium
+    type: single
+    question: "An administrator adds the 'employeeSSN' attribute of a custom application to the Filtered Attribute Set. Where is the attribute still replicated?"
+    choices:
+      - {id: A, text: "To no DC; the attribute stays on the schema master", explanation: "Incorrect. Writable DCs still replicate the attribute."}
+      - {id: B, text: "Only to Global Catalog servers in the hub site", explanation: "Incorrect. Global Catalog replication is controlled by the Partial Attribute Set."}
+      - {id: C, text: "Only to RODCs that have the attribute in their PRP", explanation: "Incorrect. PRP controls passwords, not attributes."}
+      - {id: D, text: "To all writable DCs in the domain", explanation: "Correct. FAS affects only RODCs."}
+    answer: [D]
+    explanation: "FAS is enforced by the writable DCs that act as replication sources for RODCs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0020
+    difficulty: easy
+    type: single
+    question: "Which tool in Active Directory Users and Computers starts a staged RODC installation?"
+    choices:
+      - {id: A, text: "Raise Domain Functional Level on the domain node", explanation: "Incorrect. This raises the functional level."}
+      - {id: B, text: "Delegate Control on the Domain Controllers organizational unit", explanation: "Incorrect. This delegates permissions on objects, not RODC installation."}
+      - {id: C, text: "Pre-create Read-only Domain Controller account", explanation: "Correct. The wizard creates the account and the delegation."}
+      - {id: D, text: "Operations Masters on the context menu of the domain node", explanation: "Incorrect. This shows the domain FSMO roles."}
+    answer: [C]
+    explanation: "The second stage runs on the branch server itself, by the delegated user."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0021
+    difficulty: hard
+    type: multiple
+    question: "Which two actions are writes that an RODC forwards or refers to a writable DC? (Choose two.)"
+    choices:
+      - {id: A, text: "A client queries an A record in the AD-integrated zone", explanation: "Incorrect. DNS queries are answered locally."}
+      - {id: B, text: "An LDAP application tries to modify an attribute", explanation: "Correct. LDAP write requests receive a referral to a writable DC."}
+      - {id: C, text: "A client reads a user object over LDAP", explanation: "Incorrect. Reads are served locally."}
+      - {id: D, text: "A user with a cached password authenticates", explanation: "Incorrect. Authentication of a cached account is handled locally."}
+      - {id: E, text: "A user changes their password", explanation: "Correct. Password changes are forwarded to a writable DC."}
+    answer: [B, E]
+    explanation: "Some state such as lastLogonTimestamp updates and Netlogon secure channel changes are also forwarded to writable DCs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.c-q0022
+    difficulty: medium
+    type: single
+    question: "Which value should the FAS be used to protect, according to its design?"
+    choices:
+      - {id: A, text: "The unicodePwd attribute of privileged accounts", explanation: "Incorrect. Password attributes are controlled by the PRP, not by FAS."}
+      - {id: B, text: "Confidential attributes that a custom application stores", explanation: "Correct. FAS targets non-system attributes."}
+      - {id: C, text: "The member attribute of Domain Admins and other protected groups", explanation: "Incorrect. Group membership attributes are required for logons."}
+      - {id: D, text: "System-critical attributes such as objectSid and objectGUID", explanation: "Incorrect. System-critical attributes cannot be added to the FAS."}
+    answer: [B]
+    explanation: "Common use: an application stores secrets in a custom attribute that branch RODCs should not hold."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original

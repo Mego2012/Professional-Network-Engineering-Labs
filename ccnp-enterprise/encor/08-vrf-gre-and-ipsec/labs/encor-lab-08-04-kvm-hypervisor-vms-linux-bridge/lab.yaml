@@ -1,0 +1,45 @@
+id: encor-lab-08-04-kvm-hypervisor-vms-linux-bridge
+title: Hypervisor Types in Practice - KVM Host, First VMs and the Linux Bridge Virtual Switch
+track: ccnp-encor
+module: 08-vrf-gre-and-ipsec
+difficulty: intermediate
+level: fundamentals
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 2.1.a Describe device virtualization technologies - Hypervisor type 1 and 2"
+  - "ENCOR 350-401 v1.2: 2.1.b Describe device virtualization technologies - Virtual machine"
+  - "ENCOR 350-401 v1.2: 2.1.c Describe device virtualization technologies - Virtual switching"
+scope: exam
+platforms: [physical, vmware-workstation, virtualbox]
+validation_status: static-review
+requirements:
+  - "A Linux host with hardware virtualization (Intel VT-x or AMD-V), 8 GB RAM and 40 GB free disk; Ubuntu Server/Desktop 24.04 LTS (free)"
+  - "Alternative: the same Ubuntu 24.04 as a VM in VMware Workstation or VirtualBox 7 with nested virtualization enabled (free/evaluation)"
+  - "KVM, QEMU and libvirt from the Ubuntu archive (qemu-kvm, libvirt-daemon-system, virtinst - free)"
+  - "Ubuntu 24.04 cloud image (free download from cloud-images.ubuntu.com) for VM1 and VM2"
+  - "Optional: Cisco Catalyst 8000V 17.9+ qcow2 serial-console image you are licensed to use (for example from CML) for VR1; skip VR1 if you do not have it"
+summary: >-
+  The learner proves that the host CPU supports hardware-assisted virtualization, installs KVM/libvirt, classifies
+  every layer of their own setup as type 1 or type 2, creates two virtual machines from a cloud image with thin
+  qcow2 overlays, inspects and changes their virtual hardware, uses snapshots, and dissects the Linux bridge virtual
+  switch (virbr0, an isolated bridge, tap ports, MAC learning) with bridge, ip and tcpdump. Optionally a Catalyst
+  8000V virtual router joins the isolated network as a third VM.
+nodes:
+  - {name: KVM-HOST, type: server, image: "Ubuntu 24.04 LTS (KVM/libvirt host)", role: "Type 1 hypervisor host (KVM kernel module)"}
+  - {name: VIRBR0, type: switch, image: "Linux bridge virbr0 (libvirt default NAT network, vswitch)", role: "Virtual switch 192.168.122.0/24"}
+  - {name: VIRBR10, type: switch, image: "Linux bridge virbr10 (libvirt isolated network, vswitch)", role: "Virtual switch 10.0.100.0/24"}
+  - {name: VM1, type: vm, image: "Ubuntu 24.04 cloud image (KVM guest)", role: "Guest VM, DHCP on default, 10.0.100.11/24 on isolated"}
+  - {name: VM2, type: vm, image: "Ubuntu 24.04 cloud image (KVM guest)", role: "Guest VM, DHCP on default, 10.0.100.12/24 on isolated"}
+  - {name: VR1, type: router, image: "Cat8000v 17.9+ (KVM guest, optional)", config: configs/final/VR1.cfg, role: "Virtual router 10.0.100.1/24"}
+links:
+  - {a: "KVM-HOST:virbr0", b: "VIRBR0:local", subnet: "192.168.122.0/24", note: "host L3 interface on the bridge, NAT to the uplink"}
+  - {a: "VM1:enp1s0", b: "VIRBR0:vnet0", subnet: "192.168.122.0/24", note: "tap port, DHCP from libvirt dnsmasq"}
+  - {a: "VM2:enp1s0", b: "VIRBR0:vnet1", subnet: "192.168.122.0/24", note: "tap port, DHCP from libvirt dnsmasq"}
+  - {a: "KVM-HOST:virbr10", b: "VIRBR10:local", subnet: "10.0.100.0/24", note: "host 10.0.100.254, no forwarding"}
+  - {a: "VM1:enp7s0", b: "VIRBR10:vnet2", subnet: "10.0.100.0/24", note: "second vNIC added with virsh attach-interface"}
+  - {a: "VM2:enp7s0", b: "VIRBR10:vnet3", subnet: "10.0.100.0/24", note: "second vNIC added with virsh attach-interface"}
+  - {a: "VR1:Gi1", b: "VIRBR10:vnet4", subnet: "10.0.100.0/24", note: "optional Catalyst 8000V"}
+objectives:
+  - "encor-350-401-v1.2:2.1.a"
+  - "encor-350-401-v1.2:2.1.b"
+  - "encor-350-401-v1.2:2.1.c"

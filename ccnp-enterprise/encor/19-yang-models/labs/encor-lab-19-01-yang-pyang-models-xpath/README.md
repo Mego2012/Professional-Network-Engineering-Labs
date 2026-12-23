@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `encor-lab-19-01-yang-pyang-models-xpath` |
 | Track / Module | CCNP ENCOR — [19 YANG Models](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | CML, EVE-NG, GNS3 (Cat8000v + Ubuntu); Parts A–B work offline |
+| Requirements | Catalyst 8000V 17.9+ (CML reference image, own licence or free DevNet sandbox), Ubuntu with free pyang/ncclient/requests |
 | Exam mapping | ENCOR 350-401 v1.2 — Automation: YANG, model-driven programmability, JSON/XML payloads |
 | Validation status | Static review — `models/acme-ntp.yang` passes `pyang --lint`; offline scripts executed on the example payloads; device steps not executed |
 
@@ -250,3 +252,17 @@ visible in every model and in the CLI ([R1.cfg](configs/final/R1.cfg)).
 - JSON module-qualification and XPath namespaces are where most payload errors come from.
 
 > **ملاحظة:** النماذج الثلاثة (IETF و OpenConfig و Native) هي واجهات مختلفة للإعدادات نفسها؛ أي تغيير عبر أحدها يظهر في الأخرى وفي الـ CLI.
+
+## 14. Cleanup and Reset
+
+```text
+R1(config)# no interface Loopback301          ! created through OpenConfig in the lab
+```
+
+```bash
+rm -rf models/device/                          # modules downloaded with get_schema.py in Task 6
+unset LAB_NET_USER LAB_NET_PASSWORD
+deactivate && rm -rf .venv
+```
+
+Delete or reset the emulator project (or `configure replace` a saved baseline) to repeat the lab.

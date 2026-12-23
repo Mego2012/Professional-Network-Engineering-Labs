@@ -1,0 +1,42 @@
+id: encor-lab-20-03-flexible-netflow-local-span-basics
+title: Flexible NetFlow and Local SPAN Basics — Records, Monitors, Exporters and a Port Mirror to Wireshark
+track: ccnp-encor
+module: 20-network-assurance
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 105
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 4.2 Configure and verify Flexible NetFlow"
+  - "ENCOR 350-401 v1.2: 4.3 Configure SPAN/RSPAN/ERSPAN (local SPAN)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.9+ for R1 (CML reference platform image or your own licensed image; about 4 GB RAM) - Flexible NetFlow is also available on IOSv 15.9 with the same commands for this lab's tasks"
+  - "Cisco IOSvL2 15.2 for SW1 (CML reference image); SPAN support in IOSvL2 varies by release - Cat9kv or a physical Catalyst switch is the reference platform for Task 6-8"
+  - "Ubuntu 22.04/24.04 VM for COLLECTOR with nfdump and tcpdump, and for MON with tshark/Wireshark (all free)"
+  - "Alpine or Ubuntu containers for PC1, PC2 and SRV1 with iperf3 and curl (free)"
+  - "7 nodes: on CML-Free run PC2 and MON as the same VM with two NICs if you hit the node limit"
+summary: >-
+  A branch router builds a Flexible NetFlow record, monitor and exporter in three separate steps: first a local cache
+  with no exporter, then NetFlow v9 export to nfcapd, then cache timeout tuning. The learner proves which host is the
+  top talker from the cache and from nfdump, then mirrors a user port with local SPAN to a Wireshark host and confirms
+  in the capture what NetFlow only summarised.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Branch router, Flexible NetFlow"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch, local SPAN"}
+  - {name: PC1, type: workstation, image: "Alpine/Ubuntu container", role: "10.0.10.11/24 user, SPAN source"}
+  - {name: PC2, type: workstation, image: "Alpine/Ubuntu container", role: "10.0.10.12/24 user"}
+  - {name: SRV1, type: server, image: "Alpine/Ubuntu container", role: "10.0.100.10/24 iperf3 and HTTP server"}
+  - {name: COLLECTOR, type: server, image: "Ubuntu 22.04/24.04: nfdump, tcpdump", role: "10.0.99.50 NetFlow collector"}
+  - {name: MON, type: server, image: "Ubuntu 22.04/24.04: tshark, Wireshark", role: "SPAN destination, no IP"}
+links:
+  - {a: "R1:Gi1", b: "SRV1:eth0", subnet: "10.0.100.0/24"}
+  - {a: "R1:Gi2", b: "SW1:Gi0/0", note: "802.1Q trunk VLAN 10,99 native 999"}
+  - {a: "SW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/2", b: "PC2:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:Gi0/3", b: "COLLECTOR:eth0", subnet: "10.0.99.0/24"}
+  - {a: "SW1:Gi1/0", b: "MON:eth0", note: "SPAN destination, no IP"}
+objectives:
+  - "encor-350-401-v1.2:4.2"
+  - "encor-350-401-v1.2:4.3"

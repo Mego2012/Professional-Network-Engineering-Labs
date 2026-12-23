@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `encor-lab-03-01-multi-area-ospf-stub-nssa` |
 | Track / Module | CCNP ENCOR — [03 OSPF Advanced](../../README.md) |
+| Level | 3 Advanced |
 | Difficulty | Advanced |
 | Estimated time | 120 minutes |
 | Platforms | GNS3, EVE-NG, CML |
+| Requirements | IOSv 15.9 (CML reference image; CML-Free uses IOL-XE). 5 nodes — fits CML-Free |
 | Image | Cisco IOSv 15.9(3)M (all routers) |
 | Exam mapping | ENCOR 350-401 v1.2 — Infrastructure / Layer 3: OSPF area types, multi-area, summarization, filtering, network types |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
@@ -300,3 +302,10 @@ Configs: [R1](configs/final/R1.cfg) · [R2](configs/final/R2.cfg) ·
 - Reading the LSDB by type is the fastest way to prove what an area design actually does.
 
 > **ملاحظة:** منطقة NSSA لا تحصل على مسار افتراضي تلقائياً، بخلاف المنطقة stub؛ يجب إضافة `default-information-originate` على الـ ABR.
+
+## 14. Cleanup and Reset
+
+1. Reverse the troubleshooting breaks first (area type mismatches, filter-list, summary ranges) so the final configs match `configs/final`.
+2. To remove OSPF from a router: `no router ospf 1`, then check `show running-config | include ospf` for interface-level leftovers.
+3. Full reset: `write erase` and `reload` without saving on all five routers.
+4. GNS3: stop the nodes and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/03-ospf-advanced/labs/encor-lab-03-01-multi-area-ospf-stub-nssa --replace`. CML: Stop → Wipe → Delete the lab.

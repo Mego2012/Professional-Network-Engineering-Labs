@@ -1,0 +1,39 @@
+id: encor-lab-20-05-ipsla-operations-reactions-conditional-debug
+title: IP SLA Performance Operations, Reactions and Tracking with Conditional Debugs and IOS XE Packet Trace
+track: ccnp-encor
+module: 20-network-assurance
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 4.4 Configure and verify IP SLA (udp-jitter with responder, tcp-connect, http, dns, group schedule, reactions, tracking)"
+  - "ENCOR 350-401 v1.2: 4.1 Diagnose network problems using debugs, conditional debugs, ping, SNMP and syslog"
+  - "ENCOR 350-401 v1.2: 6.6 Construct an EEM applet (track-driven syslog notification)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.9+ for R1 (CML reference platform image or your own licensed image; about 4 GB RAM) - needed for the data-plane packet trace in Tasks 8-9"
+  - "Cisco IOSv 15.9 for R2 (CML reference image; CML-Free can use IOL-XE, which also supports ip sla responder)"
+  - "Ubuntu 22.04/24.04 for NMS with chrony, rsyslog, snmptrapd, iperf3 and curl (free)"
+  - "Alpine/Ubuntu container for SRV1 with openssh-server, a web server (nginx or python3 http.server), dnsmasq and iperf3 (free)"
+  - "4 nodes: fits the CML-Free node limit"
+summary: >-
+  A branch router measures a data-centre path with four IP SLA operation types - udp-jitter against a responder for
+  voice quality, tcp-connect, HTTP GET and DNS for the application - schedules three of them as a group, raises SNMPv3
+  traps and syslog through reaction thresholds, and combines the probes in a Boolean track list that drives an EEM
+  message. The learner then induces congestion and a firewall-style fault and diagnoses them with operation-limited
+  IP SLA debugs and the conditional IOS XE data-plane packet trace.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Branch router, IP SLA sender"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "DC edge, IP SLA responder"}
+  - {name: SRV1, type: server, image: "Alpine/Ubuntu container: sshd, http, dnsmasq, iperf3", role: "10.0.100.10/24 application server"}
+  - {name: NMS, type: server, image: "Ubuntu 22.04/24.04: chrony, rsyslog, snmptrapd, iperf3", role: "10.0.99.50 NTP, syslog, trap receiver, traffic generator"}
+links:
+  - {a: "R1:Gi1", b: "R2:Gi0/0", subnet: "10.255.12.0/30"}
+  - {a: "R2:Gi0/1", b: "SRV1:eth0", subnet: "10.0.100.0/24"}
+  - {a: "R1:Gi2", b: "NMS:eth0", subnet: "10.0.99.0/24"}
+objectives:
+  - "encor-350-401-v1.2:4.4"
+  - "encor-350-401-v1.2:4.1"
+  - "encor-350-401-v1.2:6.6"

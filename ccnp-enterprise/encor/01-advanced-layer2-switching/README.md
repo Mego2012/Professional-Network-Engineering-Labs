@@ -349,9 +349,11 @@ It is suspended (`s` flag in `show etherchannel summary`) and does not carry tra
 
 ## Labs
 
-| Lab | Scope | Topics |
-|---|---|---|
-| [encor-lab-01-01-mst-etherchannel-stp-guards](labs/encor-lab-01-01-mst-etherchannel-stp-guards/README.md) | Exam | MST region with two instances, LACP Port-channel, root guard, loop guard, BPDU guard |
+| Lab | Level | Scope | Topics |
+|---|---|---|---|
+| [encor-lab-01-02-trunks-etherchannel-rstp-basics](labs/encor-lab-01-02-trunks-etherchannel-rstp-basics/README.md) | Fundamentals | Exam | DTP mode matrix, static 802.1Q trunks, static/PAgP/LACP EtherChannels, Rapid PVST+ per-VLAN roots |
+| [encor-lab-01-01-mst-etherchannel-stp-guards](labs/encor-lab-01-01-mst-etherchannel-stp-guards/README.md) | Intermediate | Exam | MST region with two instances, LACP Port-channel, root guard, loop guard, BPDU guard |
+| [encor-lab-01-03-layer2-campus-fault-hunt](labs/encor-lab-01-03-layer2-campus-fault-hunt/README.md) | Advanced | Exam | Seven-fault hunt: DTP auto/auto, native VLAN, LACP vs PAgP, EtherChannel guard, MST allowed-VLAN black hole, region mismatch, BPDU guard |
 
 Related: [Module 07 — First Hop Redundancy](../07-first-hop-redundancy/README.md) (align MST roots with FHRP active gateways).
 

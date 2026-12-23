@@ -1,0 +1,40 @@
+id: encor-lab-02-03-pbr-tracked-dual-stack-design
+title: Tracked Dual-Stack PBR Design with Ordered Next Hops and Probe Steering
+track: ccnp-encor
+module: 02-advanced-layer3-routing
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.2.d Describe policy-based routing"
+  - "ENCOR 350-401 v1.2: 4.4 Configure and verify IPSLA"
+  - "ENARSI 300-410 v1.1: 1.6 Configure and verify policy-based routing"
+  - "ENARSI 300-410 v1.1: 4.5 Troubleshoot network performance issues using IP SLA (tracking objects)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.x in autonomous mode (CML reference platform image, or your own licensed image for GNS3/EVE-NG) - CML-Free substitutes IOL-XE"
+  - "Linux host (Alpine or Ubuntu, free) with traceroute and iputils for dual-stack tests"
+  - "5 nodes: fits the 5-node CML-Free limit; about 4 GB RAM per Cat8000v (IOL-XE needs far less)"
+summary: >-
+  A dual-stack branch edge policy-routes staff Internet traffic to a DIA link with ordered, IP SLA-tracked
+  next hops, exempts a SaaS prefix with a deny clause, steers its own SLA probe with a local policy so the
+  probe really tests the DIA path, and then repairs a faulty variant of the policy.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+ (autonomous mode)", config: configs/final/R1.cfg, role: "Branch edge, IPv4/IPv6 PBR, IP SLA"}
+  - {name: R2, type: router, image: "Cat8000v 17.9+", config: configs/final/R2.cfg, role: "MPLS WAN transit (OSPF)"}
+  - {name: R3, type: router, image: "Cat8000v 17.9+", config: configs/final/R3.cfg, role: "DIA provider edge (static routing)"}
+  - {name: R4, type: router, image: "Cat8000v 17.9+", config: configs/final/R4.cfg, role: "HQ, simulated Internet and SaaS prefixes"}
+  - {name: PC1, type: workstation, image: "Alpine Linux / Ubuntu", role: "Staff 10.1.10.11/24, 2001:db8:1:10::11/64"}
+links:
+  - {a: "R1:Gi2", b: "R2:Gi1", subnet: "10.255.1.0/30"}
+  - {a: "R1:Gi3", b: "R3:Gi1", subnet: "10.255.2.0/30", note: "DIA, not an OSPF transit"}
+  - {a: "R2:Gi2", b: "R4:Gi1", subnet: "10.255.3.0/30"}
+  - {a: "R3:Gi2", b: "R4:Gi2", subnet: "10.255.4.0/30", note: "Internet edge, static on R3"}
+  - {a: "R1:Gi1", b: "PC1:eth0", subnet: "10.1.10.0/24"}
+objectives:
+  - "encor-350-401-v1.2:3.2.d"
+  - "encor-350-401-v1.2:4.4"
+  - "enarsi-300-410-v1.1:1.6"
+  - "enarsi-300-410-v1.1:4.5"

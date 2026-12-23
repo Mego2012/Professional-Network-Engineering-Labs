@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `encor-lab-01-01-mst-etherchannel-stp-guards` |
 | Track / Module | CCNP ENCOR — [01 Advanced Layer 2 Switching](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Intermediate |
 | Estimated time | 90 minutes |
 | Platforms | GNS3, EVE-NG, CML |
+| Requirements | IOSvL2 15.2 (CML reference image; CML-Free uses IOL-L2), VPCS (free). 6 nodes — drop the PCs to fit CML-Free |
 | Image | Cisco IOSvL2 15.2 (all four switches); VPCS for hosts |
 | Exam mapping | ENCOR 350-401 v1.2 — Infrastructure / Layer 2: EtherChannel, RSTP/MST, root guard, BPDU guard |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
@@ -330,3 +332,11 @@ Configs: [DSW1](configs/final/DSW1.cfg) · [DSW2](configs/final/DSW2.cfg) ·
 - Align MST instance roots with the FHRP active router for the same VLANs to avoid traffic crossing the interconnect twice.
 
 > **ملاحظة:** الـ root guard يضع المنفذ في حالة root-inconsistent ويعود تلقائياً عند توقف الـ BPDU الأفضل، بينما الـ BPDU guard يعطّل المنفذ (err-disabled) ويحتاج إلى استعادة يدوية أو مؤقت.
+
+## 14. Cleanup and Reset
+
+1. Return the switches to the default mode with `spanning-tree mode rapid-pvst` and clear the region with `no spanning-tree mst configuration`.
+2. Remove the EtherChannel: `no interface Port-channel1` on DSW1 and DSW2, then `default interface range GigabitEthernet0/0 - 1`.
+3. Re-enable any port left err-disabled by the BPDU guard test: `shutdown` / `no shutdown` on the access port.
+4. Full reset: `write erase` and `reload` without saving on all four switches; `clear ip` on the VPCS hosts.
+5. GNS3: stop the nodes and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/01-advanced-layer2-switching/labs/encor-lab-01-01-mst-etherchannel-stp-guards --replace`. CML: Stop → Wipe → Delete the lab.

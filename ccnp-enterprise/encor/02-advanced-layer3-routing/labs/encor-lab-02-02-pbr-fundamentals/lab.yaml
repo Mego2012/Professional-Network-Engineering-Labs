@@ -1,0 +1,36 @@
+id: encor-lab-02-02-pbr-fundamentals
+title: Policy-Based Routing Fundamentals — Ingress Policy, Local Policy and Default Next Hop
+track: ccnp-encor
+module: 02-advanced-layer3-routing
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 60
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.2.d Describe policy-based routing"
+  - "ENARSI 300-410 v1.1: 1.6 Configure and verify policy-based routing"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "VPCS (free, bundled with GNS3) or an Alpine Linux node (CML) as the staff host"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  A branch router sends staff Internet traffic out a direct Internet link with an ingress PBR route-map
+  while all other traffic follows OSPF, adds a local policy for router-originated traffic, and compares
+  set ip next-hop with set ip default next-hop.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Branch edge with PBR"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "MPLS WAN (preferred by OSPF)"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Direct Internet access path"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "HQ servers 10.0.100.0/24 and simulated Internet 198.51.100.0/24"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "Staff 10.1.10.11/24"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.1.0/30"}
+  - {a: "R1:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.2.0/30", note: "OSPF cost 20 on R1"}
+  - {a: "R2:Gi0/2", b: "R4:Gi0/1", subnet: "10.255.3.0/30"}
+  - {a: "R3:Gi0/2", b: "R4:Gi0/2", subnet: "10.255.4.0/30"}
+  - {a: "R1:Gi0/0", b: "PC1:eth0", subnet: "10.1.10.0/24"}
+objectives:
+  - "encor-350-401-v1.2:3.2.d"
+  - "enarsi-300-410-v1.1:1.6"

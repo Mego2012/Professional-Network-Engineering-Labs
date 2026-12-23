@@ -1,0 +1,35 @@
+id: encor-lab-12-03-traditional-campus-to-fabric-mapping
+title: From Traditional Campus to SD-Access — Inventory, VN/Pool/SGT Mapping and Coexistence Plan
+track: ccnp-encor
+module: 12-sd-access
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 1.3.b Traditional campus interoperating with SD-Access"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco IOSvL2 15.2 (CML reference platform; GNS3/EVE-NG need a legally obtained image) - CML-Free may substitute IOL-L2"
+  - "VPCS or Alpine Linux hosts (free)"
+  - "Python 3.9+ with PyYAML (free) for the design checker"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  The learner inventories a running traditional collapsed-core campus (VLANs, SVIs, trunks, STP root,
+  three security ACLs), translates every construct into its SD-Access equivalent (VN, IP pool with the same
+  anycast gateway, SGT, SGACL contract, underlay, border hand-off, Layer 2 hand-off) in a YAML migration map,
+  and checks the map against eight design criteria with a Python script that reads the live campus config.
+nodes:
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW1.cfg, role: "Collapsed core/distribution - SVIs, ACLs, STP root"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW1.cfg, role: "Access switch"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "VLAN 10 USERS 10.0.10.11/24 gw 10.0.10.1"}
+  - {name: CAM1, type: workstation, image: "VPCS", role: "VLAN 110 CAMERAS 10.0.110.21/24 gw 10.0.110.1"}
+  - {name: PRN1, type: workstation, image: "VPCS", role: "VLAN 40 PRINTERS 10.0.40.31/24 gw 10.0.40.1"}
+links:
+  - {a: "DSW1:Gi0/0", b: "ASW1:Gi0/0", note: "802.1Q trunk 10,20,40,99,110 native 999"}
+  - {a: "ASW1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24", note: "access 10, voice 20"}
+  - {a: "ASW1:Gi0/2", b: "CAM1:eth0", subnet: "10.0.110.0/24"}
+  - {a: "ASW1:Gi0/3", b: "PRN1:eth0", subnet: "10.0.40.0/24"}
+objectives:
+  - "encor-350-401-v1.2:1.3.b"

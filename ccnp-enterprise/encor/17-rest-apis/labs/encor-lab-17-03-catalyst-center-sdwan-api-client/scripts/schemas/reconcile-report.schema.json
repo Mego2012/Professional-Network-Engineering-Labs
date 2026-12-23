@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "reconcile-report.schema.json",
+  "title": "Catalyst Center / SD-WAN Manager reconciliation report (encor-lab-17-03)",
+  "type": "object",
+  "required": ["generated", "sources", "summary", "devices", "evidence"],
+  "additionalProperties": false,
+  "$defs": {
+    "version": {"type": ["string", "null"], "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+[a-z]?)?$"},
+    "ipv4OrNull": {"anyOf": [{"type": "string", "format": "ipv4"}, {"type": "null"}]}
+  },
+  "properties": {
+    "generated": {"type": "string", "format": "date-time"},
+    "sources": {
+      "type": "object",
+      "required": ["catalyst_center", "sdwan_manager"],
+      "additionalProperties": false,
+      "properties": {
+        "catalyst_center": {"type": "string", "pattern": "^https?://"},
+        "sdwan_manager": {"type": "string", "pattern": "^https?://"}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["devices", "in_both", "with_issues"],
+      "additionalProperties": false,
+      "properties": {
+        "devices": {"type": "integer", "minimum": 0},
+        "in_both": {"type": "integer", "minimum": 0},
+        "with_issues": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hostname", "in_catalyst_center", "in_sdwan_manager", "management_ip", "system_ip",
+                     "cc_version", "sdwan_version", "issues"],
+        "additionalProperties": false,
+        "properties": {
+          "hostname": {"type": "string", "minLength": 1},
+          "in_catalyst_center": {"type": "boolean"},
+          "in_sdwan_manager": {"type": "boolean"},
+          "management_ip": {"$ref": "#/$defs/ipv4OrNull"},
+          "system_ip": {"$ref": "#/$defs/ipv4OrNull"},
+          "cc_version": {"$ref": "#/$defs/version"},
+          "sdwan_version": {"$ref": "#/$defs/version"},
+          "issues": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "evidence": {"type": "object", "additionalProperties": {"type": "string"}}
+  }
+}

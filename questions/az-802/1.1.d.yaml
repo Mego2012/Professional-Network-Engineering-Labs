@@ -1,0 +1,343 @@
+certification: az-802
+topic: "1.1.d"
+questions:
+  - id: az-802-1.1.d-q0001
+    difficulty: easy
+    type: single
+    question: "An account appears in both the Allowed list and the Denied list of an RODC's Password Replication Policy. Is its password cached?"
+    choices:
+      - {id: A, text: "It depends on which entry was added most recently to the policy", explanation: "Incorrect. Order of addition has no effect."}
+      - {id: B, text: "No; deny always wins", explanation: "Correct. The Denied list takes precedence over the Allowed list."}
+      - {id: C, text: "Yes, but only if the account is also a member of the branch site's Domain Users", explanation: "Incorrect. Site and group membership do not override deny."}
+      - {id: D, text: "Yes; the Allowed list is evaluated first and wins", explanation: "Incorrect. Allow never overrides deny in the PRP."}
+    answer: [B]
+    explanation: "An account listed in neither list is also not cached; it must be explicitly allowed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0002
+    difficulty: easy
+    type: single
+    question: "What are the default members of the Allowed RODC Password Replication Group?"
+    choices:
+      - {id: A, text: "Domain Admins, Enterprise Admins and Schema Admins", explanation: "Incorrect. These privileged groups are in the Denied group."}
+      - {id: B, text: "All accounts that logged on through any RODC at least once", explanation: "Incorrect. Those accounts are tracked in the authenticated list, not the group."}
+      - {id: C, text: "It has no members", explanation: "Correct. The domain-wide Allowed group is empty by default."}
+      - {id: D, text: "Domain Users and Domain Computers of the whole domain", explanation: "Incorrect. Adding these would cache every account on every RODC."}
+    answer: [C]
+    explanation: "Each RODC's own Allowed list contains this group by default, so membership affects every RODC in the domain."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0003
+    difficulty: easy
+    type: multiple
+    question: "Which two of these are members of the Denied RODC Password Replication Group by default? (Choose two.)"
+    choices:
+      - {id: A, text: "Remote Desktop Users", explanation: "Incorrect. This local group is not part of the denied group."}
+      - {id: B, text: "Authenticated Users", explanation: "Incorrect. This is not a group in the PRP defaults."}
+      - {id: C, text: "Domain Users", explanation: "Incorrect. Domain Users is not denied by default; it is simply not allowed."}
+      - {id: D, text: "krbtgt", explanation: "Correct. The domain krbtgt secret must never be cached on an RODC."}
+      - {id: E, text: "Domain Admins", explanation: "Correct. Privileged groups are denied by default."}
+    answer: [D, E]
+    explanation: "Default members also include Enterprise Admins, Schema Admins, Cert Publishers, Domain Controllers, Group Policy Creator Owners and Read-only Domain Controllers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0004
+    difficulty: medium
+    type: single
+    question: "Branch users must log on during WAN outages. Which accounts should be allowed in BR1-RODC1's PRP?"
+    choices:
+      - {id: A, text: "Only the branch users, because computers authenticate through the hub at startup", explanation: "Incorrect. Computer accounts must also authenticate locally during outages."}
+      - {id: B, text: "Domain Users and Domain Computers, to avoid missing any branch account", explanation: "Incorrect. This caches secrets of the whole domain on the branch RODC."}
+      - {id: C, text: "Only the branch computers, because user logons can fall back to cached logons only", explanation: "Incorrect. Cached credentials on the client do not replace domain authentication for all scenarios."}
+      - {id: D, text: "Branch users and their branch computers", explanation: "Correct. Both the user and computer secrets are needed for an offline logon."}
+    answer: [D]
+    explanation: "Add a branch-specific user group and computer group to the RODC's own Allowed list, not to the domain-wide Allowed group."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/add-addomaincontrollerpasswordreplicationpolicy", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0005
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the effect of the command?
+      ```
+      PS C:\> Add-ADDomainControllerPasswordReplicationPolicy -Identity BR1-RODC1 `
+                -AllowedList "BR1-Users", "BR1-Computers"
+      ```
+    choices:
+      - {id: A, text: "It allows BR1-RODC1 to cache the passwords of the two groups' members", explanation: "Correct. Members can now be cached on that one RODC."}
+      - {id: B, text: "It denies both groups on every RODC except BR1-RODC1", explanation: "Incorrect. The command only adds entries to an allowed list."}
+      - {id: C, text: "It adds both groups to the domain-wide Allowed RODC Password Replication Group", explanation: "Incorrect. Only the PRP of BR1-RODC1 changes."}
+      - {id: D, text: "It immediately copies the passwords of all members of both groups to BR1-RODC1", explanation: "Incorrect. Caching occurs at first authentication or by prepopulation."}
+    answer: [A]
+    explanation: "Use -DeniedList with the same cmdlet to add deny entries, and Remove-ADDomainControllerPasswordReplicationPolicy to remove entries."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/add-addomaincontrollerpasswordreplicationpolicy"]
+    source: original
+
+  - id: az-802-1.1.d-q0006
+    difficulty: medium
+    type: single
+    question: "Which cmdlet shows the accounts whose passwords are currently stored on BR1-RODC1?"
+    choices:
+      - {id: A, text: "Get-ADDomainControllerPasswordReplicationPolicy -Allowed on BR1-RODC1", explanation: "Incorrect. This lists the allowed entries, not what is cached."}
+      - {id: B, text: "Get-ADDomainControllerPasswordReplicationPolicyUsage -AuthenticatedAccounts", explanation: "Incorrect. This lists accounts that authenticated, cached or not."}
+      - {id: C, text: "Get-ADAccountResultantPasswordReplicationPolicy -Identity BR1-RODC1", explanation: "Incorrect. This evaluates the policy for one account against an RODC."}
+      - {id: D, text: "Get-ADDomainControllerPasswordReplicationPolicyUsage -RevealedAccounts", explanation: "Correct. Revealed accounts are those with cached secrets."}
+    answer: [D]
+    explanation: "Revealed = msDS-RevealedList; Authenticated = msDS-AuthenticatedToAccountList."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontrollerpasswordreplicationpolicyusage"]
+    source: original
+
+  - id: az-802-1.1.d-q0007
+    difficulty: medium
+    type: single
+    question: "How can you check whether the PRP of BR1-RODC1 would allow the password of user Sara to be cached?"
+    choices:
+      - {id: A, text: "repadmin /showrepl BR1-RODC1 Sara", explanation: "Incorrect. showrepl reports replication status, not PRP results."}
+      - {id: B, text: "Get-ADUser Sara -Properties msDS-RevealedList on a writable DC", explanation: "Incorrect. msDS-RevealedList is an attribute of the RODC computer object."}
+      - {id: C, text: "Get-ADAccountResultantPasswordReplicationPolicy -Identity Sara -DomainController BR1-RODC1", explanation: "Correct. It returns Allow, Deny or a related result."}
+      - {id: D, text: "gpresult /user Sara /r on BR1-RODC1", explanation: "Incorrect. gpresult shows Group Policy results."}
+    answer: [C]
+    explanation: "The resultant policy evaluates nested group memberships, which is how hidden deny or allow entries are found."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adaccountresultantpasswordreplicationpolicy"]
+    source: original
+
+  - id: az-802-1.1.d-q0008
+    difficulty: medium
+    type: single
+    question: "You want to cache the passwords of new branch employees on BR1-RODC1 before they arrive, while the WAN is still up. What should you do?"
+    choices:
+      - {id: A, text: "Reset each password on BR1-RODC1 directly with Set-ADAccountPassword", explanation: "Incorrect. Password changes are forwarded to a writable DC."}
+      - {id: B, text: "Prepopulate the passwords after allowing the accounts in the PRP", explanation: "Correct. Prepopulation caches secrets before the first logon."}
+      - {id: C, text: "Add the accounts to the Filtered Attribute Set of the forest schema", explanation: "Incorrect. FAS blocks attributes; it does not cache passwords."}
+      - {id: D, text: "Force full replication with repadmin /syncall /AdeP on the hub DC", explanation: "Incorrect. Normal replication never sends unallowed secrets, and allowed ones still wait for a logon or prepopulation."}
+    answer: [B]
+    explanation: "Prepopulate from the RODC's properties (Password Replication Policy > Advanced) or with repadmin /rodcpwdrepl."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repadmin", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0009
+    difficulty: hard
+    type: single
+    question: "Prepopulating the password of user Omar on BR1-RODC1 fails. Omar is a member of BR1-Users, which is allowed. What is the most likely reason?"
+    choices:
+      - {id: A, text: "Omar is in a group that is on the Denied list", explanation: "Correct. Deny wins even through nested membership."}
+      - {id: B, text: "BR1-RODC1 is not the PDC emulator of the domain", explanation: "Incorrect. RODCs cannot be PDC emulators and do not need to be."}
+      - {id: C, text: "Omar has never logged on in the branch site before", explanation: "Incorrect. Prepopulation does not need a prior logon."}
+      - {id: D, text: "The RODC is a Global Catalog server", explanation: "Incorrect. Being a GC does not affect password caching."}
+    answer: [A]
+    explanation: "Check with Get-ADAccountResultantPasswordReplicationPolicy; a nested membership in, for example, Account Operators or Backup Operators blocks caching."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adaccountresultantpasswordreplicationpolicy"]
+    source: original
+
+  - id: az-802-1.1.d-q0010
+    difficulty: hard
+    type: single
+    question: "BR1-RODC1 was stolen. What is the recommended response in AD DS?"
+    choices:
+      - {id: A, text: "Run repadmin /removelingeringobjects against the stolen RODC", explanation: "Incorrect. That is for lingering objects, not compromised secrets."}
+      - {id: B, text: "Delete its account and choose to reset passwords of cached accounts", explanation: "Correct. The deletion wizard can also export the list of affected accounts."}
+      - {id: C, text: "Seize the FSMO roles from the RODC to a writable DC", explanation: "Incorrect. RODCs do not hold FSMO roles."}
+      - {id: D, text: "Disable its computer account and wait for the tombstone lifetime to expire", explanation: "Incorrect. Cached secrets remain valid until passwords are reset."}
+    answer: [B]
+    explanation: "Deleting the RODC account also deletes its krbtgt_NNNNN account, invalidating tickets it issued. Reset computer passwords too, or rejoin the computers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0011
+    difficulty: medium
+    type: single
+    question: "Where should you add a group so that its members' passwords can be cached on ONLY one RODC?"
+    choices:
+      - {id: A, text: "To that RODC's own Allowed list", explanation: "Correct. Each RODC has its own Allowed and Denied lists."}
+      - {id: B, text: "To the Managed By attribute of that RODC object", explanation: "Incorrect. Managed By grants local administrative rights."}
+      - {id: C, text: "To the domain-wide Allowed RODC Password Replication Group", explanation: "Incorrect. That group is on the Allowed list of every RODC in the domain."}
+      - {id: D, text: "To the Read-only Domain Controllers group in the domain", explanation: "Incorrect. That group contains RODC computer accounts."}
+    answer: [A]
+    explanation: "Use the Password Replication Policy tab of the RODC object or Add-ADDomainControllerPasswordReplicationPolicy -Identity <RODC>."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/add-addomaincontrollerpasswordreplicationpolicy"]
+    source: original
+
+  - id: az-802-1.1.d-q0012
+    difficulty: easy
+    type: single
+    question: "In the PRP, what happens to an account that is listed in neither the Allowed list nor the Denied list of an RODC?"
+    choices:
+      - {id: A, text: "Its password is cached on all RODCs but not on writable DCs", explanation: "Incorrect. Writable DCs store all passwords; RODCs cache only allowed ones."}
+      - {id: B, text: "Its password is cached only if it is a member of Domain Users in the domain", explanation: "Incorrect. Implicit membership does not allow caching."}
+      - {id: C, text: "Its password is cached after the first successful logon at the branch", explanation: "Incorrect. Only allowed accounts are cached."}
+      - {id: D, text: "Its password is not cached", explanation: "Correct. Caching is opt-in."}
+    answer: [D]
+    explanation: "Authentication for such accounts is forwarded to a writable DC, so logon depends on the WAN link."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0013
+    difficulty: medium
+    type: single
+    question: "Which attribute of an RODC computer object lists the accounts that authenticated through it, whether or not their secrets were cached?"
+    choices:
+      - {id: A, text: "msDS-NeverRevealGroup", explanation: "Incorrect. This is the Denied list of the RODC."}
+      - {id: B, text: "msDS-RevealedList", explanation: "Incorrect. This lists accounts whose secrets are cached."}
+      - {id: C, text: "msDS-AuthenticatedToAccountList", explanation: "Correct. Exposed as the 'Accounts that have been authenticated to this RODC' view."}
+      - {id: D, text: "msDS-RevealOnDemandGroup", explanation: "Incorrect. This is the Allowed list of the RODC."}
+    answer: [C]
+    explanation: "The authenticated list helps you decide which accounts to add to the Allowed list."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontrollerpasswordreplicationpolicyusage"]
+    source: original
+
+  - id: az-802-1.1.d-q0014
+    difficulty: medium
+    type: multiple
+    question: "Which two actions are part of reviewing and tightening the PRP of BR1-RODC1? (Choose two.)"
+    choices:
+      - {id: A, text: "Add Domain Users to the Allowed list for full coverage", explanation: "Incorrect. This makes the RODC hold every user secret."}
+      - {id: B, text: "List revealed accounts to find privileged accounts that should be denied", explanation: "Correct. Unexpected cached secrets show gaps in the Denied list."}
+      - {id: C, text: "Grant the RODC outbound replication to the hub site", explanation: "Incorrect. RODCs cannot replicate outbound."}
+      - {id: D, text: "Remove krbtgt from the Denied RODC Password Replication Group", explanation: "Incorrect. krbtgt must never be cached."}
+      - {id: E, text: "List authenticated accounts to find branch users who should be allowed", explanation: "Correct. This identifies candidates for caching."}
+    answer: [B, E]
+    explanation: "Run Get-ADDomainControllerPasswordReplicationPolicyUsage with -AuthenticatedAccounts and -RevealedAccounts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontrollerpasswordreplicationpolicyusage"]
+    source: original
+
+  - id: az-802-1.1.d-q0015
+    difficulty: hard
+    type: single
+    question: "A help-desk administrator account is found in the revealed list of BR1-RODC1. After you add its group to the Denied list, what else must you do?"
+    choices:
+      - {id: A, text: "Run repadmin /rodcpwdrepl to remove the cached password", explanation: "Incorrect. rodcpwdrepl prepopulates; it does not purge."}
+      - {id: B, text: "Reset that account's password", explanation: "Correct. The secret is already on the RODC; deny prevents only future caching."}
+      - {id: C, text: "Nothing; adding the group to Denied removes the cached secret", explanation: "Incorrect. Existing cached secrets are not removed by policy changes."}
+      - {id: D, text: "Demote BR1-RODC1 and promote it again with the same name", explanation: "Incorrect. Not required; resetting the password invalidates the cached copy."}
+    answer: [B]
+    explanation: "After the reset, the RODC holds an outdated secret and must forward authentication for that account."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0016
+    difficulty: medium
+    type: single
+    question: "Which Default entries does the Password Replication Policy of a new RODC contain?"
+    choices:
+      - {id: A, text: "Only the branch site's users allowed, read from the site object", explanation: "Incorrect. Sites are not used to populate the PRP."}
+      - {id: B, text: "Domain Users and Domain Computers allowed; only Domain Admins denied", explanation: "Incorrect. Domain Users is not allowed by default."}
+      - {id: C, text: "No entries; every RODC starts with an empty policy", explanation: "Incorrect. The policy has default allow and deny entries."}
+      - {id: D, text: "The Allowed group is allowed; the Denied group and operator groups are denied", explanation: "Correct. Account Operators, Administrators, Backup Operators and Server Operators are denied too."}
+    answer: [D]
+    explanation: "Default per-RODC deny entries include the Denied RODC Password Replication Group, Account Operators, Administrators, Backup Operators and Server Operators."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0017
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exhibit. Why will Lina's password not be cached on BR1-RODC1?
+      ```
+      PS C:\> Get-ADAccountResultantPasswordReplicationPolicy -Identity Lina `
+                -DomainController BR1-RODC1
+      DenyExplicit
+
+      PS C:\> (Get-ADPrincipalGroupMembership Lina).Name
+      Domain Users
+      BR1-Users
+      Backup Operators
+      ```
+    choices:
+      - {id: A, text: "Backup Operators is denied in the RODC's PRP, and deny overrides BR1-Users", explanation: "Correct. Built-in operator groups are denied by default."}
+      - {id: B, text: "BR1-Users is missing from the domain-wide Allowed RODC Password Replication Group", explanation: "Incorrect. An allowed group on the RODC's own list is sufficient."}
+      - {id: C, text: "Lina has never authenticated through BR1-RODC1, so the result is DenyExplicit", explanation: "Incorrect. Authentication history does not cause DenyExplicit."}
+      - {id: D, text: "Domain Users is on the Denied list of every RODC by default", explanation: "Incorrect. Domain Users is not denied by default."}
+    answer: [A]
+    explanation: "DenyExplicit means an explicit deny entry matched the account or one of its groups; remove the privileged membership if Lina should be cached."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adaccountresultantpasswordreplicationpolicy"]
+    source: original
+
+  - id: az-802-1.1.d-q0018
+    difficulty: medium
+    type: single
+    question: "Which repadmin command prepopulates the password of a single user on BR1-RODC1 from DC01?"
+    choices:
+      - {id: A, text: "repadmin /showobjmeta BR1-RODC1 \"CN=Lina,OU=BR1,DC=corp,DC=example,DC=com\" /cache", explanation: "Incorrect. showobjmeta shows replication metadata only."}
+      - {id: B, text: "repadmin /syncall BR1-RODC1 \"CN=Lina,OU=BR1,DC=corp,DC=example,DC=com\" /AdeP", explanation: "Incorrect. syncall synchronizes partitions, not one account's secret."}
+      - {id: C, text: "repadmin /rodcpwdrepl BR1-RODC1 DC01 \"CN=Lina,OU=BR1,DC=corp,DC=example,DC=com\"", explanation: "Correct. rodcpwdrepl replicates an allowed password to the RODC."}
+      - {id: D, text: "repadmin /replicate BR1-RODC1 DC01 \"CN=Lina,OU=BR1,DC=corp,DC=example,DC=com\" /pwd", explanation: "Incorrect. replicate syncs a naming context; there is no /pwd option."}
+    answer: [C]
+    explanation: "The account must be allowed by the PRP, otherwise prepopulation fails."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repadmin"]
+    source: original
+
+  - id: az-802-1.1.d-q0019
+    difficulty: easy
+    type: single
+    question: "Why should privileged administrator accounts never be cached on an RODC?"
+    choices:
+      - {id: A, text: "Caching them would make the RODC writable", explanation: "Incorrect. Caching never changes the RODC to writable."}
+      - {id: B, text: "They are not replicated to any DC in the domain", explanation: "Incorrect. Writable DCs store all secrets."}
+      - {id: C, text: "Theft of the RODC would expose credentials that control the domain", explanation: "Correct. Privileged secrets turn a branch theft into a domain compromise."}
+      - {id: D, text: "Privileged accounts cannot log on to RODCs or to computers in RODC sites", explanation: "Incorrect. They can log on; their authentication is forwarded."}
+    answer: [C]
+    explanation: "Administrators should use separate accounts, which are denied on RODCs, when working in branches."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0020
+    difficulty: medium
+    type: single
+    question: "A branch administrator group needs to install updates on BR1-RODC1 but must not have any rights on other DCs. What should you configure?"
+    choices:
+      - {id: A, text: "Add the group to the RODC's Allowed PRP list", explanation: "Incorrect. PRP controls password caching, not administration rights."}
+      - {id: B, text: "Set the RODC computer object's Managed By attribute to the group", explanation: "Correct. This gives local administrative rights on that RODC only."}
+      - {id: C, text: "Add the group to Domain Admins and set a logon hours restriction", explanation: "Incorrect. Domain Admins controls the entire domain."}
+      - {id: D, text: "Add the group to Server Operators in the domain", explanation: "Incorrect. Server Operators applies to every DC."}
+    answer: [B]
+    explanation: "Administrator role separation is part of RODC account security: delegated administrators do not get domain-wide privileges."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.d-q0021
+    difficulty: hard
+    type: single
+    question: "After an RODC was deleted with password reset selected, branch computers cannot use the secure channel. Why, and what fixes it?"
+    choices:
+      - {id: A, text: "Their computer passwords were reset; rejoin them or reset the secure channel", explanation: "Correct. Resetting cached computer passwords breaks their secure channel."}
+      - {id: B, text: "The computers were removed from Domain Computers; add them back", explanation: "Incorrect. Group memberships are not changed."}
+      - {id: C, text: "The branch site was deleted; recreate it in Sites and Services", explanation: "Incorrect. Deleting the RODC does not delete the site."}
+      - {id: D, text: "The domain krbtgt was deleted; reset it twice on the PDC emulator", explanation: "Incorrect. Only the RODC's own krbtgt is deleted."}
+    answer: [A]
+    explanation: "Use Test-ComputerSecureChannel -Repair -Credential (Get-Credential) on the computers, or rejoin them to the domain."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-", "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel"]
+    source: original
+
+  - id: az-802-1.1.d-q0022
+    difficulty: medium
+    type: config-task
+    question: "Write PowerShell that (1) allows the BR1-Users and BR1-Computers groups on BR1-RODC1, (2) denies BR1-Admins on BR1-RODC1, and (3) lists the accounts whose secrets are cached on it."
+    model_answer: |-
+      Add-ADDomainControllerPasswordReplicationPolicy -Identity BR1-RODC1 `
+          -AllowedList "BR1-Users", "BR1-Computers"
+      Add-ADDomainControllerPasswordReplicationPolicy -Identity BR1-RODC1 `
+          -DeniedList "BR1-Admins"
+      Get-ADDomainControllerPasswordReplicationPolicyUsage -Identity BR1-RODC1 `
+          -RevealedAccounts | Select-Object Name, ObjectClass
+    explanation: "The same cmdlet takes -AllowedList or -DeniedList; usage queries use -RevealedAccounts or -AuthenticatedAccounts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/add-addomaincontrollerpasswordreplicationpolicy", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontrollerpasswordreplicationpolicyusage"]
+    source: original
+
+  - id: az-802-1.1.d-q0023
+    difficulty: medium
+    type: single
+    question: "Which statement about adding a group to an RODC's Allowed list is correct?"
+    choices:
+      - {id: A, text: "Secrets are cached only after the RODC restarts", explanation: "Incorrect. No restart is needed."}
+      - {id: B, text: "Secrets are cached only for members who are also in the Denied list", explanation: "Incorrect. Deny prevents caching."}
+      - {id: C, text: "Secrets of all members are replicated within 15 minutes by the KCC", explanation: "Incorrect. The KCC builds topology; it does not trigger secret caching."}
+      - {id: D, text: "Secrets are cached at the next logon through that RODC or by prepopulation", explanation: "Correct. Allowing does not push secrets by itself."}
+    answer: [D]
+    explanation: "Before a WAN outage, prepopulate to make sure secrets are present."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original

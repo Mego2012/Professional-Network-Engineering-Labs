@@ -321,6 +321,8 @@ CoS lives in the 802.1Q tag and is lost when a router removes the Layer 2 header
 | Lab | Scope | Topics |
 |---|---|---|
 | [encor-lab-10-01-mqc-dscp-llq-policing-shaping](labs/encor-lab-10-01-mqc-dscp-llq-policing-shaping/README.md) | Exam | MQC classification and DSCP marking, hierarchical shaping with LLQ/CBWFQ/WRED, provider policing |
+| [encor-lab-10-02-interpret-qos-predict-and-measure](labs/encor-lab-10-02-interpret-qos-predict-and-measure/README.md) | Exam | Interpreting a policy set: match-all trust, two-rate three-colour policer, HQoS bandwidth arithmetic, prediction worksheet verified with counters |
+| [encor-lab-10-03-qos-policy-troubleshooting](labs/encor-lab-10-03-qos-policy-troubleshooting/README.md) | Exam | Five QoS tickets: policy direction, class order, queue DSCP mismatch, shaper units, voice policer sizing |
 
 ## References
 

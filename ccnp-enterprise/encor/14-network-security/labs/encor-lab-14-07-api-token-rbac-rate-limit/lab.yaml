@@ -1,0 +1,32 @@
+id: encor-lab-14-07-api-token-rbac-rate-limit
+title: API Token Lifecycle, Role-Based Authorization and Rate Limiting with a Mock Controller API
+track: ccnp-encor
+module: 14-network-security
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — describe REST API security"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.x (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE; any router image works because R1 only routes and filters"
+  - "Two Ubuntu 22.04/24.04 nodes (free) with Python 3.10+, openssl, curl, jq and tcpdump/Wireshark; the mock controller and client use only the Python standard library"
+  - "Optional Ubuntu PC1 (free) for the exposure test; the Python part also runs on a single laptop over 127.0.0.1"
+summary: >-
+  A standard-library Python mock controller issues short-lived tokens after HTTP Basic login, enforces an admin vs
+  observer role, rate-limits each token with 429 and Retry-After, revokes tokens and writes an audit log that never
+  contains a token. The learner captures token theft over plain HTTP, issues a certificate, drives the API with curl and
+  a reference client that re-authenticates on 401 and backs off on 429, and limits API exposure with an ACL on R1.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.x", config: configs/final/R1.cfg, role: "Router with API exposure ACL"}
+  - {name: AUTOMATION, type: vm, image: "Ubuntu Linux 22.04 (Python 3, curl, jq)", role: "10.0.99.50 API client"}
+  - {name: CONTROLLER, type: server, image: "Ubuntu Linux 22.04 (Python 3 mock controller)", role: "10.0.100.30 mock controller API :8443"}
+  - {name: PC1, type: workstation, image: "Ubuntu Linux 22.04 (curl)", role: "10.0.10.10 unauthorised client"}
+links:
+  - {a: "R1:Gi1", b: "AUTOMATION:eth0", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi2", b: "CONTROLLER:eth0", subnet: "10.0.100.0/24"}
+  - {a: "R1:Gi3", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+objectives:
+  - "encor-350-401-v1.2:5.3"

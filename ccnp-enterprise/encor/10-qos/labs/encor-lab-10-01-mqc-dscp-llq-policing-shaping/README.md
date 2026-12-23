@@ -6,10 +6,12 @@
 |---|---|
 | Lab ID | `encor-lab-10-01-mqc-dscp-llq-policing-shaping` |
 | Track / Module | CCNP ENCOR — [10 Quality of Service](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level`) |
 | Difficulty | Advanced |
 | Estimated time | 90 minutes |
 | Platforms | GNS3, EVE-NG, CML |
 | Image | Cisco Catalyst 8000V (IOS-XE 17.x) for R1 and ISP1; Linux hosts with `iperf3` (or VPCS for reachability only) |
+| Requirements | See lab.yaml `requirements`: Cisco Catalyst 8000V 17.x (CML reference platform; GNS3/EVE-NG need a legally obtained image); Linux hosts with iperf3 (Alpine/Ubuntu, free) - VPCS works for reachability only |
 | Exam mapping | ENCOR 350-401 v1.2 — Architecture: interpret wired QoS configurations (components, policy) |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -314,3 +316,10 @@ contract at 50 Mbps and now rarely drops. Configs: [R1](configs/final/R1.cfg) ·
 - `show policy-map interface` is the single most important QoS verification command — learn to read offered rate, drops and queue depth per class.
 
 > **ملاحظة:** طابور الأولوية (LLQ) يُقيَّد تلقائياً بمعدله أثناء الازدحام، لذلك إذا وصلت حركة غير صوتية بعلامة EF فإنها ستزاحم الصوت الحقيقي.
+
+## 14. Cleanup and Reset
+
+1. Delete the GNS3/CML project, or on R1 remove `service-policy` statements from Gi1, Gi2 and Gi3 and then the policy-maps and class-maps (`no policy-map PM-WAN-SHAPE-50M` etc.).
+2. On ISP1 remove `service-policy input PM-POLICE-50M` from Gi1 and the policy-map.
+3. Stop `iperf3 -s` on SRV1 and any client loops on PC1/PHONE1 (`pkill iperf3`).
+4. Run `clear counters` and `clear policy-map counters` (where supported) before repeating the lab so counters start from zero.

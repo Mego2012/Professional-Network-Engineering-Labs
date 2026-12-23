@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `encor-lab-14-01-infrastructure-security` |
 | Track / Module | CCNP ENCOR — [14 Network Security](../../README.md) |
+| Level | 3 Advanced |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | CML, EVE-NG, GNS3 (IOSv, IOSvL2, Linux or ISE VM) |
+| Requirements | IOSv 15.9 / IOSvL2 15.2 (CML reference images), Ubuntu with FreeRADIUS 3 + tac_plus-ng (free) or ISE evaluation, wpa_supplicant; 7 nodes (exceeds CML-Free) |
 | Exam mapping | ENCOR 350-401 v1.2 — Security: device access control, infrastructure security (ACLs, CoPP), NAC |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -289,3 +291,11 @@ management, ICMP and class-default. SW1 runs TACACS+ for admins and RADIUS for 8
 - Roll NAC out in monitor mode first; MAB needs a maintained endpoint database or profiling.
 
 > **ملاحظة:** الطريقة التالية في الـ method list تُجرَّب فقط إذا لم يستجب الخادم (error)، وليس إذا رفض كلمة المرور (reject).
+
+## 14. Cleanup and Reset
+
+1. On R1 and SW1 remove the AAA configuration from the console first: `no aaa new-model` (this also removes the method lists from the lines), then `no tacacs server TAC1` and `no radius server RAD1`.
+2. On R1 remove the CoPP policy (`control-plane` → `no service-policy input COPP-POLICY`), the iACL (`no ip access-group IACL-OUTSIDE-IN in` on Gi0/0) and uRPF (`no ip verify unicast source reachable-via` on Gi0/0 and Gi0/1).
+3. On SW1 `default interface range GigabitEthernet0/1 - 2` to clear the 802.1X/MAB port settings and `no dot1x system-auth-control`.
+4. On the Linux AAA server remove the lab clients and users from `/etc/freeradius/3.0/clients.conf`, `/etc/freeradius/3.0/mods-config/files/authorize` and the tac_plus-ng configuration, then restart the services (or revert the VM snapshot).
+5. Full reset: `write erase` and `reload` on R1, SW1 and ISP without saving. GNS3: delete the project or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security --replace`. CML: Stop → Wipe → Delete the lab.

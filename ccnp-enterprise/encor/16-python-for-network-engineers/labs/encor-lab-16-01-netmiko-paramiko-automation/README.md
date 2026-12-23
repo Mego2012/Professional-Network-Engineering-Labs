@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `encor-lab-16-01-netmiko-paramiko-automation` |
 | Track / Module | CCNP ENCOR — [16 Python for Network Engineers](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
 | Platforms | CML, EVE-NG, GNS3 (IOSv, IOSvL2, Ubuntu VM/container) |
+| Requirements | IOSv 15.9 ×2 + IOSvL2 15.2 (CML reference images or own licences; IOL on CML-Free), Ubuntu with free Python packages |
 | Exam mapping | ENCOR 350-401 v1.2 — Automation: interpret Python components and scripts; JSON |
 | Validation status | Static review — scripts pass `ruff` (E,F,W,B,S) and their `--dry-run`/offline modes were executed; not run against devices |
 
@@ -247,3 +249,16 @@ informational`. Collection output is JSON per device; backups are timestamped te
 - Keep secrets out of code and files; keep host-key checking on.
 
 > **ملاحظة:** الأدوات الآمنة تجعل التشغيل التجريبي هو الافتراضي، وتطلب تحديد الأجهزة صراحة قبل أي تغيير.
+
+## 14. Cleanup and Reset
+
+```bash
+rm -rf output/ backups/                       # JSON collections and pre-change backups
+unset LAB_NET_USER LAB_NET_PASSWORD
+deactivate && rm -rf .venv
+ssh-keygen -R 10.0.99.11; ssh-keygen -R 10.0.99.12   # forget lab host keys if the devices are rebuilt
+```
+
+Revert any change pushed with `push_config.py --commit` by restoring the backup it wrote
+(`configure replace flash:<backup>` after copying it to the device) or by deleting and recreating the emulator project
+from `configs/final/`.

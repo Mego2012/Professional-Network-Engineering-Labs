@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `encor-lab-12-01-lisp-fabric-isis-underlay` |
 | Track / Module | CCNP ENCOR — [12 SD-Access](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level`) |
 | Difficulty | Advanced |
 | Estimated time | 120 minutes |
 | Platforms | CML, EVE-NG, GNS3 (Cat8000v) |
+| Requirements | See lab.yaml `requirements`: Cisco Catalyst 8000V 17.9+ (CML reference platform; GNS3/EVE-NG need a legally obtained image) - LISP is in the base feature set; Alpine Linux or VPCS hosts (free) |
 | Exam mapping | ENCOR 350-401 v1.2 — Architecture: SD-Access control/data plane; Virtualization: LISP |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
 
@@ -293,3 +295,9 @@ and resolve each other on demand. Configs: [CP-BN1](configs/final/CP-BN1.cfg) ·
 - Be explicit about which fabric features need Catalyst Center, Catalyst 9000 and ISE.
 
 > **ملاحظة:** الـ underlay يعرف عناوين الـ Loopback فقط (RLOC)؛ شبكات المستخدمين (EID) تُسجَّل في الـ Map-Server ولا تدخل IS-IS أبداً.
+
+## 14. Cleanup and Reset
+
+1. Delete the GNS3/CML project, or remove `router lisp` from all four routers (`no router lisp`) and then `no router isis UNDERLAY`.
+2. Clear any remaining map-cache with `clear ip lisp instance-id 4099 map-cache` if you keep the routers for another lab.
+3. Restore `configs/final` if a troubleshooting scenario left a wrong key or EID record behind.

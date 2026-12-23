@@ -1,0 +1,45 @@
+id: encor-lab-01-03-layer2-campus-fault-hunt
+title: Layer 2 Campus Fault Hunt — DTP, Native VLAN, EtherChannel and MST Region Faults
+track: ccnp-encor
+module: 01-advanced-layer2-switching
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.1.a Troubleshoot static and dynamic 802.1q trunking protocols"
+  - "ENCOR 350-401 v1.2: 3.1.b Troubleshoot static and dynamic EtherChannels"
+  - "ENCOR 350-401 v1.2: 3.1.c Configure and verify MST and STP enhancements (root guard, BPDU guard)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-L2"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as hosts"
+  - "6 nodes: exceeds the 5-node CML-Free limit by one - drop PC1 and test VLAN 10 from the DSW2 SVI, or use CML Personal, GNS3 or EVE-NG"
+summary: >-
+  A four-switch MST campus is delivered with seven Layer 2 faults (DTP auto/auto, native VLAN mismatch,
+  LACP vs PAgP, LACP vs mode on with EtherChannel guard, an allowed-VLAN gap that MST turns into a black
+  hole, an MST revision mismatch and a misplaced BPDU guard). The learner isolates and fixes each one.
+nodes:
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW1.cfg, role: "MST root CIST and MSTI 1"}
+  - {name: DSW2, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW2.cfg, role: "MST root MSTI 2"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW1.cfg}
+  - {name: ASW2, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW2.cfg}
+  - {name: PC1, type: workstation, image: "VPCS", role: "VLAN 10 USERS 10.0.10.11/24"}
+  - {name: PC2, type: workstation, image: "VPCS", role: "VLAN 20 VOICE 10.0.20.12/24"}
+links:
+  - {a: "DSW1:Gi0/0", b: "DSW2:Gi0/0", note: "Po1 LACP member"}
+  - {a: "DSW1:Gi0/1", b: "DSW2:Gi0/1", note: "Po1 LACP member"}
+  - {a: "DSW1:Gi0/2", b: "ASW1:Gi0/0", note: "trunk"}
+  - {a: "DSW2:Gi0/2", b: "ASW1:Gi0/1", note: "trunk"}
+  - {a: "DSW1:Gi0/3", b: "ASW2:Gi0/0", note: "trunk"}
+  - {a: "DSW2:Gi0/3", b: "ASW2:Gi0/1", note: "Po2 LACP member"}
+  - {a: "DSW2:Gi1/0", b: "ASW2:Gi0/2", note: "Po2 LACP member"}
+  - {a: "ASW1:Gi1/0", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW2:Gi1/0", b: "PC2:eth0", subnet: "10.0.20.0/24"}
+objectives:
+  - "encor-350-401-v1.2:3.1.a"
+  - "encor-350-401-v1.2:3.1.b"
+  - "encor-350-401-v1.2:3.1.c"
+  - "ccna-200-301-v1.1:2.2.c"
+  - "ccna-200-301-v1.1:2.5.d"

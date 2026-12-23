@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `encor-lab-09-01-pim-sm-static-rp-igmp` |
 | Track / Module | CCNP ENCOR — [09 IP Multicast](../../README.md) |
+| Level | 3 Advanced |
 | Difficulty | Advanced |
 | Estimated time | 90 minutes |
 | Platforms | GNS3, EVE-NG, CML |
+| Requirements | IOSv 15.9 (CML reference image; CML-Free uses IOL-XE). 6 nodes — merge SRC into R1 (loopback source) to fit CML-Free |
 | Image | Cisco IOSv 15.9(3)M (all nodes; SRC and RCV are IOSv routers acting as hosts) |
 | Exam mapping | ENCOR 350-401 v1.2 — IP Services: RPF check, PIM SM, IGMP v2/v3, SSM |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
@@ -272,3 +274,10 @@ uses only the (S,G) tree. Configs: [R1](configs/final/R1.cfg) ·
 - Flags in `show ip mroute` (`S`, `C`, `J`, `T`, `F`, `P`, `s`) tell the story of how state was built.
 
 > **ملاحظة:** فحص RPF يعتمد على جدول التوجيه العادي (unicast)؛ أي تغيير في الـ OSPF cost قد ينقل مسار الـ multicast.
+
+## 14. Cleanup and Reset
+
+1. Stop the test streams on SRC (`Ctrl+Shift+6` on the extended ping) and remove the joins on RCV: `no ip igmp join-group ...` under the receiver interface.
+2. Remove multicast: `no ip pim sparse-mode` on every interface, `no ip pim rp-address ...`, `no ip pim ssm ...` and `no ip multicast-routing`.
+3. Full reset: `write erase` and `reload` without saving on all six routers.
+4. GNS3: stop the nodes and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/09-multicast/labs/encor-lab-09-01-pim-sm-static-rp-igmp --replace`. CML: Stop → Wipe → Delete the lab.

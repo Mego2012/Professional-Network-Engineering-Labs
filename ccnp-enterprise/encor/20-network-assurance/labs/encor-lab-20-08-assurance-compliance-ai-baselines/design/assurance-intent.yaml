@@ -1,0 +1,24 @@
+# Assurance intent (reference solution): what every device must send to Catalyst Center (stand-in
+# 10.0.99.20) so that health scores, issues, client data and application data are complete.
+# Check it with: python3 ../scripts/readiness_check.py validate assurance-intent.yaml
+collector: 10.0.99.20
+ntp_servers: [10.0.99.20]
+syslog:
+  level: informational          # minimum detail that must reach the collector
+  source_interface: Loopback0
+  source_interface_by_role:     # Layer 2 access switches have no loopback
+    access-switch: Vlan99
+snmp:
+  version: v3
+  security: priv                # authPriv
+  trap_user: ccsnmp
+netflow:
+  port: 6007
+  protocol: ipfix
+wired_client_data:
+  policy_name: CC-IPDT          # device-tracking policy for wired endpoint data
+mgmt_prefix: 10.0.0.0/16
+devices:
+  BR1-R1:  {site: Global/EMEA/Branch-1, role: router,          platform: iosxe, aliases: [R1]}
+  BR1-SW1: {site: Global/EMEA/Branch-1, role: access-switch,   platform: iosxe, aliases: [SW1]}
+  HQ-CSW1: {site: Global/EMEA/HQ,       role: core-switch,     platform: iosxe}

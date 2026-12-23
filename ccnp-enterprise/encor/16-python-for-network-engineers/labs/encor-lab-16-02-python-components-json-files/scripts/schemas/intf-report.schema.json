@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "intf-report.schema.json",
+  "title": "Interface report written by intf_inventory.py",
+  "type": "object",
+  "required": ["device", "interface_count", "admin_down", "interfaces"],
+  "additionalProperties": false,
+  "properties": {
+    "device": {"type": "string", "minLength": 1},
+    "interface_count": {"type": "integer", "minimum": 0},
+    "admin_down": {"type": "array", "items": {"type": "string"}},
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "ipv4", "state"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "ipv4": {"type": "string"},
+          "state": {"enum": ["up", "up-no-ip", "admin-down"]}
+        }
+      }
+    }
+  }
+}

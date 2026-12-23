@@ -1,0 +1,24 @@
+! Sample "show running-config" excerpt captured from BR1-SW1 (written for this lab).
+hostname BR1-SW1
+ntp server 10.0.99.20
+logging source-interface Vlan99
+logging trap informational
+logging host 10.0.99.20
+snmp-server community public RO
+snmp-server group CC-GRP v3 priv read CC-VIEW access CC-MGMT
+snmp-server host 10.0.99.20 version 3 priv ccsnmp
+netconf-yang
+device-tracking policy CC-IPDT
+ tracking enable
+interface GigabitEthernet1/0/1
+ switchport mode access
+ switchport access vlan 10
+ device-tracking attach-policy CC-IPDT
+interface GigabitEthernet1/0/2
+ switchport mode access
+ switchport access vlan 10
+interface GigabitEthernet1/0/24
+ switchport mode trunk
+interface Vlan99
+ ip address 10.1.99.2 255.255.255.0
+end

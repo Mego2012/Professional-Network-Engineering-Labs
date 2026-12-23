@@ -1,0 +1,327 @@
+certification: az-802
+topic: "3.1.e"
+questions:
+  - id: az-802-3.1.e-q0001
+    difficulty: easy
+    type: single
+    question: "Which Hyper-V integration service is turned off by default on a new Windows VM?"
+    choices:
+      - {id: A, text: "Guest Service Interface", explanation: "Correct. all integration services except Guest Service Interface are on by default."}
+      - {id: B, text: "Heartbeat, which reports whether the guest responds", explanation: "Incorrect. Heartbeat is on by default."}
+      - {id: C, text: "Time Synchronization with the host clock", explanation: "Incorrect. Time Synchronization is on by default."}
+      - {id: D, text: "Operating system shutdown from the host", explanation: "Incorrect. Shutdown is on by default."}
+    answer: [A]
+    explanation: "Guest Service Interface must be enabled before Copy-VMFile can copy files from the host into the guest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0002
+    difficulty: easy
+    type: single
+    question: "Which integration service lets the host cleanly shut down the guest OS without signing in to it?"
+    choices:
+      - {id: A, text: "Heartbeat service that monitors the guest", explanation: "Incorrect. Heartbeat only reports that the guest is responding."}
+      - {id: B, text: "Operating system shutdown", explanation: "Correct. the Shutdown service lets Stop-VM or the host request a clean guest shutdown."}
+      - {id: C, text: "Key-Value Pair Exchange between host and guest", explanation: "Incorrect. KVP exchanges data such as the guest's IP addresses."}
+      - {id: D, text: "Volume Shadow Copy Requestor (Backup)", explanation: "Incorrect. the VSS service supports backups and production checkpoints."}
+    answer: [B]
+    explanation: "Without the Shutdown service, Stop-VM has to turn the VM off (like pulling the power)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0003
+    difficulty: easy
+    type: powershell
+    question: "Which command enables Guest Service Interface for VM APP01?"
+    choices:
+      - {id: A, text: "Set-VM -Name APP01 -GuestServiceInterface On", explanation: "Incorrect. Set-VM has no such parameter."}
+      - {id: B, text: "Start-Service -Name vmicguestinterface -ComputerName HV01", explanation: "Incorrect. the service runs in the guest; enabling it on the host is done with the Hyper-V cmdlet."}
+      - {id: C, text: "Enable-VMIntegrationService -VMName APP01 -Name 'Guest Service Interface'", explanation: "Correct. this turns the service on for the VM; it then starts in the guest."}
+      - {id: D, text: "Add-VMIntegrationService -VMName APP01 -Name GuestServices", explanation: "Incorrect. there is no Add-VMIntegrationService cmdlet."}
+    answer: [C]
+    explanation: "Get-VMIntegrationService lists services with Enabled and PrimaryStatusDescription."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0004
+    difficulty: medium
+    type: single
+    question: "How are integration services normally kept up to date in a Windows Server 2016 or later guest?"
+    choices:
+      - {id: A, text: "By inserting vmguest.iso from the VMConnect Action menu", explanation: "Incorrect. the integration services setup disk was removed for modern guests."}
+      - {id: B, text: "By running Update-VMVersion on the host", explanation: "Incorrect. Update-VMVersion upgrades the VM configuration version, not guest components."}
+      - {id: C, text: "By reinstalling the Hyper-V role on the host", explanation: "Incorrect. host role reinstallation does not update guests."}
+      - {id: D, text: "Through Windows Update in the guest", explanation: "Correct. Windows guests receive integration components as updates."}
+    answer: [D]
+    explanation: "Linux guests with current kernels have integration services built in and update with the kernel."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0005
+    difficulty: medium
+    type: single
+    question: "Which integration service must be enabled before an administrator runs Copy-VMFile -FileSource Host?"
+    choices:
+      - {id: A, text: "Guest Service Interface", explanation: "Correct. Copy-VMFile uses this service to copy files into the guest."}
+      - {id: B, text: "Key-Value Pair Exchange between host and guest", explanation: "Incorrect. KVP exchanges registry-based data, not files."}
+      - {id: C, text: "Volume Shadow Copy Requestor for backups", explanation: "Incorrect. the VSS service supports backups."}
+      - {id: D, text: "Heartbeat with guest health reporting", explanation: "Incorrect. Heartbeat reports health only."}
+    answer: [A]
+    explanation: "Copy-VMFile copies from host to guest only; the service is disabled by default."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0006
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. What is the most likely state of VM APP01?"
+    exhibit: |-
+      PS C:\> Get-VMIntegrationService -VMName APP01
+
+      VMName Name                    Enabled PrimaryStatusDescription SecondaryStatusDescription
+      ------ ----                    ------- ------------------------ --------------------------
+      APP01  Guest Service Interface False
+      APP01  Heartbeat               True    OK                       OK
+      APP01  Key-Value Pair Exchange True    No Contact
+      APP01  Shutdown                True    OK
+      APP01  Time Synchronization    True    OK
+      APP01  VSS                     True    OK
+    choices:
+      - {id: A, text: "The VM is turned off", explanation: "Incorrect. integration service status is not reported as 'No Contact' only for one service if the VM is off; Heartbeat shows OK."}
+      - {id: B, text: "The guest is running but Key-Value Pair Exchange is not responding in the guest", explanation: "Correct. only KVP has no contact; the other services, including Heartbeat, are OK."}
+      - {id: C, text: "Guest Service Interface is enabled and failing", explanation: "Incorrect. it is disabled, so no status is expected."}
+      - {id: D, text: "The host's VMMS service is stopped", explanation: "Incorrect. Get-VMIntegrationService could not return status if VMMS were down."}
+    answer: [B]
+    explanation: "Check the vmickvpexchange service inside the guest; KVP provides data such as IP addresses to the host."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two integration services are part of the six listed for a VM in Hyper-V Manager? (Choose two.)"
+    choices:
+      - {id: A, text: "Heartbeat", explanation: "Correct. it reports that the guest is responding."}
+      - {id: B, text: "PowerShell Direct", explanation: "Incorrect. the PowerShell Direct service (vmicvmsession) exists in the guest but is not one of the six configurable services."}
+      - {id: C, text: "Key-Value Pair Exchange (Data Exchange)", explanation: "Correct. it exchanges key-value data between host and guest."}
+      - {id: D, text: "Dynamic Memory", explanation: "Incorrect. Dynamic Memory is a memory setting, not one of the listed integration services."}
+      - {id: E, text: "Enhanced Session", explanation: "Incorrect. the enhanced session is a host policy and an RDP feature."}
+    answer: [A, C]
+    explanation: "The six: Operating system shutdown, Time synchronization, Data Exchange (KVP), Heartbeat, Backup (VSS), Guest services."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0008
+    difficulty: hard
+    type: single
+    question: "A domain controller VM should follow the domain time hierarchy instead of the Hyper-V host clock during normal operation. What is the recommended configuration?"
+    choices:
+      - {id: A, text: "Disable the Heartbeat integration service", explanation: "Incorrect. Heartbeat has nothing to do with time."}
+      - {id: B, text: "Configure the host to sync from the DC with w32tm /config /syncfromflags:domhier", explanation: "Incorrect. the host's source does not stop the guest's VM IC provider."}
+      - {id: C, text: "Disable the VM IC time provider inside the guest (VMICTimeProvider Enabled = 0)", explanation: "Correct. W32Time then uses the domain hierarchy while the integration service remains for other uses."}
+      - {id: D, text: "Uninstall integration services from the DC", explanation: "Incorrect. this removes other services needed for shutdown, backup and performance."}
+    answer: [C]
+    explanation: "Microsoft recommends disabling the Hyper-V time provider in the guest for DCs instead of only turning off the integration service."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0009
+    difficulty: medium
+    type: single
+    question: "Which integration service lets the host's backup application take an application-consistent backup of a running Windows guest?"
+    choices:
+      - {id: A, text: "Data Exchange with key-value pairs", explanation: "Incorrect. KVP does not coordinate backups."}
+      - {id: B, text: "Guest services for file copy", explanation: "Incorrect. guest services copy files only."}
+      - {id: C, text: "Time synchronization with the host", explanation: "Incorrect. time synchronization is unrelated to backups."}
+      - {id: D, text: "Backup (Volume Shadow Copy Requestor)", explanation: "Correct. VSS in the guest makes the data consistent before the backup or production checkpoint."}
+    answer: [D]
+    explanation: "Production checkpoints also rely on VSS (Windows) or file system freeze (Linux)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints"]
+    source: original
+
+  - id: az-802-3.1.e-q0010
+    difficulty: medium
+    type: single
+    question: "How do current Linux distributions receive Hyper-V integration services?"
+    choices:
+      - {id: A, text: "Built into the kernel and updated with it", explanation: "Correct. Linux Integration Services are upstream in the kernel."}
+      - {id: B, text: "By installing a separate LIS package from the vmguest.iso image on every guest", explanation: "Incorrect. current kernels already include them."}
+      - {id: C, text: "Through Windows Update on the host for each Linux VM", explanation: "Incorrect. Windows Update does not update Linux guests."}
+      - {id: D, text: "Through the Guest Service Interface", explanation: "Incorrect. that service copies files; it does not install drivers."}
+    answer: [A]
+    explanation: "Some daemons such as hv_kvp_daemon run in user space; verify with ps -ef | grep hv."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0011
+    difficulty: easy
+    type: single
+    question: "Which in-guest service name corresponds to the Heartbeat integration service in a Windows guest?"
+    choices:
+      - {id: A, text: "vmictimesync", explanation: "Incorrect. this is Time Synchronization."}
+      - {id: B, text: "vmicheartbeat", explanation: "Correct. Hyper-V Heartbeat Service in the guest."}
+      - {id: C, text: "vmicguestinterface", explanation: "Incorrect. this is Guest Service Interface."}
+      - {id: D, text: "vmickvpexchange", explanation: "Incorrect. this is Key-Value Pair Exchange."}
+    answer: [B]
+    explanation: "Use Get-Service vmic* inside the guest to view all integration services."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0012
+    difficulty: hard
+    type: single
+    question: "Failover Clustering VM monitoring restarts a VM when a service inside it fails. Which integration service must work for this monitoring?"
+    choices:
+      - {id: A, text: "Guest Service Interface for host-to-guest file copy", explanation: "Incorrect. file copy is unrelated."}
+      - {id: B, text: "Time Synchronization with the cluster node clock", explanation: "Incorrect. time sync is unrelated."}
+      - {id: C, text: "Heartbeat", explanation: "Correct. VM monitoring relies on the guest communicating its health to the host."}
+      - {id: D, text: "Volume Shadow Copy Requestor for backups", explanation: "Incorrect. VSS is for backups."}
+    answer: [C]
+    explanation: "Add-ClusterVMMonitoredItem watches a service; the cluster acts on heartbeat/monitoring status."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview"]
+    source: original
+
+  - id: az-802-3.1.e-q0013
+    difficulty: medium
+    type: single
+    question: "An administrator disables the Shutdown integration service on VM APP02 and then runs Stop-VM APP02. What happens?"
+    choices:
+      - {id: A, text: "The guest shuts down cleanly anyway", explanation: "Incorrect. without the Shutdown service the host cannot request a clean shutdown."}
+      - {id: B, text: "The VM enters a saved state", explanation: "Incorrect. Stop-VM does not save the VM unless -Save is used."}
+      - {id: C, text: "The VM is paused", explanation: "Incorrect. pause is a separate action."}
+      - {id: D, text: "Stop-VM cannot request a guest shutdown and prompts to turn the VM off", explanation: "Correct. the host can only power the VM off, which risks data loss."}
+    answer: [D]
+    explanation: "Keep the Shutdown service enabled so host shutdown and Stop-VM can shut guests down cleanly."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0014
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about enabling integration services are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "A service must be enabled on the host side and running in the guest to work", explanation: "Correct. both ends of the service are needed."}
+      - {id: B, text: "Enabling a service on the host requires restarting the VM", explanation: "Incorrect. it starts in the guest automatically."}
+      - {id: C, text: "Enabling a service on the host automatically starts it in the guest", explanation: "Correct. the matching guest service starts when the host enables it."}
+      - {id: D, text: "Services can only be changed while the VM is off", explanation: "Incorrect. integration services can be changed while the VM runs."}
+      - {id: E, text: "Disabling a service removes its driver from the guest", explanation: "Incorrect. the driver remains; only the service is off."}
+    answer: [A, C]
+    explanation: "Use Enable-/Disable-VMIntegrationService on the host and Get-Service vmic* in the guest to verify."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0015
+    difficulty: medium
+    type: single
+    question: "Which information can the host read from a running guest through Key-Value Pair Exchange?"
+    choices:
+      - {id: A, text: "Details such as the guest OS version and IP addresses", explanation: "Correct. Hyper-V Manager shows guest IPs from KVP data."}
+      - {id: B, text: "The guest's local administrator password hash", explanation: "Incorrect. KVP does not expose credentials."}
+      - {id: C, text: "The guest's BitLocker recovery key", explanation: "Incorrect. BitLocker keys are not shared over KVP."}
+      - {id: D, text: "The guest's full event log", explanation: "Incorrect. event logs are not exchanged by KVP."}
+    answer: [A]
+    explanation: "KVP shares registry-based key-value pairs between the host and the guest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0016
+    difficulty: easy
+    type: single
+    question: "Which cmdlet lists the integration services of VM APP01 and their status?"
+    choices:
+      - {id: A, text: "Get-VMIntegrationComponent -VMName APP01", explanation: "Incorrect. no such cmdlet exists."}
+      - {id: B, text: "Get-VMIntegrationService -VMName APP01", explanation: "Correct. it shows each service, whether it is enabled and its status."}
+      - {id: C, text: "Get-VM -Name APP01 -IntegrationServices", explanation: "Incorrect. Get-VM has no -IntegrationServices switch."}
+      - {id: D, text: "Get-Service vmic* -ComputerName HV01", explanation: "Incorrect. this lists services on the host, not the VM's integration services."}
+    answer: [B]
+    explanation: "Columns include Enabled, PrimaryStatusDescription and SecondaryStatusDescription."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0017
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit, run on HV01. Why does the command fail?"
+    exhibit: |-
+      PS C:\> Copy-VMFile -Name APP01 -SourcePath D:\Tools\setup.msi -DestinationPath C:\Temp\setup.msi -CreateFullPath -FileSource Host
+      Copy-VMFile : Failed to initiate copying files to the guest.
+      Failed to copy the source file 'D:\Tools\setup.msi' to the destination 'C:\Temp\setup.msi' in the guest.
+    choices:
+      - {id: A, text: "Copy-VMFile can only copy files from the guest to the host", explanation: "Incorrect. Copy-VMFile only copies from the host to the guest."}
+      - {id: B, text: "-CreateFullPath requires the guest to be stopped", explanation: "Incorrect. Copy-VMFile needs a running VM."}
+      - {id: C, text: "Guest Service Interface is not enabled for APP01", explanation: "Correct. Copy-VMFile needs that integration service."}
+      - {id: D, text: "The destination must be a UNC path", explanation: "Incorrect. the destination is a path in the guest file system."}
+    answer: [C]
+    explanation: "Run Enable-VMIntegrationService -VMName APP01 -Name 'Guest Service Interface', then retry."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0018
+    difficulty: medium
+    type: single
+    question: "During a restore or resume, which integration service corrects the guest clock?"
+    choices:
+      - {id: A, text: "Heartbeat, which signals the guest is alive", explanation: "Incorrect. Heartbeat does not set the clock."}
+      - {id: B, text: "Data Exchange through key-value pairs", explanation: "Incorrect. KVP does not set the clock."}
+      - {id: C, text: "Backup through VSS in the guest", explanation: "Incorrect. VSS is for backup."}
+      - {id: D, text: "Time Synchronization", explanation: "Correct. it synchronizes the guest clock with the host, including after saved state or restore."}
+    answer: [D]
+    explanation: "Even when the VM IC provider is disabled for normal operation on DCs, the integration service is useful after saved state."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0019
+    difficulty: easy
+    type: single
+    question: "What is the purpose of the Heartbeat integration service?"
+    choices:
+      - {id: A, text: "To report to the host that the guest OS is responding", explanation: "Correct. Heartbeat shows the guest is running and responsive."}
+      - {id: B, text: "To copy files from the host into the guest without networking", explanation: "Incorrect. that is Guest Service Interface."}
+      - {id: C, text: "To synchronize the guest clock with the host after a resume", explanation: "Incorrect. that is Time Synchronization."}
+      - {id: D, text: "To shut down the guest cleanly from Hyper-V Manager", explanation: "Incorrect. that is the Shutdown service."}
+    answer: [A]
+    explanation: "Cluster VM monitoring and Hyper-V Manager status use the heartbeat."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0020
+    difficulty: hard
+    type: single
+    question: "A security baseline requires disabling every integration service that is not needed on internet-facing VMs. Which service is the best candidate to keep disabled?"
+    choices:
+      - {id: A, text: "Operating system shutdown", explanation: "Incorrect. needed for clean shutdowns and host maintenance."}
+      - {id: B, text: "Guest Service Interface", explanation: "Correct. it is off by default and only needed for Copy-VMFile."}
+      - {id: C, text: "Heartbeat", explanation: "Incorrect. needed for health monitoring and cluster VM monitoring."}
+      - {id: D, text: "Volume Shadow Copy Requestor", explanation: "Incorrect. needed for consistent backups and production checkpoints."}
+    answer: [B]
+    explanation: "Turn on Guest Service Interface only when you need to copy files into the guest, then turn it off again."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0021
+    difficulty: medium
+    type: config-task
+    question: "On HV01, enable Guest Service Interface for VM APP01, copy D:\\Tools\\agent.msi from the host into C:\\Temp in the guest (create the folder if needed), verify the services, then disable Guest Service Interface again."
+    model_answer: |-
+      Enable-VMIntegrationService -VMName APP01 -Name 'Guest Service Interface'
+      Copy-VMFile -Name APP01 -SourcePath D:\Tools\agent.msi -DestinationPath C:\Temp\agent.msi `
+          -CreateFullPath -FileSource Host
+      Get-VMIntegrationService -VMName APP01 | Format-Table Name, Enabled, PrimaryStatusDescription
+      Disable-VMIntegrationService -VMName APP01 -Name 'Guest Service Interface'
+    explanation: "Copy-VMFile needs Guest Service Interface; turn it off when finished to keep the attack surface small."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.e-q0022
+    difficulty: medium
+    type: single
+    question: "Which in-guest service, not listed among the six configurable integration services, supports PowerShell Direct?"
+    choices:
+      - {id: A, text: "vmicrdv for Remote Desktop Virtualization", explanation: "Incorrect. this service relates to Remote Desktop connections over Hyper-V."}
+      - {id: B, text: "vmicshutdown for guest shutdown requests", explanation: "Incorrect. this is the Shutdown service."}
+      - {id: C, text: "vmicvmsession", explanation: "Correct. the Hyper-V PowerShell Direct Service."}
+      - {id: D, text: "vmicvss for backup coordination", explanation: "Incorrect. this is the VSS requestor."}
+    answer: [C]
+    explanation: "vmicvmsession may show Stopped when idle; it starts on demand."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct"]
+    source: original

@@ -1,0 +1,39 @@
+id: encor-lab-02-04-ntp-and-nat-edge-basics
+title: NTP Hierarchy and NAT/PAT at a Small Internet Edge
+track: ccnp-encor
+module: 02-advanced-layer3-routing
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 75
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.3.a Interpret network time protocol configurations such as NTP and PTP"
+  - "ENCOR 350-401 v1.2: 3.3.b Configure NAT/PAT"
+  - "CCNA 200-301 v1.1: 4.1 Configure and verify inside source NAT using static and pools"
+  - "CCNA 200-301 v1.1: 4.2 Configure and verify NTP operating in a client and server mode"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "VPCS (free, bundled with GNS3) or Alpine Linux nodes (CML) as the user PC and server"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  A three-router Internet edge: the learner builds a stratum 2 -> 3 -> 4 NTP chain, interprets every
+  NTP line and output field, then configures PAT for users and static NAT for a server and reads the
+  translation table entry by entry.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP.cfg, role: "Upstream, NTP master stratum 2 (lab substitute)"}
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Edge: NAT/PAT, NTP client of ISP and server for R2"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Inside router, NTP client of R1"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "User 10.1.10.11/24"}
+  - {name: SRV1, type: server, image: "VPCS", role: "Server 10.0.100.10/24, static NAT 203.0.113.3"}
+links:
+  - {a: "R1:Gi0/1", b: "ISP:Gi0/0", subnet: "203.0.113.0/29", note: "ip nat outside on R1"}
+  - {a: "R1:Gi0/0", b: "R2:Gi0/1", subnet: "10.255.1.0/30", note: "ip nat inside on R1"}
+  - {a: "R2:Gi0/0", b: "PC1:eth0", subnet: "10.1.10.0/24"}
+  - {a: "R2:Gi0/2", b: "SRV1:eth0", subnet: "10.0.100.0/24"}
+objectives:
+  - "encor-350-401-v1.2:3.3.a"
+  - "encor-350-401-v1.2:3.3.b"
+  - "ccna-200-301-v1.1:4.1"
+  - "ccna-200-301-v1.1:4.2"

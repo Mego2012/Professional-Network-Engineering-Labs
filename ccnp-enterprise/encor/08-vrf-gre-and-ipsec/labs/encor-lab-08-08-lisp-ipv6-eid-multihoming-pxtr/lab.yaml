@@ -1,0 +1,34 @@
+id: encor-lab-08-08-lisp-ipv6-eid-multihoming-pxtr
+title: LISP in Production Shape - IPv6 EIDs over IPv4 RLOCs, a Multihomed Site and PxTR Interworking
+track: ccnp-encor
+module: 08-vrf-gre-and-ipsec
+difficulty: advanced
+level: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 2.3.a Describe network virtualization concepts - LISP"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.9+ for all five routers (CML-Free/Personal reference image or your own licensed copy); about 20 GB host RAM in total"
+  - "Wireshark (free) for the captures"
+summary: >-
+  Extends the LISP fundamentals topology to five routers. Both sites register IPv4 and IPv6 EIDs over an IPv4-only
+  RLOC underlay; site 2 is multihomed with two RLOCs whose priority and weight the learner tunes for load sharing
+  and active/standby; a proxy ITR/ETR connects the LISP sites to a non-LISP site. Each behaviour is verified from
+  the map-cache, statistics and packet captures.
+nodes:
+  - {name: MSMR, type: router, image: "Cat8000v 17.9+", config: configs/final/MSMR.cfg, role: "Underlay core + LISP MS/MR (IPv4 and IPv6 EIDs)"}
+  - {name: XTR1, type: router, image: "Cat8000v 17.9+", config: configs/final/XTR1.cfg, role: "Site 1 xTR, RLOC 10.0.0.11, EIDs 10.100.1.0/24 + 2001:db8:100:1::/64"}
+  - {name: XTR2, type: router, image: "Cat8000v 17.9+", config: configs/final/XTR2.cfg, role: "Dual-homed site 2 xTR, RLOCs 10.0.0.12 + 10.0.0.22"}
+  - {name: PXTR, type: router, image: "Cat8000v 17.9+", config: configs/final/PXTR.cfg, role: "Proxy ITR/ETR, RLOC 10.0.0.4"}
+  - {name: NONLISP, type: router, image: "Cat8000v 17.9+", config: configs/final/NONLISP.cfg, role: "Legacy non-LISP site 172.20.50.0/24"}
+links:
+  - {a: "XTR1:Gi1", b: "MSMR:Gi1", subnet: "10.255.1.0/30", note: "RLOC space, OSPF"}
+  - {a: "XTR2:Gi1", b: "MSMR:Gi2", subnet: "10.255.2.0/30", note: "RLOC space, OSPF, uplink A"}
+  - {a: "XTR2:Gi3", b: "MSMR:Gi3", subnet: "10.255.3.0/30", note: "RLOC space, OSPF, uplink B"}
+  - {a: "PXTR:Gi1", b: "MSMR:Gi4", subnet: "10.255.4.0/30", note: "RLOC space, OSPF"}
+  - {a: "PXTR:Gi2", b: "NONLISP:Gi1", subnet: "172.20.0.0/30", note: "non-LISP domain, static routing"}
+objectives:
+  - "encor-350-401-v1.2:2.3.a"

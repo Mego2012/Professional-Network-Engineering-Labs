@@ -1,0 +1,29 @@
+# SD-Access migration map - SOLUTION for encor-lab-12-03
+virtual_networks:
+  CORP:
+    pools:
+      - {name: USERS, vlan: 10, prefix: 10.0.10.0/24, gateway: 10.0.10.1, sgt_name: Employees}
+      - {name: VOICE, vlan: 20, prefix: 10.0.20.0/24, gateway: 10.0.20.1, sgt_name: Voice}
+      - {name: PRINTERS, vlan: 40, prefix: 10.0.40.0/24, gateway: 10.0.40.1, sgt_name: Printers}
+  IOT:
+    pools:
+      - {name: CAMERAS, vlan: 110, prefix: 10.0.110.0/24, gateway: 10.0.110.1, sgt_name: Cameras}
+underlay: [99]
+outside_fabric: [120]
+scalable_groups:
+  Employees: 17
+  Voice: 18
+  Printers: 40
+  Cameras: 30
+contracts:
+  # from ACL-PRINTERS-IN: printers answer users only
+  - {src: Printers, dst: Employees, action: permit}
+  - {src: Printers, dst: Voice, action: deny}
+  - {src: Printers, dst: Printers, action: deny}
+  # ACL-USERS-IN (users -> cameras) needs no contract: different VNs.
+  # ACL-CAMERAS-IN (cameras -> NVR only) is enforced on the fusion router: the NVR is outside the fabric.
+border_handoff:
+  - {vn: CORP, vlan: 3001, subnet: 10.255.30.0/30}
+  - {vn: IOT, vlan: 3002, subnet: 10.255.30.4/30}
+l2_handoff:
+  - {vlan: 40, gateway: legacy, note: "printers move in wave 2; same subnet bridged until then"}

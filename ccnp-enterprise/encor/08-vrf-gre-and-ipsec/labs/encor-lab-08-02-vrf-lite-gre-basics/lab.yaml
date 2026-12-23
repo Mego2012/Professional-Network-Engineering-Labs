@@ -1,0 +1,37 @@
+id: encor-lab-08-02-vrf-lite-gre-basics
+title: VRF-Lite Basics, a GRE Tunnel inside a VRF and IPsec from Crypto Map to Tunnel Protection
+track: ccnp-encor
+module: 08-vrf-gre-and-ipsec
+difficulty: intermediate
+level: fundamentals
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 2.2.a Configure and verify data path virtualization technologies - VRF"
+  - "ENCOR 350-401 v1.2: 2.2.b Configure and verify data path virtualization technologies - GRE and IPsec tunneling"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M image (CML-Free/Personal reference platform or your own licensed copy) for HQ-R1, BR1-R1 and INET"
+  - "VPCS (free, built into GNS3/EVE-NG) or any Linux container for PC1 and PC2"
+summary: >-
+  Starting from a flat routed design, the learner creates one VRF (CORP) on two site routers, moves the LANs into
+  it, builds a GRE tunnel whose overlay sits in the VRF while its transport stays in the global table, measures GRE
+  overhead with DF-bit pings, protects the tunnel first with a legacy crypto map and then migrates to tunnel
+  protection with an IPsec profile.
+nodes:
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/HQ-R1.cfg, role: "HQ router, VRF CORP, GRE head-end"}
+  - {name: BR1-R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/BR1-R1.cfg, role: "Branch router, VRF CORP"}
+  - {name: INET, type: isp, image: "IOSv 15.9(3)M", config: configs/final/INET.cfg, role: "Simulated Internet"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "HQ host 10.0.10.10/24 gw 10.0.10.1"}
+  - {name: PC2, type: workstation, image: "VPCS", role: "Branch host 10.1.10.10/24 gw 10.1.10.1"}
+links:
+  - {a: "HQ-R1:Gi0/0", b: "INET:Gi0/0", subnet: "203.0.113.0/30", note: "underlay, global table"}
+  - {a: "BR1-R1:Gi0/0", b: "INET:Gi0/1", subnet: "203.0.113.4/30", note: "underlay, global table"}
+  - {a: "HQ-R1:Gi0/1", b: "PC1:eth0", subnet: "10.0.10.0/24", note: "VRF CORP"}
+  - {a: "BR1-R1:Gi0/1", b: "PC2:eth0", subnet: "10.1.10.0/24", note: "VRF CORP"}
+  - {a: "HQ-R1:Tunnel0", b: "BR1-R1:Tunnel0", subnet: "172.16.0.0/30", note: "GRE (IPsec-protected), VRF CORP"}
+objectives:
+  - "encor-350-401-v1.2:2.2.a"
+  - "encor-350-401-v1.2:2.2.b"
+  - "enarsi-300-410-v1.1:1.7"

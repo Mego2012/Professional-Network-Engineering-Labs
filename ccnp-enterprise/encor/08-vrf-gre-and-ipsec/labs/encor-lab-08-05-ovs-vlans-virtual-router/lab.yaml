@@ -1,0 +1,40 @@
+id: encor-lab-08-05-ovs-vlans-virtual-router
+title: Open vSwitch VLANs for VMs, a Virtual Router on a Trunk and Hypervisor Performance Measurements
+track: ccnp-encor
+module: 08-vrf-gre-and-ipsec
+difficulty: advanced
+level: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 2.1.a Describe device virtualization technologies - Hypervisor type 1 and 2"
+  - "ENCOR 350-401 v1.2: 2.1.b Describe device virtualization technologies - Virtual machine"
+  - "ENCOR 350-401 v1.2: 2.1.c Describe device virtualization technologies - Virtual switching"
+scope: exam
+platforms: [physical, vmware-workstation, virtualbox]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 LTS KVM host from Lab 08-04 (bare metal or nested VM with VT-x/AMD-V), 12 GB RAM recommended"
+  - "Open vSwitch from the Ubuntu archive (openvswitch-switch - free)"
+  - "Ubuntu 24.04 cloud image (free) for VM1, VM2 and the TCG comparison VM"
+  - "Cisco Catalyst 8000V 17.9+ serial-console qcow2 you are licensed to use for VR1; free alternative: an Ubuntu VM with 802.1Q subinterfaces (commands given)"
+summary: >-
+  The learner replaces the Linux bridge with Open vSwitch, defines a libvirt network with VLAN port groups, places
+  VM1 in VLAN 10 and VM2 in VLAN 20, and routes between them with a Catalyst 8000V VM attached as an 802.1Q trunk
+  (router-on-a-stick inside the hypervisor). They read the OVS MAC table and flows, build a virtual SPAN with an OVS
+  mirror, and measure the effect of hardware-assisted virtualization (KVM vs TCG), vNIC model (virtio vs e1000) and
+  vCPU pinning, ending with a sizing recommendation.
+nodes:
+  - {name: KVM-HOST, type: server, image: "Ubuntu 24.04 LTS (KVM/libvirt + Open vSwitch)", role: "Type 1 hypervisor host"}
+  - {name: OVSBR0, type: switch, image: "Open vSwitch ovsbr0 (vswitch)", role: "Virtual switch, VLAN 10/20, trunk to VR1"}
+  - {name: VM1, type: vm, image: "Ubuntu 24.04 cloud image (KVM guest)", role: "VLAN 10 host 10.0.10.11/24 gw 10.0.10.1"}
+  - {name: VM2, type: vm, image: "Ubuntu 24.04 cloud image (KVM guest)", role: "VLAN 20 host 10.0.20.12/24 gw 10.0.20.1"}
+  - {name: VR1, type: router, image: "Cat8000v 17.9+ (KVM guest)", config: configs/final/VR1.cfg, role: "Router-on-a-stick on an OVS trunk"}
+links:
+  - {a: "VM1:enp7s0", b: "OVSBR0:vnet-vm1", subnet: "10.0.10.0/24", note: "access port, portgroup vlan10 (tag=10)"}
+  - {a: "VM2:enp7s0", b: "OVSBR0:vnet-vm2", subnet: "10.0.20.0/24", note: "access port, portgroup vlan20 (tag=20)"}
+  - {a: "VR1:Gi1", b: "OVSBR0:vnet-vr1", subnet: "10.0.10.0/24, 10.0.20.0/24", note: "trunk port, portgroup trunk (trunks=10,20)"}
+  - {a: "KVM-HOST:mon0", b: "OVSBR0:mon0", note: "OVS internal port used as mirror (SPAN) destination"}
+objectives:
+  - "encor-350-401-v1.2:2.1.a"
+  - "encor-350-401-v1.2:2.1.b"
+  - "encor-350-401-v1.2:2.1.c"

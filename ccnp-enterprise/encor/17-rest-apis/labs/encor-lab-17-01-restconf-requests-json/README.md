@@ -4,9 +4,11 @@
 |---|---|
 | Lab ID | `encor-lab-17-01-restconf-requests-json` |
 | Track / Module | CCNP ENCOR — [17 REST APIs](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | CML, EVE-NG, GNS3 (Cat8000v + Ubuntu); optional Cisco DevNet Catalyst Center sandbox |
+| Requirements | Catalyst 8000V 17.9+ (CML reference image, own licence or free DevNet sandbox), Ubuntu with Python requests; optional free DevNet Catalyst Center sandbox |
 | Exam mapping | ENCOR 350-401 v1.2 — Automation: REST response codes and payloads, controller APIs; Security: REST API security |
 | Validation status | Static review — scripts pass `ruff`; offline (`--from-file`) and `--dry-run` modes executed; not run against a device |
 
@@ -244,3 +246,16 @@ credentials and verified TLS.
 - Controller APIs add tokens, pagination and asynchronous tasks on top of the same HTTP basics.
 
 > **ملاحظة:** الرمز 204 يعني نجاحاً بدون محتوى في الرد، وهو الرد المعتاد لـ PATCH و DELETE في RESTCONF.
+
+## 14. Cleanup and Reset
+
+Make sure the lab objects are gone and the client forgets its credentials:
+
+```bash
+python3 scripts/restconf_loopback.py --host 10.0.99.11 delete --number 100   # 204, or 404 if already gone
+unset LAB_API_USER LAB_API_PASSWORD LAB_CA_BUNDLE CC_URL CC_USER CC_PASSWORD
+deactivate && rm -rf .venv
+```
+
+On R1 confirm with `show running-config interface Loopback100` (expect `Invalid input` / no output). Release the
+DevNet sandbox reservation if you used one, and delete or reset the emulator project to repeat the lab.

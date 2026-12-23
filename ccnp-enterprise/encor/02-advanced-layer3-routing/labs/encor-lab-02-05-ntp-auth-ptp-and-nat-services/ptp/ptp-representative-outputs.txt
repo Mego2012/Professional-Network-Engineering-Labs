@@ -1,0 +1,112 @@
+PTP INTERPRETATION PACK — encor-lab-02-05-ntp-auth-ptp-and-nat-services
+=======================================================================
+Representative, hand-written outputs in the style of Catalyst 9300/9500 IOS XE 17.x.
+They were NOT captured from real hardware. Field names and layout vary by release
+and platform; use them to practise interpretation only.
+
+Plant network: a broadcast studio. GM-A and GM-B are dedicated grandmaster
+appliances (GNSS-locked). DIST1 and DIST2 are Catalyst switches; ACC1 is an access
+switch feeding audio endpoints. Profile: IEEE 1588 default, Layer 2 transport.
+
+  GM-A ---- Te1/1/1 DIST1 Te1/1/2 ---- Te1/1/1 ACC1 Gi1/0/1-24 ---- endpoints
+  GM-B ---- Te1/1/1 DIST2 Te1/1/2 ---- Te1/1/2 ACC1
+            DIST1 Te1/1/3 ---------- Te1/1/3 DIST2
+
+---------------------------------------------------------------------
+A. Configuration excerpts
+---------------------------------------------------------------------
+DIST1
+  ptp mode boundary delay-req
+  ptp domain 0
+  ptp priority1 128
+  ptp priority2 128
+
+DIST2
+  ptp mode boundary delay-req
+  ptp domain 0
+  ptp priority1 128
+  ptp priority2 129
+
+ACC1
+  ptp mode e2etransparent
+  ptp domain 0
+
+GM-A (appliance settings)   priority1 100, clockClass 6, domain 0
+GM-B (appliance settings)   priority1 110, clockClass 6, domain 0
+
+---------------------------------------------------------------------
+B. Outputs from DIST1
+---------------------------------------------------------------------
+DIST1# show ptp clock
+ PTP CLOCK INFO
+  PTP Device Type: Boundary clock
+  PTP Device Profile: Default Profile
+  Clock Identity: 0x00:5D:73:FF:FE:A1:10:01
+  Clock Domain: 0
+  Number of PTP ports: 3
+  Priority1: 128
+  Priority2: 128
+  Clock Quality:
+        Class: 248
+        Accuracy: Unknown
+        Offset (log variance): 65535
+  Offset From Master(ns): 42
+  Mean Path Delay(ns): 610
+  Steps Removed: 1
+
+DIST1# show ptp parent
+ PTP PARENT PROPERTIES
+  Parent Clock:
+  Parent Clock Identity: 0xAC:DE:48:FF:FE:00:00:0A
+  Parent Port Number: 1
+  Observed Parent Offset (log variance): N/A
+  Observed Parent Clock Phase Change Rate: N/A
+
+  Grandmaster Clock:
+  Grandmaster Clock Identity: 0xAC:DE:48:FF:FE:00:00:0A
+  Grandmaster Clock Quality:
+        Class: 6
+        Accuracy: Within 100ns
+        Offset (log variance): 13563
+        Priority1: 100
+        Priority2: 128
+
+DIST1# show ptp port
+  Port   Role/State       Delay mechanism
+  Te1/1/1 SLAVE           End-to-End
+  Te1/1/2 MASTER          End-to-End
+  Te1/1/3 MASTER          End-to-End
+
+---------------------------------------------------------------------
+C. Outputs from DIST2 (same moment)
+---------------------------------------------------------------------
+DIST2# show ptp parent | include Identity|Priority1
+  Parent Clock Identity: 0x00:5D:73:FF:FE:A1:10:01
+  Grandmaster Clock Identity: 0xAC:DE:48:FF:FE:00:00:0A
+        Priority1: 100
+
+DIST2# show ptp port
+  Port   Role/State       Delay mechanism
+  Te1/1/1 PASSIVE         End-to-End
+  Te1/1/2 MASTER          End-to-End
+  Te1/1/3 SLAVE           End-to-End
+
+---------------------------------------------------------------------
+D. Incident snapshot (used in Lab 02-06 as well)
+---------------------------------------------------------------------
+After a change window, ACC1's endpoints report "PTP unlocked". On DIST2:
+
+DIST2# show running-config | include ptp
+ ptp mode boundary delay-req
+ ptp domain 1
+ ptp priority1 128
+ ptp priority2 129
+
+DIST2# show ptp port
+  Port   Role/State       Delay mechanism
+  Te1/1/1 LISTENING       End-to-End
+  Te1/1/2 MASTER          End-to-End
+  Te1/1/3 LISTENING       End-to-End
+
+DIST2# show ptp parent | include Grandmaster Clock Identity
+  Grandmaster Clock Identity: 0x00:5D:73:FF:FE:A1:20:02

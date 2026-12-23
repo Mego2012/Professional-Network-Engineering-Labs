@@ -1,0 +1,331 @@
+certification: az-802
+topic: "1.1.b"
+questions:
+  - id: az-802-1.1.b-q0001
+    difficulty: easy
+    type: single
+    question: "You deploy a domain controller on an Azure VM. How should you give the DC a static IP address?"
+    choices:
+      - {id: A, text: "Assign a Standard public IP address and register it in DNS", explanation: "Incorrect. DCs should not have public IPs; clients use the private address."}
+      - {id: B, text: "Configure a static IP inside Windows and leave the NIC on Dynamic", explanation: "Incorrect. Azure can assign a different address and the VM may lose connectivity."}
+      - {id: C, text: "Reserve the address in a Windows DHCP scope on another DC in the VNet", explanation: "Incorrect. Azure VNets do not use customer DHCP servers for VM addressing."}
+      - {id: D, text: "Set the private IP allocation of the VM's NIC to Static in Azure", explanation: "Correct. Azure always delivers that address to the VM through DHCP."}
+    answer: [D]
+    explanation: "Inside the guest, Windows stays on DHCP; the reservation is made on the Azure NIC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain"]
+    source: original
+
+  - id: az-802-1.1.b-q0002
+    difficulty: easy
+    type: single
+    question: "Where should NTDS.dit and SYSVOL be placed on an Azure VM that runs AD DS?"
+    choices:
+      - {id: A, text: "On the temporary disk (D:) because it is the fastest local storage", explanation: "Incorrect. The temporary disk is wiped when the VM moves or is redeployed."}
+      - {id: B, text: "On a data disk with host caching set to None", explanation: "Correct. Write caching on the OS disk can lose directory writes."}
+      - {id: C, text: "On the OS disk with Read/Write host caching for performance", explanation: "Incorrect. The OS disk uses write caching, which is unsafe for the AD database."}
+      - {id: D, text: "On an Azure Files share mounted with SMB from a storage account", explanation: "Incorrect. The AD database cannot be hosted on a network share."}
+    answer: [B]
+    explanation: "Use -DatabasePath, -LogPath and -SysvolPath to point to the data disk (for example F:) during promotion."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain"]
+    source: original
+
+  - id: az-802-1.1.b-q0003
+    difficulty: easy
+    type: single
+    question: "Virtual machines in an Azure VNet must join corp.example.com through DCs that run in the same VNet. What DNS setting is required on the VNet?"
+    choices:
+      - {id: A, text: "An Azure Public DNS zone named corp.example.com that is delegated from the registrar", explanation: "Incorrect. A public zone cannot hold dynamically registered DC records."}
+      - {id: B, text: "The ISP resolvers of the on-premises site", explanation: "Incorrect. They cannot resolve the internal domain."}
+      - {id: C, text: "Custom DNS servers set to the private IPs of the DC/DNS VMs", explanation: "Correct. Domain joins need to resolve the AD SRV records."}
+      - {id: D, text: "Default (Azure-provided) DNS, with the DC records added to an Azure Private DNS zone", explanation: "Incorrect. Azure DNS does not host the internal AD zone."}
+    answer: [C]
+    explanation: "Restart the VMs (or renew DHCP) after changing VNet DNS so that they receive the new DNS server list."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain"]
+    source: original
+
+  - id: az-802-1.1.b-q0004
+    difficulty: easy
+    type: single
+    question: "Which statement about Microsoft Entra Domain Services is correct?"
+    choices:
+      - {id: A, text: "It is a managed domain; you do not get Domain Admins or Enterprise Admins rights", explanation: "Correct. Microsoft operates the DCs of the managed domain."}
+      - {id: B, text: "It is a set of DC VMs that extend your on-premises forest into an Azure region", explanation: "Incorrect. Extending your forest requires your own DC VMs."}
+      - {id: C, text: "It lets you transfer FSMO roles from on-premises to Azure", explanation: "Incorrect. You cannot hold or move FSMO roles in a managed domain."}
+      - {id: D, text: "It replicates with on-premises DCs by using standard AD multi-master replication", explanation: "Incorrect. A managed domain does not replicate with your DCs."}
+    answer: [A]
+    explanation: "If you need your own forest in Azure, deploy DCs on Azure VMs; Entra Domain Services is a separate managed domain synchronized from Entra ID."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/entra/identity/domain-services/overview"]
+    source: original
+
+  - id: az-802-1.1.b-q0005
+    difficulty: medium
+    type: multiple
+    question: "Which two steps make Azure-based clients authenticate against the DCs in Azure rather than across the VPN? (Choose two.)"
+    choices:
+      - {id: A, text: "Add the Azure DCs to the Enterprise Admins group", explanation: "Incorrect. Group membership of DCs is unrelated to DC locator."}
+      - {id: B, text: "Give the Azure DCs public IP addresses", explanation: "Incorrect. Public IPs add exposure and do not affect site selection."}
+      - {id: C, text: "Create an AD site for Azure and add the VNet address range as a subnet", explanation: "Correct. Clients find their site from the subnet."}
+      - {id: D, text: "Disable the site link between HQ and Azure", explanation: "Incorrect. That would stop replication between the sites."}
+      - {id: E, text: "Place the Azure DCs in that site", explanation: "Correct. DC locator returns DCs in the client's site first."}
+    answer: [C, E]
+    explanation: "Also create a site link with a cost and schedule that reflects the VPN, which controls replication traffic and egress cost."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain"]
+    source: original
+
+  - id: az-802-1.1.b-q0006
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit taken on an Azure VM in the subnet 10.0.20.0/24. Which conclusion is correct?
+      ```
+      C:\> nltest /dsgetsite
+      Default-First-Site-Name
+      The command completed successfully
+      ```
+    choices:
+      - {id: A, text: "The subnet is not mapped to the Azure site, so the client uses an unsuitable site", explanation: "Correct. Clients end up in the wrong site when their subnet is not defined."}
+      - {id: B, text: "The Azure DCs have failed replication and must be demoted with metadata cleanup", explanation: "Incorrect. Site assignment does not indicate DC failure."}
+      - {id: C, text: "The VNet DNS is set to Azure-provided DNS", explanation: "Incorrect. The query succeeded, so DC discovery worked."}
+      - {id: D, text: "The VM is not joined to the domain and nltest returned the local default value", explanation: "Incorrect. nltest returned a site, so it could query a DC."}
+    answer: [A]
+    explanation: "Add 10.0.20.0/24 to the Azure site with New-ADReplicationSubnet -Name 10.0.20.0/24 -Site Azure-WEU."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.1.b-q0007
+    difficulty: medium
+    type: single
+    question: "Why is restoring an Azure VM DC from an Azure Backup recovery point safe from USN rollback?"
+    choices:
+      - {id: A, text: "Azure Backup removes the DC from the domain before it starts the restore", explanation: "Incorrect. The VM is restored as-is."}
+      - {id: B, text: "Azure Backup blocks inbound replication on the restored VM until the tombstone lifetime expires", explanation: "Incorrect. No such behavior exists."}
+      - {id: C, text: "Azure exposes VM-GenerationID, so AD DS detects the restore and applies safeguards", explanation: "Correct. The DC resets its invocation ID and discards its RID pool."}
+      - {id: D, text: "Azure Backup performs an authoritative restore of the whole forest by default", explanation: "Incorrect. Restores are non-authoritative by default."}
+    answer: [C]
+    explanation: "VM-GenerationID is a hypervisor counter that changes when a VM is restored or copied; Hyper-V and Azure support it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/introduction-to-active-directory-domain-services-ad-ds-virtualization-level-100"]
+    source: original
+
+  - id: az-802-1.1.b-q0008
+    difficulty: medium
+    type: single
+    question: "Which method is recommended to give administrators RDP access to DC VMs in Azure without exposing port 3389 on a public IP?"
+    choices:
+      - {id: A, text: "Moving RDP to TCP 33890 on a public IP", explanation: "Incorrect. Changing the port is not a security control."}
+      - {id: B, text: "An NSG rule that allows 3389 from Any", explanation: "Incorrect. This exposes the DC to the internet."}
+      - {id: C, text: "A public load balancer with an inbound NAT rule for 3389", explanation: "Incorrect. This still publishes RDP to the internet."}
+      - {id: D, text: "Azure Bastion", explanation: "Correct. Bastion brokers RDP over TLS from the portal without a public IP on the VM."}
+    answer: [D]
+    explanation: "Just-in-time VM access in Defender for Cloud is another option that opens the port only on request and for a limited time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview"]
+    source: original
+
+  - id: az-802-1.1.b-q0009
+    difficulty: medium
+    type: multiple
+    question: "You deploy two DC VMs in one Azure region. Which two options improve their availability? (Choose two.)"
+    choices:
+      - {id: A, text: "Place the VMs in different availability zones", explanation: "Correct. Zones protect against a datacenter failure."}
+      - {id: B, text: "Store NTDS.dit on the temporary disk of each VM", explanation: "Incorrect. The temporary disk is not persistent."}
+      - {id: C, text: "Put both DCs behind a load balancer and point clients to its VIP", explanation: "Incorrect. Clients use DC locator, not a load-balanced IP."}
+      - {id: D, text: "Use an availability set if the region has no zones", explanation: "Correct. Sets spread the VMs across fault and update domains."}
+      - {id: E, text: "Enable Read/Write host caching on the data disks", explanation: "Incorrect. Caching on AD disks risks data loss."}
+    answer: [A, D]
+    explanation: "Clients locate DCs through DNS SRV records, so two healthy DCs in separate zones give redundancy without a load balancer."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain"]
+    source: original
+
+  - id: az-802-1.1.b-q0010
+    difficulty: medium
+    type: single
+    question: "What is the main reason to create a dedicated site link for the Azure site with a schedule and cost?"
+    choices:
+      - {id: A, text: "To allow Azure DCs to hold FSMO roles that are bound to a site", explanation: "Incorrect. Any DC can hold roles regardless of site links."}
+      - {id: B, text: "To control replication traffic over the VPN and outbound data costs", explanation: "Correct. Inter-site replication is compressed and follows the link schedule."}
+      - {id: C, text: "To create the VNet peering and gateway transit with the hub VNet", explanation: "Incorrect. Site links do not create network connectivity."}
+      - {id: D, text: "To enable Kerberos for Azure clients", explanation: "Incorrect. Kerberos works without site links."}
+    answer: [B]
+    explanation: "Site links shape replication topology; network connectivity is still provided by VPN Gateway or ExpressRoute."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.1.b-q0011
+    difficulty: easy
+    type: single
+    question: "How do you promote an Azure VM to be an additional DC of the on-premises domain corp.example.com?"
+    choices:
+      - {id: A, text: "Run Microsoft Entra Connect Sync on the VM", explanation: "Incorrect. Entra Connect syncs identities to Entra ID; it does not promote DCs."}
+      - {id: B, text: "Enable the Active Directory Domain Services extension on the VM in the Azure portal", explanation: "Incorrect. There is no portal extension that promotes DCs."}
+      - {id: C, text: "The same way as on-premises: install AD DS and run Install-ADDSDomainController", explanation: "Correct. AD DS on IaaS VMs uses the normal promotion process."}
+      - {id: D, text: "Create a Microsoft Entra Domain Services instance in the same VNet", explanation: "Incorrect. That creates a separate managed domain."}
+    answer: [C]
+    explanation: "Requirements are network connectivity to existing DCs (VPN/ExpressRoute), correct DNS, a data disk without caching, and a static private IP."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain"]
+    source: original
+
+  - id: az-802-1.1.b-q0012
+    difficulty: hard
+    type: scenario
+    question: |-
+      Refer to the exhibit from AZ-DC1 (10.0.100.10). Promotion as a DC fails because the domain cannot be contacted. What is the most likely cause?
+      ```
+      PS C:\> Get-DnsClientServerAddress -InterfaceAlias Ethernet -AddressFamily IPv4
+      InterfaceAlias  ServerAddresses
+      --------------  ---------------
+      Ethernet        {168.63.129.16}
+      ```
+    choices:
+      - {id: A, text: "The VNet still uses Azure-provided DNS instead of the on-premises DCs", explanation: "Correct. 168.63.129.16 is the Azure-provided DNS virtual IP."}
+      - {id: B, text: "The VM needs a public IP to reach the DCs", explanation: "Incorrect. DC traffic runs over the private VPN path."}
+      - {id: C, text: "The DNS client must list 127.0.0.1 first, before the domain DCs, during promotion", explanation: "Incorrect. The local server is not a DNS server for the domain yet."}
+      - {id: D, text: "The VM must be in an availability zone before AD DS can be promoted on it", explanation: "Incorrect. Zones do not affect promotion."}
+    answer: [A]
+    explanation: "Set the VNet custom DNS to the on-premises DC IPs (and later the Azure DCs) and renew the VM's DHCP lease."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances"]
+    source: original
+
+  - id: az-802-1.1.b-q0013
+    difficulty: hard
+    type: single
+    question: "An Azure VM DC must reach on-premises DCs. Test-NetConnection 192.168.1.10 -Port 389 fails, but the VPN tunnel is connected. What should you check next?"
+    choices:
+      - {id: A, text: "The host caching setting of the data disk that holds NTDS.dit", explanation: "Incorrect. Disk caching does not affect network traffic."}
+      - {id: B, text: "NSG rules on the DC subnet and the on-premises firewall for AD ports", explanation: "Correct. A connected tunnel can still be filtered by NSGs or firewalls."}
+      - {id: C, text: "The Azure Backup policy and retention settings of the VM", explanation: "Incorrect. Backup policy does not filter traffic."}
+      - {id: D, text: "The fault domain and update domain counts of the availability set", explanation: "Incorrect. Fault domains do not affect connectivity."}
+    answer: [B]
+    explanation: "Check ports 53, 88, 135, 389, 445, 464, 3268 and the dynamic RPC range in both directions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain"]
+    source: original
+
+  - id: az-802-1.1.b-q0014
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about running DCs on Azure VMs are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "The DC must be an RODC because Azure is a public cloud", explanation: "Incorrect. Writable DCs are supported in Azure; RODCs are optional."}
+      - {id: B, text: "The VM should be a member of an AD site that represents the Azure region", explanation: "Correct. This keeps client authentication and replication local."}
+      - {id: C, text: "The forest must be at the Windows Server 2025 level to place DCs in Azure", explanation: "Incorrect. Any supported functional level works."}
+      - {id: D, text: "Shutting down a DC VM from the portal (deallocating it) is supported", explanation: "Correct. When restarted, VM-GenerationID safeguards still apply."}
+      - {id: E, text: "The DC must use the Azure-provided DNS service to register SRV records", explanation: "Incorrect. Azure DNS does not accept dynamic SRV registration for AD."}
+    answer: [B, D]
+    explanation: "An RODC can be used where the Azure deployment is less trusted, but it is not required."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/introduction-to-active-directory-domain-services-ad-ds-virtualization-level-100"]
+    source: original
+
+  - id: az-802-1.1.b-q0015
+    difficulty: hard
+    type: single
+    question: "A company wants Azure workloads to authenticate locally if the VPN fails, but it does not want writable copies of privileged passwords in Azure. Which design fits best?"
+    choices:
+      - {id: A, text: "Deploy Microsoft Entra Domain Services and make it a member of the forest", explanation: "Incorrect. A managed domain cannot join your forest."}
+      - {id: B, text: "Deploy no DCs and rely on the on-premises PDC emulator", explanation: "Incorrect. Authentication would fail when the VPN is down."}
+      - {id: C, text: "Deploy a writable DC and remove it from the Global Catalog", explanation: "Incorrect. A writable DC still stores all secrets."}
+      - {id: D, text: "Deploy an RODC in Azure with a restrictive Password Replication Policy", explanation: "Correct. The RODC caches only the accounts you allow."}
+    answer: [D]
+    explanation: "RODCs keep a read-only database and store secrets only for accounts allowed by the PRP."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/rodc/install-a-windows-server-2012-active-directory-read-only-domain-controller--rodc---level-200-"]
+    source: original
+
+  - id: az-802-1.1.b-q0016
+    difficulty: medium
+    type: single
+    question: "Which time source should a DC on an Azure VM use, other than the forest root PDC emulator?"
+    choices:
+      - {id: A, text: "The local CMOS clock", explanation: "Incorrect. This lets the DC drift from the rest of the domain."}
+      - {id: B, text: "time.windows.com configured as an NTP peer on every DC", explanation: "Incorrect. Only the forest root PDC emulator should use an external source."}
+      - {id: C, text: "The Hyper-V time synchronization integration service of the Azure host only", explanation: "Incorrect. The host clock is not the authoritative domain time source."}
+      - {id: D, text: "The domain hierarchy (NT5DS), like any other DC", explanation: "Correct. DCs sync from the domain hierarchy up to the forest root PDC emulator."}
+    answer: [D]
+    explanation: "Kerberos tolerates 5 minutes of skew by default; check with w32tm /query /source and w32tm /query /status."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-top"]
+    source: original
+
+  - id: az-802-1.1.b-q0017
+    difficulty: medium
+    type: single
+    question: "Which tool shows whether AZ-DC1 replicates successfully with its on-premises partners?"
+    choices:
+      - {id: A, text: "Get-AzVM -Name AZ-DC1 -Status", explanation: "Incorrect. This shows the VM power state, not AD replication."}
+      - {id: B, text: "ipconfig /displaydns on AZ-DC1", explanation: "Incorrect. This shows the local DNS cache only."}
+      - {id: C, text: "repadmin /showrepl AZ-DC1", explanation: "Correct. It lists inbound partners and the last result per partition."}
+      - {id: D, text: "nltest /dsgetsite on AZ-DC1", explanation: "Incorrect. This shows only the site name of the computer."}
+    answer: [C]
+    explanation: "Use repadmin /replsummary for a forest-wide summary."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/replication/active-directory-replication-concepts"]
+    source: original
+
+  - id: az-802-1.1.b-q0018
+    difficulty: easy
+    type: single
+    question: "Which Azure connectivity option provides a private, dedicated link that many organizations use for replication between on-premises DCs and Azure DCs?"
+    choices:
+      - {id: A, text: "Azure CDN", explanation: "Incorrect. CDN caches web content."}
+      - {id: B, text: "ExpressRoute", explanation: "Correct. ExpressRoute is a private connection that does not cross the public internet."}
+      - {id: C, text: "Azure Traffic Manager", explanation: "Incorrect. Traffic Manager is DNS-based load balancing."}
+      - {id: D, text: "Azure Front Door", explanation: "Incorrect. Front Door is a global HTTP(S) entry point."}
+    answer: [B]
+    explanation: "A site-to-site VPN through VPN Gateway is the other common option."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain"]
+    source: original
+
+  - id: az-802-1.1.b-q0019
+    difficulty: medium
+    type: config-task
+    question: "Using Azure PowerShell, set the private IP address of the NIC nic-az-dc1 in resource group rg-identity to static 10.0.100.10, and set the VNet vnet-hub DNS servers to 10.0.100.10 and 192.168.1.10."
+    model_answer: |-
+      $nic = Get-AzNetworkInterface -Name nic-az-dc1 -ResourceGroupName rg-identity
+      $nic.IpConfigurations[0].PrivateIpAllocationMethod = 'Static'
+      $nic.IpConfigurations[0].PrivateIpAddress = '10.0.100.10'
+      $nic | Set-AzNetworkInterface
+
+      $vnet = Get-AzVirtualNetwork -Name vnet-hub -ResourceGroupName rg-identity
+      $vnet.DhcpOptions.DnsServers = @('10.0.100.10', '192.168.1.10')
+      $vnet | Set-AzVirtualNetwork
+      # Restart or renew DHCP on the VMs so that they receive the new DNS list
+    explanation: "The static address is set on the NIC, not in Windows; the VNet custom DNS list points to the DCs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/az.network/set-aznetworkinterface", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances"]
+    source: original
+
+  - id: az-802-1.1.b-q0020
+    difficulty: hard
+    type: single
+    question: "After promoting AZ-DC1, users in Azure still authenticate against on-premises DCs. nltest /dsgetsite on the clients returns Azure-WEU. What is the most likely reason?"
+    choices:
+      - {id: A, text: "AZ-DC1's server object is still in the HQ site in Sites and Services", explanation: "Correct. A DC is placed in the site of its subnet at promotion; if the subnet was missing it stays in another site."}
+      - {id: B, text: "The Azure clients use Kerberos instead of NTLM, which ignores sites when locating DCs", explanation: "Incorrect. Kerberos is the expected protocol."}
+      - {id: C, text: "AZ-DC1 is not a Global Catalog server", explanation: "Incorrect. Missing GC does not make clients choose DCs in another site for authentication."}
+      - {id: D, text: "The Azure site link cost is lower than the HQ link", explanation: "Incorrect. Cost does not change which DC serves a client in its own site."}
+    answer: [A]
+    explanation: "Move the DC with Move-ADDirectoryServer -Identity AZ-DC1 -Site Azure-WEU; then the DC registers site-specific SRV records for Azure-WEU."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/activedirectory/move-addirectoryserver", "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-active-directory-site-topology"]
+    source: original
+
+  - id: az-802-1.1.b-q0021
+    difficulty: medium
+    type: single
+    question: "Which statement about domain-joining Azure VMs to an on-premises forest is correct?"
+    choices:
+      - {id: A, text: "Azure VMs can join only Microsoft Entra Domain Services", explanation: "Incorrect. They can join any reachable AD DS domain."}
+      - {id: B, text: "Azure VMs cannot be domain joined because they receive their address by DHCP", explanation: "Incorrect. DHCP does not block domain join."}
+      - {id: C, text: "The VMs need line of sight to a DC and DNS that resolves the domain", explanation: "Correct. Connectivity and DNS are the same requirements as on-premises."}
+      - {id: D, text: "Azure VMs must be Microsoft Entra joined before they can be joined to an AD DS domain", explanation: "Incorrect. AD DS join does not require Entra join."}
+    answer: [C]
+    explanation: "With custom VNet DNS and VPN/ExpressRoute connectivity, joining works like on-premises; the JsonADDomainExtension can automate it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain"]
+    source: original
+
+  - id: az-802-1.1.b-q0022
+    difficulty: medium
+    type: multiple
+    question: "Which two security practices are recommended for DC VMs in Azure? (Choose two.)"
+    choices:
+      - {id: A, text: "Assign each DC a public IP for faster replication", explanation: "Incorrect. Public IPs increase the attack surface."}
+      - {id: B, text: "Install Windows Admin Center gateway directly on each DC", explanation: "Incorrect. Installing the WAC gateway on a DC is not supported."}
+      - {id: C, text: "Store the DSRM password in the VM's custom data", explanation: "Incorrect. Custom data is not a secret store."}
+      - {id: D, text: "Restrict who has Owner/Contributor or VM Contributor rights on the DC VMs", explanation: "Correct. Azure control-plane access is equivalent to DC access."}
+      - {id: E, text: "Encrypt the DC disks and place the VMs in a dedicated subnet with an NSG", explanation: "Correct. This limits exposure and protects the AD database at rest."}
+    answer: [D, E]
+    explanation: "Anyone who can manage the VM (snapshot disks, run commands) can compromise the domain, so Azure RBAC on DC VMs must be treated as Tier 0."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/architecture/example-scenario/identity/adds-extend-domain"]
+    source: original

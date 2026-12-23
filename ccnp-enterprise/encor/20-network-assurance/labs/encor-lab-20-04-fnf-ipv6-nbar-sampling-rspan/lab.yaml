@@ -1,0 +1,46 @@
+id: encor-lab-20-04-fnf-ipv6-nbar-sampling-rspan
+title: Flexible NetFlow at the WAN Edge (IPv4 + IPv6, NBAR Application, IPFIX, Sampling) and RSPAN Across Two Switches
+track: ccnp-encor
+module: 20-network-assurance
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 4.2 Configure and verify Flexible NetFlow (custom IPv4/IPv6 records, application field, IPFIX, sampler)"
+  - "ENCOR 350-401 v1.2: 4.3 Configure SPAN/RSPAN/ERSPAN (RSPAN)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.9+ for R1 (CML reference platform image or your own licensed image; about 4 GB RAM) - needed for the NBAR application field"
+  - "Cisco IOSv 15.9 for ISP (CML reference image; CML-Free can use IOL-XE)"
+  - "Cisco IOSvL2 15.2 for ASW1/ASW2 (CML reference image); RSPAN support in IOSvL2 varies by release - Cat9kv or two physical Catalyst switches are the reference platform for Tasks 7-9"
+  - "Ubuntu 22.04/24.04 for COLLECTOR (nfdump with IPFIX support) and MON (tshark), Alpine/Ubuntu containers for PC1, PC2 and INET with iperf3, curl and dig (all free)"
+  - "9 nodes: above the CML-Free 5-node limit - use CML-Personal, GNS3 or EVE-NG, or split into an FNF part (R1, ISP, INET, COLLECTOR, PC1) and an RSPAN part"
+summary: >-
+  An Internet edge router monitors IPv4 and IPv6 in both directions on the WAN interface with custom records that
+  include the NBAR application name, exports IPFIX with an application option table, and runs a 1-in-10 sampled monitor
+  on the user LAN so the learner can measure the sampling error. Two access switches then carry a user port's traffic
+  over a dedicated RSPAN VLAN to a capture host on the other switch.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.9+", config: configs/final/R1.cfg, role: "Internet edge, Flexible NetFlow"}
+  - {name: ISP, type: isp, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Simulated provider"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW1.cfg, role: "Access switch, RSPAN source"}
+  - {name: ASW2, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW2.cfg, role: "Access switch, RSPAN destination"}
+  - {name: PC1, type: workstation, image: "Alpine/Ubuntu container", role: "10.0.10.11/24, 2001:db8:0:10::11/64"}
+  - {name: PC2, type: workstation, image: "Alpine/Ubuntu container", role: "10.0.10.12/24, 2001:db8:0:10::12/64"}
+  - {name: INET, type: server, image: "Alpine/Ubuntu container: iperf3, nginx or python http.server, dnsmasq", role: "192.0.2.10/24, 2001:db8:c0:2::10/64"}
+  - {name: COLLECTOR, type: server, image: "Ubuntu 22.04/24.04: nfdump", role: "10.0.99.50 IPFIX collector"}
+  - {name: MON, type: server, image: "Ubuntu 22.04/24.04: tshark", role: "RSPAN destination, no IP"}
+links:
+  - {a: "R1:Gi1", b: "ISP:Gi0/0", subnet: "203.0.113.0/30, 2001:db8:ffff:1::/64"}
+  - {a: "ISP:Gi0/1", b: "INET:eth0", subnet: "192.0.2.0/24, 2001:db8:c0:2::/64"}
+  - {a: "R1:Gi2", b: "ASW1:Gi0/0", note: "802.1Q trunk VLAN 10,99 native 999"}
+  - {a: "ASW1:Gi0/1", b: "ASW2:Gi0/0", note: "802.1Q trunk VLAN 10,99,900 native 999"}
+  - {a: "ASW1:Gi0/2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW1:Gi0/3", b: "PC2:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW2:Gi0/1", b: "MON:eth0", note: "RSPAN destination, no IP"}
+  - {a: "ASW2:Gi0/2", b: "COLLECTOR:eth0", subnet: "10.0.99.0/24"}
+objectives:
+  - "encor-350-401-v1.2:4.2"
+  - "encor-350-401-v1.2:4.3"

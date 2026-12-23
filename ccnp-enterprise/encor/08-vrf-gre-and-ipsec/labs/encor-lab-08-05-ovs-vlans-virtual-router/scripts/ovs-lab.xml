@@ -1,0 +1,24 @@
+<!-- libvirt network for encor-lab-08-05: an existing Open vSwitch bridge with VLAN port groups.
+     Create the bridge first: sudo ovs-vsctl add-br ovsbr0 -->
+<network>
+  <name>ovs-lab</name>
+  <forward mode="bridge"/>
+  <bridge name="ovsbr0"/>
+  <virtualport type="openvswitch"/>
+  <portgroup name="vlan10">
+    <vlan>
+      <tag id="10"/>
+    </vlan>
+  </portgroup>
+  <portgroup name="vlan20">
+    <vlan>
+      <tag id="20"/>
+    </vlan>
+  </portgroup>
+  <portgroup name="trunk">
+    <vlan trunk="yes">
+      <tag id="10"/>
+      <tag id="20"/>
+    </vlan>
+  </portgroup>
+</network>

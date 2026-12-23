@@ -1,0 +1,32 @@
+id: encor-lab-14-06-securing-restconf-https-aaa
+title: Securing RESTCONF — HTTPS Only, Trusted Certificate, AAA Authorization and API Access Control
+track: ccnp-encor
+module: 14-network-security
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — describe REST API security"
+  - "ENCOR 350-401 v1.2: Automation — configure and verify NETCONF and RESTCONF"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.x (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - RESTCONF needs IOS XE, IOSv does not support it; CML-Free IOL-XE support for RESTCONF varies by release"
+  - "Ubuntu 22.04/24.04 automation host (free) with curl, openssl, nmap, jq, Python 3.10+ and Wireshark or tcpdump"
+  - "Ubuntu/Linux PC1 (free) with curl to test the access-class"
+summary: >-
+  The learner first sees HTTP Basic credentials in clear text in a capture, then turns IOS XE into an HTTPS-only
+  RESTCONF server with its own certificate trustpoint, TLS 1.2 minimum, AAA login and exec authorization, an API
+  client access-class and connection limits. Clients verify the certificate instead of using -k, read credentials from
+  the environment, and interpret 200/401/TLS/connection failures from curl and a small Python client.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.x", config: configs/final/R1.cfg, role: "RESTCONF server"}
+  - {name: AUTOMATION, type: vm, image: "Ubuntu Linux 22.04 (curl, openssl, Python 3)", role: "10.0.99.50 API client"}
+  - {name: PC1, type: workstation, image: "Ubuntu Linux 22.04 (curl)", role: "10.0.10.10 unauthorised client"}
+links:
+  - {a: "R1:Gi1", b: "AUTOMATION:eth0", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+objectives:
+  - "encor-350-401-v1.2:5.3"
+  - "encor-350-401-v1.2:4.6"

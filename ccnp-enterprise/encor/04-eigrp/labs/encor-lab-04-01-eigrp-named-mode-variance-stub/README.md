@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `encor-lab-04-01-eigrp-named-mode-variance-stub` |
 | Track / Module | CCNP ENCOR — [04 EIGRP](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Intermediate |
 | Estimated time | 75 minutes |
 | Platforms | GNS3, EVE-NG, CML |
+| Requirements | IOSv 15.9 (CML reference image; CML-Free uses IOL-XE). 4 nodes — fits CML-Free |
 | Image | Cisco IOSv 15.9(3)M (all routers) |
 | Exam mapping | ENCOR 350-401 v1.2 — Infrastructure / Layer 3: compare EIGRP and OSPF (load balancing, path selection, metrics) |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
@@ -276,3 +278,10 @@ Configs: [R1](configs/final/R1.cfg) · [R2](configs/final/R2.cfg) ·
 - Compared with OSPF, EIGRP's feasible successor gives instant failover without SPF, but the protocol has no built-in hierarchy — you create it with summarization.
 
 > **ملاحظة:** الأمر `variance` لا يستخدم إلا المسارات التي تحقق شرط الـ feasibility، حتى لو كان الـ metric ضمن المضاعف المحدد.
+
+## 14. Cleanup and Reset
+
+1. Reverse the troubleshooting breaks (K-values, AS number, stub, variance) so the configs match `configs/final`.
+2. Remove EIGRP: `no router eigrp ENTERPRISE` (named mode removes every address family and topology with it).
+3. Full reset: `write erase` and `reload` without saving on R1–R4.
+4. GNS3: stop the nodes and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub --replace`. CML: Stop → Wipe → Delete the lab.

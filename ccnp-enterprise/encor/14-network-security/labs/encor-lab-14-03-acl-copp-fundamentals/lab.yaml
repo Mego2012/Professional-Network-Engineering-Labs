@@ -1,0 +1,36 @@
+id: encor-lab-14-03-acl-copp-fundamentals
+title: ACL and CoPP Fundamentals — Standard, Extended, Time-Based ACLs and a Measured CoPP Policy
+track: ccnp-encor
+module: 14-network-security
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: Security — infrastructure security features: ACLs"
+  - "ENCOR 350-401 v1.2: Security — infrastructure security features: CoPP"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.x (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Three Ubuntu 22.04/24.04 nodes (free) with iputils-ping, hping3, openssh-client, curl and python3"
+  - "Wireshark on the host or tcpdump on the Linux nodes (free) for the optional capture"
+summary: >-
+  One IOS XE router connects a management LAN, a user LAN and a simulated Internet host. The learner applies a
+  standard ACL and sees why its placement breaks admin traffic, replaces it with an extended ACL with sequence-number
+  edits and a time-range, filters inbound Internet traffic with the established keyword, restricts VTY access with a
+  standard access-class, then builds a three-class CoPP policy and measures its effect with ping and hping3 floods.
+nodes:
+  - {name: R1, type: router, image: "Cat8000v 17.x", config: configs/final/R1.cfg, role: "Router under protection"}
+  - {name: ADMIN-PC, type: workstation, image: "Ubuntu Linux 22.04", role: "10.0.99.50 administrator"}
+  - {name: PC1, type: workstation, image: "Ubuntu Linux 22.04", role: "10.0.10.10 user"}
+  - {name: INET, type: server, image: "Ubuntu Linux 22.04 (hping3)", role: "203.0.113.2 simulated Internet host / attacker"}
+links:
+  - {a: "R1:Gi1", b: "ADMIN-PC:eth0", subnet: "10.0.99.0/24"}
+  - {a: "R1:Gi2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R1:Gi3", b: "INET:eth0", subnet: "203.0.113.0/30"}
+objectives:
+  - "encor-350-401-v1.2:5.2.a"
+  - "encor-350-401-v1.2:5.2.b"
+  - "enarsi-300-410-v1.1:3.2.a"
+  - "ccna-200-301-v1.1:5.6"

@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `encor-lab-02-01-cef-ad-pbr` |
 | Track / Module | CCNP ENCOR — [02 Advanced Layer 3 Routing](../../README.md) |
+| Level | 2 Intermediate |
 | Difficulty | Intermediate |
 | Estimated time | 75 minutes |
 | Platforms | GNS3, EVE-NG, CML |
+| Requirements | IOSv 15.9 (CML reference image; CML-Free uses IOL-XE), VPCS (free). 7 nodes — drop GUEST1/PC1/SRV1 and test with sourced pings to fit CML-Free |
 | Image | Cisco IOSv 15.9(3)M (all routers); VPCS for hosts |
 | Exam mapping | ENCOR 350-401 v1.2 — switching mechanisms (CEF, RIB, FIB, adjacency); describe policy-based routing |
 | Validation status | Static review — configurations checked by `tools/lint_configs.py`, not executed on an emulator |
@@ -274,3 +276,11 @@ Configs: [R1](configs/final/R1.cfg) · [R2](configs/final/R2.cfg) ·
 - Always pair PBR next hops with tracking in production; a bare `set ip next-hop` only checks that the next hop is in the adjacency table, not that the path beyond it works.
 
 > **ملاحظة:** الـ PBR يُطبَّق على واجهة الدخول فقط ولا يؤثر على الحزم التي يولّدها الراوتر نفسه إلا مع `ip local policy route-map`.
+
+## 14. Cleanup and Reset
+
+1. On R1 remove the policy and its helpers: `interface GigabitEthernet0/3` → `no ip policy route-map PBR-GUEST`, then `no route-map PBR-GUEST`, `no ip access-list extended ACL-GUEST-TO-ANY`, `no track 1`, `no ip sla 1`.
+2. Remove the floating route: `no ip route 10.0.100.0 255.255.255.0 GigabitEthernet0/2 10.255.2.2 250`.
+3. Undo the cost change with `no ip ospf cost` on R1 Gi0/2 and reverse any troubleshooting break (R3 Gi0/1 `no shutdown`, ACL typo).
+4. Full reset: `write erase` and `reload` without saving on R1–R4.
+5. GNS3: stop the nodes and delete the project, or rebuild it with `python3 tools/gns3_lab.py build ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr --replace`. CML: Stop → Wipe → Delete the lab.
