@@ -1,0 +1,317 @@
+certification: az-802
+topic: "5.2.c"
+questions:
+  - id: az-802-5.2.c-q0001
+    difficulty: easy
+    type: single
+    question: "What is the difference between DFS Namespaces and DFS Replication?"
+    choices:
+      - {id: A, text: "Both replicate data, at file and block level", explanation: "Incorrect. DFS-N does not replicate data."}
+      - {id: B, text: "Both are only used for SYSVOL", explanation: "Incorrect. SYSVOL is only one DFS-R use."}
+      - {id: C, text: "DFS-N copies data; DFS-R gives one logical path", explanation: "Incorrect. It is the other way around."}
+      - {id: D, text: "DFS-N gives one logical path; DFS-R copies data", explanation: "Correct. They are separate technologies often used together."}
+    answer: [D]
+    explanation: "DFS-N redirects clients with referrals; DFS-R uses multi-master replication with RDC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsn/", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0002
+    difficulty: easy
+    type: single
+    question: "Which namespace type stores its configuration in AD DS and is reached by a path such as \\\\corp.example.com\\Files?"
+    choices:
+      - {id: A, text: "Clustered stand-alone namespace", explanation: "Incorrect. This still uses a server or cluster name."}
+      - {id: B, text: "Domain-based namespace", explanation: "Correct. Its path does not depend on a server name."}
+      - {id: C, text: "Stand-alone namespace", explanation: "Incorrect. Its path uses a server name like \\\\NS01\\Files."}
+      - {id: D, text: "Azure Files namespace", explanation: "Incorrect. There is no such DFS namespace type."}
+    answer: [B]
+    explanation: "Add more namespace servers to a domain-based namespace for availability."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsn/"]
+    source: original
+
+  - id: az-802-5.2.c-q0003
+    difficulty: easy
+    type: single
+    question: "How does a DFS namespace client choose among several folder targets by default?"
+    choices:
+      - {id: A, text: "The target that answered a ping first", explanation: "Incorrect. Clients do not ping all targets."}
+      - {id: B, text: "Always the target with the lowest IP", explanation: "Incorrect. Addresses do not decide."}
+      - {id: C, text: "Targets in its own AD site first", explanation: "Correct. Referrals list same-site targets first, then others by cost."}
+      - {id: D, text: "A random target in any site", explanation: "Incorrect. Same-site targets are preferred."}
+    answer: [C]
+    explanation: "Referral ordering defaults to lowest cost; random order and exclude-outside-site are options."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsn/"]
+    source: original
+
+  - id: az-802-5.2.c-q0004
+    difficulty: easy
+    type: single
+    question: "Which compression technology lets DFS-R send only the changed parts of large files?"
+    choices:
+      - {id: A, text: "Remote Differential Compression (RDC)", explanation: "Correct. RDC sends only changed blocks."}
+      - {id: B, text: "Data Deduplication", explanation: "Incorrect. This removes duplicates on a volume."}
+      - {id: C, text: "NTFS compression", explanation: "Incorrect. This compresses on disk."}
+      - {id: D, text: "SMB compression", explanation: "Incorrect. This is an SMB feature, not DFS-R."}
+    answer: [A]
+    explanation: "RDC is most useful for large files on slow links."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0005
+    difficulty: easy
+    type: single
+    question: "What is the default staging quota for a DFS-R replicated folder?"
+    choices:
+      - {id: A, text: "4 GB", explanation: "Correct. The default staging quota is 4,096 MB."}
+      - {id: B, text: "400 MB", explanation: "Incorrect. This is not the default."}
+      - {id: C, text: "660 MB", explanation: "Incorrect. This is the ConflictAndDeleted default."}
+      - {id: D, text: "32 GB", explanation: "Incorrect. This is not the default."}
+    answer: [A]
+    explanation: "Size staging to at least the size of the 32 largest files for read-write replicated folders."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0006
+    difficulty: medium
+    type: single
+    question: "What is the role of the primary member when a DFS-R replicated folder is first created?"
+    choices:
+      - {id: A, text: "It stores the staging folder for all", explanation: "Incorrect. Each member has its own staging folder."}
+      - {id: B, text: "It holds the namespace root", explanation: "Incorrect. Namespace roots are a DFS-N setting."}
+      - {id: C, text: "Its content wins during the initial sync", explanation: "Correct. It is authoritative for initial replication."}
+      - {id: D, text: "It replicates changes to others forever", explanation: "Incorrect. After initial sync all members are equal."}
+    answer: [C]
+    explanation: "Other members' conflicting files move to ConflictAndDeleted or PreExisting during initial sync."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0007
+    difficulty: medium
+    type: single
+    question: "What is the default size of the ConflictAndDeleted folder in DFS-R?"
+    choices:
+      - {id: A, text: "1 GB", explanation: "Incorrect. This is not the default."}
+      - {id: B, text: "Unlimited", explanation: "Incorrect. It is quota-managed."}
+      - {id: C, text: "4 GB", explanation: "Incorrect. That is the staging default."}
+      - {id: D, text: "660 MB", explanation: "Correct. Older conflict files are purged when the quota is reached."}
+    answer: [D]
+    explanation: "Conflict losers and deleted files go there and can be restored with Restore-DfsrPreservedFiles."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0008
+    difficulty: medium
+    type: config-task
+    question: "Create a domain-based namespace \\\\corp.example.com\\Files with root target \\\\NS01\\Files, then add the folder Projects with target \\\\FS01\\Projects and a second target \\\\FS02\\Projects. Write the PowerShell commands."
+    model_answer: |-
+      New-DfsnRoot -Path "\\corp.example.com\Files" -TargetPath "\\NS01\Files" -Type DomainV2
+      New-DfsnFolder -Path "\\corp.example.com\Files\Projects" -TargetPath "\\FS01\Projects"
+      New-DfsnFolderTarget -Path "\\corp.example.com\Files\Projects" -TargetPath "\\FS02\Projects"
+      Get-DfsnFolderTarget -Path "\\corp.example.com\Files\Projects"
+    explanation: "DomainV2 is Windows Server 2008 mode, which supports access-based enumeration and larger namespaces."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsn/"]
+    source: original
+
+  - id: az-802-5.2.c-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the output mean?
+      ```
+      PS C:\> Get-DfsrBacklog -GroupName Files-RG -FolderName Projects `
+                -SourceComputerName FS01 -DestinationComputerName FS02 | Measure-Object
+      Count : 1250
+      ```
+    choices:
+      - {id: A, text: "FS01 has 1,250 conflicts in ConflictAndDeleted", explanation: "Incorrect. Backlog does not count conflicts."}
+      - {id: B, text: "FS02 still needs 1,250 updates from FS01", explanation: "Correct. Backlog counts pending changes in one direction."}
+      - {id: C, text: "1,250 files were deleted on both servers", explanation: "Incorrect. Backlog is pending changes, not deletions."}
+      - {id: D, text: "Replication from FS02 to FS01 is complete", explanation: "Incorrect. Only one direction was checked."}
+    answer: [B]
+    explanation: "Check the reverse direction too; persistent backlog points to schedule, bandwidth or staging problems."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two settings tune DFS-R for a slow WAN link to a branch? (Choose two.)"
+    choices:
+      - {id: A, text: "Disabling RDC on the connection", explanation: "Incorrect. RDC reduces WAN traffic; keep it on slow links."}
+      - {id: B, text: "Enabling SMB 1.0 on the branch", explanation: "Incorrect. DFS-R uses RPC, not SMB 1.0."}
+      - {id: C, text: "A larger staging quota on the members", explanation: "Correct. Avoids staging cleanup slowing replication of large files."}
+      - {id: D, text: "A replication schedule with bandwidth limits", explanation: "Correct. Schedules can throttle bandwidth by hour."}
+      - {id: E, text: "Converting the namespace to stand-alone", explanation: "Incorrect. Namespace type does not affect replication."}
+    answer: [C, D]
+    explanation: "Monitor with Get-DfsrBacklog and DFS-R health reports."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0011
+    difficulty: medium
+    type: single
+    question: "Which type of replicated folder should you use on a branch server that must never change data?"
+    choices:
+      - {id: A, text: "A file screen for all file types", explanation: "Incorrect. Screens block saves by name."}
+      - {id: B, text: "A replicated folder without a primary member", explanation: "Incorrect. Every new replicated folder has a primary member."}
+      - {id: C, text: "A stand-alone namespace", explanation: "Incorrect. Namespaces do not control replication."}
+      - {id: D, text: "A read-only replicated folder", explanation: "Correct. Users cannot change files on that member."}
+    answer: [D]
+    explanation: "Set-DfsrMembership -ReadOnly $true on the branch member."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0012
+    difficulty: medium
+    type: single
+    question: "A client keeps using a remote folder target after the local server came back online. What setting returns it to the preferred target?"
+    choices:
+      - {id: A, text: "Client failback", explanation: "Correct. Clients fail back to a preferred target when it returns."}
+      - {id: B, text: "Referral cache duration of 0", explanation: "Incorrect. Caching affects refresh, not failback preference."}
+      - {id: C, text: "Read-only replicated folder", explanation: "Incorrect. This is a DFS-R setting."}
+      - {id: D, text: "Access-based enumeration", explanation: "Incorrect. ABE hides folders."}
+    answer: [A]
+    explanation: "Enable client failback on the namespace root or folder."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsn/"]
+    source: original
+
+  - id: az-802-5.2.c-q0013
+    difficulty: hard
+    type: single
+    question: "A DFS-R replicated folder has the 32 largest files totaling 18 GB. What should the minimum staging quota be for good performance?"
+    choices:
+      - {id: A, text: "660 MB", explanation: "Incorrect. This is the ConflictAndDeleted default."}
+      - {id: B, text: "About 18 GB", explanation: "Correct. Microsoft recommends at least the size of the 32 largest files."}
+      - {id: C, text: "4 GB, the default", explanation: "Incorrect. This is too small for these files."}
+      - {id: D, text: "1 GB per member", explanation: "Incorrect. Staging is not sized per member like this."}
+    answer: [B]
+    explanation: "Read-only folders need the 16 largest files as staging."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0014
+    difficulty: hard
+    type: single
+    question: "Which tool exports a DFS-R database clone from an existing member to speed up adding a large new member?"
+    choices:
+      - {id: A, text: "Export-DfsnRoot", explanation: "Incorrect. This is not a DFS-R cmdlet."}
+      - {id: B, text: "Sync-DfsReplicationGroup", explanation: "Incorrect. This changes schedules for a period."}
+      - {id: C, text: "Export-DfsrClone", explanation: "Correct. Database cloning avoids lengthy initial sync."}
+      - {id: D, text: "Write-DfsrHealthReport", explanation: "Incorrect. This creates a health report."}
+    answer: [C]
+    explanation: "Pre-seed the data with robocopy, then Import-DfsrClone on the new member."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0015
+    difficulty: medium
+    type: single
+    question: "Which files does DFS-R exclude from replication by default?"
+    choices:
+      - {id: A, text: "*.exe and *.dll", explanation: "Incorrect. Executables replicate by default."}
+      - {id: B, text: "*.docx and *.xlsx", explanation: "Incorrect. Office files replicate."}
+      - {id: C, text: "~*, *.bak and *.tmp", explanation: "Correct. This is the default file filter."}
+      - {id: D, text: "Files larger than 4 GB", explanation: "Incorrect. Large files replicate (staging permitting)."}
+    answer: [C]
+    explanation: "Files with the temporary attribute are also not replicated."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0016
+    difficulty: hard
+    type: single
+    question: "A user changed the same file on FS01 and FS02 between replications. How does DFS-R resolve it?"
+    choices:
+      - {id: A, text: "Last writer wins; the loser goes to ConflictAndDeleted", explanation: "Correct. The most recent change is kept."}
+      - {id: B, text: "Both versions are merged", explanation: "Incorrect. DFS-R does not merge files."}
+      - {id: C, text: "The primary member always wins", explanation: "Incorrect. Primary only matters during initial sync."}
+      - {id: D, text: "Replication stops until an admin decides", explanation: "Incorrect. DFS-R resolves automatically."}
+    answer: [A]
+    explanation: "Restore the losing version from ConflictAndDeleted if needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0017
+    difficulty: medium
+    type: single
+    question: "Which namespace mode supports access-based enumeration and more than 5,000 folders?"
+    choices:
+      - {id: A, text: "Stand-alone mode on a single server", explanation: "Incorrect. Stand-alone does not define these limits."}
+      - {id: B, text: "Windows 2000 Server mode (DomainV1)", explanation: "Incorrect. The older mode lacks these features."}
+      - {id: C, text: "Azure File Sync mode", explanation: "Incorrect. There is no such DFS mode."}
+      - {id: D, text: "Windows Server 2008 mode (DomainV2)", explanation: "Correct. The newer mode supports ABE and scalability."}
+    answer: [D]
+    explanation: "Choose DomainV2 for new domain-based namespaces."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsn/"]
+    source: original
+
+  - id: az-802-5.2.c-q0018
+    difficulty: easy
+    type: single
+    question: "Which topology needs at least three members and sends changes through a central server?"
+    choices:
+      - {id: A, text: "Full mesh", explanation: "Incorrect. Every member replicates with every other."}
+      - {id: B, text: "Hub and spoke", explanation: "Correct. Spokes replicate only with hubs."}
+      - {id: C, text: "Ring", explanation: "Incorrect. DFS-R wizards offer hub and spoke and full mesh."}
+      - {id: D, text: "No topology", explanation: "Incorrect. Then you configure connections manually."}
+    answer: [B]
+    explanation: "Hub and spoke suits branch offices; full mesh suits small groups."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0019
+    difficulty: hard
+    type: single
+    question: "After a site design change, clients in Branch2 get referrals to a target in HQ first, although a Branch2 target exists. What should you check first?"
+    choices:
+      - {id: A, text: "The DFS-R staging quota", explanation: "Incorrect. Staging does not affect referrals."}
+      - {id: B, text: "The DNS scavenging settings", explanation: "Incorrect. Scavenging does not affect referrals."}
+      - {id: C, text: "The AD site and subnet objects for Branch2", explanation: "Correct. Referrals order targets by the client's AD site."}
+      - {id: D, text: "The FSRM quota on Branch2", explanation: "Incorrect. Quotas do not affect referrals."}
+    answer: [C]
+    explanation: "If the client subnet is not mapped to Branch2, the client is considered out of site."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsn/"]
+    source: original
+
+  - id: az-802-5.2.c-q0020
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about DFS-N referral caching are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Changing targets can take until cache expiry to affect clients", explanation: "Correct. Clients keep the old list until it expires."}
+      - {id: B, text: "The cache duration is fixed at 24 hours", explanation: "Incorrect. It is configurable."}
+      - {id: C, text: "Caching is stored in DNS", explanation: "Incorrect. Referrals are cached by the client, not DNS."}
+      - {id: D, text: "Referrals are never cached", explanation: "Incorrect. They are cached."}
+      - {id: E, text: "Clients cache referrals for the configured duration", explanation: "Correct. Cached referrals avoid repeated lookups."}
+    answer: [A, E]
+    explanation: "Clear a client's cache with dfsutil /pktflush when testing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsn/"]
+    source: original
+
+  - id: az-802-5.2.c-q0021
+    difficulty: medium
+    type: single
+    question: "Which cmdlet creates a health report for a DFS-R replication group?"
+    choices:
+      - {id: A, text: "Write-DfsrHealthReport", explanation: "Correct. It generates an HTML report with backlog and errors."}
+      - {id: B, text: "Get-DfsnHealth", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: C, text: "Get-DfsrState -Html", explanation: "Incorrect. Get-DfsrState has no -Html parameter."}
+      - {id: D, text: "Test-DfsrReplication -Report", explanation: "Incorrect. This cmdlet does not exist."}
+    answer: [A]
+    explanation: "The DFS Management console also creates diagnostic reports."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-replication/dfs-replication-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.2.c-q0022
+    difficulty: easy
+    type: single
+    question: "Which namespace type can be made highly available only by hosting it on a failover cluster?"
+    choices:
+      - {id: A, text: "DomainV2 namespace", explanation: "Incorrect. This is domain-based."}
+      - {id: B, text: "Domain-based namespace", explanation: "Incorrect. Domain-based namespaces use several namespace servers."}
+      - {id: C, text: "Replicated namespace", explanation: "Incorrect. This is not a type."}
+      - {id: D, text: "Stand-alone namespace", explanation: "Correct. Stand-alone namespaces use a clustered server for HA."}
+    answer: [D]
+    explanation: "Domain-based namespaces store config in AD and can have multiple namespace servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview", "https://learn.microsoft.com/en-us/powershell/module/dfsn/"]
+    source: original

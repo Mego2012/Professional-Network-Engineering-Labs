@@ -127,7 +127,7 @@ $ virsh list --all
 - لا يوجد في المستودع Lab مخصص للمشرفات الافتراضية؛ كل ENCOR Labs تعمل على VMs (مثل Cat8000v) فوق مشرف، وأقربها [Lab 08-01: VRF-Lite مع GRE فوق IPsec وVTI](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/labs/encor-lab-08-01-vrf-lite-gre-ipsec-vti/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 08: الافتراضية](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md)، قسم Device virtualization.
 - مراجعة CCNA: [1.12 أساسيات الافتراضية](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.12).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/2.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-2.1.b"></a>
 ### 2.1.b — الجهاز الافتراضي (Virtual machine)
@@ -257,7 +257,7 @@ GigabitEthernet2       10.30.1.1       YES manual up                    up
 - لا يوجد Lab مخصص لإدارة الـ VMs؛ ENCOR Labs نفسها تعمل على أجهزة Cat8000v افتراضية، مثل [Lab 11-01: الطبقة التحتية لـ SD-WAN](../../../ccnp-enterprise/encor/11-sd-wan-architecture/labs/encor-lab-11-01-sdwan-underlay-and-policy-design/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 08: الافتراضية](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md)، قسم Device virtualization.
 - مراجعة CCNA: [1.12 أساسيات الافتراضية](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.12).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/2.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-2.1.c"></a>
 ### 2.1.c — التحويل الافتراضي (Virtual switching)
@@ -399,7 +399,7 @@ interface TenGigabitEthernet1/0/10
 - لا يوجد في المستودع Lab مخصص للـ Virtual Switches؛ الأقرب [Lab 07-01: HSRPv2 مع التتبع ومقارنة VRRP وGLBP](../../../ccnp-enterprise/encor/07-first-hop-redundancy/labs/encor-lab-07-01-hsrp-vrrp-glbp/README.md) — المستوى المتوسط، لتمرين Trunk 802.1Q نحو أجهزة متعددة VLANs.
 - [وحدة ENCOR 08: الافتراضية](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md)، و[وحدة ENCOR 01: التحويل المتقدم](../../../ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) لـ Trunk وEtherChannel وPortFast.
 - مراجعة: [L1.3 التكديس وStackWise Virtual](../ccna-200-301-v1.1/L1-legacy-switching.md#legacy-switch-stacking)، و[1.1.b التوافر العالي](01-architecture.md#topic-1.1.b).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/2.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-2.2.a"></a>
 ### 2.2.a — إعداد VRF والتحقق منه (VRF)
@@ -563,7 +563,7 @@ ip route vrf CUST-A 0.0.0.0 0.0.0.0 203.0.113.2 global
 - [Lab ENARSI 08-01: VRF-Lite بعناوين متداخلة وMPLS L3VPN](../../../ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/labs/enarsi-lab-08-01-vrf-lite-and-l3vpn/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 08: VRF وGRE وIPsec](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md)، و[وحدة ENARSI 08: VRF وMP-BGP](../../../ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md).
 - مراجعة CCNA: [1.12 أساسيات الافتراضية وVRF](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.12).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/2.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-2.2.b"></a>
 ### 2.2.b — أنفاق GRE وIPsec (GRE and IPsec tunneling)
@@ -752,7 +752,7 @@ Tunnel10 is up, line protocol is up
 - [Lab ENARSI 07-01: DMVPN Phase 3 مع NHRP وحماية IPsec](../../../ccnp-enterprise/enarsi/07-vpn-technologies/labs/enarsi-lab-07-01-dmvpn-phase3/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 08: VRF وGRE وIPsec](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md)، و[وحدة ENARSI 07: تقنيات VPN](../../../ccnp-enterprise/enarsi/07-vpn-technologies/README.md).
 - مراجعة CCNA: [5.5 شبكات IPsec الافتراضية](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.5)، و[L3.4 GRE Tunnels](../ccna-200-301-v1.1/L3-legacy-wan-management.md#legacy-gre-tunnels).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/2.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-2.3.a"></a>
 ### 2.3.a — بروتوكول فصل الموقع عن الهوية (LISP)
@@ -923,7 +923,7 @@ LISP IPv4 Mapping Cache for LISP 0 EID-table default (IID 4099), 2 entries
 - [Lab 12-01: LISP Fabric فوق طبقة تحتية IS-IS](../../../ccnp-enterprise/encor/12-sd-access/labs/encor-lab-12-01-lisp-fabric-isis-underlay/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 08: الافتراضية (قسم LISP)](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md)، و[وحدة ENCOR 12: SD-Access](../../../ccnp-enterprise/encor/12-sd-access/README.md).
 - أقسام مرتبطة: [1.3.a عناصر SD-Access](01-architecture.md#topic-1.3.a)، و[2.3.b VXLAN](#topic-2.3.b).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/2.3.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-2.3.b"></a>
 ### 2.3.b — شبكات الطبقة الثانية الافتراضية الموسعة (VXLAN)
@@ -1073,4 +1073,4 @@ nve1       5010     L2DP 10.0.0.12        1              5010       UP   N/A  00
 - لا يوجد في المستودع Lab يبني VXLAN (يتطلب Catalyst 9000 أو منصات تدعم NVE)؛ الأقرب [Lab 12-01: LISP Fabric فوق طبقة تحتية IS-IS](../../../ccnp-enterprise/encor/12-sd-access/labs/encor-lab-12-01-lisp-fabric-isis-underlay/README.md) — المستوى المتقدم، الذي يبني الطبقة التحتية وLISP Control Plane ويوثق ما يضيفه VXLAN-GPO.
 - [وحدة ENCOR 08: الافتراضية (قسم VXLAN)](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md)، و[وحدة ENCOR 12: SD-Access](../../../ccnp-enterprise/encor/12-sd-access/README.md).
 - أقسام مرتبطة: [1.3.a عناصر SD-Access](01-architecture.md#topic-1.3.a)، و[2.3.a LISP](#topic-2.3.a)، و[2.1.c التحويل الافتراضي](#topic-2.1.c).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/2.3.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).

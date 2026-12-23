@@ -118,7 +118,7 @@ Audit                        : OFF
 #### اللابات وبنك الأسئلة
 
 - [Lab 05-01-03: البحث عن انحراف خط الأساس وOSConfig والحماية من الاستغلال والتراجع](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-03-baseline-drift-and-exploit-protection/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.1.b التحكم بالتطبيقات](#topic-6.1.b)، و[6.1.e أمان النظام بالـ Group Policy](#topic-6.1.e)، و[6.1.f خط أساس OSConfig](#topic-6.1.f).
 
@@ -242,7 +242,7 @@ Set-RuleOption -FilePath C:\AC\Base.xml -Option 3 -Delete
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab مخصص للتحكم بالتطبيقات؛ أقرب مادة عملية هي [Lab 05-01-03: انحراف خط الأساس وOSConfig والحماية من الاستغلال](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-03-baseline-drift-and-exploit-protection/README.md) — المستوى المتقدم، لأنه يثبت وحدة OSConfig المستخدمة هنا.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md)، القسم 8 (Application control) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.1.a الحماية من الاستغلال](#topic-6.1.a)، و[6.1.f خط أساس OSConfig](#topic-6.1.f).
 
@@ -365,7 +365,7 @@ Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName
 #### اللابات وبنك الأسئلة
 
 - [Lab 05-01-02: عزل الطبقة 0 بصومعة الـ Authentication Policies وقيود الدخول وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md)، القسم 5 للشرح بالإنجليزية.
 - أقسام مرتبطة: [3.1.c الافتراضية المتداخلة](03-virtual-machines.md#topic-3.1.c)، و[6.2.c مجموعة Protected Users](#topic-6.2.c)، و[6.2.d تقوية الـ Domain Controllers](#topic-6.2.d).
 
@@ -493,7 +493,7 @@ ZoneId=3
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab مخصص لـ SmartScreen؛ أقرب مادة هي [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) و[Lab 02-03-02: استيراد خط أساس أمني وتفضيلات النهج](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-02-baseline-preferences-targeting/README.md) — المستوى المتوسط، لتوزيع الإعدادات بالـ Group Policy.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقسام مرتبطة: [6.1.e أمان النظام بالـ Group Policy](#topic-6.1.e)، و[6.1.h Defender for Servers](#topic-6.1.h)، و[1.4.a تطبيق الـ Group Policy](01-ad-ds.md#topic-1.4.a).
 
 <a id="topic-6.1.e"></a>
@@ -621,7 +621,7 @@ SeDenyInteractiveLogonRight = *S-1-5-21-...-512,*S-1-5-21-...-519
 - [Lab 03-04-02: Firewall Policy حسب الدور بـ GPO](../../../windows-server/03-network-services/04-windows-firewall/labs/win-lab-03-04-02-role-based-firewall-policy/README.md) — المستوى المتوسط.
 - [Lab 05-01-02: عزل الطبقة 0 وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
 - [Lab 05-01-03: انحراف خط الأساس وOSConfig والحماية من الاستغلال](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-03-baseline-drift-and-exploit-protection/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) و[الوحدة 02-03: الـ Group Policy](../../../windows-server/02-active-directory/03-group-policy/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.4.a تطبيق الـ Group Policy](01-ad-ds.md#topic-1.4.a)، و[6.1.f خط أساس OSConfig](#topic-6.1.f).
 
@@ -756,7 +756,7 @@ CredentialGuardConfiguration           NotCompliant  Hardware requirement not me
 #### اللابات وبنك الأسئلة
 
 - [Lab 05-01-03: البحث عن انحراف خط الأساس: OSConfig والحماية من الاستغلال والتراجع](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-03-baseline-drift-and-exploit-protection/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [2.2.b ضبط الإعدادات بـ Azure Arc](02-hybrid-workloads.md#topic-2.2.b)، و[6.1.e أمان النظام بالـ Group Policy](#topic-6.1.e)، و[6.1.b التحكم بالتطبيقات](#topic-6.1.b).
 
@@ -890,7 +890,7 @@ AuthorizedDecryptor : CORP\GG-Tier1-Helpdesk
 #### اللابات وبنك الأسئلة
 
 - [Lab 05-01: خط الأساس الأمني وتقوية SMB وWindows LAPS وتدقيق المسؤولين المحليين](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-baseline-hardening-and-laps/README.md) — المستوى الأساسي.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.g.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md)، القسم 3 للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.d أمان الحسابات على RODC](01-ad-ds.md#topic-1.1.d)، و[6.1.f OSConfig](#topic-6.1.f)، و[6.2.g المجموعات الإدارية المدمجة](#topic-6.2.g).
 
@@ -1024,7 +1024,7 @@ Normal        True                      12/22/2026 06:10:44
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab مخصص لـ Defender for Servers؛ أقرب مادة هي [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) و[Lab 05-01-03: انحراف خط الأساس وOSConfig](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-03-baseline-drift-and-exploit-protection/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.h.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقسام مرتبطة: [2.2.a الـ Servers في Azure Arc](02-hybrid-workloads.md#topic-2.2.a)، و[2.2.c امتدادات الـ VMs](02-hybrid-workloads.md#topic-2.2.c)، و[2.2.d Azure Update Manager](02-hybrid-workloads.md#topic-2.2.d).
 
 <a id="topic-6.1.i"></a>
@@ -1157,7 +1157,7 @@ LocalEndpoint RemoteEndpoint LocalPort
 - [Lab 03-04: خط أساس الـ Firewall بـ GPO والوصول المؤمَّن بـ IPsec والتسجيل](../../../windows-server/03-network-services/04-windows-firewall/labs/win-lab-03-04-firewall-gpo-ipsec/README.md) — المستوى الأساسي.
 - [Lab 03-04-02: Firewall Policy حسب الدور بـ GPO: قواعد الطبقات والـ Management Interface وتصفية الخارج والتسجيل](../../../windows-server/03-network-services/04-windows-firewall/labs/win-lab-03-04-02-role-based-firewall-policy/README.md) — المستوى المتوسط.
 - [Lab 03-04-03: البحث عن أعطال الـ Firewall: ملفات التعريف ونطاق القواعد وأسبقية المنع وIPsec](../../../windows-server/03-network-services/04-windows-firewall/labs/win-lab-03-04-03-firewall-outage-hunt/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.i.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 03-04: جدار Windows الناري](../../../windows-server/03-network-services/04-windows-firewall/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.1.e أمان النظام بالـ Group Policy](#topic-6.1.e)، و[2.1.b الإدارة عن بعد بـ PowerShell](02-hybrid-workloads.md#topic-2.1.b).
 
@@ -1273,7 +1273,7 @@ MinPasswordLength MaxPasswordAge LockoutThreshold
 
 - [Lab 05-02-02: الـ Password Policies وخيارات أمان الحسابات وتقييد NTLM وKerberos بـ AES فقط](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-02-password-policy-and-ntlm-restriction/README.md) — المستوى المتوسط.
 - [Lab 02-02-03: تدقيق الوصول المميز: التفويض والـ Fine-Grained Password Policies وProtected Users وAdminSDHolder](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-03-privileged-access-audit/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: الـ OUs والمستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.a مستخدمو AD DS ومجموعاته](01-ad-ds.md#topic-1.3.a)، و[6.2.b Entra Password Protection](#topic-6.2.b)، و[6.2.f خيارات أمان الحسابات](#topic-6.2.f).
 
@@ -1401,7 +1401,7 @@ PasswordSetErrors               : 0
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab لـ Entra Password Protection؛ أقرب مادة عملية [Lab 05-02-02: الـ Password Policies وتقييد NTLM](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-02-password-policy-and-ntlm-restriction/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-02: المصادقة وKerberos](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.2.a الـ Password Policies](#topic-6.2.a)، و[1.2.c الـ Replication](01-ad-ds.md#topic-1.2.c).
 
@@ -1529,7 +1529,7 @@ wevtutil sl Microsoft-Windows-Authentication/ProtectedUserFailures-DomainControl
 
 - [Lab 05-02: أسماء SPN وklist والتفويض المقيد بالمورد وProtected Users](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-kerberos-spn-and-delegation/README.md) — المستوى الأساسي.
 - [Lab 02-02-03: تدقيق الوصول المميز: التفويض وPSO وProtected Users وAdminSDHolder](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-03-privileged-access-audit/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-02: المصادقة وKerberos](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) و[الوحدة 02-02: المستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.1.c Credential Guard](#topic-6.1.c)، و[6.2.e تقييد الوصول إلى الـ Domain Controllers](#topic-6.2.e)، و[6.2.i بروتوكولات المصادقة](#topic-6.2.i).
 
@@ -1664,7 +1664,7 @@ TimeCreated          Message
 #### اللابات وبنك الأسئلة
 
 - [Lab 05-03-02: شهادات الخدمات: HTTPS بأسماء بديلة، وLDAPS مع توقيع LDAP وربط القناة، وSMB over QUIC](../../../windows-server/05-security-and-troubleshooting/03-pki-and-certificates/labs/win-lab-05-03-02-service-certificates-ldaps-smb-quic/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) و[الوحدة 05-03: البنية التحتية للمفتاح العام والشهادات](../../../windows-server/05-security-and-troubleshooting/03-pki-and-certificates/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.a نشر الـ Domain Controllers](01-ad-ds.md#topic-1.1.a)، و[1.1.c RODC](01-ad-ds.md#topic-1.1.c)، و[6.2.e تقييد الوصول إلى الـ Domain Controllers](#topic-6.2.e).
 
@@ -1786,7 +1786,7 @@ CN=adm0-alice,OU=Tier0,OU=Admin,DC=corp,DC=example,DC=com
 #### اللابات وبنك الأسئلة
 
 - [Lab 05-01-02: عزل الطبقة 0 بصومعة الـ Authentication Policies وقيود الدخول وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md)، القسم 4 (نموذج الطبقات) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.2.d تقوية الـ Domain Controllers](#topic-6.2.d)، و[6.2.g المجموعات الإدارية المدمجة](#topic-6.2.g)، و[2.1.d الوصول بسطح المكتب البعيد](02-hybrid-workloads.md#topic-2.1.d).
 
@@ -1918,7 +1918,7 @@ j.doe          8/14/2026 09:12:40
 
 - [Lab 02-02-02: أتمتة دورة حياة الهوية من بيانات الموارد البشرية ونظافة الحسابات القديمة](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-02-identity-lifecycle-automation/README.md) — المستوى المتوسط.
 - [Lab 05-02-02: الـ Password Policies وخيارات أمان الحسابات وتقييد NTLM](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-02-password-policy-and-ntlm-restriction/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: الـ OUs والمستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.a مستخدمو AD DS ومجموعاته](01-ad-ds.md#topic-1.3.a)، و[1.3.c حسابات الخدمات](01-ad-ds.md#topic-1.3.c)، و[6.2.c Protected Users](#topic-6.2.c).
 
@@ -2046,7 +2046,7 @@ DnsAdmins             1 adm1-dnsteam
 
 - [Lab 05-01-02: عزل الطبقة 0 بصومعة الـ Authentication Policies وقيود الدخول وCredential Guard](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) — المستوى المتوسط.
 - [Lab 02-02-03: تدقيق الوصول المميز: التفويض وPSO وProtected Users وAdminSDHolder](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-03-privileged-access-audit/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.g.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) و[الوحدة 02-02: المستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.a مستخدمو AD DS ومجموعاته](01-ad-ds.md#topic-1.3.a)، و[6.2.e تقييد الوصول إلى الـ Domain Controllers](#topic-6.2.e)، و[6.2.h تفويض الإدارة](#topic-6.2.h).
 
@@ -2173,7 +2173,7 @@ CORP\DL-Helpdesk-Sales-ResetPwd    WriteProperty         28630ebf-41d5-11d1-a9c1
 
 - [Lab 02-02: تصميم الوحدات والمستخدمين بالجملة ومجموعات AGDLP والتفويض وgMSA وسلة المحذوفات](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-ou-delegation-gmsa/README.md) — المستوى الأساسي.
 - [Lab 02-02-03: تدقيق الوصول المميز: مراجعة التفويض وPSO وProtected Users وAdminSDHolder](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-03-privileged-access-audit/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.h.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: الـ OUs والمستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.a مستخدمو AD DS ومجموعاته](01-ad-ds.md#topic-1.3.a)، و[2.1.b JEA](02-hybrid-workloads.md#topic-2.1.b)، و[6.2.g المجموعات الإدارية المدمجة](#topic-6.2.g).
 
@@ -2304,6 +2304,6 @@ found 0 group of duplicate SPNs.
 - [Lab 05-02-03: البحث عن أعطال المصادقة: SPN والوقت وأنواع التشفير والتفويض والقناة الآمنة](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/labs/win-lab-05-02-03-authentication-failure-hunt/README.md) — المستوى المتقدم.
 - [Lab 01-02-03: استكشاف أعطال أمان الإدارة عن بعد: الـ Hop الثاني وSPN والرجوع إلى NTLM وJEA](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-03-remoting-security-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 05-01-03: انحراف خط الأساس وOSConfig والحماية من الاستغلال](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-03-baseline-drift-and-exploit-protection/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.i.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-02: المصادقة وKerberos](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.c حسابات الخدمات](01-ad-ds.md#topic-1.3.c)، و[6.2.c Protected Users](#topic-6.2.c)، و[6.2.e تقييد الوصول إلى الـ Domain Controllers](#topic-6.2.e).

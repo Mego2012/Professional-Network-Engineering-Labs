@@ -1,0 +1,316 @@
+certification: az-802
+topic: "5.2.b"
+questions:
+  - id: az-802-5.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "Which Windows Server feature name installs File Server Resource Manager?"
+    choices:
+      - {id: A, text: "FS-FileServer-Quota", explanation: "Incorrect. This is not a valid feature name."}
+      - {id: B, text: "File-Services-FSRM", explanation: "Incorrect. This is not a valid feature name."}
+      - {id: C, text: "RSAT-FSRM-Server", explanation: "Incorrect. This is not a valid feature name."}
+      - {id: D, text: "FS-Resource-Manager", explanation: "Correct. Install-WindowsFeature FS-Resource-Manager -IncludeManagementTools."}
+    answer: [D]
+    explanation: "FSRM provides quotas, file screening, storage reports, classification and file management tasks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/fsrm-overview", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0002
+    difficulty: easy
+    type: single
+    question: "What is the difference between a hard quota and a soft quota in FSRM?"
+    choices:
+      - {id: A, text: "Hard needs ReFS; soft needs NTFS", explanation: "Incorrect. The quota type does not depend on file system."}
+      - {id: B, text: "Hard applies to users; soft applies to groups", explanation: "Incorrect. FSRM quotas apply to folders."}
+      - {id: C, text: "Hard blocks writes over the limit; soft only notifies", explanation: "Correct. Soft quotas are for monitoring."}
+      - {id: D, text: "Hard counts compressed size; soft counts logical size", explanation: "Incorrect. This is not the difference."}
+    answer: [C]
+    explanation: "Both can trigger notifications at thresholds such as 85% and 100%."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/quota-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0003
+    difficulty: easy
+    type: single
+    question: "How do FSRM quotas differ from NTFS disk quotas?"
+    choices:
+      - {id: A, text: "FSRM: per folder; NTFS: per user and volume", explanation: "Correct. FSRM quotas apply to a path regardless of owner."}
+      - {id: B, text: "They are the same feature with two consoles", explanation: "Incorrect. They are different features."}
+      - {id: C, text: "FSRM limits users; NTFS quotas limit folders", explanation: "Incorrect. It is the other way around."}
+      - {id: D, text: "FSRM quotas work only on removable drives", explanation: "Incorrect. FSRM is used on fixed volumes."}
+    answer: [A]
+    explanation: "FSRM also supports templates, auto-apply quotas and rich notifications."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/quota-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0004
+    difficulty: easy
+    type: single
+    question: "Which FSRM feature blocks users from saving .mp4 and .iso files to a share?"
+    choices:
+      - {id: A, text: "A passive file screen", explanation: "Incorrect. Passive screens only notify and log."}
+      - {id: B, text: "An active file screen", explanation: "Correct. Active screens block files that match the file groups."}
+      - {id: C, text: "A storage report", explanation: "Incorrect. Reports only analyze storage."}
+      - {id: D, text: "A soft quota", explanation: "Incorrect. Quotas limit size, not file type."}
+    answer: [B]
+    explanation: "File screens use file groups with name patterns like *.mp4."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/file-screening-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0005
+    difficulty: easy
+    type: single
+    question: "What does an auto apply quota do?"
+    choices:
+      - {id: A, text: "Raises the quota automatically when full", explanation: "Incorrect. That requires a custom command action."}
+      - {id: B, text: "Applies one shared quota to the whole volume", explanation: "Incorrect. That is a normal quota on the root."}
+      - {id: C, text: "Copies the quota to DFS-R partners", explanation: "Incorrect. Quotas are not replicated by DFS-R."}
+      - {id: D, text: "Gives each subfolder its own quota", explanation: "Correct. Each subfolder gets its own quota."}
+    answer: [D]
+    explanation: "Typical use: one quota per user home folder under D:\\Home."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/quota-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0006
+    difficulty: medium
+    type: single
+    question: "Why should notifications that send email in FSRM be tested after configuration?"
+    choices:
+      - {id: A, text: "They need SMTP settings in FSRM", explanation: "Correct. Without SMTP settings, email actions cannot be delivered."}
+      - {id: B, text: "Emails are disabled on Server Core", explanation: "Incorrect. Server Core supports FSRM email."}
+      - {id: C, text: "FSRM uses Exchange Web Services only", explanation: "Incorrect. FSRM uses SMTP."}
+      - {id: D, text: "Emails are sent only after a reboot", explanation: "Incorrect. No reboot is needed."}
+    answer: [A]
+    explanation: "Set-FsrmSetting -SmtpServer -AdminEmailAddress -FromEmailAddress, then send a test email from the options dialog."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/fsrm-overview", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0007
+    difficulty: medium
+    type: config-task
+    question: "On FS01, create an FSRM quota template Home-5GB (hard, 5 GB) that emails the user at 85%, then auto-apply it to D:\\Home. Write the PowerShell commands."
+    model_answer: |-
+      $action = New-FsrmAction -Type Email -MailTo "[Source Io Owner Email]" -Subject "Quota 85%" -Body "Your folder [Quota Path] is at 85%."
+      $thr = New-FsrmQuotaThreshold -Percentage 85 -Action $action
+      New-FsrmQuotaTemplate -Name "Home-5GB" -Size 5GB -Threshold $thr
+      New-FsrmAutoQuota -Path "D:\Home" -Template "Home-5GB"
+      Get-FsrmAutoQuota -Path "D:\Home"
+    explanation: "Without -SoftLimit the template is a hard quota; macros like [Source Io Owner Email] personalize messages."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/quota-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the effect?
+      ```
+      PS C:\> New-FsrmFileScreen -Path "D:\Shares\Sales" -IncludeGroup "Audio and Video Files" -Active:$false
+      ```
+    choices:
+      - {id: A, text: "All files except audio and video are blocked", explanation: "Incorrect. Screens match included groups only."}
+      - {id: B, text: "Existing audio files are deleted", explanation: "Incorrect. Screens never delete existing files."}
+      - {id: C, text: "Files are allowed but reported", explanation: "Correct. A passive screen does not block."}
+      - {id: D, text: "Matching files are blocked from being saved", explanation: "Incorrect. That requires an active screen."}
+    answer: [C]
+    explanation: "Use passive screens to measure impact before switching to active."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/file-screening-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0009
+    difficulty: medium
+    type: single
+    question: "A file screen blocks executables in D:\\Shares, but the IT tools subfolder must allow them. What should you configure?"
+    choices:
+      - {id: A, text: "A classification rule on the subfolder", explanation: "Incorrect. Classification does not bypass screens."}
+      - {id: B, text: "A file screen exception", explanation: "Correct. Exceptions allow file groups in a subfolder."}
+      - {id: C, text: "A second active screen on the subfolder", explanation: "Incorrect. That would still block."}
+      - {id: D, text: "A soft quota on the subfolder", explanation: "Incorrect. Quotas do not change screening."}
+    answer: [B]
+    explanation: "New-FsrmFileScreenException -Path D:\\Shares\\IT -IncludeGroup Executable Files."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/file-screening-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two FSRM storage reports help find wasted space? (Choose two.)"
+    choices:
+      - {id: A, text: "Quota Threshold Report", explanation: "Incorrect. This is not a report name in FSRM."}
+      - {id: B, text: "Effective Access Report", explanation: "Incorrect. This is not an FSRM storage report."}
+      - {id: C, text: "Least Recently Accessed Files", explanation: "Correct. Finds stale data."}
+      - {id: D, text: "DFS Backlog Report", explanation: "Incorrect. This is a DFS-R tool."}
+      - {id: E, text: "Duplicate Files", explanation: "Correct. Finds files with the same size and time stamp."}
+    answer: [C, E]
+    explanation: "Other reports include Large Files, Files by Owner, Files by File Group and Quota Usage."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/fsrm-overview", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0011
+    difficulty: medium
+    type: single
+    question: "What does FSRM file classification do?"
+    choices:
+      - {id: A, text: "Encrypts files with BitLocker", explanation: "Incorrect. BitLocker encrypts volumes."}
+      - {id: B, text: "Moves files to Azure automatically", explanation: "Incorrect. Classification does not move files."}
+      - {id: C, text: "Deduplicates files by content", explanation: "Incorrect. That is Data Deduplication."}
+      - {id: D, text: "Sets file properties using rules", explanation: "Correct. Properties can later drive tasks and access policies."}
+    answer: [D]
+    explanation: "Classifiers: folder, content (string/regex), and Windows PowerShell classifier."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/classification-management"]
+    source: original
+
+  - id: az-802-5.2.b-q0012
+    difficulty: medium
+    type: single
+    question: "Which FSRM feature can automatically move files not modified for 3 years to an archive folder?"
+    choices:
+      - {id: A, text: "A file expiration task", explanation: "Correct. Expiration moves matching files to a target."}
+      - {id: B, text: "A hard quota with a command action", explanation: "Incorrect. Quotas react to size, not file age."}
+      - {id: C, text: "A storage report", explanation: "Incorrect. Reports do not move files."}
+      - {id: D, text: "A passive file screen", explanation: "Incorrect. Screens react to new file names."}
+    answer: [A]
+    explanation: "File management tasks run on a schedule against conditions such as dates or classification properties."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/file-management-tasks"]
+    source: original
+
+  - id: az-802-5.2.b-q0013
+    difficulty: hard
+    type: single
+    question: "A user cannot save a 200 MB file although the folder's quota shows 300 MB free. What is the most likely cause?"
+    choices:
+      - {id: A, text: "Thresholds delete files at 95%", explanation: "Incorrect. Thresholds only trigger actions."}
+      - {id: B, text: "Soft quotas always block at 95%", explanation: "Incorrect. Soft quotas never block."}
+      - {id: C, text: "A nested quota on a subfolder is lower", explanation: "Correct. The most restrictive quota in the path applies."}
+      - {id: D, text: "FSRM counts free space in GiB only", explanation: "Incorrect. Units do not explain the block."}
+    answer: [C]
+    explanation: "Check Get-FsrmQuota for subfolder quotas and auto apply quotas in the path."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/quota-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0014
+    difficulty: hard
+    type: single
+    question: "Which FSRM notification action type can run a script when a quota threshold is reached?"
+    choices:
+      - {id: A, text: "Report (storage report generation)", explanation: "Incorrect. Report generates storage reports."}
+      - {id: B, text: "Command", explanation: "Correct. A command action runs an executable or script."}
+      - {id: C, text: "Email", explanation: "Incorrect. Email sends a message."}
+      - {id: D, text: "Event", explanation: "Incorrect. Event writes to the event log."}
+    answer: [B]
+    explanation: "Command actions run under a configured account; keep the script path protected."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/quota-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0015
+    difficulty: medium
+    type: single
+    question: "Which classification property type could you use to mark files as Confidential?"
+    choices:
+      - {id: A, text: "A quota template", explanation: "Incorrect. Templates define quotas."}
+      - {id: B, text: "A DFS namespace", explanation: "Incorrect. DFS-N provides paths."}
+      - {id: C, text: "A single-choice property", explanation: "Correct. Choices restrict values to a list."}
+      - {id: D, text: "A file group", explanation: "Incorrect. File groups match names for screens."}
+    answer: [C]
+    explanation: "Classification properties can also be used in Dynamic Access Control rules."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/classification-management"]
+    source: original
+
+  - id: az-802-5.2.b-q0016
+    difficulty: easy
+    type: single
+    question: "Which PowerShell cmdlet lists all quotas configured on a server?"
+    choices:
+      - {id: A, text: "fsutil quota query", explanation: "Incorrect. This shows NTFS disk quotas."}
+      - {id: B, text: "Get-FsrmQuotaUsage", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: C, text: "Get-Volume -Quota", explanation: "Incorrect. This parameter does not exist."}
+      - {id: D, text: "Get-FsrmQuota", explanation: "Correct. It returns path, size, usage and template."}
+    answer: [D]
+    explanation: "Get-FsrmAutoQuota lists auto apply quotas separately."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/quota-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0017
+    difficulty: medium
+    type: single
+    question: "What happens to existing quotas when you edit a quota template?"
+    choices:
+      - {id: A, text: "Derived quotas can be updated", explanation: "Correct. Changes can be applied to all or only matching quotas."}
+      - {id: B, text: "They change to soft quotas", explanation: "Incorrect. The type follows the template choice."}
+      - {id: C, text: "Nothing; templates are copied once", explanation: "Incorrect. FSRM offers to update derived quotas."}
+      - {id: D, text: "They are deleted and recreated empty", explanation: "Incorrect. Quotas are not deleted."}
+    answer: [A]
+    explanation: "Set-FsrmQuotaTemplate -UpdateDerived applies changes to quotas based on the template."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/quota-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0018
+    difficulty: hard
+    type: single
+    question: "Users bypass a file screen that blocks *.mp3 by renaming files to *.dat. What is true about FSRM file screening?"
+    choices:
+      - {id: A, text: "It inspects headers and still blocks the files", explanation: "Incorrect. FSRM screens by name pattern."}
+      - {id: B, text: "It matches names, not content", explanation: "Correct. Renamed files do not match the pattern."}
+      - {id: C, text: "It works only with soft quotas", explanation: "Incorrect. Screens are independent of quotas."}
+      - {id: D, text: "It blocks only on SMB 1.0 connections", explanation: "Incorrect. Protocol version is unrelated."}
+    answer: [B]
+    explanation: "Combine screening with user policy; content-based classification can help find renamed files later."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/file-screening-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0019
+    difficulty: hard
+    type: multiple
+    question: "Which two actions can a quota threshold trigger? (Choose two.)"
+    choices:
+      - {id: A, text: "Generate storage reports", explanation: "Correct. Report actions run selected storage reports."}
+      - {id: B, text: "Encrypt the folder with EFS", explanation: "Incorrect. There is no such built-in action."}
+      - {id: C, text: "Raise the quota by itself without a command", explanation: "Incorrect. This needs a custom command."}
+      - {id: D, text: "Replicate the folder with DFS-R", explanation: "Incorrect. There is no such action."}
+      - {id: E, text: "Write an event to the event log", explanation: "Correct. Event actions log to the Application log."}
+    answer: [A, E]
+    explanation: "The four action types are email, event log, command and report."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/quota-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0020
+    difficulty: easy
+    type: single
+    question: "Which FSRM object groups file name patterns such as *.exe and *.com?"
+    choices:
+      - {id: A, text: "A file group", explanation: "Correct. File groups are used by file screens and reports."}
+      - {id: B, text: "A quota template", explanation: "Incorrect. Templates define quota limits."}
+      - {id: C, text: "A file screen exception", explanation: "Incorrect. Exceptions allow groups in subfolders."}
+      - {id: D, text: "A classification rule", explanation: "Incorrect. Rules set property values."}
+    answer: [A]
+    explanation: "Built-in groups include Audio and Video Files and Executable Files."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/file-screening-management", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0021
+    difficulty: medium
+    type: single
+    question: "Which cmdlet configures the SMTP server used by FSRM for email notifications?"
+    choices:
+      - {id: A, text: "Set-FsrmQuota -SmtpServer smtp.corp.example.com", explanation: "Incorrect. Quotas do not hold SMTP settings."}
+      - {id: B, text: "Send-MailMessage -Fsrm -SmtpServer smtp.corp.example.com", explanation: "Incorrect. This is a generic mail cmdlet and has no -Fsrm parameter."}
+      - {id: C, text: "Set-SmbServerConfiguration -Smtp", explanation: "Incorrect. This parameter does not exist."}
+      - {id: D, text: "Set-FsrmSetting -SmtpServer smtp.corp.example.com", explanation: "Correct. FSRM global settings include SMTP and admin addresses."}
+    answer: [D]
+    explanation: "Also set -AdminEmailAddress and -FromEmailAddress."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/fsrm-overview", "https://learn.microsoft.com/en-us/powershell/module/fileserverresourcemanager/"]
+    source: original
+
+  - id: az-802-5.2.b-q0022
+    difficulty: hard
+    type: single
+    question: "A content classifier rule should mark files containing the string 'Project Falcon' as Confidential. Which settings are required?"
+    choices:
+      - {id: A, text: "A DFS-R filter", explanation: "Incorrect. Filters exclude files from replication."}
+      - {id: B, text: "Content classifier, property value, scope", explanation: "Correct. Rules need a scope, classifier, property and value."}
+      - {id: C, text: "A file screen with a text pattern", explanation: "Incorrect. Screens match names, not content."}
+      - {id: D, text: "An NTFS audit entry for Read", explanation: "Incorrect. Auditing does not classify."}
+    answer: [B]
+    explanation: "Classification runs on a schedule or continuously for new files."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/fsrm/classification-management"]
+    source: original

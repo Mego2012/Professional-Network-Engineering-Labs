@@ -1,0 +1,319 @@
+certification: az-802
+topic: "5.3.g"
+questions:
+  - id: az-802-5.3.g-q0001
+    difficulty: easy
+    type: single
+    question: "What is the main purpose of Storage QoS in Windows Server?"
+    choices:
+      - {id: A, text: "Manage VM storage performance", explanation: "Correct. It prevents one VM from starving others of IOPS."}
+      - {id: B, text: "Encrypt VHDX files at rest", explanation: "Incorrect. That is BitLocker or shielded VMs."}
+      - {id: C, text: "Prioritize SMB traffic on the WAN", explanation: "Incorrect. That is network QoS."}
+      - {id: D, text: "Replicate volumes between sites", explanation: "Incorrect. That is Storage Replica."}
+    answer: [A]
+    explanation: "Policies define minimum and maximum normalized IOPS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0002
+    difficulty: easy
+    type: single
+    question: "Where is the Storage QoS Policy Manager located?"
+    choices:
+      - {id: A, text: "On the domain controller", explanation: "Incorrect. DCs are not involved."}
+      - {id: B, text: "On every Hyper-V VM", explanation: "Incorrect. VMs do not host the Policy Manager."}
+      - {id: C, text: "On the storage cluster", explanation: "Correct. It runs as a cluster resource."}
+      - {id: D, text: "In Azure Storage", explanation: "Incorrect. It is an on-premises cluster component."}
+    answer: [C]
+    explanation: "The Policy Manager talks to Hyper-V hosts to enforce limits."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0003
+    difficulty: easy
+    type: single
+    question: "What is the default size used to normalize IOs in Storage QoS?"
+    choices:
+      - {id: A, text: "1 MB", explanation: "Incorrect. This is not the default."}
+      - {id: B, text: "8 KB", explanation: "Correct. Each 8 KB (or smaller) IO counts as one normalized IO."}
+      - {id: C, text: "4 KB", explanation: "Incorrect. This is not the default."}
+      - {id: D, text: "64 KB", explanation: "Incorrect. A 64 KB IO counts as eight normalized IOs."}
+    answer: [B]
+    explanation: "The normalization size can be changed cluster wide; it affects all VMs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0004
+    difficulty: easy
+    type: single
+    question: "What is a 'flow' in Storage QoS?"
+    choices:
+      - {id: A, text: "A network connection to a DC", explanation: "Incorrect. Not related to QoS."}
+      - {id: B, text: "A storage pool", explanation: "Incorrect. Pools are Storage Spaces objects."}
+      - {id: C, text: "A replication group", explanation: "Incorrect. That is Storage Replica."}
+      - {id: D, text: "A Hyper-V handle to one VHDX", explanation: "Correct. A VM with two disks has two flows."}
+    answer: [D]
+    explanation: "Get-StorageQosFlow lists all flows and their IOPS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0005
+    difficulty: easy
+    type: single
+    question: "Which two policy types does Storage QoS offer?"
+    choices:
+      - {id: A, text: "Aggregated and Dedicated", explanation: "Correct. Formerly SingleInstance and MultiInstance."}
+      - {id: B, text: "Simple and Mirror", explanation: "Incorrect. These are Storage Spaces resiliency types."}
+      - {id: C, text: "Hot and Cool", explanation: "Incorrect. These are storage tiers."}
+      - {id: D, text: "Synchronous and Asynchronous", explanation: "Incorrect. These are replication modes."}
+    answer: [A]
+    explanation: "Aggregated shares limits across flows; Dedicated applies them per VHD."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0006
+    difficulty: medium
+    type: single
+    question: "A Dedicated policy has MinimumIops 100 and MaximumIops 200 and is applied to 10 VHDX files. What does each VHDX get?"
+    choices:
+      - {id: A, text: "A shared total of 200 IOPS", explanation: "Incorrect. That would be an Aggregated policy."}
+      - {id: B, text: "Unlimited IOPS", explanation: "Incorrect. The maximum is enforced."}
+      - {id: C, text: "Min 10 and max 20 IOPS for each file", explanation: "Incorrect. Values are not divided."}
+      - {id: D, text: "Min 100 and max 200 IOPS each", explanation: "Correct. Dedicated applies the values per VHD/VHDX."}
+    answer: [D]
+    explanation: "Aggregated would make the 10 VHDX files share 100–200 IOPS in total."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0007
+    difficulty: medium
+    type: single
+    question: "What does an Aggregated policy do?"
+    choices:
+      - {id: A, text: "Replicates the VHDs", explanation: "Incorrect. QoS does not replicate."}
+      - {id: B, text: "Disables limits for the VMs", explanation: "Incorrect. Limits are enforced."}
+      - {id: C, text: "One shared IOPS budget", explanation: "Correct. All VHDs assigned the policy share the IOPS budget."}
+      - {id: D, text: "Gives each VHD its own min and max", explanation: "Incorrect. That is Dedicated."}
+    answer: [C]
+    explanation: "Microsoft recommends 20 or fewer VHD/VHDX files per Aggregated policy."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0008
+    difficulty: medium
+    type: config-task
+    question: "On the Scale-Out File Server, create a Dedicated policy named Desktop with 100 minimum and 200 maximum IOPS, then on the Hyper-V host apply it to all disks of VMs whose names start with VDI. Write the PowerShell commands."
+    model_answer: |-
+      # On the storage cluster
+      $p = New-StorageQosPolicy -Name Desktop -PolicyType Dedicated -MinimumIops 100 -MaximumIops 200
+      $p.PolicyId
+      # On the Hyper-V host
+      Get-VM -Name VDI* | Get-VMHardDiskDrive | Set-VMHardDiskDrive -QoSPolicyID <PolicyId>
+      # Verify on the storage cluster
+      Get-StorageQosPolicy -Name Desktop | Get-StorageQosFlow
+    explanation: "Policies live in the cluster database; hosts reference them by PolicyId."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview", "https://learn.microsoft.com/en-us/powershell/module/storageqos/"]
+    source: original
+
+  - id: az-802-5.3.g-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does the status mean?
+      ```
+      PS C:\> Get-StorageQosFlow | Format-Table InitiatorName,MinimumIops,StorageNodeIOPS,Status
+      InitiatorName  MinimumIops  StorageNodeIOPS  Status
+      SQL01          5000         3100             InsufficientThroughput
+      ```
+    choices:
+      - {id: A, text: "The VM is over its maximum", explanation: "Incorrect. Limits are enforced; this is about the minimum."}
+      - {id: B, text: "Minimum IOPS not delivered", explanation: "Correct. The reservation is higher than the volume can supply."}
+      - {id: C, text: "The flow is healthy", explanation: "Incorrect. Healthy flows show Ok."}
+      - {id: D, text: "The policy is missing on the cluster", explanation: "Incorrect. That status is UnknownPolicyId."}
+    answer: [B]
+    explanation: "Lower reservations, add storage performance, or move workloads."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0010
+    difficulty: medium
+    type: single
+    question: "A flow shows the status UnknownPolicyId. What is the cause?"
+    choices:
+      - {id: A, text: "The policy limit is too low", explanation: "Incorrect. That is not UnknownPolicyId."}
+      - {id: B, text: "Policy not found on cluster", explanation: "Correct. Assigned on the host but not found on the file server."}
+      - {id: C, text: "RDMA is disabled", explanation: "Incorrect. RDMA does not affect policy IDs."}
+      - {id: D, text: "The VHDX file is corrupt", explanation: "Incorrect. Corruption has other symptoms."}
+    answer: [B]
+    explanation: "Create a matching policy or remove the policy from the VM's disk."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0011
+    difficulty: medium
+    type: single
+    question: "Which cmdlet shows total normalized IOPS, latency, limits and reservations for each CSV?"
+    choices:
+      - {id: A, text: "Get-StorageQosVolume", explanation: "Correct. It reports per-volume metrics."}
+      - {id: B, text: "Get-Volume -Qos", explanation: "Incorrect. There is no -Qos parameter."}
+      - {id: C, text: "Get-ClusterSharedVolumeState", explanation: "Incorrect. This shows CSV access state."}
+      - {id: D, text: "Get-StorageQosFlow", explanation: "Incorrect. This is per-flow."}
+    answer: [A]
+    explanation: "Both cmdlets can run on any node of the storage cluster."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview", "https://learn.microsoft.com/en-us/powershell/module/storageqos/"]
+    source: original
+
+  - id: az-802-5.3.g-q0012
+    difficulty: hard
+    type: single
+    question: "How many normalized IOs does one 64 KB IO count as with the default setting?"
+    choices:
+      - {id: A, text: "64", explanation: "Incorrect. This would assume 1 KB normalization."}
+      - {id: B, text: "4", explanation: "Incorrect. This would assume 16 KB normalization."}
+      - {id: C, text: "8", explanation: "Correct. 64 KB / 8 KB = 8 normalized IOs."}
+      - {id: D, text: "1", explanation: "Incorrect. Only IOs up to 8 KB count as one."}
+    answer: [C]
+    explanation: "Normalization makes limits fair for different IO sizes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0013
+    difficulty: hard
+    type: single
+    question: "Which deployments support centrally managed Storage QoS policies?"
+    choices:
+      - {id: A, text: "Standalone Hyper-V on local disks", explanation: "Incorrect. Central policies need a cluster."}
+      - {id: B, text: "Azure Files premium shares", explanation: "Incorrect. Azure Files has its own limits."}
+      - {id: C, text: "Any SMB share on Windows 10", explanation: "Incorrect. Client OS is not a storage cluster."}
+      - {id: D, text: "Clustered SOFS or CSV storage", explanation: "Correct. Both need a failover cluster."}
+    answer: [D]
+    explanation: "All servers in the scenario must run the same supported Windows Server version."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0014
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about Storage QoS are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Policies must be created inside each guest VM", explanation: "Incorrect. They are created on the storage cluster."}
+      - {id: B, text: "MinimumIOPS is also called the reservation", explanation: "Correct. MaximumIOPS is the limit."}
+      - {id: C, text: "A VM can only have one VHDX under QoS", explanation: "Incorrect. Each VHDX is a flow."}
+      - {id: D, text: "Storage QoS works only for physical servers", explanation: "Incorrect. It is for Hyper-V VMs."}
+      - {id: E, text: "Policies are stored in the cluster database", explanation: "Correct. The Policy Manager reads them there."}
+    answer: [B, E]
+    explanation: "Storage QoS also provides automatic fairness without any policy."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0015
+    difficulty: medium
+    type: single
+    question: "Without any policy, how does Storage QoS treat VMs with similar demand?"
+    choices:
+      - {id: A, text: "They get a similar share of IOPS", explanation: "Correct. Fairness is automatic."}
+      - {id: B, text: "QoS does nothing until a policy exists", explanation: "Incorrect. Fairness and monitoring work by default."}
+      - {id: C, text: "All VMs are capped at 100 IOPS", explanation: "Incorrect. No default cap exists."}
+      - {id: D, text: "The first VM gets all IOPS", explanation: "Incorrect. QoS prevents starvation."}
+    answer: [A]
+    explanation: "Policies add explicit minimums and maximums."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0016
+    difficulty: hard
+    type: single
+    question: "A tenant must not exceed 2,000 IOPS across all of its 12 VHDX files combined. Which policy should you use?"
+    choices:
+      - {id: A, text: "Dedicated with MaximumIops 2000", explanation: "Incorrect. Each VHDX could use 2,000."}
+      - {id: B, text: "No policy; QoS fairness is enough", explanation: "Incorrect. Fairness does not enforce a cap."}
+      - {id: C, text: "Dedicated with MinimumIops 2000", explanation: "Incorrect. This reserves per VHDX."}
+      - {id: D, text: "Aggregated with MaximumIops 2000", explanation: "Correct. All flows share the budget."}
+    answer: [D]
+    explanation: "Aggregated policies fit small groups of VMs (20 or fewer VHDs)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0017
+    difficulty: medium
+    type: single
+    question: "On a Hyper-V host, which cmdlet assigns a Storage QoS policy to a VM disk?"
+    choices:
+      - {id: A, text: "Set-StorageQosPolicy -VMName", explanation: "Incorrect. There is no -VMName parameter."}
+      - {id: B, text: "Set-VMHardDiskDrive -QoSPolicyID", explanation: "Correct. The disk refers to the policy by its ID."}
+      - {id: C, text: "Set-VM -Name VDI01 -StoragePolicy Gold", explanation: "Incorrect. There is no such parameter."}
+      - {id: D, text: "New-StorageQosFlow -VMName VDI01", explanation: "Incorrect. Flows are created automatically."}
+    answer: [B]
+    explanation: "Remove a policy by setting -QoSPolicyID to $null."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0018
+    difficulty: easy
+    type: single
+    question: "Which cmdlet creates a Storage QoS policy?"
+    choices:
+      - {id: A, text: "New-NetQosPolicy", explanation: "Incorrect. This is network QoS."}
+      - {id: B, text: "New-VMStoragePolicy", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: C, text: "New-StorageQosPolicy", explanation: "Correct. Run it on the storage cluster."}
+      - {id: D, text: "New-SmbBandwidthLimit", explanation: "Incorrect. This cmdlet does not exist."}
+    answer: [C]
+    explanation: "Network QoS (New-NetQosPolicy) is a different feature."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview", "https://learn.microsoft.com/en-us/powershell/module/storageqos/"]
+    source: original
+
+  - id: az-802-5.3.g-q0019
+    difficulty: medium
+    type: single
+    question: "What is the unit of MinimumIOPS and MaximumIOPS in a Storage QoS policy?"
+    choices:
+      - {id: A, text: "Normalized IOPS", explanation: "Correct. IOPS are counted in 8 KB units by default."}
+      - {id: B, text: "Milliseconds of latency", explanation: "Incorrect. Latency is monitored, not limited."}
+      - {id: C, text: "Megabytes per second", explanation: "Incorrect. Bandwidth is a separate property."}
+      - {id: D, text: "Raw IOs of any size", explanation: "Incorrect. IOs are normalized."}
+    answer: [A]
+    explanation: "Newer versions also support MaximumIOBandwidth."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0020
+    difficulty: hard
+    type: single
+    question: "Which cmdlet changes the maximum IOPS of an existing Storage QoS policy named Gold?"
+    choices:
+      - {id: A, text: "Update-StorageQosFlow -Gold 5000", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: B, text: "Set-StorageQosPolicy -Name Gold -MaximumIops 5000", explanation: "Correct. Changes apply to all flows using it."}
+      - {id: C, text: "Set-VMHardDiskDrive -MaximumIops 5000 -Policy Gold", explanation: "Incorrect. Policy values are on the cluster."}
+      - {id: D, text: "New-StorageQosPolicy -Name Gold -Replace", explanation: "Incorrect. There is no -Replace switch."}
+    answer: [B]
+    explanation: "The Policy Manager pushes the new limits to the Hyper-V hosts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview", "https://learn.microsoft.com/en-us/powershell/module/storageqos/"]
+    source: original
+
+  - id: az-802-5.3.g-q0021
+    difficulty: easy
+    type: single
+    question: "Which IO size counts as one normalized IO by default?"
+    choices:
+      - {id: A, text: "Exactly 64 KB", explanation: "Incorrect. 64 KB counts as eight."}
+      - {id: B, text: "Up to 1 MB", explanation: "Incorrect. Larger IOs count as several."}
+      - {id: C, text: "Up to 512 bytes", explanation: "Incorrect. Smaller sizes are not the threshold."}
+      - {id: D, text: "Up to 8 KB", explanation: "Correct. IOs of 8 KB or smaller count as one."}
+    answer: [D]
+    explanation: "Larger IOs are counted as multiples of 8 KB."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original
+
+  - id: az-802-5.3.g-q0022
+    difficulty: medium
+    type: single
+    question: "Which cmdlet lists flows using a policy named Desktop?"
+    choices:
+      - {id: A, text: "Get-ClusterResource -Name Desktop | Get-ClusterParameter", explanation: "Incorrect. Policies are not cluster resources."}
+      - {id: B, text: "Get-VM -Name * | Get-VMHardDiskDrive | Get-StorageQosPolicy", explanation: "Incorrect. This does not list flows."}
+      - {id: C, text: "Get-StorageQosPolicy -Name Desktop | Get-StorageQosFlow", explanation: "Correct. Piping a policy lists its flows."}
+      - {id: D, text: "Get-StorageQosVolume -Policy Desktop", explanation: "Incorrect. There is no -Policy parameter."}
+    answer: [C]
+    explanation: "Flows show their status, such as Ok or InsufficientThroughput."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview"]
+    source: original

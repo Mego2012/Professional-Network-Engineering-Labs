@@ -120,7 +120,7 @@ Start-VM -Name VM-LNX01
 #### اللابات وبنك الأسئلة
 
 - [Lab 04-04-02: أساسيات Hyper-V — المحولات وVHDX والذاكرة وخدمات التكامل ونقاط الاستعادة](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-02-hyperv-vm-management-basics/README.md) — المستوى الأساسي (المهمة 6: الـ Session المحسّنة).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) للشرح بالإنجليزية.
 - القسم التالي [3.1.b](#topic-3.1.b) عن PowerShell Direct وSSH Direct، وهما البديل النصي للـ Session المحسّنة.
 
@@ -242,7 +242,7 @@ hvc ssh labadmin@VM-LNX01
 
 - [Lab 04-04-02: أساسيات Hyper-V — المحولات وVHDX والذاكرة وخدمات التكامل ونقاط الاستعادة](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-02-hyperv-vm-management-basics/README.md) — المستوى الأساسي (المهمة 7: PowerShell Direct وSSH Direct).
 - [Lab 01-01-03: التعافي من أعطال النشر](../../../windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-03-deployment-fault-recovery/README.md) — المستوى المتقدم (ثقة WinRM عبر HTTPS والإدارة عن بعد).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md)، و[وحدة إدارة PowerShell](../../../windows-server/01-fundamentals/02-powershell-administration/README.md) لأساسيات WinRM.
 
 <a id="topic-3.1.c"></a>
@@ -372,7 +372,7 @@ New-NetNat -Name 'LabNat' -InternalIPInterfaceAddressPrefix 192.168.50.0/24
 - [Lab 04-04-03: شبكة Hyper-V Host — SET وبطاقات Tagged والنطاق الترددي](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-03-hyperv-set-teaming-and-qos/README.md) — المستوى المتوسط.
 - [Lab 04-05-02: أجهزة Hyper-V عالية الإتاحة على CSV مع Storage QoS](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-02-cluster-hyperv-csv/README.md) — المستوى المتوسط.
 - [Lab 04-04: Hyper-V المتداخل — VLAN والترحيل الحي وReplica](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-hyperv-vswitch-replica/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) (قسم Nested virtualization).
 
 <a id="topic-3.1.d"></a>
@@ -488,7 +488,7 @@ VM-SQL01                 False      24576    19870
 
 - [Lab 04-04-02: أساسيات Hyper-V — المحولات وVHDX والذاكرة وخدمات التكامل ونقاط الاستعادة](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-02-hyperv-vm-management-basics/README.md) — المستوى الأساسي (الذاكرة الديناميكية ومراقبة الطلب).
 - [Lab 04-04: Hyper-V المتداخل — VLAN والترحيل الحي وReplica](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-hyperv-vswitch-replica/README.md) — المستوى المتقدم (الذاكرة الثابتة للـ Hosts المتداخلة).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) (قسم Memory, processor and storage).
 
 <a id="topic-3.1.e"></a>
@@ -606,7 +606,7 @@ flowchart LR
 #### اللابات وبنك الأسئلة
 
 - [Lab 04-04-02: أساسيات Hyper-V — المحولات وVHDX والذاكرة وخدمات التكامل ونقاط الاستعادة](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-02-hyperv-vm-management-basics/README.md) — المستوى الأساسي (المهمة 6 والعطل D: Copy-VMFile وGuest Service Interface).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md).
 - [وحدة FSMO والتكرار في Active Directory](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md) لسياق محاكي PDC.
 
@@ -761,7 +761,7 @@ Set-VM -Name VM-AI01 -GuestControlledCacheTypes $true -LowMemoryMappedIoSpace 3G
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع Lab لهذا الموضوع لأنه يحتاج Host فعلياً وجهاز PCIe قابلاً للتعيين (لا يعمل متداخلاً)؛ أقرب وحدة هي [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - خطة الوحدة المقترحة لـ DDA وGPU-P في [تحليل الفجوات لـ AZ-802](../../../docs/gap-analysis/az-802.md).
 - القسم التالي [3.1.g](#topic-3.1.g) عن تقسيم GPU.
 
@@ -881,7 +881,7 @@ VM-VDI01 \\?\PCI#VEN_10DE&DEV_...
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع Lab لهذا الموضوع لأنه يحتاج Host فعلياً ببطاقة رسوم تدعم GPU-P (لا يعمل متداخلاً)؛ أقرب وحدة هي [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.g.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - الوحدة المقترحة لـ DDA وGPU-P في [تحليل الفجوات لـ AZ-802](../../../docs/gap-analysis/az-802.md).
 - القسم السابق [3.1.f](#topic-3.1.f) عن DDA، والقسم [3.1.i](#topic-3.1.i) عن الإتاحة العالية.
 
@@ -999,7 +999,7 @@ D:\Hyper-V\VHDs\VM-APP01.vhdx
 - [Lab 01-01-02: الصورة الذهبية والنشر غير المراقب](../../../windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-02-golden-image-unattend/README.md) — المستوى المتوسط.
 - [Lab 04-04: Hyper-V المتداخل — VLAN والترحيل الحي وReplica](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-hyperv-vswitch-replica/README.md) — المستوى المتقدم.
 - [Lab 01-01-03: التعافي من أعطال النشر](../../../windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-03-deployment-fault-recovery/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.h.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) (قسم Checkpoints)، و[وحدة الـ Backup والتعافي من الكوارث](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
 
 <a id="topic-3.1.i"></a>
@@ -1130,7 +1130,7 @@ ResiliencyDefaultPeriod QuarantineThreshold QuarantineDuration
 
 - [Lab 04-05-02: أجهزة Hyper-V عالية الإتاحة على CSV مع Storage QoS](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-02-cluster-hyperv-csv/README.md) — المستوى المتوسط.
 - [Lab 04-04: Hyper-V المتداخل — VLAN والترحيل الحي وReplica](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-hyperv-vswitch-replica/README.md) — المستوى المتقدم (ترحيل حي Shared-nothing بـ Kerberos).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.i.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-05: Failover Clustering](../../../windows-server/04-infrastructure-services/05-failover-clustering/README.md)، و[وحدة 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) (قسم Live migration).
 
 <a id="topic-3.1.j"></a>
@@ -1250,7 +1250,7 @@ VHDX      Differencing 4194304  64424509440 D:\Hyper-V\VHDs\WS2025-Parent.vhdx
 #### اللابات وبنك الأسئلة
 
 - [Lab 04-04-02: أساسيات Hyper-V — المحولات وVHDX والذاكرة وخدمات التكامل ونقاط الاستعادة](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-02-hyperv-vm-management-basics/README.md) — المستوى الأساسي (أقراص تفاضلية، تحويل وتكبير).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.j.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md)، و[وحدة iSCSI والتخزين](../../../windows-server/04-infrastructure-services/03-iscsi-storage/README.md) لسياق التخزين المشترك.
 
 <a id="topic-3.1.k"></a>
@@ -1376,7 +1376,7 @@ VM-WEB01 Frontend             Access 10
 
 - [Lab 04-04-03: شبكة Hyper-V Host — SET وبطاقات Tagged والنطاق الترددي](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-03-hyperv-set-teaming-and-qos/README.md) — المستوى المتوسط (VLAN والحراسة وACL والحدود).
 - [Lab 04-04: Hyper-V المتداخل — VLAN والترحيل الحي وReplica](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-hyperv-vswitch-replica/README.md) — المستوى المتقدم (بطاقات Trunk).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.k.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) (أقسام Virtual switches وVLAN tagging).
 
 <a id="topic-3.1.l"></a>
@@ -1502,7 +1502,7 @@ LoadBalancingAlgorithm         : HyperVPort
 #### اللابات وبنك الأسئلة
 
 - [Lab 04-04-03: شبكة Hyper-V Host — SET وبطاقات Tagged والنطاق الترددي](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-03-hyperv-set-teaming-and-qos/README.md) — المستوى المتوسط (SET على الـ Host وفريق داخل الضيف).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.l.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) (قسم SET).
 
 <a id="topic-3.1.m"></a>
@@ -1628,7 +1628,7 @@ Microsoft NDIS Capture                Capture         False
 - [Lab 04-04-02: أساسيات Hyper-V — المحولات وVHDX والذاكرة وخدمات التكامل ونقاط الاستعادة](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-02-hyperv-vm-management-basics/README.md) — المستوى الأساسي (الأنواع الثلاثة وNAT).
 - [Lab 04-04-03: شبكة Hyper-V Host — SET وبطاقات Tagged والنطاق الترددي](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-03-hyperv-set-teaming-and-qos/README.md) — المستوى المتوسط.
 - [Lab 04-04: Hyper-V المتداخل — VLAN والترحيل الحي وReplica](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-hyperv-vswitch-replica/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.m.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) (قسم Virtual switches).
 
 <a id="topic-3.1.n"></a>
@@ -1764,7 +1764,7 @@ Stop-VMFailover -VMName VM-WEB01
 #### اللابات وبنك الأسئلة
 
 - [Lab 04-04: Hyper-V المتداخل — VLAN والترحيل الحي وReplica](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-hyperv-vswitch-replica/README.md) — المستوى المتقدم (Test وPlanned وReverse failover).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.1.n.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) (قسم Hyper-V Replica)، و[وحدة الـ Backup والتعافي من الكوارث](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
 
 <a id="topic-3.2.a"></a>
@@ -1902,7 +1902,7 @@ vm-app01-data01          512 Premium_LRS  Attached
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab لأجهزة Azure الافتراضية (يحتاج Azure Subscription)؛ الوحدة المقترحة `windows-server/06-hybrid-and-azure/03-windows-server-on-azure-vms` موصوفة في [تحليل الفجوات لـ AZ-802](../../../docs/gap-analysis/az-802.md).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقرب وحدة محلية: [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) لمقارنة الأقراص الافتراضية، والقسم [3.1.j](#topic-3.1.j).
 
 <a id="topic-3.2.b"></a>
@@ -2024,7 +2024,7 @@ az vmss scale --resource-group rg-corp-prod --name vmss-web --new-capacity 4
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab لأجهزة Azure الافتراضية أو مجموعات التوسع (يحتاج Azure Subscription)؛ الوحدة المقترحة موصوفة في [تحليل الفجوات لـ AZ-802](../../../docs/gap-analysis/az-802.md).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقرب وحدة محلية: [وحدة Windows Server 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) لمقارنة تخطيط الذاكرة والمعالج، والقسم [3.1.d](#topic-3.1.d).
 
 <a id="topic-3.2.c"></a>
@@ -2167,7 +2167,7 @@ Get-AzVM -ResourceGroupName rg-corp-prod -Name vm-app02 -Status |
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab لمجموعات الإتاحة والمناطق (يحتاج Azure Subscription)؛ الوحدة المقترحة موصوفة في [تحليل الفجوات لـ AZ-802](../../../docs/gap-analysis/az-802.md).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.2.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - المقابل المحلي: [وحدة Windows Server 04-05: Failover Clustering](../../../windows-server/04-infrastructure-services/05-failover-clustering/README.md) والقسم [3.1.i](#topic-3.1.i).
 
 <a id="topic-3.2.d"></a>
@@ -2307,7 +2307,7 @@ Start-AzJitNetworkAccessPolicy -ResourceId "/subscriptions/<sub-id>/resourceGrou
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab لـ JIT وBastion (يحتاج Azure Subscription وخطة Defender for Servers)؛ الوحدة المقترحة موصوفة في [تحليل الفجوات لـ AZ-802](../../../docs/gap-analysis/az-802.md).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.2.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - المقابل المحلي لتقوية الوصول الإداري: [وحدة Windows Firewall](../../../windows-server/03-network-services/04-windows-firewall/README.md)، و[وحدة التقوية وPolicies الأمان](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md).
 
 <a id="topic-3.2.e"></a>
@@ -2442,6 +2442,6 @@ Get-DnsClientServerAddress -AddressFamily IPv4 | Select-Object InterfaceAlias, S
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع بعد Lab لشبكات أجهزة Azure (يحتاج Azure Subscription)؛ الوحدة المقترحة موصوفة في [تحليل الفجوات لـ AZ-802](../../../docs/gap-analysis/az-802.md).
-- لا يوجد بعد بنك أسئلة مستقل لهذا الموضوع في `questions/az-802/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/3.2.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - مفاهيم محلية مقابلة: [وحدة DNS Server](../../../windows-server/03-network-services/01-dns-server/README.md)، و[وحدة Windows Firewall](../../../windows-server/03-network-services/04-windows-firewall/README.md)، والقسم [3.1.k](#topic-3.1.k) عن بطاقات Hyper-V.
 - مراجعة العناوين والـ Subnets: [CCNA 1.6 — عناوين IPv4 والـ Subnets](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.6).

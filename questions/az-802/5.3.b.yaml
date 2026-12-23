@@ -1,0 +1,319 @@
+certification: az-802
+topic: "5.3.b"
+questions:
+  - id: az-802-5.3.b-q0001
+    difficulty: easy
+    type: single
+    question: "In Storage Spaces, which object do you create from a group of physical disks first?"
+    choices:
+      - {id: A, text: "A virtual disk", explanation: "Incorrect. Virtual disks are carved from a pool."}
+      - {id: B, text: "A dynamic disk", explanation: "Incorrect. Dynamic disks are a different, deprecated technology."}
+      - {id: C, text: "A storage pool", explanation: "Correct. Physical disks are pooled before virtual disks are created."}
+      - {id: D, text: "A volume", explanation: "Incorrect. Volumes are created on virtual disks."}
+    answer: [C]
+    explanation: "Order: physical disks → storage pool → virtual disk (storage space) → volume."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0002
+    difficulty: easy
+    type: single
+    question: "What is the minimum number of physical disks for a two-way mirror space?"
+    choices:
+      - {id: A, text: "2", explanation: "Correct. Two copies need two disks."}
+      - {id: B, text: "5", explanation: "Incorrect. Five is the three-way mirror minimum."}
+      - {id: C, text: "3", explanation: "Incorrect. Three is the parity minimum."}
+      - {id: D, text: "1", explanation: "Incorrect. One disk gives only a simple space."}
+    answer: [A]
+    explanation: "A two-way mirror tolerates one disk failure."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0003
+    difficulty: easy
+    type: single
+    question: "What is the minimum number of physical disks for a three-way mirror space in a standalone pool?"
+    choices:
+      - {id: A, text: "4", explanation: "Incorrect. Four disks are still below the documented minimum."}
+      - {id: B, text: "3", explanation: "Incorrect. Three disks are not enough for a standalone three-way mirror."}
+      - {id: C, text: "2", explanation: "Incorrect. Two disks give a two-way mirror."}
+      - {id: D, text: "5", explanation: "Correct. Three-way mirror requires at least five disks (excluding hot spares)."}
+    answer: [D]
+    explanation: "A three-way mirror tolerates two simultaneous disk failures."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0004
+    difficulty: easy
+    type: single
+    question: "What is the minimum number of physical disks for a single-parity space?"
+    choices:
+      - {id: A, text: "1", explanation: "Incorrect. One disk supports only a simple space."}
+      - {id: B, text: "3", explanation: "Correct. Parity needs at least three disks to protect against one failure."}
+      - {id: C, text: "5", explanation: "Incorrect. This is the three-way mirror minimum."}
+      - {id: D, text: "2", explanation: "Incorrect. Two disks support a mirror, not parity."}
+    answer: [B]
+    explanation: "Parity suits sequential workloads such as archive or backup."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0005
+    difficulty: easy
+    type: single
+    question: "Which resiliency type offers no protection against disk failure?"
+    choices:
+      - {id: A, text: "Simple", explanation: "Correct. Simple stripes data without redundancy."}
+      - {id: B, text: "Three-way mirror", explanation: "Incorrect. This keeps three copies."}
+      - {id: C, text: "Parity", explanation: "Incorrect. Parity can rebuild data after one failure."}
+      - {id: D, text: "Two-way mirror", explanation: "Incorrect. Mirrors keep two copies."}
+    answer: [A]
+    explanation: "Use simple spaces only for temporary or easily recreated data."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0006
+    difficulty: medium
+    type: single
+    question: "What is the difference between thin and fixed provisioning of a virtual disk?"
+    choices:
+      - {id: A, text: "Thin is faster; fixed is compressed", explanation: "Incorrect. Neither statement is the defining difference."}
+      - {id: B, text: "Thin needs ReFS; fixed needs NTFS", explanation: "Incorrect. Provisioning type does not depend on file system."}
+      - {id: C, text: "Thin allocates on write; fixed reserves upfront", explanation: "Correct. Thin allows overcommitting pool capacity."}
+      - {id: D, text: "Thin uses SSD only; fixed uses HDD only", explanation: "Incorrect. Media type is unrelated."}
+    answer: [C]
+    explanation: "Monitor pool free space when you use thin provisioning so the pool does not run out."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0007
+    difficulty: medium
+    type: config-task
+    question: "On FS01, create a storage pool Pool1 from all poolable disks, then a 2 TB thin, two-way mirror virtual disk VD1, and a ReFS volume on it with drive letter S. Write the PowerShell commands."
+    model_answer: |-
+      New-StoragePool -FriendlyName "Pool1" -StorageSubSystemFriendlyName "Windows Storage*" `
+          -PhysicalDisks (Get-PhysicalDisk -CanPool $true)
+      New-VirtualDisk -StoragePoolFriendlyName "Pool1" -FriendlyName "VD1" -ResiliencySettingName Mirror `
+          -NumberOfDataCopies 2 -Size 2TB -ProvisioningType Thin
+      Get-VirtualDisk -FriendlyName "VD1" | Get-Disk | Initialize-Disk -PassThru |
+          New-Partition -DriveLetter S -UseMaximumSize | Format-Volume -FileSystem ReFS -Confirm:$false
+    explanation: "Get-PhysicalDisk -CanPool $true returns blank, unpartitioned disks eligible for pooling."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the state of VD1?
+      ```
+      PS C:\> Get-VirtualDisk VD1 | Format-Table FriendlyName,ResiliencySettingName,OperationalStatus,HealthStatus
+      FriendlyName  ResiliencySettingName  OperationalStatus  HealthStatus
+      VD1           Mirror                 Degraded           Warning
+      ```
+    choices:
+      - {id: A, text: "VD1 is healthy and optimized", explanation: "Incorrect. Healthy would show OK/Healthy."}
+      - {id: B, text: "VD1 is being converted to parity", explanation: "Incorrect. Resiliency type is not converted in place."}
+      - {id: C, text: "The pool is full and VD1 is offline", explanation: "Incorrect. An offline disk would show Detached or similar."}
+      - {id: D, text: "Online, but with reduced redundancy", explanation: "Correct. Degraded/Warning means reduced redundancy."}
+    answer: [D]
+    explanation: "Replace the failed disk and run Repair-VirtualDisk; watch progress with Get-StorageJob."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0009
+    difficulty: medium
+    type: single
+    question: "Which is the correct order to replace a failing disk in a pool?"
+    choices:
+      - {id: A, text: "Format the new disk as NTFS first", explanation: "Incorrect. Pool disks must be blank."}
+      - {id: B, text: "Add new disk, retire old, repair, remove old", explanation: "Correct. Repair rebuilds onto the new disk before removal."}
+      - {id: C, text: "Repair first, then add the new disk", explanation: "Incorrect. Repair needs free capacity to rebuild."}
+      - {id: D, text: "Remove old disk, then add new disk only", explanation: "Incorrect. Data may not be rebuilt automatically."}
+    answer: [B]
+    explanation: "Set-PhysicalDisk -Usage Retired; Repair-VirtualDisk; Remove-PhysicalDisk."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two disk setups are recommended for Storage Spaces? (Choose two.)"
+    choices:
+      - {id: A, text: "iSCSI LUNs for a mirror space", explanation: "Incorrect. iSCSI/FC are supported only for nonresilient simple spaces."}
+      - {id: B, text: "RAID-capable HBAs set to non-RAID mode", explanation: "Correct. All RAID functionality must be disabled."}
+      - {id: C, text: "Formatted NTFS disks with data", explanation: "Incorrect. Pool disks must be blank."}
+      - {id: D, text: "A hardware RAID 5 volume as one pool disk", explanation: "Incorrect. Storage Spaces must see raw disks."}
+      - {id: E, text: "SAS or SATA disks on a simple HBA", explanation: "Correct. HBAs without RAID functionality are recommended."}
+    answer: [B, E]
+    explanation: "Disks must be at least 4 GB, blank, and visible to Windows as individual physical disks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0011
+    difficulty: medium
+    type: single
+    question: "Which cmdlet rebuilds a mirror space after a replacement disk is added?"
+    choices:
+      - {id: A, text: "Repair-VirtualDisk", explanation: "Correct. It regenerates missing copies on healthy disks."}
+      - {id: B, text: "Optimize-Volume", explanation: "Incorrect. This defragments or trims volumes."}
+      - {id: C, text: "Reset-PhysicalDisk", explanation: "Incorrect. This resets a disk's status."}
+      - {id: D, text: "Repair-Volume", explanation: "Incorrect. This checks the file system, not the space."}
+    answer: [A]
+    explanation: "Get-StorageJob shows progress of repair jobs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0012
+    difficulty: medium
+    type: single
+    question: "What does Optimize-StoragePool do after you add new disks to a pool?"
+    choices:
+      - {id: A, text: "Removes retired disks from the pool", explanation: "Incorrect. This needs Remove-PhysicalDisk."}
+      - {id: B, text: "Defragments all volumes on the pool", explanation: "Incorrect. This is Optimize-Volume."}
+      - {id: C, text: "Converts mirrors into parity", explanation: "Incorrect. Resiliency is not changed."}
+      - {id: D, text: "Rebalances data across all disks", explanation: "Correct. New disks are used evenly after rebalancing."}
+    answer: [D]
+    explanation: "Rebalancing improves performance and capacity use after expansion."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0013
+    difficulty: hard
+    type: single
+    question: "A pool has 4 TB of raw capacity. You create three 2 TB thin two-way mirror virtual disks. What is the risk?"
+    choices:
+      - {id: A, text: "The disks cannot be created at all", explanation: "Incorrect. Thin provisioning allows overcommitting."}
+      - {id: B, text: "Writes can fail when the pool fills", explanation: "Correct. Thin disks overcommit the pool: 12 TB footprint vs 4 TB raw."}
+      - {id: C, text: "Mirrors become simple spaces", explanation: "Incorrect. Resiliency does not change."}
+      - {id: D, text: "The pool becomes read-only at creation", explanation: "Incorrect. Creation succeeds normally."}
+    answer: [B]
+    explanation: "Two-way mirror needs 2 × the data size; monitor with Get-StoragePool and add disks in time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0014
+    difficulty: hard
+    type: single
+    question: "Which feature combines SSDs and HDDs in one standalone space so that hot data lives on SSD?"
+    choices:
+      - {id: A, text: "Hot spares", explanation: "Incorrect. Hot spares replace failed disks."}
+      - {id: B, text: "Thin provisioning", explanation: "Incorrect. This controls allocation."}
+      - {id: C, text: "Storage tiers", explanation: "Correct. Tiers move frequently used data to the faster tier."}
+      - {id: D, text: "Data Deduplication", explanation: "Incorrect. This removes duplicate data."}
+    answer: [C]
+    explanation: "Tiered spaces in standalone Storage Spaces use fixed provisioning."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0015
+    difficulty: hard
+    type: single
+    question: "Which setting marks a disk to be used only when another disk in the pool fails?"
+    choices:
+      - {id: A, text: "Set-PhysicalDisk -Usage Retired", explanation: "Incorrect. Retired disks are being phased out."}
+      - {id: B, text: "Set-PhysicalDisk -Usage ManualSelect", explanation: "Incorrect. Manual-select disks are used only when chosen."}
+      - {id: C, text: "Set-PhysicalDisk -Usage HotSpare", explanation: "Correct. Hot spares stand by for rebuilds."}
+      - {id: D, text: "Set-PhysicalDisk -Usage Journal", explanation: "Incorrect. Journal disks hold write-back cache/journal."}
+    answer: [C]
+    explanation: "On Storage Spaces Direct, reserve capacity replaces hot spares."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0016
+    difficulty: easy
+    type: single
+    question: "Which pool contains all disks that are eligible to be pooled but are not yet in a pool?"
+    choices:
+      - {id: A, text: "The primordial pool", explanation: "Correct. Available disks appear in the primordial pool by default."}
+      - {id: B, text: "The system pool", explanation: "Incorrect. This is not a pool type."}
+      - {id: C, text: "The spare pool", explanation: "Incorrect. This is not a pool type."}
+      - {id: D, text: "The default pool", explanation: "Incorrect. This is not the name used."}
+    answer: [A]
+    explanation: "If no primordial pool is listed, the disks do not meet the requirements."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0017
+    difficulty: medium
+    type: single
+    question: "Which cmdlet shows ongoing repair or rebalance operations in Storage Spaces?"
+    choices:
+      - {id: A, text: "Get-ScheduledTask -Storage", explanation: "Incorrect. There is no such parameter."}
+      - {id: B, text: "Get-StorageJob", explanation: "Correct. It shows job names, percent complete and state."}
+      - {id: C, text: "Get-Job", explanation: "Incorrect. Get-Job shows PowerShell background jobs."}
+      - {id: D, text: "Get-StorageReliabilityCounter", explanation: "Incorrect. This shows disk health counters."}
+    answer: [B]
+    explanation: "Wait for jobs to complete before further maintenance."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0018
+    difficulty: hard
+    type: single
+    question: "A parity space has poor random-write performance for a VM workload. What is the best change?"
+    choices:
+      - {id: A, text: "Enable thin provisioning", explanation: "Incorrect. Provisioning does not fix parity writes."}
+      - {id: B, text: "Add more columns to the parity space only", explanation: "Incorrect. Parity still has write penalties."}
+      - {id: C, text: "Switch the volume to FAT32", explanation: "Incorrect. FAT32 is unsuitable."}
+      - {id: D, text: "Use a mirror space for the VMs", explanation: "Correct. Mirrors give much better random-write performance."}
+    answer: [D]
+    explanation: "Parity fits archive and backup; mirror fits VMs and general workloads."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0019
+    difficulty: medium
+    type: single
+    question: "What is the minimum size of a physical disk that can join a standalone storage pool?"
+    choices:
+      - {id: A, text: "32 GB", explanation: "Incorrect. This is the S2D cache device minimum."}
+      - {id: B, text: "4 GB", explanation: "Correct. Disks must be at least 4 GB, blank, and visible to Windows as individual physical disks."}
+      - {id: C, text: "1 GB", explanation: "Incorrect. This is below the minimum."}
+      - {id: D, text: "500 GB", explanation: "Incorrect. This is not a requirement."}
+    answer: [B]
+    explanation: "Disks must not contain partitions or volumes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0020
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about Storage Spaces virtual disks are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "A virtual disk appears to Windows as a normal disk", explanation: "Correct. You initialize, partition and format it."}
+      - {id: B, text: "A virtual disk can span several pools", explanation: "Incorrect. A virtual disk belongs to one pool."}
+      - {id: C, text: "The resiliency type is chosen at creation", explanation: "Correct. Mirror, parity or simple is set when created."}
+      - {id: D, text: "Virtual disks can only be NTFS-formatted", explanation: "Incorrect. ReFS is also supported."}
+      - {id: E, text: "Virtual disks need a hardware RAID controller", explanation: "Incorrect. Storage Spaces is software-defined."}
+    answer: [A, C]
+    explanation: "Use New-Volume to create a virtual disk, partition and volume in one step."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0021
+    difficulty: medium
+    type: single
+    question: "Which cmdlet creates a virtual disk, partition and formatted volume in one step on a pool?"
+    choices:
+      - {id: A, text: "New-Partition", explanation: "Incorrect. It needs an existing disk."}
+      - {id: B, text: "New-StorageTier", explanation: "Incorrect. This defines tiers only."}
+      - {id: C, text: "Format-Volume", explanation: "Incorrect. It needs an existing partition."}
+      - {id: D, text: "New-Volume", explanation: "Correct. New-Volume -StoragePoolFriendlyName ... creates everything at once."}
+    answer: [D]
+    explanation: "Example: New-Volume -StoragePoolFriendlyName Pool1 -FriendlyName Data -FileSystem ReFS -Size 1TB -ResiliencySettingName Mirror."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.b-q0022
+    difficulty: easy
+    type: single
+    question: "Which tool in Server Manager is used to create storage pools?"
+    choices:
+      - {id: A, text: "File and Storage Services > Storage Pools", explanation: "Correct. Pools, virtual disks and volumes are managed there."}
+      - {id: B, text: "Computer Management > Disk Management", explanation: "Incorrect. Disk Management does not create pools."}
+      - {id: C, text: "Device Manager > Disk drives", explanation: "Incorrect. Device Manager shows devices."}
+      - {id: D, text: "Hyper-V Manager > Virtual Switch Manager", explanation: "Incorrect. This manages virtual switches."}
+    answer: [A]
+    explanation: "Windows Admin Center and PowerShell can also manage Storage Spaces."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-standalone-storage-spaces", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original

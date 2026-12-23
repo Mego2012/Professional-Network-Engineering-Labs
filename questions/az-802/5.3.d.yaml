@@ -1,0 +1,317 @@
+certification: az-802
+topic: "5.3.d"
+questions:
+  - id: az-802-5.3.d-q0001
+    difficulty: easy
+    type: single
+    question: "At which level does Storage Replica replicate data?"
+    choices:
+      - {id: A, text: "File level, per share", explanation: "Incorrect. That describes DFS-R or Azure File Sync."}
+      - {id: B, text: "Database level, per log", explanation: "Incorrect. That describes application replication."}
+      - {id: C, text: "Block level, per volume", explanation: "Correct. It replicates below the file system, so open files are not a problem."}
+      - {id: D, text: "VM level, per Hyper-V VM", explanation: "Incorrect. That describes Hyper-V Replica."}
+    answer: [C]
+    explanation: "Because it is block-based there is no file locking issue."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which replication mode of Storage Replica guarantees zero data loss?"
+    choices:
+      - {id: A, text: "Synchronous", explanation: "Correct. Writes are acknowledged only after both sites have them in the log."}
+      - {id: B, text: "Asynchronous", explanation: "Incorrect. Async can lose the latest writes."}
+      - {id: C, text: "Snapshot-based", explanation: "Incorrect. Storage Replica is continuous, not snapshot-based."}
+      - {id: D, text: "Scheduled", explanation: "Incorrect. SR does not replicate on a schedule."}
+    answer: [A]
+    explanation: "Synchronous needs low latency, typically an average round trip of 5 ms or less."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0003
+    difficulty: easy
+    type: single
+    question: "Which Windows feature must be installed on both servers for Storage Replica?"
+    choices:
+      - {id: A, text: "FS-DFS-Replication", explanation: "Incorrect. This is DFS-R."}
+      - {id: B, text: "Hyper-V-Replica", explanation: "Incorrect. This is not a feature name; Hyper-V Replica is part of Hyper-V."}
+      - {id: C, text: "Failover-Clustering only", explanation: "Incorrect. Clustering is needed only for cluster topologies."}
+      - {id: D, text: "Storage-Replica", explanation: "Correct. Install-WindowsFeature Storage-Replica -IncludeManagementTools -Restart."}
+    answer: [D]
+    explanation: "Server-to-server replication does not require a cluster."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0004
+    difficulty: easy
+    type: single
+    question: "What happens to the destination volume while Storage Replica is replicating to it?"
+    choices:
+      - {id: A, text: "It is read-only for users", explanation: "Incorrect. It is not mounted for reads."}
+      - {id: B, text: "It is dismounted and inaccessible", explanation: "Correct. The destination is dismounted while it receives replication."}
+      - {id: C, text: "It is fully writable on both sides", explanation: "Incorrect. SR is one-way, active/passive."}
+      - {id: D, text: "It becomes a DFS-N folder target", explanation: "Incorrect. DFS-N is unrelated."}
+    answer: [B]
+    explanation: "Use test failover (Mount-SRDestination) to access a snapshot for testing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-frequently-asked-questions", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview"]
+    source: original
+
+  - id: az-802-5.3.d-q0005
+    difficulty: easy
+    type: single
+    question: "Which Storage Replica topology does not need any failover cluster?"
+    choices:
+      - {id: A, text: "Cluster-to-cluster", explanation: "Incorrect. This uses two clusters."}
+      - {id: B, text: "Stretch cluster", explanation: "Incorrect. This is one cluster across sites."}
+      - {id: C, text: "Guest cluster with shared VHDX", explanation: "Incorrect. This is a cluster configuration."}
+      - {id: D, text: "Server-to-server", explanation: "Correct. Two standalone servers replicate a volume."}
+    answer: [D]
+    explanation: "Server-to-self (between volumes on one server) is also possible."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0006
+    difficulty: medium
+    type: single
+    question: "What are the limits of Storage Replica on Windows Server Standard edition?"
+    choices:
+      - {id: A, text: "One volume up to 2 TB", explanation: "Correct. Standard (2019+) replicates a single volume of up to 2 TB."}
+      - {id: B, text: "Asynchronous only", explanation: "Incorrect. Standard supports synchronous too."}
+      - {id: C, text: "Not available on Standard at all", explanation: "Incorrect. It is available from 2019."}
+      - {id: D, text: "Unlimited volumes and size", explanation: "Incorrect. That is Datacenter."}
+    answer: [A]
+    explanation: "Datacenter has no such limits on volume count or size."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two requirements apply to the data and log volumes in a server-to-server partnership? (Choose two.)"
+    choices:
+      - {id: A, text: "Log and data must be on the same volume", explanation: "Incorrect. They must be separate volumes."}
+      - {id: B, text: "Data volumes must be formatted FAT32", explanation: "Incorrect. NTFS or ReFS is used."}
+      - {id: C, text: "Source and destination data volumes are the same size", explanation: "Correct. Data volumes must be identical in size."}
+      - {id: D, text: "Log volumes must be on HDDs", explanation: "Incorrect. Flash storage is recommended for logs."}
+      - {id: E, text: "Disks are initialized as GPT, not MBR", explanation: "Correct. Data and log disks must use GPT."}
+    answer: [C, E]
+    explanation: "All replicated data disks must have the same sector size, and the log disks must also share a sector size."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0008
+    difficulty: medium
+    type: config-task
+    question: "Create a synchronous Storage Replica partnership from SR-SRV05 (data D:, log L:) to SR-SRV06 (data D:, log L:) with replication groups RG01 and RG02. Write the PowerShell commands, including a check."
+    model_answer: |-
+      New-SRPartnership -SourceComputerName SR-SRV05 -SourceRGName RG01 -SourceVolumeName D: -SourceLogVolumeName L: `
+          -DestinationComputerName SR-SRV06 -DestinationRGName RG02 -DestinationVolumeName D: -DestinationLogVolumeName L: `
+          -ReplicationMode Synchronous
+      Get-SRPartnership
+      (Get-SRGroup).Replicas | Select-Object DataVolume,ReplicationStatus
+    explanation: "Run Test-SRTopology first to measure the change rate and latency and size the log."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication", "https://learn.microsoft.com/en-us/powershell/module/storagereplica/"]
+    source: original
+
+  - id: az-802-5.3.d-q0009
+    difficulty: medium
+    type: single
+    question: "What is the default Storage Replica log size?"
+    choices:
+      - {id: A, text: "4 GB", explanation: "Incorrect. This is the DFS-R staging default."}
+      - {id: B, text: "660 MB", explanation: "Incorrect. This is a DFS-R default."}
+      - {id: C, text: "8 GB", explanation: "Correct. Use -LogSizeInBytes to change it based on Test-SRTopology results."}
+      - {id: D, text: "32 GB", explanation: "Incorrect. This is not the default."}
+    answer: [C]
+    explanation: "The log volume should be on fast flash storage and larger than the log size."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0010
+    difficulty: medium
+    type: single
+    question: "Which cmdlet measures the change rate and network performance before deploying Storage Replica?"
+    choices:
+      - {id: A, text: "Get-SRNetworkConstraint", explanation: "Incorrect. This shows network constraints, it does not test."}
+      - {id: B, text: "Test-SRTopology", explanation: "Correct. It produces a report with recommendations."}
+      - {id: C, text: "Test-Cluster -Include Replica", explanation: "Incorrect. Cluster validation does not size SR logs."}
+      - {id: D, text: "Measure-SRLatency", explanation: "Incorrect. This cmdlet does not exist."}
+    answer: [B]
+    explanation: "Test-SRTopology needs ICMP and the File Server role to open test firewall ports."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication", "https://learn.microsoft.com/en-us/powershell/module/storagereplica/"]
+    source: original
+
+  - id: az-802-5.3.d-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What does this command do?
+      ```
+      PS C:\> Set-SRPartnership -NewSourceComputerName SR-SRV06 -SourceRGName RG02 `
+                -DestinationComputerName SR-SRV05 -DestinationRGName RG01
+      ```
+    choices:
+      - {id: A, text: "Mounts a test copy on SR-SRV06", explanation: "Incorrect. That is Mount-SRDestination."}
+      - {id: B, text: "Changes the mode to asynchronous", explanation: "Incorrect. That uses -ReplicationMode."}
+      - {id: C, text: "Deletes the partnership", explanation: "Incorrect. Remove-SRPartnership does that."}
+      - {id: D, text: "Makes SR-SRV06 the replication source", explanation: "Correct. This is the planned or unplanned failover step."}
+    answer: [D]
+    explanation: "After reversing, the new source volume becomes accessible."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication", "https://learn.microsoft.com/en-us/powershell/module/storagereplica/"]
+    source: original
+
+  - id: az-802-5.3.d-q0012
+    difficulty: medium
+    type: single
+    question: "Which ports must be open between Storage Replica partners?"
+    choices:
+      - {id: A, text: "TCP 445 and 5985 (plus 5445 for iWARP)", explanation: "Correct. SMB carries replication; WS-Man is for management."}
+      - {id: B, text: "UDP 67 and 68", explanation: "Incorrect. These are DHCP ports."}
+      - {id: C, text: "TCP 3260 and TCP 860 for iSCSI", explanation: "Incorrect. These are iSCSI ports."}
+      - {id: D, text: "TCP 647 only", explanation: "Incorrect. This is DHCP failover."}
+    answer: [A]
+    explanation: "ICMP is needed for Test-SRTopology, not for replication."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-frequently-asked-questions", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview"]
+    source: original
+
+  - id: az-802-5.3.d-q0013
+    difficulty: hard
+    type: single
+    question: "Which command mounts a writable snapshot of the destination volume for testing without stopping replication (Windows Server 2019+)?"
+    choices:
+      - {id: A, text: "Suspend-SRGroup -Mount T:", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: B, text: "Sync-SRGroup -Name RG02 -Mount T:\\ -Writable", explanation: "Incorrect. This parameter does not exist."}
+      - {id: C, text: "Mount-SRDestination -Name RG02 -ComputerName SR-SRV06 -TemporaryPath T:\\", explanation: "Correct. Test failover uses an unused volume for temporary data."}
+      - {id: D, text: "Set-SRPartnership -Name RG02 -DestinationReadOnly $false", explanation: "Incorrect. There is no such parameter."}
+    answer: [C]
+    explanation: "Dismount-SRDestination ends the test and discards changes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-frequently-asked-questions", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview"]
+    source: original
+
+  - id: az-802-5.3.d-q0014
+    difficulty: hard
+    type: single
+    question: "Average round-trip latency between sites is 25 ms. Which replication mode should you choose?"
+    choices:
+      - {id: A, text: "Stretch synchronous with witness", explanation: "Incorrect. Mode still depends on latency."}
+      - {id: B, text: "Asynchronous", explanation: "Correct. Synchronous replication needs low latency (about 5 ms or less)."}
+      - {id: C, text: "Synchronous", explanation: "Incorrect. Latency would slow every write."}
+      - {id: D, text: "No replication is possible", explanation: "Incorrect. Asynchronous works over higher latency."}
+    answer: [B]
+    explanation: "Async may lose the most recent writes after a disaster (RPO greater than zero)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0015
+    difficulty: hard
+    type: single
+    question: "How does Storage Replica differ from DFS Replication for open files?"
+    choices:
+      - {id: A, text: "SR replicates in-use files too", explanation: "Correct. DFS-R cannot replicate files that are in use."}
+      - {id: B, text: "SR replicates only closed files", explanation: "Incorrect. SR is below the file level."}
+      - {id: C, text: "Both skip open files", explanation: "Incorrect. SR does not skip them."}
+      - {id: D, text: "DFS-R replicates blocks of open files", explanation: "Incorrect. DFS-R is file-based."}
+    answer: [A]
+    explanation: "SR is for disaster recovery of volumes; DFS-R is for multi-master file replication."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0016
+    difficulty: medium
+    type: single
+    question: "Which topology uses one failover cluster with nodes and storage in two sites?"
+    choices:
+      - {id: A, text: "Server-to-self", explanation: "Incorrect. This replicates between volumes on one server."}
+      - {id: B, text: "Server-to-server", explanation: "Incorrect. No cluster is used."}
+      - {id: C, text: "Stretch cluster", explanation: "Correct. SR replicates between the two sites' storage."}
+      - {id: D, text: "Cluster-to-cluster", explanation: "Incorrect. This uses two separate clusters."}
+    answer: [C]
+    explanation: "Stretch clusters allow automatic failover of workloads."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/stretch-cluster-replication-using-shared-storage", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0017
+    difficulty: easy
+    type: single
+    question: "Which cmdlet shows the replication status of the volumes in a replication group?"
+    choices:
+      - {id: A, text: "Get-DfsrState", explanation: "Incorrect. This is for DFS-R."}
+      - {id: B, text: "Get-SRGroup", explanation: "Correct. Replicas show ReplicationStatus and LastInSyncTime."}
+      - {id: C, text: "Get-SmbConnection", explanation: "Incorrect. This shows SMB connections."}
+      - {id: D, text: "Get-VMReplication", explanation: "Incorrect. This is Hyper-V Replica."}
+    answer: [B]
+    explanation: "Also use Get-SRPartnership for source/destination mapping."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/storagereplica/"]
+    source: original
+
+  - id: az-802-5.3.d-q0018
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about the Storage Replica log volume are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It must not be used for other workloads", explanation: "Correct. Dedicated log volumes are recommended."}
+      - {id: B, text: "It must be larger than the data volume", explanation: "Incorrect. Log size is based on change rate, not data size."}
+      - {id: C, text: "It must be formatted FAT32", explanation: "Incorrect. Use NTFS or ReFS."}
+      - {id: D, text: "It should be on fast flash storage", explanation: "Correct. Writes go to the log first."}
+      - {id: E, text: "It is replicated to the destination like data", explanation: "Incorrect. Each side has its own log."}
+    answer: [A, D]
+    explanation: "VSS ignores the log volume, so it does not need to be backed up."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-frequently-asked-questions"]
+    source: original
+
+  - id: az-802-5.3.d-q0019
+    difficulty: hard
+    type: single
+    question: "Which Storage Replica topology fits two separate Hyper-V clusters in two datacenters?"
+    choices:
+      - {id: A, text: "Server-to-server", explanation: "Incorrect. This is for standalone servers."}
+      - {id: B, text: "Stretch cluster across both datacenters", explanation: "Incorrect. This is one cluster across sites."}
+      - {id: C, text: "Server-to-self", explanation: "Incorrect. This is within one server."}
+      - {id: D, text: "Cluster-to-cluster", explanation: "Correct. Each cluster keeps its own storage; SR replicates between them."}
+    answer: [D]
+    explanation: "Failover between clusters is manual (Set-SRPartnership)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/cluster-to-cluster-storage-replication", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original
+
+  - id: az-802-5.3.d-q0020
+    difficulty: medium
+    type: single
+    question: "What do you need on the destination server to perform a test failover with Mount-SRDestination?"
+    choices:
+      - {id: A, text: "The DFS Namespaces role", explanation: "Incorrect. Not required."}
+      - {id: B, text: "A domain controller role", explanation: "Incorrect. Not required."}
+      - {id: C, text: "An unused, non-replicated volume", explanation: "Correct. It holds temporary test data."}
+      - {id: D, text: "A second replication group", explanation: "Incorrect. Not required."}
+    answer: [C]
+    explanation: "The mounted snapshot is writable; changes are discarded on dismount."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-frequently-asked-questions", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview"]
+    source: original
+
+  - id: az-802-5.3.d-q0021
+    difficulty: medium
+    type: single
+    question: "Which cmdlet completely removes replication between two servers?"
+    choices:
+      - {id: A, text: "Remove-SRPartnership and Remove-SRGroup", explanation: "Correct. Removing the partnership and groups ends replication."}
+      - {id: B, text: "Disable-NetAdapter on the replication NIC", explanation: "Incorrect. This only breaks connectivity."}
+      - {id: C, text: "Format the destination volume", explanation: "Incorrect. This destroys data and leaves configuration behind."}
+      - {id: D, text: "Stop-Service SR only", explanation: "Incorrect. Stopping the service is not a clean removal."}
+    answer: [A]
+    explanation: "The destination volume becomes accessible again after removal."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/storagereplica/"]
+    source: original
+
+  - id: az-802-5.3.d-q0022
+    difficulty: easy
+    type: single
+    question: "What is the RPO of synchronous Storage Replica?"
+    choices:
+      - {id: A, text: "15 minutes", explanation: "Incorrect. This is typical for scheduled replication."}
+      - {id: B, text: "1 hour", explanation: "Incorrect. This is not related to SR."}
+      - {id: C, text: "24 hours", explanation: "Incorrect. This is typical for nightly backups."}
+      - {id: D, text: "Zero", explanation: "Correct. No acknowledged write is lost."}
+    answer: [D]
+    explanation: "Asynchronous mode has an RPO greater than zero, depending on the lag."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/server-to-server-storage-replication"]
+    source: original

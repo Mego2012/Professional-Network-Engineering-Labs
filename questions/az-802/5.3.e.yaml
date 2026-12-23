@@ -1,0 +1,319 @@
+certification: az-802
+topic: "5.3.e"
+questions:
+  - id: az-802-5.3.e-q0001
+    difficulty: easy
+    type: single
+    question: "How does Data Deduplication process new data written to a volume?"
+    choices:
+      - {id: A, text: "Inline, before each write reaches the disk", explanation: "Incorrect. Windows dedup is not inline."}
+      - {id: B, text: "Post-processing by background jobs", explanation: "Correct. Writes land unoptimized and are optimized by background jobs."}
+      - {id: C, text: "Only when a user runs a manual command", explanation: "Incorrect. Jobs are scheduled automatically."}
+      - {id: D, text: "At file close, in the user's session", explanation: "Incorrect. Optimization is not done per user session."}
+    answer: [B]
+    explanation: "This design keeps dedup from slowing down writes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/understand", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0002
+    difficulty: easy
+    type: single
+    question: "Which usage type should you choose for a general purpose file server volume?"
+    choices:
+      - {id: A, text: "Hyper-V", explanation: "Incorrect. Hyper-V is tuned for VDI."}
+      - {id: B, text: "Backup", explanation: "Incorrect. Backup is tuned for virtualized backup apps."}
+      - {id: C, text: "SQL", explanation: "Incorrect. There is no SQL usage type."}
+      - {id: D, text: "Default", explanation: "Correct. Default is tuned for general purpose file servers."}
+    answer: [D]
+    explanation: "The three usage types are Default, Hyper-V and Backup."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/install-enable", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0003
+    difficulty: easy
+    type: single
+    question: "Which usage type is tuned for VDI deployments?"
+    choices:
+      - {id: A, text: "Hyper-V", explanation: "Correct. It optimizes open VHDX files for VDI."}
+      - {id: B, text: "Backup", explanation: "Incorrect. Backup targets virtualized backup apps."}
+      - {id: C, text: "Archive", explanation: "Incorrect. There is no Archive usage type."}
+      - {id: D, text: "Default", explanation: "Incorrect. Default targets file servers."}
+    answer: [A]
+    explanation: "Running general-purpose VMs on deduplicated volumes is not a recommended workload."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/install-enable", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0004
+    difficulty: easy
+    type: single
+    question: "Where are the unique chunks of optimized files stored?"
+    choices:
+      - {id: A, text: "In a separate hidden partition", explanation: "Incorrect. No separate partition is used."}
+      - {id: B, text: "On an Azure storage account", explanation: "Incorrect. Dedup is local to the volume."}
+      - {id: C, text: "In the volume's chunk store", explanation: "Correct. Optimized files become reparse points to chunks."}
+      - {id: D, text: "In the Windows\\Temp folder", explanation: "Incorrect. Temp is not used."}
+    answer: [C]
+    explanation: "Users see files normally; access is transparent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/understand", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0005
+    difficulty: easy
+    type: single
+    question: "Which cmdlet enables Data Deduplication on volume E: for a file server?"
+    choices:
+      - {id: A, text: "Install-WindowsFeature FS-Data-Deduplication -Volume E:", explanation: "Incorrect. Install-WindowsFeature has no -Volume parameter."}
+      - {id: B, text: "Enable-DedupVolume -Volume E: -UsageType Default", explanation: "Correct. This enables dedup with the Default usage type."}
+      - {id: C, text: "Optimize-Volume -DriveLetter E -Dedup", explanation: "Incorrect. Optimize-Volume does not enable dedup."}
+      - {id: D, text: "Set-Volume -DriveLetter E -Dedup $true", explanation: "Incorrect. Set-Volume has no -Dedup parameter."}
+    answer: [B]
+    explanation: "Install the FS-Data-Deduplication feature first."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/install-enable", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0006
+    difficulty: medium
+    type: single
+    question: "How often does the Optimization job run by default in the background?"
+    choices:
+      - {id: A, text: "Once every hour", explanation: "Correct. Background optimization runs hourly."}
+      - {id: B, text: "Only on demand", explanation: "Incorrect. Only Unoptimization is on demand."}
+      - {id: C, text: "Every Saturday at 3:35 AM", explanation: "Incorrect. This is Integrity Scrubbing."}
+      - {id: D, text: "Every Saturday at 2:35 AM", explanation: "Incorrect. This is Garbage Collection."}
+    answer: [A]
+    explanation: "Throughput optimization jobs can also be scheduled for off-hours."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/understand", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0007
+    difficulty: medium
+    type: single
+    question: "What does the Garbage Collection job do?"
+    choices:
+      - {id: A, text: "Optimizes new files", explanation: "Incorrect. That is Optimization."}
+      - {id: B, text: "Disables dedup on the volume", explanation: "Incorrect. That is Unoptimization."}
+      - {id: C, text: "Checks the chunk store for corruption", explanation: "Incorrect. That is Integrity Scrubbing."}
+      - {id: D, text: "Removes chunks no longer referenced", explanation: "Correct. It reclaims space after files are changed or deleted."}
+    answer: [D]
+    explanation: "Run Start-DedupJob -Type GarbageCollection after deleting lots of data."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/understand", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0008
+    difficulty: medium
+    type: single
+    question: "By default, how old must a file be before the Default usage type optimizes it?"
+    choices:
+      - {id: A, text: "1 hour", explanation: "Incorrect. Age is measured in days."}
+      - {id: B, text: "0 days", explanation: "Incorrect. Backup uses 0 days."}
+      - {id: C, text: "3 days", explanation: "Correct. MinimumFileAgeDays is 3 for Default and Hyper-V."}
+      - {id: D, text: "30 days", explanation: "Incorrect. This is not the default."}
+    answer: [C]
+    explanation: "Change it with Set-DedupVolume -MinimumFileAgeDays."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/advanced-settings"]
+    source: original
+
+  - id: az-802-5.3.e-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two volumes can't use Data Deduplication? (Choose two.)"
+    choices:
+      - {id: A, text: "The system or boot volume", explanation: "Correct. Dedup isn't supported on system or boot volumes."}
+      - {id: B, text: "A volume with multiple storage tiers", explanation: "Correct. Dedup isn't supported on tiered volumes."}
+      - {id: C, text: "An S2D mirror volume", explanation: "Incorrect. S2D with NTFS or ReFS is supported."}
+      - {id: D, text: "An NTFS data volume on a file server", explanation: "Incorrect. This is the main use case."}
+      - {id: E, text: "A ReFS data volume on Windows Server 2019+", explanation: "Incorrect. ReFS is supported from Windows Server 2019."}
+    answer: [A, B]
+    explanation: "Removable drives and network-mapped drives are also unsupported."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/interop", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/install-enable"]
+    source: original
+
+  - id: az-802-5.3.e-q0010
+    difficulty: medium
+    type: config-task
+    question: "Install Data Deduplication on FS01, enable it on E: for a general file server, exclude E:\\Media, start an optimization job now and show savings. Write the PowerShell commands."
+    model_answer: |-
+      Install-WindowsFeature -Name FS-Data-Deduplication
+      Enable-DedupVolume -Volume "E:" -UsageType Default
+      Set-DedupVolume -Volume "E:" -ExcludeFolder "E:\Media"
+      Start-DedupJob -Volume "E:" -Type Optimization
+      Get-DedupJob
+      Get-DedupStatus -Volume "E:" | Format-List SavedSpace,OptimizedFilesCount
+    explanation: "Get-DedupVolume shows SavingsRate; Get-DedupStatus shows per-volume savings."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/install-enable", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/advanced-settings", "https://learn.microsoft.com/en-us/powershell/module/deduplication/"]
+    source: original
+
+  - id: az-802-5.3.e-q0011
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. Users deleted 400 GB of files yesterday but free space did not grow much. What should you run?
+      ```
+      PS C:\> Get-DedupVolume E: | Format-Table Volume,SavedSpace,SavingsRate
+      Volume  SavedSpace  SavingsRate
+      E:      1.2 TB      58 %
+      ```
+    choices:
+      - {id: A, text: "Start-DedupJob -Volume E: -Type GarbageCollection", explanation: "Correct. It removes unreferenced chunks to free space."}
+      - {id: B, text: "Start-DedupJob -Volume E: -Type Unoptimization", explanation: "Incorrect. This rehydrates all data."}
+      - {id: C, text: "Optimize-Volume -DriveLetter E -Defrag", explanation: "Incorrect. Defrag does not remove chunks."}
+      - {id: D, text: "Disable-DedupVolume -Volume E: -Confirm:$false", explanation: "Incorrect. This stops further optimization only."}
+    answer: [A]
+    explanation: "Garbage collection normally runs weekly; run it manually after large deletions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/understand", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0012
+    difficulty: medium
+    type: single
+    question: "Which tool estimates savings before enabling dedup on a volume?"
+    choices:
+      - {id: A, text: "chkdsk /dedup", explanation: "Incorrect. chkdsk has no such option."}
+      - {id: B, text: "DDPEval.exe", explanation: "Correct. It evaluates local volumes, CSVs and shares."}
+      - {id: C, text: "Get-DedupMetadata -Estimate", explanation: "Incorrect. There is no -Estimate parameter."}
+      - {id: D, text: "Measure-Volume", explanation: "Incorrect. This cmdlet does not exist."}
+    answer: [B]
+    explanation: "DDPEval is in C:\\Windows\\System32 after installing the feature."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/install-enable", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0013
+    difficulty: hard
+    type: single
+    question: "How much memory does Microsoft recommend for optimal dedup performance?"
+    choices:
+      - {id: A, text: "256 MB per server", explanation: "Incorrect. This is too little for good performance."}
+      - {id: B, text: "Equal to the chunk store size", explanation: "Incorrect. Memory does not scale this way."}
+      - {id: C, text: "1 GB per 1 TB of logical data", explanation: "Correct. For example, a 10 TB volume needs about 10 GB."}
+      - {id: D, text: "4 GB per TB of cache", explanation: "Incorrect. This is the S2D metadata rule."}
+    answer: [C]
+    explanation: "Dedup can run with less memory, but its jobs will be slower."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/install-enable", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0014
+    difficulty: hard
+    type: single
+    question: "What happens when you run Start-DedupJob -Type Unoptimization on E:?"
+    choices:
+      - {id: A, text: "Only new files skip optimization", explanation: "Incorrect. This affects existing data too."}
+      - {id: B, text: "The chunk store is compressed further", explanation: "Incorrect. That is not its purpose."}
+      - {id: C, text: "Deleted files are restored", explanation: "Incorrect. Dedup has no undelete."}
+      - {id: D, text: "Files are rehydrated; dedup is off", explanation: "Correct. It undoes optimization; make sure there is enough free space."}
+    answer: [D]
+    explanation: "Unoptimization runs on demand only and needs enough free space for rehydrated data."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/understand", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0015
+    difficulty: hard
+    type: single
+    question: "A volume root has a hard FSRM quota and dedup optimization jobs fail. What is the reason?"
+    choices:
+      - {id: A, text: "Quotas on subfolders are unsupported", explanation: "Incorrect. Subfolder quotas work."}
+      - {id: B, text: "Root hard quotas are unsupported", explanation: "Correct. Free space differs from quota space and jobs can fail."}
+      - {id: C, text: "FSRM can't be installed with dedup", explanation: "Incorrect. Both can be installed."}
+      - {id: D, text: "Soft quotas are also unsupported", explanation: "Incorrect. Soft quotas on the root are supported."}
+    answer: [B]
+    explanation: "Use a soft quota on the volume root or quotas on subfolders."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/interop"]
+    source: original
+
+  - id: az-802-5.3.e-q0016
+    difficulty: medium
+    type: single
+    question: "What does the Integrity Scrubbing job do?"
+    choices:
+      - {id: A, text: "Encrypts the chunk store with AES-256 keys", explanation: "Incorrect. Dedup does not encrypt."}
+      - {id: B, text: "Defragments the volume", explanation: "Incorrect. This is Optimize-Volume."}
+      - {id: C, text: "Deletes old files", explanation: "Incorrect. Dedup does not delete user files."}
+      - {id: D, text: "Finds and repairs chunk store corruption", explanation: "Correct. It can use mirror or parity copies to repair."}
+    answer: [D]
+    explanation: "Popular chunks referenced more than 100 times get extra copies in the hotspot area."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/understand", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0017
+    difficulty: medium
+    type: single
+    question: "Does optimizing files cause DFS Replication to replicate them again?"
+    choices:
+      - {id: A, text: "No, optimizing doesn't change the files", explanation: "Correct. DFS-R uses RDC, not the chunk store."}
+      - {id: B, text: "Yes, all optimized files replicate again", explanation: "Incorrect. Optimization does not change file content."}
+      - {id: C, text: "Only if the replica has dedup off", explanation: "Incorrect. Replication is not triggered either way."}
+      - {id: D, text: "Yes, but only for files over 32 KB", explanation: "Incorrect. Not related to file size."}
+    answer: [A]
+    explanation: "Replicas can also use dedup on their own volumes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/interop"]
+    source: original
+
+  - id: az-802-5.3.e-q0018
+    difficulty: easy
+    type: single
+    question: "Which Windows Server feature name installs Data Deduplication?"
+    choices:
+      - {id: A, text: "FS-Resource-Manager", explanation: "Incorrect. This is FSRM."}
+      - {id: B, text: "FS-DFS-Replication", explanation: "Incorrect. This is DFS-R."}
+      - {id: C, text: "FS-Data-Deduplication", explanation: "Correct. Install-WindowsFeature FS-Data-Deduplication."}
+      - {id: D, text: "Storage-Replica", explanation: "Incorrect. This is Storage Replica."}
+    answer: [C]
+    explanation: "The feature is part of File and Storage Services."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/install-enable", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/overview"]
+    source: original
+
+  - id: az-802-5.3.e-q0019
+    difficulty: hard
+    type: single
+    question: "A volume will store compressed video files. What is the best action?"
+    choices:
+      - {id: A, text: "Set MinimumFileAgeDays to 0 on the volume", explanation: "Incorrect. Age does not change compressibility."}
+      - {id: B, text: "Use the Hyper-V usage type", explanation: "Incorrect. Usage type will not help compressed files."}
+      - {id: C, text: "Disable the weekly Garbage Collection job", explanation: "Incorrect. This wastes space."}
+      - {id: D, text: "Exclude those types or folders", explanation: "Correct. Compressed media gains little from dedup."}
+    answer: [D]
+    explanation: "Use Set-DedupVolume -ExcludeFileType or -ExcludeFolder."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/advanced-settings"]
+    source: original
+
+  - id: az-802-5.3.e-q0020
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about dedup and backup are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Windows Server Backup can back up optimized volumes as-is", explanation: "Correct. It backs up without rehydrating."}
+      - {id: B, text: "The Backup usage type targets virtualized backup apps such as DPM", explanation: "Correct. It is tuned for that workload."}
+      - {id: C, text: "Backup requires Unoptimization first", explanation: "Incorrect. This is not required."}
+      - {id: D, text: "Dedup volumes can't be restored", explanation: "Incorrect. Volume and file restores are supported."}
+      - {id: E, text: "Backups always rehydrate all data first", explanation: "Incorrect. Optimized backup is supported."}
+    answer: [A, B]
+    explanation: "Optimized backups use less backup space."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/interop", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/install-enable"]
+    source: original
+
+  - id: az-802-5.3.e-q0021
+    difficulty: medium
+    type: single
+    question: "Which cmdlet shows running and queued dedup jobs?"
+    choices:
+      - {id: A, text: "Get-DedupSchedule -Running", explanation: "Incorrect. There is no -Running parameter."}
+      - {id: B, text: "Get-DedupJob", explanation: "Correct. It lists job type, progress and state."}
+      - {id: C, text: "Get-StorageJob", explanation: "Incorrect. This shows Storage Spaces jobs."}
+      - {id: D, text: "Get-ScheduledJob -Dedup", explanation: "Incorrect. There is no -Dedup parameter."}
+    answer: [B]
+    explanation: "Get-DedupSchedule shows the configured job schedules."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/deduplication/"]
+    source: original
+
+  - id: az-802-5.3.e-q0022
+    difficulty: easy
+    type: single
+    question: "Is Data Deduplication supported on ReFS volumes?"
+    choices:
+      - {id: A, text: "No, only NTFS is supported", explanation: "Incorrect. ReFS is supported on newer versions."}
+      - {id: B, text: "Only on Windows Server 2012 R2", explanation: "Incorrect. 2012 R2 supports only NTFS."}
+      - {id: C, text: "Yes, from Windows Server 2019", explanation: "Correct. ReFS support started in Windows Server 2019."}
+      - {id: D, text: "Only on removable drives", explanation: "Incorrect. Removable drives are unsupported."}
+    answer: [C]
+    explanation: "Earlier versions support only NTFS for dedup."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/data-deduplication/interop"]
+    source: original

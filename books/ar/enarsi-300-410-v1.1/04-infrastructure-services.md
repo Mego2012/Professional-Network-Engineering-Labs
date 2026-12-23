@@ -141,7 +141,7 @@ flowchart TD
 #### اللابات وبنك الأسئلة
 
 - [Lab ENARSI 10-01: عشر تذاكر أعطال متعددة البروتوكولات](../../../ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) — مستوى الخبير، وفيه تذاكر دخول إلى الأجهزة.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/4.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة CCNA 15: إدارة الأجهزة](../../../ccna/15-device-management/README.md).
 - [القسم 5.3 في كتاب CCNA: كلمات المرور المحلية](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.3)، و[القسم 3.1 في هذا الكتاب: AAA](03-infrastructure-security.md#topic-3.1).
 
@@ -282,7 +282,7 @@ sequenceDiagram
 
 - [Lab ENARSI 09-01: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم.
 - [Lab ENCOR 14-01: أمان البنية التحتية: AAA وiACL وCoPP وuRPF](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/4.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة CCNA 15: إدارة الأجهزة](../../../ccna/15-device-management/README.md).
 - [القسم 4.8 في كتاب CCNA: الوصول عن بعد بـ SSH](../ccna-200-301-v1.1/04-ip-services.md#topic-4.8)، و[القسم 4.1.a في هذا الكتاب](#topic-4.1.a).
 
@@ -415,7 +415,7 @@ sequenceDiagram
 - [Lab CCNA 15-05: تحليل النقل بـ TFTP وFTP](../../../ccna/15-device-management/labs/ccna-lab-15-05-tftp-ftp-transfer-analysis/README.md) — المستوى المتقدم.
 - [Lab CCNA 15-02: أرشفة الإعداد ودورة حياة الصورة](../../../ccna/15-device-management/labs/ccna-lab-15-02-config-archive-image-lifecycle/README.md) — المستوى المتوسط.
 - [Lab CCNA 15-01: Syslog وSNMPv3 والـ Backup](../../../ccna/15-device-management/labs/ccna-lab-15-01-syslog-snmpv3-backup/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/4.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 15: إدارة الأجهزة](../../../ccna/15-device-management/README.md) و[وحدة ENARSI 09: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md).
 - [القسم 4.9 في كتاب CCNA: TFTP وFTP](../ccna-200-301-v1.1/04-ip-services.md#topic-4.9)، و[القسم L3.7 في الجزء القديم من كتاب CCNA: إدارة صور IOS](../ccna-200-301-v1.1/L3-legacy-wan-management.md#legacy-boot-password-recovery).
 
@@ -565,7 +565,7 @@ flowchart TD
 - [Lab ENARSI 09-01: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم، وفيه SNMPv3 مع Server net-snmp.
 - [Lab ENCOR 20-01: الضمان: IP SLA وFlexible NetFlow وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم.
 - [Lab CCNA 15-04: الاستطلاع والتنبيهات بـ SNMP](../../../ccna/15-device-management/labs/ccna-lab-15-04-snmp-polling-traps-informs/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/4.2.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md).
 - [القسم 4.4 في كتاب CCNA: وظيفة SNMP](../ccna-200-301-v1.1/04-ip-services.md#topic-4.4).
 
@@ -710,7 +710,7 @@ flowchart LR
 - [Lab ENARSI 09-01: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم، وفيه Syslog إلى Server rsyslog وdebug مشروط.
 - [Lab ENCOR 20-01: الضمان: IP SLA وFlexible NetFlow وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم.
 - [Lab CCNA 15-01: Syslog وSNMPv3 والـ Backup](../../../ccna/15-device-management/labs/ccna-lab-15-01-syslog-snmpv3-backup/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/4.3.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md).
 - [القسم 4.5 في كتاب CCNA: ميزات Syslog](../ccna-200-301-v1.1/04-ip-services.md#topic-4.5)، و[القسم 4.2 في كتاب CCNA: NTP](../ccna-200-301-v1.1/04-ip-services.md#topic-4.2).
 
@@ -872,7 +872,7 @@ sequenceDiagram
 - [Lab ENARSI 09-01: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم، وفيه DHCPv4 Server وDHCPv6 على R1 وترحيل على R2 وClients بالطرق الثلاث.
 - [Lab ENCOR 13-01: شبكات WPA3-Enterprise والضيوف على Catalyst 9800](../../../ccnp-enterprise/encor/13-enterprise-wireless/labs/encor-lab-13-01-c9800-wpa3-enterprise/README.md) — المستوى المتقدم، وفيه DHCP لشبكات الـ Wireless.
 - [Lab CCNA 12-03: استكشاف أعطال خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-03-ip-services-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/4.4.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة CCNA 12: خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md).
 - [القسم 4.6 في كتاب CCNA: DHCP Client والترحيل](../ccna-200-301-v1.1/04-ip-services.md#topic-4.6)، و[القسم 3.4 في هذا الكتاب: أمان الحافة الأولى في IPv6](03-infrastructure-security.md#topic-3.4).
 
@@ -1024,7 +1024,7 @@ flowchart LR
 - [Lab ENCOR 20-01: الضمان: IP SLA وFlexible NetFlow وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم.
 - [Lab ENCOR 02-01: CEF والـ Administrative Distance والتوجيه بالـ Policy](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md) — المستوى المتوسط، وفيه تتبع مع PBR.
 - [Lab CCNA 16-03: أدوات الاستكشاف وIP SLA](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-03-tools-sla-ticketing/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/4.5.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md).
 - [القسم L3.6 في الجزء القديم من كتاب CCNA: IP SLA مع تتبع الـ Static Routes](../ccna-200-301-v1.1/L3-legacy-wan-management.md#legacy-ip-sla).
 
@@ -1180,7 +1180,7 @@ flowchart LR
 
 - [Lab ENARSI 09-01: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم، وفيه Flexible NetFlow مع مجمّع nfdump.
 - [Lab ENCOR 20-01: الضمان: IP SLA وFlexible NetFlow وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/4.6.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md).
 - [القسم 4.2 في هذا الكتاب: SNMP](#topic-4.2) للمقارنة بين العدادات والتدفقات.
 
@@ -1283,6 +1283,6 @@ flowchart LR
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع Lab عملي لـ DNA Center أو Catalyst Center لأنه يحتاج إلى منصة حقيقية أو مختبر Cisco عن بعد. الأقرب [Lab ENCOR 20-01: الضمان: IP SLA وFlexible NetFlow وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم، لأنه يبني مصادر البيانات التي يعتمد عليها الضمان.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/4.7.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md) للشرح بالإنجليزية.
 - [القسم L3.9 في الجزء القديم من كتاب CCNA: APIC-EM وPath Trace وما حل محلهما](../ccna-200-301-v1.1/L3-legacy-wan-management.md#legacy-apic-em)، و[القسم 4.6 في هذا الكتاب: NetFlow](#topic-4.6).

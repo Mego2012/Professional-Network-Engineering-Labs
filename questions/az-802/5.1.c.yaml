@@ -63,9 +63,9 @@ questions:
     question: "What does cloud tiering do on a server endpoint?"
     choices:
       - {id: A, text: "Compresses all files with NTFS compression", explanation: "Incorrect. Cloud tiering does not compress files."}
-      - {id: B, text: "Keeps hot files local and replaces cold ones with pointers", explanation: "Correct. Tiered files are reparse points; content stays in Azure."}
+      - {id: B, text: "Keeps hot files local; cold ones stay in Azure", explanation: "Correct. Tiered files are reparse points; content stays in Azure."}
       - {id: C, text: "Moves files to archive tape", explanation: "Incorrect. There is no tape involved."}
-      - {id: D, text: "Deletes old files from Azure to save money", explanation: "Incorrect. Data stays in the Azure file share."}
+      - {id: D, text: "Deletes old files from the Azure share to save money", explanation: "Incorrect. Data stays in the Azure file share."}
     answer: [B]
     explanation: "Users still see the full namespace; tiered files are recalled on access."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy"]
@@ -76,7 +76,7 @@ questions:
     type: single
     question: "Which two cloud tiering policies exist, and which one takes precedence?"
     choices:
-      - {id: A, text: "File size and file type; size wins", explanation: "Incorrect. There are no size/type policies."}
+      - {id: A, text: "File size and file type; size always wins", explanation: "Incorrect. There are no size/type policies."}
       - {id: B, text: "Access count and owner; owner wins", explanation: "Incorrect. These are not tiering policies."}
       - {id: C, text: "Volume free space and date; date wins", explanation: "Incorrect. The free space policy has precedence."}
       - {id: D, text: "Volume free space and date; free space wins", explanation: "Correct. Free space is enforced even if files are newer than the date policy."}
@@ -139,7 +139,7 @@ questions:
       Server endpoint : FS01  D:\Shares\Projects  (cloud tiering on)
       ```
     choices:
-      - {id: A, text: "After the next change detection job, which runs every 24 hours", explanation: "Correct. Direct changes to the share are detected by a scheduled job."}
+      - {id: A, text: "After the next 24-hour change detection", explanation: "Correct. Direct changes to the share are detected by a scheduled job."}
       - {id: B, text: "Never; direct changes to the share do not sync", explanation: "Incorrect. They sync after change detection."}
       - {id: C, text: "Within 30 seconds through USN journal monitoring", explanation: "Incorrect. The USN journal tracks the server side, not the cloud share."}
       - {id: D, text: "Only after the agent is reinstalled", explanation: "Incorrect. No reinstall is needed."}
@@ -210,7 +210,7 @@ questions:
     question: "A new server endpoint is added to an existing sync group whose share holds 3 TB. The server volume has 500 GB. What prevents the volume from filling up?"
     choices:
       - {id: A, text: "Enable NTFS compression on the volume", explanation: "Incorrect. Compression is not a substitute for tiering."}
-      - {id: B, text: "Cloud tiering with an initial download of the namespace first", explanation: "Correct. The default downloads the namespace and then content as space allows."}
+      - {id: B, text: "Cloud tiering with namespace-first download", explanation: "Correct. The default downloads the namespace and then content as space allows."}
       - {id: C, text: "Set the share quota to 500 GB", explanation: "Incorrect. This would block data in the share."}
       - {id: D, text: "Data Deduplication on the cloud share", explanation: "Incorrect. Deduplication runs on Windows volumes, not on the share."}
     answer: [B]
@@ -238,7 +238,7 @@ questions:
     type: single
     question: "Which initial sync option should you choose for the first server endpoint when the Azure file share was pre-seeded with Data Box and the server holds the authoritative copy?"
     choices:
-      - {id: A, text: "Merge", explanation: "Incorrect. Merge keeps both versions when names conflict."}
+      - {id: A, text: "Merge (the default behavior)", explanation: "Incorrect. Merge keeps both versions when names conflict."}
       - {id: B, text: "Namespace only", explanation: "Incorrect. This is an initial download option."}
       - {id: C, text: "Authoritative upload from the server", explanation: "Correct. The server overwrites differences in the cloud."}
       - {id: D, text: "Avoid tiered files", explanation: "Incorrect. This is an initial download option for later endpoints."}
@@ -255,7 +255,7 @@ questions:
       - {id: A, text: "Install the agent, create the server endpoint, then register", explanation: "Incorrect. Endpoints need a registered server."}
       - {id: B, text: "Register the server in AD DS, then create a cloud endpoint", explanation: "Incorrect. Registration is with the Storage Sync Service."}
       - {id: C, text: "Create the sync group, then the storage account, then the agent", explanation: "Incorrect. The service must exist before sync groups."}
-      - {id: D, text: "Create the Storage Sync Service, install the agent, register, create the sync group", explanation: "Correct. Server endpoints are added once the server is registered."}
+      - {id: D, text: "Service, agent, registration, then sync group", explanation: "Correct. Server endpoints are added once the server is registered."}
     answer: [D]
     explanation: "The cloud endpoint is created with the sync group; the storage account must be in the same region as the Storage Sync Service."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide"]
@@ -266,7 +266,7 @@ questions:
     type: single
     question: "What happens when a user opens a tiered file on the server?"
     choices:
-      - {id: A, text: "The file is recalled from Azure transparently", explanation: "Correct. The filter driver downloads the content on access."}
+      - {id: A, text: "It is recalled from Azure transparently", explanation: "Correct. The filter driver downloads the content on access."}
       - {id: B, text: "The user is redirected to the Azure portal", explanation: "Incorrect. No redirection occurs."}
       - {id: C, text: "The user gets an access denied error", explanation: "Incorrect. Tiered files remain accessible."}
       - {id: D, text: "A copy opens from the server's VSS snapshot", explanation: "Incorrect. Recall comes from the Azure file share."}
@@ -281,7 +281,7 @@ questions:
     question: "Why should you not use other HSM (hierarchical storage) products on a volume with Azure File Sync cloud tiering?"
     choices:
       - {id: A, text: "They disable the USN journal permanently", explanation: "Incorrect. This is not the documented reason."}
-      - {id: B, text: "They conflict with cloud tiering and can corrupt data", explanation: "Correct. Microsoft does not support other HSM solutions alongside tiering."}
+      - {id: B, text: "They conflict with cloud tiering", explanation: "Correct. Microsoft does not support other HSM solutions alongside tiering."}
       - {id: C, text: "They change the file system to ReFS", explanation: "Incorrect. HSM products do not reformat volumes."}
       - {id: D, text: "They block port 443 for the agent", explanation: "Incorrect. Network use is not the issue."}
     answer: [B]
@@ -294,7 +294,7 @@ questions:
     type: single
     question: "A server was built from an image on which the Azure File Sync agent was already installed and registered. Sync behaves unexpectedly. What is the cause?"
     choices:
-      - {id: A, text: "Sysprep/imaging after agent install is unsupported", explanation: "Correct. Install and register the agent after imaging."}
+      - {id: A, text: "Imaging after agent install is unsupported", explanation: "Correct. Install and register the agent after imaging."}
       - {id: B, text: "The image had Windows Search enabled", explanation: "Incorrect. Search does not break registration."}
       - {id: C, text: "The image had BitLocker enabled", explanation: "Incorrect. BitLocker is not the issue."}
       - {id: D, text: "The image used a Datacenter edition", explanation: "Incorrect. Editions are not the issue."}
@@ -311,7 +311,7 @@ questions:
       - {id: A, text: "A DFS-R staging quota", explanation: "Incorrect. Staging is part of DFS Replication."}
       - {id: B, text: "The share snapshot schedule", explanation: "Incorrect. Snapshots are point-in-time copies."}
       - {id: C, text: "A file screen in FSRM", explanation: "Incorrect. File screens block file types."}
-      - {id: D, text: "A date policy of 30 days combined with free space policy", explanation: "Correct. Date policy keeps recently accessed files, free space protects the volume."}
+      - {id: D, text: "A 30-day date policy plus free space policy", explanation: "Correct. Date policy keeps recently accessed files, free space protects the volume."}
     answer: [D]
     explanation: "If free space drops below the threshold, files newer than the date policy can still be tiered."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-cloud-tiering-policy"]

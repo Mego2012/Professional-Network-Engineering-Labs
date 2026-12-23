@@ -1,0 +1,319 @@
+certification: az-802
+topic: "5.3.a"
+questions:
+  - id: az-802-5.3.a-q0001
+    difficulty: easy
+    type: single
+    question: "What is the maximum disk size you can fully use with the MBR partition style?"
+    choices:
+      - {id: A, text: "No practical limit", explanation: "Incorrect. GPT removes the practical limit, not MBR."}
+      - {id: B, text: "256 TiB", explanation: "Incorrect. This is not the MBR limit."}
+      - {id: C, text: "16 TiB", explanation: "Incorrect. This is not the MBR limit."}
+      - {id: D, text: "2 TiB", explanation: "Correct. MBR uses 32-bit sector addressing, limiting usable space to about 2 TiB with 512-byte sectors."}
+    answer: [D]
+    explanation: "Use GPT for disks larger than 2 TiB and for UEFI boot disks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0002
+    difficulty: easy
+    type: single
+    question: "How many primary partitions can a basic MBR disk hold?"
+    choices:
+      - {id: A, text: "Unlimited", explanation: "Incorrect. MBR is limited by its partition table."}
+      - {id: B, text: "Four", explanation: "Correct. MBR has four partition table entries."}
+      - {id: C, text: "128", explanation: "Incorrect. This is the Windows GPT limit."}
+      - {id: D, text: "Two", explanation: "Incorrect. MBR supports more than two."}
+    answer: [B]
+    explanation: "GPT disks in Windows support up to 128 partitions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which partition style is required to boot Windows Server on UEFI firmware?"
+    choices:
+      - {id: A, text: "GPT", explanation: "Correct. UEFI boot uses a GPT disk with an EFI system partition."}
+      - {id: B, text: "Hybrid MBR", explanation: "Incorrect. Windows does not use hybrid MBR."}
+      - {id: C, text: "MBR", explanation: "Incorrect. MBR is used with legacy BIOS boot."}
+      - {id: D, text: "Dynamic", explanation: "Incorrect. Dynamic is a disk type, not a partition style."}
+    answer: [A]
+    explanation: "MBR2GPT.exe can convert a system disk from MBR to GPT without data loss in supported cases."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0004
+    difficulty: easy
+    type: single
+    question: "Which PowerShell cmdlet prepares a new raw disk with a partition table?"
+    choices:
+      - {id: A, text: "New-Volume -Raw", explanation: "Incorrect. There is no -Raw parameter."}
+      - {id: B, text: "Clear-Disk -Initialize", explanation: "Incorrect. Clear-Disk removes data; it has no -Initialize parameter."}
+      - {id: C, text: "Initialize-Disk", explanation: "Correct. Initialize-Disk -Number 2 -PartitionStyle GPT."}
+      - {id: D, text: "Format-Volume", explanation: "Incorrect. Formatting needs a partition first."}
+    answer: [C]
+    explanation: "Sequence: Initialize-Disk, New-Partition, Format-Volume."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0005
+    difficulty: easy
+    type: single
+    question: "Which disk type is deprecated in Windows Server and replaced by Storage Spaces for software RAID?"
+    choices:
+      - {id: A, text: "GPT disks", explanation: "Incorrect. GPT is the current partition style."}
+      - {id: B, text: "Basic disks with GPT", explanation: "Incorrect. Basic disks are the standard type."}
+      - {id: C, text: "VHDX files", explanation: "Incorrect. VHDX is the current virtual disk format."}
+      - {id: D, text: "Dynamic disks", explanation: "Correct. Dynamic disks (spanned, striped, mirrored volumes) are deprecated."}
+    answer: [D]
+    explanation: "Use Storage Spaces for resiliency and pooling."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0006
+    difficulty: medium
+    type: single
+    question: "You try to extend volume E: but Extend Volume is greyed out. The disk has free space, but it is located before E: on the disk. What is the reason?"
+    choices:
+      - {id: A, text: "E: must be converted to MBR first", explanation: "Incorrect. Partition style is not the issue."}
+      - {id: B, text: "Only ReFS volumes can be extended", explanation: "Incorrect. NTFS volumes can be extended."}
+      - {id: C, text: "It can only use space directly after E:", explanation: "Correct. The unallocated space must be contiguous and to the right."}
+      - {id: D, text: "The volume must be offline", explanation: "Incorrect. Extension works online."}
+    answer: [C]
+    explanation: "Move data or recreate partitions; or use Storage Spaces for flexible growth."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume"]
+    source: original
+
+  - id: az-802-5.3.a-q0007
+    difficulty: medium
+    type: single
+    question: "Which file system supports shrinking a volume?"
+    choices:
+      - {id: A, text: "NTFS", explanation: "Correct. NTFS volumes can be shrunk online."}
+      - {id: B, text: "exFAT", explanation: "Incorrect. Windows cannot shrink exFAT volumes with Disk Management."}
+      - {id: C, text: "FAT32", explanation: "Incorrect. Windows cannot shrink FAT32 volumes with Disk Management."}
+      - {id: D, text: "ReFS", explanation: "Incorrect. ReFS does not support shrink."}
+    answer: [A]
+    explanation: "Get-PartitionSupportedSize shows the minimum and maximum sizes for Resize-Partition."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0008
+    difficulty: medium
+    type: config-task
+    question: "Disk 2 is a new 500 GB data disk. Bring it online, initialize it as GPT, create one partition using all space with drive letter E, and format it NTFS with 64 KB allocation units and the label Data. Write the PowerShell commands."
+    model_answer: |-
+      Set-Disk -Number 2 -IsOffline $false
+      Set-Disk -Number 2 -IsReadOnly $false
+      Initialize-Disk -Number 2 -PartitionStyle GPT
+      New-Partition -DiskNumber 2 -UseMaximumSize -DriveLetter E |
+          Format-Volume -FileSystem NTFS -AllocationUnitSize 65536 -NewFileSystemLabel "Data" -Confirm:$false
+    explanation: "New disks on servers may be offline and read-only because of the SAN policy."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. A virtual disk of FS01 was grown from 200 GB to 300 GB. What should you run to use the new space on E:?
+      ```
+      PS C:\> Get-PartitionSupportedSize -DriveLetter E
+      SizeMin       SizeMax
+      -------       -------
+      52398219264   322105786368
+      ```
+    choices:
+      - {id: A, text: "Initialize-Disk -Number 1 -PartitionStyle GPT -PassThru", explanation: "Incorrect. The disk is already initialized."}
+      - {id: B, text: "Resize-Partition -DriveLetter E -Size 322105786368", explanation: "Correct. Use SizeMax to grow the partition."}
+      - {id: C, text: "Format-Volume -DriveLetter E -Size 300GB", explanation: "Incorrect. Format-Volume erases data and has no -Size."}
+      - {id: D, text: "Optimize-Volume -DriveLetter E -Extend", explanation: "Incorrect. There is no -Extend switch."}
+    answer: [B]
+    explanation: "Run Update-HostStorageCache first if Windows has not detected the larger disk yet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0010
+    difficulty: medium
+    type: single
+    question: "Why are newly attached shared disks offline by default on Windows Server?"
+    choices:
+      - {id: A, text: "Disks over 2 TiB are always offline", explanation: "Incorrect. Size does not decide."}
+      - {id: B, text: "BitLocker locks new disks", explanation: "Incorrect. BitLocker is not involved."}
+      - {id: C, text: "The SAN policy is Offline Shared", explanation: "Correct. It prevents corruption from several hosts mounting the same LUN."}
+      - {id: D, text: "GPT disks need activation", explanation: "Incorrect. GPT does not require activation."}
+    answer: [C]
+    explanation: "diskpart 'san' shows the policy; Set-StorageSetting -NewDiskPolicy changes it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two actions mount volume F: as a folder D:\\Data\\Archive instead of a drive letter? (Choose two.)"
+    choices:
+      - {id: A, text: "Set-Volume -DriveLetter F -MountPoint D:\\Data\\Archive", explanation: "Incorrect. Set-Volume has no -MountPoint parameter."}
+      - {id: B, text: "subst D:\\Data\\Archive F:", explanation: "Incorrect. subst maps drive letters to paths, not folders to volumes."}
+      - {id: C, text: "Remove-PartitionAccessPath -DriveLetter F -AccessPath F:\\", explanation: "Correct. This removes the drive letter if no longer needed."}
+      - {id: D, text: "New-SmbShare -Path F:\\ -Name Archive", explanation: "Incorrect. Shares do not create mount points."}
+      - {id: E, text: "Add-PartitionAccessPath -DriveLetter F -AccessPath D:\\Data\\Archive", explanation: "Correct. This adds a mount point path."}
+    answer: [C, E]
+    explanation: "The mount folder must be empty and on an NTFS volume."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0012
+    difficulty: medium
+    type: single
+    question: "Which cmdlet converts an empty data disk from MBR to GPT?"
+    choices:
+      - {id: A, text: "MBR2GPT.exe /convert on any data disk", explanation: "Incorrect. MBR2GPT is for system disks."}
+      - {id: B, text: "Set-Disk -PartitionStyle GPT on a disk with data", explanation: "Incorrect. Set-Disk can change style only on empty disks."}
+      - {id: C, text: "Convert-VHD -VHDType GPT", explanation: "Incorrect. Convert-VHD changes VHD format or type."}
+      - {id: D, text: "Clear-Disk, then Initialize-Disk", explanation: "Correct. Data disks are converted by clearing and reinitializing."}
+    answer: [D]
+    explanation: "Back up data first; clearing a disk deletes all partitions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0013
+    difficulty: hard
+    type: single
+    question: "A volume needs very large files and a 64 KB cluster is recommended by the application vendor. When can you set the allocation unit size?"
+    choices:
+      - {id: A, text: "Anytime with Set-Volume", explanation: "Incorrect. Set-Volume cannot change cluster size."}
+      - {id: B, text: "Only when formatting the volume", explanation: "Correct. Cluster size is fixed at format time."}
+      - {id: C, text: "After converting to ReFS in place", explanation: "Incorrect. There is no in-place conversion."}
+      - {id: D, text: "Only on dynamic disks", explanation: "Incorrect. Cluster size applies to any volume."}
+    answer: [B]
+    explanation: "Format-Volume -AllocationUnitSize 65536 sets 64 KB clusters."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0014
+    difficulty: hard
+    type: single
+    question: "What is the maximum number of partitions Windows supports on a GPT disk?"
+    choices:
+      - {id: A, text: "128", explanation: "Correct. Windows creates GPT tables with 128 entries."}
+      - {id: B, text: "4", explanation: "Incorrect. This is the MBR primary limit."}
+      - {id: C, text: "64", explanation: "Incorrect. This is not the limit."}
+      - {id: D, text: "1,024", explanation: "Incorrect. This is not the limit."}
+    answer: [A]
+    explanation: "Partition size on GPT is effectively unlimited for current hardware."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0015
+    difficulty: easy
+    type: single
+    question: "Which tool opens the graphical Disk Management console?"
+    choices:
+      - {id: A, text: "diskmgmt.msc", explanation: "Correct. It manages disks, partitions and volumes."}
+      - {id: B, text: "storage.cpl", explanation: "Incorrect. This is not a valid console."}
+      - {id: C, text: "diskpart.msc", explanation: "Incorrect. diskpart is a command-line tool."}
+      - {id: D, text: "compmgmt.cpl", explanation: "Incorrect. Computer Management is compmgmt.msc."}
+    answer: [A]
+    explanation: "Windows Admin Center also offers a Storage tool."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0016
+    difficulty: medium
+    type: single
+    question: "Which cmdlet creates and mounts a new 100 GB dynamically expanding VHDX on a Hyper-V host for use as a data disk?"
+    choices:
+      - {id: A, text: "New-Partition -Vhdx D:\\VHD\\data.vhdx", explanation: "Incorrect. New-Partition works on disks."}
+      - {id: B, text: "Initialize-Disk -Path D:\\VHD\\data.vhdx -Size 100GB", explanation: "Incorrect. Initialize-Disk does not create files."}
+      - {id: C, text: "Format-Volume -Path D:\\VHD\\data.vhdx", explanation: "Incorrect. Format-Volume formats volumes."}
+      - {id: D, text: "New-VHD -Path D:\\VHD\\data.vhdx -SizeBytes 100GB -Dynamic | Mount-VHD", explanation: "Correct. New-VHD creates the file; Mount-VHD attaches it."}
+    answer: [D]
+    explanation: "Without Hyper-V, use Disk Management > Create VHD or diskpart 'create vdisk'."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0017
+    difficulty: hard
+    type: single
+    question: "A disk shows as Read-only after being presented from a SAN. Which command fixes it?"
+    choices:
+      - {id: A, text: "Repair-Volume -ReadOnly", explanation: "Incorrect. Repair-Volume checks file systems."}
+      - {id: B, text: "Set-Disk -Number 3 -IsReadOnly $false", explanation: "Correct. Clears the read-only attribute on the disk."}
+      - {id: C, text: "Set-Volume -DriveLetter D -ReadOnly $false", explanation: "Incorrect. There is no such parameter."}
+      - {id: D, text: "attrib -r D:\\*.* /s /d", explanation: "Incorrect. attrib changes file attributes."}
+    answer: [B]
+    explanation: "In diskpart: select disk 3, attributes disk clear readonly."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0018
+    difficulty: medium
+    type: single
+    question: "Which volume type is created when you use Storage Spaces instead of a dynamic disk for striping across two disks?"
+    choices:
+      - {id: A, text: "A spanned volume", explanation: "Incorrect. Spanned volumes are a dynamic disk feature."}
+      - {id: B, text: "A GPT extended partition", explanation: "Incorrect. GPT has no extended partitions."}
+      - {id: C, text: "A simple storage space", explanation: "Correct. Simple spaces stripe without resiliency."}
+      - {id: D, text: "A RAID-5 dynamic volume", explanation: "Incorrect. This is a dynamic disk feature."}
+    answer: [C]
+    explanation: "Simple spaces have no redundancy; use mirror or parity for resiliency."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview"]
+    source: original
+
+  - id: az-802-5.3.a-q0019
+    difficulty: hard
+    type: single
+    question: "Which value should you pass to Resize-Partition -Size to shrink E: to the smallest possible size?"
+    choices:
+      - {id: A, text: "SizeMax divided by two", explanation: "Incorrect. This is not the minimum."}
+      - {id: B, text: "The reported SizeMin value", explanation: "Correct. It reports the smallest supported size."}
+      - {id: C, text: "The used space shown in Explorer", explanation: "Incorrect. Unmovable files may prevent that size."}
+      - {id: D, text: "0", explanation: "Incorrect. A partition cannot be zero size."}
+    answer: [B]
+    explanation: "Unmovable files such as the page file or VSS data limit shrinking."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0020
+    difficulty: easy
+    type: single
+    question: "Which partition style should a new 8 TiB data disk use?"
+    choices:
+      - {id: A, text: "MBR", explanation: "Incorrect. Space above 2 TiB would be unusable."}
+      - {id: B, text: "Dynamic MBR", explanation: "Incorrect. Dynamic disks are deprecated and MBR limits apply."}
+      - {id: C, text: "FAT32", explanation: "Incorrect. FAT32 is a file system, not a partition style."}
+      - {id: D, text: "GPT", explanation: "Correct. MBR cannot use more than about 2 TiB."}
+    answer: [D]
+    explanation: "Use GPT for all modern data disks, and always for disks larger than 2 TiB."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/initialize-new-disks", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0021
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about dynamic disks are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "They are required for BitLocker", explanation: "Incorrect. BitLocker works on basic disks."}
+      - {id: B, text: "They are the default disk type", explanation: "Incorrect. Basic is the default."}
+      - {id: C, text: "They are required for GPT", explanation: "Incorrect. GPT works on basic disks."}
+      - {id: D, text: "They support spanned and striped volumes", explanation: "Correct. These are dynamic volume types."}
+      - {id: E, text: "They are deprecated for new deployments", explanation: "Correct. Use Storage Spaces instead."}
+    answer: [D, E]
+    explanation: "Converting dynamic disks back to basic requires deleting the volumes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original
+
+  - id: az-802-5.3.a-q0022
+    difficulty: medium
+    type: single
+    question: "Which cmdlet makes Windows rescan for disk size changes after a LUN or virtual disk was enlarged?"
+    choices:
+      - {id: A, text: "Update-HostStorageCache", explanation: "Correct. It refreshes the storage cache, like 'Rescan Disks'."}
+      - {id: B, text: "Repair-Volume -Scan", explanation: "Incorrect. This checks the file system."}
+      - {id: C, text: "Update-Disk -Number 3 -Rescan", explanation: "Incorrect. There is no -Rescan parameter."}
+      - {id: D, text: "Get-Disk -Number 3 -Refresh", explanation: "Incorrect. There is no -Refresh parameter."}
+    answer: [A]
+    explanation: "After the rescan, use Resize-Partition to grow the partition."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/overview-of-disk-management", "https://learn.microsoft.com/en-us/powershell/module/storage/"]
+    source: original

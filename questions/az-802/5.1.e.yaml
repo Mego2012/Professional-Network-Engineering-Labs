@@ -1,0 +1,315 @@
+certification: az-802
+topic: "5.1.e"
+questions:
+  - id: az-802-5.1.e-q0001
+    difficulty: easy
+    type: single
+    question: "When migrating from DFS to Azure File Sync, which DFS component is usually kept?"
+    choices:
+      - {id: A, text: "DFS Replication (DFS-R)", explanation: "Incorrect. Azure File Sync replaces DFS-R in most cases."}
+      - {id: B, text: "DFS Namespaces (DFS-N)", explanation: "Correct. Azure File Sync works fully with DFS-N, which keeps user paths stable."}
+      - {id: C, text: "Neither; both must be removed first", explanation: "Incorrect. DFS-N can stay and keeps paths unchanged."}
+      - {id: D, text: "Only the DFS-R staging folders", explanation: "Incorrect. Staging folders are a DFS-R internal."}
+    answer: [B]
+    explanation: "Users keep using \\\\corp.example.com\\Files while the folder targets sync through Azure File Sync."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0002
+    difficulty: easy
+    type: single
+    question: "Which statement describes the relationship between Azure File Sync and DFS-R?"
+    choices:
+      - {id: A, text: "AFS replaces DFS-R in most cases", explanation: "Correct. Microsoft recommends replacing DFS-R with Azure File Sync."}
+      - {id: B, text: "AFS requires DFS-R to replicate between servers", explanation: "Incorrect. AFS syncs servers through the cloud share."}
+      - {id: C, text: "DFS-R replicates to Azure, AFS replicates between servers", explanation: "Incorrect. DFS-R does not replicate to Azure Files."}
+      - {id: D, text: "They cannot be installed on the same server at all", explanation: "Incorrect. They can coexist during migration with restrictions."}
+    answer: [A]
+    explanation: "Coexistence is supported for migration and for servers without internet access."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0003
+    difficulty: easy
+    type: single
+    question: "Which DFS-R replicated folder must never be migrated to Azure File Sync?"
+    choices:
+      - {id: A, text: "A departmental share replicated between file servers", explanation: "Incorrect. This is a typical candidate."}
+      - {id: B, text: "A software distribution share", explanation: "Incorrect. This can be migrated."}
+      - {id: C, text: "SYSVOL", explanation: "Correct. SYSVOL replication belongs to domain controllers."}
+      - {id: D, text: "A branch office home-folder share", explanation: "Incorrect. This can be migrated."}
+    answer: [C]
+    explanation: "SYSVOL is replicated by DFS-R between DCs and is not a file-sharing workload."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0004
+    difficulty: easy
+    type: single
+    question: "In a DFS-R to Azure File Sync migration, where do you start?"
+    choices:
+      - {id: A, text: "On the server with the least data", explanation: "Incorrect. That server may be missing files."}
+      - {id: B, text: "On a domain controller", explanation: "Incorrect. DCs should not be file sync servers."}
+      - {id: C, text: "On every server at the same time", explanation: "Incorrect. Servers are added one by one after seeding."}
+      - {id: D, text: "On the server holding all the data", explanation: "Correct. That server seeds the Azure file share first."}
+    answer: [D]
+    explanation: "Create the sync group, register that server, add its server endpoint without tiering and let it upload everything."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0005
+    difficulty: medium
+    type: single
+    question: "What should the cloud tiering setting be on server endpoints while DFS-R is still active on the same volumes?"
+    choices:
+      - {id: A, text: "Enabled only on read-only members", explanation: "Incorrect. Endpoints should not be on DFS-R read-only folders."}
+      - {id: B, text: "Enabled with a 1-day date policy", explanation: "Incorrect. Tiering is not supported with DFS-R on the volume."}
+      - {id: C, text: "Disabled", explanation: "Correct. Cloud tiering must be disabled on volumes with DFS-R replicated folders."}
+      - {id: D, text: "Enabled with 20% free space", explanation: "Incorrect. Tiering is not supported with DFS-R on the volume."}
+    answer: [C]
+    explanation: "Enable tiering only after DFS-R has been retired."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0006
+    difficulty: medium
+    type: multiple
+    question: "Which two rules apply when Azure File Sync and DFS-R run side by side? (Choose two.)"
+    choices:
+      - {id: A, text: "DFS-N must be removed before syncing", explanation: "Incorrect. DFS-N works fully with Azure File Sync."}
+      - {id: B, text: "Cloud tiering must be enabled on DFS-R volumes", explanation: "Incorrect. Tiering must be disabled on DFS-R volumes."}
+      - {id: C, text: "Each DFS-R member needs its own Azure file share", explanation: "Incorrect. All members join the same sync group."}
+      - {id: D, text: "Do not create server endpoints on DFS-R read-only folders", explanation: "Correct. Read-only replicated folders are not supported as endpoints."}
+      - {id: E, text: "Only one server endpoint may overlap with a DFS-R location", explanation: "Correct. Multiple overlapping endpoints can cause conflicts."}
+    answer: [D, E]
+    explanation: "Coexistence scenarios: migration, servers without internet access, and hub-and-spoke consolidation."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0007
+    difficulty: medium
+    type: single
+    question: "In the documented migration sequence, what do you do right after installing and registering the agent on the remaining DFS-R servers?"
+    choices:
+      - {id: A, text: "Enable cloud tiering on all endpoints", explanation: "Incorrect. Tiering comes at the very end."}
+      - {id: B, text: "Delete the data on those servers", explanation: "Incorrect. Data stays; sync reconciles it."}
+      - {id: C, text: "Remove the DFS namespace", explanation: "Incorrect. The namespace stays."}
+      - {id: D, text: "Disable DFS-R", explanation: "Correct. DFS-R is disabled before their server endpoints are created."}
+    answer: [D]
+    explanation: "Then create server endpoints without tiering, let sync finish, test, retire DFS-R, and finally enable tiering."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. You check DFS-R before the migration. What does it show?
+      ```
+      PS C:\> Get-DfsrBacklog -GroupName "Files-RG" -FolderName "Projects" `
+                -SourceComputerName FS01 -DestinationComputerName FS02 -Verbose
+      VERBOSE: No backlog for the replicated folder named "Projects"
+      ```
+    choices:
+      - {id: A, text: "FS01 to FS02 is fully converged", explanation: "Correct. A zero backlog means the members are converged."}
+      - {id: B, text: "Projects is a read-only replicated folder", explanation: "Incorrect. The output does not show folder type."}
+      - {id: C, text: "Replication from FS01 to FS02 is disabled", explanation: "Incorrect. A disabled connection would not be reported as no backlog."}
+      - {id: D, text: "FS02 holds more files than FS01", explanation: "Incorrect. Backlog does not compare totals."}
+    answer: [A]
+    explanation: "Confirm zero backlog in both directions before starting the migration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dfsr/", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0009
+    difficulty: medium
+    type: single
+    question: "During the migration users must keep using \\\\corp.example.com\\Files\\Projects. What do you change in DFS-N?"
+    choices:
+      - {id: A, text: "Delete the namespace and map drives to Azure", explanation: "Incorrect. This changes user paths."}
+      - {id: B, text: "Nothing, or only the folder targets if servers change", explanation: "Correct. DFS-N keeps the same logical path."}
+      - {id: C, text: "Point the folder to the storage account public endpoint only", explanation: "Incorrect. This is not required for Azure File Sync."}
+      - {id: D, text: "Convert the namespace to stand-alone", explanation: "Incorrect. Namespace type is unrelated."}
+    answer: [B]
+    explanation: "If you consolidate servers, update or remove folder targets so referrals point to synced servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0010
+    difficulty: hard
+    type: single
+    question: "A branch server has no internet access but must keep a copy of the data. The hub server will use Azure File Sync. What design is supported?"
+    choices:
+      - {id: A, text: "Tiering on the hub's DFS-R volume to save space", explanation: "Incorrect. Tiering is not supported with DFS-R on the volume."}
+      - {id: B, text: "AFS on the branch through the hub's SMB share", explanation: "Incorrect. Server endpoints cannot be network paths."}
+      - {id: C, text: "DFS-R to the hub; AFS on the hub", explanation: "Correct. Coexistence is supported when not every server can reach the internet."}
+      - {id: D, text: "A second cloud endpoint for the branch", explanation: "Incorrect. A sync group has one cloud endpoint."}
+    answer: [C]
+    explanation: "Keep tiering disabled on the hub volume while DFS-R is active."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0011
+    difficulty: hard
+    type: single
+    question: "Why must you create the server endpoints of the remaining DFS-R servers only after disabling DFS-R?"
+    choices:
+      - {id: A, text: "To avoid two engines replicating one path", explanation: "Correct. Simultaneous replication can cause conflicts and loops."}
+      - {id: B, text: "Because DFS-N blocks endpoint creation", explanation: "Incorrect. DFS-N does not block endpoints."}
+      - {id: C, text: "Because cloud tiering is enabled by default", explanation: "Incorrect. Tiering should be off anyway at this stage."}
+      - {id: D, text: "Because the agent cannot be installed while DFS-R runs", explanation: "Incorrect. The agent can be installed before disabling DFS-R."}
+    answer: [A]
+    explanation: "Only one endpoint may overlap a DFS-R location while DFS-R is active."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0012
+    difficulty: medium
+    type: config-task
+    question: "On FS02, after confirming zero backlog, remove FS02 from the DFS-R replication group Files-RG so that Azure File Sync can take over (the data stays on disk). Write the PowerShell command and a check."
+    model_answer: |-
+      Remove-DfsrMember -GroupName "Files-RG" -ComputerName FS02 -Force
+      Get-DfsrMember -GroupName "Files-RG" | Format-Table ComputerName
+    explanation: "Removing the member stops DFS-R for that server without deleting the local files; then create the AFS server endpoint with tiering off."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dfsr/", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0013
+    difficulty: medium
+    type: single
+    question: "Which tool helps you confirm that the data on the remaining servers is in sync with the cloud after their endpoints were added?"
+    choices:
+      - {id: A, text: "repadmin /replsummary on a DC", explanation: "Incorrect. This reports AD replication."}
+      - {id: B, text: "Event 9102 and the sync health in the portal", explanation: "Correct. Successful sessions with no per-item errors show completion."}
+      - {id: C, text: "Get-DfsnFolderTarget -Path \\\\corp.example.com\\Files\\Projects", explanation: "Incorrect. This lists namespace targets."}
+      - {id: D, text: "dfsrdiag pollad /member:FS02", explanation: "Incorrect. This polls AD for DFS-R config."}
+    answer: [B]
+    explanation: "Test with users before retiring DFS-R completely."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.e-q0014
+    difficulty: hard
+    type: single
+    question: "After the migration, which step comes last in the documented sequence?"
+    choices:
+      - {id: A, text: "Disable DFS-R on the first server", explanation: "Incorrect. This happens earlier."}
+      - {id: B, text: "Create the sync group", explanation: "Incorrect. This is the first step."}
+      - {id: C, text: "Register the remaining servers", explanation: "Incorrect. This happens before DFS-R is disabled."}
+      - {id: D, text: "Enable cloud tiering where needed", explanation: "Correct. Tiering is enabled only after DFS-R has been retired."}
+    answer: [D]
+    explanation: "Order: sync group, first server endpoint, register others, disable DFS-R, add endpoints, verify, retire DFS-R, enable tiering."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0015
+    difficulty: medium
+    type: single
+    question: "What is the main benefit of replacing DFS-R between three branch servers with Azure File Sync?"
+    choices:
+      - {id: A, text: "No need for any internet connectivity", explanation: "Incorrect. AFS needs HTTPS to Azure."}
+      - {id: B, text: "Lower latency between branches over SMB", explanation: "Incorrect. Sync is not SMB between branches."}
+      - {id: C, text: "A central cloud copy with tiering", explanation: "Correct. Azure becomes the hub; servers become caches."}
+      - {id: D, text: "Automatic conversion of NTFS to ReFS", explanation: "Incorrect. No file system conversion occurs."}
+    answer: [C]
+    explanation: "Azure Backup can protect the Azure file share instead of each branch server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0016
+    difficulty: easy
+    type: single
+    question: "Which tool can you use to check DFS-R health before migration?"
+    choices:
+      - {id: A, text: "Get-SmbShare -Dfsr", explanation: "Incorrect. This parameter does not exist."}
+      - {id: B, text: "Get-StorageSyncServer", explanation: "Incorrect. This is an Azure File Sync cmdlet."}
+      - {id: C, text: "Test-AzStorageSyncNetworkConnectivity", explanation: "Incorrect. This tests AFS endpoints."}
+      - {id: D, text: "Get-DfsrBacklog", explanation: "Correct. It shows whether members are converged."}
+    answer: [D]
+    explanation: "dfsrdiag and the DFS Management console can also create diagnostic reports."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/dfsr/"]
+    source: original
+
+  - id: az-802-5.1.e-q0017
+    difficulty: hard
+    type: single
+    question: "One DFS-R member has a large conflict folder and pending files. What is the safest migration choice?"
+    choices:
+      - {id: A, text: "Fix conflicts and reach zero backlog", explanation: "Correct. Start from a converged, verified data set."}
+      - {id: B, text: "Delete the ConflictAndDeleted folder only", explanation: "Incorrect. This does not fix the backlog."}
+      - {id: C, text: "Enable tiering on that member to free space", explanation: "Incorrect. Tiering is not supported with DFS-R."}
+      - {id: D, text: "Start AFS on that member as the first server", explanation: "Incorrect. It may not hold the full, current data."}
+    answer: [A]
+    explanation: "The first server must hold the full set of data."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0018
+    difficulty: medium
+    type: single
+    question: "Which resource provides the namespace path \\\\corp.example.com\\Files after migration when users are spread across branch servers?"
+    choices:
+      - {id: A, text: "The storage account private endpoint", explanation: "Incorrect. This exposes the share, not a namespace."}
+      - {id: B, text: "A domain-based DFS namespace", explanation: "Correct. It hides which server serves the folder."}
+      - {id: C, text: "A GlobalNames zone", explanation: "Incorrect. This resolves single-label names."}
+      - {id: D, text: "The Storage Sync Service", explanation: "Incorrect. It manages sync, not namespaces."}
+    answer: [B]
+    explanation: "Folder targets can point at all synced servers; clients use the nearest by site."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces/dfs-overview"]
+    source: original
+
+  - id: az-802-5.1.e-q0019
+    difficulty: hard
+    type: multiple
+    question: "Which two items are NOT synced by Azure File Sync and must be planned separately when replacing DFS-R? (Choose two.)"
+    choices:
+      - {id: A, text: "Share definitions and share permissions", explanation: "Correct. Recreate shares and share permissions on each server."}
+      - {id: B, text: "Folder structure", explanation: "Incorrect. The namespace is synced."}
+      - {id: C, text: "FSRM classification tags stored in alternate data streams", explanation: "Correct. ADS content is preserved but not synced."}
+      - {id: D, text: "File timestamps", explanation: "Incorrect. Timestamps are synced."}
+      - {id: E, text: "NTFS ACLs on files and folders", explanation: "Incorrect. ACLs are synced."}
+    answer: [A, C]
+    explanation: "Sync covers files, folders, ACLs and timestamps inside the server endpoint path."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0020
+    difficulty: easy
+    type: single
+    question: "Where is the authoritative copy of data after a DFS-R to Azure File Sync migration?"
+    choices:
+      - {id: A, text: "In the Azure file share", explanation: "Correct. Servers sync with the cloud, which is the hub."}
+      - {id: B, text: "On the domain controller holding PDC", explanation: "Incorrect. DCs do not hold file data."}
+      - {id: C, text: "In the DFS-R staging folder", explanation: "Incorrect. DFS-R is retired."}
+      - {id: D, text: "On the first DFS-R primary member", explanation: "Incorrect. There is no primary member after migration."}
+    answer: [A]
+    explanation: "With tiering, servers may hold only part of the data locally."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0021
+    difficulty: medium
+    type: single
+    question: "Why should cloud tiering stay disabled on the first server until all data has uploaded?"
+    choices:
+      - {id: A, text: "Tiering is incompatible with DFS-N", explanation: "Incorrect. DFS-N works with AFS."}
+      - {id: B, text: "Tiering requires Windows Server 2025", explanation: "Incorrect. Tiering works on supported versions."}
+      - {id: C, text: "Tiering deletes local data permanently", explanation: "Incorrect. Tiered files remain accessible."}
+      - {id: D, text: "To keep a full local copy until sync is verified", explanation: "Correct. The guide enables tiering only after the migration is complete."}
+    answer: [D]
+    explanation: "The migration guide explicitly says not to enable tiering on the first endpoint."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original
+
+  - id: az-802-5.1.e-q0022
+    difficulty: hard
+    type: single
+    question: "Users in a branch see files missing after the branch server's endpoint was created while DFS-R was still enabled on two servers that overlap the same location. What went wrong?"
+    choices:
+      - {id: A, text: "The agent version was too new", explanation: "Incorrect. Newer agents are recommended."}
+      - {id: B, text: "Two endpoints overlapped active DFS-R paths", explanation: "Correct. Only one server endpoint may overlap a DFS-R location."}
+      - {id: C, text: "DFS-N referrals were cached", explanation: "Incorrect. Cache problems do not delete files."}
+      - {id: D, text: "The storage account tier was cool", explanation: "Incorrect. Tiers do not delete files."}
+    answer: [B]
+    explanation: "Follow the sequence: disable DFS-R before creating the other servers' endpoints."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-deployment-guide", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-planning"]
+    source: original

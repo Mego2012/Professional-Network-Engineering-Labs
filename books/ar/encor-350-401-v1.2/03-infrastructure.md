@@ -170,7 +170,7 @@ Trunking VLANs Enabled: ALL
 - [Lab ENCOR 07-01: HSRPv2 مع تتبع الكائنات ومقارنة VRRP وGLBP](../../../ccnp-enterprise/encor/07-first-hop-redundancy/labs/encor-lab-07-01-hsrp-vrrp-glbp/README.md) — المستوى المتوسط (Trunks نحو Gateways التوزيع).
 - [Lab ENCOR 13-01: شبكات WPA3-Enterprise والضيوف على Catalyst 9800 مع ربط الـ Switch](../../../ccnp-enterprise/encor/13-enterprise-wireless/labs/encor-lab-13-01-c9800-wpa3-enterprise/README.md) — المستوى المتقدم (Trunk نحو الـ Controller اللاسلكي).
 - [Lab CCNA 06-03: البحث عن أعطال VLAN في عدة Switches](../../../ccna/06-vlans-and-trunking/labs/ccna-lab-06-03-multi-switch-vlan-fault-hunt/README.md) — للمراجعة التأسيسية.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 01: التحويل المتقدم في الطبقة الثانية](../../../ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة CCNA: [Ports الـ Trunk](../ccna-200-301-v1.1/02-network-access.md#topic-2.2.a) و[الشبكة الأصلية](../ccna-200-301-v1.1/02-network-access.md#topic-2.2.c).
 
@@ -331,7 +331,7 @@ flowchart TD
 - [Lab ENCOR 01-01: MST وLACP EtherChannel وتصميم حماية STP](../../../ccnp-enterprise/encor/01-advanced-layer2-switching/labs/encor-lab-01-01-mst-etherchannel-stp-guards/README.md) — المستوى المتوسط.
 - [Lab CCNA 08-02: قناة LACP EtherChannel](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-02-lacp-etherchannel/README.md) — للمراجعة التأسيسية.
 - [Lab CCNA 08-03: تحليل أعطال الطبقة الثانية](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-03-l2-failure-analysis/README.md) — للتدرب على المنهجية.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 01: التحويل المتقدم في الطبقة الثانية](../../../ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة CCNA: [EtherChannel في الطبقتين الثانية والثالثة](../ccna-200-301-v1.1/02-network-access.md#topic-2.4).
 
@@ -517,7 +517,7 @@ MST0                 GigabitEthernet1/0/3     Root Inconsistent
 - [Lab ENCOR 01-01: MST وLACP EtherChannel وتصميم حماية STP](../../../ccnp-enterprise/encor/01-advanced-layer2-switching/labs/encor-lab-01-01-mst-etherchannel-stp-guards/README.md) — المستوى المتوسط.
 - [Lab CCNA 08-01: ضبط Rapid PVST+](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-01-rapid-pvst-tuning/README.md) — للمراجعة التأسيسية.
 - [Lab CCNA 08-03: تحليل أعطال الطبقة الثانية](../../../ccna/08-stp-and-etherchannel/labs/ccna-lab-08-03-l2-failure-analysis/README.md).
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 01: التحويل المتقدم في الطبقة الثانية](../../../ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة CCNA: [أدوار الـ Ports وحالاتها](../ccna-200-301-v1.1/02-network-access.md#topic-2.5.b) و[ميزات حماية STP](../ccna-200-301-v1.1/02-network-access.md#topic-2.5.d)، ومواءمة الـ Root مع [بروتوكولات FHRP](#topic-3.3.c).
 
@@ -680,7 +680,7 @@ flowchart LR
 
 - [Lab ENCOR 04-01: EIGRP بالوضع المسمى والخلفاء الممكنون وvariance وStub والـ Summarization](../../../ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) — المستوى المتوسط.
 - [Lab ENCOR 03-01: OSPF متعدد الـ Areas مع Totally Stubby وNSSA](../../../ccnp-enterprise/encor/03-ospf-advanced/labs/encor-lab-03-01-multi-area-ospf-stub-nssa/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 03: OSPF المتقدم](../../../ccnp-enterprise/encor/03-ospf-advanced/README.md) و[وحدة ENCOR 04: EIGRP](../../../ccnp-enterprise/encor/04-eigrp/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة CCNA: [الـ Administrative Distance](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.2.b) و[Metric الـ Routing Protocol](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.2.c)، والقسم التالي [3.2.b](#topic-3.2.b) لإعداد OSPF.
 
@@ -854,7 +854,7 @@ R0# show ospfv3 route | include 2001:DB8:1
 
 - [Lab ENCOR 03-01: OSPF متعدد الـ Areas مع Totally Stubby وNSSA](../../../ccnp-enterprise/encor/03-ospf-advanced/labs/encor-lab-03-01-multi-area-ospf-stub-nssa/README.md) — المستوى المتقدم.
 - [Lab CCNA 10-02: نوع الشبكة نقطة إلى نقطة وOSPFv3](../../../ccna/10-ospf/labs/ccna-lab-10-02-ospf-p2p-and-ospfv3/README.md) — للمراجعة التأسيسية.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 03: OSPF المتقدم](../../../ccnp-enterprise/encor/03-ospf-advanced/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة CCNA: [الـ Adjacency](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.4.a) و[نقطة إلى نقطة](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.4.b) و[انتخاب DR/BDR](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.4.c)، والمقارنة في [3.2.a](#topic-3.2.a).
 
@@ -1024,7 +1024,7 @@ Paths: (2 available, best #1, table default)
 
 - [Lab ENCOR 05-01: تعدد اتصال eBGP وجيرة iBGP عبر Loopback واختيار المسار](../../../ccnp-enterprise/encor/05-bgp/labs/encor-lab-05-01-ebgp-ibgp-path-selection/README.md) — المستوى المتقدم.
 - [Lab ENARSI 03-01: اختيار المسار في BGP لمؤسسة ثنائية الاتصال](../../../ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/labs/enarsi-lab-03-01-bgp-path-selection/README.md) — المستوى المتقدم (توسع في Weight وLOCAL_PREF وMED والمجتمعات).
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.2.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 05: BGP](../../../ccnp-enterprise/encor/05-bgp/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة: [مقارنة EIGRP وOSPF](#topic-3.2.a) و[التوجيه المبني على الـ Policies](#topic-3.2.d).
 
@@ -1162,7 +1162,7 @@ Track 1
 #### اللابات وبنك الأسئلة
 
 - [Lab ENCOR 02-01: CEF والـ Administrative Distance والتوجيه المبني على الـ Policies](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.2.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 02: التوجيه المتقدم في الطبقة الثالثة](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة: [IP SLA](04-network-assurance.md#topic-4.4) وتتبع الكائنات في [3.3.c](#topic-3.3.c).
 
@@ -1333,7 +1333,7 @@ sequenceDiagram
 
 - [Lab ENCOR 20-01: ضمان الشبكة — IP SLA وFlexible NetFlow وSPAN/ERSPAN وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم (يتضمن NTP لطوابع السجلات).
 - [Lab CCNA 12-02: NAT وNTP وSyslog في شبكات متعددة](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-02-multi-subnet-nat-ntp-syslog/README.md) — للمراجعة التأسيسية.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`، ولا PTP Lab في المستودع؛ أقرب شرح هو [وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.3.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). أقرب شرح هو [وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md).
 - مراجعة CCNA: [NTP بوضعي الـ Client والـ Server](../ccna-200-301-v1.1/04-ip-services.md#topic-4.2).
 
 <a id="topic-3.3.b"></a>
@@ -1487,7 +1487,7 @@ sequenceDiagram
 
 - [Lab ENCOR 11-01: البنية التحتية لـ SD-WAN والـ Tunnels لكل ناقل وتصميم الـ Policies](../../../ccnp-enterprise/encor/11-sd-wan-architecture/labs/encor-lab-11-01-sdwan-underlay-and-policy-design/README.md) — المستوى المتقدم (NAT على ناقل الإنترنت).
 - [Lab CCNA 12-01: DHCP وDNS وNAT وNTP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-01-dhcp-dns-nat-ntp/README.md) و[Lab CCNA 12-03: استكشاف أعطال خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/labs/ccna-lab-12-03-ip-services-troubleshooting/README.md) — للتدرب العملي على NAT/PAT.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.3.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة CCNA 12: خدمات IP](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة CCNA: [NAT الثابت والمجمّعات](../ccna-200-301-v1.1/04-ip-services.md#topic-4.1).
 
@@ -1658,7 +1658,7 @@ sequenceDiagram
 
 - [Lab ENCOR 07-01: HSRPv2 مع تتبع الكائنات ومقارنة VRRP وGLBP](../../../ccnp-enterprise/encor/07-first-hop-redundancy/labs/encor-lab-07-01-hsrp-vrrp-glbp/README.md) — المستوى المتوسط.
 - [Lab CCNA 18-02: الـ Load Balancing والتتبع في HSRP](../../../ccna/18-first-hop-redundancy/labs/ccna-lab-18-02-hsrp-load-sharing-tracking/README.md) و[Lab CCNA 18-03: VRRPv3 واستكشاف أعطال FHRP](../../../ccna/18-first-hop-redundancy/labs/ccna-lab-18-03-vrrpv3-fhrp-troubleshooting/README.md) — تدريب إضافي.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.3.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 07: التكرار في الـ Gateway الأولى](../../../ccnp-enterprise/encor/07-first-hop-redundancy/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة: [غرض FHRP في CCNA](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.5)، ومواءمة الـ Root في [3.1.c](#topic-3.1.c).
 
@@ -1816,6 +1816,6 @@ RPF information for ? (10.1.1.10)
 #### اللابات وبنك الأسئلة
 
 - [Lab ENCOR 09-01: PIM Sparse Mode مع RP ثابت وIGMP وRPF وSSM](../../../ccnp-enterprise/encor/09-multicast/labs/encor-lab-09-01-pim-sm-static-rp-igmp/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`، ولا Lab خاص بـ Bidir أو MSDP؛ الشرح في الوحدة أدناه.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/3.3.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح في الوحدة أدناه.
 - [وحدة ENCOR 09: الـ Multicast](../../../ccnp-enterprise/encor/09-multicast/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة CCNA: [عناوين الـ Multicast في IPv6](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.9.c).

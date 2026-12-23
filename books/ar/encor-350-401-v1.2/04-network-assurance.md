@@ -185,7 +185,7 @@ Dec 16 10:22:42.120 AST: %LINEPROTO-5-UPDOWN: Line protocol on Interface Gigabit
 
 - [Lab ENCOR 20-01: ضمان الشبكة — IP SLA وFlexible NetFlow وSPAN/ERSPAN وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم.
 - [Lab CCNA 15-04: استطلاع SNMP والإشعارات](../../../ccna/15-device-management/labs/ccna-lab-15-04-snmp-polling-traps-informs/README.md) و[Lab CCNA 16-02: عزل الأعطال طبقة بطبقة](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-02-layered-fault-isolation/README.md) — تدريب تأسيسي.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/4.1.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md) للشرح الكامل بالإنجليزية.
 - مراجعة CCNA: [وظيفة SNMP](../ccna-200-301-v1.1/04-ip-services.md#topic-4.4) و[مستويات Syslog](../ccna-200-301-v1.1/04-ip-services.md#topic-4.5).
 
@@ -333,7 +333,7 @@ Flow Exporter FE-COL:
 #### اللابات وبنك الأسئلة
 
 - [Lab ENCOR 20-01: ضمان الشبكة — IP SLA وFlexible NetFlow وSPAN/ERSPAN وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم (المهمة 5).
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/4.2.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md) للشرح الكامل بالإنجليزية.
 - مكمّل: [SPAN/RSPAN/ERSPAN](#topic-4.3) لالتقاط الـ Payload نفسها.
 
@@ -492,7 +492,7 @@ ERSPAN ID              : 10
 #### اللابات وبنك الأسئلة
 
 - [Lab ENCOR 20-01: ضمان الشبكة — IP SLA وFlexible NetFlow وSPAN/ERSPAN وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم (المهمة 6).
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`، ولا RSPAN Lab مستقل؛ راجع إعداده هنا وفي الوحدة.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/4.3.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). راجع إعداده هنا وفي الوحدة.
 - [وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md) للشرح الكامل بالإنجليزية.
 - ذو صلة: [الـ Trunk والقائمة المسموح بها](03-infrastructure.md#topic-3.1.a) لنقل RSPAN VLAN، و[Flexible NetFlow](#topic-4.2).
 
@@ -654,7 +654,7 @@ S*    0.0.0.0/0 [250/0] via 198.51.100.2
 - [Lab ENCOR 20-01: ضمان الشبكة — IP SLA وFlexible NetFlow وSPAN/ERSPAN وSNMPv3 والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم.
 - [Lab ENCOR 02-01: CEF والـ Administrative Distance والتوجيه المبني على الـ Policies](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md) — المستوى المتوسط (IP SLA مع PBR).
 - [Lab CCNA 16-03: أدوات الاستكشاف وIP SLA وتوثيق التذاكر](../../../ccna/16-network-troubleshooting/labs/ccna-lab-16-03-tools-sla-ticketing/README.md) — تدريب تأسيسي.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/4.4.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md) للشرح الكامل بالإنجليزية.
 - ذو صلة: [PBR مع التتبع](03-infrastructure.md#topic-3.2.d) و[تتبع الكائنات في FHRP](03-infrastructure.md#topic-3.3.c).
 
@@ -787,7 +787,7 @@ $ curl -s -H "X-Auth-Token: $TOKEN" \
 - لا يوجد في المستودع Lab مخصص لـ Catalyst Center لأنه يحتاج إلى المنصة نفسها؛ أقرب الوحدات: [وحدة ENCOR 20: ضمان الشبكة](../../../ccnp-enterprise/encor/20-network-assurance/README.md) (قسم Catalyst Center assurance) و[وحدة ENCOR 12: SD-Access](../../../ccnp-enterprise/encor/12-sd-access/README.md) (مراحل Design وPolicy وProvision وAssurance).
 - [Lab ENCOR 12-01: LISP Fabric بطبقة IS-IS السفلية](../../../ccnp-enterprise/encor/12-sd-access/labs/encor-lab-12-01-lisp-fabric-isis-underlay/README.md) — المستوى المتقدم، لفهم ما يبنيه الـ Controller تحت الـ Interface.
 - [Lab ENCOR 17-01: REST Interfaces بـ Python requests](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط، لأنماط الاستدعاء نفسها المستخدمة مع Intent API.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/4.5.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 17: REST Interfaces](../../../ccnp-enterprise/encor/17-rest-apis/README.md) لـ Interfaces Catalyst Center البرمجية.
 
 <a id="topic-4.6"></a>
@@ -991,5 +991,5 @@ R1# show running-config interface Loopback0 | include description
 - [Lab ENCOR 18-01: NETCONF بـ ncclient وRESTCONF على IOS-XE](../../../ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) — المستوى المتقدم.
 - [Lab ENCOR 17-01: REST Interfaces بـ Python requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
 - [Lab ENCOR 19-01: نماذج YANG — أشجار pyang والنماذج الأصلية وIETF وOpenConfig ومرشحات XPath](../../../ccnp-enterprise/encor/19-yang-models/labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة مخصص لهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/4.6.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENCOR 18: NETCONF وRESTCONF](../../../ccnp-enterprise/encor/18-netconf-and-restconf/README.md) للشرح الكامل بالإنجليزية، و[وحدة ENCOR 19: نماذج YANG](../../../ccnp-enterprise/encor/19-yang-models/README.md).

@@ -140,7 +140,7 @@ flowchart LR
 
 - [Lab 01-01: نشر Server Core وخط الأساس والإدارة عن بعد](../../../windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-server-core-deployment/README.md) — المستوى الأساسي.
 - [Lab 01-01-02: الصورة الذهبية والنشر غير المراقب وإدارة الـ Servers في WAC](../../../windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-02-golden-image-unattend/README.md) — المستوى المتوسط.
-- لا يوجد في المستودع حالياً Lab لـ WAC في بوابة Azure، ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-01: التثبيت والنشر](../../../windows-server/01-fundamentals/01-installation-and-deployment/README.md) للشرح بالإنجليزية.
 - القسم [2.1.b](#topic-2.1.b) يشرح الـ Hop الثانية وJEA بالتفصيل.
 
@@ -298,7 +298,7 @@ sequenceDiagram
 - [Lab 01-01-02: الصورة الذهبية والنشر غير المراقب](../../../windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-02-golden-image-unattend/README.md) — المستوى المتوسط.
 - [Lab 01-02-03: استكشاف أعطال أمان Remoting — الـ Hop الثانية وSPN والرجوع إلى NTLM وهوية JEA الشبكية](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-03-remoting-security-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab 01-01-03: التعافي من أعطال النشر وثقة WinRM HTTPS](../../../windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-03-deployment-fault-recovery/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة لهذا الموضوع بعد.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-02: إدارة PowerShell](../../../windows-server/01-fundamentals/02-powershell-administration/README.md) للشرح بالإنجليزية.
 
 <a id="topic-2.1.c"></a>
@@ -438,7 +438,7 @@ flowchart TD
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد في المستودع حالياً Lab مخصص لـ SSH على Windows Server، ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-02: إدارة PowerShell](../../../windows-server/01-fundamentals/02-powershell-administration/README.md) — أقرب وحدة، وفيها remoting فوق SSH.
 - [Lab 01-02: PowerShell Remoting ونقطة JEA](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-powershell-remoting-jea/README.md) — المستوى الأساسي، للمقارنة مع ناقل WinRM.
 - مفهوم SSH نفسه على أجهزة الشبكة: [كتاب CCNA — القسم 4.8](../ccna-200-301-v1.1/04-ip-services.md#topic-4.8).
@@ -567,7 +567,7 @@ flowchart LR
 #### اللابات وبنك الأسئلة
 
 - [Lab 01-01: نشر Server Core وخط الأساس والإدارة عن بعد](../../../windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-server-core-deployment/README.md) — المستوى الأساسي، وفيه تفعيل Remote Desktop على Server Core.
-- لا يوجد Lab متوسط أو متقدم مخصص لـ RDP حالياً، ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.1.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-01: التثبيت والنشر](../../../windows-server/01-fundamentals/01-installation-and-deployment/README.md) للشرح بالإنجليزية.
 - [وحدة 05-01: التقوية وPolicies الأمان](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) لحقوق المستخدمين وCredential Guard.
 
@@ -708,7 +708,7 @@ flowchart LR
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد في المستودع حالياً Lab لـ Azure Arc ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-01: التثبيت والنشر](../../../windows-server/01-fundamentals/01-installation-and-deployment/README.md) — أقرب وحدة، وفيها ملاحظة عن License Windows Server 2025 بالدفع حسب الاستخدام عبر Arc.
 - القسم [2.2.b](#topic-2.2.b) و[2.2.c](#topic-2.2.c) و[2.2.d](#topic-2.2.d) تبني على هذا القسم.
 
@@ -848,7 +848,7 @@ sequenceDiagram
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد في المستودع حالياً Lab لـ Azure Machine Configuration ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-02: إدارة PowerShell](../../../windows-server/01-fundamentals/02-powershell-administration/README.md) — أقرب وحدة، وفيها أجيال DSC وموقع Azure Machine Configuration منها.
 - [وحدة 02-03: Group Policy](../../../windows-server/02-active-directory/03-group-policy/README.md) للمقارنة مع أداة الإعداد المحلية.
 
@@ -978,7 +978,7 @@ flowchart TD
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد في المستودع حالياً Lab لامتدادات Azure Arc ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.2.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) — أقرب وحدة لما يجمعه Agent المراقبة من سجلات.
 - القسم [2.2.a](#topic-2.2.a) لـ Agent Connected Machine، والقسم [2.2.e](#topic-2.2.e) للعامل الهجين.
 
@@ -1108,7 +1108,7 @@ flowchart LR
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد في المستودع حالياً Lab لـ Azure Update Manager ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.2.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 04-06: الـ Backup وWSUS](../../../windows-server/04-infrastructure-services/06-backup-and-wsus/README.md) — أقرب وحدة، وتشرح WSUS الذي يحترمه Update Manager كمصدر للتحديثات.
 - القسم [2.2.a](#topic-2.2.a) لربط الـ Servers بـ Arc، والقسم [2.2.e](#topic-2.2.e) للكتيبات المستخدمة في الأحداث القبلية والبعدية.
 
@@ -1251,7 +1251,7 @@ flowchart LR
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد في المستودع حالياً Lab لـ Azure Automation ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.2.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-02: إدارة PowerShell](../../../windows-server/01-fundamentals/02-powershell-administration/README.md) — أقرب وحدة، وفيها كتابة الـ Scripts الآمنة التي تُبنى عليها الكتيبات.
 - [Lab 01-02-02: وحدة جرد CIM والتقارير ومهمة مجدولة بـ gMSA](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-02-cim-inventory-reporting/README.md) — المستوى المتوسط، وهو المكافئ المحلي للأتمتة المجدولة.
 - القسم [2.2.c](#topic-2.2.c) لامتداد العامل الهجين، والقسم [2.2.d](#topic-2.2.d) للأحداث القبلية والبعدية.

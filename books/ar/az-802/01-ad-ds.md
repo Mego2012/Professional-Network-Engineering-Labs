@@ -141,7 +141,7 @@ NETLOGON C:\Windows\SYSVOL\sysvol\corp.example.com\SCRIPTS
 - [Lab 02-01-02: موقع فرع مع RODC مرحلي وPolicy نسخ كلمات المرور](../../../windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-02-branch-rodc-prp/README.md) — المستوى المتوسط.
 - [Lab 02-04-02: تصميم Topology المواقع](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-02-site-topology-design/README.md) — المستوى المتوسط.
 - [Lab 02-01-03: فشل دائم لـ Domain Controller، والاستيلاء على الأدوار، وتنظيف البيانات الوصفية، وإعادة البناء من IFM](../../../windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-03-dc-failure-metadata-cleanup/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في المستودع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-01: نشر خدمات Domain Active Directory](../../../windows-server/02-active-directory/01-adds-deployment/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.b الـ Domain Controllers في Azure](#topic-1.1.b)، و[1.1.e أدوار FSMO](#topic-1.1.e)، و[1.2.c الـ Replication](#topic-1.2.c).
 
@@ -294,7 +294,7 @@ IPv4Address     : 10.50.1.4
 
 - لا يوجد بعد في المستودع Lab مخصص للـ Domain Controllers في Azure؛ أقرب مادة هي [الوحدة 02-01: نشر AD DS](../../../windows-server/02-active-directory/01-adds-deployment/README.md) (جدول الهوية الهجينة) و[الوحدة 02-04: FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md).
 - [Lab 02-04-02: تصميم Topology المواقع](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-02-site-topology-design/README.md) — المستوى المتوسط، ويطبق فكرة الموقع البعيد ورابطه.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقسام مرتبطة: [1.1.a النشر المحلي](#topic-1.1.a)، و[1.2.b المواقع](#topic-1.2.b).
 
 <a id="topic-1.1.c"></a>
@@ -428,7 +428,7 @@ DC=corp,DC=example,DC=com
 #### اللابات وبنك الأسئلة
 
 - [Lab 02-01-02: موقع فرع مع RODC مرحلي وPolicy نسخ كلمات المرور وتفويض إدارة RODC](../../../windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-02-branch-rodc-prp/README.md) — المستوى المتوسط.
-- لا يوجد بعد في المستودع Lab أساسي أو متقدم آخر خاص بـ RODC، ولا بنك أسئلة خاص بالموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-01: نشر خدمات Domain Active Directory](../../../windows-server/02-active-directory/01-adds-deployment/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.d أمان الحسابات على RODC](#topic-1.1.d)، و[1.2.b المواقع](#topic-1.2.b).
 
@@ -549,7 +549,7 @@ BR1-PC07$
 #### اللابات وبنك الأسئلة
 
 - [Lab 02-01-02: موقع فرع مع RODC مرحلي وPolicy نسخ كلمات المرور وتفويض إدارة RODC](../../../windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-02-branch-rodc-prp/README.md) — المستوى المتوسط.
-- لا يوجد بعد في المستودع Lab أساسي أو متقدم آخر لهذا الموضوع، ولا بنك أسئلة خاص به.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.1.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-01: نشر خدمات Domain Active Directory](../../../windows-server/02-active-directory/01-adds-deployment/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.c نشر RODC](#topic-1.1.c)، و[الفصل 6: تأمين البنية](06-security.md) لحماية الحسابات المميزة.
 
@@ -693,7 +693,7 @@ ntdsutil: quit
 - [Lab 02-04: المواقع والـ Subnets ووحدة الفرع ونقل FSMO والاستيلاء عليها وصحة النسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-sites-fsmo-replication/README.md) — المستوى الأساسي.
 - [Lab 02-01-03: فشل دائم لـ Domain Controller والاستيلاء على الأدوار وتنظيف البيانات الوصفية](../../../windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-03-dc-failure-metadata-cleanup/README.md) — المستوى المتقدم.
 - [Lab 05-05-03: تمرين فقد Domain Controller: الاستيلاء على FSMO واستعادة SYSVOL وإصلاح القناة الآمنة](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.1.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-04: أدوار FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.a النشر المحلي](#topic-1.1.a)، و[1.2.c النسخ](#topic-1.2.c)، و[الفصل 7: استكشاف أعطال التوقيت والاستعادة](07-monitoring-troubleshooting.md).
 
@@ -828,7 +828,7 @@ The command completed successfully.
 
 - [Lab 02-05: DNS بين الـ Forests وثقة Forest بمصادقة انتقائية وتنظيف DNS](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-forest-trust-dns/README.md) — المستوى المتوسط.
 - [Lab 02-05-03: استكشاف أعطال ثقة الـ Forest: توجيه اللاحقات وفرق التوقيت وكلمة مرور الثقة والقناة الآمنة](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-03-trust-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد Lab أساسي خاص بالثقة ولا بنك أسئلة خاص بالموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-05: الثقات ودمج DNS](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.b إدارة المستخدمين والمجموعات عبر الـ Domains والـ Forests](#topic-1.3.b).
 
@@ -944,7 +944,7 @@ The command completed successfully.
 - [Lab 02-04: المواقع والـ Subnets ووحدة الفرع ونقل FSMO وصحة النسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-sites-fsmo-replication/README.md) — المستوى الأساسي.
 - [Lab 02-04-02: Topology محورية: تكاليف الـ Links والجداول وإشعار التغيير والـ Bridgehead Servers وKCC](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-02-site-topology-design/README.md) — المستوى المتوسط.
 - [Lab 02-01-02: موقع فرع مع RODC مرحلي](../../../windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-02-branch-rodc-prp/README.md) — المستوى المتوسط.
-- لا يوجد بعد Lab متقدم خاص بالمواقع ولا بنك أسئلة خاص بالموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-04: أدوار FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.2.c الـ Replication](#topic-1.2.c)، و[1.1.b الـ Domain Controllers في Azure](#topic-1.1.b).
 
@@ -1078,7 +1078,7 @@ repadmin /removelingeringobjects DC03.corp.example.com $src "DC=corp,DC=example,
 - [Lab 02-04: المواقع والـ Subnets ونقل FSMO وصحة النسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-sites-fsmo-replication/README.md) — المستوى الأساسي.
 - [Lab 02-04-02: Topology محورية وإشعار التغيير والـ Bridgehead Servers وKCC](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-02-site-topology-design/README.md) — المستوى المتوسط.
 - [Lab 02-04-03: التعافي من فشل النسخ: فقد CNAME، والنسخ الوارد المعطل، والكائنات المتبقية، وتراجع USN](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-03-replication-failure-recovery/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.2.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-04: أدوار FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.2.b المواقع](#topic-1.2.b)، و[الفصل 7: استكشاف أعطال AD والنسخ](07-monitoring-troubleshooting.md).
 
@@ -1212,7 +1212,7 @@ GG-Finance-Analysts
 
 - [Lab 02-02: تصميم OUs، والمستخدمون بالجملة، ومجموعات AGDLP، والتفويض، وgMSA، وسلة المحذوفات](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-ou-delegation-gmsa/README.md) — المستوى الأساسي.
 - [Lab 02-02-02: أتمتة الانضمام والانتقال والمغادرة من ملف الموارد البشرية ونظافة الحسابات الخاملة](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-02-identity-lifecycle-automation/README.md) — المستوى المتوسط.
-- لا يوجد بعد Lab متقدم خاص بهذا الموضوع ولا بنك أسئلة خاص به.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.3.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: OUs والمستخدمون والمجموعات وحسابات الخدمات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.b البيئات متعددة الـ Domains والـ Forests](#topic-1.3.b)، و[الفصل 6: تفويض AD وأمان الحسابات](06-security.md).
 
@@ -1353,7 +1353,7 @@ S-1-5-21-1111111111-2222222222-3333333333-1108
 
 - [Lab 02-05: DNS بين الـ Forests وثقة Forest بمصادقة انتقائية](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-forest-trust-dns/README.md) — المستوى المتوسط.
 - [Lab 02-05-03: استكشاف أعطال ثقة الـ Forest وتوجيه اللاحقات](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-03-trust-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد Lab أساسي خاص بهذا الموضوع ولا بنك أسئلة خاص به.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.3.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: OUs والمستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) و[الوحدة 02-05: الثقات ودمج DNS](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.2.a الثقة](#topic-1.2.a)، و[1.3.a المستخدمون والمجموعات](#topic-1.3.a).
 
@@ -1486,7 +1486,7 @@ PrincipalsAllowedToRetrieveManagedPassword : {CN=GG-gMSA-Web-Hosts,OU=Groups,OU=
 
 - [Lab 02-02: تصميم OUs، ومجموعات AGDLP، والتفويض، وgMSA، وسلة المحذوفات](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-ou-delegation-gmsa/README.md) — المستوى الأساسي.
 - [Lab 01-02-02: وحدة جرد CIM وتقارير HTML/CSV ومهمة مجدولة بهوية gMSA](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-02-cim-inventory-reporting/README.md) — المستوى المتوسط.
-- لا يوجد بعد Lab متقدم خاص بحسابات الخدمات ولا بنك أسئلة خاص بالموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.3.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: OUs والمستخدمون والمجموعات وحسابات الخدمات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.a المستخدمون والمجموعات](#topic-1.3.a)، و[الفصل 6: بروتوكولات المصادقة وأمان الحسابات](06-security.md).
 
@@ -1622,7 +1622,7 @@ C:\> gpresult /r /scope:computer
 - [Lab 02-03-02: استيراد خط أساس أمني وتفضيلات الـ Group Policy والاستهداف](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-02-baseline-preferences-targeting/README.md) — المستوى المتوسط.
 - [Lab 05-05-02: AD Snapshots واستعادة السمات ونسخ GPO احتياطياً وBitLocker](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery/README.md) — المستوى المتوسط.
 - [Lab 02-03-03: استكشاف أعطال الـ Group Policy: عدم تطابق SYSVOL ومرشحات WMI والاسترجاع والـ Link البطيء](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-03-gpo-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.4.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-03: الـ Group Policy](../../../windows-server/02-active-directory/03-group-policy/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.4.b تفضيلات الـ Group Policy](#topic-1.4.b)، و[الفصل 6: أمان النظام بالـ Group Policy](06-security.md).
 
@@ -1756,7 +1756,7 @@ OK           F:        \\fs01.corp.example.com\Finance     Microsoft Windows Net
 #### اللابات وبنك الأسئلة
 
 - [Lab 02-03-02: استيراد خط أساس أمني وتفضيلات الـ Group Policy والاستهداف على مستوى العنصر](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-02-baseline-preferences-targeting/README.md) — المستوى المتوسط.
-- لا يوجد بعد في المستودع Lab أساسي أو متقدم خاص بالتفضيلات، ولا بنك أسئلة خاص بالموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.4.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-03: الـ Group Policy](../../../windows-server/02-active-directory/03-group-policy/README.md) (قسم Policies vs Preferences) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.4.a تطبيق الـ Group Policy](#topic-1.4.a)، و[1.3.c حسابات الخدمات](#topic-1.3.c)، و[الفصل 6: Windows LAPS](06-security.md).
 

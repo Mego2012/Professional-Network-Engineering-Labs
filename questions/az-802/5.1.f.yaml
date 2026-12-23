@@ -1,0 +1,311 @@
+certification: az-802
+topic: "5.1.f"
+questions:
+  - id: az-802-5.1.f-q0001
+    difficulty: easy
+    type: single
+    question: "What does 'full fidelity' mean when migrating file shares to Azure Files?"
+    choices:
+      - {id: A, text: "Only file contents are copied", explanation: "Incorrect. That loses ACLs and metadata."}
+      - {id: B, text: "Data, metadata and ACLs all move", explanation: "Correct. Users keep the same permissions and metadata."}
+      - {id: C, text: "Files are compressed during copy", explanation: "Incorrect. Compression does not define fidelity."}
+      - {id: D, text: "Files are converted to the cool access tier on arrival", explanation: "Incorrect. Tiering is unrelated to fidelity."}
+    answer: [B]
+    explanation: "RoboCopy, Azure File Sync, Storage Mover and Data Box can preserve fidelity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0002
+    difficulty: easy
+    type: single
+    question: "Which RoboCopy switch mirrors the source to the target, including deleting files removed from the source?"
+    choices:
+      - {id: A, text: "/MIR", explanation: "Correct. Mirror copies new and changed files and removes extra files on the target."}
+      - {id: B, text: "/MOV", explanation: "Incorrect. /MOV deletes files from the source after copying."}
+      - {id: C, text: "/E", explanation: "Incorrect. /E copies subdirectories but does not delete extras."}
+      - {id: D, text: "/XO", explanation: "Incorrect. /XO excludes older files."}
+    answer: [A]
+    explanation: "Repeated /MIR runs copy only differences, which allows a short final cutover."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0003
+    difficulty: easy
+    type: single
+    question: "Which RoboCopy option copies data, attributes, timestamps, security (ACLs) and owner information?"
+    choices:
+      - {id: A, text: "/DCOPY:T", explanation: "Incorrect. This copies directory timestamps only."}
+      - {id: B, text: "/COPY:DT /XA:SH", explanation: "Incorrect. This copies data and timestamps only and excludes system and hidden files."}
+      - {id: C, text: "/COPY:DAT", explanation: "Incorrect. This omits ACLs and owner."}
+      - {id: D, text: "/COPY:DATSO", explanation: "Correct. D=data, A=attributes, T=timestamps, S=security, O=owner."}
+    answer: [D]
+    explanation: "Pair it with /DCOPY:DAT for directories."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0004
+    difficulty: easy
+    type: single
+    question: "Which Microsoft tool migrates an old file server (for example Windows Server 2012 R2) including shares and its identity to a newer Windows Server?"
+    choices:
+      - {id: A, text: "AzCopy with the sync command", explanation: "Incorrect. AzCopy copies data over REST."}
+      - {id: B, text: "Windows Server Backup", explanation: "Incorrect. This backs up and restores; it does not migrate shares."}
+      - {id: C, text: "Storage Migration Service", explanation: "Correct. It inventories, transfers and can cut over the server identity."}
+      - {id: D, text: "Azure Site Recovery", explanation: "Incorrect. ASR replicates VMs for disaster recovery."}
+    answer: [C]
+    explanation: "From the new server you can then use Azure File Sync to move data to Azure Files."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-migration-service/overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0005
+    difficulty: easy
+    type: single
+    question: "Which RoboCopy switch uses backup mode so files can be copied regardless of NTFS permissions?"
+    choices:
+      - {id: A, text: "/A", explanation: "Incorrect. /A copies only files with the archive attribute."}
+      - {id: B, text: "/Z", explanation: "Incorrect. /Z uses restartable mode."}
+      - {id: C, text: "/J", explanation: "Incorrect. /J uses unbuffered I/O."}
+      - {id: D, text: "/B", explanation: "Correct. Backup mode uses the Backup Operators privilege."}
+    answer: [D]
+    explanation: "Run RoboCopy as an account with backup privileges and admin-level access to the target share."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0006
+    difficulty: medium
+    type: single
+    question: "Why is AzCopy sync not recommended for migrating files into Azure file shares?"
+    choices:
+      - {id: A, text: "It only works with NFS shares", explanation: "Incorrect. AzCopy supports Azure Files over REST."}
+      - {id: B, text: "It does not remove deleted files", explanation: "Correct. AzCopy sync is incomplete for migration; RoboCopy /MIR mirrors."}
+      - {id: C, text: "It requires an ExpressRoute circuit", explanation: "Incorrect. It works over the internet."}
+      - {id: D, text: "It cannot copy files larger than 1 GiB", explanation: "Incorrect. File size is not the reason."}
+    answer: [B]
+    explanation: "Use RoboCopy over SMB for full-fidelity migrations to Azure file shares."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0007
+    difficulty: medium
+    type: single
+    question: "A 2016 file server should be moved to Azure Files with minimal downtime and keep a local cache. Which approach is recommended?"
+    choices:
+      - {id: A, text: "Deploy Azure File Sync on the server", explanation: "Correct. Sync uploads the data; the server can stay as a cache."}
+      - {id: B, text: "Export the volume as VHDX and attach it to a share", explanation: "Incorrect. Azure Files cannot mount VHDX files."}
+      - {id: C, text: "Use Hyper-V Replica to the storage account", explanation: "Incorrect. Hyper-V Replica targets Hyper-V hosts."}
+      - {id: D, text: "Copy data with Windows Explorer drag and drop", explanation: "Incorrect. This loses fidelity and is not restartable."}
+    answer: [A]
+    explanation: "To end up cloud-only, remove the server endpoint after users are switched to the share."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0008
+    difficulty: medium
+    type: single
+    question: "When is Azure Data Box a good choice for a file share migration?"
+    choices:
+      - {id: A, text: "When files change every few seconds", explanation: "Incorrect. Data Box is offline; deltas still need a network copy."}
+      - {id: B, text: "When NTFS ACLs must be dropped", explanation: "Incorrect. Data Box can preserve ACLs."}
+      - {id: C, text: "Very large data or a slow link", explanation: "Correct. Data is shipped on a device instead of over the WAN."}
+      - {id: D, text: "When fewer than 10 GB must be moved", explanation: "Incorrect. Small data is easier over the network."}
+    answer: [C]
+    explanation: "After the Data Box import, catch up the changes with RoboCopy or Azure File Sync."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0009
+    difficulty: medium
+    type: config-task
+    question: "Write a RoboCopy command that copies D:\\Shares\\Projects to the mounted Azure share Z:\\ with full fidelity, backup mode, mirroring, 16 threads, 2 retries with 1-second waits and a Unicode log at C:\\Logs\\proj.log."
+    model_answer: |-
+      robocopy D:\Shares\Projects Z:\ /MT:16 /R:2 /W:1 /B /MIR /IT /COPY:DATSO /DCOPY:DAT /NP /NFL /NDL /XD "System Volume Information" /UNILOG:C:\Logs\proj.log
+    explanation: "Run it repeatedly until the delta is small, then do a final run during the cutover window."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. You run the same RoboCopy command a second time. What is copied?
+      ```
+      robocopy D:\Shares\HR Z:\ /MT:16 /R:2 /W:1 /B /MIR /COPY:DATSO /DCOPY:DAT /UNILOG:C:\Logs\hr2.log
+      ```
+    choices:
+      - {id: A, text: "Only the differences since the last run", explanation: "Correct. /MIR mirrors the differences."}
+      - {id: B, text: "Only ACL changes, not data", explanation: "Incorrect. Data changes are also copied."}
+      - {id: C, text: "Nothing, because /MIR runs only once", explanation: "Incorrect. /MIR can run many times."}
+      - {id: D, text: "All files again, overwriting the target", explanation: "Incorrect. RoboCopy skips unchanged files."}
+    answer: [A]
+    explanation: "Repeated passes shorten the final cutover."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0011
+    difficulty: medium
+    type: single
+    question: "In the RoboCopy command recommended for Azure Files migrations, what does /IT do?"
+    choices:
+      - {id: A, text: "Copies only files with the Indexed attribute", explanation: "Incorrect. There is no such filter."}
+      - {id: B, text: "Inherits the target folder's ACLs instead of copying ACLs", explanation: "Incorrect. /COPY:DATSO copies the source ACLs."}
+      - {id: C, text: "Ignores timestamps when comparing files", explanation: "Incorrect. Timestamps are still compared."}
+      - {id: D, text: "Includes tweaked files", explanation: "Correct. Files with the same size and time but changed attributes are copied too."}
+    answer: [D]
+    explanation: "Without /IT, attribute-only changes (tweaked files) can be skipped in later passes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two preparations should be done before copying data to an Azure file share that will use AD DS permissions? (Choose two.)"
+    choices:
+      - {id: A, text: "Delete NTFS ACLs on the source", explanation: "Incorrect. ACLs should be preserved."}
+      - {id: B, text: "Disable SMB 3.x encryption on clients", explanation: "Incorrect. Encryption is required over the internet."}
+      - {id: C, text: "Enable AD DS authentication on the storage account", explanation: "Correct. ACL SIDs must resolve for users after migration."}
+      - {id: D, text: "Convert the source volume to ReFS", explanation: "Incorrect. No conversion is needed."}
+      - {id: E, text: "Mount the target with admin-level access", explanation: "Correct. Admin access is needed to write ACLs and owners."}
+    answer: [C, E]
+    explanation: "Admin-level identity-based access (recommended) or the storage key (less secure) can be used for the mount."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-identity-ad-ds-enable"]
+    source: original
+
+  - id: az-802-5.1.f-q0013
+    difficulty: hard
+    type: single
+    question: "The source is a Windows Server 2008 R2 file server. Which path is recommended for a hybrid Azure Files deployment?"
+    choices:
+      - {id: A, text: "Mount the share with NFS on the old server", explanation: "Incorrect. Windows SMB shares should use SMB."}
+      - {id: B, text: "A new 2016+ server with AFS", explanation: "Correct. Treat the old server like a NAS and copy with RoboCopy to the new server."}
+      - {id: C, text: "Use AzCopy sync from the old server", explanation: "Incorrect. AzCopy sync does not handle deletions."}
+      - {id: D, text: "Install the AFS agent directly on 2008 R2", explanation: "Incorrect. The agent is not supported there."}
+    answer: [B]
+    explanation: "Storage Migration Service to a 2019+ server, then Azure File Sync, is another documented route."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0014
+    difficulty: hard
+    type: single
+    question: "Which Azure service offers a managed, agent-based migration of SMB shares to Azure Files with jobs managed from the Azure portal?"
+    choices:
+      - {id: A, text: "Azure Backup MARS agent", explanation: "Incorrect. This backs up files to a vault."}
+      - {id: B, text: "Azure Migrate Server Migration", explanation: "Incorrect. This migrates whole servers or VMs."}
+      - {id: C, text: "Azure Storage Mover", explanation: "Correct. It uses an agent near the source and runs migration jobs to Azure."}
+      - {id: D, text: "Azure Site Recovery", explanation: "Incorrect. This replicates VMs for DR."}
+    answer: [C]
+    explanation: "Storage Mover supports SMB 2 and later sources, so not Windows Server 2003."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0015
+    difficulty: hard
+    type: single
+    question: "After the final RoboCopy pass, users still see the old server. Which cutover step is commonly forgotten?"
+    choices:
+      - {id: A, text: "Enabling soft delete on the account", explanation: "Incorrect. Useful, but it does not move users."}
+      - {id: B, text: "Redirecting users to the new location", explanation: "Correct. Users must be pointed at the Azure share or new server."}
+      - {id: C, text: "Creating a share snapshot", explanation: "Incorrect. Snapshots do not move users."}
+      - {id: D, text: "Changing the share to cool tier", explanation: "Incorrect. Tiering does not move users."}
+    answer: [B]
+    explanation: "Set the old share read-only before the final pass to avoid lost writes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0016
+    difficulty: medium
+    type: single
+    question: "Which RoboCopy switch reduces log size by not listing every file and directory name?"
+    choices:
+      - {id: A, text: "/TEE", explanation: "Incorrect. This writes to both console and log."}
+      - {id: B, text: "/NP /ETA", explanation: "Incorrect. /NP removes progress; /ETA adds estimated times."}
+      - {id: C, text: "/V", explanation: "Incorrect. Verbose adds more output."}
+      - {id: D, text: "/NFL /NDL", explanation: "Correct. No file list and no directory list."}
+    answer: [D]
+    explanation: "Large migrations can create huge logs without these switches."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0017
+    difficulty: hard
+    type: single
+    question: "During the first RoboCopy pass, many files fail with access denied even though the account is a local admin. What is the most likely fix?"
+    choices:
+      - {id: A, text: "Add /B and run elevated", explanation: "Correct. Backup mode bypasses NTFS read permissions."}
+      - {id: B, text: "Add /XO to skip older files", explanation: "Incorrect. This only filters by age."}
+      - {id: C, text: "Lower /MT to 1 thread", explanation: "Incorrect. Threads do not cause access denied."}
+      - {id: D, text: "Use /MOV instead of /MIR", explanation: "Incorrect. This deletes source files."}
+    answer: [A]
+    explanation: "Admins are not automatically on every file's ACL."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0018
+    difficulty: medium
+    type: single
+    question: "Which statement about Storage Migration Service is correct?"
+    choices:
+      - {id: A, text: "It needs Azure File Sync on the source", explanation: "Incorrect. No sync agent is needed."}
+      - {id: B, text: "It requires Windows Server 2025 sources", explanation: "Incorrect. It supports old sources such as 2003 and later."}
+      - {id: C, text: "It can move the source server identity", explanation: "Correct. Cutover moves the identity so clients need no changes."}
+      - {id: D, text: "It copies data directly into Azure file shares", explanation: "Incorrect. It migrates to Windows Servers (including Azure VMs)."}
+    answer: [C]
+    explanation: "Steps: inventory, transfer, cutover, orchestrated from Windows Admin Center."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-migration-service/overview"]
+    source: original
+
+  - id: az-802-5.1.f-q0019
+    difficulty: easy
+    type: single
+    question: "Which tool should you use to copy a small departmental share to an Azure file share over SMB with ACLs preserved?"
+    choices:
+      - {id: A, text: "RoboCopy", explanation: "Correct. It preserves ACLs and timestamps over SMB."}
+      - {id: B, text: "Xcopy without switches", explanation: "Incorrect. Xcopy without switches loses security information."}
+      - {id: C, text: "Disk Management", explanation: "Incorrect. This manages disks, not file copies."}
+      - {id: D, text: "Notepad", explanation: "Incorrect. Notepad does not copy shares."}
+    answer: [A]
+    explanation: "Mount the share with admin-level access first."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0020
+    difficulty: hard
+    type: single
+    question: "A Data Box import of 80 TB completed, but users kept working on the source for two weeks. How do you finish?"
+    choices:
+      - {id: A, text: "Delete the share and restart", explanation: "Incorrect. This wastes the import."}
+      - {id: B, text: "Use the share snapshot as the final copy", explanation: "Incorrect. The snapshot does not contain the new changes."}
+      - {id: C, text: "Copy the deltas, then cut over", explanation: "Correct. Copy changes since the Data Box snapshot, then cut over."}
+      - {id: D, text: "Order a second Data Box with all data", explanation: "Incorrect. This repeats the full copy."}
+    answer: [C]
+    explanation: "With Azure File Sync, use the authoritative upload option on the first endpoint when the share is pre-seeded."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0021
+    difficulty: medium
+    type: single
+    question: "Which RoboCopy thread count does the Azure Files guidance suggest as a balanced starting range for the initial copy?"
+    choices:
+      - {id: A, text: "Exactly 1 thread for every copy pass", explanation: "Incorrect. A single thread is slow for many files."}
+      - {id: B, text: "Between 8 and 20", explanation: "Correct. Tests showed balanced performance in that range."}
+      - {id: C, text: "256 or more", explanation: "Incorrect. The maximum is 128."}
+      - {id: D, text: "Always 128", explanation: "Incorrect. Higher is not always faster."}
+    answer: [B]
+    explanation: "Adjust /MT to cores and bandwidth for later passes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original
+
+  - id: az-802-5.1.f-q0022
+    difficulty: medium
+    type: single
+    question: "Why should the source share be made read-only before the final migration pass?"
+    choices:
+      - {id: A, text: "Because Azure Files rejects writable sources", explanation: "Incorrect. Azure does not see the source state."}
+      - {id: B, text: "To speed up RoboCopy threads", explanation: "Incorrect. Read-only does not change speed."}
+      - {id: C, text: "To convert ACLs to Azure RBAC roles", explanation: "Incorrect. ACLs are not converted."}
+      - {id: D, text: "So no late changes are missed", explanation: "Correct. It guarantees the last copy is complete."}
+    answer: [D]
+    explanation: "Communicate a short cutover window to users."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-overview", "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-migration-robocopy"]
+    source: original

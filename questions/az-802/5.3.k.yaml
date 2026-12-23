@@ -1,0 +1,320 @@
+certification: az-802
+topic: "5.3.k"
+questions:
+  - id: az-802-5.3.k-q0001
+    difficulty: easy
+    type: single
+    question: "A server shows the BitLocker recovery screen after a boot order change. Which value helps you find the right recovery password in AD DS?"
+    choices:
+      - {id: A, text: "The server's MAC address", explanation: "Incorrect. MACs aren't stored with BitLocker keys."}
+      - {id: B, text: "The on-screen recovery key ID", explanation: "Correct. The key ID identifies the matching recovery password."}
+      - {id: C, text: "The volume label", explanation: "Incorrect. Labels aren't used to find keys."}
+      - {id: D, text: "The TPM manufacturer and firmware version", explanation: "Incorrect. Not used to find the key."}
+    answer: [B]
+    explanation: "You can also search by the computer name."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.k-q0002
+    difficulty: easy
+    type: single
+    question: "Which tool adds a BitLocker Recovery tab to computer objects in Active Directory Users and Computers?"
+    choices:
+      - {id: A, text: "BitLocker Recovery Password Viewer", explanation: "Correct. It is part of RSAT."}
+      - {id: B, text: "Event Viewer with the BitLocker-API log", explanation: "Incorrect. Not a key viewer."}
+      - {id: C, text: "ADSI Edit only", explanation: "Incorrect. ADSI Edit shows raw attributes but not the tab."}
+      - {id: D, text: "Windows Admin Center Security extension", explanation: "Incorrect. Not the AD extension."}
+    answer: [A]
+    explanation: "It can also search the whole forest for a recovery password."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.k-q0003
+    difficulty: easy
+    type: single
+    question: "By default, which group can read BitLocker recovery information stored in AD DS?"
+    choices:
+      - {id: A, text: "Domain Users", explanation: "Incorrect. Users can't read recovery passwords by default."}
+      - {id: B, text: "Account Operators", explanation: "Incorrect. Not by default."}
+      - {id: C, text: "Authenticated Users", explanation: "Incorrect. Too broad."}
+      - {id: D, text: "Domain Admins", explanation: "Correct. Access can be delegated to others such as help desk staff."}
+    answer: [D]
+    explanation: "Delegate read access to the msFVE-RecoveryInformation objects for help desk roles."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.k-q0004
+    difficulty: easy
+    type: single
+    question: "Which PowerShell cmdlet unlocks a locked BitLocker data volume with a recovery password?"
+    choices:
+      - {id: A, text: "Enable-BitLocker -Unlock", explanation: "Incorrect. Not a parameter."}
+      - {id: B, text: "Repair-Volume -BitLocker", explanation: "Incorrect. Not a parameter."}
+      - {id: C, text: "Unlock-BitLocker -RecoveryPassword", explanation: "Correct. Unlocks the volume with the 48-digit password."}
+      - {id: D, text: "Resume-BitLocker -RecoveryPassword", explanation: "Incorrect. Resume does not unlock."}
+    answer: [C]
+    explanation: "manage-bde -unlock E: -RecoveryPassword <password> is the command-line equivalent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide"]
+    source: original
+
+  - id: az-802-5.3.k-q0005
+    difficulty: easy
+    type: single
+    question: "What happens to TPM measurements after a volume is unlocked with a recovery password?"
+    choices:
+      - {id: A, text: "Nothing; the prompt repeats every boot", explanation: "Incorrect. Measurements are reset."}
+      - {id: B, text: "Reset to match current state", explanation: "Correct. So the next boot doesn't prompt again."}
+      - {id: C, text: "They are sent to Microsoft", explanation: "Incorrect. Not sent anywhere."}
+      - {id: D, text: "They are cleared and the TPM is disabled", explanation: "Incorrect. TPM is not disabled."}
+    answer: [B]
+    explanation: "An event is also written to the event log."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.k-q0006
+    difficulty: medium
+    type: single
+    question: "Which tool recovers data from a severely damaged BitLocker drive at the block level?"
+    choices:
+      - {id: A, text: "chkdsk /r", explanation: "Incorrect. Can't read encrypted blocks."}
+      - {id: B, text: "manage-bde -status", explanation: "Incorrect. Only shows status."}
+      - {id: C, text: "repair-bde", explanation: "Correct. It decrypts to another drive or image."}
+      - {id: D, text: "Format-Volume", explanation: "Incorrect. Destroys data."}
+    answer: [C]
+    explanation: "All data on the output volume is overwritten."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair-bde", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process"]
+    source: original
+
+  - id: az-802-5.3.k-q0007
+    difficulty: medium
+    type: single
+    question: "What do you need with repair-bde besides the damaged drive?"
+    choices:
+      - {id: A, text: "The domain admin password", explanation: "Incorrect. Not used."}
+      - {id: B, text: "A WDS server", explanation: "Incorrect. Not related."}
+      - {id: C, text: "Only the TPM chip from the original server", explanation: "Incorrect. TPM isn't used by repair-bde."}
+      - {id: D, text: "A recovery key and an output drive", explanation: "Correct. A key package helps if metadata is damaged."}
+    answer: [D]
+    explanation: "The output drive must be at least as large as the damaged volume data."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair-bde"]
+    source: original
+
+  - id: az-802-5.3.k-q0008
+    difficulty: medium
+    type: config-task
+    question: "On FS02, data volume E: is locked. Unlock it with a recovery password typed by the admin (never shown on screen), then check its status. Write the PowerShell commands."
+    model_answer: |-
+      $rp = Read-Host -Prompt "Recovery password" -AsSecureString
+      $plain = [System.Net.NetworkCredential]::new("", $rp).Password
+      Unlock-BitLocker -MountPoint "E:" -RecoveryPassword $plain
+      Remove-Variable plain
+      Get-BitLockerVolume -MountPoint "E:" | Select-Object LockStatus,ProtectionStatus
+    explanation: "After use, rotate the recovery password so the exposed one is no longer valid."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide"]
+    source: original
+
+  - id: az-802-5.3.k-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. Which command removes the old recovery password protector after you add a new one?
+      ```
+      PS C:\> (Get-BitLockerVolume -MountPoint C:).KeyProtector | Select-Object KeyProtectorType,KeyProtectorId
+      KeyProtectorType  KeyProtectorId
+      Tpm               {1B2C...}
+      RecoveryPassword  {7D4E...}
+      RecoveryPassword  {A9F0...}
+      ```
+    choices:
+      - {id: A, text: "Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId \"{7D4E...}\"", explanation: "Correct. Remove the old one by its ID."}
+      - {id: B, text: "Disable-BitLocker -MountPoint C: -Confirm:$false -WhatIf:$false", explanation: "Incorrect. This decrypts the volume."}
+      - {id: C, text: "Suspend-BitLocker -MountPoint C: -RebootCount 0 -Confirm:$false", explanation: "Incorrect. This suspends protection."}
+      - {id: D, text: "Clear-BitLockerAutoUnlock -MountPoint C: -Force -Confirm:$false", explanation: "Incorrect. This affects auto-unlock keys."}
+    answer: [A]
+    explanation: "Back up the new recovery password to AD DS before removing the old one."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide"]
+    source: original
+
+  - id: az-802-5.3.k-q0010
+    difficulty: medium
+    type: single
+    question: "Why should you rotate a recovery password after it is used?"
+    choices:
+      - {id: A, text: "AD deletes used passwords", explanation: "Incorrect. AD keeps them."}
+      - {id: B, text: "It may have been exposed", explanation: "Correct. A new password keeps the volume secure."}
+      - {id: C, text: "The TPM rejects old passwords", explanation: "Incorrect. TPM does not validate passwords."}
+      - {id: D, text: "Recovery passwords expire after one use", explanation: "Incorrect. They don't expire automatically."}
+    answer: [B]
+    explanation: "Intune and Configuration Manager can rotate passwords automatically."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.k-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two events can trigger BitLocker recovery on a TPM-protected server? (Choose two.)"
+    choices:
+      - {id: A, text: "Too many wrong PIN entries", explanation: "Correct. This triggers recovery."}
+      - {id: B, text: "Creating a new SMB share", explanation: "Incorrect. Not a trigger."}
+      - {id: C, text: "Installing a printer driver", explanation: "Incorrect. Not a trigger."}
+      - {id: D, text: "Adding a user to a local group", explanation: "Incorrect. Not a trigger."}
+      - {id: E, text: "Boot manager changes", explanation: "Correct. Boot changes alter measurements."}
+    answer: [A, E]
+    explanation: "Suspend BitLocker before planned firmware or boot changes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.k-q0012
+    difficulty: hard
+    type: single
+    question: "A DRA certificate is configured. Which command unlocks D: using the DRA certificate in the local store?"
+    choices:
+      - {id: A, text: "Unlock-BitLocker -MountPoint D: -AdAccountOrGroup", explanation: "Incorrect. This is an AD protector parameter."}
+      - {id: B, text: "manage-bde -on D: -RecoveryPassword -dra", explanation: "Incorrect. -on starts encryption."}
+      - {id: C, text: "manage-bde -unlock D: -Certificate -ct <thumbprint>", explanation: "Correct. The DRA private key unlocks the drive."}
+      - {id: D, text: "certutil -repairstore My <thumbprint> D:", explanation: "Incorrect. certutil doesn't unlock volumes."}
+    answer: [C]
+    explanation: "manage-bde -protectors -get D: lists the DRA thumbprint."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde"]
+    source: original
+
+  - id: az-802-5.3.k-q0013
+    difficulty: hard
+    type: single
+    question: "How do you search AD DS for a recovery password if you only know its password ID?"
+    choices:
+      - {id: A, text: "Search by IP address", explanation: "Incorrect. Not supported."}
+      - {id: B, text: "Search by MAC address", explanation: "Incorrect. Not supported."}
+      - {id: C, text: "Search by the user's email address in Exchange", explanation: "Incorrect. Not supported."}
+      - {id: D, text: "ADUC search by the first 8 ID characters", explanation: "Correct. Enter the first 8 characters of the password ID."}
+    answer: [D]
+    explanation: "Right-click the domain container in ADUC to open the search."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.k-q0014
+    difficulty: hard
+    type: single
+    question: "You move a TPM-protected OS disk to new hardware and unlock it with the recovery password. What happens?"
+    choices:
+      - {id: A, text: "BitLocker binds to the new TPM", explanation: "Correct. Moving it back would need recovery again."}
+      - {id: B, text: "The recovery password is deleted", explanation: "Incorrect. It stays."}
+      - {id: C, text: "It remains bound to the old TPM", explanation: "Incorrect. It binds to the new one."}
+      - {id: D, text: "BitLocker is disabled automatically", explanation: "Incorrect. Protection is not removed."}
+    answer: [A]
+    explanation: "Plan hardware moves with suspended BitLocker where possible."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.k-q0015
+    difficulty: medium
+    type: single
+    question: "Which command backs up an existing recovery password protector of C: to AD DS?"
+    choices:
+      - {id: A, text: "Copy-BitLockerRecovery", explanation: "Incorrect. No such cmdlet."}
+      - {id: B, text: "Save-BitLockerVolume -MountPoint C: -ToAD", explanation: "Incorrect. No such cmdlet."}
+      - {id: C, text: "Backup-BitLockerKeyProtector", explanation: "Correct. Use -KeyProtectorId of the recovery password."}
+      - {id: D, text: "Export-BitLockerKey -MountPoint C: -Path AD:", explanation: "Incorrect. No such cmdlet."}
+    answer: [C]
+    explanation: "BackupToAAD-BitLockerKeyProtector stores it in Microsoft Entra ID."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide"]
+    source: original
+
+  - id: az-802-5.3.k-q0016
+    difficulty: easy
+    type: single
+    question: "Which manage-bde option lists key protectors on a volume?"
+    choices:
+      - {id: A, text: "-protectors -get", explanation: "Correct. manage-bde -protectors -get C: shows IDs and types."}
+      - {id: B, text: "-list", explanation: "Incorrect. Not valid."}
+      - {id: C, text: "-status -showkeys", explanation: "Incorrect. Not valid."}
+      - {id: D, text: "-keypackage -list", explanation: "Incorrect. Not valid."}
+    answer: [A]
+    explanation: "Never paste recovery passwords into tickets or chat."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde"]
+    source: original
+
+  - id: az-802-5.3.k-q0017
+    difficulty: hard
+    type: single
+    question: "A server's BitLocker volume is damaged and Windows won't start. You have the recovery password and a key package. What is the correct approach?"
+    choices:
+      - {id: A, text: "Run Disable-BitLocker from WinRE without a key", explanation: "Incorrect. A key is required."}
+      - {id: B, text: "Run Format-Volume on the damaged drive", explanation: "Incorrect. This destroys data."}
+      - {id: C, text: "Clear the TPM and reboot", explanation: "Incorrect. This makes things worse."}
+      - {id: D, text: "Use repair-bde to an empty output drive", explanation: "Correct. The output drive is overwritten with decrypted data."}
+    answer: [D]
+    explanation: "A key package can't be used without the matching recovery password."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/repair-bde", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process"]
+    source: original
+
+  - id: az-802-5.3.k-q0018
+    difficulty: hard
+    type: multiple
+    question: "Which two actions are part of a good recovery process? (Choose two.)"
+    choices:
+      - {id: A, text: "Verify the requester's identity", explanation: "Correct. Prevent social engineering."}
+      - {id: B, text: "Email passwords in plain text", explanation: "Incorrect. Insecure."}
+      - {id: C, text: "Share one recovery password for all servers", explanation: "Incorrect. Each volume has its own."}
+      - {id: D, text: "Turn off BitLocker forever after recovery", explanation: "Incorrect. Not needed."}
+      - {id: E, text: "Record the recovery key ID", explanation: "Correct. It is used to locate the right password."}
+    answer: [A, E]
+    explanation: "Afterwards, find and fix the root cause of recovery."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.k-q0019
+    difficulty: medium
+    type: single
+    question: "Where are BitLocker recovery passwords stored in AD DS?"
+    choices:
+      - {id: A, text: "In SYSVOL", explanation: "Incorrect. Not stored there."}
+      - {id: B, text: "Under the computer object", explanation: "Correct. msFVE-RecoveryInformation objects."}
+      - {id: C, text: "In DNS records", explanation: "Incorrect. Not stored there."}
+      - {id: D, text: "In the user's roaming profile", explanation: "Incorrect. Not stored there."}
+    answer: [B]
+    explanation: "Deleting the computer object deletes its recovery objects too."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-process", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.k-q0020
+    difficulty: easy
+    type: single
+    question: "Which cmdlet locks a BitLocker data volume again after use?"
+    choices:
+      - {id: A, text: "Remove-BitLockerKeyProtector", explanation: "Incorrect. This removes a protector."}
+      - {id: B, text: "Lock-BitLocker", explanation: "Correct. It locks the data volume."}
+      - {id: C, text: "Disable-BitLocker", explanation: "Incorrect. This decrypts."}
+      - {id: D, text: "Suspend-BitLocker", explanation: "Incorrect. This suspends protection."}
+    answer: [B]
+    explanation: "OS volumes can't be locked while Windows is running."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide"]
+    source: original
+
+  - id: az-802-5.3.k-q0021
+    difficulty: medium
+    type: single
+    question: "What does manage-bde -forcerecovery C: do?"
+    choices:
+      - {id: A, text: "Decrypts C: immediately", explanation: "Incorrect. Not this option."}
+      - {id: B, text: "Resets and clears the TPM owner", explanation: "Incorrect. Not this option."}
+      - {id: C, text: "Backs up all keys to AD DS", explanation: "Incorrect. Not this option."}
+      - {id: D, text: "Forces recovery at next boot", explanation: "Correct. Useful to secure a device."}
+    answer: [D]
+    explanation: "Make sure the recovery password is available before forcing recovery."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde"]
+    source: original
+
+  - id: az-802-5.3.k-q0022
+    difficulty: hard
+    type: single
+    question: "Which Microsoft Entra ID feature stores BitLocker keys for hybrid-joined servers?"
+    choices:
+      - {id: A, text: "Set-AzKeyVaultSecret", explanation: "Incorrect. This is Key Vault, not device keys."}
+      - {id: B, text: "Sync-ADDirectory", explanation: "Incorrect. No such cmdlet."}
+      - {id: C, text: "BackupToAAD-BitLockerKeyProtector", explanation: "Correct. Stores the key in Microsoft Entra ID."}
+      - {id: D, text: "Backup-BitLockerKeyProtector -Azure", explanation: "Incorrect. No such parameter."}
+    answer: [C]
+    explanation: "Admins can view the key in the Entra admin center under the device."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide"]
+    source: original

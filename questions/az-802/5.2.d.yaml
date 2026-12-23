@@ -1,0 +1,318 @@
+certification: az-802
+topic: "5.2.d"
+questions:
+  - id: az-802-5.2.d-q0001
+    difficulty: easy
+    type: single
+    question: "Which transport and port does SMB over QUIC use?"
+    choices:
+      - {id: A, text: "UDP 443", explanation: "Correct. QUIC runs over UDP, by default on port 443."}
+      - {id: B, text: "UDP 445", explanation: "Incorrect. SMB over QUIC uses 443 by default."}
+      - {id: C, text: "TCP 445", explanation: "Incorrect. TCP 445 is classic SMB."}
+      - {id: D, text: "TCP 443", explanation: "Incorrect. QUIC is UDP-based."}
+    answer: [A]
+    explanation: "Only UDP 443 needs to be published to the internet; TCP 445 stays closed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0002
+    difficulty: easy
+    type: single
+    question: "Which protocol secures every SMB over QUIC connection?"
+    choices:
+      - {id: A, text: "Kerberos armoring", explanation: "Incorrect. Kerberos authenticates users, not the transport."}
+      - {id: B, text: "IPsec in transport mode", explanation: "Incorrect. QUIC has built-in TLS."}
+      - {id: C, text: "SSL 3.0", explanation: "Incorrect. SSL 3.0 is obsolete."}
+      - {id: D, text: "TLS 1.3", explanation: "Correct. All QUIC packets are encrypted and the handshake uses TLS 1.3."}
+    answer: [D]
+    explanation: "User authentication still happens inside the tunnel (Kerberos or NTLMv2)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0003
+    difficulty: easy
+    type: single
+    question: "What is the main use case of SMB over QUIC?"
+    choices:
+      - {id: A, text: "Replacing iSCSI in datacenters", explanation: "Incorrect. QUIC is a file protocol transport."}
+      - {id: B, text: "Internet file access without a VPN", explanation: "Correct. Remote users reach edge file servers directly."}
+      - {id: C, text: "Faster replication between DCs", explanation: "Incorrect. AD replication does not use SMB over QUIC."}
+      - {id: D, text: "Mounting Azure Blob containers", explanation: "Incorrect. QUIC does not target Blob storage."}
+    answer: [B]
+    explanation: "It is sometimes called 'SMB VPN' for telecommuters and mobile users."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0004
+    difficulty: easy
+    type: single
+    question: "Which Windows Server editions can act as an SMB over QUIC server?"
+    choices:
+      - {id: A, text: "Only Windows Server 2022 Standard", explanation: "Incorrect. 2022 Standard is not supported."}
+      - {id: B, text: "Only Windows Server 2019 Datacenter", explanation: "Incorrect. 2019 does not support SMB over QUIC as a server."}
+      - {id: C, text: "All editions of Windows Server 2025", explanation: "Correct. Windows Server 2022 Datacenter: Azure Edition also supports it."}
+      - {id: D, text: "Any version since 2012 R2", explanation: "Incorrect. Older versions do not support it."}
+    answer: [C]
+    explanation: "Clients are Windows 11 devices (and newer Windows Server versions)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0005
+    difficulty: easy
+    type: single
+    question: "Which certificate EKU is required on the SMB over QUIC server certificate?"
+    choices:
+      - {id: A, text: "Encrypting File System", explanation: "Incorrect. EFS certificates encrypt files."}
+      - {id: B, text: "Server Authentication (1.3.6.1.5.5.7.3.1)", explanation: "Correct. The server proves its identity with TLS."}
+      - {id: C, text: "Code Signing (1.3.6.1.5.5.7.3.3)", explanation: "Incorrect. Code Signing signs software."}
+      - {id: D, text: "Smart Card Logon", explanation: "Incorrect. This is for user logon."}
+    answer: [B]
+    explanation: "The SAN must include every FQDN clients use to reach the server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0006
+    difficulty: medium
+    type: single
+    question: "Which public key types are acceptable for the SMB over QUIC server certificate?"
+    choices:
+      - {id: A, text: "Only RSA 4096", explanation: "Incorrect. ECDSA P-256 is also allowed."}
+      - {id: B, text: "Only self-signed certificates with SHA-1", explanation: "Incorrect. A CA-issued certificate is used."}
+      - {id: C, text: "ECDSA P-256 or stronger, or RSA 2048+", explanation: "Correct. These are the documented minimums."}
+      - {id: D, text: "RSA 1024 or DSA", explanation: "Incorrect. These are too weak."}
+    answer: [C]
+    explanation: "Signature hash SHA256 or greater; the private key must be present."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0007
+    difficulty: medium
+    type: config-task
+    question: "On FS-EDGE1, map the certificate whose SAN includes fs.corp.example.com to SMB over QUIC, then connect from a Windows 11 client over QUIC to \\\\fs.corp.example.com\\sales. Write the PowerShell commands."
+    model_answer: |-
+      # On the server
+      $cert = Get-ChildItem Cert:\LocalMachine\My | Where-Object { $_.DnsNameList.Unicode -contains "fs.corp.example.com" }
+      New-SmbServerCertificateMapping -Name "fs.corp.example.com" -Thumbprint $cert.Thumbprint -StoreName My
+      Get-SmbServerCertificateMapping
+      # On the client
+      New-SmbMapping -LocalPath S: -RemotePath "\\fs.corp.example.com\sales" -TransportType QUIC
+    explanation: "Clients try TCP first unless QUIC is required with -TransportType QUIC or net use /TRANSPORT:QUIC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0008
+    difficulty: medium
+    type: single
+    question: "By default, how does a Windows SMB client choose between TCP and QUIC?"
+    choices:
+      - {id: A, text: "TCP first, then QUIC if TCP fails", explanation: "Correct. QUIC can be forced with /TRANSPORT:QUIC."}
+      - {id: B, text: "It uses QUIC only inside the corporate LAN", explanation: "Incorrect. QUIC is mainly for untrusted networks."}
+      - {id: C, text: "It needs a registry key to use QUIC at all", explanation: "Incorrect. QUIC fallback works without registry changes."}
+      - {id: D, text: "It always uses QUIC first on Windows 11", explanation: "Incorrect. TCP is still the default first attempt."}
+    answer: [A]
+    explanation: "Forcing QUIC avoids delays when TCP 445 is blocked."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0009
+    difficulty: medium
+    type: single
+    question: "Without a KDC proxy, which authentication do remote SMB over QUIC clients usually fall back to?"
+    choices:
+      - {id: A, text: "Certificate-only logon", explanation: "Incorrect. Certificates protect the transport; users still authenticate."}
+      - {id: B, text: "Kerberos via DNS SRV records on the internet", explanation: "Incorrect. DCs are not exposed to the internet."}
+      - {id: C, text: "Anonymous access", explanation: "Incorrect. Anonymous access is not used."}
+      - {id: D, text: "NTLMv2", explanation: "Correct. Clients outside the network cannot reach a DC for Kerberos."}
+    answer: [D]
+    explanation: "The KDC proxy forwards Kerberos requests over HTTPS so Kerberos works off-premises."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the effect of these settings?
+      ```
+      PS C:\> Set-SmbServerCertificateMapping -Name fs.corp.example.com -RequireClientAuthentication $true
+      PS C:\> Grant-SmbClientAccessToServer -Name fs.corp.example.com -IdentifierType SHA256 -Identifier <hash-of-LAPTOP7-cert>
+      ```
+    choices:
+      - {id: A, text: "Users need NTLM to authenticate", explanation: "Incorrect. Authentication method is unchanged."}
+      - {id: B, text: "All clients must use a smart card to log on", explanation: "Incorrect. This is about device certificates, not user logon."}
+      - {id: C, text: "Only allowed client certificates connect", explanation: "Correct. Client access control checks the client certificate."}
+      - {id: D, text: "TCP 445 connections are now blocked", explanation: "Incorrect. These settings affect QUIC client access."}
+    answer: [C]
+    explanation: "Use Block-SmbClientAccessToServer to deny specific certificates; list entries with Get-SmbClientAccessToServer."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/configure-smb-over-quic-client-access-control"]
+    source: original
+
+  - id: az-802-5.2.d-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two firewall settings fit an edge file server that publishes SMB over QUIC to the internet? (Choose two.)"
+    choices:
+      - {id: A, text: "Block inbound TCP 445 from the internet", explanation: "Correct. Classic SMB should not be exposed."}
+      - {id: B, text: "Allow inbound UDP 445 from the internet", explanation: "Incorrect. SMB does not use UDP 445."}
+      - {id: C, text: "Allow inbound UDP 443 from the internet", explanation: "Correct. QUIC listens on UDP 443."}
+      - {id: D, text: "Allow inbound TCP 3389 from the internet", explanation: "Incorrect. RDP exposure is unrelated and risky."}
+      - {id: E, text: "Allow inbound TCP 135 from the internet", explanation: "Incorrect. RPC should not be exposed."}
+    answer: [A, C]
+    explanation: "If a KDC proxy is used, its HTTPS endpoint (TCP 443) is also published."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0012
+    difficulty: medium
+    type: single
+    question: "Which command disables SMB over QUIC on a server?"
+    choices:
+      - {id: A, text: "Set-SmbServerConfiguration -EnableSMBQUIC $false", explanation: "Correct. The server setting turns QUIC off."}
+      - {id: B, text: "Set-SmbServerConfiguration -EnableSMB2Protocol $false", explanation: "Incorrect. This disables SMB 2/3 entirely."}
+      - {id: C, text: "Disable-NetAdapterBinding -ComponentID ms_quic", explanation: "Incorrect. There is no such binding."}
+      - {id: D, text: "Remove-SmbServerCertificateMapping -All -Disable", explanation: "Incorrect. Removing mappings stops QUIC, but -Disable is not a parameter."}
+    answer: [A]
+    explanation: "Clients use Set-SmbClientConfiguration -EnableSMBQUIC $false."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0013
+    difficulty: hard
+    type: single
+    question: "Remote users connect over QUIC but get repeated credential prompts, and logs show NTLM use. What should you deploy?"
+    choices:
+      - {id: A, text: "A second certificate with Code Signing EKU", explanation: "Incorrect. Code Signing is not relevant."}
+      - {id: B, text: "A conditional forwarder on the client", explanation: "Incorrect. Clients do not host DNS."}
+      - {id: C, text: "SMB 1.0 for compatibility", explanation: "Incorrect. SMB 1.0 is insecure and unrelated."}
+      - {id: D, text: "A KDC proxy on the file server", explanation: "Correct. It lets clients get Kerberos tickets over HTTPS."}
+    answer: [D]
+    explanation: "Configure the KDC proxy and the client policy that points the realm to the proxy."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0014
+    difficulty: hard
+    type: single
+    question: "Which event log on a Windows 11 24H2 client records SMB over QUIC connection auditing?"
+    choices:
+      - {id: A, text: "System log, source Tcpip", explanation: "Incorrect. QUIC auditing is not here."}
+      - {id: B, text: "SMBClient\\Connectivity, event 30832", explanation: "Correct. Client auditing for QUIC is logged there."}
+      - {id: C, text: "Security log, logon event 4624 for the user", explanation: "Incorrect. This is a logon event."}
+      - {id: D, text: "SMBServer\\Audit, event 3000", explanation: "Incorrect. This relates to SMB1 auditing on servers."}
+    answer: [B]
+    explanation: "Path: Applications and Services Logs\\Microsoft\\Windows\\SMBClient\\Connectivity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0015
+    difficulty: hard
+    type: single
+    question: "Why should you avoid publishing internal DFS namespace paths to SMB over QUIC clients on the internet?"
+    choices:
+      - {id: A, text: "DFS-R deletes files accessed over QUIC", explanation: "Incorrect. DFS-R does not react to transports."}
+      - {id: B, text: "DFS-N blocks QUIC traffic", explanation: "Incorrect. DFS-N does not block transports."}
+      - {id: C, text: "Referrals point to unreachable internal names", explanation: "Correct. Internal DFS targets are usually not reachable externally."}
+      - {id: D, text: "QUIC does not support any UNC paths", explanation: "Incorrect. QUIC supports UNC paths to the server."}
+    answer: [C]
+    explanation: "Give remote users the edge server's FQDN that is on the certificate SAN."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0016
+    difficulty: medium
+    type: single
+    question: "Which name must appear in the server certificate's Subject Alternative Name?"
+    choices:
+      - {id: A, text: "Every FQDN clients use", explanation: "Correct. TLS validates the name against the SAN."}
+      - {id: B, text: "Only the NetBIOS name of the server", explanation: "Incorrect. NetBIOS names are not enough."}
+      - {id: C, text: "The domain controller's FQDN", explanation: "Incorrect. The certificate belongs to the file server."}
+      - {id: D, text: "The client computer names", explanation: "Incorrect. Client names go in client certificates."}
+    answer: [A]
+    explanation: "Missing SAN entries cause TLS failures for that name."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0017
+    difficulty: easy
+    type: single
+    question: "Which feature is an alternative to SMB over QUIC for remote file access that keeps clients on a corporate network tunnel?"
+    choices:
+      - {id: A, text: "Storage Replica", explanation: "Incorrect. This replicates volumes."}
+      - {id: B, text: "FSRM file screens", explanation: "Incorrect. Screens block file types."}
+      - {id: C, text: "DFS Replication", explanation: "Incorrect. DFS-R replicates between servers."}
+      - {id: D, text: "A VPN", explanation: "Correct. SMB over QUIC removes the need for a VPN for file access."}
+    answer: [D]
+    explanation: "QUIC gives a per-connection encrypted tunnel without a full VPN."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0018
+    difficulty: hard
+    type: single
+    question: "A workgroup edge server uses SMB over QUIC with local accounts. Which authentication is used?"
+    choices:
+      - {id: A, text: "Anonymous with encryption", explanation: "Incorrect. Anonymous access is not used."}
+      - {id: B, text: "NTLM with the local accounts", explanation: "Correct. Workgroup servers authenticate users with NTLM."}
+      - {id: C, text: "Kerberos from Entra ID", explanation: "Incorrect. Workgroup servers do not use Entra Kerberos here."}
+      - {id: D, text: "Certificate-only without passwords", explanation: "Incorrect. Users still authenticate."}
+    answer: [B]
+    explanation: "Domain-joined servers with a KDC proxy are recommended."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0019
+    difficulty: medium
+    type: single
+    question: "Which cmdlet lists the client access control entries configured for SMB over QUIC?"
+    choices:
+      - {id: A, text: "Get-SmbServerCertificateMapping -Acl", explanation: "Incorrect. There is no -Acl parameter."}
+      - {id: B, text: "Get-SmbMapping -Allowed", explanation: "Incorrect. This parameter does not exist."}
+      - {id: C, text: "Get-SmbShareAccess -Quic", explanation: "Incorrect. There is no -Quic parameter."}
+      - {id: D, text: "Get-SmbClientAccessToServer", explanation: "Correct. It displays allow and deny entries."}
+    answer: [D]
+    explanation: "Revoke-SmbClientAccessToServer and Unblock-SmbClientAccessToServer remove entries."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/configure-smb-over-quic-client-access-control"]
+    source: original
+
+  - id: az-802-5.2.d-q0020
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about SMB over QUIC are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It needs SMB 1.0 on the client", explanation: "Incorrect. QUIC uses SMB 3.1.1."}
+      - {id: B, text: "SMB signing must be disabled for QUIC", explanation: "Incorrect. Signing settings do not need to be disabled."}
+      - {id: C, text: "The server must be in Azure", explanation: "Incorrect. On-premises edge servers are supported."}
+      - {id: D, text: "A certificate from a CA the clients trust is required", explanation: "Correct. Clients must trust the issuing CA."}
+      - {id: E, text: "Users still authenticate inside the TLS tunnel", explanation: "Correct. The certificate protects the transport; users authenticate separately."}
+    answer: [D, E]
+    explanation: "Clients must also be able to check the certificate revocation information."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.d-q0021
+    difficulty: medium
+    type: single
+    question: "What does Set-SmbServerCertificateMapping -RequireClientAuthentication $true do on its own?"
+    choices:
+      - {id: A, text: "Requires valid client certificates", explanation: "Correct. Clients without valid certificates are refused."}
+      - {id: B, text: "Requires Kerberos instead of NTLM", explanation: "Incorrect. It controls client certificates."}
+      - {id: C, text: "Enables SMB encryption on all shares", explanation: "Incorrect. Encryption is configured separately."}
+      - {id: D, text: "Blocks SMB over TCP", explanation: "Incorrect. TCP is unaffected."}
+    answer: [A]
+    explanation: "Pair it with Grant-SmbClientAccessToServer entries to allow specific certificates or issuers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/configure-smb-over-quic-client-access-control"]
+    source: original
+
+  - id: az-802-5.2.d-q0022
+    difficulty: hard
+    type: single
+    question: "Which certificate-based identifier can you grant so that all client certificates from one issuing CA are allowed?"
+    choices:
+      - {id: A, text: "The user's UPN", explanation: "Incorrect. UPNs are not used for client access control."}
+      - {id: B, text: "The issuer's certificate identifier", explanation: "Correct. Access entries can identify a leaf hash or a common issuer."}
+      - {id: C, text: "The client's IP address", explanation: "Incorrect. IPs are not used."}
+      - {id: D, text: "The share name on the edge server", explanation: "Incorrect. Share names are not identifiers."}
+    answer: [B]
+    explanation: "Leaf certificates are identified by SHA256 hash; groups by their issuer."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/configure-smb-over-quic-client-access-control"]
+    source: original

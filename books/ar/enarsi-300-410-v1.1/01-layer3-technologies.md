@@ -171,7 +171,7 @@ flowchart TD
 - [Lab ENCOR 02-01: CEF والـ Administrative Distance وPBR](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md) — المستوى المتوسط (يتضمن مساراً ثابتاً عائماً).
 - [Lab ENCOR 06-01: الـ Redistribution المتبادلة بين OSPF وEIGRP بالـ Tags](../../../ccnp-enterprise/encor/06-route-redistribution/labs/encor-lab-06-01-ospf-eigrp-mutual-redistribution/README.md) — المستوى المتقدم.
 - [Lab ENARSI 05-01: الـ Redistribution المتبادلة وضبط الـ Administrative Distance ومنع الـ Loops](../../../ccnp-enterprise/enarsi/05-route-redistribution/labs/enarsi-lab-05-01-mutual-redistribution/README.md) — مستوى الخبير.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html) للأسئلة العامة.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.1.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 05: إعادة توزيع المسارات](../../../ccnp-enterprise/enarsi/05-route-redistribution/README.md) و[وحدة ENCOR 02: التوجيه المتقدم في الطبقة الثالثة](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/README.md) للشرح الكامل بالإنجليزية.
 - للمراجعة الأساسية: [CCNA 3.1.e الـ Administrative Distance في الـ Routing Table](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.1.e) و[CCNA 3.2.b قرار الـ Forwarding بالـ Administrative Distance](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.2.b).
 - القسم التالي المرتبط: [1.4 الـ Redistribution](#topic-1.4).
@@ -321,7 +321,7 @@ R1# show ip ospf database external 10.4.99.0
 - [Lab ENCOR 06-01: الـ Redistribution المتبادلة بالـ Tags](../../../ccnp-enterprise/encor/06-route-redistribution/labs/encor-lab-06-01-ospf-eigrp-mutual-redistribution/README.md) — المستوى المتقدم.
 - [Lab ENARSI 03-01: اختيار المسار في BGP](../../../ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/labs/enarsi-lab-03-01-bgp-path-selection/README.md) — المستوى المتقدم (خرائط مسارات تعدل سمات BGP).
 - [Lab ENARSI 05-01: الـ Redistribution المتبادلة والـ Tags](../../../ccnp-enterprise/enarsi/05-route-redistribution/labs/enarsi-lab-05-01-mutual-redistribution/README.md) — مستوى الخبير.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.2.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 04: خرائط المسارات وقوائم الـ Prefixes](../../../ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) و[وحدة ENARSI 05](../../../ccnp-enterprise/enarsi/05-route-redistribution/README.md).
 - أقسام مرتبطة: [1.3 منع الـ Loops](#topic-1.3) و[1.4 الـ Redistribution](#topic-1.4) و[1.6 PBR](#topic-1.6).
 
@@ -459,7 +459,7 @@ HUB(config-if)# no ip split-horizon eigrp 100
 - [Lab ENARSI 01-01: استكشاف أعطال OSPF متعدد الـ Areas](../../../ccnp-enterprise/enarsi/01-advanced-ospf/labs/enarsi-lab-01-01-ospf-troubleshooting/README.md) — المستوى المتقدم (ترشيح النوع 3).
 - [Lab ENARSI 02-01: EIGRP بالوضع المسمى](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md) — المستوى المتقدم (ترشيح وتقسيم أفق).
 - [Lab ENARSI 05-01: الـ Redistribution المتبادلة ومنع الـ Loops](../../../ccnp-enterprise/enarsi/05-route-redistribution/labs/enarsi-lab-05-01-mutual-redistribution/README.md) — مستوى الخبير.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.3.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 05](../../../ccnp-enterprise/enarsi/05-route-redistribution/README.md) و[وحدة ENARSI 04](../../../ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md).
 - مراجعة RIP وآلياته: [قسم RIPv2 في مناهج CCNA السابقة](../ccna-200-301-v1.1/L2-legacy-routing.md#legacy-ripv2).
 
@@ -629,7 +629,7 @@ R3# show ip ospf database external 192.0.2.0
 - [Lab ENCOR 06-01: الـ Redistribution المتبادلة بين OSPF وEIGRP](../../../ccnp-enterprise/encor/06-route-redistribution/labs/encor-lab-06-01-ospf-eigrp-mutual-redistribution/README.md) — المستوى المتقدم.
 - [Lab ENARSI 05-01: الـ Redistribution المتبادلة OSPF/EIGRP/BGP](../../../ccnp-enterprise/enarsi/05-route-redistribution/labs/enarsi-lab-05-01-mutual-redistribution/README.md) — مستوى الخبير.
 - [Lab ENARSI 10-01: عشر تذاكر استكشاف أعطال متعددة البروتوكولات](../../../ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) — مستوى الخبير.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.4.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 05: إعادة توزيع المسارات](../../../ccnp-enterprise/enarsi/05-route-redistribution/README.md) و[وحدة ENCOR 06](../../../ccnp-enterprise/encor/06-route-redistribution/README.md).
 - أقسام مرتبطة: [1.1 الـ Administrative Distance](#topic-1.1) و[1.2 خرائط المسارات](#topic-1.2) و[1.3 منع الـ Loops](#topic-1.3).
 
@@ -763,7 +763,7 @@ ABR# show ip ospf | begin Area 1
 - [Lab ENCOR 03-01: OSPF متعدد الـ Areas مع Stub وNSSA وتلخيص](../../../ccnp-enterprise/encor/03-ospf-advanced/labs/encor-lab-03-01-multi-area-ospf-stub-nssa/README.md) — المستوى المتقدم.
 - [Lab ENARSI 01-01: استكشاف أعطال OSPF متعدد الـ Areas والـ Summarization](../../../ccnp-enterprise/enarsi/01-advanced-ospf/labs/enarsi-lab-01-01-ospf-troubleshooting/README.md) — المستوى المتقدم.
 - [Lab ENCOR 04-01: EIGRP بالوضع المسمى مع Variance وStub وتلخيص](../../../ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.5.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 01: OSPF المتقدم](../../../ccnp-enterprise/enarsi/01-advanced-ospf/README.md) و[وحدة ENARSI 02: EIGRP المتقدم](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/README.md).
 - مراجعة: [OSPF متعدد الـ Areas في مناهج CCNA السابقة](../ccna-200-301-v1.1/L2-legacy-routing.md#legacy-ospf-multiarea).
 
@@ -904,7 +904,7 @@ Track 10
 #### اللابات وبنك الأسئلة
 
 - [Lab ENCOR 02-01: CEF والـ Administrative Distance وPBR متتبع بـ IP SLA](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/labs/encor-lab-02-01-cef-ad-pbr/README.md) — المستوى المتوسط.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.6.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 04: خرائط المسارات](../../../ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md) و[وحدة ENCOR 02: التوجيه المتقدم](../../../ccnp-enterprise/encor/02-advanced-layer3-routing/README.md).
 - أقسام مرتبطة: [1.2 خرائط المسارات](#topic-1.2)، وقرار الـ Forwarding الأساسي في [CCNA 3.2.a أطول تطابق](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.2.a).
 
@@ -1064,7 +1064,7 @@ CE1# ping 10.2.2.1
 
 - [Lab ENARSI 08-01: VRF-Lite مع عناوين متداخلة (و MPLS L3VPN إضافي)](../../../ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/labs/enarsi-lab-08-01-vrf-lite-and-l3vpn/README.md) — المستوى المتقدم.
 - [Lab ENCOR 08-01: VRF-Lite لعميلين مع GRE وIPsec](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/labs/encor-lab-08-01-vrf-lite-gre-ipsec-vti/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.7.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 08: VRF وMP-BGP](../../../ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) و[وحدة ENCOR 08: VRF وGRE وIPsec](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md).
 - قسم مرتبط: [الفصل 2 — تقنيات VPN](02-vpn-technologies.md).
 
@@ -1218,7 +1218,7 @@ Registered protocols: OSPF BGP CEF
 - لا يوجد في المستودع Lab مخصص لـ BFD حتى الآن؛ أقرب مادة عملية هي جوارات OSPF وEIGRP وBGP في الـ Labs أدناه، ويمكن إضافة BFD إليها تجريبياً.
 - [Lab ENARSI 02-01: EIGRP بالوضع المسمى وأعطال الـ Adjacency](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md) — المستوى المتقدم.
 - [Lab ENARSI 01-01: استكشاف أعطال OSPF](../../../ccnp-enterprise/enarsi/01-advanced-ospf/labs/enarsi-lab-01-01-ospf-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.8.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - الوحدات التي تذكر BFD عملياً: [وحدة ENCOR 05: BGP](../../../ccnp-enterprise/encor/05-bgp/README.md) و[وحدة ENCOR 07: بروتوكولات تكرار الـ Gateway](../../../ccnp-enterprise/encor/07-first-hop-redundancy/README.md)، ومعها [وحدة ENARSI 01: OSPF المتقدم](../../../ccnp-enterprise/enarsi/01-advanced-ospf/README.md).
 
 <a id="topic-1.9.a"></a>
@@ -1373,7 +1373,7 @@ EIGRP-IPv6 VR(ENT) Address-Family Protocol for AS(100)
 - لا يوجد في المستودع Lab مخصص لعائلة IPv6 في EIGRP؛ أقرب لابين بالوضع المسمى (IPv4) يمكن توسيعهما بعائلة IPv6:
 - [Lab ENCOR 04-01: EIGRP بالوضع المسمى مع Variance وStub](../../../ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) — المستوى المتوسط.
 - [Lab ENARSI 02-01: EIGRP بالوضع المسمى وأعطال الـ Adjacency](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.9.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 02: EIGRP المتقدم](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) (قسم EIGRP for IPv6) و[وحدة ENCOR 04: EIGRP](../../../ccnp-enterprise/encor/04-eigrp/README.md).
 - مراجعة: [EIGRP لـ IPv4](../ccna-200-301-v1.1/L2-legacy-routing.md#legacy-eigrp-ipv4) و[EIGRP لـ IPv6](../ccna-200-301-v1.1/L2-legacy-routing.md#legacy-eigrp-ipv6) في مناهج CCNA السابقة، و[VRF-Lite في القسم 1.7](#topic-1.7).
 
@@ -1542,7 +1542,7 @@ router eigrp ENT
 - [Lab ENCOR 04-01: EIGRP بالوضع المسمى](../../../ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) — المستوى المتوسط.
 - [Lab ENARSI 02-01: EIGRP بالوضع المسمى مع المصادقة وأعطال الـ Adjacency](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md) — المستوى المتقدم.
 - [Lab ENARSI 10-01: عشر تذاكر استكشاف أعطال](../../../ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) — مستوى الخبير.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.9.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 02: EIGRP المتقدم](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) و[وحدة ENCOR 04: EIGRP](../../../ccnp-enterprise/encor/04-eigrp/README.md).
 - قسم مرتبط: [1.9.a عائلات العناوين](#topic-1.9.a).
 
@@ -1684,7 +1684,7 @@ P 10.4.10.0/24, 1 successors, FD is 3328, serno 41
 
 - [Lab ENCOR 04-01: الخلفاء المجديون وVariance وStub](../../../ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) — المستوى المتوسط.
 - [Lab ENARSI 02-01: EIGRP بالوضع المسمى (اختيار المسار وأعطاله)](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.9.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 02: EIGRP المتقدم](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) و[وحدة ENCOR 04: EIGRP](../../../ccnp-enterprise/encor/04-eigrp/README.md).
 - أقسام مرتبطة: [1.9.d Stub](#topic-1.9.d) و[1.9.e الـ Load Balancing](#topic-1.9.e) و[1.9.f الـ Metrics](#topic-1.9.f).
 
@@ -1819,7 +1819,7 @@ R2# show ip eigrp neighbors detail | include Stub
 
 - [Lab ENCOR 04-01: فرع Stub بخيار connected/summary](../../../ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) — المستوى المتوسط.
 - [Lab ENARSI 02-01: فرع Stub ثنائي الاتصال وأعطاله](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.9.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 02: EIGRP المتقدم](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) (قسم Stub routing) و[وحدة ENCOR 04: EIGRP](../../../ccnp-enterprise/encor/04-eigrp/README.md).
 - أقسام مرتبطة: [1.9.c DUAL وSIA](#topic-1.9.c) و[1.5 الـ Summarization](#topic-1.5).
 
@@ -1951,7 +1951,7 @@ P 10.4.10.0/24, 1 successors, FD is 3328, serno 52
 
 - [Lab ENCOR 04-01: ضبط التأخير لإنشاء FS واستخدام variance 2](../../../ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) — المستوى المتوسط.
 - [Lab ENARSI 02-01: الـ Load Balancing غير المتساوي وأعطاله](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.9.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 02: EIGRP المتقدم](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) و[وحدة ENCOR 04: EIGRP](../../../ccnp-enterprise/encor/04-eigrp/README.md).
 - أقسام مرتبطة: [1.9.c اختيار المسار](#topic-1.9.c) و[1.9.f الـ Metrics](#topic-1.9.f).
 
@@ -2118,7 +2118,7 @@ R1(config-router)# offset-list 20 in 1000 GigabitEthernet0/1
 
 - [Lab ENCOR 04-01: ضبط التأخير والـ Metrics](../../../ccnp-enterprise/encor/04-eigrp/labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) — المستوى المتوسط.
 - [Lab ENARSI 02-01: EIGRP بالوضع المسمى (الـ Metrics والـ Load Balancing)](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/labs/enarsi-lab-02-01-eigrp-named-mode/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع؛ استخدم [محاكي الامتحانات](../../../exam/index.html).
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.9.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 02: EIGRP المتقدم](../../../ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) (قسم Metrics) و[وحدة ENCOR 04: EIGRP](../../../ccnp-enterprise/encor/04-eigrp/README.md).
 - أقسام مرتبطة: [1.9.c اختيار المسار](#topic-1.9.c) و[1.9.e الـ Load Balancing](#topic-1.9.e) و[1.4 الـ Metric الأولي عند الـ Redistribution](#topic-1.4).
 
@@ -2407,7 +2407,7 @@ R4# show interfaces GigabitEthernet0/2 | include MTU
 - [Lab ENARSI 10-01: عشر تذاكر استكشاف أعطال متعددة البروتوكولات](../../../ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) — مستوى الخبراء (expert).
 - [وحدة ENARSI 01: OSPF المتقدم](../../../ccnp-enterprise/enarsi/01-advanced-ospf/README.md) للشرح الكامل بالإنجليزية.
 - [الـ Adjacencies في OSPFv2 في كتاب CCNA](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.4.a).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/enarsi-300-410-v1.1/`.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.10.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-1.10.c"></a>
 ### 1.10.c — أنواع الشبكات والمناطق والراوترات والرابط الافتراضي في OSPF (Network types, area types, and router types; i) Point-to-point, multipoint, broadcast, nonbroadcast; ii) Area type: backbone, normal, transit, stub, NSSA, totally stub; iii) Internal router, backbone router, ABR, ASBR; iv) Virtual link)
@@ -2578,7 +2578,7 @@ O*IA  0.0.0.0/0 [110/2] via 10.2.34.3, 00:00:12, GigabitEthernet0/0
 - [Lab ENARSI 01-01: استكشاف أعطال OSPF متعدد الـ Areas (الـ Adjacency والـ Link الافتراضي والـ Summarization والفلترة)](../../../ccnp-enterprise/enarsi/01-advanced-ospf/labs/enarsi-lab-01-01-ospf-troubleshooting/README.md) — المستوى المتقدم (advanced).
 - [وحدة ENARSI 01: OSPF المتقدم](../../../ccnp-enterprise/enarsi/01-advanced-ospf/README.md) و[وحدة ENCOR 03: OSPF المتقدم](../../../ccnp-enterprise/encor/03-ospf-advanced/README.md).
 - [OSPFv2 متعدد الـ Areas في كتاب CCNA (الجزء القديم)](../ccna-200-301-v1.1/L2-legacy-routing.md#legacy-ospf-multiarea) و[نوع الشبكة نقطة إلى نقطة](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.4.b).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع.
+- بنك الأسئلة: [24 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/1.10.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-1.10.d"></a>
 ### 1.10.d — تفضيل المسارات في OSPF (Path preference)

@@ -1,0 +1,321 @@
+certification: az-802
+topic: "5.3.i"
+questions:
+  - id: az-802-5.3.i-q0001
+    difficulty: easy
+    type: single
+    question: "An initiator connects to an iSCSI Target Server through a firewall. Which TCP port must be allowed by default?"
+    choices:
+      - {id: A, text: "860", explanation: "Incorrect. 860 is a registered iSCSI system port but not the usual default."}
+      - {id: B, text: "3260", explanation: "Correct. iSCSI targets listen on TCP 3260."}
+      - {id: C, text: "2049", explanation: "Incorrect. This is NFS."}
+      - {id: D, text: "445", explanation: "Incorrect. This is SMB."}
+    answer: [B]
+    explanation: "Allow TCP 3260 between initiators and the target portal."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original
+
+  - id: az-802-5.3.i-q0002
+    difficulty: easy
+    type: single
+    question: "In iSCSI, what is the component that consumes storage called?"
+    choices:
+      - {id: A, text: "The initiator", explanation: "Correct. The initiator connects to targets and sees disks."}
+      - {id: B, text: "The target", explanation: "Incorrect. The target provides storage."}
+      - {id: C, text: "The portal", explanation: "Incorrect. A portal is an IP:port where targets listen."}
+      - {id: D, text: "The LUN", explanation: "Incorrect. A LUN is the presented disk."}
+    answer: [A]
+    explanation: "Windows includes the Microsoft iSCSI Initiator (MSiSCSI service)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/iscsi/", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server"]
+    source: original
+
+  - id: az-802-5.3.i-q0003
+    difficulty: easy
+    type: single
+    question: "Which role service turns Windows Server into an iSCSI storage provider?"
+    choices:
+      - {id: A, text: "Network Policy Server", explanation: "Incorrect. This is NPS for RADIUS."}
+      - {id: B, text: "Storage Replica", explanation: "Incorrect. This replicates volumes."}
+      - {id: C, text: "iSCSI Initiator", explanation: "Incorrect. Initiator is a client component included in Windows."}
+      - {id: D, text: "iSCSI Target Server", explanation: "Correct. Feature name FS-iSCSITarget-Server."}
+    answer: [D]
+    explanation: "iSCSI Target Server is a role service of File and Storage Services."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original
+
+  - id: az-802-5.3.i-q0004
+    difficulty: easy
+    type: single
+    question: "What file format does iSCSI Target Server use for its virtual disks on Windows Server 2012 R2 and later?"
+    choices:
+      - {id: A, text: "VMDK", explanation: "Incorrect. This is a VMware format."}
+      - {id: B, text: "ISO", explanation: "Incorrect. ISO is a read-only image."}
+      - {id: C, text: "VHDX", explanation: "Correct. VHDX is supported from 2012 R2; VHD also works."}
+      - {id: D, text: "WIM", explanation: "Incorrect. WIM is a Windows image format."}
+    answer: [C]
+    explanation: "VHDX virtual disks on iSCSI Target Server can be up to 64 TB in size."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server-limits"]
+    source: original
+
+  - id: az-802-5.3.i-q0005
+    difficulty: easy
+    type: single
+    question: "Which identifier format do iSCSI initiators and targets commonly use?"
+    choices:
+      - {id: A, text: "SID", explanation: "Incorrect. SIDs are security IDs."}
+      - {id: B, text: "IQN (iqn.1991-05.com.microsoft:...)", explanation: "Correct. IQN is the iSCSI Qualified Name."}
+      - {id: C, text: "UNC path such as \\\\fs01\\lun1", explanation: "Incorrect. UNC is for SMB."}
+      - {id: D, text: "MAC address of the first NIC", explanation: "Incorrect. MACs are layer-2 IDs."}
+    answer: [B]
+    explanation: "Targets allow initiators by IQN, IP, DNS name or MAC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original
+
+  - id: az-802-5.3.i-q0006
+    difficulty: medium
+    type: single
+    question: "What does mutual (reverse) CHAP add compared with one-way CHAP?"
+    choices:
+      - {id: A, text: "Support for more than 4 paths", explanation: "Incorrect. Not related to MPIO."}
+      - {id: B, text: "Automatic LUN discovery via iSNS", explanation: "Incorrect. Discovery is separate."}
+      - {id: C, text: "The initiator verifies the target too", explanation: "Correct. Both sides authenticate each other."}
+      - {id: D, text: "Encryption of all iSCSI data", explanation: "Incorrect. CHAP only authenticates; use IPsec for encryption."}
+    answer: [C]
+    explanation: "CHAP secrets must be 12–16 characters on Windows."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original
+
+  - id: az-802-5.3.i-q0007
+    difficulty: medium
+    type: single
+    question: "Which Windows feature should you install on the initiator to use two network paths to the same iSCSI LUN?"
+    choices:
+      - {id: A, text: "DFS Replication", explanation: "Incorrect. This replicates files."}
+      - {id: B, text: "SMB Multichannel on both hosts", explanation: "Incorrect. This is an SMB feature."}
+      - {id: C, text: "NIC Teaming on the iSCSI adapters", explanation: "Incorrect. MPIO, not teaming, is the recommended multipath method for iSCSI."}
+      - {id: D, text: "Multipath I/O (MPIO)", explanation: "Correct. MPIO gives failover and load balancing."}
+    answer: [D]
+    explanation: "Enable MPIO for iSCSI devices with Enable-MSDSMAutomaticClaim -BusType iSCSI."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server-limits", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server"]
+    source: original
+
+  - id: az-802-5.3.i-q0008
+    difficulty: medium
+    type: config-task
+    question: "On FS01 install iSCSI Target Server, create a 200 GB VHDX at E:\\iSCSI\\sql.vhdx, create target SQLTarget that allows initiator iqn.1991-05.com.microsoft:sql01.corp.example.com, and map the disk. Then on SQL01 connect persistently to portal 10.40.0.10. Write the PowerShell commands."
+    model_answer: |-
+      # FS01
+      Install-WindowsFeature -Name FS-iSCSITarget-Server -IncludeManagementTools
+      New-IscsiVirtualDisk -Path "E:\iSCSI\sql.vhdx" -SizeBytes 200GB
+      New-IscsiServerTarget -TargetName SQLTarget -InitiatorIds "IQN:iqn.1991-05.com.microsoft:sql01.corp.example.com"
+      Add-IscsiVirtualDiskTargetMapping -TargetName SQLTarget -Path "E:\iSCSI\sql.vhdx"
+      # SQL01
+      Start-Service MSiSCSI; Set-Service MSiSCSI -StartupType Automatic
+      New-IscsiTargetPortal -TargetPortalAddress 10.40.0.10
+      Get-IscsiTarget | Connect-IscsiTarget -IsPersistent $true
+    explanation: "After connecting, bring the disk online and initialize it on SQL01."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/", "https://learn.microsoft.com/en-us/powershell/module/iscsi/"]
+    source: original
+
+  - id: az-802-5.3.i-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. After a reboot SQL01 no longer sees its iSCSI disk. What is the likely cause?
+      ```
+      PS C:\> Get-IscsiSession | Select-Object TargetNodeAddress,IsPersistent
+      TargetNodeAddress                             IsPersistent
+      iqn.1991-05.com.microsoft:fs01-sqltarget-target   False
+      ```
+    choices:
+      - {id: A, text: "The session isn't persistent", explanation: "Correct. Use Connect-IscsiTarget -IsPersistent $true."}
+      - {id: B, text: "The target is on the wrong port", explanation: "Incorrect. The session was established."}
+      - {id: C, text: "CHAP is enabled", explanation: "Incorrect. CHAP doesn't cause reboot loss."}
+      - {id: D, text: "The VHDX is too large", explanation: "Incorrect. Size is not the issue."}
+    answer: [A]
+    explanation: "Persistent (favorite) targets reconnect automatically at startup."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/iscsi/", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server"]
+    source: original
+
+  - id: az-802-5.3.i-q0010
+    difficulty: medium
+    type: single
+    question: "Which Windows service must run on an initiator to connect to iSCSI targets?"
+    choices:
+      - {id: A, text: "MSiSCSI", explanation: "Correct. It is manual start by default."}
+      - {id: B, text: "LanmanServer", explanation: "Incorrect. This is the SMB server."}
+      - {id: C, text: "Netlogon", explanation: "Incorrect. This handles domain authentication."}
+      - {id: D, text: "WinTarget (iSCSI Target)", explanation: "Incorrect. This is the iSCSI Target service."}
+    answer: [A]
+    explanation: "iscsicpl.exe opens the iSCSI Initiator properties."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/iscsi/", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server"]
+    source: original
+
+  - id: az-802-5.3.i-q0011
+    difficulty: medium
+    type: single
+    question: "Which cmdlet presents an existing iSCSI virtual disk through a target?"
+    choices:
+      - {id: A, text: "New-IscsiTargetPortal", explanation: "Incorrect. This is for initiators."}
+      - {id: B, text: "Mount-VHD -Path E:\\iSCSI\\sql.vhdx", explanation: "Incorrect. This mounts the VHDX locally."}
+      - {id: C, text: "Add-IscsiVirtualDiskTargetMapping", explanation: "Correct. It maps the virtual disk to the target."}
+      - {id: D, text: "Connect-IscsiTarget", explanation: "Incorrect. This is an initiator cmdlet."}
+    answer: [C]
+    explanation: "Mapped disks become LUNs for the allowed initiators."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original
+
+  - id: az-802-5.3.i-q0012
+    difficulty: hard
+    type: single
+    question: "Two Hyper-V hosts in a cluster must share an iSCSI LUN. What must be true?"
+    choices:
+      - {id: A, text: "Only one host can ever connect", explanation: "Incorrect. Clusters share LUNs."}
+      - {id: B, text: "Both hosts need the same IQN", explanation: "Incorrect. IQNs must be unique."}
+      - {id: C, text: "The LUN must be formatted ReFS first", explanation: "Incorrect. Format is not the access control."}
+      - {id: D, text: "Both IQNs are allowed on the target", explanation: "Correct. Each initiator must be in the target's InitiatorIds."}
+    answer: [D]
+    explanation: "Use Set-IscsiServerTarget -InitiatorIds to add the second host."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original
+
+  - id: az-802-5.3.i-q0013
+    difficulty: hard
+    type: single
+    question: "How can you encrypt iSCSI traffic on the network?"
+    choices:
+      - {id: A, text: "Enable MPIO", explanation: "Incorrect. MPIO is about paths."}
+      - {id: B, text: "Use IPsec", explanation: "Correct. CHAP only authenticates; IPsec can encrypt."}
+      - {id: C, text: "Use the IQN as a key", explanation: "Incorrect. IQNs are names, not keys."}
+      - {id: D, text: "Enable mutual CHAP", explanation: "Incorrect. CHAP does not encrypt data."}
+    answer: [B]
+    explanation: "Also isolate iSCSI on a dedicated VLAN or network."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original
+
+  - id: az-802-5.3.i-q0014
+    difficulty: hard
+    type: single
+    question: "How many MPIO paths does the iSCSI Target Server limits table list as supported?"
+    choices:
+      - {id: A, text: "4", explanation: "Correct. The limit table lists 4 MPIO paths."}
+      - {id: B, text: "256", explanation: "Incorrect. This is the target instance limit."}
+      - {id: C, text: "1", explanation: "Incorrect. Connections per session is 1, not paths."}
+      - {id: D, text: "16", explanation: "Incorrect. Too many."}
+    answer: [A]
+    explanation: "Each session uses a single connection (MC/S is not supported)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server-limits"]
+    source: original
+
+  - id: az-802-5.3.i-q0015
+    difficulty: hard
+    type: multiple
+    question: "Which two best practices apply to iSCSI networks? (Choose two.)"
+    choices:
+      - {id: A, text: "Share iSCSI NICs with user traffic", explanation: "Incorrect. This causes contention."}
+      - {id: B, text: "Use MPIO instead of NIC Teaming for iSCSI", explanation: "Correct. MPIO is the supported way to use multiple paths."}
+      - {id: C, text: "Use dedicated NICs or VLANs for iSCSI", explanation: "Correct. Isolate storage traffic."}
+      - {id: D, text: "Use Wi-Fi for initiators", explanation: "Incorrect. Wireless is unreliable for storage."}
+      - {id: E, text: "Route iSCSI over the internet", explanation: "Incorrect. iSCSI is a LAN storage protocol."}
+    answer: [B, C]
+    explanation: "Jumbo frames can help if supported end to end."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original
+
+  - id: az-802-5.3.i-q0016
+    difficulty: medium
+    type: single
+    question: "Which cmdlet adds a target portal on an initiator?"
+    choices:
+      - {id: A, text: "Add-IscsiVirtualDiskTargetMapping", explanation: "Incorrect. This maps virtual disks."}
+      - {id: B, text: "New-IscsiTargetPortal", explanation: "Correct. It discovers targets on the portal."}
+      - {id: C, text: "New-IscsiServerTarget", explanation: "Incorrect. This creates a target on the target server."}
+      - {id: D, text: "New-SmbMapping", explanation: "Incorrect. This maps SMB shares."}
+    answer: [B]
+    explanation: "Then use Get-IscsiTarget and Connect-IscsiTarget."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/iscsi/", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server"]
+    source: original
+
+  - id: az-802-5.3.i-q0017
+    difficulty: easy
+    type: single
+    question: "Which tool opens the iSCSI Initiator GUI?"
+    choices:
+      - {id: A, text: "diskmgmt.msc", explanation: "Incorrect. Disk Management."}
+      - {id: B, text: "ncpa.cpl", explanation: "Incorrect. Network connections."}
+      - {id: C, text: "iscsicpl.exe", explanation: "Correct. It opens iSCSI Initiator Properties."}
+      - {id: D, text: "iscsitarget.msc", explanation: "Incorrect. Not a valid console."}
+    answer: [C]
+    explanation: "The first run asks to start the MSiSCSI service."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/iscsi/", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server"]
+    source: original
+
+  - id: az-802-5.3.i-q0018
+    difficulty: easy
+    type: single
+    question: "What is the maximum size of a VHDX virtual disk on iSCSI Target Server?"
+    choices:
+      - {id: A, text: "256 TB", explanation: "Incorrect. This is NTFS max."}
+      - {id: B, text: "16 TB", explanation: "Incorrect. This is the fixed VHD limit."}
+      - {id: C, text: "2 TB", explanation: "Incorrect. This is the VHD differencing limit."}
+      - {id: D, text: "64 TB", explanation: "Correct. Fixed, dynamic and differencing VHDX are up to 64 TB."}
+    answer: [D]
+    explanation: "Prefer VHDX over VHD for new iSCSI virtual disks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server-limits"]
+    source: original
+
+  - id: az-802-5.3.i-q0019
+    difficulty: medium
+    type: single
+    question: "Which role can centrally register and discover iSCSI targets and initiators?"
+    choices:
+      - {id: A, text: "iSNS Server", explanation: "Correct. Internet Storage Name Service provides discovery."}
+      - {id: B, text: "WSUS", explanation: "Incorrect. WSUS deploys updates."}
+      - {id: C, text: "DFS Namespaces", explanation: "Incorrect. DFS-N is for SMB paths."}
+      - {id: D, text: "DHCP Server", explanation: "Incorrect. DHCP leases addresses."}
+    answer: [A]
+    explanation: "In small setups you just add portals manually."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original
+
+  - id: az-802-5.3.i-q0020
+    difficulty: hard
+    type: single
+    question: "Can a standalone iSCSI Target Server be converted to a clustered iSCSI Target Server?"
+    choices:
+      - {id: A, text: "Yes, automatically when clustered", explanation: "Incorrect. Not supported."}
+      - {id: B, text: "No, conversion is not supported", explanation: "Correct. Configuration data would be lost."}
+      - {id: C, text: "Only on ReFS volumes", explanation: "Incorrect. File system doesn't matter."}
+      - {id: D, text: "Yes, with Set-IscsiServerTarget -Cluster", explanation: "Incorrect. No such parameter."}
+    answer: [B]
+    explanation: "Plan clustered iSCSI targets from the start."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server-limits"]
+    source: original
+
+  - id: az-802-5.3.i-q0021
+    difficulty: medium
+    type: single
+    question: "Which cmdlet creates the backing VHDX for an iSCSI LUN?"
+    choices:
+      - {id: A, text: "New-Partition", explanation: "Incorrect. This creates partitions."}
+      - {id: B, text: "New-VHD -Path E:\\iSCSI\\a.vhdx -Iscsi", explanation: "Incorrect. There is no -Iscsi parameter."}
+      - {id: C, text: "New-IscsiVirtualDisk", explanation: "Correct. It creates the virtual disk for iSCSI use."}
+      - {id: D, text: "New-VirtualDisk -StoragePoolFriendlyName Pool1", explanation: "Incorrect. This is Storage Spaces."}
+    answer: [C]
+    explanation: "Use -SizeBytes and the path on the target server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original
+
+  - id: az-802-5.3.i-q0022
+    difficulty: easy
+    type: single
+    question: "What is the iSCSI 'target' in a Windows deployment?"
+    choices:
+      - {id: A, text: "The client using storage", explanation: "Incorrect. That is the initiator."}
+      - {id: B, text: "A Storage Replica replication partner", explanation: "Incorrect. Not an iSCSI concept."}
+      - {id: C, text: "A DNS record", explanation: "Incorrect. Not a DNS concept."}
+      - {id: D, text: "The endpoint exposing LUNs", explanation: "Correct. Initiators connect to targets."}
+    answer: [D]
+    explanation: "One target can expose several virtual disks as LUNs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/iscsi/iscsi-target-server", "https://learn.microsoft.com/en-us/powershell/module/iscsitarget/"]
+    source: original

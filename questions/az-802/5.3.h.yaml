@@ -1,0 +1,318 @@
+certification: az-802
+topic: "5.3.h"
+questions:
+  - id: az-802-5.3.h-q0001
+    difficulty: easy
+    type: single
+    question: "Which file system must the Windows Server boot volume use?"
+    choices:
+      - {id: A, text: "FAT32 only", explanation: "Incorrect. Windows is not installed on FAT32."}
+      - {id: B, text: "NTFS", explanation: "Correct. ReFS is not bootable."}
+      - {id: C, text: "exFAT", explanation: "Incorrect. exFAT is for removable media."}
+      - {id: D, text: "ReFS", explanation: "Incorrect. ReFS can't be used for boot."}
+    answer: [B]
+    explanation: "The EFI system partition uses FAT32, but the Windows volume is NTFS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0002
+    difficulty: easy
+    type: single
+    question: "What is the maximum volume size of NTFS according to the ReFS/NTFS comparison?"
+    choices:
+      - {id: A, text: "2 TB", explanation: "Incorrect. This is the MBR limit."}
+      - {id: B, text: "35 PB", explanation: "Incorrect. This is the ReFS limit."}
+      - {id: C, text: "16 TB (with 4 KB clusters)", explanation: "Incorrect. This is not the listed limit."}
+      - {id: D, text: "256 TB", explanation: "Correct. ReFS supports up to 35 PB."}
+    answer: [D]
+    explanation: "NTFS maximum file size is also 256 TB in the comparison."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0003
+    difficulty: easy
+    type: single
+    question: "Which file system feature is available only on ReFS?"
+    choices:
+      - {id: A, text: "Block cloning", explanation: "Correct. Block clone remaps clusters instead of copying data."}
+      - {id: B, text: "Bootable volumes", explanation: "Incorrect. Only NTFS is bootable."}
+      - {id: C, text: "Disk quotas", explanation: "Incorrect. Quotas are NTFS-only."}
+      - {id: D, text: "Transactions", explanation: "Incorrect. Transactions are NTFS-only."}
+    answer: [A]
+    explanation: "Block cloning speeds up VHDX checkpoint merges and fixed VHDX creation."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/block-cloning", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0004
+    difficulty: easy
+    type: single
+    question: "Which feature is NOT available on ReFS?"
+    choices:
+      - {id: A, text: "Data Deduplication on Windows Server 2019+", explanation: "Incorrect. Dedup works on ReFS from 2019."}
+      - {id: B, text: "Access-control lists", explanation: "Incorrect. ACLs work on ReFS."}
+      - {id: C, text: "Shrinking volumes", explanation: "Correct. ReFS can't be shrunk."}
+      - {id: D, text: "BitLocker", explanation: "Incorrect. BitLocker works on ReFS."}
+    answer: [C]
+    explanation: "Use NTFS if you may need to shrink the volume later."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0005
+    difficulty: easy
+    type: single
+    question: "Which file system is recommended for Storage Spaces Direct volumes?"
+    choices:
+      - {id: A, text: "ReFS", explanation: "Correct. S2D volumes use CSVFS_ReFS for performance and resiliency."}
+      - {id: B, text: "UDF", explanation: "Incorrect. UDF is for optical media."}
+      - {id: C, text: "exFAT", explanation: "Incorrect. Not suitable."}
+      - {id: D, text: "FAT32", explanation: "Incorrect. Not suitable."}
+    answer: [A]
+    explanation: "Mirror-accelerated parity is available only with ReFS on S2D."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0006
+    difficulty: medium
+    type: single
+    question: "What do ReFS integrity streams provide?"
+    choices:
+      - {id: A, text: "File-level encryption", explanation: "Incorrect. Encryption is BitLocker or EFS."}
+      - {id: B, text: "Short names for old applications", explanation: "Incorrect. ReFS does not support short names."}
+      - {id: C, text: "Corruption-detecting checksums", explanation: "Correct. With mirror or parity, ReFS can repair from a good copy."}
+      - {id: D, text: "Compression of all data", explanation: "Incorrect. Not integrity streams."}
+    answer: [C]
+    explanation: "Metadata always has checksums; file data checksums are optional."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0007
+    difficulty: medium
+    type: single
+    question: "A file server needs NTFS disk quotas, short 8.3 names and the ability to shrink the volume. Which file system should you choose?"
+    choices:
+      - {id: A, text: "CSVFS_ReFS", explanation: "Incorrect. This is ReFS on CSV."}
+      - {id: B, text: "exFAT", explanation: "Incorrect. Not suitable for a file server."}
+      - {id: C, text: "ReFS", explanation: "Incorrect. ReFS lacks these features."}
+      - {id: D, text: "NTFS", explanation: "Correct. All three features are NTFS-only."}
+    answer: [D]
+    explanation: "Choose ReFS for VM storage, large volumes and resiliency."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which two features are supported on both NTFS and ReFS? (Choose two.)"
+    choices:
+      - {id: A, text: "BitLocker encryption", explanation: "Correct. Both support BitLocker."}
+      - {id: B, text: "Object IDs", explanation: "Incorrect. NTFS-only."}
+      - {id: C, text: "Booting Windows", explanation: "Incorrect. Only NTFS is bootable."}
+      - {id: D, text: "Transactions", explanation: "Incorrect. NTFS-only."}
+      - {id: E, text: "Hard links", explanation: "Correct. Both support hard links."}
+    answer: [A, E]
+    explanation: "ACLs, sparse files, mount points and the USN journal are also common features."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0009
+    difficulty: medium
+    type: config-task
+    question: "Format new volume F: on disk 3 as ReFS with a 64 KB cluster size for VHDX storage, and E: on disk 4 as NTFS with a 4 KB cluster size for user data. Write the PowerShell commands."
+    model_answer: |-
+      New-Partition -DiskNumber 3 -UseMaximumSize -DriveLetter F |
+          Format-Volume -FileSystem ReFS -AllocationUnitSize 65536 -NewFileSystemLabel "VMs" -Confirm:$false
+      New-Partition -DiskNumber 4 -UseMaximumSize -DriveLetter E |
+          Format-Volume -FileSystem NTFS -AllocationUnitSize 4096 -NewFileSystemLabel "Users" -Confirm:$false
+    explanation: "Cluster size can't be changed after formatting; choose it based on the workload."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What is the most likely reason for the error?
+      ```
+      PS C:\> Resize-Partition -DriveLetter V -Size 500GB
+      Resize-Partition : Size Not Supported
+      PS C:\> (Get-Volume -DriveLetter V).FileSystem
+      ReFS
+      ```
+    choices:
+      - {id: A, text: "The volume needs chkdsk first", explanation: "Incorrect. ReFS does not use chkdsk."}
+      - {id: B, text: "ReFS volumes can't be shrunk", explanation: "Correct. Shrinking is NTFS-only."}
+      - {id: C, text: "The disk is MBR", explanation: "Incorrect. Partition style is not shown as the cause."}
+      - {id: D, text: "The volume is BitLocker-protected", explanation: "Incorrect. BitLocker doesn't block resizing."}
+    answer: [B]
+    explanation: "To reduce space, move data to a smaller new volume."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0011
+    difficulty: hard
+    type: single
+    question: "What happens when Hyper-V merges a checkpoint on a ReFS volume?"
+    choices:
+      - {id: A, text: "It isn't supported on ReFS", explanation: "Incorrect. Checkpoints work on ReFS."}
+      - {id: B, text: "Block cloning makes it fast", explanation: "Correct. Data blocks are remapped, not copied."}
+      - {id: C, text: "It is slower than on NTFS", explanation: "Incorrect. ReFS is faster for merges."}
+      - {id: D, text: "It needs Data Deduplication", explanation: "Incorrect. Not required."}
+    answer: [B]
+    explanation: "Creating fixed VHDX files is also fast thanks to sparse VDL."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/block-cloning", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0012
+    difficulty: hard
+    type: single
+    question: "Why should SAN-backed CSVs usually be formatted NTFS rather than ReFS?"
+    choices:
+      - {id: A, text: "ReFS can't be used on any CSV", explanation: "Incorrect. ReFS is supported on CSV."}
+      - {id: B, text: "ReFS needs RDMA on SAN", explanation: "Incorrect. Not the reason."}
+      - {id: C, text: "No Direct I/O for ReFS on SAN", explanation: "Correct. IO is redirected through the coordinator node."}
+      - {id: D, text: "NTFS supports block cloning", explanation: "Incorrect. Block clone is ReFS-only."}
+    answer: [C]
+    explanation: "On Storage Spaces Direct, ReFS is still the recommended file system for CSVs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0013
+    difficulty: hard
+    type: single
+    question: "On which Windows Server version is file system encryption (EFS) supported on ReFS?"
+    choices:
+      - {id: A, text: "Windows Server 2025", explanation: "Correct. EFS on ReFS was added in Windows Server 2025."}
+      - {id: B, text: "Windows Server 2012 R2", explanation: "Incorrect. Not supported there."}
+      - {id: C, text: "Windows Server 2016", explanation: "Incorrect. Not supported there."}
+      - {id: D, text: "Windows Server 2019", explanation: "Incorrect. Not supported there."}
+    answer: [A]
+    explanation: "BitLocker works on ReFS in all supported versions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0014
+    difficulty: medium
+    type: single
+    question: "Which file system offers file-level snapshots on Windows Server 2022 and later?"
+    choices:
+      - {id: A, text: "FAT32", explanation: "Incorrect. Not available."}
+      - {id: B, text: "exFAT", explanation: "Incorrect. Not available."}
+      - {id: C, text: "NTFS", explanation: "Incorrect. Not available on NTFS."}
+      - {id: D, text: "ReFS", explanation: "Correct. File-level snapshots are a ReFS feature."}
+    answer: [D]
+    explanation: "Volume snapshots (VSS) are available on both NTFS and ReFS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0015
+    difficulty: easy
+    type: single
+    question: "Which file system supports Transactions (TxF)?"
+    choices:
+      - {id: A, text: "ReFS", explanation: "Incorrect. ReFS does not support TxF."}
+      - {id: B, text: "NTFS", explanation: "Correct. Transactions are NTFS-only."}
+      - {id: C, text: "exFAT", explanation: "Incorrect. No TxF support."}
+      - {id: D, text: "FAT32", explanation: "Incorrect. No TxF support."}
+    answer: [B]
+    explanation: "TxF is deprecated for new development but remains on NTFS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0016
+    difficulty: medium
+    type: single
+    question: "Which file system feature lets you limit the space each user can use on a volume, without FSRM?"
+    choices:
+      - {id: A, text: "Sparse VDL", explanation: "Incorrect. This zeros files quickly."}
+      - {id: B, text: "ReFS integrity streams", explanation: "Incorrect. Integrity streams detect corruption."}
+      - {id: C, text: "Block cloning", explanation: "Incorrect. This speeds up copies."}
+      - {id: D, text: "NTFS disk quotas", explanation: "Correct. Per-user quotas are an NTFS feature."}
+    answer: [D]
+    explanation: "FSRM offers folder-level quotas with templates and notifications."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which two NTFS features are unavailable on ReFS? (Choose two.)"
+    choices:
+      - {id: A, text: "Use on removable media", explanation: "Correct. ReFS isn't supported on removable media."}
+      - {id: B, text: "Access-control lists", explanation: "Incorrect. Both support ACLs."}
+      - {id: C, text: "Page file support", explanation: "Incorrect. Both support the page file."}
+      - {id: D, text: "Mount points", explanation: "Incorrect. Both support mount points."}
+      - {id: E, text: "Offloaded Data Transfer (ODX)", explanation: "Correct. ODX is NTFS-only."}
+    answer: [A, E]
+    explanation: "Also NTFS-only: transactions, object IDs, disk quotas, booting and shrinking."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0018
+    difficulty: hard
+    type: single
+    question: "A ReFS volume on a two-way mirror space reports a checksum mismatch on a file. What does ReFS do?"
+    choices:
+      - {id: A, text: "Repairs it from the good mirror copy", explanation: "Correct. Integrity streams plus mirroring allow automatic repair."}
+      - {id: B, text: "Deletes the file", explanation: "Incorrect. ReFS does not delete files."}
+      - {id: C, text: "Takes the volume offline immediately", explanation: "Incorrect. It stays online."}
+      - {id: D, text: "Runs chkdsk at next boot", explanation: "Incorrect. ReFS does not need chkdsk."}
+    answer: [A]
+    explanation: "If no good copy exists, the corrupt data is removed from the namespace and logged."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0019
+    difficulty: medium
+    type: single
+    question: "Which cmdlet enables integrity streams on an existing file on ReFS?"
+    choices:
+      - {id: A, text: "chkdsk F: /integrity /f /x /scan", explanation: "Incorrect. chkdsk has no such switch."}
+      - {id: B, text: "Set-Volume -DriveLetter F -IntegrityStreams $true", explanation: "Incorrect. No such parameter."}
+      - {id: C, text: "Set-FileIntegrity -FileName F:\\vm\\data.vhdx -Enable $true", explanation: "Correct. Set-FileIntegrity turns integrity on or off."}
+      - {id: D, text: "Repair-Volume -DriveLetter F -Integrity -Scan", explanation: "Incorrect. No such parameter."}
+    answer: [C]
+    explanation: "Get-FileIntegrity shows the current setting."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0020
+    difficulty: easy
+    type: single
+    question: "What is the maximum file name length on both NTFS and ReFS?"
+    choices:
+      - {id: A, text: "255 Unicode characters", explanation: "Correct. Both have the same file name limit."}
+      - {id: B, text: "64 characters", explanation: "Incorrect. Too small."}
+      - {id: C, text: "32,767 characters", explanation: "Incorrect. That is the path length limit."}
+      - {id: D, text: "8 characters plus a 3-character extension", explanation: "Incorrect. That is old 8.3 naming."}
+    answer: [A]
+    explanation: "Maximum path length is about 32K Unicode characters on both."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0021
+    difficulty: medium
+    type: single
+    question: "What is the ReFS data integrity scanner (scrubber)?"
+    choices:
+      - {id: A, text: "A tool that shrinks ReFS volumes", explanation: "Incorrect. ReFS can't be shrunk."}
+      - {id: B, text: "A task that scans for latent corruption", explanation: "Correct. It finds and repairs corruption before it is read."}
+      - {id: C, text: "A BitLocker key backup task", explanation: "Incorrect. Not related to BitLocker."}
+      - {id: D, text: "A dedup job for chunk stores", explanation: "Incorrect. That is dedup scrubbing."}
+    answer: [B]
+    explanation: "Proactive scanning complements checksums and Storage Spaces repairs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original
+
+  - id: az-802-5.3.h-q0022
+    difficulty: easy
+    type: single
+    question: "Which file system includes self-healing metadata checksums by default?"
+    choices:
+      - {id: A, text: "NTFS", explanation: "Incorrect. NTFS uses a log and chkdsk."}
+      - {id: B, text: "FAT32", explanation: "Incorrect. No checksums."}
+      - {id: C, text: "exFAT", explanation: "Incorrect. No metadata checksums."}
+      - {id: D, text: "ReFS", explanation: "Correct. ReFS checks metadata integrity."}
+    answer: [D]
+    explanation: "NTFS uses self-healing via the journal and online scanning instead."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/refs/refs-overview"]
+    source: original

@@ -154,7 +154,7 @@ PE1# traceroute 10.255.0.2 source Loopback0
 - [Lab ENARSI 06-01: قلب MPLS مع LDP فوق OSPF والتحقق من التسميات وقلب خالٍ من BGP](../../../ccnp-enterprise/enarsi/06-mpls-fundamentals/labs/enarsi-lab-06-01-mpls-ldp-core/README.md) — المستوى المتوسط (intermediate).
 - [وحدة ENARSI 06: أساسيات MPLS](../../../ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md) للشرح الكامل بالإنجليزية.
 - [الموضوع 2.2 في هذا الفصل](#topic-2.2) لخدمة L3VPN فوق MPLS.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/enarsi-300-410-v1.1/`.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/2.1.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-2.2"></a>
 ### 2.2 — شبكات MPLS الافتراضية الخاصة على الطبقة الثالثة (Describe MPLS Layer 3 VPN)

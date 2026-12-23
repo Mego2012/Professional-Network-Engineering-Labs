@@ -157,7 +157,7 @@ router ospf 1
 - [وحدة ENCOR 12: SD-Access](../../../ccnp-enterprise/encor/12-sd-access/README.md) لمقارنة الحرم التقليدي بالـ Fabric.
 - [وحدة ENCOR 01: التحويل المتقدم في الطبقة الثانية](../../../ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) لتبعات تصميم الطبقة الثانية.
 - مراجعة CCNA: [1.2.a المعمارية ثنائية الطبقات](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.a)، و[1.2.b المعمارية ثلاثية الطبقات](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.b)، و[1.2.c معمارية الـ Backbone Area والأوراق](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.c)، و[1.2.f البنية المحلية والسحابة](../ccna-200-301-v1.1/01-network-fundamentals.md#topic-1.2.f).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/1.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-1.1.b"></a>
 ### 1.1.b — تقنيات التوافر العالي: التكرار وFHRP وSSO (High availability techniques such as redundancy, FHRP, and SSO)
@@ -302,7 +302,7 @@ interface Vlan10
 - [Lab 07-01: HSRPv2 مع التتبع ومقارنة VRRP وGLBP](../../../ccnp-enterprise/encor/07-first-hop-redundancy/labs/encor-lab-07-01-hsrp-vrrp-glbp/README.md) — المستوى المتوسط.
 - [وحدة ENCOR 07: بروتوكولات تكرار الـ Gateway الأولى](../../../ccnp-enterprise/encor/07-first-hop-redundancy/README.md).
 - مراجعة CCNA: [3.5 مفاهيم FHRP](../ccna-200-301-v1.1/03-ip-connectivity.md#topic-3.5)، و[L1.3 التكديس وStackWise Virtual](../ccna-200-301-v1.1/L1-legacy-switching.md#legacy-switch-stacking).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/1.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-1.2.a"></a>
 ### 1.2.a — عناصر مستويي التحكم والبيانات في SD-WAN (SD-WAN control and data planes elements)
@@ -451,7 +451,7 @@ SYSTEM IP      SITE ID  STATE  SOURCE TLOC   REMOTE TLOC    ...  DETECT MULTIPLI
 - [Lab 11-01: الطبقة التحتية لـ SD-WAN وTunnels لكل نقل وتصميم الـ Policies](../../../ccnp-enterprise/encor/11-sd-wan-architecture/labs/encor-lab-11-01-sdwan-underlay-and-policy-design/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 11: معمارية Catalyst SD-WAN](../../../ccnp-enterprise/encor/11-sd-wan-architecture/README.md).
 - القسم التالي: [1.2.b مزايا SD-WAN وحدوده](#topic-1.2.b).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/1.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-1.2.b"></a>
 ### 1.2.b — مزايا حل Catalyst SD-WAN وحدوده (Benefits and limitations of Catalyst SD-WAN solution)
@@ -576,7 +576,7 @@ policy
 - [Lab 11-01: الطبقة التحتية لـ SD-WAN وTunnels لكل نقل وتصميم الـ Policies](../../../ccnp-enterprise/encor/11-sd-wan-architecture/labs/encor-lab-11-01-sdwan-underlay-and-policy-design/README.md) — المستوى المتقدم، ويحاكي AAR بـ IP SLA وPBR، وDIA بـ NAT.
 - [وحدة ENCOR 11: معمارية Catalyst SD-WAN](../../../ccnp-enterprise/encor/11-sd-wan-architecture/README.md).
 - القسم السابق: [1.2.a عناصر مستويي التحكم والبيانات](#topic-1.2.a)، ومراجعة الـ QoS في [1.4](#topic-1.4).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/1.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-1.3.a"></a>
 ### 1.3.a — عناصر مستويي التحكم والبيانات في SD-Access (SD-Access control and data planes elements)
@@ -715,7 +715,7 @@ IPv4 Role-based permissions from group 10:Employees to group 20:Cameras:
 - [Lab 12-01: LISP Fabric فوق طبقة تحتية IS-IS](../../../ccnp-enterprise/encor/12-sd-access/labs/encor-lab-12-01-lisp-fabric-isis-underlay/README.md) — المستوى المتقدم، يبني عقدة تحكم وحافتين بـ LISP ويربط كل جهاز بدوره في SD-Access.
 - [وحدة ENCOR 12: SD-Access](../../../ccnp-enterprise/encor/12-sd-access/README.md)، و[وحدة ENCOR 08: VRF وGRE وIPsec وLISP وVXLAN](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md).
 - أقسام مرتبطة: [2.3.a LISP](02-virtualization.md#topic-2.3.a)، و[2.3.b VXLAN](02-virtualization.md#topic-2.3.b).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/1.3.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-1.3.b"></a>
 ### 1.3.b — تعايش الحرم التقليدي مع SD-Access (Traditional campus interoperating with SD-Access)
@@ -864,7 +864,7 @@ router bgp 65002
 - لتمرين VRF-lite الذي يقوم عليه تسليم الطبقة الثالثة: [Lab 08-01: VRF-Lite مع GRE فوق IPsec وVTI](../../../ccnp-enterprise/encor/08-vrf-gre-and-ipsec/labs/encor-lab-08-01-vrf-lite-gre-ipsec-vti/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 12: SD-Access](../../../ccnp-enterprise/encor/12-sd-access/README.md).
 - أقسام مرتبطة: [1.3.a عناصر SD-Access](#topic-1.3.a)، و[2.2.a VRF](02-virtualization.md#topic-2.2.a).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/1.3.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 
 <a id="topic-1.4"></a>
 ### 1.4 — قراءة إعدادات جودة الخدمة وتفسيرها (Interpret QoS configurations)
@@ -1026,4 +1026,4 @@ Tc = 1,562,500 × 8 ÷ 50,000,000 = 0.25 ثانية. الحركة ضمن Bc تم
 - [Lab 10-01: تصنيف MQC وDSCP Tag وLLQ هرمي مع التشكيل والضبط](../../../ccnp-enterprise/encor/10-qos/labs/encor-lab-10-01-mqc-dscp-llq-policing-shaping/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 10: الـ QoS](../../../ccnp-enterprise/encor/10-qos/README.md).
 - مراجعة CCNA: [4.7 سلوك الـ Hop في QoS](../ccna-200-301-v1.1/04-ip-services.md#topic-4.7).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/1.4.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).

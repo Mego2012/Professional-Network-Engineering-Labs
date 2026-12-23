@@ -142,7 +142,7 @@ sequenceDiagram
 - [Lab 02-05: DNS بين الـ Forests وثقة الـ Forest بالمصادقة الانتقائية](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-forest-trust-dns/README.md) — المستوى المتوسط.
 - [Lab 03-01-02: DNS المنقسم بالـ Policies وتفويض المنطقة الفرعية](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-02-dns-split-brain-delegation/README.md) — المستوى المتوسط.
 - [Lab 02-05-03: استكشاف أعطال ثقة الـ Forests](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-03-trust-troubleshooting/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة لهذا الموضوع بعد.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-01: DNS Server](../../../windows-server/03-network-services/01-dns-server/README.md) و[وحدة 02-05: الثقة وتكامل DNS](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) للشرح بالإنجليزية.
 
 <a id="topic-4.1.b"></a>
@@ -300,7 +300,7 @@ flowchart LR
 - [Lab 02-05-02: مناطق DNS المتكاملة مع AD والسجلات والتفويض والمنطقة الجذعية](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-02-ad-integrated-dns-zones/README.md) — المستوى الأساسي.
 - [Lab 03-01-02: DNS المنقسم بالـ Policies وتفويض المنطقة الفرعية وأمان النقل](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-02-dns-split-brain-delegation/README.md) — المستوى المتوسط.
 - [Lab 03-01-03: البحث عن أعطال حل الأسماء — سجلات قديمة وتنظيف وLoop إعادة توجيه وDNSSEC](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-03-dns-resolution-failure-hunt/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة لهذا الموضوع بعد.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-01: DNS Server](../../../windows-server/03-network-services/01-dns-server/README.md) للشرح بالإنجليزية.
 - مراجعة أنواع السجلات من منظور الشبكات: [كتاب CCNA v2.0 — القسم 4.4](../ccna-200-301-v2.0/04-services-and-security.md#topic-4.4).
 
@@ -443,7 +443,7 @@ flowchart TD
 - [Lab 02-05: DNS بين الـ Forests وثقة الـ Forest](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-forest-trust-dns/README.md) — المستوى المتوسط.
 - [Lab 03-01-02: DNS المنقسم بالـ Policies وتفويض المنطقة الفرعية](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-02-dns-split-brain-delegation/README.md) — المستوى المتوسط.
 - [Lab 03-01-03: البحث عن أعطال حل الأسماء — بما فيها Loop إعادة التوجيه](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-03-dns-resolution-failure-hunt/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة لهذا الموضوع بعد.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-01: DNS Server](../../../windows-server/03-network-services/01-dns-server/README.md) و[وحدة 02-05: الثقة وتكامل DNS](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/README.md).
 
 <a id="topic-4.1.d"></a>
@@ -584,7 +584,7 @@ flowchart LR
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد في المستودع حالياً Lab لحل الأسماء الهجين مع Azure، ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.1.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-01: DNS Server](../../../windows-server/03-network-services/01-dns-server/README.md) — أقرب وحدة، وفيها المعيدات الشرطية وذكر Azure DNS Private Resolver.
 - [Lab 03-01: مناطق DNS والتوجيه الشرطي](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-dns-zones-dnssec/README.md) — المستوى الأساسي، لتطبيق المعيد الشرطي الذي يقوم عليه الحل الهجين.
 - القسم [4.1.c](#topic-4.1.c) لإعادة التوجيه، والقسم [4.2.b](#topic-4.2.b) لعناوين الشبكات الافتراضية.
@@ -734,7 +734,7 @@ flowchart TD
 
 - [Lab 03-01: مناطق DNS والنقل الآمن والتوجيه الشرطي وDNSSEC](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-dns-zones-dnssec/README.md) — المستوى الأساسي.
 - [Lab 03-01-02: DNS المنقسم بالـ Policies وتفويض المنطقة الفرعية وأمان النقل](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-02-dns-split-brain-delegation/README.md) — المستوى المتوسط.
-- لا يوجد Lab متقدم لـ DNS Policies حالياً، ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.1.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-01: DNS Server](../../../windows-server/03-network-services/01-dns-server/README.md) للشرح بالإنجليزية.
 
 <a id="topic-4.1.f"></a>
@@ -875,7 +875,7 @@ sequenceDiagram
 
 - [Lab 03-01: مناطق DNS والنقل الآمن والتوجيه الشرطي وDNSSEC](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-dns-zones-dnssec/README.md) — المستوى الأساسي.
 - [Lab 03-01-03: البحث عن أعطال حل الأسماء — بما فيها DNSSEC](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-03-dns-resolution-failure-hunt/README.md) — المستوى المتقدم.
-- لا يوجد Lab متوسط لـ DNSSEC حالياً، ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.1.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-01: DNS Server](../../../windows-server/03-network-services/01-dns-server/README.md) للشرح بالإنجليزية.
 
 <a id="topic-4.2.a"></a>
@@ -1003,7 +1003,7 @@ sequenceDiagram
 - [Lab 03-02: DHCP Failover مع Cisco Relay Agent وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-dhcp-failover/README.md) — المستوى الأساسي.
 - [Lab 03-02-02: تصميم DHCP متعدد النطاقات بالـ Policies والنطاق الفائق والحجوزات وترحيل DHCPv6](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-02-dhcp-multiscope-policies-ipv6/README.md) — المستوى المتوسط.
 - [Lab 03-02-03: استعادة حالة Failover وإعادة بناء الشريك واحتواء DHCP المارق](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-03-dhcp-failover-recovery-rogue/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة لهذا الموضوع بعد.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-02: DHCP وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/README.md) للشرح بالإنجليزية.
 - الـ Relay Agent من جهة الموجه: [كتاب CCNA — القسم 4.6](../ccna-200-301-v1.1/04-ip-services.md#topic-4.6).
 
@@ -1142,7 +1142,7 @@ flowchart TD
 
 #### اللابات وبنك الأسئلة
 
-- لا يوجد في المستودع حالياً Lab مخصص لاستكشاف عناوين IP في بيئة هجينة مع Azure، ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-02: DHCP وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/README.md) — أقرب وحدة، وفيها جدول أعطال DHCP وIPAM لتتبع مساحات العناوين.
 - [Lab 03-02-03: استعادة حالة Failover واحتواء DHCP المارق](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-03-dhcp-failover-recovery-rogue/README.md) — المستوى المتقدم، للجزء المحلي من استكشاف الأعطال.
 - القسم [4.1.d](#topic-4.1.d) لإعداد DNS في الشبكات الافتراضية.
@@ -1264,7 +1264,7 @@ flowchart LR
 
 - [Lab 03-02: DHCP Failover مع Cisco Relay Agent وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-dhcp-failover/README.md) — المستوى الأساسي.
 - [Lab 03-02-02: تصميم DHCP متعدد النطاقات بالـ Policies والنطاق الفائق والحجوزات وترحيل DHCPv6](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-02-dhcp-multiscope-policies-ipv6/README.md) — المستوى المتوسط.
-- لا يوجد Lab متقدم مخصص للنطاقات حالياً، ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.2.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-02: DHCP وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/README.md) للشرح بالإنجليزية.
 
 <a id="topic-4.2.d"></a>
@@ -1385,7 +1385,7 @@ flowchart TD
 - [Lab 03-02: DHCP Failover مع Cisco Relay Agent وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-dhcp-failover/README.md) — المستوى الأساسي.
 - [Lab 03-02-02: تصميم DHCP متعدد النطاقات بالـ Policies والنطاق الفائق والحجوزات](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-02-dhcp-multiscope-policies-ipv6/README.md) — المستوى المتوسط.
 - [Lab 03-02-03: استعادة حالة Failover وإعادة بناء الشريك واحتواء DHCP المارق](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-03-dhcp-failover-recovery-rogue/README.md) — المستوى المتقدم.
-- لا يوجد بنك أسئلة لهذا الموضوع بعد.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.2.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-02: DHCP وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/README.md) للشرح بالإنجليزية.
 
 <a id="topic-4.2.e"></a>
@@ -1526,6 +1526,6 @@ stateDiagram-v2
 
 - [Lab 03-02: DHCP Failover مع Cisco Relay Agent وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-dhcp-failover/README.md) — المستوى الأساسي.
 - [Lab 03-02-03: استعادة حالة Failover وإعادة بناء الشريك واحتواء DHCP المارق](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-03-dhcp-failover-recovery-rogue/README.md) — المستوى المتقدم.
-- لا يوجد Lab متوسط مخصص للإتاحة العالية لـ DHCP حالياً، ولا بنك أسئلة لهذا الموضوع.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.2.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-02: DHCP وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/README.md) للشرح بالإنجليزية.
 - الـ Relay Agent بعنوانين من جهة الموجه: [كتاب CCNA — القسم 4.6](../ccna-200-301-v1.1/04-ip-services.md#topic-4.6).

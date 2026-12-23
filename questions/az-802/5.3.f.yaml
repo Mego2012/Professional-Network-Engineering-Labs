@@ -1,0 +1,321 @@
+certification: az-802
+topic: "5.3.f"
+questions:
+  - id: az-802-5.3.f-q0001
+    difficulty: easy
+    type: single
+    question: "What does SMB Direct use to move data between servers?"
+    choices:
+      - {id: A, text: "Fibre Channel host bus adapters", explanation: "Incorrect. FC is a SAN technology."}
+      - {id: B, text: "Wi-Fi adapters", explanation: "Incorrect. Wireless adapters do not support RDMA."}
+      - {id: C, text: "RDMA-capable network adapters", explanation: "Correct. RDMA moves data with little CPU involvement."}
+      - {id: D, text: "USB 3 controllers on each host", explanation: "Incorrect. USB is not used."}
+    answer: [C]
+    explanation: "SMB Direct gives high throughput, low latency and low CPU use."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0002
+    difficulty: easy
+    type: single
+    question: "Which three RDMA technologies are commonly used with SMB Direct?"
+    choices:
+      - {id: A, text: "iWARP, RoCE and InfiniBand", explanation: "Correct. All three provide RDMA transport."}
+      - {id: B, text: "802.11ax, 802.3af and 802.1X", explanation: "Incorrect. These are wireless, PoE and NAC standards."}
+      - {id: C, text: "SATA, SAS and NVMe", explanation: "Incorrect. These are drive interfaces."}
+      - {id: D, text: "PPP, HDLC and Frame Relay", explanation: "Incorrect. These are WAN link protocols."}
+    answer: [A]
+    explanation: "RoCE needs a lossless network configuration such as DCB with PFC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-performance-tuning-nics"]
+    source: original
+
+  - id: az-802-5.3.f-q0003
+    difficulty: easy
+    type: single
+    question: "Is SMB Direct enabled by default on Windows Server?"
+    choices:
+      - {id: A, text: "No, a license key is needed", explanation: "Incorrect. No license is needed."}
+      - {id: B, text: "Yes, automatically", explanation: "Correct. It is configured and used when RDMA adapters are present."}
+      - {id: C, text: "Only on domain controllers", explanation: "Incorrect. DCs are not special."}
+      - {id: D, text: "Only after installing the Hyper-V role", explanation: "Incorrect. Hyper-V is not required."}
+    answer: [B]
+    explanation: "Once disabled, SMB Direct must be manually re-enabled."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0004
+    difficulty: easy
+    type: single
+    question: "Which SMB feature detects RDMA capability and enables SMB Direct?"
+    choices:
+      - {id: A, text: "SMB over QUIC", explanation: "Incorrect. QUIC is an internet transport."}
+      - {id: B, text: "SMB signing", explanation: "Incorrect. Signing is a security feature."}
+      - {id: C, text: "SMB compression on the share", explanation: "Incorrect. Compression reduces data size."}
+      - {id: D, text: "SMB Multichannel", explanation: "Correct. Without Multichannel, SMB uses plain TCP/IP."}
+    answer: [D]
+    explanation: "Disabling Multichannel prevents clients from using SMB Direct."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0005
+    difficulty: easy
+    type: single
+    question: "Which cmdlet on a file server shows whether its interfaces are RDMA-capable for SMB?"
+    choices:
+      - {id: A, text: "Get-SmbServerNetworkInterface", explanation: "Correct. It lists RDMA capability per interface."}
+      - {id: B, text: "Get-SmbOpenFile -IncludeHidden", explanation: "Incorrect. This lists open files."}
+      - {id: C, text: "Get-NetIPAddress -AddressFamily IPv4", explanation: "Incorrect. This lists IP addresses."}
+      - {id: D, text: "Get-SmbShare", explanation: "Incorrect. This lists shares."}
+    answer: [A]
+    explanation: "On the client use Get-SmbClientNetworkInterface."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0006
+    difficulty: medium
+    type: single
+    question: "Which command disables RDMA for all interfaces on a server?"
+    choices:
+      - {id: A, text: "Disable-NetAdapterBinding -ComponentID ms_tcpip", explanation: "Incorrect. This unbinds IPv4."}
+      - {id: B, text: "Set-SmbServerConfiguration -EnableSMBQUIC $false", explanation: "Incorrect. This disables QUIC."}
+      - {id: C, text: "Set-NetAdapterAdvancedProperty -Name * -RegistryKeyword *RSS -RegistryValue 0", explanation: "Incorrect. RSS is receive-side scaling."}
+      - {id: D, text: "Set-NetOffloadGlobalSetting -NetworkDirect Disabled", explanation: "Correct. NetworkDirect is the internal name for RDMA support."}
+    answer: [D]
+    explanation: "Disable-NetAdapterRdma <name> disables RDMA on one adapter."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0007
+    difficulty: medium
+    type: single
+    question: "Which Windows client editions can use SMB Direct as a client?"
+    choices:
+      - {id: A, text: "None; only servers use SMB Direct", explanation: "Incorrect. Some client editions are supported."}
+      - {id: B, text: "Any edition, as a server too", explanation: "Incorrect. Windows clients can't act as SMB Direct servers."}
+      - {id: C, text: "Enterprise and Pro for Workstations", explanation: "Correct. Education and Pro 22H2 clean installs are also supported."}
+      - {id: D, text: "Home and Home N editions only", explanation: "Incorrect. Home is not listed."}
+    answer: [C]
+    explanation: "Windows 10/11 are client-only for SMB Direct."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which two cmdlets verify that SMB Direct is in use during a large copy? (Choose two.)"
+    choices:
+      - {id: A, text: "Get-NetAdapterRdma", explanation: "Correct. Shows whether RDMA is enabled on adapters."}
+      - {id: B, text: "Get-SmbMultichannelConnection", explanation: "Correct. Shows RDMA-capable connections in use."}
+      - {id: C, text: "Get-SmbShareAccess", explanation: "Incorrect. This shows share permissions."}
+      - {id: D, text: "Get-DhcpServerv4Lease", explanation: "Incorrect. This shows DHCP leases."}
+      - {id: E, text: "Get-DnsClientCache", explanation: "Incorrect. This shows DNS cache entries."}
+    answer: [A, B]
+    explanation: "Performance counters for SMB Direct Connection also show RDMA activity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0009
+    difficulty: medium
+    type: config-task
+    question: "On HV01 (client) and FS01 (server), check that adapters SMB1 and SMB2 have RDMA enabled, enable it if needed, and confirm SMB sees RDMA. Write the PowerShell commands."
+    model_answer: |-
+      Get-NetAdapterRdma -Name "SMB1","SMB2"
+      Enable-NetAdapterRdma -Name "SMB1","SMB2"
+      # On FS01
+      Get-SmbServerNetworkInterface | Where-Object RdmaCapable
+      # On HV01
+      Get-SmbClientNetworkInterface | Where-Object RdmaCapable
+      Get-SmbMultichannelConnection
+    explanation: "SMB Multichannel must be enabled on both sides for SMB Direct to be used."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. File copies from HV01 to FS01 do not use RDMA. What is the cause?
+      ```
+      PS C:\> Get-SmbClientConfiguration | Select-Object EnableMultiChannel
+      EnableMultiChannel
+      ------------------
+      False
+      ```
+    choices:
+      - {id: A, text: "RDMA works only over Wi-Fi", explanation: "Incorrect. RDMA uses wired adapters."}
+      - {id: B, text: "Client Multichannel is off", explanation: "Correct. Multichannel is needed to detect RDMA."}
+      - {id: C, text: "The server must run SMB 1.0", explanation: "Incorrect. SMB Direct needs SMB 3."}
+      - {id: D, text: "The share needs SMB encryption", explanation: "Incorrect. Encryption is not required."}
+    answer: [B]
+    explanation: "Fix with Set-SmbClientConfiguration -EnableMultiChannel $true."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0011
+    difficulty: medium
+    type: single
+    question: "Which RDMA technology typically needs Data Center Bridging with Priority Flow Control?"
+    choices:
+      - {id: A, text: "TCP offload", explanation: "Incorrect. This is not an RDMA type."}
+      - {id: B, text: "RoCE", explanation: "Correct. RoCE runs over Ethernet and needs a lossless config."}
+      - {id: C, text: "InfiniBand", explanation: "Incorrect. InfiniBand is its own fabric."}
+      - {id: D, text: "iWARP", explanation: "Incorrect. iWARP runs over TCP and handles loss."}
+    answer: [B]
+    explanation: "DCB must be configured on hosts and switches for RoCE."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-performance-tuning-nics"]
+    source: original
+
+  - id: az-802-5.3.f-q0012
+    difficulty: medium
+    type: single
+    question: "Which port is used by SMB Direct over iWARP in addition to TCP 445?"
+    choices:
+      - {id: A, text: "TCP 5985", explanation: "Incorrect. This is WinRM HTTP."}
+      - {id: B, text: "UDP 443", explanation: "Incorrect. This is SMB over QUIC."}
+      - {id: C, text: "TCP 3260", explanation: "Incorrect. This is iSCSI."}
+      - {id: D, text: "TCP 5445", explanation: "Correct. iWARP SMB uses port 5445."}
+    answer: [D]
+    explanation: "Firewalls between iWARP hosts must allow 5445."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-replica/storage-replica-frequently-asked-questions", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct"]
+    source: original
+
+  - id: az-802-5.3.f-q0013
+    difficulty: hard
+    type: single
+    question: "Before Windows Server 2022, what happened when SMB encryption was enabled on an RDMA connection?"
+    choices:
+      - {id: A, text: "RDMA ran about as slow as TCP", explanation: "Correct. Encryption disabled direct data placement."}
+      - {id: B, text: "Encryption was silently ignored", explanation: "Incorrect. Encryption was applied."}
+      - {id: C, text: "The connection used SMB 1.0", explanation: "Incorrect. SMB 1.0 is not used."}
+      - {id: D, text: "RDMA switched to QUIC", explanation: "Incorrect. QUIC is not used for RDMA."}
+    answer: [A]
+    explanation: "Windows Server 2022 and Windows 11 encrypt before placement, with minor overhead."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0014
+    difficulty: hard
+    type: single
+    question: "Which workloads benefit most from SMB Direct?"
+    choices:
+      - {id: A, text: "Web browsing", explanation: "Incorrect. Not a storage workload."}
+      - {id: B, text: "Print queues", explanation: "Incorrect. Not a high-throughput workload."}
+      - {id: C, text: "Hyper-V and SQL Server over SMB", explanation: "Correct. Remote file storage behaves like local storage."}
+      - {id: D, text: "Email clients on laptops", explanation: "Incorrect. Not latency-sensitive storage."}
+    answer: [C]
+    explanation: "S2D also uses SMB Direct for east-west traffic."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0015
+    difficulty: hard
+    type: single
+    question: "Which command removes the SMB Direct feature?"
+    choices:
+      - {id: A, text: "Set-SmbServerConfiguration -EnableSMB2Protocol $false -Force -Confirm:$false", explanation: "Incorrect. This disables SMB 2/3."}
+      - {id: B, text: "Remove-SmbShare -Name SMBDirect -Force -Confirm:$false", explanation: "Incorrect. This removes a share."}
+      - {id: C, text: "Uninstall-WindowsFeature -Name FS-SMB1 -Remove -Restart", explanation: "Incorrect. This removes SMB 1.0."}
+      - {id: D, text: "Disable-WindowsOptionalFeature -Online -FeatureName SMBDirect", explanation: "Correct. This disables SMB Direct entirely."}
+    answer: [D]
+    explanation: "Normally you don't need to disable SMB Direct."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0016
+    difficulty: medium
+    type: single
+    question: "What is a benefit of SMB Direct compared with SMB over TCP?"
+    choices:
+      - {id: A, text: "No need for network adapters", explanation: "Incorrect. Adapters are required."}
+      - {id: B, text: "Automatic file deduplication", explanation: "Incorrect. Not related."}
+      - {id: C, text: "Lower CPU use per byte", explanation: "Correct. The NIC moves data directly into memory."}
+      - {id: D, text: "Built-in internet access", explanation: "Incorrect. RDMA is a datacenter fabric."}
+    answer: [C]
+    explanation: "It also gives higher throughput and lower latency."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about SMB Direct are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It needs at least two computers with RDMA NICs", explanation: "Correct. Both ends need RDMA."}
+      - {id: B, text: "It works only with InfiniBand", explanation: "Incorrect. iWARP and RoCE also work."}
+      - {id: C, text: "It needs Storage Spaces", explanation: "Incorrect. SMB Direct is a transport."}
+      - {id: D, text: "Windows 10/11 can't be SMB Direct servers", explanation: "Correct. They are client-only."}
+      - {id: E, text: "It needs SMB 1.0", explanation: "Incorrect. It is an SMB 3 feature."}
+    answer: [A, D]
+    explanation: "SMB Direct is available from Windows Server 2012."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0018
+    difficulty: medium
+    type: single
+    question: "Which cmdlet enables RDMA on one adapter named SMB1?"
+    choices:
+      - {id: A, text: "Enable-NetAdapterRdma -Name SMB1", explanation: "Correct. It turns on RDMA for that adapter."}
+      - {id: B, text: "Set-SmbShare -Name SMB1 -Rdma $true", explanation: "Incorrect. Shares have no RDMA setting."}
+      - {id: C, text: "Enable-NetAdapter -Name SMB1 -Rdma", explanation: "Incorrect. Enable-NetAdapter has no -Rdma."}
+      - {id: D, text: "Set-NetAdapter -Name SMB1 -Rdma On", explanation: "Incorrect. This parameter does not exist."}
+    answer: [A]
+    explanation: "Disable-NetAdapterRdma does the opposite."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0019
+    difficulty: easy
+    type: single
+    question: "Which SMB version introduced SMB Direct?"
+    choices:
+      - {id: A, text: "SMB 2.1", explanation: "Incorrect. SMB 2.1 has no RDMA support."}
+      - {id: B, text: "SMB 3.0", explanation: "Correct. Windows Server 2012 introduced SMB 3.0 with SMB Direct."}
+      - {id: C, text: "SMB 2.0", explanation: "Incorrect. SMB 2.0 has no RDMA support."}
+      - {id: D, text: "SMB 1.0", explanation: "Incorrect. SMB 1.0 has no RDMA support."}
+    answer: [B]
+    explanation: "SMB 3.x also introduced Multichannel and transparent failover."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0020
+    difficulty: hard
+    type: single
+    question: "A test shows similar copy times with RDMA on and off. What is a good first check?"
+    choices:
+      - {id: A, text: "Format the share with FAT32", explanation: "Incorrect. FAT32 is unsuitable."}
+      - {id: B, text: "Check RdmaCapable on both ends", explanation: "Correct. If one side is not RDMA-capable, SMB uses TCP."}
+      - {id: C, text: "Enable SMB 1.0", explanation: "Incorrect. This lowers security."}
+      - {id: D, text: "Increase the DNS record TTL values", explanation: "Incorrect. DNS is unrelated."}
+    answer: [B]
+    explanation: "Use Get-SmbServerNetworkInterface and Get-SmbClientNetworkInterface."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.3.f-q0021
+    difficulty: medium
+    type: single
+    question: "Which cmdlet shows whether RDMA is enabled on each physical adapter?"
+    choices:
+      - {id: A, text: "Get-NetAdapterVmq", explanation: "Incorrect. This shows virtual machine queues."}
+      - {id: B, text: "Get-NetAdapterLso", explanation: "Incorrect. This shows large send offload."}
+      - {id: C, text: "Get-NetAdapterRss -Name *", explanation: "Incorrect. This shows receive-side scaling."}
+      - {id: D, text: "Get-NetAdapterRdma", explanation: "Correct. It lists the Enabled state per adapter."}
+    answer: [D]
+    explanation: "Enable-NetAdapterRdma and Disable-NetAdapterRdma change the setting."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-performance-tuning-nics"]
+    source: original
+
+  - id: az-802-5.3.f-q0022
+    difficulty: easy
+    type: single
+    question: "Which performance counter set shows SMB Direct activity on a server?"
+    choices:
+      - {id: A, text: "SMB Direct Connection", explanation: "Correct. These counters show RDMA traffic for SMB."}
+      - {id: B, text: "DNS Server", explanation: "Incorrect. These counters show DNS activity."}
+      - {id: C, text: "Print Queue and Spooler", explanation: "Incorrect. These counters show printing."}
+      - {id: D, text: "Terminal Services Sessions", explanation: "Incorrect. These counters show RDS sessions."}
+    answer: [A]
+    explanation: "Also check RDMA Activity counters on the adapters."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original

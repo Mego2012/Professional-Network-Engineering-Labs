@@ -1,0 +1,318 @@
+certification: az-802
+topic: "5.3.c"
+questions:
+  - id: az-802-5.3.c-q0001
+    difficulty: easy
+    type: single
+    question: "Which Windows Server edition is required for Storage Spaces Direct?"
+    choices:
+      - {id: A, text: "Standard", explanation: "Incorrect. Standard does not include S2D."}
+      - {id: B, text: "Essentials", explanation: "Incorrect. Essentials does not include S2D."}
+      - {id: C, text: "Any edition with Hyper-V", explanation: "Incorrect. Hyper-V availability does not decide."}
+      - {id: D, text: "Datacenter", explanation: "Correct. S2D is a Datacenter edition feature."}
+    answer: [D]
+    explanation: "S2D runs on a failover cluster of Datacenter servers with local drives."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-hardware-requirements"]
+    source: original
+
+  - id: az-802-5.3.c-q0002
+    difficulty: easy
+    type: single
+    question: "What is the supported number of servers in a Storage Spaces Direct cluster?"
+    choices:
+      - {id: A, text: "Exactly 4", explanation: "Incorrect. Any count from 2 to 16 is supported."}
+      - {id: B, text: "3 to 64", explanation: "Incorrect. 64 is the failover cluster node limit, not S2D."}
+      - {id: C, text: "2 to 16", explanation: "Correct. S2D supports from 2 to 16 servers."}
+      - {id: D, text: "1 to 4", explanation: "Incorrect. A single server is not S2D, and more than 4 is supported."}
+    answer: [C]
+    explanation: "Two-node clusters need a witness (cloud or file share)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-hardware-requirements"]
+    source: original
+
+  - id: az-802-5.3.c-q0003
+    difficulty: easy
+    type: single
+    question: "Which drives does S2D automatically use as cache?"
+    choices:
+      - {id: A, text: "The fastest drive type present", explanation: "Correct. For example NVMe in NVMe + SSD, or SSD in SSD + HDD."}
+      - {id: B, text: "The drives in the first server only", explanation: "Incorrect. Every server has cache drives."}
+      - {id: C, text: "The largest drives", explanation: "Incorrect. Size does not decide cache."}
+      - {id: D, text: "Drives selected by the RAID controller", explanation: "Incorrect. S2D does not use RAID controllers."}
+    answer: [A]
+    explanation: "In all-flash single-type deployments no cache is needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/cache", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-hardware-requirements"]
+    source: original
+
+  - id: az-802-5.3.c-q0004
+    difficulty: easy
+    type: single
+    question: "Which cmdlet enables Storage Spaces Direct on a validated cluster?"
+    choices:
+      - {id: A, text: "New-StoragePool -Direct", explanation: "Incorrect. S2D creates its pool itself."}
+      - {id: B, text: "Enable-ClusterStorageSpacesDirect", explanation: "Correct. It claims drives, creates the pool and configures cache."}
+      - {id: C, text: "Enable-StorageSpaces -Direct", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: D, text: "Install-WindowsFeature S2D", explanation: "Incorrect. There is no S2D feature name."}
+    answer: [B]
+    explanation: "Run Test-Cluster with the Storage Spaces Direct tests first."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-storage-spaces-direct", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0005
+    difficulty: easy
+    type: single
+    question: "Which file system is recommended for S2D volumes?"
+    choices:
+      - {id: A, text: "FAT32", explanation: "Incorrect. FAT32 is not suitable."}
+      - {id: B, text: "exFAT", explanation: "Incorrect. exFAT is for removable media."}
+      - {id: C, text: "ReFS (as CSVFS_ReFS)", explanation: "Correct. ReFS adds checksums and fast VHDX operations."}
+      - {id: D, text: "NTFS with 4 KB clusters only", explanation: "Incorrect. NTFS is supported but ReFS is recommended."}
+    answer: [C]
+    explanation: "Mirror-accelerated parity requires ReFS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-storage-spaces-direct", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0006
+    difficulty: medium
+    type: single
+    question: "How much extra memory per server does Microsoft require for S2D metadata?"
+    choices:
+      - {id: A, text: "1 GB per TB of capacity drives", explanation: "Incorrect. The requirement is per TB of cache."}
+      - {id: B, text: "4 GB per TB of cache capacity", explanation: "Correct. Calculated per server from its cache drives."}
+      - {id: C, text: "No additional memory", explanation: "Incorrect. Metadata needs memory."}
+      - {id: D, text: "16 GB per server, fixed", explanation: "Incorrect. It scales with cache capacity."}
+    answer: [B]
+    explanation: "Example: 2 × 1.6 TB cache drives = 3.2 TB → about 12.8 GB of RAM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-hardware-requirements"]
+    source: original
+
+  - id: az-802-5.3.c-q0007
+    difficulty: medium
+    type: single
+    question: "What is the minimum size of an S2D cache device?"
+    choices:
+      - {id: A, text: "32 GB", explanation: "Correct. Cache devices must be 32 GB or larger."}
+      - {id: B, text: "200 GB", explanation: "Incorrect. This is the recommended boot drive size."}
+      - {id: C, text: "1 TB", explanation: "Incorrect. This is not the minimum."}
+      - {id: D, text: "4 GB", explanation: "Incorrect. This is the standalone pool disk minimum."}
+    answer: [A]
+    explanation: "At least two cache devices per server are required when the pool uses a cache."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-hardware-requirements"]
+    source: original
+
+  - id: az-802-5.3.c-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which two hardware designs are NOT supported for S2D? (Choose two.)"
+    choices:
+      - {id: A, text: "Direct-attached NVMe drives", explanation: "Incorrect. NVMe is supported."}
+      - {id: B, text: "SAS HBAs with SAS drives", explanation: "Incorrect. Simple HBAs are supported."}
+      - {id: C, text: "Direct-attached SATA drives", explanation: "Incorrect. SATA is supported."}
+      - {id: D, text: "Shared SAS enclosures connected to multiple servers", explanation: "Correct. Shared storage and MPIO are not supported."}
+      - {id: E, text: "Hardware RAID controllers presenting volumes", explanation: "Correct. S2D needs direct access to drives."}
+    answer: [D, E]
+    explanation: "Drives must be local to each server and present unique IDs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-hardware-requirements"]
+    source: original
+
+  - id: az-802-5.3.c-q0009
+    difficulty: medium
+    type: single
+    question: "Which volume resiliency is recommended for a 3-node S2D cluster?"
+    choices:
+      - {id: A, text: "Dual parity", explanation: "Incorrect. Dual parity needs at least four servers."}
+      - {id: B, text: "Two-way mirror only", explanation: "Incorrect. Possible, but less resilient than three-way."}
+      - {id: C, text: "Simple", explanation: "Incorrect. Simple has no resiliency."}
+      - {id: D, text: "Three-way mirror", explanation: "Correct. It tolerates two simultaneous failures."}
+    answer: [D]
+    explanation: "With four or more servers you can also use dual parity and mirror-accelerated parity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/fault-tolerance", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0010
+    difficulty: medium
+    type: single
+    question: "What is the capacity efficiency of a three-way mirror?"
+    choices:
+      - {id: A, text: "50%", explanation: "Incorrect. This is two-way mirror."}
+      - {id: B, text: "33.3%", explanation: "Correct. Each byte is stored three times."}
+      - {id: C, text: "80%", explanation: "Incorrect. This is a large dual parity efficiency."}
+      - {id: D, text: "66.7%", explanation: "Incorrect. This is not a mirror efficiency."}
+    answer: [B]
+    explanation: "Mirror is fast but capacity-hungry; parity is more efficient."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/fault-tolerance", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0011
+    difficulty: medium
+    type: config-task
+    question: "Validate servers S2D-N1 to S2D-N4, create cluster S2DCLU with IP 10.50.0.50 and no storage, enable Storage Spaces Direct, and create a 2 TB three-way mirror CSV volume named VM01. Write the PowerShell commands."
+    model_answer: |-
+      Test-Cluster -Node S2D-N1,S2D-N2,S2D-N3,S2D-N4 -Include "Storage Spaces Direct","Inventory","Network","System Configuration"
+      New-Cluster -Name S2DCLU -Node S2D-N1,S2D-N2,S2D-N3,S2D-N4 -StaticAddress 10.50.0.50 -NoStorage
+      Enable-ClusterStorageSpacesDirect
+      New-Volume -StoragePoolFriendlyName "S2D*" -FriendlyName VM01 -FileSystem CSVFS_ReFS `
+          -ResiliencySettingName Mirror -PhysicalDiskRedundancy 2 -Size 2TB
+    explanation: "PhysicalDiskRedundancy 2 with Mirror gives a three-way mirror."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-storage-spaces-direct", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0012
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. You are patching node S2D-N2. What should you do before restarting it?
+      ```
+      PS C:\> Get-StorageJob
+      Name     JobState  PercentComplete
+      Repair   Running   47
+      ```
+    choices:
+      - {id: A, text: "Run Remove-ClusterNode on S2D-N2", explanation: "Incorrect. Removing the node is not maintenance."}
+      - {id: B, text: "Disable S2D on the cluster", explanation: "Incorrect. This is destructive."}
+      - {id: C, text: "Wait until the repair job completes", explanation: "Correct. Restarting another node during repair can reduce resiliency further."}
+      - {id: D, text: "Restart now; jobs continue automatically", explanation: "Incorrect. That risks data unavailability."}
+    answer: [C]
+    explanation: "Process: Suspend-ClusterNode -Drain, patch, Resume-ClusterNode, wait for jobs, next node."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-storage-spaces-direct", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0013
+    difficulty: medium
+    type: single
+    question: "Which cmdlet puts an S2D node into maintenance and moves its roles away?"
+    choices:
+      - {id: A, text: "Suspend-ClusterNode -Drain", explanation: "Correct. Draining moves roles; S2D handles storage maintenance mode."}
+      - {id: B, text: "Disable-ClusterStorageSpacesDirect", explanation: "Incorrect. This disables S2D."}
+      - {id: C, text: "Stop-ClusterNode -Force", explanation: "Incorrect. This stops the cluster service abruptly."}
+      - {id: D, text: "Remove-StoragePool", explanation: "Incorrect. This deletes the pool."}
+    answer: [A]
+    explanation: "Afterward run Resume-ClusterNode -Failback Immediate and check Get-StorageJob."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-storage-spaces-direct", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0014
+    difficulty: hard
+    type: single
+    question: "A 2-node S2D cluster must tolerate a server failure and a drive failure at the same time. What should you use?"
+    choices:
+      - {id: A, text: "Dual parity", explanation: "Incorrect. Dual parity needs at least four servers."}
+      - {id: B, text: "Three-way mirror", explanation: "Incorrect. Three-way mirror needs at least three servers."}
+      - {id: C, text: "A simple space with a hot spare", explanation: "Incorrect. Simple has no resiliency."}
+      - {id: D, text: "Nested resiliency", explanation: "Correct. Nested resiliency is designed for two-node clusters."}
+    answer: [D]
+    explanation: "Nested two-way mirror has 25% efficiency; nested mirror-accelerated parity is more efficient."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/nested-resiliency", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/fault-tolerance", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0015
+    difficulty: hard
+    type: single
+    question: "In an S2D cluster with NVMe cache and HDD capacity, what does the cache do?"
+    choices:
+      - {id: A, text: "Caches both reads and writes", explanation: "Correct. With HDD capacity, the cache serves reads and writes."}
+      - {id: B, text: "Caches only reads", explanation: "Incorrect. Writes are also cached."}
+      - {id: C, text: "Caches only writes", explanation: "Incorrect. That is the behavior with SSD capacity."}
+      - {id: D, text: "Nothing; NVMe is used for capacity", explanation: "Incorrect. The fastest drives become cache."}
+    answer: [A]
+    explanation: "With NVMe cache and SSD capacity only writes are cached."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/cache"]
+    source: original
+
+  - id: az-802-5.3.c-q0016
+    difficulty: hard
+    type: single
+    question: "Which resiliency type can only be used with four or more servers and combines a mirror tier with a parity tier?"
+    choices:
+      - {id: A, text: "Nested two-way mirror", explanation: "Incorrect. This is for two-node clusters."}
+      - {id: B, text: "Two-way mirror", explanation: "Incorrect. This works with two servers."}
+      - {id: C, text: "Simple", explanation: "Incorrect. Simple has no resiliency."}
+      - {id: D, text: "Mirror-accelerated parity", explanation: "Correct. Writes land in mirror, then move to parity."}
+    answer: [D]
+    explanation: "It requires ReFS and balances performance and capacity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/fault-tolerance", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which two practices are recommended when sizing an S2D pool? (Choose two.)"
+    choices:
+      - {id: A, text: "Leave reserve capacity for in-place repairs", explanation: "Correct. About one capacity drive per server, up to four."}
+      - {id: B, text: "Use hot spare drives in every server", explanation: "Incorrect. S2D uses reserve capacity instead of hot spares."}
+      - {id: C, text: "Use the same number and type of drives in every server", explanation: "Correct. Drive symmetry is required."}
+      - {id: D, text: "Fill the pool to 100%", explanation: "Incorrect. No room would remain for repairs."}
+      - {id: E, text: "Mix RAID volumes and raw drives", explanation: "Incorrect. RAID volumes are not supported."}
+    answer: [A, C]
+    explanation: "Reserve capacity lets S2D repair immediately after a drive failure."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-hardware-requirements"]
+    source: original
+
+  - id: az-802-5.3.c-q0018
+    difficulty: medium
+    type: single
+    question: "Which network design is recommended for 4+ node S2D clusters?"
+    choices:
+      - {id: A, text: "Wi-Fi 6 links for east-west storage traffic", explanation: "Incorrect. Wireless is not supported."}
+      - {id: B, text: "A single 10 Gbps NIC per node", explanation: "Incorrect. Two or more connections are recommended."}
+      - {id: C, text: "RDMA-capable NICs at 25 Gbps or faster", explanation: "Correct. RDMA (iWARP or RoCE) lowers latency and CPU use."}
+      - {id: D, text: "1 Gbps NICs with teaming", explanation: "Incorrect. 1 Gbps is too slow."}
+    answer: [C]
+    explanation: "Small 2–3 node clusters need at least 10 Gbps."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-hardware-requirements", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-direct"]
+    source: original
+
+  - id: az-802-5.3.c-q0019
+    difficulty: easy
+    type: single
+    question: "What type of cluster volume are S2D volumes usually created as?"
+    choices:
+      - {id: A, text: "Dynamic disks", explanation: "Incorrect. S2D does not use dynamic disks."}
+      - {id: B, text: "Cluster Shared Volumes (CSV)", explanation: "Correct. All nodes can access CSV volumes at once."}
+      - {id: C, text: "iSCSI targets", explanation: "Incorrect. S2D uses local drives."}
+      - {id: D, text: "Mount points on the witness", explanation: "Incorrect. Witness disks are small quorum disks."}
+    answer: [B]
+    explanation: "Volumes appear under C:\\ClusterStorage on every node."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-storage-spaces-direct", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0020
+    difficulty: hard
+    type: single
+    question: "A 4-node cluster needs maximum capacity efficiency for an archive volume. Which choice fits?"
+    choices:
+      - {id: A, text: "Nested two-way mirror", explanation: "Incorrect. This has 25% efficiency."}
+      - {id: B, text: "Two-way mirror", explanation: "Incorrect. This has 50% efficiency."}
+      - {id: C, text: "Dual parity", explanation: "Correct. Dual parity is more space-efficient than mirroring at scale."}
+      - {id: D, text: "Three-way mirror", explanation: "Incorrect. This has 33.3% efficiency."}
+    answer: [C]
+    explanation: "Dual parity efficiency grows with node count (50% at 4 nodes, up to 80% at larger sizes)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/fault-tolerance", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0021
+    difficulty: medium
+    type: single
+    question: "Which cluster validation test category must pass for S2D?"
+    choices:
+      - {id: A, text: "Active Directory replication", explanation: "Incorrect. Not a cluster validation category."}
+      - {id: B, text: "DNS zone transfer", explanation: "Incorrect. Not a cluster validation category."}
+      - {id: C, text: "Hyper-V Configuration only", explanation: "Incorrect. This is not sufficient."}
+      - {id: D, text: "Storage Spaces Direct", explanation: "Correct. Test-Cluster -Include \"Storage Spaces Direct\" checks S2D requirements."}
+    answer: [D]
+    explanation: "Include Inventory, Network and System Configuration too."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-storage-spaces-direct", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original
+
+  - id: az-802-5.3.c-q0022
+    difficulty: easy
+    type: single
+    question: "What witness should a 2-node S2D cluster in a branch with internet access use?"
+    choices:
+      - {id: A, text: "A cloud witness in Azure Storage", explanation: "Correct. It avoids a third on-site server."}
+      - {id: B, text: "No witness is needed", explanation: "Incorrect. Two nodes need a witness."}
+      - {id: C, text: "A third node in the same cluster", explanation: "Incorrect. That makes it a 3-node cluster."}
+      - {id: D, text: "A disk witness on S2D", explanation: "Incorrect. S2D volumes are not used as witness disks."}
+    answer: [A]
+    explanation: "A file share witness on another server is another supported option."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/deploy-storage-spaces-direct", "https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/storage-spaces-direct-overview"]
+    source: original

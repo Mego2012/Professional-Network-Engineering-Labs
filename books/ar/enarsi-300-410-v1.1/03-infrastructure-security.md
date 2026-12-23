@@ -166,7 +166,7 @@ flowchart TD
 
 - [Lab ENARSI 09-01: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم، وفيه AAA مع TACACS+ واحتياط محلي.
 - [Lab ENCOR 14-01: أمان البنية التحتية: AAA وiACL وCoPP وuRPF](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع، وأسئلة المراجعة أعلاه بديل مؤقت.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/3.1.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة ENCOR 14: أمان الشبكة](../../../ccnp-enterprise/encor/14-network-security/README.md) للشرح بالإنجليزية.
 - [القسم 5.8 في كتاب CCNA: مفاهيم AAA](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.8) لمراجعة الأساسيات.
 
@@ -310,7 +310,7 @@ flowchart TD
 
 - [Lab ENCOR 14-01: أمان البنية التحتية: AAA وiACL وCoPP وuRPF](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم، وفيه قائمة حماية البنية التحتية iACL.
 - [Lab ENARSI 10-01: عشر تذاكر أعطال متعددة البروتوكولات](../../../ccnp-enterprise/enarsi/10-advanced-troubleshooting/labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) — مستوى الخبير، وفيه تذاكر قوائم تقطع الـ Adjacency.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/3.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة CCNA 13: الـ ACLs](../../../ccna/13-access-control-lists/README.md).
 - [القسم 5.6 في كتاب CCNA: إعداد الـ ACLs](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.6) لمراجعة الأساسيات.
 
@@ -448,7 +448,7 @@ flowchart LR
 #### اللابات وبنك الأسئلة
 
 - [Lab ENARSI 09-01: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم، وفيه عناوين IPv6 وحماية الحافة الأولى بجانب قوائم الـ Interfaces. لا يوجد Lab مخصص لمرشح حركة IPv6 وحده في المستودع.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/3.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) للشرح بالإنجليزية.
 - [القسم 5.6 في كتاب CCNA: إعداد الـ ACLs](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.6)، و[القسم 3.2.a في هذا الكتاب](#topic-3.2.a).
 
@@ -571,7 +571,7 @@ R1# show ip traffic | include RPF
 
 - [Lab ENARSI 09-01: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم، وفيه uRPF على حافة الإنترنت.
 - [Lab ENCOR 14-01: أمان البنية التحتية: AAA وiACL وCoPP وuRPF](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/3.2.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة ENCOR 14: أمان الشبكة](../../../ccnp-enterprise/encor/14-network-security/README.md).
 - [القسم 3.2.a في هذا الكتاب: قوائم IPv4](#topic-3.2.a).
 
@@ -741,7 +741,7 @@ flowchart LR
 
 - [Lab ENARSI 09-01: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم، وفيه Policy CoPP للإدارة والتوجيه.
 - [Lab ENCOR 14-01: أمان البنية التحتية: AAA وiACL وCoPP وuRPF](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/3.3.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) و[وحدة ENCOR 14: أمان الشبكة](../../../ccnp-enterprise/encor/14-network-security/README.md).
 - [القسم 3.2.a في هذا الكتاب: قوائم IPv4](#topic-3.2.a)، و[القسم 4.7 في كتاب CCNA: الـ QoS](../ccna-200-301-v1.1/04-ip-services.md#topic-4.7) لمراجعة مفهوم التقييد (Policing).
 
@@ -870,6 +870,6 @@ ND  2001:DB8:0:10::5054:FF:FE12:3402 5254.0012.3402    Gi1/0/2    10    0005   3
 #### اللابات وبنك الأسئلة
 
 - [Lab ENARSI 09-01: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/labs/enarsi-lab-09-01-infrastructure-services/README.md) — المستوى المتقدم، وفيه RA Guard وDHCPv6 Guard على SW1.
-- لا يوجد بعد بنك أسئلة خاص بموضوعات ENARSI في المستودع.
+- بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/enarsi-300-410-v1.1/3.4.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة ENARSI 09: خدمات البنية التحتية وأمانها](../../../ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) للشرح بالإنجليزية.
 - [القسم 5.7 في كتاب CCNA: DHCP Snooping وDAI وPort Security](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.7) لمقابلاتها في IPv4، و[القسم 3.2.b في هذا الكتاب](#topic-3.2.b).

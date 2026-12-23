@@ -1,0 +1,315 @@
+certification: az-802
+topic: "5.1.d"
+questions:
+  - id: az-802-5.1.d-q0001
+    difficulty: easy
+    type: single
+    question: "Where on a registered server do you find the Azure File Sync Telemetry event log?"
+    choices:
+      - {id: A, text: "Applications and Services Logs\\Microsoft\\Windows\\SMBServer", explanation: "Incorrect. This log is for the SMB server."}
+      - {id: B, text: "Windows Logs\\Security with event 4663", explanation: "Incorrect. 4663 is an object access audit event."}
+      - {id: C, text: "Windows Logs\\System under the source StorageSync", explanation: "Incorrect. The agent uses its own operational logs."}
+      - {id: D, text: "Applications and Services Logs\\Microsoft\\FileSync\\Agent", explanation: "Correct. The Telemetry log holds the sync, server and tiering health events."}
+    answer: [D]
+    explanation: "Event IDs in the Telemetry log feed the health shown in the Azure portal."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0002
+    difficulty: easy
+    type: single
+    question: "How often are Azure File Sync metrics sent to Azure Monitor?"
+    choices:
+      - {id: A, text: "Every 15 minutes", explanation: "Correct. Metrics are enabled by default and sent every 15 minutes."}
+      - {id: B, text: "Every minute", explanation: "Incorrect. This is not the documented interval."}
+      - {id: C, text: "Once a day", explanation: "Incorrect. Metrics are much more frequent."}
+      - {id: D, text: "Only after you enable diagnostic settings", explanation: "Incorrect. Metrics are enabled by default."}
+    answer: [A]
+    explanation: "View them under the Storage Sync Service > Metrics, or in Azure Monitor metrics explorer."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0003
+    difficulty: easy
+    type: single
+    question: "Which Telemetry event ID is logged when a sync session completes and shows its result?"
+    choices:
+      - {id: A, text: "9121", explanation: "Incorrect. 9121 is logged for each per-item error."}
+      - {id: B, text: "9301", explanation: "Incorrect. 9301 shows the server querying the service for jobs."}
+      - {id: C, text: "9102", explanation: "Correct. It includes HResult and PerItemErrorCount."}
+      - {id: D, text: "9302", explanation: "Incorrect. 9302 is the sync progress event."}
+    answer: [C]
+    explanation: "HResult = 0 means the session succeeded."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0004
+    difficulty: easy
+    type: single
+    question: "Which Azure resource do you open in the portal to see the health of sync groups and server endpoints?"
+    choices:
+      - {id: A, text: "The storage account's Files blade only", explanation: "Incorrect. The account shows shares, not sync health."}
+      - {id: B, text: "The Storage Sync Service", explanation: "Correct. Sync groups, registered servers and endpoints are shown there."}
+      - {id: C, text: "The virtual network", explanation: "Incorrect. VNets do not show sync status."}
+      - {id: D, text: "The recovery services vault", explanation: "Incorrect. Vaults show backups."}
+    answer: [B]
+    explanation: "Server endpoint health is based on events 9102 and 9302 reported by the server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0005
+    difficulty: easy
+    type: single
+    question: "Which metric indicates that a registered server has stopped communicating with the Storage Sync Service?"
+    choices:
+      - {id: A, text: "Files not syncing", explanation: "Incorrect. This counts per-item errors."}
+      - {id: B, text: "Cloud tiering recall size", explanation: "Incorrect. This measures recalled data."}
+      - {id: C, text: "Server online status", explanation: "Correct. It counts heartbeats received from the server."}
+      - {id: D, text: "Bytes synced", explanation: "Incorrect. This measures data transferred."}
+    answer: [C]
+    explanation: "The recommended alert uses the StorageSyncServerHeartbeat metric with value < 1."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0006
+    difficulty: medium
+    type: single
+    question: "Which event ID is logged every 5–10 minutes during an active sync session and shows TotalItemCount and AppliedItemCount?"
+    choices:
+      - {id: A, text: "9302", explanation: "Correct. 9302 is the sync progress event."}
+      - {id: B, text: "9102", explanation: "Incorrect. 9102 is logged when the session completes."}
+      - {id: C, text: "9121", explanation: "Incorrect. 9121 reports per-item errors."}
+      - {id: D, text: "9071", explanation: "Incorrect. 9071 reports cloud tiering efficiency."}
+    answer: [A]
+    explanation: "If AppliedItemCount stays 0, the session eventually fails and 9102 is logged with the error."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0007
+    difficulty: medium
+    type: single
+    question: "The portal shows persistent sync errors for a server endpoint. Which event in the Telemetry log are these counts based on?"
+    choices:
+      - {id: A, text: "9301", explanation: "Incorrect. 9301 shows service communication."}
+      - {id: B, text: "9302", explanation: "Incorrect. 9302 shows progress."}
+      - {id: C, text: "9006", explanation: "Incorrect. 9006 is about recall errors."}
+      - {id: D, text: "9121", explanation: "Correct. One 9121 event is logged per per-item error after the session."}
+    answer: [D]
+    explanation: "Investigate persistent errors; transient errors usually clear on their own."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0008
+    difficulty: medium
+    type: config-task
+    question: "On FS01 (registered server), produce a report of the files that are failing to sync, using the Azure File Sync agent cmdlets. Write the PowerShell commands."
+    model_answer: |-
+      Import-Module "C:\Program Files\Azure\StorageSyncAgent\StorageSync.Management.ServerCmdlets.dll"
+      Debug-StorageSyncServer -FileSyncErrorsReport
+    explanation: "The report lists each file that cannot sync with its error code, so you can fix names, locks or permissions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-storage/files/file-sync/file-sync-troubleshoot", "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-storage/files/file-sync/file-sync-troubleshoot-sync-errors"]
+    source: original
+
+  - id: az-802-5.1.d-q0009
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit (event 9102 in the Telemetry log). What does it show?
+      ```
+      Replica Sync session completed.
+      SyncDirection: Upload, HResult: 0, SyncFileCount: 1204,
+      PerItemErrorCount: 3, TransferredFiles: 1201
+      ```
+    choices:
+      - {id: A, text: "The session failed and nothing was uploaded", explanation: "Incorrect. HResult 0 means the session succeeded."}
+      - {id: B, text: "Success, but 3 files failed to sync", explanation: "Correct. HResult 0 is success; PerItemErrorCount shows failed items."}
+      - {id: C, text: "The server endpoint is in low disk space mode", explanation: "Incorrect. That is a separate metric."}
+      - {id: D, text: "3 sessions are waiting in the upload queue", explanation: "Incorrect. The count is per-item errors."}
+    answer: [B]
+    explanation: "Use event 9121 or Debug-StorageSyncServer -FileSyncErrorsReport to find which files failed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two recommended alerts help detect Azure File Sync problems early? (Choose two.)"
+    choices:
+      - {id: A, text: "Server online status below 1", explanation: "Correct. No heartbeat means the server cannot reach the service."}
+      - {id: B, text: "Bytes synced above 0", explanation: "Incorrect. Normal activity would alert constantly."}
+      - {id: C, text: "CPU above 10% on the server", explanation: "Incorrect. This would be noisy and not sync-specific."}
+      - {id: D, text: "Sync session result below 1", explanation: "Correct. A value below 1 means sync sessions are failing."}
+      - {id: E, text: "Storage account capacity above 1 GiB", explanation: "Incorrect. Capacity is not a sync health signal."}
+    answer: [A, D]
+    explanation: "Other recommended alerts: low disk space mode, recall size above 500 GiB a day, and agent version expiration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0011
+    difficulty: medium
+    type: single
+    question: "Which metric shows that a server endpoint has entered low disk space mode?"
+    choices:
+      - {id: A, text: "Server cache size on the endpoint volume", explanation: "Incorrect. This shows how much data is cached."}
+      - {id: B, text: "Cloud tiering cache hit rate", explanation: "Incorrect. This shows how much data is served from cache."}
+      - {id: C, text: "Cloud tiering low disk space mode", explanation: "Correct. It reports the disk space status for tiering."}
+      - {id: D, text: "Sync session result", explanation: "Incorrect. This shows sync success."}
+    answer: [C]
+    explanation: "In low disk space mode, files recalled are tiered quickly again to protect the volume."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0012
+    difficulty: medium
+    type: single
+    question: "Which Performance Monitor objects provide Azure File Sync counters on a registered server?"
+    choices:
+      - {id: A, text: "SMB Server Shares and SMB Client Shares objects", explanation: "Incorrect. These are SMB counters."}
+      - {id: B, text: "AFS Bytes Transferred and AFS Sync Operations", explanation: "Correct. These objects show bytes and files per second."}
+      - {id: C, text: "Storage Spaces Tier and Write Cache", explanation: "Incorrect. These are Storage Spaces counters."}
+      - {id: D, text: "DFS Replication Connections", explanation: "Incorrect. This is a DFS-R object."}
+    answer: [B]
+    explanation: "Counters include Uploaded/Downloaded Bytes/sec and Uploaded/Downloaded Sync Files/sec."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0013
+    difficulty: hard
+    type: single
+    question: "Users complain about slow file opens on a branch server. Which metric best shows whether files are served locally or recalled from Azure?"
+    choices:
+      - {id: A, text: "Cloud tiering cache hit rate", explanation: "Correct. It shows the share of bytes served from the local cache."}
+      - {id: B, text: "Server online status", explanation: "Incorrect. This shows heartbeats."}
+      - {id: C, text: "Bytes synced (upload and download)", explanation: "Incorrect. This shows sync traffic, not reads."}
+      - {id: D, text: "Files not syncing", explanation: "Incorrect. This shows per-item errors."}
+    answer: [A]
+    explanation: "A low hit rate suggests the free space or date policy is too aggressive for the working set."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0014
+    difficulty: hard
+    type: single
+    question: "Which alert from the recommended set warns about unusually large recall volume that may signal a backup or antivirus scanning tiered files?"
+    choices:
+      - {id: A, text: "Sync session failed", explanation: "Incorrect. This is about sync results."}
+      - {id: B, text: "Installed agent is expiring", explanation: "Incorrect. This is about agent versions."}
+      - {id: C, text: "Server endpoint in low disk space mode", explanation: "Incorrect. This is about free space."}
+      - {id: D, text: "Recall size exceeded 500 GiB in a day", explanation: "Correct. The recommended alert uses StorageSyncRecallTotalSizeBytes."}
+    answer: [D]
+    explanation: "Mass recalls usually come from tools that are not tiering-aware."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0015
+    difficulty: medium
+    type: single
+    question: "Where can you see the Azure File Sync events in the portal for files that fail to sync?"
+    choices:
+      - {id: A, text: "Azure Advisor, Reliability", explanation: "Incorrect. Advisor gives recommendations."}
+      - {id: B, text: "Activity log of the resource group", explanation: "Incorrect. This shows management operations."}
+      - {id: C, text: "Server endpoint > Errors + troubleshooting", explanation: "Correct. Per-item errors are listed there."}
+      - {id: D, text: "Storage account, Data protection", explanation: "Incorrect. This shows protection settings."}
+    answer: [C]
+    explanation: "The same errors come from event 9121 on the server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0016
+    difficulty: hard
+    type: single
+    question: "A server endpoint shows 'No activity' and event 9301 is no longer logged on FS01. What should you check first?"
+    choices:
+      - {id: A, text: "The DFS-R backlog of FS01", explanation: "Incorrect. DFS-R is unrelated."}
+      - {id: B, text: "The SMB signing settings of FS01", explanation: "Incorrect. Sync does not use SMB to Azure."}
+      - {id: C, text: "The share quota of the cloud endpoint", explanation: "Incorrect. Quota issues produce sync errors, not missing polls."}
+      - {id: D, text: "Outbound HTTPS from FS01 to the service", explanation: "Correct. 9301 is logged when the server polls the service for jobs."}
+    answer: [D]
+    explanation: "Check proxy and firewall rules, the agent service (FileSyncSvc) and the server's certificate/registration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-firewall-and-proxy", "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-storage/files/file-sync/file-sync-troubleshoot", "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-storage/files/file-sync/file-sync-troubleshoot-sync-errors"]
+    source: original
+
+  - id: az-802-5.1.d-q0017
+    difficulty: hard
+    type: multiple
+    question: "Which two signals indicate an expiring Azure File Sync agent problem that must be fixed before sync stops? (Choose two.)"
+    choices:
+      - {id: A, text: "The agent version expiration metric is above 0", explanation: "Correct. It indicates the installed agent is approaching expiration."}
+      - {id: B, text: "A portal warning on the registered server's agent version", explanation: "Correct. The portal flags old agent versions."}
+      - {id: C, text: "Event 9102 with HResult 0", explanation: "Incorrect. This is a successful session."}
+      - {id: D, text: "A share snapshot count of 200", explanation: "Incorrect. This is a snapshot limit, not agent expiration."}
+      - {id: E, text: "A high cloud tiering cache hit rate", explanation: "Incorrect. This indicates good local caching."}
+    answer: [A, B]
+    explanation: "Enable agent auto-update or upgrade manually before the version expires."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0018
+    difficulty: medium
+    type: single
+    question: "Which Telemetry event provides cloud tiering efficiency data such as cache hit and miss bytes?"
+    choices:
+      - {id: A, text: "9121", explanation: "Incorrect. This is a per-item error."}
+      - {id: B, text: "9071", explanation: "Correct. 9071 includes TotalCacheHitBytes and TotalCacheMissBytes."}
+      - {id: C, text: "9301", explanation: "Incorrect. This is server communication."}
+      - {id: D, text: "9102", explanation: "Incorrect. This is the sync session result."}
+    answer: [B]
+    explanation: "Tiering errors use event 9003 and recall errors use event 9006."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0019
+    difficulty: easy
+    type: single
+    question: "Which Azure service do you use to send an email when an Azure File Sync metric alert fires?"
+    choices:
+      - {id: A, text: "An action group in Azure Monitor", explanation: "Correct. Alert rules notify through action groups."}
+      - {id: B, text: "Azure Automation State Configuration", explanation: "Incorrect. This manages configuration."}
+      - {id: C, text: "A Storage Sync Service sync group", explanation: "Incorrect. Sync groups define sync relationships."}
+      - {id: D, text: "A DFS Namespaces referral", explanation: "Incorrect. This is unrelated to alerts."}
+    answer: [A]
+    explanation: "Create alerts from the Storage Sync Service > Alerts and select or create an action group."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0020
+    difficulty: medium
+    type: single
+    question: "For how long do the metric charts on the Storage Sync Service pages show data by default?"
+    choices:
+      - {id: A, text: "The last 24 hours", explanation: "Correct. Use Azure Monitor for other time ranges."}
+      - {id: B, text: "The last 90 days", explanation: "Incorrect. This is not the default range on these pages."}
+      - {id: C, text: "Only the current sync session", explanation: "Incorrect. Charts show historical data."}
+      - {id: D, text: "The last 7 days", explanation: "Incorrect. This is not the default range on these pages."}
+    answer: [A]
+    explanation: "Azure Monitor metrics explorer can show other ranges and dimensions such as server endpoint name."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0021
+    difficulty: hard
+    type: single
+    question: "Which dimension should a 'sync session failed' alert use so that each failing server endpoint is detected separately?"
+    choices:
+      - {id: A, text: "Storage account name only", explanation: "Incorrect. This would hide which endpoint fails."}
+      - {id: B, text: "Subscription ID", explanation: "Incorrect. This is too broad."}
+      - {id: C, text: "Resource group tag", explanation: "Incorrect. Tags are not metric dimensions."}
+      - {id: D, text: "Server Endpoint Name, all current and future values", explanation: "Correct. This splits the alert per server endpoint."}
+    answer: [D]
+    explanation: "Use Maximum aggregation with a threshold of less than 1 as in the documented example."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-monitoring"]
+    source: original
+
+  - id: az-802-5.1.d-q0022
+    difficulty: medium
+    type: single
+    question: "Which agent service must be running on a registered server for sync and cloud tiering to work?"
+    choices:
+      - {id: A, text: "DFS Replication (DFSR)", explanation: "Incorrect. DFSR is DFS Replication."}
+      - {id: B, text: "Storage Sync Agent (FileSyncSvc)", explanation: "Correct. This Windows service runs the Azure File Sync agent."}
+      - {id: C, text: "Server (LanmanServer)", explanation: "Incorrect. This is the SMB server service."}
+      - {id: D, text: "Windows Update service (wuauserv)", explanation: "Incorrect. This handles OS updates."}
+    answer: [B]
+    explanation: "Get-Service FileSyncSvc quickly checks its state."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-storage/files/file-sync/file-sync-troubleshoot", "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-storage/files/file-sync/file-sync-troubleshoot-sync-errors"]
+    source: original

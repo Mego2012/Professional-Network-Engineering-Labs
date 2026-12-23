@@ -1,0 +1,317 @@
+certification: az-802
+topic: "5.3.j"
+questions:
+  - id: az-802-5.3.j-q0001
+    difficulty: easy
+    type: single
+    question: "Which feature name installs BitLocker on Windows Server with PowerShell?"
+    choices:
+      - {id: A, text: "FS-BitLocker", explanation: "Incorrect. There is no such feature name."}
+      - {id: B, text: "EnhancedStorage", explanation: "Incorrect. This is a separate, related feature."}
+      - {id: C, text: "BitLocker", explanation: "Correct. Install-WindowsFeature BitLocker -IncludeAllSubFeature -IncludeManagementTools -Restart."}
+      - {id: D, text: "RSAT-AD-Tools", explanation: "Incorrect. These are AD admin tools."}
+    answer: [C]
+    explanation: "BitLocker is not installed by default on Windows Server, and installing it requires a restart."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/install-server"]
+    source: original
+
+  - id: az-802-5.3.j-q0002
+    difficulty: easy
+    type: single
+    question: "What hardware component lets BitLocker unlock the OS volume automatically at startup?"
+    choices:
+      - {id: A, text: "TPM", explanation: "Correct. The TPM releases the key if boot measurements match."}
+      - {id: B, text: "UEFI Secure Boot alone", explanation: "Incorrect. Secure Boot doesn't store keys."}
+      - {id: C, text: "A smart card reader", explanation: "Incorrect. Smart cards are for data drives or logon."}
+      - {id: D, text: "A RAID controller", explanation: "Incorrect. RAID controllers do not hold BitLocker keys."}
+    answer: [A]
+    explanation: "TPM can be combined with a PIN or startup key for more security."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0003
+    difficulty: easy
+    type: single
+    question: "Which BitLocker protector is a 48-digit numeric password used for recovery?"
+    choices:
+      - {id: A, text: "Auto-unlock key", explanation: "Incorrect. This is for data drives."}
+      - {id: B, text: "Startup key on a USB drive", explanation: "Incorrect. A startup key is stored on USB."}
+      - {id: C, text: "TPM+PIN", explanation: "Incorrect. This is a startup protector."}
+      - {id: D, text: "Recovery password", explanation: "Correct. Also called the numerical password."}
+    answer: [D]
+    explanation: "Back up recovery passwords to AD DS or Microsoft Entra ID."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.j-q0004
+    difficulty: easy
+    type: single
+    question: "Which command shows BitLocker status, encryption method and protectors for all volumes?"
+    choices:
+      - {id: A, text: "bitlocker /list", explanation: "Incorrect. Not a valid command."}
+      - {id: B, text: "manage-bde -status", explanation: "Correct. It shows conversion status, method and protectors."}
+      - {id: C, text: "chkdsk /bitlocker", explanation: "Incorrect. chkdsk has no such switch."}
+      - {id: D, text: "diskpart list bitlocker", explanation: "Incorrect. Not a diskpart command."}
+    answer: [B]
+    explanation: "Get-BitLockerVolume shows the same information in PowerShell."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/manage-bde"]
+    source: original
+
+  - id: az-802-5.3.j-q0005
+    difficulty: easy
+    type: single
+    question: "Which encryption option encrypts only the sectors that contain data on a new volume?"
+    choices:
+      - {id: A, text: "Used Space Only", explanation: "Correct. It is faster for new volumes."}
+      - {id: B, text: "Hardware only", explanation: "Incorrect. Not a BitLocker option name."}
+      - {id: C, text: "Sector skipping", explanation: "Incorrect. Not a BitLocker option."}
+      - {id: D, text: "Full volume", explanation: "Incorrect. Full encrypts all sectors."}
+    answer: [A]
+    explanation: "Use full encryption on volumes that held sensitive data before."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0006
+    difficulty: medium
+    type: single
+    question: "What is the default BitLocker encryption method shown for fixed OS drives in the operations guide example?"
+    choices:
+      - {id: A, text: "AES-CBC 128", explanation: "Incorrect. Used for removable drives for compatibility."}
+      - {id: B, text: "3DES", explanation: "Incorrect. Not used by BitLocker."}
+      - {id: C, text: "RC4", explanation: "Incorrect. Not used by BitLocker."}
+      - {id: D, text: "XTS-AES 128", explanation: "Correct. This is the default for OS and fixed data drives."}
+    answer: [D]
+    explanation: "You can choose XTS-AES 256 with Group Policy or -EncryptionMethod."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0007
+    difficulty: medium
+    type: config-task
+    question: "On FS01, encrypt data volume E: with XTS-AES 256 using used-space-only encryption and a recovery password protector, then back up that recovery password to AD DS. Write the PowerShell commands."
+    model_answer: |-
+      Enable-BitLocker -MountPoint "E:" -EncryptionMethod XtsAes256 -UsedSpaceOnly -RecoveryPasswordProtector
+      $kp = (Get-BitLockerVolume -MountPoint "E:").KeyProtector | Where-Object KeyProtectorType -eq "RecoveryPassword"
+      Backup-BitLockerKeyProtector -MountPoint "E:" -KeyProtectorId $kp.KeyProtectorId
+      Get-BitLockerVolume -MountPoint "E:" | Select-Object VolumeStatus,EncryptionMethod,ProtectionStatus
+    explanation: "Do not print the recovery password in logs; store it in AD DS or Entra ID."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0008
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. You must update the server firmware tonight. What should you run first?
+      ```
+      PS C:\> Get-BitLockerVolume -MountPoint C: | Select-Object ProtectionStatus,KeyProtector
+      ProtectionStatus KeyProtector
+      On               {Tpm, RecoveryPassword}
+      ```
+    choices:
+      - {id: A, text: "Clear-Tpm", explanation: "Incorrect. This removes TPM keys and causes recovery."}
+      - {id: B, text: "Disable-BitLocker -MountPoint C:", explanation: "Incorrect. This decrypts the whole volume."}
+      - {id: C, text: "Suspend-BitLocker -MountPoint C:", explanation: "Correct. Suspending avoids a recovery prompt after firmware changes."}
+      - {id: D, text: "Remove-BitLockerKeyProtector -MountPoint C: -KeyProtectorId $id", explanation: "Incorrect. This removes a protector."}
+    answer: [C]
+    explanation: "Protection resumes automatically after the set number of reboots."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0009
+    difficulty: medium
+    type: single
+    question: "Which feature unlocks TPM+PIN-protected servers automatically when they reboot on the wired corporate network?"
+    choices:
+      - {id: A, text: "Credential Guard on the host", explanation: "Incorrect. Not an unlock method."}
+      - {id: B, text: "BitLocker Network Unlock", explanation: "Correct. It uses WDS, DHCP and a certificate."}
+      - {id: C, text: "Secure Boot", explanation: "Incorrect. Not an unlock method."}
+      - {id: D, text: "Data drive auto-unlock", explanation: "Incorrect. Auto-unlock is for data drives."}
+    answer: [B]
+    explanation: "Clients need UEFI firmware with a DHCP driver and a TPM protector."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/network-unlock"]
+    source: original
+
+  - id: az-802-5.3.j-q0010
+    difficulty: medium
+    type: multiple
+    question: "Which two components are required for BitLocker Network Unlock? (Choose two.)"
+    choices:
+      - {id: A, text: "TPM 1.2 disabled on clients", explanation: "Incorrect. Clients need a TPM protector."}
+      - {id: B, text: "SMB 1.0 on the WDS server", explanation: "Incorrect. Not needed."}
+      - {id: C, text: "A DHCP server on the WDS server itself", explanation: "Incorrect. DHCP must be separate from WDS."}
+      - {id: D, text: "A server running WDS with the Network Unlock feature", explanation: "Correct. WDS hosts the unlock provider."}
+      - {id: E, text: "UEFI firmware with a DHCP driver on clients", explanation: "Correct. The client must reach the network pre-boot."}
+    answer: [D, E]
+    explanation: "A key pair/certificate and Group Policy settings are also needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/network-unlock"]
+    source: original
+
+  - id: az-802-5.3.j-q0011
+    difficulty: medium
+    type: single
+    question: "What does Enable-BitLockerAutoUnlock do for a data volume?"
+    choices:
+      - {id: A, text: "Removes encryption at shutdown", explanation: "Incorrect. Not its function."}
+      - {id: B, text: "Disables the recovery password", explanation: "Incorrect. Not its function."}
+      - {id: C, text: "Unlocks it at Windows startup", explanation: "Correct. Requires the OS volume to be encrypted."}
+      - {id: D, text: "Backs up keys to AD", explanation: "Incorrect. Use Backup-BitLockerKeyProtector."}
+    answer: [C]
+    explanation: "The auto-unlock key is protected by the encrypted OS volume."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0012
+    difficulty: hard
+    type: single
+    question: "A data volume on a server is BitLocker-protected, but its OS volume is not encrypted. Why does Enable-BitLockerAutoUnlock fail?"
+    choices:
+      - {id: A, text: "The OS volume must be encrypted", explanation: "Correct. The auto-unlock keys are stored on the OS volume."}
+      - {id: B, text: "Auto-unlock needs Network Unlock", explanation: "Incorrect. Not related."}
+      - {id: C, text: "Data volumes can't use BitLocker", explanation: "Incorrect. They can."}
+      - {id: D, text: "The volume must be ReFS", explanation: "Incorrect. File system doesn't matter."}
+    answer: [A]
+    explanation: "Encrypt the OS volume or unlock the data volume manually after boot."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0013
+    difficulty: hard
+    type: single
+    question: "Which Group Policy setting makes BitLocker store recovery information in AD DS before encryption starts?"
+    choices:
+      - {id: A, text: "Require additional authentication at startup for operating system drives", explanation: "Incorrect. Not about backup."}
+      - {id: B, text: "Do not enable BitLocker until recovery information is stored in AD DS", explanation: "Correct. Encryption waits for a successful backup."}
+      - {id: C, text: "Allow BitLocker without a compatible TPM (requires a password or a startup key on a USB flash drive)", explanation: "Incorrect. This is a startup option."}
+      - {id: D, text: "Disable new DMA devices when this computer is locked by the user", explanation: "Incorrect. This is a DMA policy."}
+    answer: [B]
+    explanation: "Choose how BitLocker-protected drives can be recovered settings exist for OS, fixed and removable drives."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/configure"]
+    source: original
+
+  - id: az-802-5.3.j-q0014
+    difficulty: medium
+    type: single
+    question: "Which cmdlet adds a TPM+PIN protector to the OS volume?"
+    choices:
+      - {id: A, text: "Unlock-BitLocker -Pin", explanation: "Incorrect. Unlock is for locked volumes."}
+      - {id: B, text: "Enable-TpmAutoProvisioning -Pin", explanation: "Incorrect. No -Pin parameter."}
+      - {id: C, text: "Set-Tpm -Pin (Read-Host -AsSecureString)", explanation: "Incorrect. No such cmdlet usage."}
+      - {id: D, text: "Add-BitLockerKeyProtector", explanation: "Correct. Use -TpmAndPinProtector with -Pin from Read-Host -AsSecureString."}
+    answer: [D]
+    explanation: "Group Policy must allow a startup PIN with TPM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0015
+    difficulty: hard
+    type: single
+    question: "Which Windows Server feature lets AD administrators view recovery passwords stored on computer objects?"
+    choices:
+      - {id: A, text: "Group Policy Management Console", explanation: "Incorrect. Not a viewer."}
+      - {id: B, text: "Windows LAPS password tab", explanation: "Incorrect. LAPS manages local admin passwords."}
+      - {id: C, text: "Active Directory Recycle Bin", explanation: "Incorrect. Not for recovery passwords."}
+      - {id: D, text: "BitLocker Recovery Password Viewer", explanation: "Correct. It adds a tab in Active Directory Users and Computers."}
+    answer: [D]
+    explanation: "It is part of the RSAT BitLocker Drive Encryption administration tools."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/install-server", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/recovery-overview"]
+    source: original
+
+  - id: az-802-5.3.j-q0016
+    difficulty: easy
+    type: single
+    question: "Which cmdlet starts encryption on a volume?"
+    choices:
+      - {id: A, text: "Lock-BitLocker", explanation: "Incorrect. Locks a data volume."}
+      - {id: B, text: "Enable-BitLocker", explanation: "Correct. It adds a protector and starts encryption."}
+      - {id: C, text: "Resume-BitLocker", explanation: "Incorrect. Resumes suspended protection."}
+      - {id: D, text: "Start-BitLocker", explanation: "Incorrect. No such cmdlet."}
+    answer: [B]
+    explanation: "Disable-BitLocker does the opposite and decrypts the volume."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0017
+    difficulty: medium
+    type: single
+    question: "What does Disable-BitLocker do?"
+    choices:
+      - {id: A, text: "Removes the TPM", explanation: "Incorrect. BitLocker can't remove hardware."}
+      - {id: B, text: "Suspends for one reboot", explanation: "Incorrect. That is Suspend-BitLocker."}
+      - {id: C, text: "Decrypts the volume", explanation: "Correct. Protection is removed and data is decrypted."}
+      - {id: D, text: "Locks the volume", explanation: "Incorrect. That is Lock-BitLocker."}
+    answer: [C]
+    explanation: "Suspend instead of disabling for maintenance such as firmware updates."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0018
+    difficulty: hard
+    type: single
+    question: "Which value of -RebootCount keeps BitLocker suspended until you run Resume-BitLocker?"
+    choices:
+      - {id: A, text: "0", explanation: "Correct. 0 suspends until manually resumed."}
+      - {id: B, text: "15", explanation: "Incorrect. Protection would resume after 15 restarts."}
+      - {id: C, text: "2", explanation: "Incorrect. Protection would resume after two restarts."}
+      - {id: D, text: "1", explanation: "Incorrect. 1 resumes after one restart."}
+    answer: [A]
+    explanation: "The default is 1 restart when -RebootCount is omitted."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker"]
+    source: original
+
+  - id: az-802-5.3.j-q0019
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about BitLocker on Windows Server are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "The BitLocker feature must be installed and needs a restart", explanation: "Correct. It is not installed by default."}
+      - {id: B, text: "BitLocker works only on ReFS", explanation: "Incorrect. NTFS is supported."}
+      - {id: C, text: "BitLocker needs Hyper-V", explanation: "Incorrect. Not required."}
+      - {id: D, text: "BitLocker can't protect data volumes", explanation: "Incorrect. It can."}
+      - {id: E, text: "Enhanced Storage is a separate feature for encrypted hard drives", explanation: "Correct. PowerShell install does not add it."}
+    answer: [A, E]
+    explanation: "Server Manager installs Enhanced Storage with the wizard."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/install-server"]
+    source: original
+
+  - id: az-802-5.3.j-q0020
+    difficulty: medium
+    type: single
+    question: "Which protector type can you use for a fixed data drive to unlock it with a typed secret?"
+    choices:
+      - {id: A, text: "Password protector", explanation: "Correct. Use Read-Host -AsSecureString for the value."}
+      - {id: B, text: "Network Unlock via WDS", explanation: "Incorrect. This is for OS drives."}
+      - {id: C, text: "TPM only, sealed to PCRs", explanation: "Incorrect. TPM is for OS drives."}
+      - {id: D, text: "TPM+PIN", explanation: "Incorrect. This is for OS drives."}
+    answer: [A]
+    explanation: "Fixed data drives can also use auto-unlock or smart cards."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0021
+    difficulty: easy
+    type: single
+    question: "Which cmdlet shows BitLocker information for volumes in PowerShell?"
+    choices:
+      - {id: A, text: "Get-Volume -BitLocker", explanation: "Incorrect. No such parameter."}
+      - {id: B, text: "Get-BitLockerVolume", explanation: "Correct. It shows status, method and protectors."}
+      - {id: C, text: "Get-Disk -Encrypted", explanation: "Incorrect. No such parameter."}
+      - {id: D, text: "Get-Tpm", explanation: "Incorrect. This shows TPM status only."}
+    answer: [B]
+    explanation: "manage-bde -status is the command-line equivalent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/operations-guide", "https://learn.microsoft.com/en-us/powershell/module/bitlocker/"]
+    source: original
+
+  - id: az-802-5.3.j-q0022
+    difficulty: medium
+    type: single
+    question: "Which Azure feature uses BitLocker to encrypt Windows VM OS and data disks with keys in Key Vault?"
+    choices:
+      - {id: A, text: "Azure Bastion", explanation: "Incorrect. Bastion is remote access."}
+      - {id: B, text: "Azure Backup", explanation: "Incorrect. Backup protects data."}
+      - {id: C, text: "Azure Disk Encryption", explanation: "Correct. ADE uses BitLocker inside Windows VMs."}
+      - {id: D, text: "Azure Files encryption", explanation: "Incorrect. That is storage-service encryption."}
+    answer: [C]
+    explanation: "Server-side encryption with platform or customer keys is another option."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/disk-encryption-overview"]
+    source: original

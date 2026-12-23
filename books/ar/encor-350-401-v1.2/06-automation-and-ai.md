@@ -177,7 +177,7 @@ Checked 4 interfaces, 1 down
 - [Lab 16-01: أتمتة SSH بلغة Python عبر Netmiko وParamiko](../../../ccnp-enterprise/encor/16-python-for-network-engineers/labs/encor-lab-16-01-netmiko-paramiko-automation/README.md) — المستوى المتوسط.
 - [Lab 17-01: REST Interfaces بمكتبة requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
 - [وحدة ENCOR 16: Python لمهندسي الشبكات](../../../ccnp-enterprise/encor/16-python-for-network-engineers/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/6.1.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - القسم التالي: [6.2 بناء ملفات JSON صالحة](#topic-6.2).
 
 <a id="topic-6.2"></a>
@@ -356,7 +356,7 @@ print(json.dumps(intf))
 - [Lab 16-01: أتمتة SSH بلغة Python عبر Netmiko وParamiko](../../../ccnp-enterprise/encor/16-python-for-network-engineers/labs/encor-lab-16-01-netmiko-paramiko-automation/README.md) — المستوى المتوسط.
 - [Lab 19-01: نماذج YANG — شجرات pyang ونماذج Native وIETF وOpenConfig ومرشحات XPath](../../../ccnp-enterprise/encor/19-yang-models/labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) — المستوى المتوسط.
 - [وحدة ENCOR 17: REST Interfaces](../../../ccnp-enterprise/encor/17-rest-apis/README.md) و[وحدة ENCOR 16: Python](../../../ccnp-enterprise/encor/16-python-for-network-engineers/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/6.2.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - للمراجعة من مستوى CCNA: [القسم 6.7 في كتاب CCNA: مكونات JSON](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.7).
 
 <a id="topic-6.3"></a>
@@ -555,7 +555,7 @@ module: corp-ntp
 - [Lab 19-01: نماذج YANG — شجرات pyang ونماذج Native وIETF وOpenConfig ومرشحات XPath](../../../ccnp-enterprise/encor/19-yang-models/labs/encor-lab-19-01-yang-pyang-models-xpath/README.md) — المستوى المتوسط.
 - [Lab 18-01: NETCONF بمكتبة ncclient وRESTCONF على IOS XE](../../../ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 19: نماذج YANG](../../../ccnp-enterprise/encor/19-yang-models/README.md) و[وحدة ENCOR 18: NETCONF وRESTCONF](../../../ccnp-enterprise/encor/18-netconf-and-restconf/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/6.3.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - قسم مرتبط: [6.2 بناء ملفات JSON صالحة](#topic-6.2)، وإعداد NETCONF وRESTCONF في [فصل ضمان الشبكة](04-network-assurance.md).
 
 <a id="topic-6.4"></a>
@@ -753,7 +753,7 @@ for dev in resp.json()["data"]:
 - [Lab 17-01: REST Interfaces بمكتبة requests — RESTCONF وCatalyst Center (اختياري عبر DevNet Sandbox)](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
 - [Lab 11-01: تصميم الطبقة السفلية والـ Policies في SD-WAN](../../../ccnp-enterprise/encor/11-sd-wan-architecture/labs/encor-lab-11-01-sdwan-underlay-and-policy-design/README.md) — المستوى المتقدم، لفهم مكونات الـ Fabric التي يديرها SD-WAN Manager.
 - [وحدة ENCOR 17: REST Interfaces](../../../ccnp-enterprise/encor/17-rest-apis/README.md) و[وحدة ENCOR 11: معمارية SD-WAN](../../../ccnp-enterprise/encor/11-sd-wan-architecture/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/6.4.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - للمراجعة من مستوى CCNA: [القسم 6.3.b في كتاب CCNA: الـ Northbound APIs والجنوبية](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.3.b) و[القسم 6.4: الذكاء الاصطناعي في تشغيل الشبكات](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4).
 - أقسام مرتبطة: [5.3 أمان REST Interfaces](05-security.md#topic-5.3) و[6.5 رموز الاستجابة والحمولات](#topic-6.5).
 
@@ -989,7 +989,7 @@ if __name__ == "__main__":
 - [Lab 17-01: REST Interfaces بمكتبة requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط، ويتدرب على الرموز 200 و201 و204 و400 و401 و404 و409 و415.
 - [Lab 18-01: NETCONF بمكتبة ncclient وRESTCONF على IOS XE](../../../ccnp-enterprise/encor/18-netconf-and-restconf/labs/encor-lab-18-01-netconf-ncclient-restconf/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 17: REST Interfaces](../../../ccnp-enterprise/encor/17-rest-apis/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/6.5.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقسام مرتبطة: [6.4 Interfaces الـ Controllers](#topic-6.4) و[5.3 أمان REST Interfaces](05-security.md#topic-5.3).
 
 <a id="topic-6.6"></a>
@@ -1155,7 +1155,7 @@ No.  Job Id Proc Status   Time of Event             Event Type   Name
 
 - [Lab 15-01: إدارة إعدادات IOS Routers بأداة Ansible](../../../ccnp-enterprise/encor/15-infrastructure-automation/labs/encor-lab-15-01-ansible-config-management/README.md) — المستوى المتوسط، ويتضمن جزءاً عن تطبيقات EEM.
 - [وحدة ENCOR 15: أتمتة البنية التحتية وEEM](../../../ccnp-enterprise/encor/15-infrastructure-automation/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/6.6.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - قسم مرتبط: IP SLA وكائنات التتبع التي يستخدمها التطبيق الثاني في [فصل ضمان الشبكة](04-network-assurance.md).
 
 <a id="topic-6.7"></a>
@@ -1318,5 +1318,5 @@ $ ansible-playbook -i inventory/hosts.yml ntp.yml
 
 - [Lab 15-01: إدارة إعدادات IOS Routers بأداة Ansible](../../../ccnp-enterprise/encor/15-infrastructure-automation/labs/encor-lab-15-01-ansible-config-management/README.md) — المستوى المتوسط، وهو أقرب Lab لهذا الموضوع (Ansible بلا Agent).
 - [وحدة ENCOR 15: أتمتة البنية التحتية وإدارة الإعدادات](../../../ccnp-enterprise/encor/15-infrastructure-automation/README.md) للشرح الكامل بالإنجليزية، بما في ذلك مقارنة Puppet وChef وSalt.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/6.7.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - للمراجعة من مستوى CCNA: [القسم 6.6 في كتاب CCNA: Ansible وTerraform](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.6) و[القسم 6.4: الذكاء الاصطناعي في تشغيل الشبكات](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.4).

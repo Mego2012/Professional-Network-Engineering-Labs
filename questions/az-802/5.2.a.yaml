@@ -1,0 +1,316 @@
+certification: az-802
+topic: "5.2.a"
+questions:
+  - id: az-802-5.2.a-q0001
+    difficulty: easy
+    type: single
+    question: "A user has Read share permission and Modify NTFS permission on a folder. What is the user's effective access over the network?"
+    choices:
+      - {id: A, text: "Full Control", explanation: "Incorrect. Neither layer grants Full Control."}
+      - {id: B, text: "No access", explanation: "Incorrect. Both layers allow at least Read."}
+      - {id: C, text: "Read", explanation: "Correct. The more restrictive of share and NTFS permissions applies."}
+      - {id: D, text: "Modify", explanation: "Incorrect. Share permissions also limit network access."}
+    answer: [C]
+    explanation: "Within each layer permissions add up; across layers the most restrictive wins."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0002
+    difficulty: easy
+    type: single
+    question: "Which three permission levels exist for SMB share permissions on Windows Server?"
+    choices:
+      - {id: A, text: "Read, Write and Execute", explanation: "Incorrect. These resemble NTFS special permissions."}
+      - {id: B, text: "Full Control, Change and Read", explanation: "Correct. Share permissions are coarse-grained."}
+      - {id: C, text: "Modify, List and Traverse", explanation: "Incorrect. These are NTFS permissions."}
+      - {id: D, text: "Owner, Contributor, Member and Guest", explanation: "Incorrect. These are not share permission levels."}
+    answer: [B]
+    explanation: "Fine-grained control is done with NTFS permissions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0003
+    difficulty: easy
+    type: single
+    question: "Which feature hides files and folders that a user has no permission to read when browsing a share?"
+    choices:
+      - {id: A, text: "Access-based enumeration (ABE)", explanation: "Correct. ABE filters the folder listing by permissions."}
+      - {id: B, text: "Continuous availability", explanation: "Incorrect. This is for clustered shares."}
+      - {id: C, text: "Offline Files", explanation: "Incorrect. Offline Files caches content on clients."}
+      - {id: D, text: "BranchCache in distributed cache mode", explanation: "Incorrect. BranchCache caches content in branches."}
+    answer: [A]
+    explanation: "Enable with Set-SmbShare -FolderEnumerationMode AccessBased."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0004
+    difficulty: easy
+    type: single
+    question: "Do share permissions apply when a user logs on locally to the file server and opens D:\\Data directly?"
+    choices:
+      - {id: A, text: "Only if ABE is enabled", explanation: "Incorrect. ABE does not change this rule."}
+      - {id: B, text: "Yes, share permissions always apply", explanation: "Incorrect. They do not apply to local access."}
+      - {id: C, text: "Only Deny share permissions apply", explanation: "Incorrect. No share permissions apply locally."}
+      - {id: D, text: "No; locally only NTFS applies", explanation: "Correct. Share permissions apply only to network access."}
+    answer: [D]
+    explanation: "That is why NTFS is the primary control layer."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0005
+    difficulty: easy
+    type: single
+    question: "Which PowerShell cmdlet creates a new SMB share named Projects for D:\\Shares\\Projects?"
+    choices:
+      - {id: A, text: "Add-SmbShare", explanation: "Incorrect. This cmdlet does not exist."}
+      - {id: B, text: "New-FileShare -Smb", explanation: "Incorrect. New-FileShare is for storage subsystems, not this task."}
+      - {id: C, text: "New-SmbShare", explanation: "Correct. New-SmbShare -Name Projects -Path D:\\Shares\\Projects ..."}
+      - {id: D, text: "Set-SmbServerConfiguration -NewShare", explanation: "Incorrect. There is no such parameter."}
+    answer: [C]
+    explanation: "Use -FullAccess, -ChangeAccess and -ReadAccess to set share permissions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/smbshare/new-smbshare"]
+    source: original
+
+  - id: az-802-5.2.a-q0006
+    difficulty: medium
+    type: single
+    question: "In which order does Windows evaluate NTFS permissions when explicit and inherited entries conflict?"
+    choices:
+      - {id: A, text: "All Deny entries always win over all Allow entries", explanation: "Incorrect. An explicit Allow beats an inherited Deny."}
+      - {id: B, text: "Explicit Deny, explicit Allow, inherited Deny, inherited Allow", explanation: "Correct. Explicit entries are evaluated before inherited ones."}
+      - {id: C, text: "Inherited Deny, explicit Deny, explicit Allow, inherited Allow", explanation: "Incorrect. Explicit entries come first."}
+      - {id: D, text: "All Allow entries first, then all Deny entries", explanation: "Incorrect. Deny entries come first within each level."}
+    answer: [B]
+    explanation: "So an explicit Allow on a subfolder overrides a Deny inherited from the parent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0007
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. User alice is in Sales and Interns. What is alice's effective access to \\FS01\Sales over the network?
+      ```
+      Share permissions: Everyone = Change
+      NTFS: Sales = Modify (explicit), Interns = Deny Write (explicit)
+      ```
+    choices:
+      - {id: A, text: "Read, but no write access", explanation: "Correct. The explicit Deny Write removes write ability."}
+      - {id: B, text: "No access", explanation: "Incorrect. Read is still allowed by Modify."}
+      - {id: C, text: "Change", explanation: "Incorrect. Change is the share limit, but NTFS denies writing."}
+      - {id: D, text: "Modify", explanation: "Incorrect. The Deny Write entry takes effect."}
+    answer: [A]
+    explanation: "Deny entries at the same level override allows; avoid Deny when possible."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0008
+    difficulty: medium
+    type: config-task
+    question: "On FS01, create the share Finance for D:\\Shares\\Finance with share permissions Authenticated Users = Change and CORP\\FileAdmins = Full Control, with access-based enumeration and SMB encryption enabled. Write the PowerShell command."
+    model_answer: |-
+      New-SmbShare -Name "Finance" -Path "D:\Shares\Finance" `
+          -ChangeAccess "NT AUTHORITY\Authenticated Users" -FullAccess "CORP\FileAdmins" `
+          -FolderEnumerationMode AccessBased -EncryptData $true
+      Get-SmbShareAccess -Name "Finance"
+    explanation: "A broad share permission plus NTFS for detail is a common, manageable design."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/smbshare/new-smbshare"]
+    source: original
+
+  - id: az-802-5.2.a-q0009
+    difficulty: medium
+    type: single
+    question: "A user was added to a group that has access to a share, but access is still denied. What is the most likely reason?"
+    choices:
+      - {id: A, text: "NTFS requires a server reboot", explanation: "Incorrect. No reboot is required."}
+      - {id: B, text: "ABE caches permissions for one week", explanation: "Incorrect. ABE uses current permissions."}
+      - {id: C, text: "Share permissions update only every 24 hours", explanation: "Incorrect. Permissions apply immediately."}
+      - {id: D, text: "The user's token still has the old groups", explanation: "Correct. Group membership changes need a new logon or ticket."}
+    answer: [D]
+    explanation: "Log off and on again, or purge Kerberos tickets with klist purge."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0010
+    difficulty: medium
+    type: single
+    question: "Which tool shows a specific user's effective NTFS permissions on a folder?"
+    choices:
+      - {id: A, text: "Resource Monitor", explanation: "Incorrect. It shows resource use."}
+      - {id: B, text: "Get-SmbShare -Effective", explanation: "Incorrect. There is no -Effective parameter."}
+      - {id: C, text: "The Effective Access tab", explanation: "Correct. It calculates access for a user or group."}
+      - {id: D, text: "Share and Storage Management snap-in", explanation: "Incorrect. This is a legacy tool and has no effective access calculator."}
+    answer: [C]
+    explanation: "Effective Access can include share permissions and device claims."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two Set-SmbShare/New-SmbShare options affect how users see or reach a share? (Choose two.)"
+    choices:
+      - {id: A, text: "-ScopeName ReFS", explanation: "Incorrect. ScopeName is for clustered scopes, not file systems."}
+      - {id: B, text: "-Quota 10GB", explanation: "Incorrect. Quotas are set with FSRM."}
+      - {id: C, text: "-NtfsPermission Modify", explanation: "Incorrect. This parameter does not exist."}
+      - {id: D, text: "-FolderEnumerationMode AccessBased", explanation: "Correct. Enables ABE."}
+      - {id: E, text: "-CachingMode None", explanation: "Correct. Disables Offline Files caching for the share."}
+    answer: [D, E]
+    explanation: "Other share options include -EncryptData, -ContinuouslyAvailable and -ConcurrentUserLimit."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0012
+    difficulty: medium
+    type: single
+    question: "What is the AGDLP strategy for share access in a single domain?"
+    choices:
+      - {id: A, text: "Accounts → Domain Local groups → Global groups → Permissions", explanation: "Incorrect. The nesting order is reversed."}
+      - {id: B, text: "Permissions assigned directly to every user account", explanation: "Incorrect. This does not scale."}
+      - {id: C, text: "Accounts → Universal groups only", explanation: "Incorrect. Universal groups are for multi-domain cases."}
+      - {id: D, text: "Accounts → Global groups → Domain Local groups → Permissions", explanation: "Correct. Users go in global groups, global groups go in domain local groups with permissions."}
+    answer: [D]
+    explanation: "AGDLP makes permission changes a matter of group membership."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0013
+    difficulty: hard
+    type: single
+    question: "A folder inherits Deny Read for Interns from its parent. An explicit Allow Read for alice (an intern) is added on the folder. Can alice read it?"
+    choices:
+      - {id: A, text: "Yes", explanation: "Correct. Explicit Allow is evaluated before inherited Deny."}
+      - {id: B, text: "Only through the share, not locally", explanation: "Incorrect. NTFS applies to both."}
+      - {id: C, text: "Only after a reboot", explanation: "Incorrect. No reboot is required."}
+      - {id: D, text: "No, Deny always wins", explanation: "Incorrect. Only at the same level of inheritance."}
+    answer: [A]
+    explanation: "This behavior surprises many admins; check with Effective Access."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0014
+    difficulty: hard
+    type: single
+    question: "Which share setting enables transparent failover of SMB sessions for clients of a clustered file server?"
+    choices:
+      - {id: A, text: "Access-based enumeration", explanation: "Incorrect. ABE hides items."}
+      - {id: B, text: "Continuous availability", explanation: "Correct. CA shares keep handles across node failover."}
+      - {id: C, text: "SMB encryption", explanation: "Incorrect. Encryption protects data in transit."}
+      - {id: D, text: "Offline settings: all files", explanation: "Incorrect. Offline caching is client-side."}
+    answer: [B]
+    explanation: "CA is used for Scale-Out File Server and SQL/Hyper-V over SMB."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0015
+    difficulty: medium
+    type: single
+    question: "What is the default share permission when you create a share with New-SmbShare without permission parameters?"
+    choices:
+      - {id: A, text: "Everyone has Read", explanation: "Correct. The default grants Everyone Read access."}
+      - {id: B, text: "Administrators only", explanation: "Incorrect. Everyone Read is granted by default."}
+      - {id: C, text: "No one has access", explanation: "Incorrect. Read for Everyone is granted."}
+      - {id: D, text: "Everyone has Full Control", explanation: "Incorrect. This was the very old Windows NT default."}
+    answer: [A]
+    explanation: "Set explicit share permissions to avoid relying on defaults."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/powershell/module/smbshare/new-smbshare"]
+    source: original
+
+  - id: az-802-5.2.a-q0016
+    difficulty: hard
+    type: single
+    question: "Users map \\\\FS01\\Data but must not see the hidden administrative share D$. Which statement is correct?"
+    choices:
+      - {id: A, text: "ABE must be enabled to hide D$", explanation: "Incorrect. D$ is already hidden."}
+      - {id: B, text: "Admin shares are visible to all users in Explorer", explanation: "Incorrect. They are hidden ($ suffix)."}
+      - {id: C, text: "Admin shares are reachable only by administrators", explanation: "Correct. Administrative shares are hidden and restricted."}
+      - {id: D, text: "Admin shares are created only by Azure File Sync", explanation: "Incorrect. Windows creates them by default."}
+    answer: [C]
+    explanation: "Hidden shares end with $; they are not listed in browse lists."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0017
+    difficulty: medium
+    type: single
+    question: "Which cmdlet adds Change access for CORP\\Sales-RW to an existing share Sales?"
+    choices:
+      - {id: A, text: "Set-SmbShare -Name Sales -ChangeAccess CORP\\Sales-RW", explanation: "Incorrect. Set-SmbShare does not change permissions."}
+      - {id: B, text: "Grant-SmbShareAccess -Name Sales -AccountName CORP\\Sales-RW -AccessRight Change", explanation: "Correct. Grant-SmbShareAccess changes share permissions."}
+      - {id: C, text: "icacls \\\\FS01\\Sales /grant CORP\\Sales-RW:C", explanation: "Incorrect. icacls sets NTFS permissions, not share permissions."}
+      - {id: D, text: "Add-SmbShareAccess -Name Sales -AccessRight Change -AccountName CORP\\Sales-RW -Force", explanation: "Incorrect. This cmdlet does not exist."}
+    answer: [B]
+    explanation: "Revoke-SmbShareAccess and Block-SmbShareAccess remove or deny share rights."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0018
+    difficulty: easy
+    type: single
+    question: "Which NTFS permission lets a user create, change and delete files but not change permissions?"
+    choices:
+      - {id: A, text: "Full Control", explanation: "Incorrect. Full Control also allows permission changes."}
+      - {id: B, text: "Read & execute", explanation: "Incorrect. This does not allow writes."}
+      - {id: C, text: "List folder contents", explanation: "Incorrect. This only lists items."}
+      - {id: D, text: "Modify", explanation: "Correct. Modify includes delete but not change permissions or take ownership."}
+    answer: [D]
+    explanation: "Grant Full Control only to administrators."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0019
+    difficulty: hard
+    type: single
+    question: "Which tool should you use to grant a group Modify on D:\\Shares\\Sales and all subfolders from the command line?"
+    choices:
+      - {id: A, text: "icacls D:\\Shares\\Sales /deny \"CORP\\Sales-RW:M\"", explanation: "Incorrect. This would deny access."}
+      - {id: B, text: "cacls D:\\Shares\\Sales /share \"CORP\\Sales-RW:M\"", explanation: "Incorrect. cacls is deprecated and has no /share option."}
+      - {id: C, text: "icacls D:\\Shares\\Sales /grant \"CORP\\Sales-RW:(OI)(CI)M\"", explanation: "Correct. (OI)(CI) makes the entry inherit to files and folders."}
+      - {id: D, text: "net share Sales /grant:CORP\\Sales-RW,MODIFY", explanation: "Incorrect. net share grants share permissions, and MODIFY is not valid there."}
+    answer: [C]
+    explanation: "net share uses READ, CHANGE and FULL; icacls sets NTFS ACLs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0020
+    difficulty: medium
+    type: single
+    question: "What does the SMB share CachingMode BranchCache option enable?"
+    choices:
+      - {id: A, text: "Caching of NTFS ACLs on clients", explanation: "Incorrect. ACLs are not cached this way."}
+      - {id: B, text: "Offline Files for all users", explanation: "Incorrect. That is a different caching mode."}
+      - {id: C, text: "Server-side caching of the share in the server's RAM", explanation: "Incorrect. This is not BranchCache."}
+      - {id: D, text: "Clients can use BranchCache for that share", explanation: "Correct. Content can be cached in branch offices."}
+    answer: [D]
+    explanation: "BranchCache must also be enabled on clients and the server role/feature installed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0021
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about share and NTFS permissions for Administrators are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Admins bypass all NTFS permissions automatically", explanation: "Incorrect. They must take ownership or use backup privileges."}
+      - {id: B, text: "Admins can take ownership of files to regain access", explanation: "Correct. Take ownership is an admin privilege."}
+      - {id: C, text: "Share permissions can block admins over the network", explanation: "Correct. Network access still checks share permissions."}
+      - {id: D, text: "Share permissions do not apply to admins", explanation: "Incorrect. They apply to everyone."}
+      - {id: E, text: "Admins always see all files with ABE enabled", explanation: "Incorrect. ABE follows permissions."}
+    answer: [B, C]
+    explanation: "Design admin access deliberately instead of relying on ownership changes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.a-q0022
+    difficulty: easy
+    type: single
+    question: "How do you create a share that is not listed when users browse \\\\FS01?"
+    choices:
+      - {id: A, text: "End the share name with $", explanation: "Correct. Shares ending in $ are hidden from browse lists."}
+      - {id: B, text: "Enable access-based enumeration on it", explanation: "Incorrect. ABE hides contents, not the share itself from browse lists."}
+      - {id: C, text: "Disable SMB 1.0 on the server", explanation: "Incorrect. SMB versions do not hide shares."}
+      - {id: D, text: "Set the share permissions to Deny Everyone", explanation: "Incorrect. That blocks access but still lists the share."}
+    answer: [A]
+    explanation: "Hidden shares are still accessible to anyone who knows the name and has permission."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original

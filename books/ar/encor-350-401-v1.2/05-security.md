@@ -157,7 +157,7 @@ username noc privilege 5 secret 9 $9$<hash>
 
 - [Lab 14-01: أمان البنية التحتية — AAA وiACL وCoPP وuRPF و802.1X/MAB](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 14: أمان الشبكة والتحكم في الوصول إلى الأجهزة](../../../ccnp-enterprise/encor/14-network-security/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/5.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - للمراجعة من مستوى CCNA: [القسم 5.3 في كتاب CCNA: كلمات المرور المحلية](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.3).
 
 <a id="topic-5.1.b"></a>
@@ -314,7 +314,7 @@ TACACS+: id 1, priority 1, host 10.0.100.20, auth-port 49
 
 - [Lab 14-01: أمان البنية التحتية — AAA وiACL وCoPP وuRPF و802.1X/MAB](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 14: أمان الشبكة](../../../ccnp-enterprise/encor/14-network-security/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/5.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - للمراجعة من مستوى CCNA: [القسم 5.8 في كتاب CCNA: مفاهيم AAA](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.8).
 - القسم السابق: [5.1.a الخطوط والمستخدمون المحليون](#topic-5.1.a).
 
@@ -479,7 +479,7 @@ VLAN Map VLAN30-MAP is filtering VLANs:
 
 - [Lab 14-01: أمان البنية التحتية — AAA وiACL وCoPP وuRPF و802.1X/MAB](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 14: أمان الشبكة وحماية البنية التحتية](../../../ccnp-enterprise/encor/14-network-security/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/5.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - للمراجعة من مستوى CCNA: [القسم 5.6 في كتاب CCNA: إعداد قوائم ACL](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.6).
 - القسم التالي يكمل حماية الجهاز: [5.2.b حماية الـ Control Plane CoPP](#topic-5.2.b).
 
@@ -643,7 +643,7 @@ R1# show policy-map control-plane input class COPP-ICMP
 - [Lab 14-01: أمان البنية التحتية — AAA وiACL وCoPP وuRPF و802.1X/MAB](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم.
 - [وحدة ENCOR 14: أمان الشبكة وحماية البنية التحتية](../../../ccnp-enterprise/encor/14-network-security/README.md) للشرح الكامل بالإنجليزية.
 - [وحدة ENCOR 10: الـ QoS QoS](../../../ccnp-enterprise/encor/10-qos/README.md) لأن CoPP مبنية على أدوات MQC نفسها.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/5.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - القسم السابق: [5.2.a قوائم ACL وiACL](#topic-5.2.a).
 
 <a id="topic-5.3"></a>
@@ -793,7 +793,7 @@ if __name__ == "__main__":
 
 - [Lab 17-01: REST Interfaces بمكتبة requests — عمليات RESTCONF وتحليل JSON](../../../ccnp-enterprise/encor/17-rest-apis/labs/encor-lab-17-01-restconf-requests-json/README.md) — المستوى المتوسط.
 - [وحدة ENCOR 17: REST Interfaces](../../../ccnp-enterprise/encor/17-rest-apis/README.md) و[وحدة ENCOR 14: أمان الشبكة](../../../ccnp-enterprise/encor/14-network-security/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/5.3.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - للمراجعة من مستوى CCNA: [القسم 6.5 في كتاب CCNA: خصائص REST Interfaces](../ccna-200-301-v1.1/06-automation-and-programmability.md#topic-6.5).
 - أقسام مرتبطة في هذا الكتاب: [6.4 Interfaces Catalyst Center وSD-WAN Manager](06-automation-and-ai.md#topic-6.4) و[6.5 رموز الاستجابة](06-automation-and-ai.md#topic-6.5).
 
@@ -917,7 +917,7 @@ interface GigabitEthernet0/0/1
 
 - لا يوجد في المستودع Lab مخصص لمكونات الدفاع ضد التهديدات لأنه موضوع وصفي؛ أقرب مادة هي [وحدة ENCOR 14: مكونات التصميم الأمني](../../../ccnp-enterprise/encor/14-network-security/README.md).
 - [Lab 20-01: ضمان الشبكة — NetFlow وIP SLA والقياس عن بعد](../../../ccnp-enterprise/encor/20-network-assurance/labs/encor-lab-20-01-assurance-netflow-sla-telemetry/README.md) — المستوى المتقدم، لتطبيق تصدير NetFlow الذي تعتمد عليه تحليلات السلوك.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/5.4.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - للمراجعة من مستوى CCNA: [القسم 5.1 في كتاب CCNA: التهديدات والثغرات](../ccna-200-301-v1.1/05-security-fundamentals.md#topic-5.1).
 
 <a id="topic-5.4.b"></a>
@@ -1074,7 +1074,7 @@ SW1# show authentication sessions interface GigabitEthernet1/0/10 details
 
 - [Lab 14-01: أمان البنية التحتية — AAA وiACL وCoPP وuRPF و802.1X/MAB](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم، ويطبق 802.1X وMAB.
 - [وحدة ENCOR 14: التحكم في الوصول إلى الشبكة](../../../ccnp-enterprise/encor/14-network-security/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/5.4.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقسام مرتبطة: [5.1.b المصادقة والتفويض بـ AAA](#topic-5.1.b) و[5.4.d TrustSec وMACsec](#topic-5.4.d).
 
 <a id="topic-5.4.c"></a>
@@ -1197,7 +1197,7 @@ flowchart TD
 #### اللابات وبنك الأسئلة
 
 - لا يوجد في المستودع Lab مخصص لـ NGFW لأن الموضوع وصفي في هذا الامتحان؛ أقرب مادة هي [وحدة ENCOR 14: مكونات التصميم الأمني](../../../ccnp-enterprise/encor/14-network-security/README.md).
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/5.4.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقسام مرتبطة: [5.4.a الدفاع ضد التهديدات](#topic-5.4.a) و[5.2.a قوائم ACL غير الحالية](#topic-5.2.a).
 
 <a id="topic-5.4.d"></a>
@@ -1351,5 +1351,5 @@ DC-SW(config)# cts sxp connection peer 10.0.1.2 source 10.0.1.1 password default
 - [Lab 12-01: Fabric SD-Access — LISP وIS-IS في الطبقة السفلية](../../../ccnp-enterprise/encor/12-sd-access/labs/encor-lab-12-01-lisp-fabric-isis-underlay/README.md) — المستوى المتقدم، لفهم موقع SGT في Fabric SD-Access.
 - [Lab 14-01: أمان البنية التحتية — 802.1X/MAB](../../../ccnp-enterprise/encor/14-network-security/labs/encor-lab-14-01-infrastructure-security/README.md) — المستوى المتقدم، وهو أساس التصنيف الديناميكي.
 - [وحدة ENCOR 14: أمان الشبكة](../../../ccnp-enterprise/encor/14-network-security/README.md) و[وحدة ENCOR 12: SD-Access](../../../ccnp-enterprise/encor/12-sd-access/README.md) للشرح الكامل بالإنجليزية.
-- لا يوجد بعد بنك أسئلة خاص بهذا الموضوع في `questions/encor-350-401-v1.2/`.
+- بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/encor-350-401-v1.2/5.4.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقسام مرتبطة: [5.4.b أمان الأجهزة الطرفية و802.1X](#topic-5.4.b).

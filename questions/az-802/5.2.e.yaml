@@ -1,0 +1,318 @@
+certification: az-802
+topic: "5.2.e"
+questions:
+  - id: az-802-5.2.e-q0001
+    difficulty: easy
+    type: single
+    question: "What is the default state of SMB 1.0 on current Windows Server versions?"
+    choices:
+      - {id: A, text: "Disabled and not installed", explanation: "Correct. SMB 1.0 is removed by default because it is insecure."}
+      - {id: B, text: "Enabled only on domain controllers", explanation: "Incorrect. DCs do not enable SMB 1.0."}
+      - {id: C, text: "Enabled only for the client side", explanation: "Incorrect. Both sides are off by default."}
+      - {id: D, text: "Enabled for compatibility", explanation: "Incorrect. It is not enabled by default."}
+    answer: [A]
+    explanation: "Check with Get-SmbServerConfiguration | Select EnableSMB1Protocol."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0002
+    difficulty: easy
+    type: single
+    question: "Which SMB dialect introduced pre-authentication integrity and AES-GCM encryption?"
+    choices:
+      - {id: A, text: "SMB 1.0", explanation: "Incorrect. SMB 1.0 has neither feature."}
+      - {id: B, text: "SMB 3.0", explanation: "Incorrect. 3.0 added encryption with AES-CCM, not pre-auth integrity."}
+      - {id: C, text: "SMB 3.1.1", explanation: "Correct. Pre-auth integrity uses SHA-512 to protect the negotiation."}
+      - {id: D, text: "SMB 2.0.2", explanation: "Incorrect. This early SMB 2 dialect has no encryption."}
+    answer: [C]
+    explanation: "Windows Server 2022+ also adds AES-256-GCM/CCM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0003
+    difficulty: easy
+    type: single
+    question: "Which cmdlet shows the SMB dialect each client is using to connect to this server?"
+    choices:
+      - {id: A, text: "Get-SmbShare -Dialect", explanation: "Incorrect. There is no -Dialect parameter."}
+      - {id: B, text: "Get-SmbSession with the Dialect property", explanation: "Correct. Sessions include the negotiated dialect."}
+      - {id: C, text: "Get-SmbMapping", explanation: "Incorrect. This lists client-side drive mappings."}
+      - {id: D, text: "Get-SmbServerNetworkInterface", explanation: "Incorrect. This lists server interfaces."}
+    answer: [B]
+    explanation: "On a client, Get-SmbConnection shows the dialect per server connection."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0004
+    difficulty: easy
+    type: single
+    question: "Which command enables SMB encryption on the share Finance only?"
+    choices:
+      - {id: A, text: "Set-SmbServerConfiguration -EncryptData $true", explanation: "Incorrect. This encrypts all shares on the server."}
+      - {id: B, text: "Set-SmbShare -Name Finance -RequireSigning $true", explanation: "Incorrect. There is no such share parameter."}
+      - {id: C, text: "Enable-BitLocker -MountPoint Finance", explanation: "Incorrect. BitLocker encrypts volumes at rest."}
+      - {id: D, text: "Set-SmbShare -Name Finance -EncryptData $true", explanation: "Correct. Encryption can be set per share."}
+    answer: [D]
+    explanation: "Encryption protects data in transit; it does not encrypt files at rest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0005
+    difficulty: easy
+    type: single
+    question: "What does SMB signing protect against?"
+    choices:
+      - {id: A, text: "Disk theft", explanation: "Incorrect. That needs BitLocker."}
+      - {id: B, text: "Brute-force password attacks", explanation: "Incorrect. Rate limiting helps here."}
+      - {id: C, text: "Ransomware encryption of files", explanation: "Incorrect. Signing does not stop ransomware."}
+      - {id: D, text: "Tampering and relay attacks", explanation: "Correct. Signatures detect altered packets and relayed sessions."}
+    answer: [D]
+    explanation: "Encryption also provides integrity and makes signing redundant for that session."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0006
+    difficulty: medium
+    type: single
+    question: "What is the default SMB signing behavior of Windows Server 2025?"
+    choices:
+      - {id: A, text: "No signing required at all", explanation: "Incorrect. Outbound signing is required."}
+      - {id: B, text: "Signing disabled and blocked", explanation: "Incorrect. Signing cannot be blocked."}
+      - {id: C, text: "Outbound signing required; inbound not required", explanation: "Correct. Windows Server 2025 requires signing as a client."}
+      - {id: D, text: "Inbound signing only", explanation: "Incorrect. Outbound signing is the documented requirement."}
+    answer: [C]
+    explanation: "Windows 11 24H2 Enterprise/Pro/Education require both inbound and outbound signing; DCs require inbound signing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-signing", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0007
+    difficulty: medium
+    type: single
+    question: "What is the effect of Set-SmbServerConfiguration -RejectUnencryptedAccess $true when shares require encryption?"
+    choices:
+      - {id: A, text: "Unencrypted clients fall back to SMB 1.0", explanation: "Incorrect. There is no fallback to SMB 1.0."}
+      - {id: B, text: "Clients that cannot encrypt are refused", explanation: "Correct. Older clients without SMB 3 encryption get access denied."}
+      - {id: C, text: "Only admins can connect", explanation: "Incorrect. It is not role-based."}
+      - {id: D, text: "All shares become read-only", explanation: "Incorrect. Access mode is unaffected."}
+    answer: [B]
+    explanation: "Setting it to $false would let non-encrypting clients connect unencrypted, weakening security."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0008
+    difficulty: medium
+    type: multiple
+    question: "Which two cmdlets help find and close a user's open files on a file server? (Choose two.)"
+    choices:
+      - {id: A, text: "Get-SmbOpenFile", explanation: "Correct. Lists open files with the client and user."}
+      - {id: B, text: "Close-SmbOpenFile", explanation: "Correct. Closes a selected open file handle."}
+      - {id: C, text: "Set-SmbBandwidthLimit", explanation: "Incorrect. This limits SMB traffic categories."}
+      - {id: D, text: "Remove-SmbShare", explanation: "Incorrect. This deletes a share."}
+      - {id: E, text: "Get-SmbMapping", explanation: "Incorrect. This shows client-side mapped drives."}
+    answer: [A, B]
+    explanation: "Close-SmbSession ends whole sessions; use with care because unsaved data can be lost."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0009
+    difficulty: medium
+    type: config-task
+    question: "Audit SMB 1.0 access on FS01 for a period, then disable SMB 1.0 on the server and remove the feature. Write the PowerShell commands."
+    model_answer: |-
+      Set-SmbServerConfiguration -AuditSmb1Access $true -Force
+      Get-WinEvent -LogName "Microsoft-Windows-SMBServer/Audit" -MaxEvents 50
+      Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force
+      Uninstall-WindowsFeature -Name FS-SMB1
+    explanation: "Event 3000 in the SMBServer/Audit log identifies clients still using SMB 1.0."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0010
+    difficulty: medium
+    type: scenario
+    question: |-
+      Refer to the exhibit. What should you investigate?
+      ```
+      PS C:\> Get-SmbSession | Format-Table ClientComputerName,ClientUserName,Dialect
+      ClientComputerName  ClientUserName      Dialect
+      10.30.0.51          CORP\alice          3.1.1
+      10.30.0.77          CORP\scanner01      2.0.2
+      ```
+    choices:
+      - {id: A, text: "The device at 10.30.0.77 using SMB 2.0.2", explanation: "Correct. Old dialects lack encryption and modern protections."}
+      - {id: B, text: "SMB 1.0 sessions from both clients", explanation: "Incorrect. Neither session uses SMB 1.0."}
+      - {id: C, text: "alice's session using SMB 3.1.1", explanation: "Incorrect. 3.1.1 is the most secure dialect."}
+      - {id: D, text: "A missing SMB Multichannel license", explanation: "Incorrect. Multichannel needs no license."}
+    answer: [A]
+    explanation: "Old scanners and NAS devices often block encryption requirements; plan upgrades."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0011
+    difficulty: medium
+    type: single
+    question: "What does the SMB authentication rate limiter do on Windows Server 2025?"
+    choices:
+      - {id: A, text: "Locks the user account after 3 failures", explanation: "Incorrect. Lockout is an AD policy."}
+      - {id: B, text: "Limits bandwidth to 2 Mbps", explanation: "Incorrect. It is not a bandwidth limiter."}
+      - {id: C, text: "Delays each failed NTLM/PKU2U logon", explanation: "Correct. The default delay is 2 seconds per failed attempt."}
+      - {id: D, text: "Blocks the client IP for 24 hours", explanation: "Incorrect. It does not block IPs."}
+    answer: [C]
+    explanation: "Tune with Set-SmbServerConfiguration -InvalidAuthenticationDelayTimeInMs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0012
+    difficulty: medium
+    type: single
+    question: "How can a Windows Server 2025 SMB client be prevented from using NTLM for outbound SMB connections?"
+    choices:
+      - {id: A, text: "Set-SmbServerConfiguration -EnableNTLM $false", explanation: "Incorrect. There is no such server parameter."}
+      - {id: B, text: "Disable-SmbDelegation -NTLM", explanation: "Incorrect. This cmdlet is for constrained delegation."}
+      - {id: C, text: "Set-SmbShare -AuthMode Kerberos", explanation: "Incorrect. Shares have no AuthMode."}
+      - {id: D, text: "Set-SmbClientConfiguration -BlockNTLM $true", explanation: "Correct. The client then uses Kerberos only for SMB."}
+    answer: [D]
+    explanation: "Exceptions can be configured for servers that still need NTLM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0013
+    difficulty: hard
+    type: single
+    question: "A Windows Server 2025 client must refuse any SMB connection that is not encrypted, regardless of server settings. Which setting achieves this?"
+    choices:
+      - {id: A, text: "Set-SmbClientConfiguration -RequireEncryption $true", explanation: "Correct. The client mandates encryption for all outbound connections."}
+      - {id: B, text: "Set-SmbServerConfiguration -RejectUnencryptedAccess $true", explanation: "Incorrect. This affects inbound, not outbound."}
+      - {id: C, text: "Set-SmbClientConfiguration -EnableSecuritySignature $false", explanation: "Incorrect. This disables optional signing."}
+      - {id: D, text: "Set-SmbShare -EncryptData $true on the client", explanation: "Incorrect. Shares are a server-side setting."}
+    answer: [A]
+    explanation: "Connections to servers that cannot encrypt will fail."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0014
+    difficulty: hard
+    type: single
+    question: "Which Windows Server 2025 capability lets you prevent clients from negotiating SMB 2.x dialects?"
+    choices:
+      - {id: A, text: "Disable-WindowsOptionalFeature SMB2Protocol", explanation: "Incorrect. There is no such optional feature."}
+      - {id: B, text: "Set-SmbServerConfiguration -Smb2DialectMin SMB300", explanation: "Correct. Dialect management sets the minimum dialect."}
+      - {id: C, text: "Set-SmbServerConfiguration -EnableSMB2Protocol $false", explanation: "Incorrect. This disables SMB 2 and 3 together."}
+      - {id: D, text: "Set-NetFirewallRule -Dialect SMB2", explanation: "Incorrect. Firewalls do not filter dialects."}
+    answer: [B]
+    explanation: "Clients can also set a minimum/maximum dialect on 2025 and Windows 11 24H2."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0015
+    difficulty: medium
+    type: single
+    question: "What is the default cipher negotiated between Windows clients and servers using SMB 3.1.1 encryption?"
+    choices:
+      - {id: A, text: "AES-256-CBC", explanation: "Incorrect. CBC is not an SMB cipher."}
+      - {id: B, text: "3DES", explanation: "Incorrect. 3DES is not used."}
+      - {id: C, text: "AES-128-GCM", explanation: "Correct. AES-128-GCM is the default; AES-256 can be mandated by policy."}
+      - {id: D, text: "RC4", explanation: "Incorrect. RC4 is not used by SMB encryption."}
+    answer: [C]
+    explanation: "Windows Server 2022+ and Windows 11 support AES-256-GCM and AES-256-CCM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0016
+    difficulty: easy
+    type: single
+    question: "Which cmdlet shows the current SMB server settings such as EnableSMB1Protocol and EncryptData?"
+    choices:
+      - {id: A, text: "Get-SmbShare", explanation: "Incorrect. This shows share properties."}
+      - {id: B, text: "Get-SmbServerConfiguration", explanation: "Correct. It lists all server-side SMB settings."}
+      - {id: C, text: "Get-WindowsFeature FS-SMB1", explanation: "Incorrect. This shows only whether the feature is installed."}
+      - {id: D, text: "Get-SmbClientConfiguration", explanation: "Incorrect. This shows client-side settings."}
+    answer: [B]
+    explanation: "Change settings with Set-SmbServerConfiguration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0017
+    difficulty: hard
+    type: single
+    question: "After enabling Set-SmbServerConfiguration -EncryptData $true, a Windows 7 era device can no longer access shares. Why?"
+    choices:
+      - {id: A, text: "It does not support SMB 3 encryption", explanation: "Correct. Encryption requires SMB 3.0 or later."}
+      - {id: B, text: "Its time zone differs from the server", explanation: "Incorrect. Time zone does not matter."}
+      - {id: C, text: "It needs a new IP address", explanation: "Incorrect. IP is not the issue."}
+      - {id: D, text: "The share uses ABE", explanation: "Incorrect. ABE does not block devices."}
+    answer: [A]
+    explanation: "Keep RejectUnencryptedAccess $true and upgrade the device rather than weaken the server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0018
+    difficulty: hard
+    type: multiple
+    question: "Which two settings harden a file server against credential relay and guessing attacks? (Choose two.)"
+    choices:
+      - {id: A, text: "Keep the authentication rate limiter enabled", explanation: "Correct. Delays slow down password guessing."}
+      - {id: B, text: "Require SMB signing on the server", explanation: "Correct. Signing defeats relay attacks."}
+      - {id: C, text: "Enable insecure guest logons", explanation: "Incorrect. Guest logons weaken security."}
+      - {id: D, text: "Enable SMB 1.0 for older scanners", explanation: "Incorrect. SMB 1.0 lacks modern protections."}
+      - {id: E, text: "Disable SMB Multichannel", explanation: "Incorrect. Multichannel is about performance."}
+    answer: [A, B]
+    explanation: "Combine with NTLM reduction and SMB encryption for sensitive shares."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0019
+    difficulty: medium
+    type: single
+    question: "Which cmdlet ends all SMB sessions from client 10.30.0.77?"
+    choices:
+      - {id: A, text: "Remove-SmbMapping -RemotePath 10.30.0.77", explanation: "Incorrect. This removes a client-side mapping."}
+      - {id: B, text: "Disable-NetAdapter -Name 10.30.0.77", explanation: "Incorrect. This disables a local adapter."}
+      - {id: C, text: "Revoke-SmbShareAccess -AccountName 10.30.0.77", explanation: "Incorrect. This changes share permissions."}
+      - {id: D, text: "Close-SmbSession -ClientComputerName 10.30.0.77", explanation: "Correct. Closes every session from that client."}
+    answer: [D]
+    explanation: "Add -Force to skip confirmation; users may lose unsaved work."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0020
+    difficulty: easy
+    type: single
+    question: "Which Windows Server feature name must be removed to uninstall SMB 1.0 support?"
+    choices:
+      - {id: A, text: "FS-SMBBW", explanation: "Incorrect. This is also the SMB bandwidth limit feature name."}
+      - {id: B, text: "FS-FileServer", explanation: "Incorrect. This is the File Server role service."}
+      - {id: C, text: "SMB-Bandwidth-Limit", explanation: "Incorrect. This is the bandwidth limit feature."}
+      - {id: D, text: "FS-SMB1", explanation: "Correct. Uninstall-WindowsFeature FS-SMB1 removes it."}
+    answer: [D]
+    explanation: "Removing the feature is stronger than disabling the protocol."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/troubleshoot/detect-enable-and-disable-smbv1-v2-v3", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0021
+    difficulty: medium
+    type: single
+    question: "What is SMB Multichannel?"
+    choices:
+      - {id: A, text: "Several shares on one folder", explanation: "Incorrect. That is just multiple shares."}
+      - {id: B, text: "Replication between file servers", explanation: "Incorrect. SMB does not replicate servers."}
+      - {id: C, text: "Use of several network paths in one session", explanation: "Correct. It adds throughput and fault tolerance."}
+      - {id: D, text: "Encryption with several ciphers at once", explanation: "Incorrect. Multichannel is not about encryption."}
+    answer: [C]
+    explanation: "Multichannel is on by default; Get-SmbMultichannelConnection shows it in use."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
+
+  - id: az-802-5.2.e-q0022
+    difficulty: hard
+    type: single
+    question: "Which setting stops clients from using insecure guest logons to SMB servers such as old NAS devices?"
+    choices:
+      - {id: A, text: "Keep AllowInsecureGuestAuth disabled on the client", explanation: "Correct. Insecure guest auth is off by default in current Windows."}
+      - {id: B, text: "Enable AuditSmb1Access on the client", explanation: "Incorrect. Auditing is a server setting."}
+      - {id: C, text: "Set Smb2DialectMax to SMB202", explanation: "Incorrect. This would reduce security."}
+      - {id: D, text: "Disable SMB Multichannel", explanation: "Incorrect. Multichannel is unrelated to guests."}
+    answer: [A]
+    explanation: "Guest access does not support signing or encryption."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-security", "https://learn.microsoft.com/en-us/powershell/module/smbshare/"]
+    source: original
