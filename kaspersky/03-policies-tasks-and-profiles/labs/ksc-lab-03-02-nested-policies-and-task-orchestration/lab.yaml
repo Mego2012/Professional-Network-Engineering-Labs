@@ -1,0 +1,52 @@
+id: ksc-lab-03-02-nested-policies-and-task-orchestration
+title: Nested Group Policies, Network Agent Policy and Task Orchestration with Custom Packages and Device Selections
+track: kaspersky
+module: 03-policies-tasks-and-profiles
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Kaspersky official training - KSC administration: policy hierarchy, Network Agent policy, tasks and schedules (no public exam code)"
+objectives:
+  - "kaspersky-ksc:1.5"
+  - "kaspersky-ksc:1.6"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - >-
+      Kaspersky Security Center 15.1 for Windows and KES for Windows 12.x with plug-ins, from the official Kaspersky
+      website (where Kaspersky products are available in your country)
+  - "Kaspersky trial/evaluation licence obtained by the learner from Kaspersky (no keys are supplied by this repository)"
+  - "A freely redistributable MSI for the custom installation package (for example 7-Zip x64 MSI from 7-zip.org)"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01 and KSC01; Windows 11 Enterprise evaluation (90-day, free) for CL01 and CL02"
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1"
+  - "Hypervisor or emulator: GNS3 2.2 (free), Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Extend the policy tree from Lab 03-01 with a Finance subgroup and a stricter inheriting policy, test what an
+  independent child policy can and cannot change under forced inheritance, build Network Agent policies with
+  different synchronization intervals, deploy an MSI with a custom installation package, and orchestrate
+  update and scan tasks with repository-triggered start, task chaining, a time window and a device selection.
+nodes:
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Routes 10.0.100.0/24 (servers) and 10.0.10.0/24 (clients)"
+    config: configs/final/R1.cfg
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC and DNS, 10.0.100.10"}
+  - {name: KSC01, type: server, image: "Windows Server 2022/2025 Desktop Experience", role: "Administration Server, 10.0.100.20"}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise", role: "HQ workstation, 10.0.10.51"}
+  - name: CL02
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Finance workstation, 10.0.10.52"
+    config: scripts/Get-KscTaskEvidence.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment 10.0.100.0/24"}
+  - {name: LAB-CL, type: switch, image: "Hyper-V private virtual switch", role: "Client segment 10.0.10.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "KSC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "LAB-CL:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-CL:port2", subnet: "10.0.10.0/24"}
+  - {a: "CL02:Ethernet", b: "LAB-CL:port3", subnet: "10.0.10.0/24"}

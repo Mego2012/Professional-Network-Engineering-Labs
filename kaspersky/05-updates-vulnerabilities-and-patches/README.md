@@ -202,9 +202,11 @@ Distribute installation packages, perform push installation, poll the network fo
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [ksc-lab-05-01-update-repository-and-patching](labs/ksc-lab-05-01-update-repository-and-patching/README.md) | Configure Internet access and the repository download task, KES update sources, a distribution point for the client segment, a vulnerability scan and a pilot patch task; verify Windows Update source on clients and fix a proxy fault |
+| Lab | Level | Description |
+|---|---|---|
+| [ksc-lab-05-01-update-repository-and-patching](labs/ksc-lab-05-01-update-repository-and-patching/README.md) | Fundamentals | Internet path through R1 PAT, repository download task, KES update sources with fallback, distribution point CL02, vulnerability scan and pilot patch task, Windows Update ownership; fix proxy and DNS faults |
+| [ksc-lab-05-02-branch-distribution-points-and-app-inventory](labs/ksc-lab-05-02-branch-distribution-points-and-app-inventory/README.md) | Intermediate | Branch distribution point scoped by network location with direct downloads, update source and WAN packet measurement before/after, update rollback drill, Applications registry reconciliation and inventory/vulnerability reports |
+| [ksc-lab-05-03-update-and-patch-troubleshooting](labs/ksc-lab-05-03-update-and-patch-troubleshooting/README.md) | Advanced | Four faults along the update and patch chain: full repository drive, narrowed update task scope, unapproved updates and a leftover WSUS GPO; early-warning selection, notification and reports |
 
 Previous: [Module 04](../04-endpoint-protection-components/README.md) · Next: [Module 06 — Monitoring, Reporting and Maintenance](../06-monitoring-reporting-and-maintenance/README.md).
 

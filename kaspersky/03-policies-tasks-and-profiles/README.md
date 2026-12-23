@@ -248,9 +248,11 @@ The Network Agent and its synchronization interval (set in the Network Agent pol
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [ksc-lab-03-01-policy-profiles-and-tasks](labs/ksc-lab-03-01-policy-profiles-and-tasks/README.md) | Build a locked baseline policy, an inherited workstation policy, a Developers profile with an AD activation rule, an out-of-office policy and scheduled tasks; verify application on clients and fix inheritance and profile faults |
+| Lab | Level | Description |
+|---|---|---|
+| [ksc-lab-03-01-policy-profiles-and-tasks](labs/ksc-lab-03-01-policy-profiles-and-tasks/README.md) | Fundamentals | Build a locked baseline policy, an inherited workstation policy, a Developers profile with an AD activation rule, an out-of-office policy and scheduled tasks; verify application on clients and fix inheritance and profile faults |
+| [ksc-lab-03-02-nested-policies-and-task-orchestration](labs/ksc-lab-03-02-nested-policies-and-task-orchestration/README.md) | Intermediate | Third policy level for Finance with a prediction worksheet, forced inheritance test, per-group Network Agent policies, MSI deployment with a custom package, repository-triggered and chained tasks and a device-selection task |
+| [ksc-lab-03-03-policy-conflict-troubleshooting](labs/ksc-lab-03-03-policy-conflict-troubleshooting/README.md) | Advanced | Four-ticket conflict hunt: profile priority, inactive group policy, out-of-office switching rule and an opened root lock, proved with an effective-policy map, revision history and device-side probes |
 
 Previous: [Module 02](../02-discovery-and-agent-deployment/README.md) · Next: [Module 04 — Endpoint Protection Components](../04-endpoint-protection-components/README.md).
 

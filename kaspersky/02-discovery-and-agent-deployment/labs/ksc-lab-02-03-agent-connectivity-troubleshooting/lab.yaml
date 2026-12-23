@@ -1,0 +1,61 @@
+id: ksc-lab-02-03-agent-connectivity-troubleshooting
+title: Network Agent Connectivity Troubleshooting - Router ACL, Non-TLS Workaround, UDP 15000 and Cloned Images
+track: kaspersky
+module: 02-discovery-and-agent-deployment
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Kaspersky official training - KSC administration: Network Agent connectivity, klnagchk, klmover and image deployment (no public exam code)"
+objectives:
+  - "kaspersky-ksc:1.3"
+  - "kaspersky-ksc:1.4"
+  - "kaspersky-ksc:1.12"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - >-
+      Kaspersky Security Center 15.1 for Windows and Network Agent / KES for Windows packages, from the official
+      Kaspersky website (where Kaspersky products are available in your country)
+  - "Kaspersky trial/evaluation licence obtained by the learner from Kaspersky (no keys are supplied by this repository)"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01 and KSC01"
+  - "Windows 11 Enterprise evaluation (90-day, free) for CL01, CL02 and the cloned CL03"
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1"
+  - "Hypervisor that can clone a VM (Hyper-V export/import, VMware clone, VirtualBox clone) or GNS3 2.2 with a duplicated node"
+summary: >-
+  Four layered faults stop Network Agents from talking to KSC01: a router ACL that allows the legacy
+  non-TLS port 14000 instead of 13000, an agent reconfigured with klmover to non-TLS as a workaround, an
+  inbound UDP 15000 block that delays every server-initiated action, and a VM cloned without klmover
+  -dupfix. The learner diagnoses layer by layer with an evidence script, R1 ACL counters, klnagchk and the
+  device list, then fixes each fault without reinstalling agents. A fifth fault leaves the rebuilt clone in
+  Unassigned devices until AD polling, the computer account OU and the moving rule are aligned.
+nodes:
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Routes servers and clients; ACL CLIENTS-TO-SERVERS on Gi0/1 (initial config contains a fault)"
+    config: configs/final/R1.cfg
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC and DNS, 10.0.100.10"}
+  - {name: KSC01, type: server, image: "Windows Server 2022/2025 Desktop Experience", role: "Administration Server, 10.0.100.20"}
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Managed client, 10.0.10.51 (fault: non-TLS agent configuration)"
+    config: scripts/Invoke-KscAgentConnectivityFault.ps1
+  - name: CL02
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Managed client, 10.0.10.52 (fault: UDP 15000 blocked); source image for CL03"
+    config: scripts/Get-KscAgentConnectivityReport.ps1
+  - {name: CL03, type: workstation, image: "Windows 11 Enterprise (clone of CL02)", role: "Cloned client, 10.0.10.53 (fault: duplicate Network Agent identity)"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment 10.0.100.0/24"}
+  - {name: LAB-CL, type: switch, image: "Hyper-V private virtual switch", role: "Client segment 10.0.10.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "KSC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "LAB-CL:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-CL:port2", subnet: "10.0.10.0/24"}
+  - {a: "CL02:Ethernet", b: "LAB-CL:port3", subnet: "10.0.10.0/24"}
+  - {a: "CL03:Ethernet", b: "LAB-CL:port4", subnet: "10.0.10.0/24"}

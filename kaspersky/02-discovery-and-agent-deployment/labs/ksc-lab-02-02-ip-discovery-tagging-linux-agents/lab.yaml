@@ -1,0 +1,59 @@
+id: ksc-lab-02-02-ip-discovery-tagging-linux-agents
+title: IP Range Discovery, Auto-Tagging, Moving Rules and Remote Installation to a Linux Endpoint
+track: kaspersky
+module: 02-discovery-and-agent-deployment
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Kaspersky official training - KSC administration: device discovery, tags, moving rules and deployment to Linux devices (no public exam code)"
+objectives:
+  - "kaspersky-ksc:1.3"
+  - "kaspersky-ksc:1.4"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - >-
+      Kaspersky Security Center 15.1 for Windows with the Network Agent for Linux and Kaspersky Endpoint Security
+      for Linux 12.x installation packages and web/management plug-in, from the official Kaspersky website (where
+      Kaspersky products are available in your country)
+  - "Kaspersky trial/evaluation licence obtained by the learner from Kaspersky (no keys are supplied by this repository)"
+  - "Ubuntu Server 22.04 LTS (free) or another distribution supported by KES for Linux 12.x for LNX01"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01 and KSC01; Windows 11 Enterprise evaluation (90-day, free) for CL01 and CL02"
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1"
+  - "Hypervisor or emulator: GNS3 2.2 (free), Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Poll the client subnet by IP range, fix missing PTR records, create auto-tagging rules and ordered moving
+  rules that place Windows and Linux devices into separate groups, prepare an Ubuntu device for SSH-based
+  remote installation with a validated sudo drop-in and scoped ufw rules, deploy Network Agent and KES for
+  Linux from KSC, and diagnose sudo, moving-rule and PTR faults.
+nodes:
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Routes 10.0.100.0/24 (servers) and 10.0.10.0/24 (clients)"
+    config: configs/final/R1.cfg
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC and DNS (forward and reverse zones), 10.0.100.10"}
+  - name: KSC01
+    type: server
+    image: "Windows Server 2022/2025 Desktop Experience"
+    role: "Administration Server (Labs 01-01, 02-01), 10.0.100.20"
+    config: scripts/Test-KscIpRangeDiscoveryReadiness.ps1
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise", role: "Managed Windows client, 10.0.10.51"}
+  - {name: CL02, type: workstation, image: "Windows 11 Enterprise", role: "Managed Windows client, 10.0.10.52"}
+  - name: LNX01
+    type: workstation
+    image: "Ubuntu Server 22.04 LTS"
+    role: "Linux endpoint for SSH remote installation, 10.0.10.61"
+    config: scripts/prepare-linux-remote-install.sh
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment 10.0.100.0/24"}
+  - {name: LAB-CL, type: switch, image: "Hyper-V private virtual switch", role: "Client segment 10.0.10.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "KSC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "LAB-CL:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-CL:port2", subnet: "10.0.10.0/24"}
+  - {a: "CL02:Ethernet", b: "LAB-CL:port3", subnet: "10.0.10.0/24"}
+  - {a: "LNX01:eth0", b: "LAB-CL:port4", subnet: "10.0.10.0/24"}

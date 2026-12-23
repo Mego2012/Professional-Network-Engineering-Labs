@@ -18,14 +18,14 @@ Centralised endpoint protection management with **Kaspersky Security Center (KSC
 
 ## Modules and labs
 
-| # | Module | Lab |
+| # | Module | Labs (F = Fundamentals · I = Intermediate · A = Advanced) |
 |---|---|---|
-| 01 | [Kaspersky Security Center Architecture and Deployment](01-architecture-and-deployment/README.md) | [Install Kaspersky Security Center 15.1 Administration Server with SQL Server Express](01-architecture-and-deployment/labs/ksc-lab-01-01-administration-server-install/README.md) |
-| 02 | [Device Discovery and Network Agent Deployment](02-discovery-and-agent-deployment/README.md) | [Discover Devices and Deploy Network Agent and KES with Push and GPO](02-discovery-and-agent-deployment/labs/ksc-lab-02-01-discovery-and-agent-push/README.md) |
-| 03 | [Policies, Policy Profiles and Tasks](03-policies-tasks-and-profiles/README.md) | [KES Policy Inheritance, Locks, Profiles and Scheduled Tasks](03-policies-tasks-and-profiles/labs/ksc-lab-03-01-policy-profiles-and-tasks/README.md) |
-| 04 | [Kaspersky Endpoint Security for Windows Protection Components](04-endpoint-protection-components/README.md) | [Configure and Test KES for Windows Protection Components and Security Controls](04-endpoint-protection-components/labs/ksc-lab-04-01-kes-protection-components/README.md) |
-| 05 | [Updates, Vulnerabilities and Patch Management](05-updates-vulnerabilities-and-patches/README.md) | [KSC Update Repository, Distribution Point and Vulnerability Patching](05-updates-vulnerabilities-and-patches/labs/ksc-lab-05-01-update-repository-and-patching/README.md) |
-| 06 | [Monitoring, Reporting and Maintenance](06-monitoring-reporting-and-maintenance/README.md) | [KSC Monitoring, Syslog SIEM Export, Backup and Health Checks](06-monitoring-reporting-and-maintenance/labs/ksc-lab-06-01-backup-monitoring-and-siem/README.md) |
+| 01 | [Kaspersky Security Center Architecture and Deployment](01-architecture-and-deployment/README.md) | F: [01-01](01-architecture-and-deployment/labs/ksc-lab-01-01-administration-server-install/README.md) · I: [01-02](01-architecture-and-deployment/labs/ksc-lab-01-02-web-console-hierarchy-virtual-servers/README.md) · A: [01-03](01-architecture-and-deployment/labs/ksc-lab-01-03-ksc-linux-deployment-fault-hunt/README.md) |
+| 02 | [Device Discovery and Network Agent Deployment](02-discovery-and-agent-deployment/README.md) | F: [02-01](02-discovery-and-agent-deployment/labs/ksc-lab-02-01-discovery-and-agent-push/README.md) · I: [02-02](02-discovery-and-agent-deployment/labs/ksc-lab-02-02-ip-discovery-tagging-linux-agents/README.md) · A: [02-03](02-discovery-and-agent-deployment/labs/ksc-lab-02-03-agent-connectivity-troubleshooting/README.md) |
+| 03 | [Policies, Policy Profiles and Tasks](03-policies-tasks-and-profiles/README.md) | F: [03-01](03-policies-tasks-and-profiles/labs/ksc-lab-03-01-policy-profiles-and-tasks/README.md) · I: [03-02](03-policies-tasks-and-profiles/labs/ksc-lab-03-02-nested-policies-and-task-orchestration/README.md) · A: [03-03](03-policies-tasks-and-profiles/labs/ksc-lab-03-03-policy-conflict-troubleshooting/README.md) |
+| 04 | [Kaspersky Endpoint Security for Windows Protection Components](04-endpoint-protection-components/README.md) | F: [04-01](04-endpoint-protection-components/labs/ksc-lab-04-01-kes-protection-components/README.md) · I: [04-02](04-endpoint-protection-components/labs/ksc-lab-04-02-web-device-app-control-rollout/README.md) · A: [04-03](04-endpoint-protection-components/labs/ksc-lab-04-03-encryption-and-detection-response/README.md) |
+| 05 | [Updates, Vulnerabilities and Patch Management](05-updates-vulnerabilities-and-patches/README.md) | F: [05-01](05-updates-vulnerabilities-and-patches/labs/ksc-lab-05-01-update-repository-and-patching/README.md) · I: [05-02](05-updates-vulnerabilities-and-patches/labs/ksc-lab-05-02-branch-distribution-points-and-app-inventory/README.md) · A: [05-03](05-updates-vulnerabilities-and-patches/labs/ksc-lab-05-03-update-and-patch-troubleshooting/README.md) |
+| 06 | [Monitoring, Reporting and Maintenance](06-monitoring-reporting-and-maintenance/README.md) | F: [06-01](06-monitoring-reporting-and-maintenance/labs/ksc-lab-06-01-backup-monitoring-and-siem/README.md) · I: [06-02](06-monitoring-reporting-and-maintenance/labs/ksc-lab-06-02-device-status-notifications-and-maintenance/README.md) · A: [06-03](06-monitoring-reporting-and-maintenance/labs/ksc-lab-06-03-disaster-recovery-and-incident-timeline/README.md) |
 
 ## Lab environment
 
@@ -50,8 +50,8 @@ Centralised endpoint protection management with **Kaspersky Security Center (KSC
 
 ## Validation status
 
-All labs and tickets are `static-review`. Default ports 13000, 14000, 13291 and 8061 were confirmed against the
-official 15.1 port table. Other details (utility switches, menu paths) are flagged in the modules to verify for your version.
+All labs and tickets are `static-review`. Default ports 13000, 14000, 13291, 13299, 8061 and the Network Agent
+ports 15000/15001 were confirmed against the official 15.1 port table. Other details (utility switches, menu paths) are flagged in the modules to verify for your version.
 Nothing has been run against a real KSC installation.
 
 Back to the [academy home](../README.md) · Related: [Windows Server](../windows-server/README.md) ·

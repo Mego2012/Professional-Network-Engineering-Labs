@@ -1,0 +1,63 @@
+id: ksc-lab-05-02-branch-distribution-points-and-app-inventory
+title: Branch Distribution Point with Direct Downloads, Measured WAN Savings, Update Rollback and Application Inventory
+track: kaspersky
+module: 05-updates-vulnerabilities-and-patches
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - >-
+      Kaspersky official training - KSC administration: update distribution, distribution points, application
+      inventory and vulnerability management (no public exam code)
+objectives:
+  - "kaspersky-ksc:1.9"
+  - "kaspersky-ksc:1.10"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - >-
+      Kaspersky Security Center 15.1 for Windows and KES for Windows 12.x, from the official Kaspersky website
+      (where Kaspersky products are available in your country)
+  - >-
+      Kaspersky trial/evaluation licence obtained by the learner; Vulnerability and Patch Management features need a
+      licence tier that includes them (confirm the trial covers them)
+  - "Internet access for KSC01 and the branch distribution point (GNS3 NAT cloud or hypervisor NAT) to reach Kaspersky update servers"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01 and KSC01; Windows 11 Enterprise evaluation (90-day, free) for CL01, BR1-CL01 and BR1-CL02"
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1"
+  - "Hypervisor or emulator: GNS3 2.2 (free), Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Add a branch segment behind a metered R1 interface, make BR1-CL01 the distribution point for the branch
+  network location with direct downloads from Kaspersky update servers, measure the update source and the
+  packets KSC sends over the branch link before and after, practise an update rollback on a pilot device,
+  and use the Applications registry, application categories and vulnerability data to produce an inventory
+  report compared against a device-side export.
+nodes:
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Routes HQ and BR1, PAT to the Internet via NAT1, ACL BR1-METER on Gi0/3"
+    config: configs/final/R1.cfg
+  - {name: NAT1, type: cloud, image: "GNS3 NAT cloud (or hypervisor NAT switch)", role: "Internet access for update downloads"}
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC and DNS with forwarders, 10.0.100.10"}
+  - {name: KSC01, type: server, image: "Windows Server 2022/2025 Desktop Experience", role: "Administration Server and repository, 10.0.100.20"}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise", role: "HQ client and update-rollback pilot, 10.0.10.51"}
+  - {name: BR1-CL01, type: workstation, image: "Windows 11 Enterprise", role: "Branch distribution point, 10.1.10.51"}
+  - name: BR1-CL02
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Branch client, 10.1.10.52"
+    config: scripts/Watch-KesUpdateSourceConnection.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment 10.0.100.0/24"}
+  - {name: LAB-CL, type: switch, image: "Hyper-V private virtual switch", role: "HQ clients 10.0.10.0/24"}
+  - {name: BR1-CL, type: switch, image: "Hyper-V private virtual switch", role: "BR1 clients 10.1.10.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "KSC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "LAB-CL:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-CL:port2", subnet: "10.0.10.0/24"}
+  - {a: "R1:GigabitEthernet0/3", b: "BR1-CL:port1", subnet: "10.1.10.0/24"}
+  - {a: "BR1-CL01:Ethernet", b: "BR1-CL:port2", subnet: "10.1.10.0/24"}
+  - {a: "BR1-CL02:Ethernet", b: "BR1-CL:port3", subnet: "10.1.10.0/24"}
+  - {a: "R1:GigabitEthernet0/2", b: "NAT1:nat0", note: "DHCP address from the NAT cloud"}

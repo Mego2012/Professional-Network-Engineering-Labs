@@ -1,0 +1,57 @@
+id: ksc-lab-04-03-encryption-and-detection-response
+title: BitLocker Management with KES Full Disk Encryption, Recovery Through KSC, and Detection Response with Narrow Exclusions
+track: kaspersky
+module: 04-endpoint-protection-components
+difficulty: expert
+estimated_time_minutes: 210
+exam_mapping:
+  - "Kaspersky official training - KES for Windows: encryption management, threat detection handling, Backup and exclusions (no public exam code)"
+objectives:
+  - "kaspersky-ksc:1.7"
+  - "kaspersky-ksc:1.8"
+scope: modern
+platforms: [hyper-v, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - >-
+      Kaspersky Security Center 15.1 for Windows and KES for Windows 12.x with plug-ins, from the official Kaspersky
+      website (where Kaspersky products are available in your country)
+  - >-
+      Kaspersky trial/evaluation licence obtained by the learner, of an edition that includes encryption management
+      (confirm the trial covers Full Disk Encryption)
+  - >-
+      Hypervisor with a virtual TPM 2.0: Hyper-V Generation 2 VM with vTPM, or VMware Workstation 16+ with vTPM
+      (requires VM encryption); GNS3 is not suitable for this lab
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01 and KSC01; Windows 11 Enterprise evaluation (90-day, free) for CL01"
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1, or any router/virtual switch that routes the two segments"
+summary: >-
+  Encrypt CL01's system drive with BitLocker managed by the KES Full Disk Encryption policy (TPM + PIN),
+  verify the protectors without exposing the recovery password, recover a locked device with the recovery key
+  from KSC, then handle a simulated false-positive detection: triage events, add a hash-scoped exclusion for
+  File Threat Protection only, restore the object from Backup, and diagnose missing-TPM, GPO-conflict and
+  over-broad exclusion faults.
+nodes:
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Routes 10.0.100.0/24 (servers) and 10.0.10.0/24 (clients)"
+    config: configs/final/R1.cfg
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC and DNS, 10.0.100.10"}
+  - name: KSC01
+    type: server
+    image: "Windows Server 2022/2025 Desktop Experience"
+    role: "Administration Server, stores BitLocker recovery data, 10.0.100.20"
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise (Generation 2 / UEFI VM with vTPM 2.0)"
+    role: "KES client to encrypt and incident device, 10.0.10.51"
+    config: scripts/Get-KesEncryptionEvidence.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment 10.0.100.0/24"}
+  - {name: LAB-CL, type: switch, image: "Hyper-V private virtual switch", role: "Client segment 10.0.10.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "KSC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "LAB-CL:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-CL:port2", subnet: "10.0.10.0/24"}

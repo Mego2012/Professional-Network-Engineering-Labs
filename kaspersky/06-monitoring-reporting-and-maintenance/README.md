@@ -227,9 +227,11 @@ Restore to the same version; then upgrade. Mixing versions during restore is not
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [ksc-lab-06-01-backup-monitoring-and-siem](labs/ksc-lab-06-01-backup-monitoring-and-siem/README.md) | Tune event retention, build an event selection, schedule a report, export events by syslog to a lab listener, back up KSC01 with a secure klbackup wrapper, run health checks and practise restore and agent re-pointing |
+| Lab | Level | Description |
+|---|---|---|
+| [ksc-lab-06-01-backup-monitoring-and-siem](labs/ksc-lab-06-01-backup-monitoring-and-siem/README.md) | Fundamentals | Event retention for SQL Express, event selection and scheduled report, syslog SIEM export to a lab listener, klbackup wrapper with secure password prompt, health checks, restore drill and klmover re-pointing |
+| [ksc-lab-06-02-device-status-notifications-and-maintenance](labs/ksc-lab-06-02-device-status-notifications-and-maintenance/README.md) | Intermediate | Device status conditions, email notifications and scheduled reports to a lab SMTP sink, dashboard widgets, Administration Server maintenance task and a KSC patch-update readiness checklist |
+| [ksc-lab-06-03-disaster-recovery-and-incident-timeline](labs/ksc-lab-06-03-disaster-recovery-and-incident-timeline/README.md) | Advanced | Full Administration Server rebuild and klbackup restore matched against a backup manifest, agents reconnecting through the preserved certificate, three restore faults, and an incident timeline across the backup-restore gap from the SIEM copy |
 
 Previous: [Module 05](../05-updates-vulnerabilities-and-patches/README.md).
 

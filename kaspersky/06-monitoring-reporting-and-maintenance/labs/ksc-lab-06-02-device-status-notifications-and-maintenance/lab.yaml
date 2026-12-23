@@ -1,0 +1,58 @@
+id: ksc-lab-06-02-device-status-notifications-and-maintenance
+title: Device Status Rules, Email Notifications, Dashboards and Scheduled Reports, Database Maintenance and Patch-Update Readiness
+track: kaspersky
+module: 06-monitoring-reporting-and-maintenance
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - >-
+      Kaspersky official training - KSC administration: monitoring, device statuses, notifications, reports and
+      Administration Server maintenance (no public exam code)
+objectives:
+  - "kaspersky-ksc:1.11"
+  - "kaspersky-ksc:1.12"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - >-
+      Kaspersky Security Center 15.1 for Windows and KES for Windows 12.x, from the official Kaspersky website
+      (where Kaspersky products are available in your country)
+  - "Kaspersky trial/evaluation licence obtained by the learner from Kaspersky (no keys are supplied by this repository)"
+  - "Microsoft SQL Server Express (free) in a version listed as supported for KSC 15.1 (from Lab 01-01)"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01 and KSC01; Windows 11 Enterprise evaluation (90-day, free) for CL01 and CL02"
+  - "Cisco IOSv 15.9 (CML reference platform image) for R1"
+  - "Hypervisor or emulator: GNS3 2.2 (free), Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Tune the device status conditions of the Managed devices group, send notifications and scheduled reports
+  by email to a lab SMTP sink on DC01, build a dashboard for the operations team, trigger each status and
+  notification on purpose, run the Administration Server maintenance task and prepare a KSC patch update
+  with a scripted readiness checklist and a fresh backup.
+nodes:
+  - name: R1
+    type: router
+    image: "Cisco IOSv 15.9"
+    role: "Routes 10.0.100.0/24 (servers) and 10.0.10.0/24 (clients)"
+    config: configs/final/R1.cfg
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DC, DNS, lab SMTP sink on TCP 25, 10.0.100.10"
+    config: scripts/Start-LabSmtpSink.ps1
+  - name: KSC01
+    type: server
+    image: "Windows Server 2022/2025 Desktop Experience"
+    role: "Administration Server with SQL Server Express, 10.0.100.20"
+    config: scripts/Test-KscUpgradeReadiness.ps1
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise", role: "Managed client, 10.0.10.51"}
+  - {name: CL02, type: workstation, image: "Windows 11 Enterprise", role: "Managed client, 10.0.10.52"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Server segment 10.0.100.0/24"}
+  - {name: LAB-CL, type: switch, image: "Hyper-V private virtual switch", role: "Client segment 10.0.10.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "KSC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "LAB-CL:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-CL:port2", subnet: "10.0.10.0/24"}
+  - {a: "CL02:Ethernet", b: "LAB-CL:port3", subnet: "10.0.10.0/24"}

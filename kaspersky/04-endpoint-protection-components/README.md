@@ -244,9 +244,11 @@ Web Threat Protection blocks malicious content and phishing; Web Control enforce
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [ksc-lab-04-01-kes-protection-components](labs/ksc-lab-04-01-kes-protection-components/README.md) | Configure threat protection, Firewall, AMSI, Device Control, Application Control (test mode) and Adaptive Anomaly Control in a KES policy; test with EICAR/AMSI strings and a USB disk; fix a firewall and an application-control fault |
+| Lab | Level | Description |
+|---|---|---|
+| [ksc-lab-04-01-kes-protection-components](labs/ksc-lab-04-01-kes-protection-components/README.md) | Fundamentals | Configure threat protection, Firewall, AMSI, Device Control, Application Control (test mode) and Adaptive Anomaly Control in a KES policy; test with EICAR/AMSI strings and a USB disk; fix a firewall and an application-control fault |
+| [ksc-lab-04-02-web-device-app-control-rollout](labs/ksc-lab-04-02-web-device-app-control-rollout/README.md) | Intermediate | Production rollout of security controls: Web Control URL rules against a lab site, a Firewall application rule for curl.exe, Device Control trusted devices and temporary access, Application Control allow-list from a reference device |
+| [ksc-lab-04-03-encryption-and-detection-response](labs/ksc-lab-04-03-encryption-and-detection-response/README.md) | Advanced | KES-managed BitLocker with TPM + PIN and a recovery drill through KSC, then a false-positive incident with triage, hash-scoped exclusion and restore from Backup; faults: no TPM, conflicting GPO, over-broad exclusion |
 
 Previous: [Module 03](../03-policies-tasks-and-profiles/README.md) · Next: [Module 05 — Updates, Vulnerabilities and Patches](../05-updates-vulnerabilities-and-patches/README.md).
 

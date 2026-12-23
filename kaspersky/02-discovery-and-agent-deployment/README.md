@@ -284,9 +284,11 @@ Assign a distribution point in Branch-1 and let the remote installation task del
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [ksc-lab-02-01-discovery-and-agent-push](labs/ksc-lab-02-01-discovery-and-agent-push/README.md) | Discover devices from AD, build groups and a moving rule, prepare clients, push Network Agent and KES with a remote installation task, deploy a second client with a GPO-based stand-alone package, verify with klnagchk |
+| Lab | Level | Description |
+|---|---|---|
+| [ksc-lab-02-01-discovery-and-agent-push](labs/ksc-lab-02-01-discovery-and-agent-push/README.md) | Fundamentals | Discover devices from AD, build groups and a moving rule, prepare clients, push Network Agent and KES with a remote installation task, deploy a second client with a GPO-based stand-alone package, verify with klnagchk |
+| [ksc-lab-02-02-ip-discovery-tagging-linux-agents](labs/ksc-lab-02-02-ip-discovery-tagging-linux-agents/README.md) | Intermediate | IP range polling with PTR readiness checks, auto-tagging rules, ordered moving rules for Windows and Linux groups, SSH-based remote installation of Network Agent and KES for Linux with temporary sudo rights |
+| [ksc-lab-02-03-agent-connectivity-troubleshooting](labs/ksc-lab-02-03-agent-connectivity-troubleshooting/README.md) | Advanced | Four-fault connectivity drill: router ACL permitting 14000 instead of 13000, non-TLS klmover workaround, blocked UDP 15000 and a cloned VM fixed with klmover -dupfix |
 
 Previous: [Module 01](../01-architecture-and-deployment/README.md) · Next: [Module 03 — Policies, Tasks and Profiles](../03-policies-tasks-and-profiles/README.md).
 
