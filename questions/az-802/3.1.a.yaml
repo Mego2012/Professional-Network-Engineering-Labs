@@ -6,8 +6,8 @@ questions:
     type: single
     question: "Which transport does a Hyper-V enhanced session use between the host and the guest?"
     choices:
-      - {id: A, text: "RDP carried over the VMBus", explanation: "Correct. the enhanced session runs the Remote Desktop protocol over the VMBus, not over the guest's network."}
-      - {id: B, text: "RDP over TCP 3389 on the guest's virtual NIC", explanation: "Incorrect. no guest network connection or firewall rule is needed; the traffic never uses the guest's NIC."}
+      - {id: A, text: "RDP carried over the VMBus", explanation: "Correct. The enhanced session runs the Remote Desktop protocol over the VMBus, not over the guest's network."}
+      - {id: B, text: "RDP over TCP 3389 on the guest's virtual NIC", explanation: "Incorrect. No guest network connection or firewall rule is needed; the traffic never uses the guest's NIC."}
       - {id: C, text: "WS-Management over TCP 5985", explanation: "Incorrect. WS-Management is the transport of PowerShell remoting, not of VMConnect."}
       - {id: D, text: "SSH over Hyper-V sockets", explanation: "Incorrect. Hyper-V sockets carry SSH Direct (hvc ssh) to Linux guests, not the Windows enhanced session."}
     answer: [A]
@@ -20,10 +20,10 @@ questions:
     type: single
     question: "On a freshly installed Windows Server 2025 Hyper-V host, what is the default state of the server-level Enhanced Session Mode Policy?"
     choices:
-      - {id: A, text: "Enabled for all users", explanation: "Incorrect. that is the default on Windows client editions (Windows 10/11), not on Windows Server."}
+      - {id: A, text: "Enabled for all users", explanation: "Incorrect. That is the default on Windows client editions (Windows 10/11), not on Windows Server."}
       - {id: B, text: "Disabled until an administrator allows it", explanation: "Correct. Windows Server ships with 'Allow enhanced session mode' cleared."}
-      - {id: C, text: "Enabled only for members of Hyper-V Administrators", explanation: "Incorrect. the policy is a host-wide on/off setting; it is not scoped to a group."}
-      - {id: D, text: "Enabled only for Generation 2 VMs", explanation: "Incorrect. the policy is not tied to the VM generation."}
+      - {id: C, text: "Enabled only for members of Hyper-V Administrators", explanation: "Incorrect. The policy is a host-wide on/off setting; it is not scoped to a group."}
+      - {id: D, text: "Enabled only for Generation 2 VMs", explanation: "Incorrect. The policy is not tied to the VM generation."}
     answer: [B]
     explanation: "Windows Server: disabled by default. Windows client Hyper-V: enabled by default. Check with (Get-VMHost).EnableEnhancedSessionMode."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -35,8 +35,8 @@ questions:
     question: "Which command allows enhanced session connections on the local Hyper-V host?"
     choices:
       - {id: A, text: "Set-VM -EnhancedSessionMode On", explanation: "Incorrect. Set-VM has no EnhancedSessionMode parameter; the policy is a host setting."}
-      - {id: B, text: "Enable-VMIntegrationService -Name 'Enhanced Session'", explanation: "Incorrect. there is no integration service by that name; the policy is set on the host."}
-      - {id: C, text: "Set-VMHost -EnableEnhancedSessionMode $true", explanation: "Correct. this sets the server policy that Hyper-V Settings shows as Allow enhanced session mode."}
+      - {id: B, text: "Enable-VMIntegrationService -Name 'Enhanced Session'", explanation: "Incorrect. There is no integration service by that name; the policy is set on the host."}
+      - {id: C, text: "Set-VMHost -EnableEnhancedSessionMode $true", explanation: "Correct. This sets the server policy that Hyper-V Settings shows as Allow enhanced session mode."}
       - {id: D, text: "Set-VMConnectAccess -Enhanced $true", explanation: "Incorrect. Grant-VMConnectAccess controls who may open VMConnect; it does not enable the enhanced session policy."}
     answer: [C]
     explanation: "The host policy is a property of the VMHost object; read it back with (Get-VMHost).EnableEnhancedSessionMode."
@@ -48,10 +48,10 @@ questions:
     type: single
     question: "An administrator must install Windows Server on a new VM and change a UEFI setting before the operating system exists. Which connection type is required?"
     choices:
-      - {id: A, text: "Enhanced session, because it redirects the local drives", explanation: "Incorrect. the enhanced session only starts after the guest OS and Remote Desktop Services are running."}
+      - {id: A, text: "Enhanced session, because it redirects the local drives", explanation: "Incorrect. The enhanced session only starts after the guest OS and Remote Desktop Services are running."}
       - {id: B, text: "PowerShell Direct, because it needs no network", explanation: "Incorrect. PowerShell Direct needs a running Windows guest and credentials; it cannot reach firmware screens."}
-      - {id: C, text: "RDP to the guest's IP address", explanation: "Incorrect. there is no operating system yet, so there is no RDP listener."}
-      - {id: D, text: "Basic session in VMConnect", explanation: "Correct. the basic session shows the console from power-on, including firmware screens and setup."}
+      - {id: C, text: "RDP to the guest's IP address", explanation: "Incorrect. There is no operating system yet, so there is no RDP listener."}
+      - {id: D, text: "Basic session in VMConnect", explanation: "Correct. The basic session shows the console from power-on, including firmware screens and setup."}
     answer: [D]
     explanation: "Use the basic session for boot, firmware and OS installation; switch to the enhanced session once the guest is up."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -62,11 +62,11 @@ questions:
     type: multiple
     question: "Which two capabilities does an enhanced session add compared with a basic session? (Choose two.)"
     choices:
-      - {id: A, text: "Redirection of the administrator's local drives into the guest", explanation: "Correct. local resources such as drives, printers and smart cards can be redirected."}
-      - {id: B, text: "Access to the VM console during the UEFI boot phase", explanation: "Incorrect. this is what the basic session offers; the enhanced session starts after the OS loads."}
-      - {id: C, text: "Full clipboard copy and paste of text and files", explanation: "Correct. the full RDP clipboard is available; the basic session only offers 'Type clipboard text'."}
-      - {id: D, text: "Connection to guests that run no operating system", explanation: "Incorrect. the enhanced session needs a running guest OS with Remote Desktop Services."}
-      - {id: E, text: "Live migration of the VM while the session is open", explanation: "Incorrect. live migration is unrelated to the console type."}
+      - {id: A, text: "Redirection of the administrator's local drives into the guest", explanation: "Correct. Local resources such as drives, printers and smart cards can be redirected."}
+      - {id: B, text: "Access to the VM console during the UEFI boot phase", explanation: "Incorrect. This is what the basic session offers; the enhanced session starts after the OS loads."}
+      - {id: C, text: "Full clipboard copy and paste of text and files", explanation: "Correct. The full RDP clipboard is available; the basic session only offers 'Type clipboard text'."}
+      - {id: D, text: "Connection to guests that run no operating system", explanation: "Incorrect. The enhanced session needs a running guest OS with Remote Desktop Services."}
+      - {id: E, text: "Live migration of the VM while the session is open", explanation: "Incorrect. Live migration is unrelated to the console type."}
     answer: [A, C]
     explanation: "Enhanced session adds clipboard, local drive/printer/audio/smart card redirection and a selectable resolution."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -77,11 +77,11 @@ questions:
     type: single
     question: "The Hyper-V host policy allows enhanced sessions, but VMConnect to a Windows Server 2022 guest still opens without the Display configuration dialog. Inside the guest, which service should be checked first?"
     choices:
-      - {id: A, text: "Hyper-V Guest Service Interface (vmicguestinterface)", explanation: "Incorrect. that service is used by Copy-VMFile, not by the enhanced session."}
-      - {id: B, text: "Remote Desktop Services (TermService)", explanation: "Correct. the enhanced session is an RDP session, so TermService must be running in the guest."}
+      - {id: A, text: "Remote Desktop Services (TermService)", explanation: "Correct. The enhanced session is an RDP session, so TermService must be running in the guest."}
+      - {id: B, text: "Hyper-V Guest Service Interface (vmicguestinterface)", explanation: "Incorrect. That service is used by Copy-VMFile, not by the enhanced session."}
       - {id: C, text: "Windows Remote Management (WinRM)", explanation: "Incorrect. WinRM carries PowerShell remoting, not VMConnect."}
-      - {id: D, text: "Hyper-V Time Synchronization Service (vmictimesync)", explanation: "Incorrect. time synchronization has no role in console connections."}
-    answer: [B]
+      - {id: D, text: "Hyper-V Time Synchronization Service (vmictimesync)", explanation: "Incorrect. Time synchronization has no role in console connections."}
+    answer: [A]
     explanation: "Requirements: host policy allowed, guest OS booted with integration services, Remote Desktop Services running, user allowed to log on through Remote Desktop."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -91,11 +91,11 @@ questions:
     type: single
     question: "Server policy allows enhanced sessions, but an administrator always gets a basic session on their own management workstation. Where is the per-user preference set?"
     choices:
-      - {id: A, text: "Hyper-V Settings > Server > Enhanced Session Mode Policy", explanation: "Incorrect. that is the server policy, which is already allowed."}
-      - {id: B, text: "Settings of the VM > Integration Services", explanation: "Incorrect. integration services do not hold a per-user connection preference."}
-      - {id: C, text: "Group Policy > Remote Desktop Session Host > Connections", explanation: "Incorrect. these policies control RDS hosts, not the VMConnect user preference."}
-      - {id: D, text: "Hyper-V Settings > User > Enhanced Session Mode", explanation: "Correct. 'Use enhanced session mode' is a per-user preference on the computer running VMConnect."}
-    answer: [D]
+      - {id: A, text: "Hyper-V Settings > Server > Enhanced Session Mode Policy", explanation: "Incorrect. That is the server policy, which is already allowed."}
+      - {id: B, text: "Hyper-V Settings > User > Enhanced Session Mode", explanation: "Correct. 'Use enhanced session mode' is a per-user preference on the computer running VMConnect."}
+      - {id: C, text: "Settings of the VM > Integration Services", explanation: "Incorrect. Integration services do not hold a per-user connection preference."}
+      - {id: D, text: "Group Policy > Remote Desktop Session Host > Connections", explanation: "Incorrect. These policies control RDS hosts, not the VMConnect user preference."}
+    answer: [B]
     explanation: "Two levels: the server policy must allow the feature, and the user preference decides whether VMConnect tries it. The View menu can also toggle it during a session."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -110,11 +110,11 @@ questions:
       Name                      : HV01
       EnableEnhancedSessionMode : False
     choices:
-      - {id: A, text: "The host policy does not allow enhanced session mode", explanation: "Correct. EnableEnhancedSessionMode is False, so no VM on this host offers the enhanced session."}
-      - {id: B, text: "The guest does not have a virtual network adapter connected", explanation: "Incorrect. the enhanced session does not use the guest network."}
-      - {id: C, text: "The VM is Generation 2", explanation: "Incorrect. Generation 2 VMs support the enhanced session."}
+      - {id: A, text: "The guest does not have a virtual network adapter connected", explanation: "Incorrect. The enhanced session does not use the guest network."}
+      - {id: B, text: "The VM is Generation 2", explanation: "Incorrect. Generation 2 VMs support the enhanced session."}
+      - {id: C, text: "The host policy does not allow enhanced session mode", explanation: "Correct. EnableEnhancedSessionMode is False, so no VM on this host offers the enhanced session."}
       - {id: D, text: "The Heartbeat integration service is disabled", explanation: "Incorrect. Heartbeat reports guest health; it does not control the enhanced session option."}
-    answer: [A]
+    answer: [C]
     explanation: "Fix with Set-VMHost -EnableEnhancedSessionMode $true. The symptom affects all VMs because the setting is host-wide."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -124,11 +124,11 @@ questions:
     type: single
     question: "Which statement about firewall requirements for a Hyper-V enhanced session is correct?"
     choices:
-      - {id: A, text: "Inbound TCP 3389 must be allowed on the guest firewall", explanation: "Incorrect. the session does not arrive over the guest network, so the 3389 rule is not used."}
+      - {id: A, text: "Inbound TCP 3389 must be allowed on the guest firewall", explanation: "Incorrect. The session does not arrive over the guest network, so the 3389 rule is not used."}
       - {id: B, text: "Inbound TCP 2179 must be allowed on the guest firewall", explanation: "Incorrect. TCP 2179 is used by VMConnect to reach a remote host's VMMS, not by the guest."}
-      - {id: C, text: "No guest firewall rule is needed; the traffic uses the VMBus", explanation: "Correct. RDP runs over the VMBus, outside the guest's network stack."}
-      - {id: D, text: "UDP 3391 must be allowed for RDP Shortpath", explanation: "Incorrect. Shortpath is an Azure Virtual Desktop feature, unrelated to VMConnect."}
-    answer: [C]
+      - {id: C, text: "UDP 3391 must be allowed for RDP Shortpath", explanation: "Incorrect. Shortpath is an Azure Virtual Desktop feature, unrelated to VMConnect."}
+      - {id: D, text: "No guest firewall rule is needed; the traffic uses the VMBus", explanation: "Correct. RDP runs over the VMBus, outside the guest's network stack."}
+    answer: [D]
     explanation: "Because the enhanced session never uses the guest's network, it works for isolated guests; disabling Remote Desktop Services in the guest, however, breaks it."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -138,11 +138,11 @@ questions:
     type: single
     question: "An Ubuntu guest has xrdp configured for Hyper-V sockets. What must also be set on the host before the enhanced session works?"
     choices:
-      - {id: A, text: "Set-VMHost -VirtualMachineMigrationAuthenticationType Kerberos", explanation: "Incorrect. migration authentication has nothing to do with console connections."}
-      - {id: B, text: "Enable-VMIntegrationService -Name 'Guest Service Interface'", explanation: "Incorrect. Guest Service Interface is used for Copy-VMFile, not for the Linux enhanced session."}
-      - {id: C, text: "Set-VMNetworkAdapter -VMName VM-LNX01 -MacAddressSpoofing On", explanation: "Incorrect. MAC spoofing is for nested virtualization or virtual appliances."}
-      - {id: D, text: "Set-VM -EnhancedSessionTransportType HvSocket with the VM turned off", explanation: "Correct. Linux guests use xrdp over Hyper-V sockets, selected per VM with this setting."}
-    answer: [D]
+      - {id: A, text: "Set-VM -EnhancedSessionTransportType HvSocket with the VM turned off", explanation: "Correct. Linux guests use xrdp over Hyper-V sockets, selected per VM with this setting."}
+      - {id: B, text: "Set-VMHost -VirtualMachineMigrationAuthenticationType Kerberos", explanation: "Incorrect. Migration authentication has nothing to do with console connections."}
+      - {id: C, text: "Enable-VMIntegrationService -Name 'Guest Service Interface'", explanation: "Incorrect. Guest Service Interface is used for Copy-VMFile, not for the Linux enhanced session."}
+      - {id: D, text: "Set-VMNetworkAdapter -VMName VM-LNX01 -MacAddressSpoofing On", explanation: "Incorrect. MAC spoofing is for nested virtualization or virtual appliances."}
+    answer: [A]
     explanation: "Linux enhanced session depends on the distribution: xrdp in the guest plus EnhancedSessionTransportType HvSocket on the VM, then restart the VM."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -152,10 +152,10 @@ questions:
     type: single
     question: "A security policy forbids copying files from administrators' workstations into guests. VMConnect is the only console tool. Which approach meets the requirement while keeping console access?"
     choices:
-      - {id: A, text: "Remove the Hyper-V Administrators group", explanation: "Incorrect. this removes management access entirely and does not address file transfer."}
-      - {id: B, text: "Leave the host Enhanced Session Mode Policy disabled", explanation: "Correct. without the enhanced session there is no drive or file clipboard redirection; the basic session still works."}
+      - {id: A, text: "Remove the Hyper-V Administrators group", explanation: "Incorrect. This removes management access entirely and does not address file transfer."}
+      - {id: B, text: "Leave the host Enhanced Session Mode Policy disabled", explanation: "Correct. Without the enhanced session there is no drive or file clipboard redirection; the basic session still works."}
       - {id: C, text: "Disable the Heartbeat integration service on each guest", explanation: "Incorrect. Heartbeat has nothing to do with file transfer."}
-      - {id: D, text: "Block TCP 3389 on the guest firewall", explanation: "Incorrect. the enhanced session does not use the guest network, so the rule does not block it."}
+      - {id: D, text: "Block TCP 3389 on the guest firewall", explanation: "Incorrect. The enhanced session does not use the guest network, so the rule does not block it."}
     answer: [B]
     explanation: "The enhanced session is a data channel between host and guest; disabling it on the host (or restricting redirection by RDS policy in the guest) limits file transfer."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -167,10 +167,10 @@ questions:
     question: "Which executable opens a console connection to a Hyper-V VM?"
     choices:
       - {id: A, text: "mstsc.exe /v:<vmname>", explanation: "Incorrect. mstsc connects over the network to the guest's RDP listener; it does not use the VMBus."}
-      - {id: B, text: "vmconnect.exe", explanation: "Correct. Virtual Machine Connection opens the basic or enhanced session to a VM."}
-      - {id: C, text: "hvc.exe console", explanation: "Incorrect. hvc.exe provides commands such as ssh for Linux guests; it is not the graphical console."}
+      - {id: B, text: "hvc.exe console", explanation: "Incorrect. hvc.exe provides commands such as ssh for Linux guests; it is not the graphical console."}
+      - {id: C, text: "vmconnect.exe", explanation: "Correct. Virtual Machine Connection opens the basic or enhanced session to a VM."}
       - {id: D, text: "virtmgmt.msc /connect", explanation: "Incorrect. virtmgmt.msc is Hyper-V Manager, which starts VMConnect but is not the console itself."}
-    answer: [B]
+    answer: [C]
     explanation: "vmconnect.exe <host> <vmname> opens the console; Hyper-V Manager and Windows Admin Center can launch it."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -187,10 +187,10 @@ questions:
       TermService Stopped  Disabled
     choices:
       - {id: A, text: "Start the Windows Remote Management service", explanation: "Incorrect. WinRM is not used by VMConnect."}
-      - {id: B, text: "Add the user to Hyper-V Administrators inside the guest", explanation: "Incorrect. that group exists on the host and is not checked for guest logon."}
-      - {id: C, text: "Set TermService to Manual or Automatic and start it", explanation: "Correct. the enhanced session needs Remote Desktop Services running in the guest."}
-      - {id: D, text: "Enable the Guest Service Interface integration service", explanation: "Incorrect. that service is required by Copy-VMFile, not by the enhanced session."}
-    answer: [C]
+      - {id: B, text: "Add the user to Hyper-V Administrators inside the guest", explanation: "Incorrect. That group exists on the host and is not checked for guest logon."}
+      - {id: C, text: "Enable the Guest Service Interface integration service", explanation: "Incorrect. That service is required by Copy-VMFile, not by the enhanced session."}
+      - {id: D, text: "Set TermService to Manual or Automatic and start it", explanation: "Correct. The enhanced session needs Remote Desktop Services running in the guest."}
+    answer: [D]
     explanation: "A hardening baseline that disables Remote Desktop Services also removes the enhanced session; the basic session still works."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -200,11 +200,11 @@ questions:
     type: single
     question: "During an enhanced session, how does an administrator make a local folder from the management PC visible inside the guest?"
     choices:
-      - {id: A, text: "Map a network drive from the guest to the administrator's PC", explanation: "Incorrect. this needs network connectivity, which the enhanced session does not require."}
-      - {id: B, text: "Use Copy-VMFile from the guest", explanation: "Incorrect. Copy-VMFile runs on the host and copies to the guest; it does not redirect a folder."}
-      - {id: C, text: "Enable the Data Exchange integration service", explanation: "Incorrect. Data Exchange (KVP) exchanges registry key-value pairs, not files."}
-      - {id: D, text: "Select it in Show Options > Local Resources > More", explanation: "Correct. the drive then appears in the guest under redirected drives and folders."}
-    answer: [D]
+      - {id: A, text: "Select it in Show Options > Local Resources > More", explanation: "Correct. The drive then appears in the guest under redirected drives and folders."}
+      - {id: B, text: "Map a network drive from the guest to the administrator's PC", explanation: "Incorrect. This needs network connectivity, which the enhanced session does not require."}
+      - {id: C, text: "Use Copy-VMFile from the guest", explanation: "Incorrect. Copy-VMFile runs on the host and copies to the guest; it does not redirect a folder."}
+      - {id: D, text: "Enable the Data Exchange integration service", explanation: "Incorrect. Data Exchange (KVP) exchanges registry key-value pairs, not files."}
+    answer: [A]
     explanation: "Local resources are chosen in the VMConnect connection dialog, the same way as in Remote Desktop Connection."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -214,11 +214,11 @@ questions:
     type: single
     question: "Which feature of the basic VMConnect session lets an administrator send text to a guest that is not in an enhanced session?"
     choices:
-      - {id: A, text: "Clipboard > Type clipboard text", explanation: "Correct. VMConnect types the clipboard text as keystrokes into the guest."}
-      - {id: B, text: "Media > Insert Integration Services Setup Disk", explanation: "Incorrect. this mounts an ISO; it does not transfer clipboard text."}
-      - {id: C, text: "Action > Ctrl+Alt+Delete", explanation: "Incorrect. this sends the secure attention sequence, not text."}
-      - {id: D, text: "View > Full Screen Mode", explanation: "Incorrect. this only changes the window size."}
-    answer: [A]
+      - {id: A, text: "Media > Insert Integration Services Setup Disk", explanation: "Incorrect. This mounts an ISO; it does not transfer clipboard text."}
+      - {id: B, text: "Clipboard > Type clipboard text", explanation: "Correct. VMConnect types the clipboard text as keystrokes into the guest."}
+      - {id: C, text: "Action > Ctrl+Alt+Delete", explanation: "Incorrect. This sends the secure attention sequence, not text."}
+      - {id: D, text: "View > Full Screen Mode", explanation: "Incorrect. This only changes the window size."}
+    answer: [B]
     explanation: "The basic session only supports typing clipboard text; full clipboard and file copy need the enhanced session."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -228,11 +228,11 @@ questions:
     type: multiple
     question: "Which two conditions must be met for a Windows guest to offer an enhanced session? (Choose two.)"
     choices:
-      - {id: A, text: "The guest has a virtual network adapter connected to an external switch", explanation: "Incorrect. the enhanced session uses the VMBus, not a virtual switch."}
-      - {id: B, text: "The Hyper-V host policy allows enhanced session mode", explanation: "Correct. without the server policy, VMConnect cannot use the enhanced session."}
-      - {id: C, text: "The VM has a static memory configuration", explanation: "Incorrect. memory configuration is unrelated."}
-      - {id: D, text: "Remote Desktop Services is running in the booted guest", explanation: "Correct. the session is RDP based and needs the guest's RDS service."}
-      - {id: E, text: "The guest's firewall allows Remote Desktop (TCP-In)", explanation: "Incorrect. the guest network firewall is not involved."}
+      - {id: A, text: "The guest has a virtual network adapter connected to an external switch", explanation: "Incorrect. The enhanced session uses the VMBus, not a virtual switch."}
+      - {id: B, text: "The Hyper-V host policy allows enhanced session mode", explanation: "Correct. Without the server policy, VMConnect cannot use the enhanced session."}
+      - {id: C, text: "The VM has a static memory configuration", explanation: "Incorrect. Memory configuration is unrelated."}
+      - {id: D, text: "Remote Desktop Services is running in the booted guest", explanation: "Correct. The session is RDP based and needs the guest's RDS service."}
+      - {id: E, text: "The guest's firewall allows Remote Desktop (TCP-In)", explanation: "Incorrect. The guest network firewall is not involved."}
     answer: [B, D]
     explanation: "Also needed: a supported guest OS and a user allowed to log on through Remote Desktop (Administrators or Remote Desktop Users)."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -243,10 +243,10 @@ questions:
     type: single
     question: "A non-administrative operator signs in to VM-APP01 with an enhanced session and receives a logon denial, but the basic session works with the same account. What is the most likely cause?"
     choices:
-      - {id: A, text: "The operator is not a member of Hyper-V Administrators on the host", explanation: "Incorrect. that membership controls Hyper-V management, and the basic session already works."}
-      - {id: B, text: "The VM uses a Production checkpoint type", explanation: "Incorrect. the checkpoint type does not affect logon."}
-      - {id: C, text: "The account is not allowed to log on through Remote Desktop in the guest", explanation: "Correct. the enhanced session is an RDP logon, so the account needs Remote Desktop Users membership or equivalent rights."}
-      - {id: D, text: "The guest has no network adapter", explanation: "Incorrect. the enhanced session does not need guest networking."}
+      - {id: A, text: "The operator is not a member of Hyper-V Administrators on the host", explanation: "Incorrect. That membership controls Hyper-V management, and the basic session already works."}
+      - {id: B, text: "The VM uses a Production checkpoint type", explanation: "Incorrect. The checkpoint type does not affect logon."}
+      - {id: C, text: "The account is not allowed to log on through Remote Desktop in the guest", explanation: "Correct. The enhanced session is an RDP logon, so the account needs Remote Desktop Users membership or equivalent rights."}
+      - {id: D, text: "The guest has no network adapter", explanation: "Incorrect. The enhanced session does not need guest networking."}
     answer: [C]
     explanation: "Basic session = console logon. Enhanced session = Remote Desktop logon, subject to 'Allow log on through Remote Desktop Services'."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -257,10 +257,10 @@ questions:
     type: single
     question: "Why is limiting membership in the host's Hyper-V Administrators group important when enhanced sessions are allowed?"
     choices:
-      - {id: A, text: "Members can bypass the guest's sign-in screen", explanation: "Incorrect. the enhanced session still requires guest credentials."}
-      - {id: B, text: "Members can disable BitLocker in every guest", explanation: "Incorrect. enhanced session gives no such capability."}
-      - {id: C, text: "Members automatically become domain administrators", explanation: "Incorrect. group membership on the host does not change domain rights."}
-      - {id: D, text: "With guest credentials, members can move files into any guest", explanation: "Correct. the enhanced session is a data channel between the host side and the guest."}
+      - {id: A, text: "Members can bypass the guest's sign-in screen", explanation: "Incorrect. The enhanced session still requires guest credentials."}
+      - {id: B, text: "Members can disable BitLocker in every guest", explanation: "Incorrect. Enhanced session gives no such capability."}
+      - {id: C, text: "Members automatically become domain administrators", explanation: "Incorrect. Group membership on the host does not change domain rights."}
+      - {id: D, text: "With guest credentials, members can move files into any guest", explanation: "Correct. The enhanced session is a data channel between the host side and the guest."}
     answer: [D]
     explanation: "Treat Hyper-V host administration as a tier-0 privilege when it hosts sensitive VMs."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -271,11 +271,11 @@ questions:
     type: single
     question: "Which statement about screen resolution in VMConnect is correct?"
     choices:
-      - {id: A, text: "The resolution can only be changed in the VM's firmware settings", explanation: "Incorrect. the enhanced session lets you pick a resolution at connect time."}
-      - {id: B, text: "The enhanced session offers a dialog to choose the resolution", explanation: "Correct. this dialog appears when an enhanced session starts."}
-      - {id: C, text: "The basic session supports multiple monitors", explanation: "Incorrect. multi-monitor support comes with the RDP-based enhanced session."}
+      - {id: A, text: "The enhanced session offers a dialog to choose the resolution", explanation: "Correct. This dialog appears when an enhanced session starts."}
+      - {id: B, text: "The resolution can only be changed in the VM's firmware settings", explanation: "Incorrect. The enhanced session lets you pick a resolution at connect time."}
+      - {id: C, text: "The basic session supports multiple monitors", explanation: "Incorrect. Multi-monitor support comes with the RDP-based enhanced session."}
       - {id: D, text: "Resolution is set with Set-VMVideo on every VM", explanation: "Incorrect. Set-VMVideo sets the basic display limits of Generation 2 VMs; the dialog is the normal method."}
-    answer: [B]
+    answer: [A]
     explanation: "If the Display configuration dialog does not appear, the connection is a basic session."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -294,10 +294,10 @@ questions:
       VM-LNX01 Running VMBus
     choices:
       - {id: A, text: "The VM must be Generation 1", explanation: "Incorrect. Linux enhanced session is used with Generation 2 VMs."}
-      - {id: B, text: "Integration services must be installed from an ISO", explanation: "Incorrect. modern Linux kernels include the Hyper-V drivers."}
-      - {id: C, text: "The setting is applied but the VM was never restarted", explanation: "Correct. the transport type change takes effect after the VM is turned off and started again."}
-      - {id: D, text: "The host policy must be set per VM", explanation: "Incorrect. the host policy is host-wide and is already True."}
-    answer: [C]
+      - {id: B, text: "The setting is applied but the VM was never restarted", explanation: "Correct. The transport type change takes effect after the VM is turned off and started again."}
+      - {id: C, text: "Integration services must be installed from an ISO", explanation: "Incorrect. Modern Linux kernels include the Hyper-V drivers."}
+      - {id: D, text: "The host policy must be set per VM", explanation: "Incorrect. The host policy is host-wide and is already True."}
+    answer: [B]
     explanation: "Set EnhancedSessionTransportType with the VM off (Stop-VM, Set-VM, Start-VM), and configure xrdp for Hyper-V sockets inside the guest."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
     source: original
@@ -307,10 +307,10 @@ questions:
     type: single
     question: "A guest has no virtual network adapter. Which console experience still lets an administrator paste a file into it from the management workstation?"
     choices:
-      - {id: A, text: "A basic session with Type clipboard text", explanation: "Incorrect. this types text only; files cannot be pasted."}
+      - {id: A, text: "A basic session with Type clipboard text", explanation: "Incorrect. This types text only; files cannot be pasted."}
       - {id: B, text: "An RDP connection with mstsc.exe", explanation: "Incorrect. mstsc needs a network path to the guest."}
       - {id: C, text: "An enhanced session in VMConnect", explanation: "Correct. RDP over the VMBus supports file clipboard and drive redirection without networking."}
-      - {id: D, text: "A PowerShell remoting session with -ComputerName", explanation: "Incorrect. this needs network connectivity to the guest."}
+      - {id: D, text: "A PowerShell remoting session with -ComputerName", explanation: "Incorrect. This needs network connectivity to the guest."}
     answer: [C]
     explanation: "Enhanced session = full RDP features without guest networking. PowerShell Direct (Copy-Item -ToSession) is the scripted alternative."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/use-local-resources-virtual-machine-connection", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]

@@ -1,0 +1,330 @@
+certification: az-802
+topic: "3.1.g"
+questions:
+  - id: az-802-3.1.g-q0001
+    difficulty: easy
+    type: single
+    question: "What does GPU partitioning (GPU-P) provide in Hyper-V?"
+    choices:
+      - {id: A, text: "A dedicated fraction of one physical GPU for each of several VMs", explanation: "Correct. Each VM gets its own hardware-isolated partition."}
+      - {id: B, text: "A whole physical GPU passed through to a single VM with its vendor driver", explanation: "Incorrect. That is Discrete Device Assignment."}
+      - {id: C, text: "A software-emulated 3D adapter shared by all VMs on the host", explanation: "Incorrect. That describes the removed RemoteFX vGPU."}
+      - {id: D, text: "A GPU-accelerated enhanced session for VMConnect users", explanation: "Incorrect. The enhanced session does not partition GPUs."}
+    answer: [A]
+    explanation: "GPU-P suits VDI, AI/ML inferencing and video encoding, where a whole GPU per VM would be wasteful."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0002
+    difficulty: easy
+    type: single
+    question: "Which hardware interface does GPU partitioning rely on to isolate partitions?"
+    choices:
+      - {id: A, text: "Remote Direct Memory Access (RDMA) between host GPUs", explanation: "Incorrect. RDMA is for network transport."}
+      - {id: B, text: "Single Root I/O Virtualization (SR-IOV)", explanation: "Correct. The GPU exposes virtual functions that are assigned to VMs."}
+      - {id: C, text: "Non-Uniform Memory Access (NUMA) spanning on the host", explanation: "Incorrect. NUMA controls memory locality."}
+      - {id: D, text: "Trusted Platform Module (TPM) 2.0 attestation", explanation: "Incorrect. TPM is a security chip."}
+    answer: [B]
+    explanation: "IOMMU and SR-IOV must be enabled in the host firmware."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0003
+    difficulty: easy
+    type: powershell
+    question: "Which cmdlet lists the GPUs on a host that can be partitioned and their valid partition counts?"
+    choices:
+      - {id: A, text: "Get-VMHostAssignableDevice", explanation: "Incorrect. This lists devices dismounted for DDA."}
+      - {id: B, text: "Get-VMGpuPartitionAdapter -VMName VDI01", explanation: "Incorrect. This lists the partition adapter assigned to a VM."}
+      - {id: C, text: "Get-VMHostPartitionableGpu", explanation: "Correct. It shows each partitionable GPU and ValidPartitionCounts."}
+      - {id: D, text: "Get-PnpDevice -Class Display", explanation: "Incorrect. This lists display devices but not partitioning capabilities."}
+    answer: [C]
+    explanation: "Then set the count with Set-VMHostPartitionableGpu -Name <gpu> -PartitionCount <n>."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0004
+    difficulty: medium
+    type: single
+    question: "How many GPU partitions can currently be assigned to a single VM?"
+    choices:
+      - {id: A, text: "Up to four, from the same physical GPU", explanation: "Incorrect. Only one partition per VM is supported."}
+      - {id: B, text: "Up to the GPU's partition count, if all are free", explanation: "Incorrect. A VM cannot take several partitions."}
+      - {id: C, text: "Two, from different physical GPUs for redundancy", explanation: "Incorrect. Multiple partitions per VM are not supported."}
+      - {id: D, text: "One", explanation: "Correct. Microsoft documents that only a single GPU partition can be assigned to a VM."}
+    answer: [D]
+    explanation: "The VM and the partition must be on the same host, and partitions are assigned automatically."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0005
+    difficulty: medium
+    type: single
+    question: "Which Windows Server version introduced live migration of VMs that use GPU partitions?"
+    choices:
+      - {id: A, text: "Windows Server 2025", explanation: "Correct. Beginning with Windows Server 2025, live migration is supported with GPU partitioning."}
+      - {id: B, text: "Windows Server 2019", explanation: "Incorrect. GPU-P live migration is newer."}
+      - {id: C, text: "Windows Server 2022", explanation: "Incorrect. Windows Server 2022 did not support live migration with GPU-P."}
+      - {id: D, text: "Windows Server 2016", explanation: "Incorrect. 2016 introduced DDA, not GPU-P live migration."}
+    answer: [A]
+    explanation: "Live migration needs homogeneous GPUs and IOMMU DMA bit tracking processors."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0006
+    difficulty: medium
+    type: single
+    question: "A customer needs GPU-P VMs to restart automatically on another node after an unplanned host failure. Which edition is required?"
+    choices:
+      - {id: A, text: "Windows Server 2025 Standard on standalone hosts", explanation: "Incorrect. Standalone hosts do not provide automatic failover."}
+      - {id: B, text: "Windows Server 2025 Datacenter in a failover cluster", explanation: "Correct. Clustering for unplanned downtime with GPU-P requires Datacenter."}
+      - {id: C, text: "Windows Server 2022 Datacenter with Hyper-V Replica", explanation: "Incorrect. Replica is not cluster failover."}
+      - {id: D, text: "Any edition with Storage Spaces Direct installed", explanation: "Incorrect. Storage choice does not enable GPU-P clustering."}
+    answer: [B]
+    explanation: "GPU-P is designed for standalone servers with live migration for planned downtime; Datacenter clustering covers unplanned downtime."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two conditions are required to live-migrate a VM with a GPU partition between hosts? (Choose two.)"
+    choices:
+      - {id: A, text: "Identical GPU make, model and partition count on both hosts", explanation: "Correct. A homogeneous configuration is required."}
+      - {id: B, text: "The VM uses Dynamic Memory with ballooning", explanation: "Incorrect. Memory type is not the requirement."}
+      - {id: C, text: "Processors with IOMMU DMA bit tracking", explanation: "Correct. Without it, VMs are restarted where GPU resources exist instead of being live-migrated."}
+      - {id: D, text: "An SMB Direct network for live migration traffic", explanation: "Incorrect. GPU-P live migration falls back to TCP/IP with compression."}
+      - {id: E, text: "A failover cluster with Storage Spaces Direct", explanation: "Incorrect. Live migration also works between standalone hosts."}
+    answer: [A, C]
+    explanation: "Examples of supporting CPUs are AMD EPYC 7003 (Milan) and later and 4th-generation Intel Xeon SP and later."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0008
+    difficulty: hard
+    type: single
+    question: "Live migration of a VM with a GPU partition takes much longer and uses more host CPU than other migrations. Why?"
+    choices:
+      - {id: A, text: "GPU-P VMs always migrate over SMB Direct, which needs RDMA tuning", explanation: "Incorrect. They fall back to TCP/IP."}
+      - {id: B, text: "The GPU partition is copied to disk first and restored on the target", explanation: "Incorrect. Partitions are not staged to disk."}
+      - {id: C, text: "Live migration falls back to TCP/IP with compression for these VMs", explanation: "Correct. Compression costs CPU and time."}
+      - {id: D, text: "The VM is paused for the entire migration", explanation: "Incorrect. Live migration keeps the VM running until the final switchover."}
+    answer: [C]
+    explanation: "Plan live migration bandwidth and CPU headroom for GPU-P hosts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0009
+    difficulty: medium
+    type: single
+    question: "In what state must a VM be when an administrator runs Add-VMGpuPartitionAdapter?"
+    choices:
+      - {id: A, text: "Running with the guest driver installed", explanation: "Incorrect. The VM must be off."}
+      - {id: B, text: "Saved, so the partition is attached on resume", explanation: "Incorrect. A saved VM cannot receive the adapter."}
+      - {id: C, text: "Paused for less than one minute", explanation: "Incorrect. Paused is not supported for this change."}
+      - {id: D, text: "Off", explanation: "Correct. Add or remove the partition adapter while the VM is stopped."}
+    answer: [D]
+    explanation: "Windows Admin Center turns the VM off and on automatically when it assigns a partition."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0010
+    difficulty: easy
+    type: single
+    question: "Which cmdlet assigns a GPU partition to VM VDI01?"
+    choices:
+      - {id: A, text: "Add-VMGpuPartitionAdapter -VMName VDI01", explanation: "Correct. This adds a partition adapter; partitions are allocated automatically."}
+      - {id: B, text: "Add-VMAssignableDevice -VMName VDI01 -LocationPath <path>", explanation: "Incorrect. This is DDA."}
+      - {id: C, text: "Set-VMHostPartitionableGpu -VMName VDI01", explanation: "Incorrect. This sets the partition count on the host GPU."}
+      - {id: D, text: "Add-VMRemoteFx3dVideoAdapter -VMName VDI01", explanation: "Incorrect. RemoteFX vGPU was removed."}
+    answer: [A]
+    explanation: "Verify with Get-VMGpuPartitionAdapter -VMName VDI01; remove with Remove-VMGpuPartitionAdapter."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0011
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. The administrator needs at least six VMs to share this GPU, each with as many resources as possible. Which partition count should be set?"
+    exhibit: |-
+      PS C:\> Get-VMHostPartitionableGpu | Format-List Name, ValidPartitionCounts, PartitionCount
+
+      Name                 : \\?\PCI#VEN_10DE&DEV_25B6&SUBSYS_157E10DE&REV_A1#4&2a8a8f4&0&0008#{064092b3-625e-43bf-9eb5-dc845897dd59}
+      ValidPartitionCounts : {16, 8, 4, 2...}
+      PartitionCount       : 4
+    choices:
+      - {id: A, text: "4", explanation: "Incorrect. Four partitions cannot serve six VMs."}
+      - {id: B, text: "8", explanation: "Correct. 8 is the smallest valid count that serves six VMs, giving each about 1/8 of the GPU."}
+      - {id: C, text: "6", explanation: "Incorrect. Six is not a valid partition count for this GPU."}
+      - {id: D, text: "16", explanation: "Incorrect. 16 works but gives each VM less than necessary."}
+    answer: [B]
+    explanation: "Set-VMHostPartitionableGpu -Name <name> -PartitionCount 8. Only values in ValidPartitionCounts can be used."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0012
+    difficulty: medium
+    type: single
+    question: "Can the same physical GPU be used for DDA and GPU partitioning at the same time?"
+    choices:
+      - {id: A, text: "Yes, DDA takes one partition and GPU-P uses the rest", explanation: "Incorrect. A GPU is assigned either as DDA or as partitionable."}
+      - {id: B, text: "Yes, if the host runs Windows Server 2025 Datacenter", explanation: "Incorrect. Edition does not change this rule."}
+      - {id: C, text: "No, a GPU is used either with DDA or with GPU-P", explanation: "Correct. The two modes are exclusive per physical GPU."}
+      - {id: D, text: "Yes, as long as the VMs are on different virtual switches", explanation: "Incorrect. Networking is unrelated."}
+    answer: [C]
+    explanation: "Choose per physical GPU: whole-device DDA or partitioning."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0013
+    difficulty: hard
+    type: single
+    question: "Windows Admin Center shows a GPU with assigned status 'Paravirtualization'. What does it indicate?"
+    choices:
+      - {id: A, text: "The GPU is ready for DDA assignment only", explanation: "Incorrect. That status is 'Ready for DDA assignment'."}
+      - {id: B, text: "The GPU is partitioned and ready to assign", explanation: "Incorrect. That status is 'Partitioned'."}
+      - {id: C, text: "The GPU is assigned to a VM with DDA", explanation: "Incorrect. An assigned DDA device is not shown with this status."}
+      - {id: D, text: "The partitioning driver is installed but SR-IOV is not enabled", explanation: "Correct. Enable SR-IOV (and IOMMU) in the server firmware."}
+    answer: [D]
+    explanation: "Statuses: Ready for DDA assignment, Partitioned, Paravirtualization, Not assignable."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0014
+    difficulty: easy
+    type: single
+    question: "Which workload is a typical fit for GPU partitioning instead of DDA?"
+    choices:
+      - {id: A, text: "Virtual desktops that each need a modest share of a GPU", explanation: "Correct. VDI is a main GPU-P use case."}
+      - {id: B, text: "Training one very large model that needs all GPU memory", explanation: "Incorrect. A single heavy workload fits DDA."}
+      - {id: C, text: "A VM that needs a dedicated NVMe drive", explanation: "Incorrect. NVMe uses DDA, not GPU-P."}
+      - {id: D, text: "A nested Hyper-V lab host for training", explanation: "Incorrect. Nesting is unrelated to GPU partitioning."}
+    answer: [A]
+    explanation: "AI/ML inferencing and video encoding are other common GPU-P workloads."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0015
+    difficulty: hard
+    type: single
+    question: "A cluster administrator mixes two GPU models across nodes and configures GPU-P with PowerShell. What is the risk?"
+    choices:
+      - {id: A, text: "Windows Admin Center will refuse to open the cluster", explanation: "Incorrect. WAC can still connect."}
+      - {id: B, text: "A heterogeneous configuration is unsupported and can break live migration and failover", explanation: "Correct. GPU make, model and partition count must match on all servers."}
+      - {id: C, text: "The GPUs will automatically switch to DDA mode on all nodes", explanation: "Incorrect. There is no automatic switch."}
+      - {id: D, text: "The cluster validation test will delete the partitions", explanation: "Incorrect. Validation does not change configuration."}
+    answer: [B]
+    explanation: "WAC's GPUs extension checks homogeneity automatically; with PowerShell you must check it yourself."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0016
+    difficulty: medium
+    type: single
+    question: "Can an administrator choose which specific partition of a GPU a VM receives?"
+    choices:
+      - {id: A, text: "Yes, with Add-VMGpuPartitionAdapter -PartitionId", explanation: "Incorrect. Partitions are not chosen individually."}
+      - {id: B, text: "Yes, through Windows Admin Center only", explanation: "Incorrect. WAC also does not let you pick a specific partition."}
+      - {id: C, text: "No, partitions are assigned automatically", explanation: "Correct. The platform allocates a free partition."}
+      - {id: D, text: "Yes, with Set-VMHostPartitionableGpu -Assign", explanation: "Incorrect. No such parameter exists."}
+    answer: [C]
+    explanation: "Plan partition size by workload requirements before assigning."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0017
+    difficulty: medium
+    type: multiple
+    question: "Which two steps are needed on the host before VMs can use GPU partitions? (Choose two.)"
+    choices:
+      - {id: A, text: "Install the GPU vendor's host driver that supports partitioning", explanation: "Correct. The host driver enables partitioning."}
+      - {id: B, text: "Dismount the GPU with Dismount-VMHostAssignableDevice", explanation: "Incorrect. Dismounting is for DDA."}
+      - {id: C, text: "Set a valid partition count with Set-VMHostPartitionableGpu", explanation: "Correct. The count must be one of ValidPartitionCounts."}
+      - {id: D, text: "Enable nested virtualization on each VM", explanation: "Incorrect. Nesting is unrelated."}
+      - {id: E, text: "Create an external virtual switch for GPU traffic", explanation: "Incorrect. GPU partitions do not use virtual switches."}
+    answer: [A, C]
+    explanation: "Also enable SR-IOV and IOMMU in firmware, then install the guest driver in each VM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0018
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit. VM VDI05 has no GPU acceleration after the administrator added a partition. What is the most likely cause?"
+    exhibit: |-
+      PS C:\> Get-VMGpuPartitionAdapter -VMName VDI05 | Select-Object VMName, Name
+      VMName Name
+      ------ ----
+      VDI05  GPU Partition Settings
+
+      (Inside VDI05, Device Manager)
+      Display adapters
+          Microsoft Basic Display Adapter
+    choices:
+      - {id: A, text: "The VM can have only one partition and already has two", explanation: "Incorrect. The output shows a single adapter."}
+      - {id: B, text: "The host partition count is 0", explanation: "Incorrect. An adapter could not exist without partitions."}
+      - {id: C, text: "The VM must use Dynamic Memory", explanation: "Incorrect. Memory type does not affect the GPU driver."}
+      - {id: D, text: "The guest GPU driver is not installed in VDI05", explanation: "Correct. The partition is present but the guest needs the vendor driver."}
+    answer: [D]
+    explanation: "After adding the adapter, install the vendor's guest driver inside the VM and verify in Device Manager."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0019
+    difficulty: medium
+    type: single
+    question: "Which technology is the practical replacement for the removed RemoteFX vGPU?"
+    choices:
+      - {id: A, text: "GPU partitioning", explanation: "Correct. GPU-P shares a GPU among VMs with hardware isolation."}
+      - {id: B, text: "Discrete Device Assignment for each desktop VM", explanation: "Incorrect. DDA gives a whole GPU to one VM."}
+      - {id: C, text: "Enhanced session mode with GPU redirection", explanation: "Incorrect. The enhanced session does not virtualize GPUs."}
+      - {id: D, text: "Storage QoS with GPU policies", explanation: "Incorrect. Storage QoS limits disk I/O."}
+    answer: [A]
+    explanation: "RemoteFX vGPU was removed for security reasons."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0020
+    difficulty: hard
+    type: single
+    question: "Hosts without IOMMU DMA bit tracking processors are used for GPU-P VMs. What happens when a VM must move between nodes?"
+    choices:
+      - {id: A, text: "Live migration proceeds normally with lower bandwidth", explanation: "Incorrect. Live migration with GPU-P needs DMA bit tracking."}
+      - {id: B, text: "The VM is restarted where GPU resources are available", explanation: "Correct. Without DMA bit tracking, VMs are restarted rather than live-migrated."}
+      - {id: C, text: "The VM's GPU partition is converted to DDA", explanation: "Incorrect. There is no conversion."}
+      - {id: D, text: "The move fails until Dynamic Memory is enabled", explanation: "Incorrect. Memory type is unrelated."}
+    answer: [B]
+    explanation: "Check the processor support list in the GPU partitioning documentation before planning live migration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0021
+    difficulty: hard
+    type: config-task
+    question: "On standalone host HV01 (Windows Server 2025, vendor host driver installed, ValidPartitionCounts {16, 8, 4, 2}), set the single GPU to 4 partitions and give partitions to stopped VMs VDI01 and VDI02, then start them and verify."
+    model_answer: |-
+      $gpu = Get-VMHostPartitionableGpu
+      Set-VMHostPartitionableGpu -Name $gpu.Name -PartitionCount 4
+      'VDI01','VDI02' | ForEach-Object {
+          Add-VMGpuPartitionAdapter -VMName $_
+          Start-VM -Name $_
+      }
+      Get-VMGpuPartitionAdapter -VMName VDI01, VDI02 | Select-Object VMName, Name
+      # Then install the vendor guest driver inside each VM
+    explanation: "Set the count from the valid list, add one partition adapter per VM while it is off, start, then install the guest driver."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu"]
+    source: original
+
+  - id: az-802-3.1.g-q0022
+    difficulty: easy
+    type: single
+    question: "Which statement compares DDA and GPU-P correctly?"
+    choices:
+      - {id: A, text: "DDA supports live migration; GPU-P does not", explanation: "Incorrect. It is the other way round on Windows Server 2025."}
+      - {id: B, text: "Both give each VM an entire physical GPU", explanation: "Incorrect. Only DDA gives a whole GPU."}
+      - {id: C, text: "DDA serves one VM per GPU; GPU-P serves several VMs per GPU", explanation: "Correct. This is the core difference."}
+      - {id: D, text: "GPU-P supports GPUs and NVMe; DDA supports only GPUs", explanation: "Incorrect. DDA supports GPUs and NVMe; GPU-P is for SR-IOV GPUs."}
+    answer: [C]
+    explanation: "Choose DDA for one heavy workload, GPU-P for shared GPU capacity and live migration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/partition-assign-vm-gpu", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment"]
+    source: original

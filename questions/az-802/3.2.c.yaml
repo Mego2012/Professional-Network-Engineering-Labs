@@ -1,0 +1,328 @@
+certification: az-802
+topic: "3.2.c"
+questions:
+  - id: az-802-3.2.c-q0001
+    difficulty: easy
+    type: single
+    question: "What do fault domains in an Azure availability set protect against?"
+    choices:
+      - {id: A, text: "Hardware failures in shared power, network or rack", explanation: "Correct. VMs in different fault domains do not share these components."}
+      - {id: B, text: "Planned platform maintenance that restarts hosts", explanation: "Incorrect. That is the purpose of update domains."}
+      - {id: C, text: "Accidental deletion of VMs by administrators", explanation: "Incorrect. Use locks or backups for this."}
+      - {id: D, text: "Loss of an entire Azure region together with its paired region", explanation: "Incorrect. Region loss needs multi-region designs."}
+    answer: [A]
+    explanation: "An availability set has up to 3 fault domains and up to 20 update domains."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0002
+    difficulty: easy
+    type: single
+    question: "What is the purpose of update domains in an availability set?"
+    choices:
+      - {id: A, text: "They separate VMs across physically separate datacenters in the region", explanation: "Incorrect. That is availability zones."}
+      - {id: B, text: "Only one update domain is restarted at a time during planned maintenance", explanation: "Correct. VMs in other update domains keep running."}
+      - {id: C, text: "They define which VMs receive Windows updates first", explanation: "Incorrect. They relate to platform maintenance, not guest patching."}
+      - {id: D, text: "They replicate disks to a paired region", explanation: "Incorrect. This is not an update domain function."}
+    answer: [B]
+    explanation: "A restarted update domain gets 30 minutes to recover before maintenance moves on."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0003
+    difficulty: medium
+    type: single
+    question: "What is the maximum number of update domains an availability set can have?"
+    choices:
+      - {id: A, text: "3", explanation: "Incorrect. 3 is the maximum number of fault domains."}
+      - {id: B, text: "5", explanation: "Incorrect. 5 is the default number of update domains."}
+      - {id: C, text: "20", explanation: "Correct. Update domains can be configured up to 20."}
+      - {id: D, text: "10", explanation: "Incorrect. The maximum is higher."}
+    answer: [C]
+    explanation: "Fault and update domain counts cannot be changed after the set is created."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0004
+    difficulty: medium
+    type: single
+    question: "An availability set has 5 update domains and 7 VMs. In which update domain is the sixth VM placed?"
+    choices:
+      - {id: A, text: "UD 4", explanation: "Incorrect. UD 4 holds the fifth VM because domains are numbered from 0."}
+      - {id: B, text: "A newly created UD 5 that Azure adds automatically to the set", explanation: "Incorrect. The set is limited to its configured 5 update domains."}
+      - {id: C, text: "It cannot be created", explanation: "Incorrect. More VMs than update domains are allowed."}
+      - {id: D, text: "UD 0, together with the first VM", explanation: "Correct. VMs wrap around: the 6th goes with the 1st, the 7th with the 2nd."}
+    answer: [D]
+    explanation: "Update domains are numbered from 0, so the first VM is in UD 0."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0005
+    difficulty: easy
+    type: single
+    question: "Which SLA does Microsoft offer for two or more VMs deployed in the same availability set?"
+    choices:
+      - {id: A, text: "99.95%", explanation: "Correct. Two or more VMs in an availability set get 99.95%."}
+      - {id: B, text: "99.9%", explanation: "Incorrect. 99.9% applies to a single VM with premium storage."}
+      - {id: C, text: "99.99%", explanation: "Incorrect. 99.99% requires VMs in two or more availability zones."}
+      - {id: D, text: "100%", explanation: "Incorrect. No VM SLA is 100%."}
+    answer: [A]
+    explanation: "Availability zones give the highest VM SLA."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0006
+    difficulty: medium
+    type: single
+    question: "Which SLA applies to two or more VMs spread across two or more availability zones in a region?"
+    choices:
+      - {id: A, text: "99.9%", explanation: "Incorrect. This is the single-VM premium storage SLA."}
+      - {id: B, text: "99.99%", explanation: "Correct. Multi-zone deployments get 99.99%."}
+      - {id: C, text: "99.95%", explanation: "Incorrect. This is the availability set SLA."}
+      - {id: D, text: "99.999%", explanation: "Incorrect. This is not a VM SLA tier."}
+    answer: [B]
+    explanation: "Zones are physically separate datacenters with independent power, cooling and networking."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0007
+    difficulty: medium
+    type: single
+    question: "Can an existing VM be added to an availability set or zone after it has been created?"
+    choices:
+      - {id: A, text: "Yes, from the VM's Availability blade while it runs", explanation: "Incorrect. Availability options are set at creation."}
+      - {id: B, text: "Yes, after stopping the VM", explanation: "Incorrect. Stopping does not allow adding it."}
+      - {id: C, text: "No; recreate the VM with the desired option", explanation: "Correct. The availability option is chosen when the VM is created."}
+      - {id: D, text: "Yes, with Set-AzVM -AvailabilitySetId", explanation: "Incorrect. No such supported in-place change."}
+    answer: [C]
+    explanation: "Moving to a zone is possible with the VM zonal move feature in some cases, but the normal approach is recreating the VM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0008
+    difficulty: hard
+    type: single
+    question: "Can one VM be in an availability set and in an availability zone at the same time?"
+    choices:
+      - {id: A, text: "Yes, the set spans zones automatically", explanation: "Incorrect. Availability sets are not zonal."}
+      - {id: B, text: "Yes, if the set has 3 fault domains", explanation: "Incorrect. Fault domains do not make it zonal."}
+      - {id: C, text: "Only for Windows Server VMs deployed from Marketplace images", explanation: "Incorrect. The OS does not matter."}
+      - {id: D, text: "No; choose either an availability set or a zone", explanation: "Correct. A VM uses one of the two options."}
+    answer: [D]
+    explanation: "Virtual Machine Scale Sets with Flexible orchestration can spread VMs across zones and fault domains."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.c-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two resources must be zone-aware or zone-redundant for VMs spread across availability zones behind a public endpoint? (Choose two.)"
+    choices:
+      - {id: A, text: "A Standard SKU public IP address", explanation: "Correct. Basic public IPs are not zone redundant."}
+      - {id: B, text: "A Basic Load Balancer", explanation: "Incorrect. Basic is not zone-aware and is retired."}
+      - {id: C, text: "A Standard Load Balancer", explanation: "Correct. The Standard SKU supports zone-redundant frontends."}
+      - {id: D, text: "An availability set per zone", explanation: "Incorrect. Availability sets cannot be combined with zones."}
+      - {id: E, text: "Classic storage accounts", explanation: "Incorrect. Classic resources are retired."}
+    answer: [A, C]
+    explanation: "Use ZRS disks or disks in the same zone as each VM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0010
+    difficulty: medium
+    type: single
+    question: "Why should managed disks be used for VMs in an availability set?"
+    choices:
+      - {id: A, text: "Managed disks are aligned with the VM's fault domain", explanation: "Correct. A managed availability set keeps a VM's disks in its fault domain."}
+      - {id: B, text: "Unmanaged disks are faster but more expensive", explanation: "Incorrect. Performance is not the reason."}
+      - {id: C, text: "Managed disks remove the need for update domains", explanation: "Incorrect. Update domains are still used."}
+      - {id: D, text: "Managed disks are replicated across zones by default", explanation: "Incorrect. Default is LRS."}
+    answer: [A]
+    explanation: "Only VMs with managed disks can be created in a managed (Aligned) availability set."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0011
+    difficulty: hard
+    type: single
+    question: "A region has only two managed-disk fault domains. An administrator tries to create an aligned availability set with three fault domains. What happens?"
+    choices:
+      - {id: A, text: "Azure creates three fault domains anyway", explanation: "Incorrect. The managed-disk fault domain count is regional."}
+      - {id: B, text: "The deployment fails; use a fault domain count the region supports", explanation: "Correct. The count must not exceed the region's managed-disk fault domains."}
+      - {id: C, text: "Azure silently creates the set with a single fault domain and a warning", explanation: "Incorrect. It does not silently reduce."}
+      - {id: D, text: "The set is created as zonal", explanation: "Incorrect. Sets are not zonal."}
+    answer: [B]
+    explanation: "Check the region's supported fault domain count before creating the set."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0012
+    difficulty: easy
+    type: single
+    question: "What is an availability zone?"
+    choices:
+      - {id: A, text: "A rack inside a datacenter with its own power supply", explanation: "Incorrect. That resembles a fault domain."}
+      - {id: B, text: "A pair of regions for disaster recovery", explanation: "Incorrect. That is a region pair."}
+      - {id: C, text: "A physically separate location within a region", explanation: "Correct. Each zone has independent power, cooling and networking."}
+      - {id: D, text: "A group of VMs restarted together for maintenance", explanation: "Incorrect. That is an update domain."}
+    answer: [C]
+    explanation: "Not every region supports zones; check the region list."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0013
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. Two domain controllers must survive a full datacenter failure in the region. Which change is needed?"
+    exhibit: |-
+      PS C:\> Get-AzAvailabilitySet -ResourceGroupName rg-identity -Name AS-DC | Select-Object Name, PlatformFaultDomainCount, PlatformUpdateDomainCount, Sku
+
+      Name  PlatformFaultDomainCount PlatformUpdateDomainCount Sku
+      ----  ------------------------ ------------------------- ---
+      AS-DC                        2                         5 Aligned
+    choices:
+      - {id: A, text: "Increase the fault domain count of AS-DC to 3", explanation: "Incorrect. Fault domains are within one datacenter."}
+      - {id: B, text: "Add a third domain controller VM to the AS-DC availability set", explanation: "Incorrect. Still in the same set."}
+      - {id: C, text: "Enable accelerated networking on both VMs", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "Redeploy the DCs into different availability zones", explanation: "Correct. Zones protect against datacenter loss."}
+    answer: [D]
+    explanation: "Availability sets protect against rack/host failures, not whole-datacenter outages."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0014
+    difficulty: medium
+    type: single
+    question: "Which SLA applies to a single VM whose OS and data disks are all Premium SSD or Ultra Disk?"
+    choices:
+      - {id: A, text: "99.9%", explanation: "Correct. Single-instance VMs with premium storage get 99.9%."}
+      - {id: B, text: "99.95%", explanation: "Incorrect. This needs an availability set with two or more VMs."}
+      - {id: C, text: "99.99%", explanation: "Incorrect. This needs two or more zones."}
+      - {id: D, text: "No SLA", explanation: "Incorrect. Premium single VMs are covered."}
+    answer: [A]
+    explanation: "Lower SLAs apply to single VMs on Standard SSD or HDD."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0015
+    difficulty: hard
+    type: single
+    question: "Which deployment gives low VM-to-VM latency while still protecting against host-level hardware failure?"
+    choices:
+      - {id: A, text: "VMs in three different availability zones", explanation: "Incorrect. Cross-zone latency is higher than within one datacenter."}
+      - {id: B, text: "VMs in an availability set", explanation: "Correct. Sets stay in one datacenter but different fault domains."}
+      - {id: C, text: "VMs in two regions with Traffic Manager", explanation: "Incorrect. Inter-region latency is higher."}
+      - {id: D, text: "A single large VM", explanation: "Incorrect. No hardware failure protection."}
+    answer: [B]
+    explanation: "Availability sets provide lower VM-to-VM latency than zones."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0016
+    difficulty: easy
+    type: powershell
+    question: "Which cmdlet creates an availability set with 2 fault domains and 5 update domains for managed disks?"
+    choices:
+      - {id: A, text: "New-AzVM -AvailabilitySet AS-WEB -FaultDomains 2", explanation: "Incorrect. New-AzVM creates VMs."}
+      - {id: B, text: "New-AzAvailabilityZone -Name AS-WEB", explanation: "Incorrect. Zones are not created by users."}
+      - {id: C, text: "New-AzAvailabilitySet with -Sku Aligned and the domain counts", explanation: "Correct. Aligned is the SKU for managed disks."}
+      - {id: D, text: "Set-AzAvailabilitySet -Name AS-WEB -Sku Classic", explanation: "Incorrect. Classic is for unmanaged disks."}
+    answer: [C]
+    explanation: "Include -ResourceGroupName and -Location; then reference the set when creating VMs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0017
+    difficulty: medium
+    type: single
+    question: "Which Azure feature should be used to spread a large web tier across zones automatically, with autoscale?"
+    choices:
+      - {id: A, text: "Availability sets with 3 fault domains", explanation: "Incorrect. Sets are not zonal and do not autoscale."}
+      - {id: B, text: "Proximity placement groups", explanation: "Incorrect. They cluster VMs together."}
+      - {id: C, text: "Azure Dedicated Hosts in a host group", explanation: "Incorrect. Dedicated hosts are single-tenant hardware."}
+      - {id: D, text: "VM Scale Sets (Flexible) with multiple zones", explanation: "Correct. The scale set distributes instances across zones."}
+    answer: [D]
+    explanation: "Set zone balance options when the scale set is created."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.c-q0018
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about availability zones and disks are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "A zonal VM's LRS disks must be in the same zone as the VM", explanation: "Correct. Zonal disks are pinned to one zone."}
+      - {id: B, text: "Ultra Disks support ZRS", explanation: "Incorrect. Ultra Disks are LRS only."}
+      - {id: C, text: "ZRS disks keep copies in three zones", explanation: "Correct. ZRS replicates synchronously across zones."}
+      - {id: D, text: "Availability sets require ZRS disks", explanation: "Incorrect. Sets use aligned managed disks, typically LRS."}
+      - {id: E, text: "Disks are always zone-redundant in zone-enabled regions", explanation: "Incorrect. The default is LRS."}
+    answer: [A, C]
+    explanation: "ZRS is available for Premium SSD and Standard SSD managed disks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"]
+    source: original
+
+  - id: az-802-3.2.c-q0019
+    difficulty: medium
+    type: single
+    question: "During planned maintenance, how long does Azure wait for a restarted update domain to recover before moving to the next one?"
+    choices:
+      - {id: A, text: "30 minutes", explanation: "Correct. A restarted update domain has 30 minutes to recover."}
+      - {id: B, text: "5 minutes per VM in the domain", explanation: "Incorrect. The documented recovery time is longer."}
+      - {id: C, text: "2 hours per update domain", explanation: "Incorrect. Longer than documented."}
+      - {id: D, text: "24 hours", explanation: "Incorrect. Much longer than documented."}
+    answer: [A]
+    explanation: "Only one update domain is restarted at a time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0020
+    difficulty: hard
+    type: config-task
+    question: "In resource group rg-app (westeurope, zone-enabled), create two Windows Server VMs APP01 (zone 1) and APP02 (zone 2) on Standard_D2s_v5 in subnet snet-app of vnet-app, without public IPs, using Get-Credential for the admin account."
+    model_answer: |-
+      $cred = Get-Credential -Message 'Local administrator for the new VMs'
+      $subnet = (Get-AzVirtualNetwork -ResourceGroupName rg-app -Name vnet-app).Subnets |
+          Where-Object Name -eq 'snet-app'
+      foreach ($i in 1, 2) {
+          $name = "APP0$i"
+          $nic = New-AzNetworkInterface -ResourceGroupName rg-app -Location westeurope `
+              -Name "$name-nic" -SubnetId $subnet.Id
+          $vm = New-AzVMConfig -VMName $name -VMSize Standard_D2s_v5 -Zone "$i"
+          $vm = Set-AzVMOperatingSystem -VM $vm -Windows -ComputerName $name -Credential $cred
+          $vm = Set-AzVMSourceImage -VM $vm -PublisherName MicrosoftWindowsServer -Offer WindowsServer `
+              -Skus 2025-datacenter-azure-edition -Version latest
+          $vm = Add-AzVMNetworkInterface -VM $vm -Id $nic.Id
+          New-AzVM -ResourceGroupName rg-app -Location westeurope -VM $vm
+      }
+      Get-AzVM -ResourceGroupName rg-app | Select-Object Name, Zones
+    explanation: "Zonal VMs are created with -Zone; no public IP keeps them private; credentials are never hard-coded."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0021
+    difficulty: easy
+    type: single
+    question: "Which option protects VMs against the loss of a single datacenter within a region?"
+    choices:
+      - {id: A, text: "Update domains", explanation: "Incorrect. They handle planned maintenance."}
+      - {id: B, text: "Availability zones", explanation: "Correct. Zones are separate datacenters in the region."}
+      - {id: C, text: "Fault domains", explanation: "Incorrect. They handle rack/host failures in one datacenter."}
+      - {id: D, text: "Proximity placement groups", explanation: "Incorrect. They reduce latency."}
+    answer: [B]
+    explanation: "For region loss, use Azure Site Recovery or a multi-region design."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original
+
+  - id: az-802-3.2.c-q0022
+    difficulty: medium
+    type: single
+    question: "Which planning statement about regions without availability zones is correct?"
+    choices:
+      - {id: A, text: "Zonal VMs can still be created by selecting zone 1", explanation: "Incorrect. Zone options are not offered where zones are unsupported."}
+      - {id: B, text: "Such regions cannot host production VMs at all", explanation: "Incorrect. They can; use availability sets."}
+      - {id: C, text: "Use availability sets there to spread VMs across fault domains", explanation: "Correct. Sets are the in-region option where zones are not available."}
+      - {id: D, text: "Use proximity placement groups to obtain a 99.99% SLA", explanation: "Incorrect. PPGs reduce latency; they do not raise the SLA."}
+    answer: [C]
+    explanation: "Microsoft notes availability sets are especially useful in regions that don't support availability zones."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview", "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"]
+    source: original

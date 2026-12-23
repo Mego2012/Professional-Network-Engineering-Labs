@@ -1,0 +1,330 @@
+certification: az-802
+topic: "3.1.k"
+questions:
+  - id: az-802-3.1.k-q0001
+    difficulty: easy
+    type: single
+    question: "Which VM generation supports the Legacy Network Adapter?"
+    choices:
+      - {id: A, text: "Generation 1 only", explanation: "Correct. The emulated legacy adapter exists only in Generation 1."}
+      - {id: B, text: "Generation 2 only, for UEFI PXE boot", explanation: "Incorrect. Generation 2 boots PXE from the synthetic adapter and has no legacy adapter."}
+      - {id: C, text: "Both generations, when Secure Boot is disabled", explanation: "Incorrect. Secure Boot is not the factor."}
+      - {id: D, text: "Neither; it was removed in Windows Server 2016", explanation: "Incorrect. It is still available for Generation 1."}
+    answer: [A]
+    explanation: "Legacy adapters are slow; use them only for PXE in Generation 1 or for guests without integration services."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.k-q0002
+    difficulty: easy
+    type: single
+    question: "Which network adapter setting drops DHCP offers sent by a guest so it cannot act as a rogue DHCP server?"
+    choices:
+      - {id: A, text: "Router guard on the VM's network adapter", explanation: "Incorrect. Router guard drops router advertisements and redirects."}
+      - {id: B, text: "DHCP guard", explanation: "Correct. It drops DHCP server messages from the VM."}
+      - {id: C, text: "MAC address spoofing turned off", explanation: "Incorrect. MAC spoofing controls source MAC addresses."}
+      - {id: D, text: "Protected network in the cluster", explanation: "Incorrect. Protected network moves VMs when their network fails."}
+    answer: [B]
+    explanation: "Set-VMNetworkAdapter -VMName VM01 -DhcpGuard On."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0003
+    difficulty: easy
+    type: single
+    question: "Which setting allows a guest to send frames with MAC addresses other than its own, as needed by nested Hyper-V hosts?"
+    choices:
+      - {id: A, text: "A static MAC address from the host pool", explanation: "Incorrect. A static MAC is still a single address."}
+      - {id: B, text: "Port mirroring in Source mode", explanation: "Incorrect. Mirroring copies traffic."}
+      - {id: C, text: "MAC address spoofing", explanation: "Correct. The switch then accepts frames with other source MACs."}
+      - {id: D, text: "Device naming in the guest", explanation: "Incorrect. Device naming shows adapter names in the guest."}
+    answer: [C]
+    explanation: "Also needed for some virtual appliances and load balancers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0004
+    difficulty: medium
+    type: powershell
+    question: "Which command limits VM WEB01's adapter to a maximum of 2 Gbps?"
+    choices:
+      - {id: A, text: "Set-VMNetworkAdapter -VMName WEB01 -MaximumBandwidth 2GB", explanation: "Incorrect. 2GB is 2,147,483,648, not 2 Gbps, and the unit is bits per second."}
+      - {id: B, text: "Set-VMSwitch -Name External -DefaultFlowMaximumBandwidth 2000", explanation: "Incorrect. This sets the default flow on the switch in another unit."}
+      - {id: C, text: "Set-NetQosPolicy -Name WEB01 -ThrottleRateActionBitsPerSecond 2", explanation: "Incorrect. This is a host QoS policy with the wrong unit."}
+      - {id: D, text: "Set-VMNetworkAdapter -VMName WEB01 -MaximumBandwidth 2000000000", explanation: "Correct. MaximumBandwidth is in bits per second."}
+    answer: [D]
+    explanation: "Minimum bandwidth is set as a weight or an absolute value, depending on the switch's bandwidth mode."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0005
+    difficulty: medium
+    type: single
+    question: "Why can Set-VMNetworkAdapter -MinimumBandwidthAbsolute fail on one switch but work on another?"
+    choices:
+      - {id: A, text: "That switch was created in Weight bandwidth mode", explanation: "Correct. The mode is fixed at switch creation."}
+      - {id: B, text: "Absolute minimum requires a Generation 1 VM", explanation: "Incorrect. Generation is unrelated."}
+      - {id: C, text: "Absolute minimum works only on private switches", explanation: "Incorrect. Switch type is not the factor."}
+      - {id: D, text: "Absolute minimum requires SR-IOV enabled on the VM", explanation: "Incorrect. SR-IOV traffic bypasses the switch's QoS."}
+    answer: [A]
+    explanation: "Use -MinimumBandwidthWeight on Weight-mode switches; the mode cannot be changed later."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0006
+    difficulty: medium
+    type: single
+    question: "Which pair of port mirroring settings sends a copy of VM WEB01's traffic to analyzer VM MON01?"
+    choices:
+      - {id: A, text: "WEB01 = Destination, MON01 = Source", explanation: "Incorrect. The roles are reversed."}
+      - {id: B, text: "WEB01 = Source, MON01 = Destination, on the same switch", explanation: "Correct. Mirroring works within one virtual switch."}
+      - {id: C, text: "WEB01 = Source on switch A, MON01 = Destination on switch B", explanation: "Incorrect. Both must be on the same switch."}
+      - {id: D, text: "Both set to Source", explanation: "Incorrect. A Destination is required."}
+    answer: [B]
+    explanation: "Set-VMNetworkAdapter -PortMirroring Source/Destination/None."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0007
+    difficulty: medium
+    type: single
+    question: "In a failover cluster, what does the 'Protected network' setting on a VM network adapter do?"
+    choices:
+      - {id: A, text: "It encrypts the VM's traffic with IPsec", explanation: "Incorrect. It is not an encryption feature."}
+      - {id: B, text: "It blocks traffic from other VMs on the same host and VLAN", explanation: "Incorrect. That would be ACLs or private VLANs."}
+      - {id: C, text: "It moves the VM to another node if its network disconnects", explanation: "Correct. The cluster live-migrates the VM to a node with working connectivity."}
+      - {id: D, text: "It prevents the VM from being migrated", explanation: "Incorrect. It triggers migration instead."}
+    answer: [C]
+    explanation: "Protected network is enabled by default."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview"]
+    source: original
+
+  - id: az-802-3.1.k-q0008
+    difficulty: medium
+    type: single
+    question: "Which requirement applies before SR-IOV can be used on a VM network adapter?"
+    choices:
+      - {id: A, text: "The VM must use the legacy network adapter", explanation: "Incorrect. SR-IOV uses the synthetic adapter."}
+      - {id: B, text: "Port mirroring on the VM adapter must be set to Destination", explanation: "Incorrect. Unrelated."}
+      - {id: C, text: "The VM must use Dynamic Memory", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "The virtual switch must have been created with -EnableIov $true", explanation: "Correct. IOV can only be enabled when the switch is created."}
+    answer: [D]
+    explanation: "SR-IOV also needs a capable NIC, motherboard support and a nonzero IovWeight on the VM adapter."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0009
+    difficulty: easy
+    type: powershell
+    question: "Which command places VM APP01's adapter in VLAN 20 as an access port?"
+    choices:
+      - {id: A, text: "Set-VMNetworkAdapterVlan -VMName APP01 -Access -VlanId 20", explanation: "Correct. Access mode with one VLAN ID."}
+      - {id: B, text: "Set-VMNetworkAdapter -VMName APP01 -VlanId 20", explanation: "Incorrect. VLAN settings use the VLAN cmdlet."}
+      - {id: C, text: "Set-VMSwitch -Name External -DefaultVlanId 20 -VMName APP01", explanation: "Incorrect. This does not set the VM's VLAN."}
+      - {id: D, text: "Set-NetAdapter -Name Ethernet -VlanID 20", explanation: "Incorrect. This sets a host adapter property."}
+    answer: [A]
+    explanation: "Trunk mode is configured only with PowerShell: -Trunk -AllowedVlanIdList."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0010
+    difficulty: hard
+    type: single
+    question: "What is the maximum number of synthetic network adapters for a Generation 2 VM on a Windows Server 2025 host?"
+    choices:
+      - {id: A, text: "8", explanation: "Incorrect. 8 standard adapters is the Generation 1 limit (plus 4 legacy)."}
+      - {id: B, text: "64", explanation: "Correct. Windows Server 2019 and later hosts allow 64 standard adapters for Generation 2."}
+      - {id: C, text: "12", explanation: "Incorrect. 12 is 8 standard + 4 legacy for Generation 1."}
+      - {id: D, text: "32", explanation: "Incorrect. This is not the documented limit."}
+    answer: [B]
+    explanation: "Check the Hyper-V maximum scale limits for each host version."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.k-q0011
+    difficulty: medium
+    type: multiple
+    question: "Which two network adapter changes can be made on a running Generation 2 VM with a Windows Server 2022 guest? (Choose two.)"
+    choices:
+      - {id: A, text: "Adding a new synthetic network adapter", explanation: "Correct. Hot add is supported for Generation 2 with modern guests."}
+      - {id: B, text: "Adding a legacy network adapter", explanation: "Incorrect. Legacy adapters do not exist in Generation 2."}
+      - {id: C, text: "Changing the VLAN ID", explanation: "Correct. VLAN changes apply immediately."}
+      - {id: D, text: "Changing the switch's SR-IOV setting", explanation: "Incorrect. IOV is set at switch creation."}
+      - {id: E, text: "Converting the VM to Generation 1", explanation: "Incorrect. Generation cannot be changed."}
+    answer: [A, C]
+    explanation: "Synthetic adapters can be added and removed at runtime on Generation 2 VMs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0012
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. Guests on VLAN 30 receive addresses from a rogue DHCP server. The rogue server is VM TEST07. Which setting would have prevented this?"
+    exhibit: |-
+      PS C:\> Get-VMNetworkAdapter -VMName TEST07 | Format-List VMName, SwitchName, DhcpGuard, RouterGuard, MacAddressSpoofing
+
+      VMName             : TEST07
+      SwitchName         : External
+      DhcpGuard          : Off
+      RouterGuard        : Off
+      MacAddressSpoofing : Off
+    choices:
+      - {id: A, text: "RouterGuard On for TEST07", explanation: "Incorrect. Router guard does not filter DHCP offers."}
+      - {id: B, text: "MacAddressSpoofing Off for TEST07", explanation: "Incorrect. It is already off and does not stop DHCP offers."}
+      - {id: C, text: "DhcpGuard On for TEST07", explanation: "Correct. DHCP guard drops DHCP offers from the VM."}
+      - {id: D, text: "PortMirroring Destination for TEST07", explanation: "Incorrect. Mirroring copies traffic only."}
+    answer: [C]
+    explanation: "Enable DHCP guard on all VMs that are not authorized DHCP servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0013
+    difficulty: hard
+    type: single
+    question: "An NLB cluster runs in VMs that are live-migrated between hosts. Which MAC configuration is recommended?"
+    choices:
+      - {id: A, text: "Dynamic MAC addresses from each host's pool", explanation: "Incorrect. Dynamic MACs can change when VMs move or restart on another host."}
+      - {id: B, text: "MAC spoofing off and Router guard on", explanation: "Incorrect. NLB unicast mode needs spoofing; this does not address identity."}
+      - {id: C, text: "No MAC address and DHCP reservations instead", explanation: "Incorrect. Every adapter needs a MAC."}
+      - {id: D, text: "Static MAC addresses on the VM adapters", explanation: "Correct. Static MACs keep identity across hosts; some apps and licenses need it."}
+    answer: [D]
+    explanation: "Set-VMNetworkAdapter -StaticMacAddress sets a fixed MAC; also enable spoofing for NLB unicast mode."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0014
+    difficulty: medium
+    type: single
+    question: "Which feature makes the adapter name set in Hyper-V visible inside a Generation 2 guest?"
+    choices:
+      - {id: A, text: "Device naming", explanation: "Correct. Set-VMNetworkAdapter -DeviceNaming On exposes the name to the guest."}
+      - {id: B, text: "Key-Value Pair Exchange", explanation: "Incorrect. KVP exchanges data but does not name adapters."}
+      - {id: C, text: "Port ACLs", explanation: "Incorrect. ACLs filter traffic."}
+      - {id: D, text: "VMQ", explanation: "Incorrect. VMQ distributes receive traffic."}
+    answer: [A]
+    explanation: "In the guest the name appears in the adapter's advanced properties (Hyper-V Network Adapter Name)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0015
+    difficulty: hard
+    type: single
+    question: "Which command blocks VM APP01 from reaching the management subnet 10.0.100.0/24 using a port ACL on its virtual adapter?"
+    choices:
+      - {id: A, text: "New-NetFirewallRule -RemoteAddress 10.0.100.0/24 -Action Block on the host", explanation: "Incorrect. Host firewall rules do not filter switch traffic for VMs."}
+      - {id: B, text: "Add-VMNetworkAdapterAcl -VMName APP01 -RemoteIPAddress 10.0.100.0/24 -Direction Both -Action Deny", explanation: "Correct. Port ACLs filter by remote address on the vSwitch port."}
+      - {id: C, text: "Set-VMNetworkAdapter -VMName APP01 -BlockSubnet 10.0.100.0/24", explanation: "Incorrect. No such parameter."}
+      - {id: D, text: "Set-VMNetworkAdapterVlan -VMName APP01 -Isolated 100", explanation: "Incorrect. Isolation VLANs are different and do not filter by subnet here."}
+    answer: [B]
+    explanation: "Extended ACLs (Add-VMNetworkAdapterExtendedAcl) add ports and protocols."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0016
+    difficulty: easy
+    type: single
+    question: "Which hardware acceleration feature spreads incoming VM traffic across multiple queues and CPU cores on the physical NIC?"
+    choices:
+      - {id: A, text: "IPsec task offloading", explanation: "Incorrect. This offloads IPsec processing."}
+      - {id: B, text: "SR-IOV", explanation: "Incorrect. SR-IOV bypasses the virtual switch."}
+      - {id: C, text: "Virtual Machine Queue (VMQ)", explanation: "Correct. VMQ creates per-VM queues on the NIC."}
+      - {id: D, text: "Large Send Offload (LSO) version 2", explanation: "Incorrect. LSO segments outbound traffic."}
+    answer: [C]
+    explanation: "VMQ is enabled per VM adapter under Hardware Acceleration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0017
+    difficulty: medium
+    type: single
+    question: "Which command adds a second host (management OS) virtual NIC named LiveMigration to switch SET-EXT?"
+    choices:
+      - {id: A, text: "Add-VMNetworkAdapter -VMName HV01 -Name LiveMigration -SwitchName SET-EXT", explanation: "Incorrect. -VMName targets a VM, not the host."}
+      - {id: B, text: "New-NetAdapter -Name LiveMigration -SwitchName SET-EXT -ManagementOS -Virtual", explanation: "Incorrect. There is no such cmdlet usage."}
+      - {id: C, text: "Set-VMSwitch -Name SET-EXT -AllowManagementOS $true -Name LiveMigration", explanation: "Incorrect. AllowManagementOS only toggles the default host vNIC."}
+      - {id: D, text: "Add-VMNetworkAdapter -ManagementOS -Name LiveMigration -SwitchName SET-EXT", explanation: "Correct. -ManagementOS creates a host vNIC on the switch."}
+    answer: [D]
+    explanation: "Converged designs use separate host vNICs with VLANs for management, live migration and storage."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0018
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit. VM ROUTER01 is a software router that legitimately advertises routes on VLAN 40, but clients stop receiving its router advertisements. What is the cause?"
+    exhibit: |-
+      PS C:\> Get-VMNetworkAdapter -VMName ROUTER01 | Format-List DhcpGuard, RouterGuard, ClusterMonitored
+      DhcpGuard        : On
+      RouterGuard      : On
+      ClusterMonitored : True
+      PS C:\> Get-VMNetworkAdapterVlan -VMName ROUTER01
+      VMName   VMNetworkAdapterName Mode   VlanList
+      ------   -------------------- ----   --------
+      ROUTER01 Network Adapter      Access 40
+    choices:
+      - {id: A, text: "Router guard is On", explanation: "Correct. Router guard drops router advertisements and redirects from the VM."}
+      - {id: B, text: "DHCP guard is On", explanation: "Incorrect. DHCP guard affects DHCP offers only."}
+      - {id: C, text: "The adapter is in Access mode", explanation: "Incorrect. Access mode on VLAN 40 is fine."}
+      - {id: D, text: "Protected network is On", explanation: "Incorrect. Protected network concerns cluster failover."}
+    answer: [A]
+    explanation: "Turn Router guard off for legitimate routers; keep it on for other VMs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0019
+    difficulty: medium
+    type: multiple
+    question: "Which two settings can be configured on a VM network adapter only with PowerShell, not in Hyper-V Manager? (Choose two.)"
+    choices:
+      - {id: A, text: "VLAN trunk mode with an allowed VLAN list", explanation: "Correct. Hyper-V Manager only sets a single access VLAN."}
+      - {id: B, text: "DHCP guard", explanation: "Incorrect. Available in Advanced Features."}
+      - {id: C, text: "Port ACLs", explanation: "Correct. Add-VMNetworkAdapterAcl has no GUI equivalent in Hyper-V Manager."}
+      - {id: D, text: "MAC address spoofing", explanation: "Incorrect. Available in Advanced Features."}
+      - {id: E, text: "Maximum bandwidth", explanation: "Incorrect. Available in Bandwidth Management."}
+    answer: [A, C]
+    explanation: "PowerShell exposes more options than the GUI, including extended ACLs and VMQ/IOV weights."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0020
+    difficulty: medium
+    type: single
+    question: "How does a Generation 2 VM boot from the network with PXE?"
+    choices:
+      - {id: A, text: "It needs a legacy network adapter first in the boot order", explanation: "Incorrect. Generation 2 has no legacy adapter."}
+      - {id: B, text: "From a synthetic adapter listed in the firmware boot order", explanation: "Correct. Generation 2 UEFI supports PXE from synthetic adapters."}
+      - {id: C, text: "It requires an external DHCP relay on the virtual switch", explanation: "Incorrect. Relay is a network design matter, not a VM requirement."}
+      - {id: D, text: "It cannot PXE boot", explanation: "Incorrect. It can."}
+    answer: [B]
+    explanation: "Generation 1 requires the legacy adapter for PXE."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0021
+    difficulty: hard
+    type: config-task
+    question: "On HV01, add an adapter named 'Frontend' to running Generation 2 VM WEB01 on switch SET-EXT, put it in VLAN 10, enable DHCP guard and Router guard, cap it at 2 Gbps, make its name visible in the guest, and mirror its traffic to the existing adapter of analyzer VM MON01."
+    model_answer: |-
+      Add-VMNetworkAdapter -VMName WEB01 -SwitchName 'SET-EXT' -Name 'Frontend' -DeviceNaming On
+      Set-VMNetworkAdapterVlan -VMName WEB01 -VMNetworkAdapterName 'Frontend' -Access -VlanId 10
+      Set-VMNetworkAdapter -VMName WEB01 -Name 'Frontend' -DhcpGuard On -RouterGuard On `
+          -MaximumBandwidth 2000000000 -PortMirroring Source
+      Get-VMNetworkAdapter -VMName MON01 | Set-VMNetworkAdapter -PortMirroring Destination
+      Get-VMNetworkAdapter -VMName WEB01 -Name 'Frontend' | Format-List SwitchName, DhcpGuard, RouterGuard, PortMirroringMode
+    explanation: "All of these are per-adapter settings; mirroring needs Source and Destination on the same switch."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.k-q0022
+    difficulty: easy
+    type: single
+    question: "What is the effect of setting a VM network adapter to 'Not connected'?"
+    choices:
+      - {id: A, text: "The VM is shut down", explanation: "Incorrect. The VM keeps running."}
+      - {id: B, text: "The adapter is removed from the VM", explanation: "Incorrect. The adapter remains but has no switch."}
+      - {id: C, text: "The adapter stays in the VM without any switch connection", explanation: "Correct. The guest sees a disconnected cable."}
+      - {id: D, text: "The adapter falls back to the host's Default Switch with NAT", explanation: "Incorrect. There is no automatic fallback."}
+    answer: [C]
+    explanation: "Use Disconnect-VMNetworkAdapter or Connect-VMNetworkAdapter -SwitchName."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original

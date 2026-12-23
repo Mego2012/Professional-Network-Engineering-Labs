@@ -1,0 +1,320 @@
+certification: az-802
+topic: "3.2.b"
+questions:
+  - id: az-802-3.2.b-q0001
+    difficulty: easy
+    type: single
+    question: "What happens when the size of a running Azure VM is changed?"
+    choices:
+      - {id: A, text: "The VM restarts", explanation: "Correct. Microsoft documents resizing as a disruptive operation."}
+      - {id: B, text: "The new size applies with no interruption", explanation: "Incorrect. Resizing a running VM causes a restart."}
+      - {id: C, text: "The VM is redeployed to a new region", explanation: "Incorrect. Region does not change."}
+      - {id: D, text: "All data disks are detached", explanation: "Incorrect. Disks stay attached."}
+    answer: [A]
+    explanation: "Plan resizes in a maintenance window, especially for stateful workloads."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.b-q0002
+    difficulty: medium
+    type: single
+    question: "The size an administrator wants for VM APP01 is not in the list of available sizes. What should be done?"
+    choices:
+      - {id: A, text: "Delete the VM and recreate it from the OS disk", explanation: "Incorrect. Deallocation is the normal step first."}
+      - {id: B, text: "Deallocate the VM, then pick the size", explanation: "Correct. The size may not exist on the current hardware cluster."}
+      - {id: C, text: "Move the VM to a new resource group", explanation: "Incorrect. Resource groups do not affect hardware."}
+      - {id: D, text: "Raise the disk tier to Premium SSD", explanation: "Incorrect. Disk tier does not unlock sizes."}
+    answer: [B]
+    explanation: "When deallocated, the VM can be placed on hardware that supports the new size."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.b-q0003
+    difficulty: medium
+    type: single
+    question: "A VM in an availability set must move to a size that the current hardware cluster does not offer. What is required?"
+    choices:
+      - {id: A, text: "Deallocate only that VM", explanation: "Incorrect. For availability sets, all VMs in the set may need deallocation."}
+      - {id: B, text: "Move the VM out of the availability set while it keeps running", explanation: "Incorrect. Membership is set at creation."}
+      - {id: C, text: "Deallocate all VMs in the availability set, then resize", explanation: "Correct. The set must be placed on hardware that supports the new size."}
+      - {id: D, text: "Open a support ticket for a hardware migration", explanation: "Incorrect. Deallocation is the documented method."}
+    answer: [C]
+    explanation: "You may also need to resize other VMs in the set to sizes available on the new cluster."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.b-q0004
+    difficulty: easy
+    type: powershell
+    question: "Which PowerShell sequence resizes VM WEB01 to Standard_D4s_v5?"
+    choices:
+      - {id: A, text: "Set-AzVMSize -Name WEB01 -Size Standard_D4s_v5", explanation: "Incorrect. No such cmdlet."}
+      - {id: B, text: "Resize-AzVM -Name WEB01 -VmSize Standard_D4s_v5", explanation: "Incorrect. No such cmdlet."}
+      - {id: C, text: "Update-AzVM -Name WEB01 -Size Standard_D4s_v5", explanation: "Incorrect. Update-AzVM takes a VM object."}
+      - {id: D, text: "Set $vm.HardwareProfile.VmSize, then run Update-AzVM", explanation: "Correct. Change the size in the VM object and update it."}
+    answer: [D]
+    explanation: "Get the available sizes with Get-AzVMSize -ResourceGroupName rg-web -VMName WEB01."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.b-q0005
+    difficulty: easy
+    type: single
+    question: "Which Azure CLI command lists sizes an existing VM can be resized to without changing hardware cluster?"
+    choices:
+      - {id: A, text: "az vm list-vm-resize-options", explanation: "Correct. It lists sizes available for that VM."}
+      - {id: B, text: "az vm list-sizes --location westeurope", explanation: "Incorrect. This lists all sizes in the region."}
+      - {id: C, text: "az vm list-skus --resize", explanation: "Incorrect. No such option."}
+      - {id: D, text: "az vm size show", explanation: "Incorrect. No such command."}
+    answer: [A]
+    explanation: "Then run az vm resize --size <size> to apply the new size to the VM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.b-q0006
+    difficulty: medium
+    type: single
+    question: "Which Virtual Machine Scale Set orchestration mode does Microsoft recommend for new deployments?"
+    choices:
+      - {id: A, text: "Uniform", explanation: "Incorrect. Uniform is for large stateless identical instances."}
+      - {id: B, text: "Flexible", explanation: "Correct. Flexible is the recommended mode."}
+      - {id: C, text: "Classic", explanation: "Incorrect. Not a VMSS orchestration mode."}
+      - {id: D, text: "Availability set mode", explanation: "Incorrect. Not a VMSS mode."}
+    answer: [B]
+    explanation: "The orchestration mode is set at creation and cannot be changed later."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.b-q0007
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about Flexible orchestration are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Instances are standard Azure VMs managed with the normal VM APIs", explanation: "Correct. Flexible uses standard IaaS VM resources."}
+      - {id: B, text: "All instances must use exactly one identical VM size", explanation: "Incorrect. Flexible supports mixed VM types."}
+      - {id: C, text: "It can spread instances across availability zones and fault domains", explanation: "Correct. Flexible is optimized for high availability at scale."}
+      - {id: D, text: "The orchestration mode can be switched to Uniform later", explanation: "Incorrect. The mode cannot be changed."}
+      - {id: E, text: "It is limited to Linux VMs", explanation: "Incorrect. Windows is supported."}
+    answer: [A, C]
+    explanation: "Uniform uses the VMSS VM APIs for identical instances."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.b-q0008
+    difficulty: medium
+    type: single
+    question: "Which autoscale component prevents the scale set from adding instances again immediately after a scale-out?"
+    choices:
+      - {id: A, text: "Scale-in policy", explanation: "Incorrect. This selects which instances are removed."}
+      - {id: B, text: "Instance protection", explanation: "Incorrect. This protects specific instances."}
+      - {id: C, text: "Cool down period", explanation: "Correct. Autoscale waits this time before evaluating the rule again."}
+      - {id: D, text: "Default instance count", explanation: "Incorrect. This is used when metrics are unavailable."}
+    answer: [C]
+    explanation: "Typical rules: scale out when CPU > 70% for 10 minutes, cool down, then reevaluate."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-overview"]
+    source: original
+
+  - id: az-802-3.2.b-q0009
+    difficulty: medium
+    type: single
+    question: "When does autoscale use the 'default' instance count of a profile?"
+    choices:
+      - {id: A, text: "At every scale-in operation", explanation: "Incorrect. Scale-in uses the rules."}
+      - {id: B, text: "When instance protection is enabled", explanation: "Incorrect. Protection affects which instances are removed."}
+      - {id: C, text: "Only during weekend hours defined in the recurrence settings", explanation: "Incorrect. Schedules are separate profiles."}
+      - {id: D, text: "When metrics are not available to evaluate the rules", explanation: "Correct. Autoscale falls back to the default count."}
+    answer: [D]
+    explanation: "Profiles define minimum, maximum and default instance counts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-overview"]
+    source: original
+
+  - id: az-802-3.2.b-q0010
+    difficulty: hard
+    type: single
+    question: "Which scale-in policy removes the most recently created instances first (after balancing across zones)?"
+    choices:
+      - {id: A, text: "NewestVM", explanation: "Correct. NewestVM removes the newest instances first."}
+      - {id: B, text: "Default", explanation: "Incorrect. Default balances across zones and fault domains, then removes the highest instance ID."}
+      - {id: C, text: "OldestVM", explanation: "Incorrect. OldestVM removes the oldest instances."}
+      - {id: D, text: "LastInFirstOut", explanation: "Incorrect. Not a scale-in policy name."}
+    answer: [A]
+    explanation: "The three scale-in policies are Default, NewestVM and OldestVM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-scale-in-policy"]
+    source: original
+
+  - id: az-802-3.2.b-q0011
+    difficulty: hard
+    type: single
+    question: "An instance runs a long batch job and must be protected from autoscale scale-in and from scale set operations such as reimage. Which setting is used?"
+    choices:
+      - {id: A, text: "Protect from scale-in", explanation: "Incorrect. It blocks autoscale scale-in only, not scale set operations."}
+      - {id: B, text: "Protect from scale set actions", explanation: "Correct. It blocks both autoscale scale-in and scale set operations."}
+      - {id: C, text: "Scale-in policy OldestVM", explanation: "Incorrect. This chooses an order, not protection."}
+      - {id: D, text: "A delete lock on the resource group", explanation: "Incorrect. Locks block deletion by users, not autoscale behavior."}
+    answer: [B]
+    explanation: "User-initiated operations on the instance itself are not blocked by instance protection."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-instance-protection"]
+    source: original
+
+  - id: az-802-3.2.b-q0012
+    difficulty: medium
+    type: single
+    question: "A scale set cannot scale out beyond 40 vCPUs of the Dsv5 family even though the maximum instance count is higher. What is the most likely limit?"
+    choices:
+      - {id: A, text: "The autoscale cool down period", explanation: "Incorrect. Cool down delays, it does not cap."}
+      - {id: B, text: "The scale-in policy", explanation: "Incorrect. It affects removal only."}
+      - {id: C, text: "The regional vCPU quota for that VM family", explanation: "Correct. Quotas cap vCPUs per region and family."}
+      - {id: D, text: "The address space of the scale set's virtual network subnet", explanation: "Incorrect. Would show IP exhaustion, not a vCPU cap."}
+    answer: [C]
+    explanation: "Request a quota increase or use a different family; quota is separate from datacenter capacity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machines/capacity-reservation-overview"]
+    source: original
+
+  - id: az-802-3.2.b-q0013
+    difficulty: medium
+    type: single
+    question: "What does an on-demand capacity reservation provide?"
+    choices:
+      - {id: A, text: "An automatic increase of the subscription vCPU quota for the family", explanation: "Incorrect. Quota and capacity are separate checks."}
+      - {id: B, text: "A discount on all VM sizes", explanation: "Incorrect. That is a reserved instance or savings plan."}
+      - {id: C, text: "Automatic scale-out when CPU is high", explanation: "Incorrect. That is autoscale."}
+      - {id: D, text: "Guaranteed capacity for a VM size in a region or zone", explanation: "Correct. Capacity is reserved for your deployments."}
+    answer: [D]
+    explanation: "Reservation deployment fails if capacity or quota is not available at creation time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machines/capacity-reservation-overview"]
+    source: original
+
+  - id: az-802-3.2.b-q0014
+    difficulty: easy
+    type: single
+    question: "Which Azure service runs a group of load-balanced VMs that can grow or shrink automatically by demand or schedule?"
+    choices:
+      - {id: A, text: "Virtual Machine Scale Sets", explanation: "Correct. VMSS with autoscale adds and removes instances."}
+      - {id: B, text: "Availability sets", explanation: "Incorrect. They spread VMs across fault domains but do not scale."}
+      - {id: C, text: "Azure Batch pools only", explanation: "Incorrect. Batch is for job scheduling."}
+      - {id: D, text: "Proximity placement groups", explanation: "Incorrect. They reduce latency, not scale."}
+    answer: [A]
+    explanation: "Autoscale uses metric-based and scheduled rules within min and max counts."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-overview"]
+    source: original
+
+  - id: az-802-3.2.b-q0015
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. Why will the scale set never have fewer than three instances, even at night?"
+    exhibit: |-
+      Autoscale profile 'Default'
+        Instance limits : Minimum 3, Maximum 10, Default 5
+        Scale out       : Percentage CPU > 70 (avg 10 min) -> increase count by 2, cool down 10 min
+        Scale in        : Percentage CPU < 25 (avg 10 min) -> decrease count by 1, cool down 10 min
+    choices:
+      - {id: A, text: "The cool down is 10 minutes", explanation: "Incorrect. Cool down does not set a floor."}
+      - {id: B, text: "The profile minimum is 3", explanation: "Correct. Autoscale never goes below the minimum."}
+      - {id: C, text: "Scale-in is disabled by policy", explanation: "Incorrect. Scale-in can still occur down to the minimum."}
+      - {id: D, text: "The default count is 5", explanation: "Incorrect. The default applies only when metrics are missing."}
+    answer: [B]
+    explanation: "Add a scheduled night profile with a lower minimum if fewer instances are acceptable."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-overview"]
+    source: original
+
+  - id: az-802-3.2.b-q0016
+    difficulty: hard
+    type: single
+    question: "Which approach changes the size of all instances in a Uniform scale set with minimal disruption?"
+    choices:
+      - {id: A, text: "Resize each instance individually with Update-AzVM", explanation: "Incorrect. Uniform instances follow the scale set model."}
+      - {id: B, text: "Delete and recreate the scale set", explanation: "Incorrect. Unnecessarily disruptive."}
+      - {id: C, text: "Change the model SKU, then upgrade instances (rolling)", explanation: "Correct. Instances pick up the new model when upgraded."}
+      - {id: D, text: "Change the size in the autoscale profile", explanation: "Incorrect. Autoscale profiles do not hold the VM size."}
+    answer: [C]
+    explanation: "With a Manual upgrade policy, instances must be upgraded explicitly."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.b-q0017
+    difficulty: medium
+    type: single
+    question: "Which is a good reason to scale up (resize) rather than scale out?"
+    choices:
+      - {id: A, text: "The app is stateless and behind a load balancer", explanation: "Incorrect. That suits scale-out."}
+      - {id: B, text: "The workload must survive the loss of one VM", explanation: "Incorrect. That needs more instances."}
+      - {id: C, text: "Traffic varies greatly during the day", explanation: "Incorrect. Autoscale with scale-out suits this."}
+      - {id: D, text: "A single-instance application needs more memory", explanation: "Correct. A larger size gives one instance more resources."}
+    answer: [D]
+    explanation: "Scale out = more instances; scale up = bigger instance, with a restart."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.b-q0018
+    difficulty: easy
+    type: single
+    question: "Which Azure CLI command changes a VM's size?"
+    choices:
+      - {id: A, text: "az vm resize --size Standard_D4s_v5", explanation: "Correct. This resizes the VM."}
+      - {id: B, text: "az vm update --size Standard_D4s_v5", explanation: "Incorrect. The resize command is used."}
+      - {id: C, text: "az vm scale --size Standard_D4s_v5", explanation: "Incorrect. No such command."}
+      - {id: D, text: "az vmss scale --new-capacity 4", explanation: "Incorrect. This changes scale set instance count."}
+    answer: [A]
+    explanation: "Include --resource-group and --name; the VM restarts during the resize."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original
+
+  - id: az-802-3.2.b-q0019
+    difficulty: hard
+    type: multiple
+    question: "Which two settings are part of an autoscale metric rule? (Choose two.)"
+    choices:
+      - {id: A, text: "A metric with a time aggregation and threshold", explanation: "Correct. For example average CPU over 10 minutes above 70%."}
+      - {id: B, text: "The VM image version", explanation: "Incorrect. Image versions are in the scale set model."}
+      - {id: C, text: "An action such as increase count by a number or percentage", explanation: "Correct. The rule defines the change."}
+      - {id: D, text: "The availability zone list", explanation: "Incorrect. Zones are set on the scale set."}
+      - {id: E, text: "The OS disk caching", explanation: "Incorrect. Unrelated."}
+    answer: [A, C]
+    explanation: "Each rule also has a cool down; rules live inside profiles with instance limits."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-overview"]
+    source: original
+
+  - id: az-802-3.2.b-q0020
+    difficulty: medium
+    type: single
+    question: "Which tool shows why a VM resize to a size failed with an allocation error, and what is the usual fix?"
+    choices:
+      - {id: A, text: "Azure Advisor; buy reserved instances", explanation: "Incorrect. Reservations do not fix allocation."}
+      - {id: B, text: "Activity log; deallocate, retry or pick another size/zone", explanation: "Correct. Allocation failures mean capacity is not available."}
+      - {id: C, text: "Network Watcher; open port 3389", explanation: "Incorrect. Network is unrelated."}
+      - {id: D, text: "Azure Policy; remove all policies", explanation: "Incorrect. Policies could block sizes but allocation errors are capacity."}
+    answer: [B]
+    explanation: "Capacity reservations can guarantee capacity for critical sizes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machines/capacity-reservation-overview"]
+    source: original
+
+  - id: az-802-3.2.b-q0021
+    difficulty: hard
+    type: config-task
+    question: "Create autoscale for an existing VMSS vmss-web in rg-web (westeurope): minimum 2, maximum 10, default 2; add 2 instances when average CPU exceeds 70% for 10 minutes and remove 1 when it is below 25% for 10 minutes, each with a 5-minute cool down. Use Azure CLI."
+    model_answer: |-
+      az monitor autoscale create --resource-group rg-web --resource vmss-web \
+        --resource-type Microsoft.Compute/virtualMachineScaleSets --name as-web \
+        --min-count 2 --max-count 10 --count 2
+      az monitor autoscale rule create --resource-group rg-web --autoscale-name as-web \
+        --condition "Percentage CPU > 70 avg 10m" --scale out 2 --cooldown 5
+      az monitor autoscale rule create --resource-group rg-web --autoscale-name as-web \
+        --condition "Percentage CPU < 25 avg 10m" --scale in 1 --cooldown 5
+      az monitor autoscale show --resource-group rg-web --name as-web
+    explanation: "Create the autoscale setting with instance limits, then add scale-out and scale-in rules."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-overview"]
+    source: original
+
+  - id: az-802-3.2.b-q0022
+    difficulty: easy
+    type: single
+    question: "Which orchestration mode best fits thousands of identical stateless instances managed through the scale set VM APIs?"
+    choices:
+      - {id: A, text: "Flexible with mixed sizes", explanation: "Incorrect. Flexible is the general recommendation, but this describes Uniform."}
+      - {id: B, text: "Availability set", explanation: "Incorrect. Not an orchestration mode."}
+      - {id: C, text: "Uniform", explanation: "Correct. Uniform suits large numbers of identical instances."}
+      - {id: D, text: "Spot priority mix", explanation: "Incorrect. A pricing option, not a mode."}
+    answer: [C]
+    explanation: "New deployments should prefer Flexible unless Uniform-specific features are needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/resize-vm", "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-orchestration-modes"]
+    source: original

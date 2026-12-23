@@ -1,0 +1,320 @@
+certification: az-802
+topic: "3.2.d"
+questions:
+  - id: az-802-3.2.d-q0001
+    difficulty: easy
+    type: single
+    question: "Which Microsoft Defender for Cloud plan includes just-in-time (JIT) VM access?"
+    choices:
+      - {id: A, text: "Defender for Servers Plan 2", explanation: "Correct. JIT is a Defender for Servers Plan 2 feature."}
+      - {id: B, text: "The free foundational CSPM tier", explanation: "Incorrect. JIT is not part of the free tier."}
+      - {id: C, text: "Defender for Servers Plan 1", explanation: "Incorrect. Plan 1 does not include JIT."}
+      - {id: D, text: "Defender for Storage", explanation: "Incorrect. This plan protects storage accounts."}
+    answer: [A]
+    explanation: "JIT closes management ports and opens them only on approved requests."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access"]
+    source: original
+
+  - id: az-802-3.2.d-q0002
+    difficulty: easy
+    type: multiple
+    question: "Which two ports does Defender for Cloud recommend protecting with JIT by default for a Windows VM? (Choose two.)"
+    choices:
+      - {id: A, text: "3389", explanation: "Correct. RDP is recommended."}
+      - {id: B, text: "443", explanation: "Incorrect. HTTPS is not a management port in the default list."}
+      - {id: C, text: "5985", explanation: "Correct. WinRM over HTTP is recommended."}
+      - {id: D, text: "445", explanation: "Incorrect. SMB is not in the default list."}
+      - {id: E, text: "53", explanation: "Incorrect. DNS is not in the default list."}
+    answer: [A, C]
+    explanation: "The recommended list is 22, 3389, 5985 and 5986."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access"]
+    source: original
+
+  - id: az-802-3.2.d-q0003
+    difficulty: medium
+    type: single
+    question: "How does JIT enforce access on an Azure VM?"
+    choices:
+      - {id: A, text: "By installing an agent that blocks ports in Windows Firewall", explanation: "Incorrect. JIT uses Azure network controls."}
+      - {id: B, text: "Through NSG or Azure Firewall deny and allow rules", explanation: "Correct. JIT edits these rules for the selected ports."}
+      - {id: C, text: "By removing the VM's public IP until access is requested", explanation: "Incorrect. JIT does not remove IPs."}
+      - {id: D, text: "By enabling Azure Bastion automatically", explanation: "Incorrect. Bastion is a separate service."}
+    answer: [B]
+    explanation: "On an approved request, JIT adds an allow rule for the requester's source IP and the requested time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access"]
+    source: original
+
+  - id: az-802-3.2.d-q0004
+    difficulty: medium
+    type: single
+    question: "What is the default maximum request time for a JIT port when using the quick enable on a VM?"
+    choices:
+      - {id: A, text: "30 minutes", explanation: "Incorrect. The default is longer."}
+      - {id: B, text: "1 hour", explanation: "Incorrect. The default is longer."}
+      - {id: C, text: "3 hours", explanation: "Correct. The default maximum allowed access is 3 hours."}
+      - {id: D, text: "24 hours", explanation: "Incorrect. The default is shorter."}
+    answer: [C]
+    explanation: "Administrators can change the maximum per port in the JIT configuration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access"]
+    source: original
+
+  - id: az-802-3.2.d-q0005
+    difficulty: hard
+    type: single
+    question: "JIT is enabled for port 3389 on VM APP01, but RDP still works from any IP without a request. What is the most likely cause?"
+    choices:
+      - {id: A, text: "JIT needs 24 hours to take effect", explanation: "Incorrect. JIT rules are applied immediately."}
+      - {id: B, text: "The VM uses Windows Server 2025", explanation: "Incorrect. The OS is not the cause."}
+      - {id: C, text: "JIT only protects Linux VMs", explanation: "Incorrect. Windows VMs are supported."}
+      - {id: D, text: "An older NSG allow rule for 3389 takes priority", explanation: "Correct. Existing rules take priority over the new deny rules."}
+    answer: [D]
+    explanation: "Review existing NSG rules on both the subnet and NIC when enabling JIT."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access", "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"]
+    source: original
+
+  - id: az-802-3.2.d-q0006
+    difficulty: easy
+    type: single
+    question: "What is the name and minimum size of the subnet required by Azure Bastion (Basic SKU or higher)?"
+    choices:
+      - {id: A, text: "AzureBastionSubnet, /26", explanation: "Correct. This exact name with /26 or larger is required."}
+      - {id: B, text: "BastionSubnet, /29", explanation: "Incorrect. The name and size are wrong."}
+      - {id: C, text: "GatewaySubnet, /27", explanation: "Incorrect. GatewaySubnet is for VPN/ExpressRoute gateways."}
+      - {id: D, text: "AzureFirewallSubnet, /26", explanation: "Incorrect. This subnet is for Azure Firewall."}
+    answer: [A]
+    explanation: "The Developer offering does not need a dedicated subnet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0007
+    difficulty: easy
+    type: single
+    question: "How does a user's browser connect to Azure Bastion when using the Azure portal?"
+    choices:
+      - {id: A, text: "RDP on TCP 3389 from the internet to the VM", explanation: "Incorrect. Bastion removes the need to expose 3389."}
+      - {id: B, text: "HTTPS (TLS) on port 443 to Bastion", explanation: "Correct. Bastion then connects to the VM's private IP over RDP or SSH."}
+      - {id: C, text: "SSH on TCP 22 to the Bastion host", explanation: "Incorrect. The portal connection uses HTTPS."}
+      - {id: D, text: "IPsec site-to-site VPN", explanation: "Incorrect. No VPN is needed."}
+    answer: [B]
+    explanation: "Target VMs do not need public IP addresses."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0008
+    difficulty: medium
+    type: single
+    question: "Which Bastion SKU is the minimum that supports connecting with the native Windows RDP client (mstsc) from a workstation?"
+    choices:
+      - {id: A, text: "Developer", explanation: "Incorrect. Developer has the fewest features."}
+      - {id: B, text: "Basic", explanation: "Incorrect. Basic supports portal-based connections only."}
+      - {id: C, text: "Standard", explanation: "Correct. Standard adds native client support."}
+      - {id: D, text: "Premium only", explanation: "Incorrect. Premium includes it, but Standard is the minimum."}
+    answer: [C]
+    explanation: "Standard also adds IP-based connection, host scaling, shareable links and custom ports."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0009
+    difficulty: medium
+    type: single
+    question: "A compliance team needs recordings of RDP sessions made through Azure Bastion. Which SKU is required?"
+    choices:
+      - {id: A, text: "Basic", explanation: "Incorrect. Session recording needs Premium."}
+      - {id: B, text: "Standard", explanation: "Incorrect. Session recording needs Premium."}
+      - {id: C, text: "Developer", explanation: "Incorrect. Developer has no recording."}
+      - {id: D, text: "Premium", explanation: "Correct. Session recording requires the Premium SKU."}
+    answer: [D]
+    explanation: "Recordings are stored in a storage account blob container; native client sessions are not recorded."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0010
+    difficulty: medium
+    type: single
+    question: "Which feature lets users without Azure portal access connect to a specific VM through Bastion using a URL?"
+    choices:
+      - {id: A, text: "Shareable link (Standard SKU or higher)", explanation: "Correct. The link opens a web page that prompts for VM credentials."}
+      - {id: B, text: "A JIT access request approved in Defender for Cloud", explanation: "Incorrect. JIT opens NSG ports."}
+      - {id: C, text: "Azure AD application proxy", explanation: "Incorrect. This publishes web apps."}
+      - {id: D, text: "Private-only Bastion deployment", explanation: "Incorrect. This removes public access to Bastion."}
+    answer: [A]
+    explanation: "Users still authenticate to the VM with username/password or key."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0011
+    difficulty: hard
+    type: single
+    question: "Bastion is deployed in hub VNet vnet-hub. VMs are in spoke VNet vnet-spoke1, peered with the hub. Can Bastion reach them?"
+    choices:
+      - {id: A, text: "No, Bastion only serves its own VNet", explanation: "Incorrect. Bastion can serve peered VNets."}
+      - {id: B, text: "Yes, Bastion can connect to VMs in peered virtual networks", explanation: "Correct. Deploy once and serve peered networks."}
+      - {id: C, text: "Only if each spoke has its own AzureBastionSubnet", explanation: "Incorrect. One Bastion can serve peered spokes."}
+      - {id: D, text: "Only with the Premium SKU and a private-only deployment", explanation: "Incorrect. Peering support is available from Basic."}
+    answer: [B]
+    explanation: "The Developer offering does not support peered networks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0012
+    difficulty: medium
+    type: single
+    question: "What public IP address requirement applies to a regular (not private-only) Azure Bastion deployment?"
+    choices:
+      - {id: A, text: "A Basic SKU public IP with dynamic allocation", explanation: "Incorrect. Basic public IPs are not supported."}
+      - {id: B, text: "No public IP at all", explanation: "Incorrect. Only private-only deployments and Developer skip it."}
+      - {id: C, text: "A Standard SKU static public IP", explanation: "Correct. Bastion requires a Standard static public IP."}
+      - {id: D, text: "A public IP on every target VM", explanation: "Incorrect. Target VMs need no public IP."}
+    answer: [C]
+    explanation: "Private-only Bastion (Premium) does not use a public IP."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about JIT and Bastion together are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "Bastion lets VMs avoid public IPs for RDP/SSH", explanation: "Correct. Connections go to private IPs."}
+      - {id: B, text: "JIT requires Bastion to be deployed", explanation: "Incorrect. JIT works with NSG/Azure Firewall independently."}
+      - {id: C, text: "JIT limits who can open management ports, from where and for how long", explanation: "Correct. Requests are time-bound and source-restricted."}
+      - {id: D, text: "Bastion requires port 3389 open from the internet", explanation: "Incorrect. Bastion avoids exposing 3389."}
+      - {id: E, text: "JIT works only for VMs behind Bastion", explanation: "Incorrect. JIT protects public endpoints too."}
+    answer: [A, C]
+    explanation: "Many designs use Bastion for interactive access and keep no management ports public at all."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0014
+    difficulty: hard
+    type: single
+    question: "Which permission does a user need to request JIT access to a VM (without being a full contributor)?"
+    choices:
+      - {id: A, text: "Microsoft.Compute/virtualMachines/start/action", explanation: "Incorrect. This starts VMs."}
+      - {id: B, text: "Microsoft.Network/networkSecurityGroups/delete", explanation: "Incorrect. This deletes NSGs."}
+      - {id: C, text: "Microsoft.Storage/storageAccounts/listKeys/action", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "Microsoft.Security/locations/jitNetworkAccessPolicies/initiate/action", explanation: "Correct. This action initiates a JIT request."}
+    answer: [D]
+    explanation: "Create a custom role with the JIT initiate action and read permissions for least privilege."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access"]
+    source: original
+
+  - id: az-802-3.2.d-q0015
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. Bastion deployment fails. What is the cause?"
+    exhibit: |-
+      PS C:\> (Get-AzVirtualNetwork -ResourceGroupName rg-hub -Name vnet-hub).Subnets | Select-Object Name, AddressPrefix
+
+      Name               AddressPrefix
+      ----               -------------
+      AzureBastionSubnet {10.10.0.0/27}
+      snet-mgmt          {10.10.1.0/24}
+    choices:
+      - {id: A, text: "The subnet is smaller than /26", explanation: "Correct. A /27 is too small for Bastion deployed today."}
+      - {id: B, text: "The subnet name is wrong", explanation: "Incorrect. AzureBastionSubnet is correct."}
+      - {id: C, text: "The VNet must be 10.0.0.0/8", explanation: "Incorrect. Address space size is not required."}
+      - {id: D, text: "The subnet needs a NAT gateway", explanation: "Incorrect. No NAT gateway is required."}
+    answer: [A]
+    explanation: "Since November 2021, AzureBastionSubnet must be /26 or larger."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0016
+    difficulty: easy
+    type: single
+    question: "What is the main benefit of Azure Bastion for Windows Server VMs?"
+    choices:
+      - {id: A, text: "It patches the guest operating systems automatically", explanation: "Incorrect. That is Update Manager."}
+      - {id: B, text: "Secure RDP/SSH without exposing VMs on public IPs", explanation: "Correct. Access goes through Bastion over TLS."}
+      - {id: C, text: "It backs up VMs", explanation: "Incorrect. That is Azure Backup."}
+      - {id: D, text: "It encrypts disks", explanation: "Incorrect. That is disk encryption."}
+    answer: [B]
+    explanation: "It also reduces the attack surface because 3389/22 need not be open to the internet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0017
+    difficulty: hard
+    type: single
+    question: "Which Bastion feature lets administrators connect to an on-premises server reachable over VPN/ExpressRoute by its private IP?"
+    choices:
+      - {id: A, text: "Shareable link", explanation: "Incorrect. Shareable links target Azure VMs."}
+      - {id: B, text: "Session recording", explanation: "Incorrect. Recording is auditing."}
+      - {id: C, text: "IP-based connection", explanation: "Correct. Connect to a private IP address reachable from the Bastion VNet."}
+      - {id: D, text: "Host scaling", explanation: "Incorrect. Scaling adds instances."}
+    answer: [C]
+    explanation: "IP-based connection supports on-premises targets over hybrid connectivity."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0018
+    difficulty: medium
+    type: single
+    question: "How many instances (scale units) does a Basic SKU Bastion host have?"
+    choices:
+      - {id: A, text: "1", explanation: "Incorrect. Basic deploys more than one."}
+      - {id: B, text: "4", explanation: "Incorrect. Only Standard or higher allows choosing the count."}
+      - {id: C, text: "50", explanation: "Incorrect. 50 is near the host scaling maximum for higher SKUs."}
+      - {id: D, text: "2", explanation: "Correct. Basic creates two instances."}
+    answer: [D]
+    explanation: "Standard and Premium support host scaling to more instances for more concurrent sessions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0019
+    difficulty: medium
+    type: single
+    question: "After approving a JIT request from source 203.0.113.25 for 2 hours on port 3389, what does JIT do?"
+    choices:
+      - {id: A, text: "Adds a temporary allow rule for that source IP", explanation: "Correct. The rule expires after the requested time."}
+      - {id: B, text: "Opens 3389 to any source for 2 hours", explanation: "Incorrect. Access is limited to the requested source IP when configured."}
+      - {id: C, text: "Deletes the NSG and recreates it after 2 hours", explanation: "Incorrect. JIT edits rules only."}
+      - {id: D, text: "Creates a VPN for the user", explanation: "Incorrect. No VPN is created."}
+    answer: [A]
+    explanation: "Requests can be made from Defender for Cloud, the VM page or the API."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access"]
+    source: original
+
+  - id: az-802-3.2.d-q0020
+    difficulty: hard
+    type: config-task
+    question: "Deploy Azure Bastion (Standard SKU, 2 instances) named bas-hub into existing VNet vnet-hub in rg-hub (westeurope). The subnet AzureBastionSubnet 10.10.0.0/26 already exists. Use Azure CLI."
+    model_answer: |-
+      az network public-ip create --resource-group rg-hub --name pip-bas-hub \
+        --sku Standard --allocation-method Static --location westeurope
+      az network bastion create --resource-group rg-hub --name bas-hub \
+        --vnet-name vnet-hub --public-ip-address pip-bas-hub --location westeurope \
+        --sku Standard --scale-units 2 --enable-tunneling true
+      az network bastion show --resource-group rg-hub --name bas-hub --output table
+    explanation: "Bastion needs a Standard static public IP and the AzureBastionSubnet; Standard enables native client and scaling."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original
+
+  - id: az-802-3.2.d-q0021
+    difficulty: easy
+    type: single
+    question: "Which access does JIT deny by default once enabled for a port?"
+    choices:
+      - {id: A, text: "Outbound traffic from the VM on that port", explanation: "Incorrect. JIT controls inbound."}
+      - {id: B, text: "Inbound traffic to the selected management ports", explanation: "Correct. JIT ensures deny rules exist for those ports."}
+      - {id: C, text: "All traffic to the VM", explanation: "Incorrect. Only the configured ports."}
+      - {id: D, text: "Traffic from Azure Bastion hosts in the same virtual network", explanation: "Incorrect. Bastion uses the VNet path."}
+    answer: [B]
+    explanation: "Access is opened only for approved requests."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/just-in-time-access-overview", "https://learn.microsoft.com/en-us/azure/defender-for-cloud/enable-just-in-time-access"]
+    source: original
+
+  - id: az-802-3.2.d-q0022
+    difficulty: medium
+    type: single
+    question: "Which Bastion feature requires the Premium SKU and removes all inbound access from the internet to the Bastion host?"
+    choices:
+      - {id: A, text: "Host scaling", explanation: "Incorrect. Available from Standard."}
+      - {id: B, text: "Native client support", explanation: "Incorrect. Available from Standard."}
+      - {id: C, text: "Private-only deployment", explanation: "Correct. Premium allows private-only Bastion without a public IP."}
+      - {id: D, text: "Custom ports for RDP and SSH connections", explanation: "Incorrect. Available from Standard."}
+    answer: [C]
+    explanation: "Users then reach Bastion over private connectivity such as ExpressRoute."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview", "https://learn.microsoft.com/en-us/azure/bastion/configuration-settings"]
+    source: original

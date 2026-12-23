@@ -1,0 +1,333 @@
+certification: az-802
+topic: "3.1.j"
+questions:
+  - id: az-802-3.1.j-q0001
+    difficulty: easy
+    type: single
+    question: "What is the maximum size of a VHDX virtual hard disk?"
+    choices:
+      - {id: A, text: "64 TB", explanation: "Correct. VHDX supports up to 64 TB."}
+      - {id: B, text: "2,040 GB", explanation: "Incorrect. This is the VHD limit."}
+      - {id: C, text: "16 TB", explanation: "Incorrect. 16 TB is a common file system size, not the VHDX limit."}
+      - {id: D, text: "256 TB", explanation: "Incorrect. 256 is the number of SCSI disks per VM."}
+    answer: [A]
+    explanation: "VHDX also adds protection against corruption on power failure and 4 KB logical sector support."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0002
+    difficulty: easy
+    type: single
+    question: "Which disk type is best for deploying many VMs from one sysprepped golden image while saving space?"
+    choices:
+      - {id: A, text: "Fixed size disks copied for each VM", explanation: "Incorrect. Copying fixed disks uses full space per VM."}
+      - {id: B, text: "Differencing disks pointing to a read-only parent", explanation: "Correct. Each child stores only its own changes."}
+      - {id: C, text: "Pass-through physical disks", explanation: "Incorrect. Pass-through disks are physical LUNs."}
+      - {id: D, text: "Dynamically expanding disks converted from the image", explanation: "Incorrect. Each still holds a full copy of the image data."}
+    answer: [B]
+    explanation: "Never modify the parent; changing it breaks all children."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0003
+    difficulty: easy
+    type: single
+    question: "What does New-VHD create if neither -Fixed nor -Differencing is specified?"
+    choices:
+      - {id: A, text: "A fixed size disk with all space allocated", explanation: "Incorrect. -Fixed must be specified for this."}
+      - {id: B, text: "A differencing disk of the default parent", explanation: "Incorrect. -ParentPath and -Differencing are needed."}
+      - {id: C, text: "A dynamically expanding disk", explanation: "Correct. Dynamic is the default for New-VHD."}
+      - {id: D, text: "A VHD Set for guest clusters", explanation: "Incorrect. The .vhds extension creates a VHD Set."}
+    answer: [C]
+    explanation: "Example: New-VHD -Path D:\\VMs\\data.vhdx -SizeBytes 100GB -Dynamic."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0004
+    difficulty: medium
+    type: single
+    question: "A running Generation 2 VM's OS disk (VHDX) must grow from 80 GB to 120 GB without downtime. What is required?"
+    choices:
+      - {id: A, text: "Convert the disk to VHD first", explanation: "Incorrect. VHD does not support online resize."}
+      - {id: B, text: "Move the disk to an IDE controller", explanation: "Incorrect. Generation 2 VMs have no IDE, and online resize needs SCSI."}
+      - {id: C, text: "Shut down the VM; online resize is not possible", explanation: "Incorrect. Online resize is supported for VHDX on SCSI."}
+      - {id: D, text: "Run Resize-VHD online (SCSI), then extend the guest partition", explanation: "Correct. Online expansion works for VHDX on a SCSI controller."}
+    answer: [D]
+    explanation: "After Resize-VHD -SizeBytes 120GB, extend the volume inside the guest with Resize-Partition or Disk Management."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0005
+    difficulty: medium
+    type: single
+    question: "Which statement about shrinking virtual disks is correct?"
+    choices:
+      - {id: A, text: "Only VHDX can be shrunk, and only by unallocated space at the end", explanation: "Correct. First shrink the partition in the guest, then the VHDX."}
+      - {id: B, text: "Both VHD and VHDX can be shrunk while running", explanation: "Incorrect. Only VHDX supports shrinking."}
+      - {id: C, text: "Shrinking requires converting the disk to fixed size first, then back to dynamic", explanation: "Incorrect. No conversion is needed."}
+      - {id: D, text: "Shrinking is done with Optimize-VHD -Mode Full", explanation: "Incorrect. Optimize-VHD compacts the file; it does not reduce the virtual size."}
+    answer: [A]
+    explanation: "Use Resize-VHD -ToMinimumSize or a specific -SizeBytes after shrinking the guest partition."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0006
+    difficulty: medium
+    type: powershell
+    question: "Which command creates a differencing disk WEB05.vhdx based on the parent Gold-2025.vhdx?"
+    choices:
+      - {id: A, text: "Copy-Item D:\\Gold\\Gold-2025.vhdx D:\\VMs\\WEB05.vhdx", explanation: "Incorrect. A copy is a full independent disk."}
+      - {id: B, text: "New-VHD -Path D:\\VMs\\WEB05.vhdx -ParentPath D:\\Gold\\Gold-2025.vhdx -Differencing", explanation: "Correct. This creates a child disk linked to the parent."}
+      - {id: C, text: "Convert-VHD -Path D:\\Gold\\Gold-2025.vhdx -DestinationPath D:\\VMs\\WEB05.vhdx -VHDType Differencing", explanation: "Incorrect. Convert-VHD changes format/type but does not create a child of the source."}
+      - {id: D, text: "New-VHD -Path D:\\VMs\\WEB05.vhdx -SourceDisk D:\\Gold\\Gold-2025.vhdx", explanation: "Incorrect. -SourceDisk takes a physical disk number."}
+    answer: [B]
+    explanation: "Make the parent read-only to protect it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0007
+    difficulty: medium
+    type: single
+    question: "A parent VHDX was moved to another folder and now the differencing child does not open. Which command fixes the chain?"
+    choices:
+      - {id: A, text: "Merge-VHD -Path child.avhdx -DestinationPath parent.vhdx", explanation: "Incorrect. Merging needs a valid chain first."}
+      - {id: B, text: "Repair-VHD -Path child.vhdx", explanation: "Incorrect. No such cmdlet exists."}
+      - {id: C, text: "Set-VHD -Path child.vhdx -ParentPath <new parent path>", explanation: "Correct. This reconnects the child to the parent."}
+      - {id: D, text: "Optimize-VHD -Path child.vhdx -Mode Full", explanation: "Incorrect. Compacting does not fix the parent link."}
+    answer: [C]
+    explanation: "Hyper-V Manager's Edit Disk > Reconnect performs the same fix."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0008
+    difficulty: medium
+    type: single
+    question: "Which operation reclaims unused space inside a dynamically expanding VHDX file?"
+    choices:
+      - {id: A, text: "Resize-VHD -ToMinimumSize", explanation: "Incorrect. This reduces the virtual size, not the file's unused blocks."}
+      - {id: B, text: "Convert-VHD -VHDType Fixed", explanation: "Incorrect. Fixed disks allocate all space."}
+      - {id: C, text: "Mount-VHD -ReadOnly", explanation: "Incorrect. Mounting read-only is a step for compaction but does not compact."}
+      - {id: D, text: "Optimize-VHD (Compact)", explanation: "Correct. Compact shrinks the file by removing unused blocks."}
+    answer: [D]
+    explanation: "Optimize-VHD needs the disk detached or mounted read-only."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0009
+    difficulty: easy
+    type: single
+    question: "Which virtual disk format is used for shared disks in guest clusters and supports online resize and Hyper-V Replica?"
+    choices:
+      - {id: A, text: "VHD Set (.vhds)", explanation: "Correct. VHD Sets are the shared disk format for guest clusters since Windows Server 2016."}
+      - {id: B, text: "VHD", explanation: "Incorrect. VHD cannot be shared this way."}
+      - {id: C, text: "Fixed VHDX with persistent reservations disabled", explanation: "Incorrect. Shared VHDX predates VHD Set and has limitations."}
+      - {id: D, text: "Pass-through disks", explanation: "Incorrect. Pass-through disks are physical LUNs."}
+    answer: [A]
+    explanation: "Use Convert-VHD to change an old shared VHDX into a VHD Set."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0010
+    difficulty: medium
+    type: single
+    question: "How many virtual hard disks can a Generation 2 VM use on SCSI controllers?"
+    choices:
+      - {id: A, text: "4", explanation: "Incorrect. 4 is the number of SCSI controllers (or IDE devices in Generation 1)."}
+      - {id: B, text: "256", explanation: "Correct. 4 controllers x 64 disks = 256."}
+      - {id: C, text: "64", explanation: "Incorrect. 64 is per controller."}
+      - {id: D, text: "128", explanation: "Incorrect. This is half the limit."}
+    answer: [B]
+    explanation: "Generation 1 VMs also have 2 IDE controllers with 2 devices each, required for the boot disk."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0011
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. Why does the conversion fail?"
+    exhibit: |-
+      PS C:\> Convert-VHD -Path D:\VMs\LEGACY01.vhd -DestinationPath D:\VMs\LEGACY01.vhdx -VHDType Fixed
+      Convert-VHD : The process cannot access the file because it is being used by another process.
+      PS C:\> Get-VM LEGACY01 | Select-Object Name, State
+      Name     State
+      ----     -----
+      LEGACY01 Running
+    choices:
+      - {id: A, text: "VHD cannot be converted to VHDX", explanation: "Incorrect. VHD-to-VHDX conversion is supported."}
+      - {id: B, text: "The destination must be on the same volume", explanation: "Incorrect. A different volume is allowed."}
+      - {id: C, text: "The disk is attached to a running VM", explanation: "Correct. Convert-VHD needs the source disk offline."}
+      - {id: D, text: "Dynamic disks cannot be converted to fixed", explanation: "Incorrect. Type conversion is supported."}
+    answer: [C]
+    explanation: "Stop the VM (or detach the disk), convert, then attach the new VHDX and delete the old VHD after testing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0012
+    difficulty: hard
+    type: single
+    question: "A Generation 1 VM's boot disk is on IDE 0:0. An administrator wants to expand it while the VM runs. What is the result?"
+    choices:
+      - {id: A, text: "It works because the disk is VHDX", explanation: "Incorrect. Online resize also requires a SCSI attachment."}
+      - {id: B, text: "It works after enabling Dynamic Memory", explanation: "Incorrect. Memory settings are unrelated."}
+      - {id: C, text: "It works if the guest runs Windows Server 2016 or later with integration services", explanation: "Incorrect. The guest OS is not the constraint."}
+      - {id: D, text: "It fails; online resize requires the disk on a SCSI controller", explanation: "Correct. IDE-attached disks must be resized offline."}
+    answer: [D]
+    explanation: "Generation 1 must boot from IDE, so its OS disk is resized with the VM off."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two advantages does VHDX have over VHD? (Choose two.)"
+    choices:
+      - {id: A, text: "Up to 64 TB capacity", explanation: "Correct. VHD is limited to 2,040 GB."}
+      - {id: B, text: "Compatibility with Windows Server 2008 hosts", explanation: "Incorrect. VHD has broader old-host compatibility."}
+      - {id: C, text: "Resilience to corruption during power failures through its log", explanation: "Correct. VHDX logs metadata updates."}
+      - {id: D, text: "Smaller file size for fixed disks", explanation: "Incorrect. Fixed disks allocate full space in both formats."}
+      - {id: E, text: "Support for IDE boot in Generation 2", explanation: "Incorrect. Generation 2 has no IDE."}
+    answer: [A, C]
+    explanation: "VHDX also supports 4 KB logical sectors and larger block sizes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0014
+    difficulty: hard
+    type: single
+    question: "Merge-VHD -Path D:\\VMs\\WEB05.vhdx -DestinationPath D:\\Gold\\Gold-2025.vhdx is run while ten other VMs use Gold-2025.vhdx as their parent. What happens to those VMs?"
+    choices:
+      - {id: A, text: "Their differencing disks become invalid because the parent changed", explanation: "Correct. Modifying a shared parent breaks all other children."}
+      - {id: B, text: "Nothing; merging is isolated to WEB05", explanation: "Incorrect. The parent is modified."}
+      - {id: C, text: "They automatically re-parent to WEB05.vhdx and keep running", explanation: "Incorrect. No automatic re-parenting occurs."}
+      - {id: D, text: "They are paused until the merge completes", explanation: "Incorrect. Hyper-V does not coordinate other VMs."}
+    answer: [A]
+    explanation: "Never merge into or edit a shared golden parent; merge into a new copy instead."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0015
+    difficulty: easy
+    type: single
+    question: "Which cmdlet adds a new data disk to a running VM on its SCSI controller?"
+    choices:
+      - {id: A, text: "New-VHD -VMName APP01", explanation: "Incorrect. New-VHD creates a file but does not attach it."}
+      - {id: B, text: "Add-VMHardDiskDrive -VMName APP01 -ControllerType SCSI -Path <vhdx>", explanation: "Correct. SCSI disks can be hot-added."}
+      - {id: C, text: "Mount-VHD -Path <vhdx> followed by Set-VM -Name APP01 -Disk", explanation: "Incorrect. Mount-VHD mounts a disk on the host."}
+      - {id: D, text: "Set-VMHardDiskDrive -VMName APP01 -Add", explanation: "Incorrect. No -Add parameter exists."}
+    answer: [B]
+    explanation: "Create the disk with New-VHD, then attach it; initialize and format it inside the guest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0016
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. What does it indicate about the disk?"
+    exhibit: |-
+      PS C:\> Get-VHD -Path D:\VMs\FS01-data.vhdx | Format-List VhdFormat, VhdType, Size, FileSize, ParentPath, LogicalSectorSize
+
+      VhdFormat         : VHDX
+      VhdType           : Dynamic
+      Size              : 107374182400
+      FileSize          : 12884901888
+      ParentPath        :
+      LogicalSectorSize : 4096
+    choices:
+      - {id: A, text: "It is a fixed disk that uses all 100 GB", explanation: "Incorrect. FileSize is much smaller than Size."}
+      - {id: B, text: "It is a differencing disk whose parent is missing or was moved", explanation: "Incorrect. ParentPath is empty and the type is Dynamic."}
+      - {id: C, text: "It is a dynamic VHDX using about 12 GB of a 100 GB virtual size", explanation: "Correct. FileSize shows the current allocation."}
+      - {id: D, text: "It is a VHD and cannot exceed 2,040 GB", explanation: "Incorrect. The format is VHDX."}
+    answer: [C]
+    explanation: "Monitor dynamic disks so the host volume does not run out of space as they grow."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0017
+    difficulty: hard
+    type: single
+    question: "Why can a dynamically expanding disk be risky on an overcommitted host volume?"
+    choices:
+      - {id: A, text: "Dynamic disks cannot be backed up", explanation: "Incorrect. They can be backed up."}
+      - {id: B, text: "Dynamic disks are not supported in production", explanation: "Incorrect. They are supported for most workloads."}
+      - {id: C, text: "Dynamic disks need IDE controllers", explanation: "Incorrect. They work on SCSI."}
+      - {id: D, text: "If the host volume fills, affected VMs are paused", explanation: "Correct. Hyper-V pauses VMs when it cannot extend their files."}
+    answer: [D]
+    explanation: "Track free space or use fixed disks for critical workloads."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0018
+    difficulty: medium
+    type: single
+    question: "Which Hyper-V Manager tool offers Compact, Convert, Expand, Shrink, Merge and Reconnect actions on a disk?"
+    choices:
+      - {id: A, text: "Edit Disk", explanation: "Correct. The Edit Virtual Hard Disk wizard offers these actions."}
+      - {id: B, text: "Inspect Disk", explanation: "Incorrect. Inspect shows disk properties only."}
+      - {id: C, text: "Virtual SAN Manager", explanation: "Incorrect. It manages Fibre Channel SANs."}
+      - {id: D, text: "Virtual Switch Manager", explanation: "Incorrect. It manages switches."}
+    answer: [A]
+    explanation: "PowerShell equivalents: Optimize-VHD, Convert-VHD, Resize-VHD, Merge-VHD, Set-VHD -ParentPath."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0019
+    difficulty: hard
+    type: multiple
+    question: "Which two statements about Generation 2 VM storage are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "The VM boots from a virtual SCSI disk", explanation: "Correct. Generation 2 has no IDE controller."}
+      - {id: B, text: "The boot disk can be a VHD file", explanation: "Incorrect. Generation 2 requires VHDX for the boot disk."}
+      - {id: C, text: "Disks and DVD drives on SCSI can be added while the VM runs", explanation: "Correct. SCSI supports hot add."}
+      - {id: D, text: "It supports up to four IDE devices", explanation: "Incorrect. IDE is Generation 1 only."}
+      - {id: E, text: "It cannot use differencing disks", explanation: "Incorrect. Differencing disks work."}
+    answer: [A, C]
+    explanation: "Generation 2 = UEFI, Secure Boot, SCSI boot, PXE from a synthetic adapter."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0020
+    difficulty: medium
+    type: single
+    question: "When is a pass-through (physical) disk preferred over a VHDX today?"
+    choices:
+      - {id: A, text: "Whenever performance matters, because VHDX is always much slower", explanation: "Incorrect. Fixed VHDX performs close to physical."}
+      - {id: B, text: "Rarely; VHDX keeps mobility and checkpoints", explanation: "Correct. Pass-through disks give up many Hyper-V features."}
+      - {id: C, text: "To allow checkpoints of the disk", explanation: "Incorrect. Pass-through disks do not support checkpoints."}
+      - {id: D, text: "To allow live migration without shared storage", explanation: "Incorrect. Pass-through disks limit mobility."}
+    answer: [B]
+    explanation: "Use fixed VHDX on fast storage for demanding workloads."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.j-q0021
+    difficulty: hard
+    type: config-task
+    question: "On HV01, create a 200 GB dynamic data disk E:\\VMs\\FS01\\Data2.vhdx and attach it to running VM FS01 on SCSI; then grow FS01's existing SCSI disk E:\\VMs\\FS01\\Data1.vhdx to 300 GB online and extend the guest volume D: from the host without using the guest network."
+    model_answer: |-
+      New-VHD -Path E:\VMs\FS01\Data2.vhdx -SizeBytes 200GB -Dynamic
+      Add-VMHardDiskDrive -VMName FS01 -ControllerType SCSI -Path E:\VMs\FS01\Data2.vhdx
+      Resize-VHD -Path E:\VMs\FS01\Data1.vhdx -SizeBytes 300GB
+
+      $cred = Get-Credential -UserName 'CORP\adm-hyperv' -Message 'FS01 guest credentials'
+      Invoke-Command -VMName FS01 -Credential $cred -ScriptBlock {
+          Update-HostStorageCache
+          $max = (Get-PartitionSupportedSize -DriveLetter D).SizeMax
+          Resize-Partition -DriveLetter D -Size $max
+      }
+    explanation: "SCSI-attached VHDX disks support hot add and online expansion; the guest partition must still be extended."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/powershell-direct"]
+    source: original
+
+  - id: az-802-3.1.j-q0022
+    difficulty: easy
+    type: single
+    question: "What is the maximum size of a VHD (not VHDX) file?"
+    choices:
+      - {id: A, text: "4,096 GB", explanation: "Incorrect. The VHD limit is lower."}
+      - {id: B, text: "64 TB", explanation: "Incorrect. This is VHDX."}
+      - {id: C, text: "2,040 GB", explanation: "Correct. VHD is limited to 2,040 GB."}
+      - {id: D, text: "127 GB", explanation: "Incorrect. 127 GB is a common default OS disk size in Hyper-V Manager, not the limit."}
+    answer: [C]
+    explanation: "Use VHDX unless compatibility with old platforms is required."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original

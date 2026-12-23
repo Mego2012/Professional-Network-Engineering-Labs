@@ -6,10 +6,10 @@ questions:
     type: powershell
     question: "Which command exposes the processor virtualization extensions to VM HV01 so that Hyper-V can run inside it?"
     choices:
-      - {id: A, text: "Set-VMProcessor -VMName HV01 -ExposeVirtualizationExtensions $true", explanation: "Correct. this is the per-VM processor setting that enables nesting."}
+      - {id: A, text: "Set-VMProcessor -VMName HV01 -ExposeVirtualizationExtensions $true", explanation: "Correct. This is the per-VM processor setting that enables nesting."}
       - {id: B, text: "Set-VM -Name HV01 -NestedVirtualization Enabled", explanation: "Incorrect. Set-VM has no NestedVirtualization parameter."}
-      - {id: C, text: "Enable-VMIntegrationService -VMName HV01 -Name 'Virtualization'", explanation: "Incorrect. nested virtualization is not an integration service."}
-      - {id: D, text: "Set-VMHost -EnableNestedVirtualization $true -VMName HV01 -Force", explanation: "Incorrect. the setting is per VM, not a host-wide Set-VMHost parameter."}
+      - {id: C, text: "Enable-VMIntegrationService -VMName HV01 -Name 'Virtualization'", explanation: "Incorrect. Nested virtualization is not an integration service."}
+      - {id: D, text: "Set-VMHost -EnableNestedVirtualization $true -VMName HV01 -Force", explanation: "Incorrect. The setting is per VM, not a host-wide Set-VMHost parameter."}
     answer: [A]
     explanation: "Nested virtualization is enabled per VM with Set-VMProcessor -ExposeVirtualizationExtensions $true while the VM is off."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -20,10 +20,10 @@ questions:
     type: single
     question: "In which VM state must Set-VMProcessor -ExposeVirtualizationExtensions be run?"
     choices:
-      - {id: A, text: "Running, so the guest detects the change at once", explanation: "Incorrect. the command fails while the VM is running."}
-      - {id: B, text: "Off", explanation: "Correct. the VM must be turned off to change the processor settings."}
-      - {id: C, text: "Saved, so the memory state is preserved", explanation: "Incorrect. a saved VM cannot have this setting changed either."}
-      - {id: D, text: "Paused, with the processors frozen", explanation: "Incorrect. paused is still a running state for configuration purposes."}
+      - {id: A, text: "Running, so the guest detects the change at once", explanation: "Incorrect. The command fails while the VM is running."}
+      - {id: B, text: "Off", explanation: "Correct. The VM must be turned off to change the processor settings."}
+      - {id: C, text: "Saved, so the memory state is preserved", explanation: "Incorrect. A saved VM cannot have this setting changed either."}
+      - {id: D, text: "Paused, with the processors frozen", explanation: "Incorrect. Paused is still a running state for configuration purposes."}
     answer: [B]
     explanation: "Stop-VM, Set-VMProcessor, Start-VM, then install the Hyper-V role inside the guest."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -34,10 +34,10 @@ questions:
     type: single
     question: "Which scenario is a typical use for nested virtualization?"
     choices:
-      - {id: A, text: "Passing a physical GPU to a second-level guest", explanation: "Incorrect. device assignment needs physical hardware on the owning host and is not passed through nesting."}
+      - {id: A, text: "Passing a physical GPU to a second-level guest", explanation: "Incorrect. Device assignment needs physical hardware on the owning host and is not passed through nesting."}
       - {id: B, text: "Running a production failover cluster for performance-sensitive SQL Server", explanation: "Incorrect. Microsoft states nesting is not suitable for failover clustering or performance-sensitive applications."}
-      - {id: C, text: "Building a two-node Hyper-V lab on one physical host", explanation: "Correct. test labs and training environments are the main use case."}
-      - {id: D, text: "Increasing the memory available to a VM beyond host RAM", explanation: "Incorrect. nesting does not add memory."}
+      - {id: C, text: "Building a two-node Hyper-V lab on one physical host", explanation: "Correct. Test labs and training environments are the main use case."}
+      - {id: D, text: "Increasing the memory available to a VM beyond host RAM", explanation: "Incorrect. Nesting does not add memory."}
     answer: [C]
     explanation: "Supported uses include Hyper-V VMs inside Hyper-V VMs for labs, Hyper-V isolated containers and WSL 2 inside a VM."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -50,8 +50,8 @@ questions:
     choices:
       - {id: A, text: "Enable SR-IOV on HV01's network adapter", explanation: "Incorrect. SR-IOV is for hardware offload and is not the cause."}
       - {id: B, text: "Enable DHCP guard on HV01's network adapter", explanation: "Incorrect. DHCP guard drops DHCP server messages and does not help."}
-      - {id: C, text: "Configure HV01's network adapter with a static MAC address from the host pool", explanation: "Incorrect. a static MAC does not allow other MAC addresses through."}
-      - {id: D, text: "Turn on MAC address spoofing for HV01's network adapter", explanation: "Correct. nested guests send frames with their own MAC addresses, which the outer switch drops unless spoofing is allowed."}
+      - {id: C, text: "Configure HV01's network adapter with a static MAC address from the host pool", explanation: "Incorrect. A static MAC does not allow other MAC addresses through."}
+      - {id: D, text: "Turn on MAC address spoofing for HV01's network adapter", explanation: "Correct. Nested guests send frames with their own MAC addresses, which the outer switch drops unless spoofing is allowed."}
     answer: [D]
     explanation: "Alternative: NAT inside HV01 with an internal switch, New-NetIPAddress and New-NetNat."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -63,9 +63,9 @@ questions:
     question: "Dynamic Memory is enabled on VM HV01, which now runs the Hyper-V role with nested guests. How does its memory behave?"
     choices:
       - {id: A, text: "It stays fixed; the VM must be off to change it", explanation: "Correct. Microsoft states the VM must be turned off to adjust memory while Hyper-V runs in it."}
-      - {id: B, text: "It grows and shrinks normally with demand", explanation: "Incorrect. while Hyper-V runs inside the VM, the memory amount does not fluctuate."}
-      - {id: C, text: "It is reduced to the Minimum RAM value", explanation: "Incorrect. the memory is not reduced; it simply does not change."}
-      - {id: D, text: "The VM fails to start until Dynamic Memory is disabled", explanation: "Incorrect. the VM starts; it just does not use dynamic memory."}
+      - {id: B, text: "It grows and shrinks normally with demand", explanation: "Incorrect. While Hyper-V runs inside the VM, the memory amount does not fluctuate."}
+      - {id: C, text: "It is reduced to the Minimum RAM value", explanation: "Incorrect. The memory is not reduced; it simply does not change."}
+      - {id: D, text: "The VM fails to start until Dynamic Memory is disabled", explanation: "Incorrect. The VM starts; it just does not use dynamic memory."}
     answer: [A]
     explanation: "Enabling nesting alone has no effect; the incompatibility appears only while Hyper-V is running in the VM. Use enough static memory."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -76,11 +76,11 @@ questions:
     type: multiple
     question: "Which two options give nested guests network connectivity? (Choose two.)"
     choices:
-      - {id: A, text: "MAC address spoofing on the outer VM's adapter and an external switch inside it", explanation: "Correct. the outer switch then accepts frames from the nested guests' MAC addresses."}
+      - {id: A, text: "MAC address spoofing on the outer VM's adapter and an external switch inside it", explanation: "Correct. The outer switch then accepts frames from the nested guests' MAC addresses."}
       - {id: B, text: "Enable Router guard on the outer VM's adapter", explanation: "Incorrect. Router guard drops router advertisements; it does not forward nested traffic."}
       - {id: C, text: "An internal switch with New-NetNat inside the outer VM", explanation: "Correct. NAT hides nested guests behind the outer VM's address."}
-      - {id: D, text: "Port mirroring from the outer VM to the host", explanation: "Incorrect. mirroring copies traffic for monitoring; it does not provide connectivity."}
-      - {id: E, text: "A private switch inside the outer VM", explanation: "Incorrect. a private switch only connects VMs on that host to each other."}
+      - {id: D, text: "Port mirroring from the outer VM to the host", explanation: "Incorrect. Mirroring copies traffic for monitoring; it does not provide connectivity."}
+      - {id: E, text: "A private switch inside the outer VM", explanation: "Incorrect. A private switch only connects VMs on that host to each other."}
     answer: [A, C]
     explanation: "Choose MAC spoofing for a production-like lab (VLANs, clusters) and NAT where spoofing is not possible, such as many cloud networks."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -98,9 +98,9 @@ questions:
       ExposeVirtualizationExtensions : False
     choices:
       - {id: A, text: "Enable SLAT inside the guest with bcdedit", explanation: "Incorrect. SLAT is a physical processor feature and cannot be enabled inside a guest."}
-      - {id: B, text: "Stop HV01 and set ExposeVirtualizationExtensions to $true", explanation: "Correct. the extensions are not exposed, so the guest cannot install Hyper-V."}
-      - {id: C, text: "Increase the processor count to 8", explanation: "Incorrect. the processor count is unrelated to the extensions."}
-      - {id: D, text: "Enable Dynamic Memory so the Hyper-V role has enough RAM to install", explanation: "Incorrect. the error is about processor features, not memory."}
+      - {id: B, text: "Stop HV01 and set ExposeVirtualizationExtensions to $true", explanation: "Correct. The extensions are not exposed, so the guest cannot install Hyper-V."}
+      - {id: C, text: "Increase the processor count to 8", explanation: "Incorrect. The processor count is unrelated to the extensions."}
+      - {id: D, text: "Enable Dynamic Memory so the Hyper-V role has enough RAM to install", explanation: "Incorrect. The error is about processor features, not memory."}
     answer: [B]
     explanation: "Verify with Get-VMProcessor -VMName HV01 | Format-List ExposeVirtualizationExtensions."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -111,7 +111,7 @@ questions:
     type: single
     question: "Which processor feature must the physical host have for Hyper-V and nested virtualization?"
     choices:
-      - {id: A, text: "Simultaneous multithreading (hyper-threading) enabled in firmware", explanation: "Incorrect. hyper-threading is not a requirement."}
+      - {id: A, text: "Simultaneous multithreading (hyper-threading) enabled in firmware", explanation: "Incorrect. Hyper-threading is not a requirement."}
       - {id: B, text: "AES-NI instructions", explanation: "Incorrect. AES-NI accelerates encryption and is unrelated."}
       - {id: C, text: "Hardware virtualization with Second Level Address Translation (SLAT)", explanation: "Correct. Intel VT-x with EPT or AMD-V with RVI is required."}
       - {id: D, text: "A Trusted Platform Module 2.0", explanation: "Incorrect. TPM is used for BitLocker and vTPM, not for nesting."}
@@ -125,9 +125,9 @@ questions:
     type: single
     question: "An administrator wants to build a Hyper-V lab inside an Azure VM. Which choice decides whether the Hyper-V role can run in that VM?"
     choices:
-      - {id: A, text: "Enabling Accelerated Networking on the VM's network interface", explanation: "Incorrect. accelerated networking is unrelated to nesting."}
-      - {id: B, text: "Placing the VM in an availability set with two fault domains", explanation: "Incorrect. availability options do not affect nesting."}
-      - {id: C, text: "Using a Premium SSD v2 disk as the data disk for the nested VMs", explanation: "Incorrect. the disk type does not expose processor extensions."}
+      - {id: A, text: "Enabling Accelerated Networking on the VM's network interface", explanation: "Incorrect. Accelerated networking is unrelated to nesting."}
+      - {id: B, text: "Placing the VM in an availability set with two fault domains", explanation: "Incorrect. Availability options do not affect nesting."}
+      - {id: C, text: "Using a Premium SSD v2 disk as the data disk for the nested VMs", explanation: "Incorrect. The disk type does not expose processor extensions."}
       - {id: D, text: "A VM size from a series that supports nested virtualization", explanation: "Correct. Azure exposes virtualization extensions only on sizes that support nesting."}
     answer: [D]
     explanation: "In Azure, nesting is a property of the VM size series; check the size documentation before deploying a nested lab."
@@ -139,10 +139,10 @@ questions:
     type: single
     question: "Nested guests inside HV01 must use VLANs 10 and 20 on the physical network. Which outer-host command is also required besides MAC spoofing?"
     choices:
-      - {id: A, text: "Set-VMNetworkAdapterVlan -VMName HV01 -Trunk -AllowedVlanIdList 10,20", explanation: "Correct. trunk mode passes several VLAN tags to the nested switch."}
-      - {id: B, text: "Set-VMNetworkAdapterVlan -VMName HV01 -Access -VlanId 10", explanation: "Incorrect. access mode allows only one VLAN."}
-      - {id: C, text: "Set-VMSwitch -Name External -AllowManagementOS $false", explanation: "Incorrect. this removes the host's management NIC from the switch."}
-      - {id: D, text: "New-VMSwitch -Name VLAN20 -SwitchType Private", explanation: "Incorrect. a private switch has no external connectivity."}
+      - {id: A, text: "Set-VMNetworkAdapterVlan -VMName HV01 -Trunk -AllowedVlanIdList 10,20", explanation: "Correct. Trunk mode passes several VLAN tags to the nested switch."}
+      - {id: B, text: "Set-VMNetworkAdapterVlan -VMName HV01 -Access -VlanId 10", explanation: "Incorrect. Access mode allows only one VLAN."}
+      - {id: C, text: "Set-VMSwitch -Name External -AllowManagementOS $false", explanation: "Incorrect. This removes the host's management NIC from the switch."}
+      - {id: D, text: "New-VMSwitch -Name VLAN20 -SwitchType Private", explanation: "Incorrect. A private switch has no external connectivity."}
     answer: [A]
     explanation: "The nested guests tag their own frames; the outer adapter must be a trunk that allows those VLANs."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -153,10 +153,10 @@ questions:
     type: single
     question: "An administrator increases the static memory of running VM HV01 (which runs nested guests) from 8 GB to 12 GB and the operation fails. Why?"
     choices:
-      - {id: A, text: "Runtime memory resize of static memory needs Windows Server 2025 on the outer host", explanation: "Incorrect. runtime resize exists since Windows Server 2016."}
-      - {id: B, text: "Runtime memory resize does not work while Hyper-V runs in the guest", explanation: "Correct. the memory of a VM running Hyper-V can only be changed while it is off."}
-      - {id: C, text: "Static memory can never be changed after creation", explanation: "Incorrect. it can be changed while the VM is off, and normally also at runtime."}
-      - {id: D, text: "The guest needs Dynamic Memory to accept more RAM", explanation: "Incorrect. dynamic memory would not fluctuate either while Hyper-V runs in it."}
+      - {id: A, text: "Runtime memory resize of static memory needs Windows Server 2025 on the outer host", explanation: "Incorrect. Runtime resize exists since Windows Server 2016."}
+      - {id: B, text: "Runtime memory resize does not work while Hyper-V runs in the guest", explanation: "Correct. The memory of a VM running Hyper-V can only be changed while it is off."}
+      - {id: C, text: "Static memory can never be changed after creation", explanation: "Incorrect. It can be changed while the VM is off, and normally also at runtime."}
+      - {id: D, text: "The guest needs Dynamic Memory to accept more RAM", explanation: "Incorrect. Dynamic memory would not fluctuate either while Hyper-V runs in it."}
     answer: [B]
     explanation: "Plan enough memory for nested guests up front; changes require turning the outer VM off."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -167,11 +167,11 @@ questions:
     type: multiple
     question: "Which two workloads does Microsoft list as supported uses of nested virtualization? (Choose two.)"
     choices:
-      - {id: A, text: "Hyper-V VMs inside Hyper-V VMs for labs and evaluation", explanation: "Correct. this is a supported scenario."}
-      - {id: B, text: "VMware ESXi running inside a Hyper-V VM in production", explanation: "Incorrect. non-Microsoft hypervisors are not supported inside Hyper-V."}
-      - {id: C, text: "Hyper-V isolated containers inside a VM", explanation: "Correct. containers with Hyper-V isolation need virtualization extensions in the container host VM."}
+      - {id: A, text: "Hyper-V VMs inside Hyper-V VMs for labs and evaluation", explanation: "Correct. This is a supported scenario."}
+      - {id: B, text: "VMware ESXi running inside a Hyper-V VM in production", explanation: "Incorrect. Non-Microsoft hypervisors are not supported inside Hyper-V."}
+      - {id: C, text: "Hyper-V isolated containers inside a VM", explanation: "Correct. Containers with Hyper-V isolation need virtualization extensions in the container host VM."}
       - {id: D, text: "Failover clusters for production databases", explanation: "Incorrect. Microsoft states nesting is not suitable for failover clustering."}
-      - {id: E, text: "GPU partitioning to second-level guests", explanation: "Incorrect. physical device features are not passed through nesting."}
+      - {id: E, text: "GPU partitioning to second-level guests", explanation: "Incorrect. Physical device features are not passed through nesting."}
     answer: [A, C]
     explanation: "WSL 2 inside a VM is another supported scenario."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -183,9 +183,9 @@ questions:
     question: "Which inside-guest check confirms that a hypervisor is detected and Hyper-V can run?"
     choices:
       - {id: A, text: "Get-VMHost inside the guest before the role is installed", explanation: "Incorrect. Get-VMHost needs the Hyper-V module, which is not installed yet."}
-      - {id: B, text: "Get-NetAdapter -Physical", explanation: "Incorrect. network adapters do not show processor capabilities."}
+      - {id: B, text: "Get-NetAdapter -Physical", explanation: "Incorrect. Network adapters do not show processor capabilities."}
       - {id: C, text: "systeminfo, in the Hyper-V Requirements section", explanation: "Correct. systeminfo reports virtualization capabilities or that a hypervisor is detected."}
-      - {id: D, text: "bcdedit /enum firmware", explanation: "Incorrect. this lists firmware boot entries, not CPU capabilities."}
+      - {id: D, text: "bcdedit /enum firmware", explanation: "Incorrect. This lists firmware boot entries, not CPU capabilities."}
     answer: [C]
     explanation: "Task Manager's Performance tab also shows whether virtualization is enabled."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -209,10 +209,10 @@ questions:
       PS C:\> Get-NetNat
       PS C:\>
     choices:
-      - {id: A, text: "New-VMSwitch -Name NAT-SW -SwitchType External", explanation: "Incorrect. the design uses an internal switch with NAT."}
+      - {id: A, text: "New-VMSwitch -Name NAT-SW -SwitchType External", explanation: "Incorrect. The design uses an internal switch with NAT."}
       - {id: B, text: "Set-VMNetworkAdapter -MacAddressSpoofing On", explanation: "Incorrect. NAT does not need spoofing."}
       - {id: C, text: "Add-VMNetworkAdapterAcl -VMName * -RemoteIPAddress Any -Action Allow -Direction Both", explanation: "Incorrect. ACLs filter traffic and do not provide NAT."}
-      - {id: D, text: "New-NetNat -Name LabNat -InternalIPInterfaceAddressPrefix 192.168.50.0/24", explanation: "Correct. without the NAT object, traffic from the internal prefix is not translated."}
+      - {id: D, text: "New-NetNat -Name LabNat -InternalIPInterfaceAddressPrefix 192.168.50.0/24", explanation: "Correct. Without the NAT object, traffic from the internal prefix is not translated."}
     answer: [D]
     explanation: "NAT design: internal switch, gateway IP on vEthernet (NAT-SW), then New-NetNat for the internal prefix."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -223,9 +223,9 @@ questions:
     type: single
     question: "Why does a nested Hyper-V host usually perform worse than a physical host?"
     choices:
-      - {id: A, text: "Two hypervisor layers handle each guest's virtualization", explanation: "Correct. the extra layer adds overhead, which is why nesting is not recommended for performance-sensitive workloads."}
+      - {id: A, text: "Two hypervisor layers handle each guest's virtualization", explanation: "Correct. The extra layer adds overhead, which is why nesting is not recommended for performance-sensitive workloads."}
       - {id: B, text: "Nested hosts cannot use VHDX files", explanation: "Incorrect. VHDX works normally in nested hosts."}
-      - {id: C, text: "Nested hosts are limited to one virtual processor", explanation: "Incorrect. nested hosts can use multiple virtual processors."}
+      - {id: C, text: "Nested hosts are limited to one virtual processor", explanation: "Incorrect. Nested hosts can use multiple virtual processors."}
       - {id: D, text: "Nested hosts must disable SLAT and use shadow page tables for every guest", explanation: "Incorrect. SLAT is still used."}
     answer: [A]
     explanation: "Use nesting for labs, containers and evaluation; run production workloads on physical Hyper-V hosts."
@@ -237,9 +237,9 @@ questions:
     type: single
     question: "Which memory configuration is recommended for a VM that will act as a nested Hyper-V host?"
     choices:
-      - {id: A, text: "Dynamic Memory with a low Minimum RAM", explanation: "Incorrect. memory will not fluctuate while Hyper-V runs in the VM."}
-      - {id: B, text: "Enough static memory for the host and all nested guests", explanation: "Correct. memory is fixed while Hyper-V runs inside, so size it up front."}
-      - {id: C, text: "Dynamic Memory with a 50% buffer and a high memory weight", explanation: "Incorrect. a larger buffer does not change the nested behavior."}
+      - {id: A, text: "Dynamic Memory with a low Minimum RAM", explanation: "Incorrect. Memory will not fluctuate while Hyper-V runs in the VM."}
+      - {id: B, text: "Enough static memory for the host and all nested guests", explanation: "Correct. Memory is fixed while Hyper-V runs inside, so size it up front."}
+      - {id: C, text: "Dynamic Memory with a 50% buffer and a high memory weight", explanation: "Incorrect. A larger buffer does not change the nested behavior."}
       - {id: D, text: "Smart Paging enabled with a large file", explanation: "Incorrect. Smart Paging only bridges startup memory during restarts."}
     answer: [B]
     explanation: "Disable Dynamic Memory (Set-VMMemory -DynamicMemoryEnabled $false) and set sufficient startup memory."
@@ -252,8 +252,8 @@ questions:
     question: "The outer Hyper-V host runs on an AMD EPYC processor with Windows Server 2019. Nested virtualization cannot be enabled. What is the most likely reason?"
     choices:
       - {id: A, text: "AMD processors never support nested virtualization", explanation: "Incorrect. AMD support was added in newer Windows versions."}
-      - {id: B, text: "On AMD hosts, the outer VM must be Generation 1 with a legacy adapter", explanation: "Incorrect. the VM generation is not the limitation."}
-      - {id: C, text: "AMD nesting needs Windows Server 2022 or Windows 11 on the host", explanation: "Correct. earlier Windows Server versions only supported nesting on Intel processors."}
+      - {id: B, text: "On AMD hosts, the outer VM must be Generation 1 with a legacy adapter", explanation: "Incorrect. The VM generation is not the limitation."}
+      - {id: C, text: "AMD nesting needs Windows Server 2022 or Windows 11 on the host", explanation: "Correct. Earlier Windows Server versions only supported nesting on Intel processors."}
       - {id: D, text: "AMD hosts need MAC spoofing before nesting", explanation: "Incorrect. MAC spoofing is a networking setting, not a prerequisite for exposing extensions."}
     answer: [C]
     explanation: "Intel VT-x hosts support nesting since Windows Server 2016 / Windows 10; AMD EPYC/Ryzen need Windows Server 2022 / Windows 11 or later and a recent VM configuration version."
@@ -266,9 +266,9 @@ questions:
     question: "Which command enables MAC address spoofing on all adapters of VM HV01?"
     choices:
       - {id: A, text: "Set-VMSwitch -Name External -MacAddressSpoofing On", explanation: "Incorrect. MAC spoofing is a VM network adapter setting, not a switch setting."}
-      - {id: B, text: "Set-VMProcessor -VMName HV01 -MacAddressSpoofing $true", explanation: "Incorrect. the processor object has no network settings."}
-      - {id: C, text: "Set-NetAdapter -Name Ethernet -MacAddress Any", explanation: "Incorrect. this changes a host adapter's MAC address."}
-      - {id: D, text: "Set-VMNetworkAdapter -VMName HV01 -MacAddressSpoofing On", explanation: "Correct. this sets the property on the VM's adapters."}
+      - {id: B, text: "Set-VMProcessor -VMName HV01 -MacAddressSpoofing $true", explanation: "Incorrect. The processor object has no network settings."}
+      - {id: C, text: "Set-NetAdapter -Name Ethernet -MacAddress Any", explanation: "Incorrect. This changes a host adapter's MAC address."}
+      - {id: D, text: "Set-VMNetworkAdapter -VMName HV01 -MacAddressSpoofing On", explanation: "Correct. This sets the property on the VM's adapters."}
     answer: [D]
     explanation: "Verify with Get-VMNetworkAdapter -VMName HV01 | Format-List MacAddressSpoofing."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -279,11 +279,11 @@ questions:
     type: multiple
     question: "Which two prerequisites apply before enabling nested virtualization on an on-premises VM with an Intel processor? (Choose two.)"
     choices:
-      - {id: A, text: "The VM is turned off", explanation: "Correct. processor settings cannot be changed while the VM runs."}
-      - {id: B, text: "The VM has at least one checkpoint", explanation: "Incorrect. checkpoints are unrelated."}
+      - {id: A, text: "The VM is turned off", explanation: "Correct. Processor settings cannot be changed while the VM runs."}
+      - {id: B, text: "The VM has at least one checkpoint", explanation: "Incorrect. Checkpoints are unrelated."}
       - {id: C, text: "The outer host runs Windows Server 2016 / Windows 10 or later with Hyper-V", explanation: "Correct. Intel nested virtualization is supported from these versions."}
-      - {id: D, text: "The guest OS is installed with the Hyper-V role already", explanation: "Incorrect. the role is installed after the extensions are exposed."}
-      - {id: E, text: "Dynamic Memory is enabled on the VM", explanation: "Incorrect. dynamic memory does not help nested hosts."}
+      - {id: D, text: "The guest OS is installed with the Hyper-V role already", explanation: "Incorrect. The role is installed after the extensions are exposed."}
+      - {id: E, text: "Dynamic Memory is enabled on the VM", explanation: "Incorrect. Dynamic memory does not help nested hosts."}
     answer: [A, C]
     explanation: "Then expose the extensions, plan static memory and networking (MAC spoofing or NAT)."
     references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/nested-virtualization", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
@@ -294,7 +294,7 @@ questions:
     type: single
     question: "A lab design places VMs on a nested Hyper-V host and expects to give one of the second-level guests a dedicated NVMe device with DDA. What is the problem?"
     choices:
-      - {id: A, text: "DDA needs physical PCIe hardware on the owning host", explanation: "Correct. a nested host has no physical device to assign."}
+      - {id: A, text: "DDA needs physical PCIe hardware on the owning host", explanation: "Correct. A nested host has no physical device to assign."}
       - {id: B, text: "DDA requires Generation 1 guests", explanation: "Incorrect. DDA works with Generation 2 VMs."}
       - {id: C, text: "NVMe cannot be assigned, only GPUs", explanation: "Incorrect. NVMe devices are supported for DDA."}
       - {id: D, text: "DDA needs the VM to be in a failover cluster", explanation: "Incorrect. DDA VMs cannot be in a standard HA cluster."}
@@ -314,9 +314,9 @@ questions:
       ----  ----- ------- -------------- -------------------- -------------
       HV01  Off   12.0                 4                 True    2147483648
     choices:
-      - {id: A, text: "Increase the processor count", explanation: "Incorrect. four processors are adequate for a lab host."}
+      - {id: A, text: "Increase the processor count", explanation: "Incorrect. Four processors are adequate for a lab host."}
       - {id: B, text: "Disable Dynamic Memory and give HV01 fixed memory", explanation: "Correct. Dynamic Memory will not adjust while Hyper-V runs in the guest."}
-      - {id: C, text: "Upgrade the VM configuration version with Update-VMVersion", explanation: "Incorrect. version 12.0 is already current."}
+      - {id: C, text: "Upgrade the VM configuration version with Update-VMVersion", explanation: "Incorrect. Version 12.0 is already current."}
       - {id: D, text: "Enable a vTPM", explanation: "Incorrect. vTPM is not required for nesting."}
     answer: [B]
     explanation: "With nesting, the memory size is effectively fixed at the start value while Hyper-V runs; plan static memory for all nested guests."

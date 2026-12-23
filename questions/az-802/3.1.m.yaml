@@ -1,0 +1,328 @@
+certification: az-802
+topic: "3.1.m"
+questions:
+  - id: az-802-3.1.m-q0001
+    difficulty: easy
+    type: single
+    question: "Which virtual switch type connects VMs to each other and to the host, but not to the physical network?"
+    choices:
+      - {id: A, text: "Internal", explanation: "Correct. VMs and the host share the switch; there is no physical uplink."}
+      - {id: B, text: "External, with the management OS option cleared", explanation: "Incorrect. An external switch is bound to a physical NIC."}
+      - {id: C, text: "Private, with a host vNIC added", explanation: "Incorrect. Private switches have no host vNIC."}
+      - {id: D, text: "Default Switch with NAT on Windows Server", explanation: "Incorrect. The Default Switch exists on Windows client, not Windows Server."}
+    answer: [A]
+    explanation: "External = VMs + optional host + physical network. Internal = VMs + host. Private = VMs only."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0002
+    difficulty: easy
+    type: single
+    question: "Which switch type provides complete isolation, letting VMs communicate only with each other?"
+    choices:
+      - {id: A, text: "External switch with no VLAN", explanation: "Incorrect. It reaches the physical network."}
+      - {id: B, text: "Private switch", explanation: "Correct. Only VMs on that host are connected."}
+      - {id: C, text: "Internal switch", explanation: "Incorrect. The host can also reach VMs."}
+      - {id: D, text: "SET switch", explanation: "Incorrect. SET is an external switch with a team."}
+    answer: [B]
+    explanation: "Private switches suit isolated labs and guest cluster heartbeat networks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0003
+    difficulty: medium
+    type: multiple
+    question: "Which two switch properties can only be chosen when the switch is created? (Choose two.)"
+    choices:
+      - {id: A, text: "SR-IOV support (-EnableIov)", explanation: "Correct. IOV cannot be enabled on an existing switch."}
+      - {id: B, text: "The switch type (External, Internal or Private)", explanation: "Incorrect. Set-VMSwitch can change the type."}
+      - {id: C, text: "Minimum bandwidth mode (Weight or Absolute)", explanation: "Correct. The mode is fixed at creation."}
+      - {id: D, text: "Whether the management OS shares the adapter", explanation: "Incorrect. -AllowManagementOS can be changed later."}
+      - {id: E, text: "The switch name", explanation: "Incorrect. Rename-VMSwitch can rename it."}
+    answer: [A, C]
+    explanation: "Embedded teaming (SET) is another creation-time choice."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0004
+    difficulty: medium
+    type: single
+    question: "An administrator creates an external switch on the only NIC of HV01 with -AllowManagementOS $true over an RDP session. The session drops briefly. Why?"
+    choices:
+      - {id: A, text: "The NIC is disabled by Hyper-V", explanation: "Incorrect. The NIC is bound to the switch, not disabled."}
+      - {id: B, text: "Windows Firewall blocks RDP on adapters bound to external virtual switches", explanation: "Incorrect. Firewall rules are unchanged."}
+      - {id: C, text: "The host's IP settings move to a new vEthernet adapter", explanation: "Correct. The physical NIC becomes a switch port and the host gets a virtual adapter."}
+      - {id: D, text: "The switch requires a reboot of the host", explanation: "Incorrect. No reboot is needed."}
+    answer: [C]
+    explanation: "Prefer a separate management NIC or run the change from the console."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0005
+    difficulty: medium
+    type: powershell
+    question: "Which commands give VMs on internal switch LAB-INT outbound access through the host using NAT for 192.168.50.0/24?"
+    choices:
+      - {id: A, text: "New-VMSwitch -Name LAB-INT -SwitchType NAT -NATSubnetAddress 192.168.50.0/24", explanation: "Incorrect. Windows Server has no NAT switch type."}
+      - {id: B, text: "Set-VMSwitch -Name LAB-INT -SwitchType External -NAT", explanation: "Incorrect. There is no NAT parameter."}
+      - {id: C, text: "Install-WindowsFeature RemoteAccess, then enable NAT routing on LAB-INT in the RRAS console", explanation: "Incorrect. RRAS is not needed for WinNAT."}
+      - {id: D, text: "New-NetIPAddress on vEthernet (LAB-INT) with 192.168.50.1/24, then New-NetNat for 192.168.50.0/24", explanation: "Correct. The host interface is the gateway and WinNAT translates the prefix."}
+    answer: [D]
+    explanation: "Guests use 192.168.50.1 as their gateway; give them static addresses or a DHCP server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0006
+    difficulty: medium
+    type: single
+    question: "Which extension type can change forwarding decisions in the Hyper-V extensible switch, and how many can be enabled per switch?"
+    choices:
+      - {id: A, text: "Forwarding; one", explanation: "Correct. Only one forwarding extension is allowed per switch."}
+      - {id: B, text: "Capturing; any number", explanation: "Incorrect. Capturing extensions only monitor traffic."}
+      - {id: C, text: "Filtering; one", explanation: "Incorrect. Filtering extensions inspect and drop; more than one can be used."}
+      - {id: D, text: "Forwarding; up to four", explanation: "Incorrect. Only one is allowed."}
+    answer: [A]
+    explanation: "Use Get-VMSwitchExtension and Enable-VMSwitchExtension."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0007
+    difficulty: hard
+    type: single
+    question: "VMs live-migrate from HV01 to HV02 but lose network connectivity after the move. What is the most likely cause?"
+    choices:
+      - {id: A, text: "HV02 uses SET while HV01 uses a single NIC", explanation: "Incorrect. The uplink design does not matter if names match."}
+      - {id: B, text: "The virtual switch names differ between the hosts", explanation: "Correct. The VM adapter connects by switch name."}
+      - {id: C, text: "Dynamic MAC addresses are assigned from each host's MAC pool", explanation: "Incorrect. Dynamic MACs are kept during live migration."}
+      - {id: D, text: "HV02 has the Default Switch disabled", explanation: "Incorrect. Windows Server has no Default Switch."}
+    answer: [B]
+    explanation: "Use identical switch names on all hosts that share VMs (cluster, migration, Replica)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0008
+    difficulty: medium
+    type: single
+    question: "What is required on the physical switch port behind an external virtual switch that carries VMs in VLANs 10, 20 and 30?"
+    choices:
+      - {id: A, text: "An access port in VLAN 10", explanation: "Incorrect. Only one VLAN would pass."}
+      - {id: B, text: "A port channel with LACP across two switch ports", explanation: "Incorrect. LACP is not required."}
+      - {id: C, text: "A trunk port allowing VLANs 10, 20 and 30", explanation: "Correct. Tagged frames from the vSwitch must pass the uplink."}
+      - {id: D, text: "Port security limiting one MAC address", explanation: "Incorrect. Many VM MACs use the uplink."}
+    answer: [C]
+    explanation: "The VMs' adapters set their VLAN with Set-VMNetworkAdapterVlan."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0009
+    difficulty: easy
+    type: single
+    question: "Which cmdlet creates a new Hyper-V virtual switch?"
+    choices:
+      - {id: A, text: "Add-VMSwitch", explanation: "Incorrect. Add-VMSwitch adds a switch to a resource pool."}
+      - {id: B, text: "New-NetSwitchTeam", explanation: "Incorrect. This was for Hyper-V Network Virtualization teams in older versions."}
+      - {id: C, text: "Set-VMSwitch -Create", explanation: "Incorrect. No such parameter."}
+      - {id: D, text: "New-VMSwitch", explanation: "Correct. New-VMSwitch creates the switch."}
+    answer: [D]
+    explanation: "Examples: New-VMSwitch -Name VM-EXT -NetAdapterName Ethernet -AllowManagementOS $true."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.m-q0010
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. The administrator needs VMs on LAB-INT to reach only each other, with no host access. What should be done?"
+    exhibit: |-
+      PS C:\> Get-VMSwitch -Name LAB-INT | Format-List Name, SwitchType, AllowManagementOS
+      Name              : LAB-INT
+      SwitchType        : Internal
+      AllowManagementOS : True
+    choices:
+      - {id: A, text: "Change it with Set-VMSwitch -Name LAB-INT -SwitchType Private", explanation: "Correct. Private switches have no host vNIC."}
+      - {id: B, text: "Remove the IP address from vEthernet (LAB-INT)", explanation: "Incorrect. The host would still have an adapter on the switch."}
+      - {id: C, text: "Set -AllowManagementOS $false on LAB-INT", explanation: "Incorrect. Internal switches always have a host adapter."}
+      - {id: D, text: "Disable the switch extension list", explanation: "Incorrect. Extensions do not control host access."}
+    answer: [A]
+    explanation: "Changing the type removes the host's vEthernet adapter."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0011
+    difficulty: hard
+    type: single
+    question: "Which private VLAN mode lets a VM communicate only with promiscuous ports, not with other VMs in the same primary VLAN?"
+    choices:
+      - {id: A, text: "Community", explanation: "Incorrect. Community ports talk to each other and to promiscuous ports."}
+      - {id: B, text: "Isolated", explanation: "Correct. Isolated ports reach only promiscuous ports."}
+      - {id: C, text: "Promiscuous", explanation: "Incorrect. Promiscuous ports talk to all ports."}
+      - {id: D, text: "Trunk", explanation: "Incorrect. Trunk is not a PVLAN port type."}
+    answer: [B]
+    explanation: "Configure with Set-VMNetworkAdapterVlan -Isolated -PrimaryVlanId <n> -SecondaryVlanId <n>."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.m-q0012
+    difficulty: medium
+    type: single
+    question: "Which setting removes the host's virtual adapter from external switch VM-EXT to reduce the attack surface?"
+    choices:
+      - {id: A, text: "Disable-NetAdapter -Name 'vEthernet (VM-EXT)' -Confirm:$false on the host", explanation: "Incorrect. This disables the physical uplink."}
+      - {id: B, text: "Set-VMSwitch -Name VM-EXT -SwitchType Private", explanation: "Incorrect. This disconnects the physical network."}
+      - {id: C, text: "Set-VMSwitch -Name VM-EXT -AllowManagementOS $false", explanation: "Correct. The host no longer has a vEthernet on that switch."}
+      - {id: D, text: "Remove-VMSwitch -Name VM-EXT", explanation: "Incorrect. This deletes the switch."}
+    answer: [C]
+    explanation: "Keep host management on a separate NIC or a dedicated tagged host vNIC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0013
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about the Default Switch are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It exists on Windows 10/11 with Hyper-V", explanation: "Correct. It is created automatically on client Hyper-V."}
+      - {id: B, text: "It is created on every Windows Server Hyper-V host", explanation: "Incorrect. Windows Server does not have it."}
+      - {id: C, text: "It provides NAT for VMs", explanation: "Correct. VMs get NAT and DHCP through the host."}
+      - {id: D, text: "It supports SR-IOV", explanation: "Incorrect. It is a NAT switch."}
+      - {id: E, text: "It can be renamed and its type changed", explanation: "Incorrect. It cannot be modified."}
+    answer: [A, C]
+    explanation: "On Windows Server, build NAT manually with an internal switch and New-NetNat."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0014
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit. New-VMSwitch fails. What is the reason?"
+    exhibit: |-
+      PS C:\> Get-VMSwitch | Select-Object Name, SwitchType, NetAdapterInterfaceDescription
+      Name   SwitchType NetAdapterInterfaceDescription
+      ----   ---------- ------------------------------
+      VM-EXT External   Intel(R) Ethernet Controller X710
+
+      PS C:\> New-VMSwitch -Name IOV-EXT -NetAdapterInterfaceDescription 'Intel(R) Ethernet Controller X710' -EnableIov $true
+      New-VMSwitch : Failed while adding virtual Ethernet switch connections.
+      The network adapter is already bound to a virtual switch.
+    choices:
+      - {id: A, text: "Weight mode is not supported on external switches", explanation: "Incorrect. Weight mode is supported."}
+      - {id: B, text: "-EnableIov requires the switch type Internal", explanation: "Incorrect. IOV applies to external switches."}
+      - {id: C, text: "The switch name contains a hyphen, which New-VMSwitch rejects", explanation: "Incorrect. Hyphens are allowed."}
+      - {id: D, text: "The physical NIC is already bound to another virtual switch", explanation: "Correct. An adapter can only be bound to one external switch."}
+    answer: [D]
+    explanation: "Remove or change the existing switch, or use a different adapter."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0015
+    difficulty: easy
+    type: single
+    question: "At which OSI layer does the Hyper-V virtual switch forward frames?"
+    choices:
+      - {id: A, text: "Layer 2", explanation: "Correct. It is a software Ethernet switch."}
+      - {id: B, text: "Layer 1, as a hub", explanation: "Incorrect. It learns MACs and switches frames."}
+      - {id: C, text: "Layer 3, as a router", explanation: "Incorrect. It does not route between subnets by itself."}
+      - {id: D, text: "Layer 7", explanation: "Incorrect. It is not an application proxy."}
+    answer: [A]
+    explanation: "Routing between VM subnets needs a router, the host (with forwarding) or NAT."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0016
+    difficulty: medium
+    type: single
+    question: "A converged design uses one SET switch for all traffic. How is host traffic such as management and live migration separated?"
+    choices:
+      - {id: A, text: "By creating one external switch per traffic type on the same NICs", explanation: "Incorrect. A NIC can bind to only one switch."}
+      - {id: B, text: "With host vNICs on the switch, each tagged with its own VLAN", explanation: "Correct. Add-VMNetworkAdapter -ManagementOS plus VLANs and QoS."}
+      - {id: C, text: "By using private switches for host traffic", explanation: "Incorrect. Private switches have no host adapters."}
+      - {id: D, text: "By using separate physical NICs only", explanation: "Incorrect. That is the non-converged design."}
+    answer: [B]
+    explanation: "Use minimum bandwidth weights to protect each traffic class."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations"]
+    source: original
+
+  - id: az-802-3.1.m-q0017
+    difficulty: medium
+    type: single
+    question: "Which Hyper-V Manager tool is used to create and edit virtual switches?"
+    choices:
+      - {id: A, text: "Virtual SAN Manager", explanation: "Incorrect. It manages Fibre Channel SANs."}
+      - {id: B, text: "Edit Disk", explanation: "Incorrect. It manages virtual disks."}
+      - {id: C, text: "Virtual Switch Manager", explanation: "Correct. This is where switches are created and edited."}
+      - {id: D, text: "Hyper-V Settings > Physical GPUs", explanation: "Incorrect. This manages GPUs."}
+    answer: [C]
+    explanation: "Windows Admin Center and the *-VMSwitch cmdlets provide the same functions."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0018
+    difficulty: hard
+    type: single
+    question: "Why is planning the WinNAT range important when building NAT on a Hyper-V host?"
+    choices:
+      - {id: A, text: "WinNAT only supports /30 networks", explanation: "Incorrect. Larger prefixes work."}
+      - {id: B, text: "WinNAT requires a public IP on the internal switch", explanation: "Incorrect. Private ranges are used."}
+      - {id: C, text: "WinNAT disables the external switch", explanation: "Incorrect. It does not affect other switches."}
+      - {id: D, text: "WinNAT generally supports one NAT network per host", explanation: "Correct. Plan a single prefix that fits all lab VMs."}
+    answer: [D]
+    explanation: "Use one internal prefix such as 192.168.50.0/24 with New-NetNat."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0019
+    difficulty: medium
+    type: single
+    question: "Which command renames switch LAB-INT to LAB-NAT?"
+    choices:
+      - {id: A, text: "Rename-VMSwitch -Name LAB-INT -NewName LAB-NAT", explanation: "Correct. This renames the switch."}
+      - {id: B, text: "Set-VMSwitch -Name LAB-INT -NewName LAB-NAT", explanation: "Incorrect. Set-VMSwitch has no -NewName parameter."}
+      - {id: C, text: "Rename-NetAdapter -Name LAB-INT -NewName LAB-NAT", explanation: "Incorrect. This renames a network adapter."}
+      - {id: D, text: "Remove-VMSwitch then New-VMSwitch is the only way", explanation: "Incorrect. A rename is supported."}
+    answer: [A]
+    explanation: "Remember that VM adapters on other hosts look for the switch by name."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.m-q0020
+    difficulty: easy
+    type: single
+    question: "Which option lets the management OS share the physical adapter bound to an external switch?"
+    choices:
+      - {id: A, text: "-EnableIov $true", explanation: "Incorrect. This enables SR-IOV."}
+      - {id: B, text: "-AllowManagementOS $true", explanation: "Correct. The host gets a vEthernet adapter on the switch."}
+      - {id: C, text: "-SwitchType Internal", explanation: "Incorrect. This changes the type."}
+      - {id: D, text: "-MinimumBandwidthMode Weight", explanation: "Incorrect. This sets the QoS mode."}
+    answer: [B]
+    explanation: "In Hyper-V Manager the checkbox is 'Allow management operating system to share this network adapter'."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0021
+    difficulty: hard
+    type: config-task
+    question: "On HV01, create: an external switch VM-EXT on adapter 'Ethernet 2' with SR-IOV and weight-based minimum bandwidth, without host access; a private switch LAB-PRIV; and an internal switch LAB-INT with NAT for 192.168.50.0/24 using 192.168.50.1 as the gateway."
+    model_answer: |-
+      New-VMSwitch -Name VM-EXT -NetAdapterName 'Ethernet 2' -AllowManagementOS $false `
+          -EnableIov $true -MinimumBandwidthMode Weight
+      New-VMSwitch -Name LAB-PRIV -SwitchType Private
+      New-VMSwitch -Name LAB-INT -SwitchType Internal
+      New-NetIPAddress -InterfaceAlias 'vEthernet (LAB-INT)' -IPAddress 192.168.50.1 -PrefixLength 24
+      New-NetNat -Name LabNat -InternalIPInterfaceAddressPrefix 192.168.50.0/24
+      Get-VMSwitch | Format-Table Name, SwitchType, IovEnabled, BandwidthReservationMode
+    explanation: "SR-IOV and bandwidth mode are creation-time options; NAT is an internal switch plus a host address and New-NetNat."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original
+
+  - id: az-802-3.1.m-q0022
+    difficulty: medium
+    type: single
+    question: "What happens to VMs connected to a switch that an administrator deletes with Remove-VMSwitch?"
+    choices:
+      - {id: A, text: "They are moved to another switch automatically", explanation: "Incorrect. No automatic move happens."}
+      - {id: B, text: "They are shut down", explanation: "Incorrect. They keep running."}
+      - {id: C, text: "Their adapters become not connected", explanation: "Correct. They lose network connectivity until reconnected."}
+      - {id: D, text: "Their adapters are deleted", explanation: "Incorrect. The adapters remain."}
+    answer: [C]
+    explanation: "Reconnect them with Connect-VMNetworkAdapter -SwitchName."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-switch-for-hyper-v-virtual-machines"]
+    source: original

@@ -1,0 +1,332 @@
+certification: az-802
+topic: "3.1.h"
+questions:
+  - id: az-802-3.1.h-q0001
+    difficulty: easy
+    type: single
+    question: "What is the default checkpoint type for new VMs on Windows Server Hyper-V?"
+    choices:
+      - {id: A, text: "Production", explanation: "Correct. Production checkpoints are the default."}
+      - {id: B, text: "Standard, which saves memory and device state", explanation: "Incorrect. Standard was the only type before production checkpoints were introduced."}
+      - {id: C, text: "ProductionOnly, which never falls back to standard", explanation: "Incorrect. ProductionOnly must be selected explicitly."}
+      - {id: D, text: "Disabled until an administrator enables checkpoints", explanation: "Incorrect. Checkpoints are enabled by default."}
+    answer: [A]
+    explanation: "Production checkpoints use VSS (Windows) or file system freeze (Linux) and do not capture memory."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0002
+    difficulty: easy
+    type: single
+    question: "What does a production checkpoint NOT capture?"
+    choices:
+      - {id: A, text: "The VM configuration", explanation: "Incorrect. Configuration is captured."}
+      - {id: B, text: "The memory state of the running VM", explanation: "Correct. Production checkpoints are data-consistent backups of the disks without memory."}
+      - {id: C, text: "The state of the virtual disks", explanation: "Incorrect. Disk state is captured through a differencing disk."}
+      - {id: D, text: "The data written by VSS-aware applications before the checkpoint", explanation: "Incorrect. VSS makes this data consistent in the checkpoint."}
+    answer: [B]
+    explanation: "Applying a production checkpoint leaves the VM off, as if cleanly shut down at that moment."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0003
+    difficulty: easy
+    type: single
+    question: "Which file extension holds the changes written after a checkpoint is created?"
+    choices:
+      - {id: A, text: ".vmcx", explanation: "Incorrect. This holds the VM configuration."}
+      - {id: B, text: ".vmrs", explanation: "Incorrect. This holds runtime state such as memory in standard checkpoints."}
+      - {id: C, text: ".avhdx", explanation: "Correct. The automatic virtual hard disk is a differencing disk for writes after the checkpoint."}
+      - {id: D, text: ".vhds", explanation: "Incorrect. This is the VHD Set format for shared disks."}
+    answer: [C]
+    explanation: "The parent VHDX becomes read-only; new writes go to the AVHDX."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0004
+    difficulty: medium
+    type: single
+    question: "After applying a production checkpoint, in what state is the VM?"
+    choices:
+      - {id: A, text: "Running, at the exact moment the checkpoint was taken", explanation: "Incorrect. That is the behavior of a standard checkpoint."}
+      - {id: B, text: "Saved, waiting to resume from the checkpoint memory", explanation: "Incorrect. Production checkpoints have no memory to resume."}
+      - {id: C, text: "Paused, until the administrator merges the AVHDX", explanation: "Incorrect. Applying does not pause the VM."}
+      - {id: D, text: "Off", explanation: "Correct. The VM must be started, like after a clean shutdown."}
+    answer: [D]
+    explanation: "Standard checkpoints return the VM to the running state captured in memory."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0005
+    difficulty: medium
+    type: powershell
+    question: "Which command makes VM SQL01 use production checkpoints and fail rather than fall back to standard checkpoints?"
+    choices:
+      - {id: A, text: "Set-VM -Name SQL01 -CheckpointType ProductionOnly", explanation: "Correct. ProductionOnly does not create a standard checkpoint if VSS fails."}
+      - {id: B, text: "Set-VM -Name SQL01 -CheckpointType Production", explanation: "Incorrect. Production falls back to a standard checkpoint if the production one fails."}
+      - {id: C, text: "Set-VMCheckpoint -VMName SQL01 -Type Production -NoFallback", explanation: "Incorrect. There is no such parameter."}
+      - {id: D, text: "Set-VM -Name SQL01 -AutomaticCheckpointsEnabled $false", explanation: "Incorrect. This only stops automatic checkpoints at start."}
+    answer: [A]
+    explanation: "CheckpointType values: Production, ProductionOnly, Standard, Disabled."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0006
+    difficulty: medium
+    type: single
+    question: "An administrator deletes a checkpoint in Hyper-V Manager while the VM runs. What happens to its AVHDX file?"
+    choices:
+      - {id: A, text: "It is deleted and the changes in it are discarded", explanation: "Incorrect. Deleting a checkpoint does not discard current data."}
+      - {id: B, text: "It is merged into its parent disk automatically", explanation: "Correct. Hyper-V performs a live merge."}
+      - {id: C, text: "It remains until the VM is shut down", explanation: "Incorrect. Merging happens live."}
+      - {id: D, text: "It must be merged manually with Merge-VHD", explanation: "Incorrect. Merge-VHD is for offline disks; Hyper-V merges checkpoints itself."}
+    answer: [B]
+    explanation: "Never delete AVHDX files manually; remove checkpoints with Hyper-V so the chain is merged correctly."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0007
+    difficulty: medium
+    type: single
+    question: "What is the maximum number of checkpoints per VM listed in the Hyper-V scale limits?"
+    choices:
+      - {id: A, text: "16", explanation: "Incorrect. The limit is higher."}
+      - {id: B, text: "24", explanation: "Incorrect. 24 is the number of additional recovery points in Hyper-V Replica."}
+      - {id: C, text: "50", explanation: "Correct. 50 checkpoints per VM, depending on storage."}
+      - {id: D, text: "64", explanation: "Incorrect. 64 is the number of disks per SCSI controller."}
+    answer: [C]
+    explanation: "Long chains also slow reads and consume space."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0008
+    difficulty: hard
+    type: single
+    question: "Why are checkpoints not a replacement for backups?"
+    choices:
+      - {id: A, text: "They cannot be applied while the VM is running", explanation: "Incorrect. Being unable to apply live is not the reason."}
+      - {id: B, text: "They are deleted automatically after 24 hours", explanation: "Incorrect. Checkpoints are not deleted on a schedule."}
+      - {id: C, text: "They cannot be exported", explanation: "Incorrect. Export-VMCheckpoint exists."}
+      - {id: D, text: "They depend on the original disk; lose it and they are lost", explanation: "Correct. A checkpoint is a differencing chain on the same storage."}
+    answer: [D]
+    explanation: "Use a real backup product (Windows Server Backup or third-party) for recovery."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0009
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about standard checkpoints are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "They capture the memory and device state of a running VM", explanation: "Correct. The running state, including open applications, is saved."}
+      - {id: B, text: "They use VSS inside the guest for application consistency", explanation: "Incorrect. That is how production checkpoints work."}
+      - {id: C, text: "Applying one can return a distributed application to an unexpected old state", explanation: "Correct. Replicated applications may break because their partners moved on."}
+      - {id: D, text: "They are the default type on Windows Server 2025", explanation: "Incorrect. Production is the default."}
+      - {id: E, text: "They cannot be created for Linux guests", explanation: "Incorrect. Standard checkpoints work for any guest."}
+    answer: [A, C]
+    explanation: "Use standard checkpoints for labs and development, production checkpoints for production workloads."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0010
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. The administrator wants to discard the 'Before-IIS' branch and everything that depends on it while keeping later production data. Which command removes the checkpoint and its children?"
+    exhibit: |-
+      PS C:\> Get-VMCheckpoint -VMName APP01 | Select-Object Name, ParentCheckpointName, CheckpointType
+
+      Name          ParentCheckpointName CheckpointType
+      ----          -------------------- --------------
+      Before-IIS                         Production
+      After-IIS     Before-IIS           Production
+      After-Patch   After-IIS            Production
+    choices:
+      - {id: A, text: "Remove-VMCheckpoint -VMName APP01 -Name Before-IIS -IncludeAllChildCheckpoints", explanation: "Correct. This removes the checkpoint and its subtree."}
+      - {id: B, text: "Remove-VMCheckpoint -VMName APP01 -Name Before-IIS", explanation: "Incorrect. This removes only that checkpoint and merges it, leaving children."}
+      - {id: C, text: "Restore-VMCheckpoint -VMName APP01 -Name Before-IIS", explanation: "Incorrect. This applies the checkpoint instead of removing it."}
+      - {id: D, text: "Remove-Item D:\\VMs\\APP01\\Virtual Hard Disks\\*.avhdx -Force -Recurse", explanation: "Incorrect. Deleting files breaks the chain."}
+    answer: [A]
+    explanation: "Removing checkpoints merges their data into the current state; it does not roll back the VM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0011
+    difficulty: easy
+    type: powershell
+    question: "Which cmdlet creates a checkpoint named Before-Update for VM APP01?"
+    choices:
+      - {id: A, text: "New-VMCheckpoint -VMName APP01 -Name Before-Update", explanation: "Incorrect. There is no New-VMCheckpoint cmdlet."}
+      - {id: B, text: "Checkpoint-VM -Name APP01 -SnapshotName Before-Update", explanation: "Correct. Checkpoint-VM creates the checkpoint."}
+      - {id: C, text: "Save-VM -Name APP01 -Checkpoint Before-Update", explanation: "Incorrect. Save-VM saves the running state, not a checkpoint."}
+      - {id: D, text: "Export-VMCheckpoint -VMName APP01 -Name Before-Update", explanation: "Incorrect. This exports an existing checkpoint."}
+    answer: [B]
+    explanation: "Get-VMCheckpoint (alias Get-VMSnapshot) lists the tree; Restore-VMCheckpoint applies one."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0012
+    difficulty: hard
+    type: single
+    question: "An administrator needs a standalone copy of VM APP01 exactly as it was at checkpoint 'Golden'. Which cmdlet does this?"
+    choices:
+      - {id: A, text: "Restore-VMCheckpoint with -Name Golden on a new host", explanation: "Incorrect. Restore changes the existing VM."}
+      - {id: B, text: "Copy-VMFile -SourcePath Golden.avhdx", explanation: "Incorrect. Copy-VMFile copies files into a guest."}
+      - {id: C, text: "Export-VMCheckpoint -VMName APP01 -Name Golden", explanation: "Correct. This exports the VM as it was at that checkpoint."}
+      - {id: D, text: "Merge-VHD -Path Golden.avhdx -DestinationPath E:\\Export", explanation: "Incorrect. Merging a checkpoint disk manually breaks the chain."}
+    answer: [C]
+    explanation: "The exported VM can then be imported with Import-VM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0013
+    difficulty: medium
+    type: single
+    question: "Where is the checkpoint file location changed, and what condition applies?"
+    choices:
+      - {id: A, text: "Set-VMHost -VirtualHardDiskPath; the host must have no VMs", explanation: "Incorrect. This sets the default disk path for new VMs."}
+      - {id: B, text: "Hyper-V Settings > Server > Checkpoints; the VMMS must be restarted", explanation: "Incorrect. The setting is per VM."}
+      - {id: C, text: "Set-VMHardDiskDrive -SnapshotPath; the VM must be running", explanation: "Incorrect. No such parameter exists."}
+      - {id: D, text: "Set-VM -SnapshotFileLocation; the VM must have no checkpoints", explanation: "Correct. The location can be changed only when no checkpoints exist."}
+    answer: [D]
+    explanation: "Default path is under C:\\ProgramData\\Microsoft\\Windows\\Hyper-V\\Snapshots unless the VM path was customized."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.h-q0014
+    difficulty: hard
+    type: single
+    question: "A domain controller VM is reverted with a checkpoint on Windows Server 2025 Hyper-V. Which feature protects against USN rollback?"
+    choices:
+      - {id: A, text: "VM-GenerationID", explanation: "Correct. AD detects the changed generation ID and applies safeguards."}
+      - {id: B, text: "The Heartbeat integration service", explanation: "Incorrect. Heartbeat only reports health."}
+      - {id: C, text: "Production checkpoints with ProductionOnly", explanation: "Incorrect. The type does not provide this safeguard."}
+      - {id: D, text: "Hyper-V Replica test failover", explanation: "Incorrect. Replica is unrelated."}
+    answer: [A]
+    explanation: "Backups remain the supported method for AD recovery; checkpoints of DCs should be used with care."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0015
+    difficulty: medium
+    type: single
+    question: "Which checkpoint setting creates checkpoints automatically when a VM starts?"
+    choices:
+      - {id: A, text: "CheckpointType Standard on the VM", explanation: "Incorrect. This only sets the type."}
+      - {id: B, text: "Automatic checkpoints (AutomaticCheckpointsEnabled)", explanation: "Correct. This creates a checkpoint at each start of the VM."}
+      - {id: C, text: "Set-VMHost -EnableEnhancedSessionMode", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "Hyper-V Replica additional hourly recovery points on the replica server", explanation: "Incorrect. Replica recovery points are on the replica server."}
+    answer: [B]
+    explanation: "Check it with Get-VM | Select-Object Name, AutomaticCheckpointsEnabled; defaults differ between client and server."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0016
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit. Disk performance of APP02 degrades over months. What is the most likely cause and fix?"
+    exhibit: |-
+      PS C:\> (Get-VMCheckpoint -VMName APP02).Count
+      37
+      PS C:\> Get-VMHardDiskDrive -VMName APP02 | Select-Object Path
+      Path
+      ----
+      D:\VMs\APP02\APP02_7C1E3B0D-2F4A-4D8E-9C77-1A2B3C4D5E6F.avhdx
+    choices:
+      - {id: A, text: "Dynamic Memory is starving the guest; switch to static memory", explanation: "Incorrect. The output shows a disk chain problem."}
+      - {id: B, text: "The VHDX is fixed size; convert it to dynamic", explanation: "Incorrect. Fixed disks perform best."}
+      - {id: C, text: "A long checkpoint chain; delete unneeded checkpoints", explanation: "Correct. Reads traverse many differencing disks."}
+      - {id: D, text: "The VM needs more virtual processors", explanation: "Incorrect. The CPU count is not the issue."}
+    answer: [C]
+    explanation: "Checkpoints are short-term tools; remove them after the change is validated."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0017
+    difficulty: easy
+    type: single
+    question: "Which checkpoint type should be used for a production SQL Server VM before applying an update?"
+    choices:
+      - {id: A, text: "Standard, so the open transactions are preserved in memory", explanation: "Incorrect. Restoring memory state can confuse replicated or transactional systems."}
+      - {id: B, text: "Disabled, because checkpoints are not supported for SQL", explanation: "Incorrect. Production checkpoints are supported."}
+      - {id: C, text: "Automatic, which takes a checkpoint at each start", explanation: "Incorrect. Automatic is a schedule, not a type."}
+      - {id: D, text: "Production", explanation: "Correct. It is application consistent through VSS and supported for production."}
+    answer: [D]
+    explanation: "After validating the update, delete the checkpoint to merge it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0018
+    difficulty: medium
+    type: single
+    question: "What is the difference between 'Apply' and 'Create Checkpoint and Apply' in Hyper-V Manager?"
+    choices:
+      - {id: A, text: "The second first saves the current state as a checkpoint", explanation: "Correct. So you can return to the present later."}
+      - {id: B, text: "There is no difference; both discard the current state", explanation: "Incorrect. Only Apply discards it."}
+      - {id: C, text: "Create Checkpoint and Apply merges all checkpoints first", explanation: "Incorrect. No merge is performed."}
+      - {id: D, text: "Apply works only on production checkpoints", explanation: "Incorrect. Both work for any type."}
+    answer: [A]
+    explanation: "Without saving first, changes since the checkpoint are lost on Apply."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0019
+    difficulty: hard
+    type: single
+    question: "A production checkpoint of a Linux guest fails with CheckpointType ProductionOnly. Which guest component is most likely missing or failing?"
+    choices:
+      - {id: A, text: "The Windows VSS writer for SQL Server", explanation: "Incorrect. Linux guests do not use Windows VSS."}
+      - {id: B, text: "The file system freeze support via the Linux integration daemons", explanation: "Correct. Linux production checkpoints use file system freeze."}
+      - {id: C, text: "The Remote Desktop Services service", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "The PowerShell Direct service (vmicvmsession) in the Linux guest", explanation: "Incorrect. Unrelated."}
+    answer: [B]
+    explanation: "With CheckpointType Production, Hyper-V would fall back to a standard checkpoint instead of failing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0020
+    difficulty: medium
+    type: multiple
+    question: "Which two cmdlets are valid for working with VM checkpoints? (Choose two.)"
+    choices:
+      - {id: A, text: "Restore-VMCheckpoint", explanation: "Correct. It applies a checkpoint."}
+      - {id: B, text: "Undo-VMCheckpoint", explanation: "Incorrect. No such cmdlet exists."}
+      - {id: C, text: "Rename-VMCheckpoint", explanation: "Correct. It renames a checkpoint."}
+      - {id: D, text: "Commit-VMCheckpoint", explanation: "Incorrect. No such cmdlet exists."}
+      - {id: E, text: "Merge-VMCheckpoint", explanation: "Incorrect. Merging happens when checkpoints are removed."}
+    answer: [A, C]
+    explanation: "Also Checkpoint-VM, Get-VMCheckpoint, Remove-VMCheckpoint and Export-VMCheckpoint."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0021
+    difficulty: medium
+    type: config-task
+    question: "On HV01, set VM APP01 to production-only checkpoints, take a checkpoint 'Before-Update', and after a failed update revert to it and start the VM. Later, after a successful retry, remove the checkpoint."
+    model_answer: |-
+      Set-VM -Name APP01 -CheckpointType ProductionOnly
+      Checkpoint-VM -Name APP01 -SnapshotName 'Before-Update'
+
+      # Update failed: revert
+      Restore-VMCheckpoint -VMName APP01 -Name 'Before-Update' -Confirm:$false
+      Start-VM -Name APP01
+
+      # Update succeeded later: merge the checkpoint
+      Remove-VMCheckpoint -VMName APP01 -Name 'Before-Update'
+      Get-VMCheckpoint -VMName APP01
+    explanation: "ProductionOnly fails instead of silently creating a standard checkpoint; applying a production checkpoint leaves the VM off."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original
+
+  - id: az-802-3.1.h-q0022
+    difficulty: easy
+    type: single
+    question: "What is the older name for Hyper-V checkpoints, still used by some cmdlet aliases?"
+    choices:
+      - {id: A, text: "Replicas", explanation: "Incorrect. Replicas are copies on another host."}
+      - {id: B, text: "Restore points", explanation: "Incorrect. That is a Windows System Restore term."}
+      - {id: C, text: "Snapshots", explanation: "Correct. Get-VMSnapshot is an alias of Get-VMCheckpoint."}
+      - {id: D, text: "Generations", explanation: "Incorrect. VM generation is unrelated."}
+    answer: [C]
+    explanation: "Checkpoint-VM takes -SnapshotName for historical reasons."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/maximum-scale-limits"]
+    source: original

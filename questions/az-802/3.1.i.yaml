@@ -1,0 +1,332 @@
+certification: az-802
+topic: "3.1.i"
+questions:
+  - id: az-802-3.1.i-q0001
+    difficulty: easy
+    type: single
+    question: "What happens to a clustered VM when its Hyper-V node fails unexpectedly?"
+    choices:
+      - {id: A, text: "It restarts on another node from shared storage", explanation: "Correct. Failover restarts the VM; in-memory state is lost."}
+      - {id: B, text: "It is live-migrated to another node without downtime", explanation: "Incorrect. Live migration requires the source node to be running."}
+      - {id: C, text: "It stays offline until the node returns", explanation: "Incorrect. The cluster brings it online elsewhere."}
+      - {id: D, text: "It is restored from its last Hyper-V Replica recovery point", explanation: "Incorrect. Replica is a separate DR mechanism."}
+    answer: [A]
+    explanation: "Live migration = planned move without downtime. Failover = restart after an unplanned failure."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0002
+    difficulty: easy
+    type: single
+    question: "Which storage feature lets every node of a Hyper-V cluster run VMs from the same volume simultaneously?"
+    choices:
+      - {id: A, text: "Storage Replica in synchronous mode between the nodes", explanation: "Incorrect. Storage Replica replicates volumes; it does not share them."}
+      - {id: B, text: "Cluster Shared Volumes (CSV)", explanation: "Correct. CSV volumes appear under C:\\ClusterStorage on every node."}
+      - {id: C, text: "Data Deduplication with the Hyper-V usage type", explanation: "Incorrect. Deduplication saves space but does not share volumes."}
+      - {id: D, text: "Distributed File System Replication (DFSR)", explanation: "Incorrect. DFSR is for file replication, not VM storage."}
+    answer: [B]
+    explanation: "CSV can be on SAN (iSCSI/FC), Storage Spaces Direct or similar shared storage."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0003
+    difficulty: medium
+    type: powershell
+    question: "Before maintenance on node HV01, which command moves all its roles to other nodes with live migration?"
+    choices:
+      - {id: A, text: "Stop-ClusterNode -Name HV01", explanation: "Incorrect. This stops the cluster service and causes failover, not live migration."}
+      - {id: B, text: "Move-ClusterGroup -Node HV01", explanation: "Incorrect. This moves one group to HV01."}
+      - {id: C, text: "Suspend-ClusterNode -Name HV01 -Drain", explanation: "Correct. Draining live-migrates VMs off the node and pauses it."}
+      - {id: D, text: "Remove-ClusterNode -Name HV01 -Force", explanation: "Incorrect. This evicts the node from the cluster."}
+    answer: [C]
+    explanation: "After maintenance: Resume-ClusterNode -Name HV01 -Failback Immediate."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0004
+    difficulty: medium
+    type: single
+    question: "Two domain controller VMs must not run on the same cluster node when possible. Which setting implements this?"
+    choices:
+      - {id: A, text: "Preferred owners for both VMs set to the same two nodes in order", explanation: "Incorrect. Preferred owners do not keep VMs apart."}
+      - {id: B, text: "Priority High on both VMs", explanation: "Incorrect. Priority only controls start order and preemption."}
+      - {id: C, text: "Cluster group sets with a dependency between the two VMs", explanation: "Incorrect. Group sets control start order."}
+      - {id: D, text: "AntiAffinityClassNames with the same value on both groups", explanation: "Correct. The cluster tries to place groups with the same class on different nodes."}
+    answer: [D]
+    explanation: "Anti-affinity is soft by default; the cluster still allows co-location if no other node is available."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0005
+    difficulty: medium
+    type: single
+    question: "What is the numeric value of the High priority for a clustered VM role?"
+    choices:
+      - {id: A, text: "3000", explanation: "Correct. 3000 is High."}
+      - {id: B, text: "1000", explanation: "Incorrect. 1000 is Low."}
+      - {id: C, text: "2000", explanation: "Incorrect. 2000 is Medium, the default."}
+      - {id: D, text: "0", explanation: "Incorrect. 0 means No Auto Start."}
+    answer: [A]
+    explanation: "High-priority VMs start first after failover and can preempt lower-priority VMs when resources are short."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0006
+    difficulty: hard
+    type: single
+    question: "A node briefly loses cluster communication because of a 30-second network blip. With default compute resiliency settings, what happens to its VMs?"
+    choices:
+      - {id: A, text: "They fail over immediately to other nodes", explanation: "Incorrect. Since Windows Server 2016, nodes go into the Isolated state first."}
+      - {id: B, text: "They keep running while the node is Isolated, for up to 240 seconds", explanation: "Correct. ResiliencyDefaultPeriod is 240 seconds by default."}
+      - {id: C, text: "They are paused until the node rejoins the cluster membership", explanation: "Incorrect. They continue running unmonitored."}
+      - {id: D, text: "They are saved to disk and restored later", explanation: "Incorrect. The VMs are not saved."}
+    answer: [B]
+    explanation: "A node that fails repeatedly (3 times within an hour by default) is quarantined for 7200 seconds."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0007
+    difficulty: medium
+    type: single
+    question: "By default, after how many failures within an hour is a cluster node placed into quarantine?"
+    choices:
+      - {id: A, text: "1", explanation: "Incorrect. A single failure leads to isolation handling, not quarantine."}
+      - {id: B, text: "5", explanation: "Incorrect. The default is lower."}
+      - {id: C, text: "3", explanation: "Correct. QuarantineThreshold defaults to 3."}
+      - {id: D, text: "10", explanation: "Incorrect. The default is lower."}
+    answer: [C]
+    explanation: "Quarantine lasts 7200 seconds (two hours) by default; VMs are drained from the node."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0008
+    difficulty: hard
+    type: multiple
+    question: "Live migration between two standalone (non-clustered) domain-joined hosts must be started remotely from an admin workstation. Which two settings are required? (Choose two.)"
+    choices:
+      - {id: A, text: "Kerberos as the live migration authentication protocol", explanation: "Correct. CredSSP needs you to be signed in to the source host; Kerberos works remotely."}
+      - {id: B, text: "CredSSP enabled for the workstation only", explanation: "Incorrect. CredSSP requires a session on the source host."}
+      - {id: C, text: "Constrained delegation for cifs and Microsoft Virtual System Migration Service", explanation: "Correct. Set on each host's computer object for the other host."}
+      - {id: D, text: "A failover cluster with CSV", explanation: "Incorrect. The hosts are standalone."}
+      - {id: E, text: "Hyper-V Replica enabled in both directions", explanation: "Incorrect. Replica is not needed for live migration."}
+    answer: [A, C]
+    explanation: "Also enable incoming/outgoing live migrations (Enable-VMMigration) and choose TCP/IP, Compression or SMB."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0009
+    difficulty: medium
+    type: single
+    question: "Which live migration performance option uses SMB, and can benefit from SMB Direct and SMB Multichannel?"
+    choices:
+      - {id: A, text: "TCP/IP", explanation: "Incorrect. Plain TCP/IP sends memory without SMB features."}
+      - {id: B, text: "Compression", explanation: "Incorrect. Compression uses CPU to reduce data, without SMB."}
+      - {id: C, text: "Quick migration", explanation: "Incorrect. Quick migration saves and restores the VM state."}
+      - {id: D, text: "SMB", explanation: "Correct. This option uses SMB 3, enabling RDMA and multichannel."}
+    answer: [D]
+    explanation: "Set it with Set-VMHost -VirtualMachineMigrationPerformanceOption SMB."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0010
+    difficulty: easy
+    type: single
+    question: "What is the role type used to make a VM highly available in Failover Cluster Manager?"
+    choices:
+      - {id: A, text: "Virtual Machine", explanation: "Correct. The VM becomes a clustered role that the cluster can move and restart."}
+      - {id: B, text: "Generic Service", explanation: "Incorrect. This protects a Windows service."}
+      - {id: C, text: "File Server", explanation: "Incorrect. This provides file shares."}
+      - {id: D, text: "Scale-Out File Server", explanation: "Incorrect. This provides SMB shares for application data."}
+    answer: [A]
+    explanation: "Use Add-ClusterVirtualMachineRole -VMName <name> in PowerShell."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0011
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. VM APP01 cannot be live-migrated from HV01 to HV02. What is the most likely cause?"
+    exhibit: |-
+      PS C:\> Invoke-Command -ComputerName HV01, HV02 { Get-VMSwitch | Select-Object Name } | Format-Table Name, PSComputerName
+
+      Name     PSComputerName
+      ----     --------------
+      External HV01
+      LAN      HV02
+    choices:
+      - {id: A, text: "APP01 uses Dynamic Memory", explanation: "Incorrect. Dynamic Memory VMs can be live-migrated."}
+      - {id: B, text: "HV02 has no virtual switch named 'External'", explanation: "Correct. Switch names must match on all nodes."}
+      - {id: C, text: "HV02 has fewer physical CPU cores than HV01", explanation: "Incorrect. Core count differences are allowed."}
+      - {id: D, text: "The CSV is owned by HV01", explanation: "Incorrect. CSV ownership does not block VM migration."}
+    answer: [B]
+    explanation: "Use identical switch names on every node, or fix the VM's adapter connection before migrating."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0012
+    difficulty: medium
+    type: single
+    question: "Which feature restarts or moves a clustered VM when a monitored service inside the guest fails?"
+    choices:
+      - {id: A, text: "Cluster-Aware Updating with a self-updating role", explanation: "Incorrect. CAU patches nodes."}
+      - {id: B, text: "Node fairness with AutoBalancerMode", explanation: "Incorrect. Node fairness balances load."}
+      - {id: C, text: "VM monitoring with Add-ClusterVMMonitoredItem", explanation: "Correct. The cluster watches a service in the guest and reacts to failures."}
+      - {id: D, text: "Storage QoS policies on the CSV", explanation: "Incorrect. QoS controls storage I/O."}
+    answer: [C]
+    explanation: "VM monitoring depends on guest integration and firewall rules for the monitoring channel."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0013
+    difficulty: medium
+    type: single
+    question: "Which witness type uses an Azure Storage account to provide a quorum vote?"
+    choices:
+      - {id: A, text: "Disk witness on a small shared LUN", explanation: "Incorrect. This uses a shared disk."}
+      - {id: B, text: "File share witness on a third server", explanation: "Incorrect. This uses an SMB share."}
+      - {id: C, text: "Node majority only, without a witness", explanation: "Incorrect. No witness is used."}
+      - {id: D, text: "Cloud Witness", explanation: "Correct. It stores the witness blob in Azure Storage."}
+    answer: [D]
+    explanation: "Cloud Witness suits stretched or two-node clusters without a third site."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0014
+    difficulty: hard
+    type: single
+    question: "A two-node Hyper-V cluster's nodes run different processor generations from the same vendor. Live migration fails due to processor incompatibility. What resolves it without new hardware?"
+    choices:
+      - {id: A, text: "Enable processor compatibility mode on the VMs (with the VMs off)", explanation: "Correct. It limits CPU features to a common set."}
+      - {id: B, text: "Enable nested virtualization on the VMs that move", explanation: "Incorrect. Nesting does not mask CPU features."}
+      - {id: C, text: "Switch migration to Compression", explanation: "Incorrect. The transport does not change CPU features."}
+      - {id: D, text: "Use Quick migration instead", explanation: "Incorrect. Quick migration still resumes the VM on a different CPU set."}
+    answer: [A]
+    explanation: "Set-VMProcessor -CompatibilityForMigrationEnabled $true; vendors cannot be mixed (Intel to AMD)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0015
+    difficulty: medium
+    type: single
+    question: "Which tool patches all nodes of a Hyper-V cluster one at a time, draining VMs before each node restarts?"
+    choices:
+      - {id: A, text: "Windows Server Update Services with automatic approval", explanation: "Incorrect. WSUS does not coordinate node draining."}
+      - {id: B, text: "Cluster-Aware Updating", explanation: "Correct. CAU drains, updates, restarts and resumes nodes in turn."}
+      - {id: C, text: "Azure Update Manager without maintenance configurations", explanation: "Incorrect. It does not drain cluster nodes by itself."}
+      - {id: D, text: "Storage Replica with automatic reversal", explanation: "Incorrect. Unrelated."}
+    answer: [B]
+    explanation: "CAU can run in self-updating or remote-updating mode."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0016
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit. After maintenance, the administrator wants the VMs that were drained to return to HV01 right away. Which command completes the task?"
+    exhibit: |-
+      PS C:\> Get-ClusterNode | Format-Table Name, State, DrainStatus
+
+      Name State  DrainStatus
+      ---- -----  -----------
+      HV01 Paused Completed
+      HV02 Up     NotInitiated
+    choices:
+      - {id: A, text: "Start-ClusterNode -Name HV01", explanation: "Incorrect. The node is paused, not stopped."}
+      - {id: B, text: "Move-ClusterVirtualMachineRole -Name * -Node HV01", explanation: "Incorrect. This moves every VM, not only the drained ones."}
+      - {id: C, text: "Resume-ClusterNode -Name HV01 -Failback Immediate", explanation: "Correct. It resumes the node and fails back its drained roles."}
+      - {id: D, text: "Set-ClusterGroup -Failback Immediate", explanation: "Incorrect. This is not a valid way to resume the node."}
+    answer: [C]
+    explanation: "Without -Failback, the node resumes but the VMs stay where they are."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0017
+    difficulty: easy
+    type: single
+    question: "Which migration type moves a running VM to another node with no noticeable downtime?"
+    choices:
+      - {id: A, text: "Quick migration", explanation: "Incorrect. Quick migration saves and restores the VM, causing a short outage."}
+      - {id: B, text: "Failover", explanation: "Incorrect. Failover restarts the VM."}
+      - {id: C, text: "Export and import", explanation: "Incorrect. The VM is offline during export/import."}
+      - {id: D, text: "Live migration", explanation: "Correct. Memory is copied while the VM runs, then the VM switches over."}
+    answer: [D]
+    explanation: "Storage migration moves disks; shared-nothing live migration moves both VM and storage without a cluster."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0018
+    difficulty: medium
+    type: multiple
+    question: "Which two components are typical requirements of a Hyper-V failover cluster? (Choose two.)"
+    choices:
+      - {id: A, text: "Shared storage such as CSV on SAN or Storage Spaces Direct", explanation: "Correct. VM files must be reachable from every node."}
+      - {id: B, text: "A Hyper-V Replica Broker on every node", explanation: "Incorrect. The broker is only needed when using Replica with a cluster."}
+      - {id: C, text: "Matching virtual switch names on all nodes", explanation: "Correct. A VM's adapter must find its switch on the target node."}
+      - {id: D, text: "Dynamic Memory enabled on all VMs", explanation: "Incorrect. Memory type is unrelated."}
+      - {id: E, text: "Enhanced session mode enabled on all nodes", explanation: "Incorrect. Unrelated."}
+    answer: [A, C]
+    explanation: "Also needed: a quorum witness and networks for management, live migration and storage."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0019
+    difficulty: hard
+    type: single
+    question: "Which Windows Server 2025 capability allows a Hyper-V cluster whose nodes are not joined to Active Directory, while still supporting live migration?"
+    choices:
+      - {id: A, text: "Hyper-V workgroup clusters", explanation: "Correct. Windows Server 2025 supports workgroup Hyper-V clusters with live migration."}
+      - {id: B, text: "Stretched clusters with Storage Replica", explanation: "Incorrect. Stretched clusters still need AD or other configuration."}
+      - {id: C, text: "Cluster sets across several domains", explanation: "Incorrect. Cluster sets aggregate clusters."}
+      - {id: D, text: "Guest clusters with shared VHD Sets", explanation: "Incorrect. Guest clusters run inside VMs."}
+    answer: [A]
+    explanation: "Workgroup clusters use certificate-based authentication between nodes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0020
+    difficulty: medium
+    type: single
+    question: "What does guest clustering protect that host clustering does not?"
+    choices:
+      - {id: A, text: "The physical storage array", explanation: "Incorrect. Neither protects the array itself."}
+      - {id: B, text: "The application inside the VMs", explanation: "Correct. A clustered application fails over between VMs."}
+      - {id: C, text: "The hypervisor scheduler", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "The virtual switch configuration", explanation: "Incorrect. Unrelated."}
+    answer: [B]
+    explanation: "Guest clusters can use shared VHDX/VHD Set disks; host clusters protect against host failures."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0021
+    difficulty: hard
+    type: config-task
+    question: "In cluster CLU-HV (nodes HV01 and HV02), make existing VM APP01 (stored on C:\\ClusterStorage\\Volume1) highly available, give it High priority, keep DC01 and DC02 on different nodes, then drain HV01 for maintenance and resume it with failback."
+    model_answer: |-
+      Add-ClusterVirtualMachineRole -VMName APP01 -Cluster CLU-HV
+      (Get-ClusterGroup -Name APP01).Priority = 3000
+
+      $class = New-Object System.Collections.Specialized.StringCollection
+      $class.Add('DomainControllers') | Out-Null
+      (Get-ClusterGroup -Name DC01).AntiAffinityClassNames = $class
+      (Get-ClusterGroup -Name DC02).AntiAffinityClassNames = $class
+
+      Suspend-ClusterNode -Name HV01 -Drain
+      # ...maintenance...
+      Resume-ClusterNode -Name HV01 -Failback Immediate
+    explanation: "Add the VM role, set priority 3000, use AntiAffinityClassNames, drain with Suspend-ClusterNode and resume with -Failback."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original
+
+  - id: az-802-3.1.i-q0022
+    difficulty: easy
+    type: single
+    question: "Which command moves clustered VM APP01 to node HV02 using live migration?"
+    choices:
+      - {id: A, text: "Move-VM -Name APP01 -DestinationHost HV02 -IncludeStorage", explanation: "Incorrect. For clustered VMs, use the cluster cmdlets so the role moves."}
+      - {id: B, text: "Move-ClusterGroup -Name APP01 -Node HV02 -MigrationType Quick", explanation: "Incorrect. Quick migration causes downtime."}
+      - {id: C, text: "Move-ClusterVirtualMachineRole -Name APP01 -Node HV02 -MigrationType Live", explanation: "Correct. This live-migrates the clustered role."}
+      - {id: D, text: "Start-VM -Name APP01 -ComputerName HV02", explanation: "Incorrect. This starts a VM; it does not migrate."}
+    answer: [C]
+    explanation: "Failover Cluster Manager > Move > Live Migration does the same."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/live-migration-overview"]
+    source: original

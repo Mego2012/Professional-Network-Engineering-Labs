@@ -1,0 +1,328 @@
+certification: az-802
+topic: "3.2.a"
+questions:
+  - id: az-802-3.2.a-q0001
+    difficulty: easy
+    type: single
+    question: "Which Azure VM disk should never hold data that must survive a redeployment or deallocation?"
+    choices:
+      - {id: A, text: "The temporary disk", explanation: "Correct. The temporary disk is not a managed disk and can be lost."}
+      - {id: B, text: "The OS disk", explanation: "Incorrect. The OS disk is a persistent managed disk."}
+      - {id: C, text: "A Premium SSD data disk", explanation: "Incorrect. Data disks are persistent managed disks."}
+      - {id: D, text: "A Standard SSD data disk with ZRS", explanation: "Incorrect. ZRS managed disks are persistent."}
+    answer: [A]
+    explanation: "Use the temporary disk only for page files, swap or tempdb-style data."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"]
+    source: original
+
+  - id: az-802-3.2.a-q0002
+    difficulty: easy
+    type: multiple
+    question: "Which two managed disk types cannot be used as the OS disk of an Azure VM? (Choose two.)"
+    choices:
+      - {id: A, text: "Ultra Disk", explanation: "Correct. Ultra Disks are data disks only."}
+      - {id: B, text: "Premium SSD", explanation: "Incorrect. Premium SSD can be an OS disk."}
+      - {id: C, text: "Premium SSD v2", explanation: "Correct. Premium SSD v2 is data disk only."}
+      - {id: D, text: "Standard SSD", explanation: "Incorrect. Standard SSD can be an OS disk."}
+      - {id: E, text: "Standard HDD", explanation: "Incorrect. Standard HDD can still be an OS disk until its announced retirement."}
+    answer: [A, C]
+    explanation: "Premium SSD v2 and Ultra Disk also do not support host caching."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"]
+    source: original
+
+  - id: az-802-3.2.a-q0003
+    difficulty: medium
+    type: single
+    question: "What is the default host caching setting for an Azure VM's OS disk?"
+    choices:
+      - {id: A, text: "None", explanation: "Incorrect. None is only supported on data disks."}
+      - {id: B, text: "ReadWrite", explanation: "Correct. OS disks default to ReadWrite caching."}
+      - {id: C, text: "ReadOnly", explanation: "Incorrect. ReadOnly is the default for data disks."}
+      - {id: D, text: "WriteOnly", explanation: "Incorrect. This is not an Azure caching option."}
+    answer: [B]
+    explanation: "Data disks default to ReadOnly; None is supported only on data disks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/premium-storage-performance"]
+    source: original
+
+  - id: az-802-3.2.a-q0004
+    difficulty: hard
+    type: single
+    question: "A Windows Server VM in Azure will be promoted to a domain controller. Where should NTDS.dit and SYSVOL be placed?"
+    choices:
+      - {id: A, text: "On the OS disk with the default ReadWrite host caching", explanation: "Incorrect. Write caching risks AD consistency."}
+      - {id: B, text: "On the temporary disk for best performance", explanation: "Incorrect. The temporary disk is not persistent."}
+      - {id: C, text: "On a data disk with host caching set to None", explanation: "Correct. Write-through storage protects AD database integrity."}
+      - {id: D, text: "On a data disk with ReadOnly caching", explanation: "Incorrect. AD guidance is to disable caching for its data disk."}
+    answer: [C]
+    explanation: "Create a separate data disk, set caching to None, and select it during DC promotion."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/premium-storage-performance"]
+    source: original
+
+  - id: az-802-3.2.a-q0005
+    difficulty: medium
+    type: single
+    question: "Which statement about resizing Azure managed disks is correct?"
+    choices:
+      - {id: A, text: "Disks can be shrunk after the guest partition is reduced", explanation: "Incorrect. Shrinking managed disks is not supported."}
+      - {id: B, text: "Disks can only be resized by recreating them", explanation: "Incorrect. Expansion is supported in place."}
+      - {id: C, text: "OS disks can be resized only while the VM runs", explanation: "Incorrect. The OS disk requires deallocation."}
+      - {id: D, text: "Disks can be expanded but not shrunk", explanation: "Correct. Only increases are supported; then extend the volume in Windows."}
+    answer: [D]
+    explanation: "After expanding, use Disk Management or Resize-Partition inside the guest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/expand-disks"]
+    source: original
+
+  - id: az-802-3.2.a-q0006
+    difficulty: medium
+    type: single
+    question: "An administrator must expand the OS disk of VM WEB01 from 127 GiB to 256 GiB. What must be done first?"
+    choices:
+      - {id: A, text: "Stop (deallocate) the VM", explanation: "Correct. Expand without downtime applies to data disks only."}
+      - {id: B, text: "Enable host caching None on the OS disk", explanation: "Incorrect. Caching does not control resizing."}
+      - {id: C, text: "Detach the OS disk while the VM runs", explanation: "Incorrect. An OS disk cannot be detached from a running VM."}
+      - {id: D, text: "Convert the disk to Premium SSD v2", explanation: "Incorrect. Premium SSD v2 cannot be an OS disk."}
+    answer: [A]
+    explanation: "Data disks can often be expanded without deallocation, subject to documented limits."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/expand-disks"]
+    source: original
+
+  - id: az-802-3.2.a-q0007
+    difficulty: easy
+    type: single
+    question: "Which encryption is always enabled for Azure managed disks without any configuration?"
+    choices:
+      - {id: A, text: "Azure Disk Encryption with BitLocker in the guest", explanation: "Incorrect. ADE must be enabled explicitly."}
+      - {id: B, text: "Server-side encryption with platform-managed keys", explanation: "Correct. SSE is on by default for managed disks."}
+      - {id: C, text: "Encryption at host with customer-managed keys", explanation: "Incorrect. Encryption at host must be enabled."}
+      - {id: D, text: "Confidential disk encryption with a vTPM", explanation: "Incorrect. This needs confidential VM sizes."}
+    answer: [B]
+    explanation: "SSE can use customer-managed keys through a Disk Encryption Set."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview"]
+    source: original
+
+  - id: az-802-3.2.a-q0008
+    difficulty: hard
+    type: single
+    question: "Server-side encryption does not cover the temporary disk or disk caches. Which option extends encryption to them?"
+    choices:
+      - {id: A, text: "A Disk Encryption Set with customer-managed keys", explanation: "Incorrect. DES changes the key, not the coverage."}
+      - {id: B, text: "Azure Storage account encryption scopes", explanation: "Incorrect. These apply to blobs in storage accounts."}
+      - {id: C, text: "Encryption at host", explanation: "Correct. It encrypts temp disks and caches, with data flowing encrypted to storage."}
+      - {id: D, text: "Double encryption on a Disk Encryption Set", explanation: "Incorrect. This adds a second layer at rest, not cache coverage."}
+    answer: [C]
+    explanation: "Microsoft recommends encryption at host for new VMs; Azure Disk Encryption is scheduled for retirement."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview"]
+    source: original
+
+  - id: az-802-3.2.a-q0009
+    difficulty: medium
+    type: single
+    question: "What should administrators of VMs that use Azure Disk Encryption (ADE) plan for?"
+    choices:
+      - {id: A, text: "Nothing; ADE is the recommended long-term option", explanation: "Incorrect. ADE is scheduled for retirement."}
+      - {id: B, text: "Converting all managed disks back to unmanaged VHD blobs", explanation: "Incorrect. Unmanaged disks are not the target."}
+      - {id: C, text: "Switching to BitLocker To Go in the guest", explanation: "Incorrect. This is not an Azure option."}
+      - {id: D, text: "Migrating to encryption at host before ADE retires", explanation: "Correct. Microsoft announced ADE retirement and recommends encryption at host."}
+    answer: [D]
+    explanation: "The documentation states that ADE workloads must migrate before the retirement date to avoid unlock failures."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview"]
+    source: original
+
+  - id: az-802-3.2.a-q0010
+    difficulty: easy
+    type: powershell
+    question: "Which commands attach a new 512 GiB Premium SSD data disk at LUN 1 to an existing VM?"
+    choices:
+      - {id: A, text: "New-AzDiskConfig + New-AzDisk, then Add-AzVMDataDisk -Lun 1 and Update-AzVM", explanation: "Correct. Create the disk, add it to the VM model, then apply."}
+      - {id: B, text: "New-AzVM -DataDiskSizeInGb 512 -Lun 1", explanation: "Incorrect. New-AzVM creates a VM."}
+      - {id: C, text: "Add-AzDisk -VMName APP01 -SizeGB 512 -Sku Premium_LRS -Lun 1 -Attach", explanation: "Incorrect. No such cmdlet exists."}
+      - {id: D, text: "Set-AzVMOSDisk -DiskSizeInGB 512", explanation: "Incorrect. This configures the OS disk."}
+    answer: [A]
+    explanation: "Then initialize and format the disk inside Windows."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/attach-disk-ps"]
+    source: original
+
+  - id: az-802-3.2.a-q0011
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. A SQL Server VM needs low latency for tempdb. Which disk is the right place for tempdb files?"
+    exhibit: |-
+      PS C:\> (Get-AzVM -ResourceGroupName rg-sql -Name SQL01).StorageProfile.DataDisks | Select-Object Lun, Name, DiskSizeGB, Caching
+
+      Lun Name          DiskSizeGB Caching
+      --- ----          ---------- -------
+        0 SQL01-data01        1024 ReadOnly
+        1 SQL01-log01          512 None
+    choices:
+      - {id: A, text: "Disk with LUN 0, because it has ReadOnly caching", explanation: "Incorrect. LUN 0 holds data files; tempdb can use the temp disk instead."}
+      - {id: B, text: "The temporary disk (D:)", explanation: "Correct. Tempdb is recreated at startup and benefits from the local disk."}
+      - {id: C, text: "The OS disk with ReadWrite caching", explanation: "Incorrect. The OS disk is not recommended for databases."}
+      - {id: D, text: "A new Standard HDD data disk", explanation: "Incorrect. HDD increases latency."}
+    answer: [B]
+    explanation: "Configure SQL Server to recreate the tempdb folder on D: at startup."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"]
+    source: original
+
+  - id: az-802-3.2.a-q0012
+    difficulty: hard
+    type: single
+    question: "A Windows VM needs 120,000 IOPS on one data disk with performance that can be tuned independently of capacity. Which disk type fits?"
+    choices:
+      - {id: A, text: "Premium SSD P80", explanation: "Incorrect. Premium SSD maximum IOPS is far lower."}
+      - {id: B, text: "Standard SSD E80", explanation: "Incorrect. Standard SSD is much lower."}
+      - {id: C, text: "Ultra Disk", explanation: "Correct. Ultra Disk supports up to 400,000 IOPS with adjustable performance."}
+      - {id: D, text: "Premium SSD v2", explanation: "Incorrect. Premium SSD v2 maximum IOPS is 80,000."}
+    answer: [C]
+    explanation: "Premium SSD v2 and Ultra let you set IOPS and throughput separately from size."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"]
+    source: original
+
+  - id: az-802-3.2.a-q0013
+    difficulty: medium
+    type: single
+    question: "Which redundancy option keeps a managed disk available if one availability zone in the region fails?"
+    choices:
+      - {id: A, text: "LRS", explanation: "Incorrect. LRS keeps copies within one datacenter."}
+      - {id: B, text: "GRS", explanation: "Incorrect. Managed disks do not offer GRS."}
+      - {id: C, text: "RA-GRS", explanation: "Incorrect. This is a storage account option."}
+      - {id: D, text: "ZRS", explanation: "Correct. Zone-redundant storage replicates the disk across three zones."}
+    answer: [D]
+    explanation: "ZRS is available for Premium SSD and Standard SSD; Ultra Disks are LRS only."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"]
+    source: original
+
+  - id: az-802-3.2.a-q0014
+    difficulty: hard
+    type: single
+    question: "A data disk with Standard SSD is 2 TiB and must grow to 6 TiB without downtime. Why does the online expansion fail?"
+    choices:
+      - {id: A, text: "Disks of 4 TiB or less must be deallocated or detached to grow past 4 TiB", explanation: "Correct. This is a documented limitation of expanding without downtime."}
+      - {id: B, text: "Standard SSD cannot be expanded at all", explanation: "Incorrect. It can be expanded."}
+      - {id: C, text: "The VM has ReadOnly caching on the disk", explanation: "Incorrect. Caching does not affect online expansion."}
+      - {id: D, text: "Standard SSD disks are limited to a maximum size of 4 TiB in every region", explanation: "Incorrect. Standard SSD supports up to 32 TiB."}
+    answer: [A]
+    explanation: "Premium SSD v2 and Ultra Disk do not have this 4 TiB limitation."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/expand-disks"]
+    source: original
+
+  - id: az-802-3.2.a-q0015
+    difficulty: easy
+    type: single
+    question: "After expanding an Azure data disk, what must the administrator do inside Windows to use the extra space?"
+    choices:
+      - {id: A, text: "Nothing; Windows extends the volume automatically", explanation: "Incorrect. The partition must be extended."}
+      - {id: B, text: "Extend the volume with Disk Management or Resize-Partition", explanation: "Correct. The guest partition does not grow by itself."}
+      - {id: C, text: "Reinstall the Azure VM Agent so it can extend volumes automatically", explanation: "Incorrect. The agent does not manage volumes."}
+      - {id: D, text: "Convert the disk to dynamic in Disk Management", explanation: "Incorrect. This is not needed."}
+    answer: [B]
+    explanation: "Rescan disks if the new size is not visible yet."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/expand-disks"]
+    source: original
+
+  - id: az-802-3.2.a-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about the Azure temporary disk on Windows VMs are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It usually appears as drive D:", explanation: "Correct. Windows images assign D: to the temporary disk."}
+      - {id: B, text: "It is encrypted by server-side encryption", explanation: "Incorrect. SSE does not cover the temporary disk."}
+      - {id: C, text: "It is suitable for the page file", explanation: "Correct. The page file can be placed on it."}
+      - {id: D, text: "It is billed as a managed disk", explanation: "Incorrect. The temporary disk is included with the VM size."}
+      - {id: E, text: "It keeps data after deallocation", explanation: "Incorrect. Data can be lost on deallocation."}
+    answer: [A, C]
+    explanation: "Some VM sizes have no temporary disk; check the size table."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview"]
+    source: original
+
+  - id: az-802-3.2.a-q0017
+    difficulty: medium
+    type: single
+    question: "Which resource is needed to use customer-managed keys for server-side encryption of managed disks?"
+    choices:
+      - {id: A, text: "A Recovery Services vault", explanation: "Incorrect. This is for backups."}
+      - {id: B, text: "A storage account with infrastructure encryption", explanation: "Incorrect. Managed disks do not use your storage account."}
+      - {id: C, text: "A Disk Encryption Set linked to a Key Vault key", explanation: "Correct. The DES references the key used to encrypt disks."}
+      - {id: D, text: "A Log Analytics workspace", explanation: "Incorrect. Unrelated."}
+    answer: [C]
+    explanation: "The DES identity must have access to the key in Azure Key Vault or Managed HSM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption-overview"]
+    source: original
+
+  - id: az-802-3.2.a-q0018
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit. The administrator wants to change caching on LUN 2 to None for a write-heavy log disk. Which commands apply it?"
+    exhibit: |-
+      PS C:\> $vm = Get-AzVM -ResourceGroupName rg-app -Name APP02
+      PS C:\> $vm.StorageProfile.DataDisks | Select-Object Lun, Name, Caching
+      Lun Name   Caching
+      --- ----   -------
+        1 DATA01 ReadOnly
+        2 LOG02  ReadOnly
+    choices:
+      - {id: A, text: "Set-AzDisk -DiskName LOG02 -Caching None", explanation: "Incorrect. Caching is a VM disk attachment setting, not a disk resource setting."}
+      - {id: B, text: "Update-AzDisk -ResourceGroupName rg-app -DiskName LOG02 -Caching None", explanation: "Incorrect. No such parameter."}
+      - {id: C, text: "Set-AzVMOSDisk -Caching None", explanation: "Incorrect. This targets the OS disk."}
+      - {id: D, text: "Set-AzVMDataDisk -VM $vm -Lun 2 -Caching None, then Update-AzVM", explanation: "Correct. This changes the data disk attachment caching."}
+    answer: [D]
+    explanation: "Changing caching may briefly detach and reattach the disk; plan accordingly."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/premium-storage-performance"]
+    source: original
+
+  - id: az-802-3.2.a-q0019
+    difficulty: easy
+    type: single
+    question: "Which disk type is the lowest-cost option for infrequently accessed, non-critical data disks?"
+    choices:
+      - {id: A, text: "Standard HDD", explanation: "Correct. HDD is the lowest cost tier."}
+      - {id: B, text: "Premium SSD", explanation: "Incorrect. Premium is optimized for performance."}
+      - {id: C, text: "Ultra Disk", explanation: "Incorrect. Ultra is the highest performance tier."}
+      - {id: D, text: "Premium SSD v2", explanation: "Incorrect. Premium SSD v2 targets demanding workloads."}
+    answer: [A]
+    explanation: "Standard SSD is a good default for light production workloads."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"]
+    source: original
+
+  - id: az-802-3.2.a-q0020
+    difficulty: medium
+    type: single
+    question: "Which tool can migrate a Windows VM's disks from Standard SSD to Premium SSD?"
+    choices:
+      - {id: A, text: "Azure File Sync", explanation: "Incorrect. It syncs file shares."}
+      - {id: B, text: "Change the disk SKU while the VM is deallocated", explanation: "Correct. The SKU can be changed while the disk is not attached to a running VM."}
+      - {id: C, text: "Storage Replica in Azure", explanation: "Incorrect. It replicates volumes between servers."}
+      - {id: D, text: "AzCopy into a new storage account", explanation: "Incorrect. Managed disks are not copied this way for SKU changes."}
+    answer: [B]
+    explanation: "Deallocate the VM, change the SKU, then start the VM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"]
+    source: original
+
+  - id: az-802-3.2.a-q0021
+    difficulty: hard
+    type: config-task
+    question: "For VM DC03 (resource group rg-identity, region westeurope), create and attach a 64 GiB Premium SSD data disk named DC03-ntds at LUN 0 with host caching None for AD DS, and show the result."
+    model_answer: |-
+      $vm = Get-AzVM -ResourceGroupName rg-identity -Name DC03
+      $cfg = New-AzDiskConfig -Location westeurope -CreateOption Empty -DiskSizeGB 64 -SkuName Premium_LRS
+      $disk = New-AzDisk -ResourceGroupName rg-identity -DiskName DC03-ntds -Disk $cfg
+      $vm = Add-AzVMDataDisk -VM $vm -Name DC03-ntds -CreateOption Attach -ManagedDiskId $disk.Id -Lun 0 -Caching None
+      Update-AzVM -ResourceGroupName rg-identity -VM $vm
+      (Get-AzVM -ResourceGroupName rg-identity -Name DC03).StorageProfile.DataDisks | Select-Object Lun, Name, Caching
+      # Then initialize/format the disk in Windows and choose it for NTDS and SYSVOL during promotion
+    explanation: "AD DS files belong on a data disk with caching None; the disk must be created, added to the VM model and applied."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types", "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/attach-disk-ps", "https://learn.microsoft.com/en-us/azure/virtual-machines/premium-storage-performance"]
+    source: original
+
+  - id: az-802-3.2.a-q0022
+    difficulty: easy
+    type: single
+    question: "What is the maximum size of a single Premium SSD managed disk?"
+    choices:
+      - {id: A, text: "4,095 GiB", explanation: "Incorrect. Larger sizes exist."}
+      - {id: B, text: "16,383 GiB", explanation: "Incorrect. Larger sizes exist."}
+      - {id: C, text: "32,767 GiB", explanation: "Correct. Premium SSD maxes out at 32,767 GiB."}
+      - {id: D, text: "65,536 GiB", explanation: "Incorrect. 65,536 GiB is the Ultra Disk and Premium SSD v2 maximum."}
+    answer: [C]
+    explanation: "Ultra Disk and Premium SSD v2 go up to 65,536 GiB."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview", "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"]
+    source: original

@@ -1,0 +1,329 @@
+certification: az-802
+topic: "3.2.e"
+questions:
+  - id: az-802-3.2.e-q0001
+    difficulty: easy
+    type: calculation
+    question: "How many IP addresses can be assigned to VMs in an Azure subnet 10.20.1.0/27?"
+    choices:
+      - {id: A, text: "27", explanation: "Correct. 32 addresses minus 5 reserved by Azure = 27."}
+      - {id: B, text: "32", explanation: "Incorrect. Azure reserves five addresses in every subnet."}
+      - {id: C, text: "30", explanation: "Incorrect. This is the classic on-premises count (network and broadcast removed)."}
+      - {id: D, text: "29", explanation: "Incorrect. Azure reserves more than three addresses."}
+    answer: [A]
+    explanation: "Azure reserves the first four addresses and the last address; the first usable here is 10.20.1.4."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0002
+    difficulty: easy
+    type: single
+    question: "What is the smallest IPv4 subnet size Azure allows in a virtual network?"
+    choices:
+      - {id: A, text: "/30", explanation: "Incorrect. Too small for Azure."}
+      - {id: B, text: "/29", explanation: "Correct. The smallest supported IPv4 subnet is /29 (3 usable addresses)."}
+      - {id: C, text: "/28", explanation: "Incorrect. Allowed, but not the smallest."}
+      - {id: D, text: "/32", explanation: "Incorrect. Host routes are not subnets."}
+    answer: [B]
+    explanation: "The largest is /2; IPv6 subnets must be /64."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0003
+    difficulty: medium
+    type: single
+    question: "A Windows Server DC in Azure needs a fixed private IP. Where should the static address be configured?"
+    choices:
+      - {id: A, text: "In the Windows network adapter TCP/IPv4 properties inside the VM", explanation: "Incorrect. Manual guest settings can break connectivity; keep the guest on DHCP."}
+      - {id: B, text: "In a DHCP reservation on the DC itself", explanation: "Incorrect. Azure's DHCP assigns VM addresses."}
+      - {id: C, text: "On the VM's network interface IP configuration in Azure", explanation: "Correct. Azure then always hands that address to the VM through DHCP."}
+      - {id: D, text: "On the public IP resource", explanation: "Incorrect. Public IPs do not set private addresses."}
+    answer: [C]
+    explanation: "Inside Windows the adapter remains set to obtain an address automatically."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0004
+    difficulty: medium
+    type: single
+    question: "What must happen before adding a second network interface to an existing Azure VM?"
+    choices:
+      - {id: A, text: "Nothing; NICs can be hot-added", explanation: "Incorrect. The VM must be stopped (deallocated)."}
+      - {id: B, text: "The VM must be moved to a new VNet", explanation: "Incorrect. NICs must be in the same VNet."}
+      - {id: C, text: "The VM must be resized to a single-NIC size", explanation: "Incorrect. The size must support the number of NICs."}
+      - {id: D, text: "The VM must be stopped (deallocated)", explanation: "Correct. Adding or removing NICs requires deallocation."}
+    answer: [D]
+    explanation: "All NICs of a VM must be in the same virtual network, though they can be in different subnets."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0005
+    difficulty: medium
+    type: single
+    question: "When can Accelerated Networking be enabled on an existing supported VM?"
+    choices:
+      - {id: A, text: "When the VM is stopped and deallocated", explanation: "Correct. Enable it on the NIC while the VM is deallocated."}
+      - {id: B, text: "At any time, while it runs", explanation: "Incorrect. It cannot be enabled on a running VM."}
+      - {id: C, text: "Only at VM creation", explanation: "Incorrect. It can be enabled later."}
+      - {id: D, text: "Only after moving to an availability zone", explanation: "Incorrect. Zones are unrelated."}
+    answer: [A]
+    explanation: "Accelerated Networking uses SR-IOV for lower latency and CPU usage."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/accelerated-networking-overview"]
+    source: original
+
+  - id: az-802-3.2.e-q0006
+    difficulty: easy
+    type: single
+    question: "Which priority range can be used for custom NSG rules?"
+    choices:
+      - {id: A, text: "1 to 65535", explanation: "Incorrect. Default rules use 65000-65500 and custom rules are limited."}
+      - {id: B, text: "100 to 4096", explanation: "Correct. Custom rule priorities must be in this range."}
+      - {id: C, text: "0 to 1000", explanation: "Incorrect. The range starts at 100."}
+      - {id: D, text: "65000 to 65500", explanation: "Incorrect. These are the default rules."}
+    answer: [B]
+    explanation: "Lower numbers are processed first; processing stops at the first match."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"]
+    source: original
+
+  - id: az-802-3.2.e-q0007
+    difficulty: medium
+    type: single
+    question: "For inbound traffic to a VM, in what order are NSGs evaluated?"
+    choices:
+      - {id: A, text: "NIC NSG first, then subnet NSG", explanation: "Incorrect. That is the outbound order."}
+      - {id: B, text: "Only the NIC NSG is evaluated", explanation: "Incorrect. Both are evaluated if present."}
+      - {id: C, text: "Subnet NSG first, then NIC NSG", explanation: "Correct. Inbound traffic must be allowed by both."}
+      - {id: D, text: "Whichever has the lower lowest-priority rule", explanation: "Incorrect. Order is fixed."}
+    answer: [C]
+    explanation: "Outbound traffic is evaluated by the NIC NSG first, then the subnet NSG."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works"]
+    source: original
+
+  - id: az-802-3.2.e-q0008
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. RDP from 198.51.100.10 to VM APP01 fails. Why?"
+    exhibit: |-
+      Inbound rules (NSG nsg-snet-app)
+      Priority Name              Port Protocol Source           Action
+      -------- ----              ---- -------- ------           ------
+      200      Deny-RDP-All      3389 TCP      Any              Deny
+      300      Allow-RDP-Admin   3389 TCP      198.51.100.10/32 Allow
+      65000    AllowVnetInBound  Any  Any      VirtualNetwork   Allow
+      65500    DenyAllInbound    Any  Any      Any              Deny
+    choices:
+      - {id: A, text: "Rule 300 is evaluated first", explanation: "Incorrect. Lower numbers are evaluated first."}
+      - {id: B, text: "The default DenyAllInBound overrides custom rules", explanation: "Incorrect. Default rules are evaluated last."}
+      - {id: C, text: "NSGs cannot filter RDP", explanation: "Incorrect. They can."}
+      - {id: D, text: "Rule 200 denies 3389 before rule 300 is reached", explanation: "Correct. Processing stops at the first match, priority 200."}
+    answer: [D]
+    explanation: "Change the priorities so the specific allow has a lower number than the deny."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"]
+    source: original
+
+  - id: az-802-3.2.e-q0009
+    difficulty: easy
+    type: single
+    question: "Which IP address is Azure's virtual public IP for platform services such as Azure DNS and the VM agent health checks?"
+    choices:
+      - {id: A, text: "168.63.129.16", explanation: "Correct. This address provides DNS, DHCP and health signals."}
+      - {id: B, text: "169.254.169.254", explanation: "Incorrect. This is the Instance Metadata Service."}
+      - {id: C, text: "10.0.0.1", explanation: "Incorrect. This is a typical subnet gateway."}
+      - {id: D, text: "192.0.2.1", explanation: "Incorrect. This is a documentation address."}
+    answer: [A]
+    explanation: "Do not block 168.63.129.16 in guest firewalls or NSG designs that need platform services."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/what-is-ip-address-168-63-129-16"]
+    source: original
+
+  - id: az-802-3.2.e-q0010
+    difficulty: medium
+    type: single
+    question: "Domain-joined Azure VMs must resolve corp.example.com through two DCs at 10.20.0.4 and 10.20.0.5. Where should DNS be configured?"
+    choices:
+      - {id: A, text: "In each VM's Windows adapter settings only", explanation: "Incorrect. Guest changes are overwritten by DHCP and are hard to manage."}
+      - {id: B, text: "Custom DNS servers on the VNet (or NIC)", explanation: "Correct. Azure DHCP then gives the DC addresses to VMs."}
+      - {id: C, text: "In an Azure Private DNS zone linked to the VNet", explanation: "Incorrect. Private zones don't host the AD-integrated zone with SRV records from the DCs."}
+      - {id: D, text: "On the public IP's DNS label", explanation: "Incorrect. Labels create public names."}
+    answer: [B]
+    explanation: "VMs pick up VNet DNS changes after a restart or DHCP renewal; DCs forward external names to 168.63.129.16 or other resolvers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0011
+    difficulty: hard
+    type: single
+    question: "New VNets created with recent API versions have private subnets by default. What does this mean for new Windows VMs without a public IP?"
+    choices:
+      - {id: A, text: "They cannot reach other VMs in the VNet", explanation: "Incorrect. Private subnets only affect default outbound internet access."}
+      - {id: B, text: "They automatically get a NAT gateway", explanation: "Incorrect. No NAT gateway is created automatically."}
+      - {id: C, text: "They need an explicit outbound method, e.g. NAT gateway", explanation: "Correct. Default outbound access is not provided."}
+      - {id: D, text: "They lose access to 168.63.129.16", explanation: "Incorrect. Platform services still work."}
+    answer: [C]
+    explanation: "Explicit methods: NAT gateway, Standard Load Balancer outbound rules, a public IP or a firewall/NVA route."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access"]
+    source: original
+
+  - id: az-802-3.2.e-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about multiple NICs on an Azure VM are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "All NICs must be in the same virtual network", explanation: "Correct. They can be in different subnets of that VNet."}
+      - {id: B, text: "Each NIC must be in a different VNet", explanation: "Incorrect. NICs must share a VNet."}
+      - {id: C, text: "The VM size limits the number of NICs", explanation: "Correct. Each size has a maximum NIC count."}
+      - {id: D, text: "Any number of NICs can be added to a running VM", explanation: "Incorrect. The VM must be deallocated."}
+      - {id: E, text: "Only the secondary NIC can have a public IP", explanation: "Incorrect. Public IPs can be on any IP configuration."}
+    answer: [A, C]
+    explanation: "The primary NIC carries the default route in the guest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0013
+    difficulty: medium
+    type: single
+    question: "Which NIC setting must be enabled on an Azure VM that routes traffic between subnets as a network virtual appliance?"
+    choices:
+      - {id: A, text: "Accelerated Networking", explanation: "Incorrect. It improves performance but does not allow forwarding."}
+      - {id: B, text: "A static public IP", explanation: "Incorrect. Unrelated to forwarding."}
+      - {id: C, text: "NSG flow logs", explanation: "Incorrect. Logs only."}
+      - {id: D, text: "IP forwarding", explanation: "Correct. Azure otherwise drops traffic not addressed to the NIC's IPs."}
+    answer: [D]
+    explanation: "Also enable routing inside Windows (for example RRAS) and add UDRs pointing to the appliance."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0014
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit. An administrator set a static IP inside Windows on VM APP02 and the VM is now unreachable. What is the correct fix?"
+    exhibit: |-
+      Azure NIC APP02-nic ipconfig1 : Private IP 10.20.1.12 (Dynamic)
+      Inside Windows (set manually):
+        IPv4 Address . . . : 10.20.1.50
+        Subnet Mask  . . . : 255.255.255.0
+        Default Gateway  . : 10.20.1.254
+    choices:
+      - {id: A, text: "Reset the guest to DHCP; set the static IP on the NIC", explanation: "Correct. Azure DHCP then gives the reserved address."}
+      - {id: B, text: "Add 10.20.1.50 to the NSG allow list", explanation: "Incorrect. The NSG is not the problem."}
+      - {id: C, text: "Reboot the VM to apply the guest setting", explanation: "Incorrect. The guest address doesn't match Azure's configuration."}
+      - {id: D, text: "Set 10.20.1.50 on the NIC and keep the guest setting", explanation: "Incorrect. The guest still has the wrong prefix/gateway settings and should use DHCP."}
+    answer: [A]
+    explanation: "Use the portal's Reset network interface or Run Command to recover a VM after guest network misconfiguration."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0015
+    difficulty: easy
+    type: single
+    question: "Which default NSG rule allows traffic between resources in the same virtual network?"
+    choices:
+      - {id: A, text: "AllowAzureLoadBalancerInBound", explanation: "Incorrect. It allows the load balancer probes."}
+      - {id: B, text: "AllowVnetInBound", explanation: "Correct. Priority 65000, VirtualNetwork to VirtualNetwork."}
+      - {id: C, text: "DenyAllInBound", explanation: "Incorrect. It denies traffic."}
+      - {id: D, text: "AllowInternetOutBound", explanation: "Incorrect. It is an outbound rule."}
+    answer: [B]
+    explanation: "Default inbound rules: AllowVnetInBound (65000), AllowAzureLoadBalancerInBound (65001), DenyAllInbound (65500)."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"]
+    source: original
+
+  - id: az-802-3.2.e-q0016
+    difficulty: medium
+    type: single
+    question: "Which service tag should an NSG rule use to allow traffic from the Azure load balancer health probes?"
+    choices:
+      - {id: A, text: "Internet service tag", explanation: "Incorrect. Too broad and not the probe source."}
+      - {id: B, text: "VirtualNetwork", explanation: "Incorrect. This covers the VNet address space."}
+      - {id: C, text: "AzureLoadBalancer", explanation: "Correct. This tag represents the health probe source."}
+      - {id: D, text: "AzureCloud", explanation: "Incorrect. Too broad."}
+    answer: [C]
+    explanation: "Service tags simplify rules for Azure platform addresses."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"]
+    source: original
+
+  - id: az-802-3.2.e-q0017
+    difficulty: hard
+    type: single
+    question: "Two NICs of a Windows VM are in different subnets. Traffic to a remote subnet always leaves through the primary NIC. Why?"
+    choices:
+      - {id: A, text: "The secondary NIC is disabled by Azure", explanation: "Incorrect. It is enabled."}
+      - {id: B, text: "Azure blocks routing on secondary NICs", explanation: "Incorrect. No such block."}
+      - {id: C, text: "The NSG on the secondary NIC denies outbound", explanation: "Incorrect. The routing table decides the egress NIC."}
+      - {id: D, text: "Only the primary NIC gets a default gateway", explanation: "Correct. Add routes in the guest to use the secondary NIC for specific destinations."}
+    answer: [D]
+    explanation: "Configure guest routes (route add / New-NetRoute) for traffic that should use the secondary NIC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0018
+    difficulty: medium
+    type: single
+    question: "Which feature provides private, stable outbound internet SNAT for a subnet of VMs without public IPs?"
+    choices:
+      - {id: A, text: "NAT gateway", explanation: "Correct. A NAT gateway gives the subnet explicit outbound connectivity."}
+      - {id: B, text: "Azure Bastion", explanation: "Incorrect. Bastion is for inbound admin access."}
+      - {id: C, text: "A Basic public IP", explanation: "Incorrect. Basic SKU is retired and not the outbound method."}
+      - {id: D, text: "Private DNS zone", explanation: "Incorrect. DNS does not provide connectivity."}
+    answer: [A]
+    explanation: "NAT gateway is the recommended explicit outbound method."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/default-outbound-access"]
+    source: original
+
+  - id: az-802-3.2.e-q0019
+    difficulty: easy
+    type: single
+    question: "Which Azure resource holds a VM's private IP addresses?"
+    choices:
+      - {id: A, text: "The virtual machine resource", explanation: "Incorrect. Addresses are on the NIC."}
+      - {id: B, text: "The network interface (IP configuration)", explanation: "Correct. Each NIC has one or more IP configurations."}
+      - {id: C, text: "The subnet", explanation: "Incorrect. The subnet defines the range."}
+      - {id: D, text: "The network security group on the subnet", explanation: "Incorrect. NSGs filter traffic."}
+    answer: [B]
+    explanation: "A NIC can have several IP configurations for multiple addresses."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0020
+    difficulty: hard
+    type: calculation
+    question: "An administrator needs at least 50 VM addresses in one Azure subnet and wants the smallest possible subnet. Which prefix is required?"
+    choices:
+      - {id: A, text: "/27", explanation: "Incorrect. 27 usable addresses."}
+      - {id: B, text: "/28", explanation: "Incorrect. 11 usable addresses."}
+      - {id: C, text: "/26", explanation: "Correct. 64 - 5 = 59 usable addresses, the smallest that fits 50."}
+      - {id: D, text: "/25", explanation: "Incorrect. 123 usable, larger than needed."}
+    answer: [C]
+    explanation: "Remember the 5 reserved addresses per subnet when sizing."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0021
+    difficulty: hard
+    type: config-task
+    question: "For VM DC03 in rg-identity, set the private IP of its NIC DC03-nic (ipconfig1, subnet snet-identity) to static 10.20.0.6, and configure VNet vnet-hub to use DNS servers 10.20.0.4 and 10.20.0.6. Use Azure PowerShell."
+    model_answer: |-
+      $nic = Get-AzNetworkInterface -ResourceGroupName rg-identity -Name DC03-nic
+      $nic.IpConfigurations[0].PrivateIpAllocationMethod = 'Static'
+      $nic.IpConfigurations[0].PrivateIpAddress = '10.20.0.6'
+      Set-AzNetworkInterface -NetworkInterface $nic
+
+      $vnet = Get-AzVirtualNetwork -ResourceGroupName rg-identity -Name vnet-hub
+      $vnet.DhcpOptions.DnsServers = @('10.20.0.4', '10.20.0.6')
+      Set-AzVirtualNetwork -VirtualNetwork $vnet
+      # Restart VMs (or renew DHCP) so they receive the new DNS servers
+    explanation: "Static private IPs are set on the NIC IP configuration; DNS servers are set on the VNet DhcpOptions; restart VMs to pick up DNS."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm"]
+    source: original
+
+  - id: az-802-3.2.e-q0022
+    difficulty: medium
+    type: single
+    question: "Which tool quickly shows whether an NSG rule is allowing or denying a specific flow to a VM?"
+    choices:
+      - {id: A, text: "Azure Advisor", explanation: "Incorrect. It gives recommendations."}
+      - {id: B, text: "Activity log", explanation: "Incorrect. It logs control-plane operations."}
+      - {id: C, text: "Azure Update Manager assessment reports", explanation: "Incorrect. Unrelated."}
+      - {id: D, text: "Network Watcher IP flow verify", explanation: "Correct. It tests a 5-tuple and reports the matching rule."}
+    answer: [D]
+    explanation: "Effective security rules on the NIC show the combined subnet and NIC rules."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface-vm", "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"]
+    source: original

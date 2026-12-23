@@ -1,0 +1,329 @@
+certification: az-802
+topic: "3.1.n"
+questions:
+  - id: az-802-3.1.n-q0001
+    difficulty: easy
+    type: single
+    question: "Which replication frequencies can be chosen for Hyper-V Replica between the primary and the replica server?"
+    choices:
+      - {id: A, text: "30 seconds, 5 minutes or 15 minutes", explanation: "Correct. These are the three supported frequencies."}
+      - {id: B, text: "Every 1, 5 or 10 minutes, set per VM", explanation: "Incorrect. These values are not offered."}
+      - {id: C, text: "Continuous synchronous replication", explanation: "Incorrect. Hyper-V Replica is asynchronous."}
+      - {id: D, text: "Every hour, with up to 24 points", explanation: "Incorrect. 24 refers to additional recovery points, not frequency."}
+    answer: [A]
+    explanation: "The RPO is roughly the frequency plus transfer time."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0002
+    difficulty: easy
+    type: single
+    question: "Which authentication and port does Hyper-V Replica use when both hosts are in the same trusted domain and encryption in transit is not required?"
+    choices:
+      - {id: A, text: "Certificates over HTTPS on port 443", explanation: "Incorrect. This is used for untrusted or non-domain hosts and encrypts data."}
+      - {id: B, text: "Kerberos over HTTP on port 80", explanation: "Correct. Kerberos with HTTP is the domain option; data is not encrypted."}
+      - {id: C, text: "NTLM over SMB on port 445", explanation: "Incorrect. Replica does not use SMB."}
+      - {id: D, text: "CredSSP over WinRM on port 5986", explanation: "Incorrect. WinRM is not the replica transport."}
+    answer: [B]
+    explanation: "Certificate-based authentication with HTTPS 443 encrypts traffic and works across untrusted sites."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0003
+    difficulty: medium
+    type: single
+    question: "Replication must go from a domain-joined primary to a workgroup replica server at a hosting provider. Which authentication must be used?"
+    choices:
+      - {id: A, text: "Kerberos over HTTP with a one-way forest trust to the provider", explanation: "Incorrect. A workgroup server cannot use Kerberos."}
+      - {id: B, text: "Kerberos over HTTPS with a shared secret", explanation: "Incorrect. Kerberos is not available on the workgroup server."}
+      - {id: C, text: "Certificate-based authentication over HTTPS", explanation: "Correct. Certificates authenticate hosts without a common domain."}
+      - {id: D, text: "Anonymous authentication over HTTP", explanation: "Incorrect. Anonymous authentication is not offered."}
+    answer: [C]
+    explanation: "Certificates need Server and Client Authentication purposes and must be trusted by both sides."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0004
+    difficulty: medium
+    type: single
+    question: "What is the maximum number of additional hourly recovery points Hyper-V Replica can keep?"
+    choices:
+      - {id: A, text: "4, plus one application-consistent snapshot", explanation: "Incorrect. The maximum is higher."}
+      - {id: B, text: "12, one for every VSS interval", explanation: "Incorrect. The VSS interval is a separate setting."}
+      - {id: C, text: "50, the same as the checkpoint limit", explanation: "Incorrect. 50 is the checkpoint limit."}
+      - {id: D, text: "24", explanation: "Correct. Up to 24 hourly recovery points can be kept."}
+    answer: [D]
+    explanation: "Application-consistent (VSS) snapshots can be taken every 1 to 12 hours."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0005
+    difficulty: medium
+    type: single
+    question: "Which failover type is started on the replica server, leaves the primary VM running and does not affect replication?"
+    choices:
+      - {id: A, text: "Test failover", explanation: "Correct. It creates a temporary '<VM> - Test' copy."}
+      - {id: B, text: "Planned failover from the primary server", explanation: "Incorrect. Planned failover stops the primary VM."}
+      - {id: C, text: "Unplanned failover with Complete-VMFailover", explanation: "Incorrect. Unplanned failover is for a lost primary."}
+      - {id: D, text: "Reverse replication after failback", explanation: "Incorrect. Reverse is a direction change."}
+    answer: [A]
+    explanation: "End a test with Stop-VMFailover to delete the test VM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0006
+    difficulty: hard
+    type: single
+    question: "During a planned failover, which command is run on the primary server after the VM is shut down?"
+    choices:
+      - {id: A, text: "Complete-VMFailover", explanation: "Incorrect. This commits an unplanned failover on the replica."}
+      - {id: B, text: "Start-VMFailover -Prepared", explanation: "Correct. It sends the remaining changes so no data is lost."}
+      - {id: C, text: "Start-VMFailover -AsTest", explanation: "Incorrect. This starts a test failover on the replica."}
+      - {id: D, text: "Set-VMReplication -Reverse", explanation: "Incorrect. This reverses direction on the new primary afterward."}
+    answer: [B]
+    explanation: "Then on the replica: Start-VMFailover, Set-VMReplication -Reverse, Start-VM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0007
+    difficulty: medium
+    type: single
+    question: "When is the Hyper-V Replica Broker role required?"
+    choices:
+      - {id: A, text: "Whenever replication crosses sites", explanation: "Incorrect. Standalone hosts across sites do not need it."}
+      - {id: B, text: "When certificate authentication is used", explanation: "Incorrect. Certificates do not require the broker."}
+      - {id: C, text: "When either side is a failover cluster", explanation: "Correct. The broker gives the cluster one replica endpoint name."}
+      - {id: D, text: "When extended replication is configured", explanation: "Incorrect. Extended replication does not require it by itself."}
+    answer: [C]
+    explanation: "Replica server settings are configured on the broker for a cluster."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/", "https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview"]
+    source: original
+
+  - id: az-802-3.1.n-q0008
+    difficulty: easy
+    type: powershell
+    question: "Which cmdlet enables a host to receive replicas?"
+    choices:
+      - {id: A, text: "Enable-VMReplication", explanation: "Incorrect. This enables replication for a VM on the primary."}
+      - {id: B, text: "Start-VMInitialReplication", explanation: "Incorrect. This starts the first copy of a VM."}
+      - {id: C, text: "Enable-VMMigration", explanation: "Incorrect. This enables live migration."}
+      - {id: D, text: "Set-VMReplicationServer", explanation: "Correct. It configures the host as a replica server, authentication and storage."}
+    answer: [D]
+    explanation: "Also enable the 'Hyper-V Replica HTTP Listener (TCP-In)' or HTTPS firewall rule."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0009
+    difficulty: medium
+    type: calculation
+    question: "A VM changes about 3.6 GB (decimal) of data per hour, spread evenly. With a 5-minute replication frequency, what average bandwidth is needed so each cycle is sent within its interval (ignore compression)?"
+    choices:
+      - {id: A, text: "About 8 Mbps", explanation: "Correct. 3.6 GB / 12 cycles = 300 MB per cycle; 300 MB x 8 / 300 s = 8 Mbps."}
+      - {id: B, text: "About 1 Mbps", explanation: "Incorrect. This is far below the required rate."}
+      - {id: C, text: "About 48 Mbps", explanation: "Incorrect. This mixes up minutes and seconds."}
+      - {id: D, text: "About 96 Mbps", explanation: "Incorrect. This sends the hourly total every 5 minutes."}
+    answer: [A]
+    explanation: "Bandwidth = change per cycle x 8 / interval in seconds; size for peaks above this average."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0010
+    difficulty: medium
+    type: single
+    question: "Which extended replication frequencies are available from the replica server to a third server?"
+    choices:
+      - {id: A, text: "30 seconds only", explanation: "Incorrect. 30 seconds is not available for extended replication."}
+      - {id: B, text: "5 or 15 minutes", explanation: "Correct. Extended replication supports 5 and 15 minutes."}
+      - {id: C, text: "30 seconds, 5 or 15 minutes", explanation: "Incorrect. 30 seconds is excluded."}
+      - {id: D, text: "Hourly only", explanation: "Incorrect. This is not a frequency option."}
+    answer: [B]
+    explanation: "Extended replication chains primary > replica > extended replica."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0011
+    difficulty: hard
+    type: single
+    question: "The primary site is lost. On the replica server, the administrator starts the VM from a recovery point and verifies the application. What finalizes the failover and removes other recovery points?"
+    choices:
+      - {id: A, text: "Stop-VMFailover", explanation: "Incorrect. This cancels a failover."}
+      - {id: B, text: "Resume-VMReplication -Resynchronize", explanation: "Incorrect. This repairs replication."}
+      - {id: C, text: "Complete-VMFailover", explanation: "Correct. It commits the chosen recovery point."}
+      - {id: D, text: "Start-VMInitialReplication", explanation: "Incorrect. This seeds replication."}
+    answer: [C]
+    explanation: "After the primary site returns, configure reverse replication to fail back."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0012
+    difficulty: medium
+    type: multiple
+    question: "Which two methods can be used for the initial replication of a large VM over a slow WAN? (Choose two.)"
+    choices:
+      - {id: A, text: "Send the initial copy using external media", explanation: "Correct. Export to a disk and import at the replica site."}
+      - {id: B, text: "Use Storage Replica for the first copy", explanation: "Incorrect. Storage Replica is a separate technology."}
+      - {id: C, text: "Use an existing restored VM on the replica server as the initial copy", explanation: "Correct. A backup-restored VM can seed replication."}
+      - {id: D, text: "Copy the VHDX through PowerShell Direct", explanation: "Incorrect. PowerShell Direct works only within one host."}
+      - {id: E, text: "Increase the frequency to 30 seconds", explanation: "Incorrect. Frequency does not seed data."}
+    answer: [A, C]
+    explanation: "Network transfer can also be scheduled for off-hours."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0013
+    difficulty: medium
+    type: single
+    question: "The replica site uses a different subnet. How can the replica VM get the right IP address after failover?"
+    choices:
+      - {id: A, text: "Edit the guest's IP settings manually inside the replica before each failover", explanation: "Incorrect. Not practical and requires access to the guest."}
+      - {id: B, text: "Enable DHCP guard on the replica VM", explanation: "Incorrect. DHCP guard is a security setting."}
+      - {id: C, text: "Use a private virtual switch at the replica site", explanation: "Incorrect. The VM would be isolated."}
+      - {id: D, text: "Configure failover TCP/IP settings on the replica VM's adapter", explanation: "Correct. Hyper-V injects the alternate IP at failover through integration services."}
+    answer: [D]
+    explanation: "Set-VMNetworkAdapterFailoverConfiguration sets the alternate IPv4/IPv6 settings."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0014
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit. What does it indicate and what is a likely remedy?"
+    exhibit: |-
+      PS C:\> Measure-VMReplication -VMName WEB01 | Format-List Name, State, Health, LReplTime, PReplSize, ReplicationFrequencySec
+
+      Name                    : WEB01
+      State                   : Replicating
+      Health                  : Critical
+      LReplTime               : 12/22/2026 06:10:41
+      PReplSize               : 18.75 GB
+      ReplicationFrequencySec : 300
+    choices:
+      - {id: A, text: "Replication is lagging; check bandwidth or churn", explanation: "Correct. The last replication time is far behind the 5-minute frequency."}
+      - {id: B, text: "Replication is healthy; no action needed", explanation: "Incorrect. The state is critical."}
+      - {id: C, text: "The VM must be converted to Generation 1", explanation: "Incorrect. Generation is unrelated."}
+      - {id: D, text: "Kerberos must be replaced by certificates", explanation: "Incorrect. Authentication is not indicated as the problem."}
+    answer: [A]
+    explanation: "Measure-VMReplication shows health and timing; investigate the link and consider excluding paging disks."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0015
+    difficulty: medium
+    type: single
+    question: "Which firewall rule must be enabled on a replica server that uses Kerberos authentication?"
+    choices:
+      - {id: A, text: "Hyper-V Replica HTTPS Listener (TCP-In)", explanation: "Incorrect. HTTPS is used with certificates."}
+      - {id: B, text: "Hyper-V Replica HTTP Listener (TCP-In)", explanation: "Correct. Kerberos replication uses HTTP on port 80 by default."}
+      - {id: C, text: "Windows Remote Management (HTTP-In)", explanation: "Incorrect. WinRM is not used for replication."}
+      - {id: D, text: "File and Printer Sharing (SMB-In)", explanation: "Incorrect. SMB is not used."}
+    answer: [B]
+    explanation: "Enable-NetFirewallRule -DisplayName 'Hyper-V Replica HTTP Listener (TCP-In)'."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0016
+    difficulty: easy
+    type: single
+    question: "Which service should be used instead of Hyper-V Replica to replicate on-premises Hyper-V VMs to Azure?"
+    choices:
+      - {id: A, text: "Azure File Sync", explanation: "Incorrect. It syncs file shares."}
+      - {id: B, text: "Azure Backup only", explanation: "Incorrect. Backup is not DR replication."}
+      - {id: C, text: "Azure Site Recovery", explanation: "Correct. ASR replicates Hyper-V VMs to Azure for DR."}
+      - {id: D, text: "Azure Update Manager", explanation: "Incorrect. It manages updates."}
+    answer: [C]
+    explanation: "Hyper-V Replica is host to host; ASR targets Azure."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0017
+    difficulty: hard
+    type: single
+    question: "After a planned failover from HV01 to HV02, the administrator wants replication to continue from HV02 back to HV01. Which command is used on HV02?"
+    choices:
+      - {id: A, text: "Enable-VMReplication -ReplicaServerName HV01", explanation: "Incorrect. Replication already exists and only needs reversing."}
+      - {id: B, text: "Start-VMInitialReplication -VMName WEB01 -Reverse", explanation: "Incorrect. No -Reverse parameter on this cmdlet."}
+      - {id: C, text: "Resume-VMReplication -VMName WEB01 -Failback", explanation: "Incorrect. No such parameter."}
+      - {id: D, text: "Set-VMReplication -VMName WEB01 -Reverse", explanation: "Correct. This reverses the replication direction."}
+    answer: [D]
+    explanation: "Then start the VM on HV02 and monitor with Measure-VMReplication."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0018
+    difficulty: medium
+    type: single
+    question: "Which statement describes Hyper-V Replica correctly?"
+    choices:
+      - {id: A, text: "It asynchronously copies VM changes to another host", explanation: "Correct. Changes are tracked in a log and sent periodically."}
+      - {id: B, text: "It requires shared storage between the sites", explanation: "Incorrect. No shared storage is needed."}
+      - {id: C, text: "It replicates synchronously with zero data loss", explanation: "Incorrect. It is asynchronous."}
+      - {id: D, text: "It only works between failover clusters with Cluster Shared Volumes", explanation: "Incorrect. It works between standalone hosts too."}
+    answer: [A]
+    explanation: "Clusters protect against host failure within a site; Replica protects against site loss."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0019
+    difficulty: medium
+    type: single
+    question: "Which setting reduces replication traffic by not replicating a disk that only holds the guest paging file?"
+    choices:
+      - {id: A, text: "Enable compression on the replica server only", explanation: "Incorrect. Compression is a separate setting and does not skip data."}
+      - {id: B, text: "Exclude that VHDX when enabling replication", explanation: "Correct. A dedicated paging disk can be excluded."}
+      - {id: C, text: "Set the frequency to 15 minutes", explanation: "Incorrect. Lower frequency does not remove paging data."}
+      - {id: D, text: "Use certificate-based authentication", explanation: "Incorrect. Authentication does not change data volume."}
+    answer: [B]
+    explanation: "Place the paging file on a separate VHDX if you plan to exclude it."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0020
+    difficulty: hard
+    type: config-task
+    question: "Configure replication of VM WEB01 from HV01 to HV02.corp.example.com (same domain): HV02 accepts replicas from any authenticated server into D:\\Replica, frequency 5 minutes, 4 additional recovery points with VSS every 4 hours, then start initial replication and run a test failover on HV02 and remove it afterward."
+    model_answer: |-
+      # On HV02
+      Set-VMReplicationServer -ReplicationEnabled $true -AllowedAuthenticationType Kerberos `
+          -ReplicationAllowedFromAnyServer $true -DefaultStorageLocation 'D:\Replica'
+      Enable-NetFirewallRule -DisplayName 'Hyper-V Replica HTTP Listener (TCP-In)'
+
+      # On HV01
+      Enable-VMReplication -VMName WEB01 -ReplicaServerName 'HV02.corp.example.com' -ReplicaServerPort 80 `
+          -AuthenticationType Kerberos -ReplicationFrequencySec 300 -RecoveryHistory 4 -VSSSnapshotFrequencyHour 4
+      Start-VMInitialReplication -VMName WEB01
+
+      # On HV02: test and clean up
+      Start-VMFailover -VMName WEB01 -AsTest
+      Stop-VMFailover -VMName WEB01
+      Measure-VMReplication -VMName WEB01
+    explanation: "Replica server first, then enable replication on the primary, seed, and validate with a test failover."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0021
+    difficulty: easy
+    type: single
+    question: "Which cmdlet temporarily stops sending replication changes for a VM, for example during WAN maintenance?"
+    choices:
+      - {id: A, text: "Stop-VMFailover", explanation: "Incorrect. This ends a test failover."}
+      - {id: B, text: "Remove-VMReplication -VMName WEB01", explanation: "Incorrect. This removes replication completely."}
+      - {id: C, text: "Suspend-VMReplication", explanation: "Correct. It pauses replication; resume with Resume-VMReplication."}
+      - {id: D, text: "Disable-VMMigration", explanation: "Incorrect. This disables live migration."}
+    answer: [C]
+    explanation: "If replication falls out of sync, use Resume-VMReplication -Resynchronize."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.n-q0022
+    difficulty: medium
+    type: single
+    question: "What does a certificate for HTTPS-based Hyper-V Replica need?"
+    choices:
+      - {id: A, text: "Only the Code Signing purpose", explanation: "Incorrect. Code signing is wrong."}
+      - {id: B, text: "A self-signed certificate on the primary only", explanation: "Incorrect. Both sides must trust the chain and both need certificates."}
+      - {id: C, text: "The Encrypting File System purpose", explanation: "Incorrect. EFS is unrelated."}
+      - {id: D, text: "Server and Client Authentication, and the host name as subject", explanation: "Correct. These are the documented requirements."}
+    answer: [D]
+    explanation: "Use certificates from a CA trusted by both servers."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original

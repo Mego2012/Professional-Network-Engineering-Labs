@@ -1,0 +1,327 @@
+certification: az-802
+topic: "3.1.l"
+questions:
+  - id: az-802-3.1.l-q0001
+    difficulty: easy
+    type: single
+    question: "What is Switch Embedded Teaming (SET)?"
+    choices:
+      - {id: A, text: "NIC teaming integrated into the Hyper-V virtual switch", explanation: "Correct. SET teams physical NICs inside the vSwitch."}
+      - {id: B, text: "A team created in Server Manager and then bound to a virtual switch", explanation: "Incorrect. That is LBFO teaming with a switch on top."}
+      - {id: C, text: "A team of virtual adapters inside a guest OS", explanation: "Incorrect. That is guest NIC teaming."}
+      - {id: D, text: "An LACP port channel configured on the physical switch", explanation: "Incorrect. SET does not use LACP."}
+    answer: [A]
+    explanation: "SET supports RDMA and SDN and is the recommended host teaming for Hyper-V."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0002
+    difficulty: easy
+    type: single
+    question: "Which teaming mode does SET support?"
+    choices:
+      - {id: A, text: "LACP with the physical switch", explanation: "Incorrect. SET does not support LACP."}
+      - {id: B, text: "Switch independent only", explanation: "Correct. SET members connect without switch-side team configuration."}
+      - {id: C, text: "Static teaming with port channels", explanation: "Incorrect. SET does not support static teaming."}
+      - {id: D, text: "All three: static, LACP and switch independent", explanation: "Incorrect. Only switch independent is supported."}
+    answer: [B]
+    explanation: "LBFO supports static, LACP and switch independent modes."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0003
+    difficulty: medium
+    type: powershell
+    question: "Which command creates a SET-based switch named SET-EXT using adapters NIC1 and NIC2?"
+    choices:
+      - {id: A, text: "New-NetLbfoTeam -Name SET-EXT -TeamMembers NIC1, NIC2 -TeamingMode SwitchIndependent", explanation: "Incorrect. This creates an LBFO team, not SET."}
+      - {id: B, text: "New-VMSwitch -Name SET-EXT -SwitchType External -TeamMembers NIC1, NIC2", explanation: "Incorrect. -TeamMembers is not a New-VMSwitch parameter."}
+      - {id: C, text: "New-VMSwitch -Name SET-EXT -NetAdapterName NIC1, NIC2 -EnableEmbeddedTeaming $true", explanation: "Correct. The switch is created with an embedded team of both NICs."}
+      - {id: D, text: "Add-VMSwitchTeamMember -VMSwitchName SET-EXT -NetAdapterName NIC1, NIC2", explanation: "Incorrect. This adds members to an existing SET switch."}
+    answer: [C]
+    explanation: "Manage later with Set-VMSwitchTeam, Add-VMSwitchTeamMember and Remove-VMSwitchTeamMember."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.l-q0004
+    difficulty: medium
+    type: single
+    question: "How many physical NICs can a SET team contain?"
+    choices:
+      - {id: A, text: "Exactly 2 identical adapters", explanation: "Incorrect. SET supports more than two."}
+      - {id: B, text: "Up to 32, mixed speeds allowed", explanation: "Incorrect. 32 is the LBFO maximum, and SET needs identical adapters."}
+      - {id: C, text: "Up to 16 adapters from any vendor", explanation: "Incorrect. The limit is 8 and adapters should be identical."}
+      - {id: D, text: "1 to 8 identical adapters", explanation: "Correct. SET supports up to eight members of the same make, model and speed."}
+    answer: [D]
+    explanation: "Identical adapters avoid inconsistent offload behavior."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0005
+    difficulty: medium
+    type: multiple
+    question: "Which two load-balancing algorithms are available for a SET team? (Choose two.)"
+    choices:
+      - {id: A, text: "Hyper-V Port", explanation: "Correct. Each vNIC is tied to one team member."}
+      - {id: B, text: "Address Hash", explanation: "Incorrect. Address hash is an LBFO algorithm not used by SET."}
+      - {id: C, text: "Dynamic", explanation: "Correct. Outbound traffic is distributed by flowlets; inbound follows Hyper-V Port behavior."}
+      - {id: D, text: "Round robin", explanation: "Incorrect. Not a SET algorithm."}
+      - {id: E, text: "LACP fast rate", explanation: "Incorrect. LACP is not supported."}
+    answer: [A, C]
+    explanation: "Change with Set-VMSwitchTeam -LoadBalancingAlgorithm HyperVPort or Dynamic."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0006
+    difficulty: medium
+    type: single
+    question: "What is the status of binding a Hyper-V virtual switch to an LBFO team on Windows Server 2022 and later?"
+    choices:
+      - {id: A, text: "It is deprecated; use SET instead", explanation: "Correct. Microsoft deprecated vSwitch on LBFO in favor of SET."}
+      - {id: B, text: "It is the recommended design for RDMA", explanation: "Incorrect. LBFO does not support RDMA."}
+      - {id: C, text: "It is required for LACP to work with Hyper-V", explanation: "Incorrect. LACP use with a vSwitch is not the recommended path."}
+      - {id: D, text: "It is supported only for private switches", explanation: "Incorrect. Private switches have no physical adapter."}
+    answer: [A]
+    explanation: "LBFO teams remain usable for non-Hyper-V traffic."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0007
+    difficulty: medium
+    type: single
+    question: "Which VM adapter setting must be enabled so that a guest can team its two virtual adapters?"
+    choices:
+      - {id: A, text: "MAC address spoofing on both adapters", explanation: "Incorrect. Spoofing is not the teaming permission."}
+      - {id: B, text: "NIC Teaming (AllowTeaming On)", explanation: "Correct. Set-VMNetworkAdapter -AllowTeaming On permits teaming in the guest."}
+      - {id: C, text: "Router guard on both adapters", explanation: "Incorrect. Router guard is unrelated."}
+      - {id: D, text: "SR-IOV with IovWeight 100", explanation: "Incorrect. SR-IOV is unrelated to permission for guest teaming."}
+    answer: [B]
+    explanation: "Without AllowTeaming, the guest team can fail over incorrectly because the switch drops frames with the team's MAC."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0008
+    difficulty: hard
+    type: single
+    question: "A guest team protects against the failure of a physical NIC. How should its two virtual adapters be connected?"
+    choices:
+      - {id: A, text: "Both to the same SET-based switch with two members", explanation: "Incorrect. The host already provides teaming there; guest teaming adds little."}
+      - {id: B, text: "To one external and one internal switch", explanation: "Incorrect. The internal switch has no physical uplink."}
+      - {id: C, text: "Each to a different external switch on its own NIC", explanation: "Correct. This gives the guest independent paths."}
+      - {id: D, text: "Both to private switches", explanation: "Incorrect. Private switches have no external connectivity."}
+    answer: [C]
+    explanation: "Guest teaming is used mainly with SR-IOV adapters (which bypass the host team) or separate external switches."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0009
+    difficulty: medium
+    type: single
+    question: "Which teaming mode is supported for a NIC team inside a guest VM?"
+    choices:
+      - {id: A, text: "LACP with the virtual switch", explanation: "Incorrect. The virtual switch does not run LACP."}
+      - {id: B, text: "Static teaming", explanation: "Incorrect. Not supported in guests."}
+      - {id: C, text: "SET with Dynamic load balancing", explanation: "Incorrect. SET is not used inside VMs."}
+      - {id: D, text: "Switch independent", explanation: "Correct. Guest teams must use switch independent mode."}
+    answer: [D]
+    explanation: "Configure the team in the guest with New-NetLbfoTeam -TeamingMode SwitchIndependent."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0010
+    difficulty: easy
+    type: single
+    question: "Where is SET supported?"
+    choices:
+      - {id: A, text: "On Hyper-V hosts, in the virtual switch", explanation: "Correct. SET is a host feature of the Hyper-V switch."}
+      - {id: B, text: "Inside VMs, to team virtual adapters", explanation: "Incorrect. SET is not supported inside VMs."}
+      - {id: C, text: "On physical switches as an LACP alternative", explanation: "Incorrect. SET is a Windows feature."}
+      - {id: D, text: "Only on Azure VMs", explanation: "Incorrect. SET is an on-premises host feature."}
+    answer: [A]
+    explanation: "Guests use LBFO switch-independent teaming if they need teaming."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0011
+    difficulty: hard
+    type: single
+    question: "A host design needs RDMA (SMB Direct) for storage and live migration over the same teamed NICs used by VMs. Which design meets this?"
+    choices:
+      - {id: A, text: "An LBFO team with a vSwitch bound to it, then RDMA on the team", explanation: "Incorrect. LBFO teams do not support RDMA."}
+      - {id: B, text: "SET with host vNICs that have RDMA enabled", explanation: "Correct. SET supports RDMA on host vNICs (converged NIC)."}
+      - {id: C, text: "Guest NIC teaming in every VM", explanation: "Incorrect. Guest teaming does not give the host RDMA."}
+      - {id: D, text: "A private switch for SMB traffic", explanation: "Incorrect. A private switch cannot reach other hosts."}
+    answer: [B]
+    explanation: "Enable with Enable-NetAdapterRdma on the vEthernet adapters and map them to team members if needed."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0012
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. What can be concluded about switch SET-EXT?"
+    exhibit: |-
+      PS C:\> Get-VMSwitchTeam -Name SET-EXT | Format-List
+
+      Name                           : SET-EXT
+      Id                             : 4f2a9d10-6d8e-4f6b-9b1c-2e8f0c7a5d21
+      NetAdapterInterfaceDescription : {Mellanox ConnectX-5 Adapter, Mellanox ConnectX-5 Adapter #2}
+      TeamingMode                    : SwitchIndependent
+      LoadBalancingAlgorithm         : Dynamic
+    choices:
+      - {id: A, text: "It is an LBFO team with LACP", explanation: "Incorrect. The output shows a SET team in SwitchIndependent mode."}
+      - {id: B, text: "It uses address hash load balancing", explanation: "Incorrect. The algorithm shown is Dynamic."}
+      - {id: C, text: "It is a SET team of two NICs in switch-independent mode", explanation: "Correct. TeamingMode and members confirm it."}
+      - {id: D, text: "It has four team members across two adapter models", explanation: "Incorrect. Two interface descriptions are listed."}
+    answer: [C]
+    explanation: "Get-VMSwitchTeam shows members, teaming mode and load-balancing algorithm."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0013
+    difficulty: medium
+    type: single
+    question: "Which command adds adapter NIC3 to existing SET switch SET-EXT?"
+    choices:
+      - {id: A, text: "Set-VMSwitch -Name SET-EXT -NetAdapterName NIC3", explanation: "Incorrect. This would rebind the switch instead of adding a member."}
+      - {id: B, text: "Add-NetLbfoTeamMember -Name NIC3 -Team SET-EXT", explanation: "Incorrect. This is for LBFO teams."}
+      - {id: C, text: "New-VMSwitch -Name SET-EXT -NetAdapterName NIC3 -EnableEmbeddedTeaming $true", explanation: "Incorrect. The switch already exists."}
+      - {id: D, text: "Add-VMSwitchTeamMember -VMSwitchName SET-EXT -NetAdapterName NIC3", explanation: "Correct. This adds a member to the SET team."}
+    answer: [D]
+    explanation: "Use Remove-VMSwitchTeamMember to remove one."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0014
+    difficulty: easy
+    type: single
+    question: "Which teaming technology supports LACP and up to 32 NICs?"
+    choices:
+      - {id: A, text: "LBFO (NIC Teaming in Server Manager)", explanation: "Correct. LBFO supports static, LACP and switch independent modes."}
+      - {id: B, text: "Switch Embedded Teaming", explanation: "Incorrect. SET supports switch independent only and up to 8 NICs."}
+      - {id: C, text: "Guest teaming inside a VM", explanation: "Incorrect. Guests use switch independent mode only."}
+      - {id: D, text: "SMB Multichannel across several NICs", explanation: "Incorrect. Multichannel is not a teaming technology."}
+    answer: [A]
+    explanation: "LBFO remains for non-Hyper-V workloads; Hyper-V hosts should use SET."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0015
+    difficulty: hard
+    type: scenario
+    question: "Refer to the exhibit. The administrator wants each VM's traffic pinned to one physical NIC for predictable behavior with an upstream monitoring tool. Which command achieves this?"
+    exhibit: |-
+      PS C:\> Get-VMSwitchTeam -Name SET-EXT | Select-Object Name, TeamingMode, LoadBalancingAlgorithm
+      Name    TeamingMode       LoadBalancingAlgorithm
+      ----    -----------       ----------------------
+      SET-EXT SwitchIndependent Dynamic
+    choices:
+      - {id: A, text: "Set-VMSwitchTeam -Name SET-EXT -TeamingMode Lacp", explanation: "Incorrect. SET does not support LACP."}
+      - {id: B, text: "Set-VMSwitchTeam -Name SET-EXT -LoadBalancingAlgorithm HyperVPort", explanation: "Correct. Hyper-V Port maps each vNIC port to one member."}
+      - {id: C, text: "Set-VMNetworkAdapter -All -AllowTeaming On", explanation: "Incorrect. This permits guest teaming."}
+      - {id: D, text: "Remove-VMSwitchTeamMember -VMSwitchName SET-EXT -NetAdapterName NIC2", explanation: "Incorrect. This removes redundancy."}
+    answer: [B]
+    explanation: "Dynamic distributes flows across members; Hyper-V Port keeps a vNIC on one member."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0016
+    difficulty: medium
+    type: multiple
+    question: "Which two statements about guest NIC teaming are correct? (Choose two.)"
+    choices:
+      - {id: A, text: "It needs AllowTeaming On for the VM adapters on the host", explanation: "Correct. Otherwise the switch may drop the team's traffic."}
+      - {id: B, text: "It supports LACP when the host uses SET", explanation: "Incorrect. Guest teams are switch independent only."}
+      - {id: C, text: "It is useful when VMs use SR-IOV adapters that bypass the host team", explanation: "Correct. SR-IOV traffic bypasses SET, so the guest needs its own redundancy."}
+      - {id: D, text: "It is created with New-VMSwitch -EnableEmbeddedTeaming in the guest", explanation: "Incorrect. SET is not used inside guests."}
+      - {id: E, text: "It requires Generation 1 VMs", explanation: "Incorrect. Generation is unrelated."}
+    answer: [A, C]
+    explanation: "Guest teaming = LBFO in the guest, switch independent, adapters on separate external switches."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0017
+    difficulty: medium
+    type: single
+    question: "Why should SET team members be identical (same make, model, driver)?"
+    choices:
+      - {id: A, text: "Different models cannot be cabled to one switch", explanation: "Incorrect. Cabling is not the reason."}
+      - {id: B, text: "SET encrypts traffic between identical NICs", explanation: "Incorrect. No encryption is involved."}
+      - {id: C, text: "Offloads and RDMA must behave consistently across members", explanation: "Correct. Mixed hardware leads to inconsistent capabilities."}
+      - {id: D, text: "Hyper-V refuses to start the switch when NIC models differ at boot", explanation: "Incorrect. It is a support requirement."}
+    answer: [C]
+    explanation: "Use certified identical adapters with the same firmware and driver."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0018
+    difficulty: hard
+    type: single
+    question: "After upgrading a host to Windows Server 2025, an administrator cannot create a vSwitch on an existing LBFO team. What should be done?"
+    choices:
+      - {id: A, text: "Recreate the LBFO team in LACP mode", explanation: "Incorrect. Binding to LBFO is still deprecated."}
+      - {id: B, text: "Install the legacy NIC Teaming feature from Features on Demand", explanation: "Incorrect. There is no such fix."}
+      - {id: C, text: "Use an internal switch instead", explanation: "Incorrect. Internal switches have no physical uplink."}
+      - {id: D, text: "Remove the LBFO team and create a SET switch on the NICs", explanation: "Correct. SET is the supported replacement for Hyper-V."}
+    answer: [D]
+    explanation: "Plan the migration from LBFO to SET during host upgrades."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0019
+    difficulty: medium
+    type: single
+    question: "With SET, how does physical switch configuration differ from LACP teaming?"
+    choices:
+      - {id: A, text: "No team configuration is needed on the physical switch", explanation: "Correct. Switch independent mode needs no switch-side config."}
+      - {id: B, text: "The physical ports must be in one port channel", explanation: "Incorrect. SET does not use port channels."}
+      - {id: C, text: "The physical switch must support SET", explanation: "Incorrect. SET is invisible to the switch."}
+      - {id: D, text: "Each port must use a different VLAN", explanation: "Incorrect. VLANs depend on design, not SET."}
+    answer: [A]
+    explanation: "Ports should carry the same VLANs (trunk) so any member can carry any vNIC traffic."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0020
+    difficulty: easy
+    type: single
+    question: "Which cmdlet changes the load-balancing algorithm of a SET team?"
+    choices:
+      - {id: A, text: "Set-NetLbfoTeam", explanation: "Incorrect. This is for LBFO teams."}
+      - {id: B, text: "Set-VMSwitchTeam", explanation: "Correct. Set-VMSwitchTeam -LoadBalancingAlgorithm sets it."}
+      - {id: C, text: "Set-VMSwitch -LoadBalancingAlgorithm", explanation: "Incorrect. The algorithm is a team property."}
+      - {id: D, text: "Set-VMNetworkAdapterTeamMapping", explanation: "Incorrect. This maps a vNIC to a member."}
+    answer: [B]
+    explanation: "Set-VMNetworkAdapterTeamMapping can pin host vNICs (for example RDMA vNICs) to specific members."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original
+
+  - id: az-802-3.1.l-q0021
+    difficulty: hard
+    type: config-task
+    question: "On HV01, create a SET switch SET-EXT from identical adapters NIC1 and NIC2 with Hyper-V Port load balancing, keep host management access on it, add an RDMA-enabled host vNIC named SMB1 on VLAN 50, and on VM APP01 allow guest teaming."
+    model_answer: |-
+      New-VMSwitch -Name SET-EXT -NetAdapterName NIC1, NIC2 -EnableEmbeddedTeaming $true -AllowManagementOS $true
+      Set-VMSwitchTeam -Name SET-EXT -LoadBalancingAlgorithm HyperVPort
+      Add-VMNetworkAdapter -ManagementOS -Name SMB1 -SwitchName SET-EXT
+      Set-VMNetworkAdapterVlan -ManagementOS -VMNetworkAdapterName SMB1 -Access -VlanId 50
+      Enable-NetAdapterRdma -Name 'vEthernet (SMB1)'
+      Set-VMNetworkAdapter -VMName APP01 -AllowTeaming On
+      Get-VMSwitchTeam -Name SET-EXT
+    explanation: "SET is created with New-VMSwitch; host vNICs are added with -ManagementOS; guest teaming needs AllowTeaming."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/"]
+    source: original
+
+  - id: az-802-3.1.l-q0022
+    difficulty: medium
+    type: single
+    question: "Inside guest APP01, an administrator runs New-NetLbfoTeam -TeamingMode Lacp across two vNICs. Why does the team not work?"
+    choices:
+      - {id: A, text: "LACP requires four team members in a guest", explanation: "Incorrect. Member count is not the issue."}
+      - {id: B, text: "LACP requires SET to be configured inside the guest", explanation: "Incorrect. SET is not supported inside VMs."}
+      - {id: C, text: "Guest teams support only switch independent mode", explanation: "Correct. The virtual switch does not take part in LACP."}
+      - {id: D, text: "LACP needs Generation 1 virtual network adapters", explanation: "Incorrect. The VM generation does not matter."}
+    answer: [C]
+    explanation: "Recreate the team with -TeamingMode SwitchIndependent and make sure AllowTeaming is On for both vNICs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/failover-cluster-network-recommendations", "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch"]
+    source: original

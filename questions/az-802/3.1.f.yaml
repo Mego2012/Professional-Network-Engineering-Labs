@@ -1,0 +1,332 @@
+certification: az-802
+topic: "3.1.f"
+questions:
+  - id: az-802-3.1.f-q0001
+    difficulty: easy
+    type: single
+    question: "What does Discrete Device Assignment (DDA) do?"
+    choices:
+      - {id: A, text: "Passes an entire PCIe device from the host to one VM", explanation: "Correct. The guest then uses the device with the manufacturer's driver."}
+      - {id: B, text: "Shares one physical GPU between many VMs with hardware partitions", explanation: "Incorrect. That is GPU partitioning (GPU-P)."}
+      - {id: C, text: "Presents a synthetic adapter that the host emulates for each guest", explanation: "Incorrect. Synthetic devices are the normal case that DDA bypasses."}
+      - {id: D, text: "Moves a running VM with its PCIe device to another cluster node", explanation: "Incorrect. VMs with DDA devices cannot be live-migrated."}
+    answer: [A]
+    explanation: "DDA = whole device, one VM. GPU-P = parts of one GPU for several VMs."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0002
+    difficulty: easy
+    type: multiple
+    question: "Which two device classes does Microsoft officially support for DDA? (Choose two.)"
+    choices:
+      - {id: A, text: "Graphics adapters (GPUs)", explanation: "Correct. GPUs are a supported class."}
+      - {id: B, text: "USB host controllers used for license dongles", explanation: "Incorrect. Other PCIe devices may work but are supported only by their vendor."}
+      - {id: C, text: "NVMe storage devices", explanation: "Correct. NVMe is the other supported class."}
+      - {id: D, text: "Network adapters with SR-IOV", explanation: "Incorrect. NICs use SR-IOV through the virtual switch instead of DDA."}
+      - {id: E, text: "Legacy PCI devices that use INTx interrupts", explanation: "Incorrect. Devices that rely on INTx are not assignable."}
+    answer: [A, C]
+    explanation: "Other PCIe devices can only be supported by a vendor support statement."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0003
+    difficulty: medium
+    type: single
+    question: "Which sequence correctly assigns a GPU to VM AI01 with DDA?"
+    choices:
+      - {id: A, text: "Add-VMAssignableDevice, then Dismount-VMHostAssignableDevice, then Disable-PnpDevice", explanation: "Incorrect. The device must first be disabled and dismounted from the host."}
+      - {id: B, text: "Disable-PnpDevice, then Dismount-VMHostAssignableDevice, then Add-VMAssignableDevice", explanation: "Correct. Disable on the host, dismount from the host, then assign to the stopped VM."}
+      - {id: C, text: "Dismount-VMHostAssignableDevice, then Enable-PnpDevice, then Add-VMGpuPartitionAdapter", explanation: "Incorrect. Enable-PnpDevice and the GPU-P cmdlet belong to other procedures."}
+      - {id: D, text: "Disable-PnpDevice, then Mount-VMHostAssignableDevice, then Add-VMAssignableDevice", explanation: "Incorrect. Mount-VMHostAssignableDevice returns a device to the host."}
+    answer: [B]
+    explanation: "To return it: Remove-VMAssignableDevice, Mount-VMHostAssignableDevice, Enable-PnpDevice."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0004
+    difficulty: medium
+    type: single
+    question: "Why must a VM with a DDA device have its AutomaticStopAction set to TurnOff?"
+    choices:
+      - {id: A, text: "TurnOff is faster than Save for virtual machines that use GPUs", explanation: "Incorrect. Speed is not the reason."}
+      - {id: B, text: "TurnOff is required for every Generation 2 VM", explanation: "Incorrect. The generation does not require it."}
+      - {id: C, text: "The state of a physical device cannot be saved by Hyper-V", explanation: "Correct. Save/Restore is not available for VMs with assigned devices."}
+      - {id: D, text: "ShutDown would release the device back to the host automatically", explanation: "Incorrect. The device stays assigned until it is removed."}
+    answer: [C]
+    explanation: "Set-VM -Name AI01 -AutomaticStopAction TurnOff is part of DDA preparation."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0005
+    difficulty: medium
+    type: multiple
+    question: "Which two features are unavailable for a VM while a DDA device is attached? (Choose two.)"
+    choices:
+      - {id: A, text: "Live migration", explanation: "Correct. The physical device cannot move with the VM."}
+      - {id: B, text: "Generation 2 firmware with Secure Boot", explanation: "Incorrect. Generation 2 VMs are supported."}
+      - {id: C, text: "Dynamic Memory", explanation: "Correct. DDA VMs must use static memory."}
+      - {id: D, text: "A static IP address configured inside the guest OS", explanation: "Incorrect. Guest network configuration is unaffected by DDA."}
+      - {id: E, text: "Running a Linux guest with the vendor driver", explanation: "Incorrect. Supported Linux guests can use DDA."}
+    answer: [A, C]
+    explanation: "Also unavailable: Save/Restore and adding the VM to a standard HA cluster."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0006
+    difficulty: medium
+    type: single
+    question: "How is the device identified in Dismount-VMHostAssignableDevice and Add-VMAssignableDevice?"
+    choices:
+      - {id: A, text: "By the device instance ID from Device Manager", explanation: "Incorrect. The instance ID is used with Disable-PnpDevice, not with the DDA cmdlets."}
+      - {id: B, text: "By the friendly name of the device, for example 'NVIDIA A2'", explanation: "Incorrect. Friendly names are not accepted by -LocationPath."}
+      - {id: C, text: "By the PCI vendor and device ID pair", explanation: "Incorrect. The cmdlets do not take vendor/device IDs."}
+      - {id: D, text: "By its location path on the PCIe bus", explanation: "Correct. The -LocationPath value comes from DEVPKEY_Device_LocationPaths."}
+    answer: [D]
+    explanation: "Get-PnpDeviceProperty -KeyName DEVPKEY_Device_LocationPaths returns the PCIROOT... path."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0007
+    difficulty: easy
+    type: single
+    question: "What is the default MMIO space allocated to each VM before any DDA tuning?"
+    choices:
+      - {id: A, text: "128 MB low and 512 MB high", explanation: "Correct. These are the documented defaults."}
+      - {id: B, text: "32 MB low and 128 MB high", explanation: "Incorrect. The defaults are larger."}
+      - {id: C, text: "512 MB low and 128 MB high", explanation: "Incorrect. The values are reversed."}
+      - {id: D, text: "1 GB low and 32 GB high", explanation: "Incorrect. These are values sometimes configured for GPUs, not defaults."}
+    answer: [A]
+    explanation: "GPUs often need more; set -LowMemoryMappedIoSpace and -HighMemoryMappedIoSpace with Set-VM."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0008
+    difficulty: hard
+    type: single
+    question: "Microsoft guidance for MMIO when passing several devices to one VM is to set the space to which value?"
+    choices:
+      - {id: A, text: "The size of the largest device only", explanation: "Incorrect. The combined requirement must be covered."}
+      - {id: B, text: "The sum of all devices' requirements plus the default buffer", explanation: "Correct. Add the default 128 MB low / 512 MB high on top of what the devices need."}
+      - {id: C, text: "Twice the VM's startup memory", explanation: "Incorrect. MMIO is unrelated to RAM size."}
+      - {id: D, text: "Always the maximum 64 GB high MMIO", explanation: "Incorrect. Oversizing is not the guidance."}
+    answer: [B]
+    explanation: "SurveyDDA.ps1 reports each device's MMIO requirements."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0009
+    difficulty: medium
+    type: single
+    question: "Which tool reports whether a server and each PCIe device can be used with DDA, including location paths and MMIO needs?"
+    choices:
+      - {id: A, text: "Get-VMHostSupportedVersion", explanation: "Incorrect. It lists VM configuration versions."}
+      - {id: B, text: "Test-Cluster -Include Hyper-V", explanation: "Incorrect. Cluster validation does not survey DDA devices."}
+      - {id: C, text: "The SurveyDDA.ps1 machine profile script", explanation: "Correct. Microsoft publishes this script for DDA readiness checks."}
+      - {id: D, text: "systeminfo /hyperv run on the Hyper-V host", explanation: "Incorrect. systeminfo has no such switch for device surveys."}
+    answer: [C]
+    explanation: "Run it elevated on a host with the Hyper-V role."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0010
+    difficulty: hard
+    type: single
+    question: "Dismount-VMHostAssignableDevice fails with a warning about the device lacking a security mitigation driver. The environment is a trusted lab. What allows the dismount?"
+    choices:
+      - {id: A, text: "Running the cmdlet from PowerShell Direct", explanation: "Incorrect. PowerShell Direct is for guests."}
+      - {id: B, text: "Disabling Secure Boot on the VM", explanation: "Incorrect. Secure Boot of the VM is unrelated to the host check."}
+      - {id: C, text: "Enabling NUMA spanning on the host", explanation: "Incorrect. NUMA is unrelated."}
+      - {id: D, text: "Adding -Force to Dismount-VMHostAssignableDevice", explanation: "Correct. -Force bypasses the security check when no mitigation driver exists."}
+    answer: [D]
+    explanation: "Prefer a vendor mitigation driver; -Force changes the host's security posture and suits trusted guests only."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0011
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. What is the value to use with -LocationPath?"
+    exhibit: |-
+      PS C:\> $gpu = Get-PnpDevice -FriendlyName 'NVIDIA A2'
+      PS C:\> $gpu.InstanceId
+      PCI\VEN_10DE&DEV_25B6&SUBSYS_157E10DE&REV_A1\4&2A8A8F4&0&0008
+      PS C:\> (Get-PnpDeviceProperty -InstanceId $gpu.InstanceId -KeyName DEVPKEY_Device_LocationPaths).Data
+      PCIROOT(36)#PCI(0000)#PCI(0000)
+      ACPI(_SB_)#ACPI(PC09)#ACPI(QR3A)#ACPI(PRT0)
+    choices:
+      - {id: A, text: "PCIROOT(36)#PCI(0000)#PCI(0000)", explanation: "Correct. The first location path entry starting with PCIROOT is used."}
+      - {id: B, text: "PCI\\VEN_10DE&DEV_25B6&SUBSYS_157E10DE&REV_A1\\4&2A8A8F4&0&0008", explanation: "Incorrect. This is the instance ID."}
+      - {id: C, text: "NVIDIA A2", explanation: "Incorrect. This is the friendly name."}
+      - {id: D, text: "ACPI(_SB_)#ACPI(PC09)#ACPI(QR3A)#ACPI(PRT0)", explanation: "Incorrect. Use the PCIROOT entry, not the ACPI path."}
+    answer: [A]
+    explanation: "The PCIROOT path uniquely identifies the device's slot for DDA cmdlets."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0012
+    difficulty: easy
+    type: single
+    question: "Which processor/platform feature is required on a host for DDA?"
+    choices:
+      - {id: A, text: "Hyper-threading enabled on every socket of the host", explanation: "Incorrect. Hyper-threading is not required."}
+      - {id: B, text: "An IOMMU (Intel VT-d or AMD-Vi) with PCIe ACS support", explanation: "Correct. Device traffic must be isolated through the IOMMU."}
+      - {id: C, text: "A TPM 2.0 chip enabled for BitLocker on the host", explanation: "Incorrect. TPM is not required for DDA."}
+      - {id: D, text: "AES-NI instructions for encrypted device traffic", explanation: "Incorrect. AES-NI is unrelated."}
+    answer: [B]
+    explanation: "Also needed: native PCIe control by the OS and a device that does not rely on INTx."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0013
+    difficulty: medium
+    type: single
+    question: "Which VM generations support DDA?"
+    choices:
+      - {id: A, text: "Generation 1 only, because it uses legacy PCI emulation", explanation: "Incorrect. Generation 2 is supported too."}
+      - {id: B, text: "Generation 2 only, because it uses UEFI firmware", explanation: "Incorrect. Generation 1 is supported too."}
+      - {id: C, text: "Both Generation 1 and Generation 2", explanation: "Correct. Both generations can receive assigned devices."}
+      - {id: D, text: "Neither; DDA works only with Windows containers", explanation: "Incorrect. DDA assigns devices to VMs."}
+    answer: [C]
+    explanation: "The guest must be a supported OS (Windows 10 / Server 2016+ or supported Linux) with the vendor driver."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0014
+    difficulty: hard
+    type: single
+    question: "In a Windows Server 2025 Datacenter failover cluster, how can GPU VMs that use DDA move between nodes?"
+    choices:
+      - {id: A, text: "They live-migrate like other VMs once the GPU driver is installed", explanation: "Incorrect. Live migration remains unsupported with DDA."}
+      - {id: B, text: "Using Hyper-V Replica between the nodes for each VM", explanation: "Incorrect. Replica is a DR feature, not cluster placement."}
+      - {id: C, text: "Only by exporting and importing the VM manually", explanation: "Incorrect. Pools automate placement."}
+      - {id: D, text: "Using GPU pools; the VM restarts on another node with a free GPU", explanation: "Correct. Clustered DDA uses resource pools and restarts the VM on failover or drain."}
+    answer: [D]
+    explanation: "Each node gets a resource pool with the same name; identical GPU make and model are required."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning"]
+    source: original
+
+  - id: az-802-3.1.f-q0015
+    difficulty: medium
+    type: scenario
+    question: "Refer to the exhibit. Add-VMAssignableDevice fails for VM AI01. Which issue in the output is the most likely cause?"
+    exhibit: |-
+      PS C:\> Get-VM AI01 | Format-List Name, Generation, State, AutomaticStopAction, LowMemoryMappedIoSpace, HighMemoryMappedIoSpace
+
+      Name                    : AI01
+      Generation              : 2
+      State                   : Running
+      AutomaticStopAction     : TurnOff
+      LowMemoryMappedIoSpace  : 3221225472
+      HighMemoryMappedIoSpace : 34359738368
+    choices:
+      - {id: A, text: "The VM is running", explanation: "Correct. The VM must be off when the device is added."}
+      - {id: B, text: "The VM is Generation 2", explanation: "Incorrect. Generation 2 is supported."}
+      - {id: C, text: "High MMIO is larger than low MMIO", explanation: "Incorrect. High MMIO being larger is normal."}
+      - {id: D, text: "AutomaticStopAction is TurnOff", explanation: "Incorrect. TurnOff is the required value."}
+    answer: [A]
+    explanation: "Stop the VM, add the device, then start it and install the vendor driver."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0016
+    difficulty: easy
+    type: single
+    question: "After Dismount-VMHostAssignableDevice, which statement is correct?"
+    choices:
+      - {id: A, text: "The host and the VM share the device", explanation: "Incorrect. A DDA device has one owner at a time."}
+      - {id: B, text: "The host stops using it and it becomes assignable", explanation: "Correct. It can now be added to a VM."}
+      - {id: C, text: "The device is automatically assigned to the first VM that starts", explanation: "Incorrect. You assign it explicitly with Add-VMAssignableDevice."}
+      - {id: D, text: "The device is removed from the PCIe bus until the host reboots", explanation: "Incorrect. It stays on the bus and can be mounted back."}
+    answer: [B]
+    explanation: "Get-VMHostAssignableDevice lists dismounted devices."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0017
+    difficulty: hard
+    type: single
+    question: "Why does Microsoft advise using DDA only with trusted guests?"
+    choices:
+      - {id: A, text: "The guest can read the host's memory through the VMBus", explanation: "Incorrect. IOMMU protection prevents that."}
+      - {id: B, text: "DDA disables Secure Boot on the host for the duration", explanation: "Incorrect. It does not."}
+      - {id: C, text: "The guest controls all device functions, such as firmware updates", explanation: "Correct. These can affect host stability."}
+      - {id: D, text: "DDA requires the guest to be a domain controller in the same forest", explanation: "Incorrect. No such requirement exists."}
+    answer: [C]
+    explanation: "A vendor mitigation driver on the host reduces the risk."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0018
+    difficulty: medium
+    type: powershell
+    question: "Which commands return a DDA GPU from VM AI01 to the host?"
+    choices:
+      - {id: A, text: "Enable-PnpDevice, then Remove-VMAssignableDevice, then Mount-VMHostAssignableDevice", explanation: "Incorrect. The device must be removed from the VM and mounted before enabling."}
+      - {id: B, text: "Remove-VMGpuPartitionAdapter, then Set-VMHostPartitionableGpu -PartitionCount 0", explanation: "Incorrect. These are GPU-P cmdlets."}
+      - {id: C, text: "Dismount-VMHostAssignableDevice, then Enable-PnpDevice, then Start-VM", explanation: "Incorrect. Dismount detaches from the host; it does not return a device."}
+      - {id: D, text: "Remove-VMAssignableDevice, Mount-VMHostAssignableDevice, then Enable-PnpDevice", explanation: "Correct. This is the reverse of the assignment sequence."}
+    answer: [D]
+    explanation: "Run the removal with the VM off and use the same -LocationPath."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0019
+    difficulty: medium
+    type: single
+    question: "Which VM setting do many GPUs need so the guest can control CPU cache types such as write-combining?"
+    choices:
+      - {id: A, text: "Set-VM -GuestControlledCacheTypes $true", explanation: "Correct. This lets the guest set cache attributes for the device memory."}
+      - {id: B, text: "Set-VMProcessor -ExposeVirtualizationExtensions $true for the VM", explanation: "Incorrect. This enables nested virtualization."}
+      - {id: C, text: "Set-VMMemory -DynamicMemoryEnabled $true on the VM", explanation: "Incorrect. DDA VMs cannot use Dynamic Memory."}
+      - {id: D, text: "Set-VMFirmware -EnableSecureBoot Off on the VM", explanation: "Incorrect. Secure Boot does not control cache types."}
+    answer: [A]
+    explanation: "Check the GPU vendor's guidance for MMIO and cache settings."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0020
+    difficulty: hard
+    type: single
+    question: "An NVMe card works with DDA in testing, but the server vendor's firmware hides the needed option. Where is ACS/IOMMU support often found?"
+    choices:
+      - {id: A, text: "In the VM's firmware settings in Hyper-V Manager", explanation: "Incorrect. VM firmware cannot enable host IOMMU."}
+      - {id: B, text: "Behind other BIOS/UEFI options, sometimes 'Enable SR-IOV'", explanation: "Correct. Microsoft notes these settings may be hidden behind other options."}
+      - {id: C, text: "In the Hyper-V Settings > NUMA spanning option", explanation: "Incorrect. NUMA spanning is unrelated."}
+      - {id: D, text: "In Windows Features as 'Device Assignment'", explanation: "Incorrect. There is no Windows feature by that name."}
+    answer: [B]
+    explanation: "If the options cannot be found, contact the server manufacturer."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0021
+    difficulty: hard
+    type: config-task
+    question: "On host HV01, assign the GPU with location path PCIROOT(36)#PCI(0000)#PCI(0000) to stopped VM AI01. Prepare the VM with TurnOff as stop action, write-combining, 3 GB low MMIO and 33 GB high MMIO, then start the VM. Assume no vendor mitigation driver exists and the lab is trusted."
+    model_answer: |-
+      $loc = 'PCIROOT(36)#PCI(0000)#PCI(0000)'
+      $dev = Get-PnpDevice | Where-Object { (Get-PnpDeviceProperty -InstanceId $_.InstanceId -KeyName DEVPKEY_Device_LocationPaths -ErrorAction SilentlyContinue).Data -contains $loc }
+      Set-VM -Name AI01 -AutomaticStopAction TurnOff -GuestControlledCacheTypes $true `
+          -LowMemoryMappedIoSpace 3GB -HighMemoryMappedIoSpace 33GB
+      Disable-PnpDevice -InstanceId $dev.InstanceId -Confirm:$false
+      Dismount-VMHostAssignableDevice -LocationPath $loc -Force
+      Add-VMAssignableDevice -LocationPath $loc -VMName AI01
+      Start-VM -Name AI01
+      Get-VMAssignableDevice -VMName AI01
+    explanation: "Disable, dismount (with -Force when no mitigation driver), set VM prerequisites, assign, start, then install the vendor driver in the guest."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda"]
+    source: original
+
+  - id: az-802-3.1.f-q0022
+    difficulty: medium
+    type: single
+    question: "A team needs a full GPU in one VM with the vendor's native driver and does not need live migration. Which feature fits?"
+    choices:
+      - {id: A, text: "GPU partitioning with one partition per VM", explanation: "Incorrect. GPU-P shares a GPU in partitions; it is chosen when several VMs share it or live migration is needed."}
+      - {id: B, text: "RemoteFX vGPU with a 3D adapter", explanation: "Incorrect. RemoteFX vGPU was removed from Windows Server."}
+      - {id: C, text: "Discrete Device Assignment", explanation: "Correct. DDA gives the whole GPU to one VM."}
+      - {id: D, text: "Enhanced session mode with redirected graphics", explanation: "Incorrect. The enhanced session does not pass a GPU."}
+    answer: [C]
+    explanation: "Choose GPU-P when several VMs need a share of a GPU or live migration is required."
+    references: ["https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-deploying-devices-using-discrete-device-assignment", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/deploying-graphics-devices-using-dda", "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning"]
+    source: original
