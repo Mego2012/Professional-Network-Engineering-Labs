@@ -1,0 +1,87 @@
+{
+  "_note": "Representative Catalyst Center data written for this lab, not a capture; structure simplified from the Intent API, check field names against your release.",
+  "response": {
+    "request": {
+      "sourceIP": "10.3.10.11",
+      "destIP": "10.0.100.1",
+      "destPort": "443",
+      "protocol": "TCP",
+      "inclusions": [
+        "INTERFACE-STATS",
+        "ACL-TRACE",
+        "DEVICE-STATS"
+      ],
+      "id": "lab-fa-0001",
+      "status": "COMPLETED",
+      "createTime": "2026-12-14T08:41:00Z"
+    },
+    "networkElementsInfo": [
+      {
+        "ip": "10.3.10.11",
+        "type": "wired",
+        "name": "HOST"
+      },
+      {
+        "name": "R3",
+        "ip": "10.3.0.1",
+        "type": "Routers",
+        "ingressInterface": {
+          "physicalInterface": {
+            "name": "GigabitEthernet0/1",
+            "aclAnalysis": {
+              "aclName": "",
+              "result": "NO_ACL"
+            }
+          }
+        },
+        "egressInterface": {
+          "physicalInterface": {
+            "name": "GigabitEthernet0/2",
+            "aclAnalysis": {
+              "aclName": "",
+              "result": "NO_ACL"
+            }
+          }
+        }
+      },
+      {
+        "name": "R1",
+        "ip": "10.0.0.1",
+        "type": "Routers",
+        "ingressInterface": {
+          "physicalInterface": {
+            "name": "GigabitEthernet0/2",
+            "aclAnalysis": {
+              "aclName": "WAN-B-IN",
+              "result": "DENY",
+              "matchingAces": [
+                {
+                  "ace": "deny tcp 10.3.0.0 0.0.255.255 any eq 443",
+                  "result": "DENY"
+                }
+              ]
+            }
+          }
+        },
+        "egressInterface": {
+          "physicalInterface": {
+            "name": "Loopback100",
+            "aclAnalysis": {
+              "aclName": "",
+              "result": "NO_ACL"
+            }
+          }
+        }
+      },
+      {
+        "ip": "10.0.100.1",
+        "type": "unknown",
+        "name": "APP-VIP"
+      }
+    ],
+    "detailedStatus": {
+      "aclTraceCalculation": "SUCCESS"
+    },
+    "lastUpdate": "2026-12-14T08:41:07Z"
+  }
+}

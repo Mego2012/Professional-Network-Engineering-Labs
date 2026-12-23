@@ -1,0 +1,41 @@
+id: enarsi-lab-09-03-management-plane-troubleshooting
+title: Management-Plane Troubleshooting Tickets - Console and VTY, SSH/SCP, TFTP Archive, SNMPv2c/v3, Syslog, Conditional Debugs and NetFlow v5/v9
+track: ccnp-enarsi
+module: 09-infrastructure-services-and-security
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 4.1.a Console and VTY; 4.1.b SSH, SCP; 4.1.c (T)FTP"
+  - "ENARSI 300-410 v1.1: 4.2 Troubleshoot SNMP (v2c, v3)"
+  - "ENARSI 300-410 v1.1: 4.3 Troubleshoot network problems using logging"
+  - "ENARSI 300-410 v1.1: 4.6 Troubleshoot NetFlow (v5, v9, flexible NetFlow)"
+  - "ENCOR 350-401 v1.2: 4.1 Diagnose network problems (debugs, conditional debugs, SNMP, syslog); 4.2 Flexible NetFlow"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image (CML; GNS3/EVE-NG need a legal image) - CML-Free substitutes IOL"
+  - "Ubuntu Server 22.04/24.04 NMS (free): net-snmp tools, rsyslog, nfdump, tftpd-hpa, chrony, tcpdump; 3 nodes, fits CML-Free"
+summary: >-
+  R1 and R2 send SNMP, syslog, NetFlow (Flexible NetFlow v9 on R1, traditional NetFlow v5 on R2), NTP and TFTP
+  archive traffic to a Linux NMS. configs/initial contains eleven faults behind seven tickets: VTY access class,
+  console timeout and logging, SCP privilege, archive path plus a TFTP server option, SNMPv2c ACL and an SNMPv3 security
+  level mismatch, syslog severity and uptime timestamps, an exporter port mismatch and a missing v5 ingress statement.
+  The learner closes each ticket with router and server-side evidence, using ACL-limited and conditional debugging.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "HQ router, Flexible NetFlow v9, SNMPv3, archive"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Branch router, NetFlow v5, SNMPv2c"}
+  - {name: NMS, type: server, image: "Ubuntu Server 22.04 (net-snmp, rsyslog, nfdump, tftpd-hpa, chrony)", role: "Management station 10.0.99.10"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "OSPF area 0"}
+  - {a: "R1:Gi0/1", b: "NMS:eth0", subnet: "10.0.99.0/24"}
+objectives:
+  - "enarsi-300-410-v1.1:4.1.a"
+  - "enarsi-300-410-v1.1:4.1.b"
+  - "enarsi-300-410-v1.1:4.1.c"
+  - "enarsi-300-410-v1.1:4.2"
+  - "enarsi-300-410-v1.1:4.3"
+  - "enarsi-300-410-v1.1:4.6"
+  - "encor-350-401-v1.2:4.1"
+  - "encor-350-401-v1.2:4.2"

@@ -1,0 +1,35 @@
+id: enarsi-lab-08-03-extranet-shared-services
+title: Extranet and Shared-Services MPLS L3VPN - Route-Target Design, Import Maps, AS-Override and a Policy Audit
+track: ccnp-enarsi
+module: 08-vrf-and-mp-bgp
+level: advanced
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 2.2 Describe MPLS Layer 3 VPN"
+  - "ENCOR 350-401 v1.2: 2.2.a VRF"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image (CML; GNS3/EVE-NG need a legal image) - CML-Free substitutes IOL - 5 nodes, exactly the CML-Free limit"
+summary: >-
+  Two PEs (direct LDP core) serve tenant RED at two sites that reuse private AS 65010, tenant GREEN (AS 65020) and a
+  provider-hosted SHARED services VRF. The learner first designs the route-target matrix for an extranet in which
+  RED and GREEN both reach SHARED but never each other and RED's management LAN stays private, then audits a faulty
+  implementation: missing as-override, a GREEN prefix filtered by the SHARED import map, a RED VRF that cannot see
+  shared services at one site, and a route-target leak from GREEN into RED that silently breaks tenant isolation.
+nodes:
+  - {name: CE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/CE1.cfg, role: "RED site A, AS 65010"}
+  - {name: CE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/CE2.cfg, role: "RED site B, AS 65010"}
+  - {name: CE3, type: router, image: "IOSv 15.9(3)M", config: configs/final/CE3.cfg, role: "GREEN, AS 65020"}
+  - {name: PE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/PE1.cfg, role: "PE: VRF RED, VRF SHARED (Lo99), import map"}
+  - {name: PE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/PE2.cfg, role: "PE: VRF RED, VRF GREEN"}
+links:
+  - {a: "PE1:Gi0/1", b: "PE2:Gi0/1", subnet: "10.255.12.0/30", note: "OSPF + LDP, VPNv4 between Lo0"}
+  - {a: "CE1:Gi0/0", b: "PE1:Gi0/0", subnet: "10.255.101.0/30", note: "eBGP VRF RED"}
+  - {a: "CE2:Gi0/0", b: "PE2:Gi0/0", subnet: "10.255.102.0/30", note: "eBGP VRF RED"}
+  - {a: "CE3:Gi0/0", b: "PE2:Gi0/2", subnet: "10.255.103.0/30", note: "eBGP VRF GREEN"}
+objectives:
+  - "enarsi-300-410-v1.1:2.2"
+  - "encor-350-401-v1.2:2.2.a"

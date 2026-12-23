@@ -234,9 +234,11 @@ The ingress LER sets the label TTL to 255 instead of copying the IP TTL, so cust
 
 ## Labs
 
-| Lab | Topic |
-|---|---|
-| [enarsi-lab-06-01-mpls-ldp-core](labs/enarsi-lab-06-01-mpls-ldp-core/README.md) | OSPF + LDP core, label verification, BGP-free core between PE loopbacks |
+| Lab | Level | Topic |
+|---|---|---|
+| [enarsi-lab-06-01-mpls-ldp-core](labs/enarsi-lab-06-01-mpls-ldp-core/README.md) | Fundamentals | OSPF + LDP core, label verification, BGP-free core between PE loopbacks |
+| [enarsi-lab-06-02-ldp-troubleshooting](labs/enarsi-lab-06-02-ldp-troubleshooting/README.md) | Intermediate | Four LDP tickets in a diamond core: missing LDP, label allocation filter, ACL dropping UDP 646 hellos, LDP router ID on a physical interface, MPLS MTU, LDP-IGP sync |
+| [enarsi-lab-06-03-lsp-path-analysis](labs/enarsi-lab-06-03-lsp-path-analysis/README.md) | Advanced | Multi-area core: summarized PE loopback FEC, link-subnet BGP next hop (premature PHP), failover-only black hole; TTL propagation, explicit null, session protection |
 
 Previous: [05 — Route Redistribution](../05-route-redistribution/README.md) · Next: [07 — VPN Technologies](../07-vpn-technologies/README.md)
 

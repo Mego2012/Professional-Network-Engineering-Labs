@@ -1,0 +1,38 @@
+id: enarsi-lab-08-02-l3vpn-vrf-lite-troubleshooting
+title: MPLS L3VPN and Multi-VRF CE Troubleshooting - Route Targets, PE-CE Redistribution, VRF Membership and OSPF capability vrf-lite
+track: ccnp-enarsi
+module: 08-vrf-and-mp-bgp
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 2.2 Describe MPLS Layer 3 VPN"
+  - "ENARSI 300-410 v1.1: 1.7 Configure and verify VRF-Lite"
+  - "ENCOR 350-401 v1.2: 2.2.a VRF"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image (CML; GNS3/EVE-NG need a legal image) - CML-Free substitutes IOL - 5 nodes, exactly the CML-Free limit"
+summary: >-
+  Two multi-VRF CEs (VRF-Lite) carry overlapping customer VRFs RED and BLUE over 802.1Q subinterfaces to an MPLS
+  L3VPN (PE1-P-PE2, OSPF + LDP, VPNv4). RED uses EIGRP named mode at site 1 and OSPF at site 2; BLUE uses static
+  routing at both sites. configs/initial has five faults: a route-target import typo, a missing static redistribution,
+  BGP-to-EIGRP redistribution without a metric, a loopback left outside its VRF, and OSPF on a multi-VRF CE ignoring
+  down-bit LSAs because capability vrf-lite is missing. The learner traces each prefix through VRF RIB, VPNv4 table
+  and PE-CE protocol to find them.
+nodes:
+  - {name: CE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/CE1.cfg, role: "Site 1 multi-VRF CE (EIGRP in RED, static in BLUE)"}
+  - {name: PE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/PE1.cfg, role: "PE, VRFs RED/BLUE, VPNv4"}
+  - {name: P, type: router, image: "IOSv 15.9(3)M", config: configs/final/P.cfg, role: "Core LSR"}
+  - {name: PE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/PE2.cfg, role: "PE, VRFs RED/BLUE, VPNv4"}
+  - {name: CE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/CE2.cfg, role: "Site 2 multi-VRF CE (OSPF in RED, static in BLUE)"}
+links:
+  - {a: "CE1:Gi0/0", b: "PE1:Gi0/0", subnet: "10.255.101.0/30 (RED), 10.255.101.4/30 (BLUE)", note: "802.1Q: VLAN 10 = RED, VLAN 20 = BLUE"}
+  - {a: "PE1:Gi0/1", b: "P:Gi0/0", subnet: "10.255.12.0/30", note: "OSPF + LDP"}
+  - {a: "P:Gi0/1", b: "PE2:Gi0/1", subnet: "10.255.23.0/30", note: "OSPF + LDP"}
+  - {a: "PE2:Gi0/0", b: "CE2:Gi0/0", subnet: "10.255.202.0/30 (RED), 10.255.202.4/30 (BLUE)", note: "802.1Q: VLAN 10 = RED, VLAN 20 = BLUE"}
+objectives:
+  - "enarsi-300-410-v1.1:2.2"
+  - "enarsi-300-410-v1.1:1.7"
+  - "encor-350-401-v1.2:2.2.a"

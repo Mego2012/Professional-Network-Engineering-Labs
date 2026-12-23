@@ -1,0 +1,48 @@
+id: enarsi-lab-09-05-edge-services-multifault
+title: Dual-Stack Edge Multi-Fault Recovery - CoPP, IPv6 Traffic Filter, uRPF, VTY/HTTPS/SCP, FTP Archive, DHCP and RA Guard
+track: ccnp-enarsi
+module: 09-infrastructure-services-and-security
+level: advanced
+difficulty: expert
+estimated_time_minutes: 210
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 3.2.b IPv6 traffic filter; 3.2.c uRPF; 3.3 CoPP; 3.4 IPv6 first-hop security"
+  - "ENARSI 300-410 v1.1: 4.1.a Console and VTY; 4.1.b HTTP(S), SSH, SCP; 4.1.c (T)FTP; 4.4 DHCP"
+  - "ENCOR 350-401 v1.2: 5.2.a ACLs; 5.2.b CoPP"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image (CML; GNS3/EVE-NG need a legal image) - CML-Free substitutes IOL"
+  - "Cisco IOSvL2 15.2 switch image (CML reference platform) - CML-Free substitutes IOL-L2; IPv6 RA guard support differs between images"
+  - "Ubuntu (free): NMS with vsftpd, curl, nmap; HOST with isc-dhcp-client, thc-ipv6; 5 nodes, exactly the CML-Free limit"
+summary: >-
+  A dual-stack enterprise edge router (R1) protects itself with uRPF, an IPv6 traffic filter and a four-class CoPP
+  policy, serves DHCP to users, is managed only from VLAN 99 over SSH, SCP and HTTPS, and archives its configuration to
+  an FTP server; the access switch enforces DHCP snooping and IPv6 RA guard. configs/initial contains eleven faults
+  that interact (CoPP dropping DHCP, an exhausted pool, uRPF without allow-default for IPv4 and IPv6, an IPv6 edge ACL
+  without ND, a wrong IPv6 VTY access class, an FTP archive without a username, a CoPP rate that starves SCP, HTTP
+  enabled instead of HTTPS, and RA guard roles that drop legitimate RAs and admit rogue ones). The learner restores
+  service in dependency order and proves every security control with a negative test.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP.cfg, role: "Provider, Internet host 198.51.100.1 / 2001:db8:ffff:100::1"}
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Dual-stack edge, CoPP, DHCP server"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch, DHCP snooping, RA guard"}
+  - {name: NMS, type: server, image: "Ubuntu Server 22.04 (vsftpd, openssh-client, curl, nmap)", role: "Management station 10.0.99.10 / 2001:db8:0:99::10"}
+  - {name: HOST, type: workstation, image: "Ubuntu 22.04 (dhclient, thc-ipv6)", role: "VLAN 10 user, rogue-RA test source"}
+links:
+  - {a: "R1:Gi0/0", b: "ISP:Gi0/0", subnet: "203.0.113.0/30, 2001:db8:ffff:1::/64"}
+  - {a: "R1:Gi0/1", b: "SW1:Gi0/0", subnet: "802.1Q trunk VLAN 10, 99", note: "10.0.10.0/24 and 10.0.99.0/24"}
+  - {a: "SW1:Gi0/1", b: "HOST:eth0", subnet: "10.0.10.0/24, 2001:db8:0:10::/64", note: "VLAN 10"}
+  - {a: "SW1:Gi0/2", b: "NMS:eth0", subnet: "10.0.99.0/24, 2001:db8:0:99::/64", note: "VLAN 99"}
+objectives:
+  - "enarsi-300-410-v1.1:3.2.b"
+  - "enarsi-300-410-v1.1:3.2.c"
+  - "enarsi-300-410-v1.1:3.3"
+  - "enarsi-300-410-v1.1:3.4"
+  - "enarsi-300-410-v1.1:4.1.a"
+  - "enarsi-300-410-v1.1:4.1.b"
+  - "enarsi-300-410-v1.1:4.1.c"
+  - "enarsi-300-410-v1.1:4.4"
+  - "encor-350-401-v1.2:5.2.a"
+  - "encor-350-401-v1.2:5.2.b"

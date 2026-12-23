@@ -1,0 +1,42 @@
+id: enarsi-lab-07-03-dmvpn-fvrf-ikev2-bgp
+title: Advanced DMVPN - Front-Door VRF, IKEv2, Phase 3 and iBGP Dynamic Neighbors with a Six-Fault Recovery
+track: ccnp-enarsi
+module: 07-vpn-technologies
+level: advanced
+difficulty: expert
+estimated_time_minutes: 210
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 2.3.a-e Configure and verify DMVPN (single hub): GRE/mGRE, NHRP, IPsec, dynamic neighbor, spoke-to-spoke"
+  - "ENARSI 300-410 v1.1: 1.7 Configure and verify VRF-Lite (front-door VRF)"
+  - "ENCOR 350-401 v1.2: 2.2.a VRF, 2.2.b GRE and IPsec tunneling"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image with crypto support (CML; GNS3/EVE-NG need a legal image); CML-Free: IOL - 5 nodes, exactly the CML-Free limit"
+summary: >-
+  A hub and three spokes build a DMVPN phase 3 cloud whose underlay lives in a front-door VRF (INET), protected by
+  IKEv2 with a wildcard keyring. Routing is iBGP: the hub accepts spokes dynamically with bgp listen range and sends
+  them only a 10.0.0.0/8 aggregate, so spoke-to-spoke paths come from NHRP redirect/shortcut. configs/initial hides six
+  faults across the layers (tunnel VRF, IKEv2 keyring scope, BGP remote AS, listen limit, missing shortcut, MTU/MSS);
+  the learner recovers the cloud, then proves isolation of the FVRF and scaling of dynamic neighbors.
+nodes:
+  - {name: HUB, type: router, image: "IOSv 15.9(3)M", config: configs/final/HUB.cfg, role: "DMVPN hub, NHS, iBGP listen range"}
+  - {name: SPOKE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/SPOKE1.cfg, role: "Branch 1 spoke"}
+  - {name: SPOKE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/SPOKE2.cfg, role: "Branch 2 spoke"}
+  - {name: SPOKE3, type: router, image: "IOSv 15.9(3)M", config: configs/final/SPOKE3.cfg, role: "Branch 3 spoke"}
+  - {name: INET, type: isp, image: "IOSv 15.9(3)M", config: configs/final/INET.cfg, role: "Simulated Internet underlay"}
+links:
+  - {a: "HUB:Gi0/0", b: "INET:Gi0/0", subnet: "203.0.113.0/30", note: "underlay in VRF INET"}
+  - {a: "SPOKE1:Gi0/0", b: "INET:Gi0/1", subnet: "198.51.100.0/30", note: "underlay in VRF INET"}
+  - {a: "SPOKE2:Gi0/0", b: "INET:Gi0/2", subnet: "192.0.2.0/30", note: "underlay in VRF INET"}
+  - {a: "SPOKE3:Gi0/0", b: "INET:Gi0/3", subnet: "198.51.100.4/30", note: "underlay in VRF INET"}
+objectives:
+  - "enarsi-300-410-v1.1:2.3.a"
+  - "enarsi-300-410-v1.1:2.3.b"
+  - "enarsi-300-410-v1.1:2.3.c"
+  - "enarsi-300-410-v1.1:2.3.d"
+  - "enarsi-300-410-v1.1:2.3.e"
+  - "enarsi-300-410-v1.1:1.7"
+  - "encor-350-401-v1.2:2.2.a"
+  - "encor-350-401-v1.2:2.2.b"

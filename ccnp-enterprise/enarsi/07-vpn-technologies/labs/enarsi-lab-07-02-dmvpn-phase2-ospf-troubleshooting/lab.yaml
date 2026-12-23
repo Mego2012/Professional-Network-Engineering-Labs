@@ -1,0 +1,37 @@
+id: enarsi-lab-07-02-dmvpn-phase2-ospf-troubleshooting
+title: DMVPN Phase 2 with OSPF and IPsec - Six Fault Tickets from Underlay to Spoke-to-Spoke
+track: ccnp-enarsi
+module: 07-vpn-technologies
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 2.3.a-e Configure and verify DMVPN (single hub): GRE/mGRE, NHRP, IPsec, dynamic neighbor, spoke-to-spoke"
+  - "ENCOR 350-401 v1.2: 2.2.b GRE and IPsec tunneling"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image with crypto support (CML; GNS3/EVE-NG need a legal image) - CML-Free substitutes IOL - 4 nodes, fits CML-Free"
+summary: >-
+  A single-hub DMVPN phase 2 cloud (HUB, SPOKE1, SPOKE2 over a simulated Internet router) runs OSPF network type
+  broadcast with the hub as DR and classic three-command NHRP spoke configuration, protected by IKEv1/IPsec.
+  configs/initial contains six faults (tunnel source, NHRP multicast mapping, OSPF network type, DR priority,
+  ISAKMP policy, spoke-to-spoke pre-shared key scope). The learner fixes them layer by layer and proves that
+  phase 2 builds direct spoke-to-spoke tunnels because OSPF preserves the spoke next hop.
+nodes:
+  - {name: HUB, type: router, image: "IOSv 15.9(3)M", config: configs/final/HUB.cfg, role: "DMVPN hub, NHS, OSPF DR"}
+  - {name: SPOKE1, type: router, image: "IOSv 15.9(3)M", config: configs/final/SPOKE1.cfg, role: "Branch 1 spoke, OSPF priority 0"}
+  - {name: SPOKE2, type: router, image: "IOSv 15.9(3)M", config: configs/final/SPOKE2.cfg, role: "Branch 2 spoke, OSPF priority 0"}
+  - {name: INET, type: isp, image: "IOSv 15.9(3)M", config: configs/final/INET.cfg, role: "Simulated Internet underlay"}
+links:
+  - {a: "HUB:Gi0/0", b: "INET:Gi0/0", subnet: "203.0.113.0/30", note: "underlay"}
+  - {a: "SPOKE1:Gi0/0", b: "INET:Gi0/1", subnet: "198.51.100.0/30", note: "underlay"}
+  - {a: "SPOKE2:Gi0/0", b: "INET:Gi0/2", subnet: "192.0.2.0/30", note: "underlay"}
+objectives:
+  - "enarsi-300-410-v1.1:2.3.a"
+  - "enarsi-300-410-v1.1:2.3.b"
+  - "enarsi-300-410-v1.1:2.3.c"
+  - "enarsi-300-410-v1.1:2.3.d"
+  - "enarsi-300-410-v1.1:2.3.e"
+  - "encor-350-401-v1.2:2.2.b"

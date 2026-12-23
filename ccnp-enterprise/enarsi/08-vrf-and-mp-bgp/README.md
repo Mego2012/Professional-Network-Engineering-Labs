@@ -242,9 +242,11 @@ Route targets are extended communities; without them the receiving PE cannot imp
 
 ## Labs
 
-| Lab | Topic |
-|---|---|
-| [enarsi-lab-08-01-vrf-lite-and-l3vpn](labs/enarsi-lab-08-01-vrf-lite-and-l3vpn/README.md) | Part A VRF-Lite with overlapping addresses (exam); Part B MPLS L3VPN with MP-BGP VPNv4 (supplementary) |
+| Lab | Level | Topic |
+|---|---|---|
+| [enarsi-lab-08-01-vrf-lite-and-l3vpn](labs/enarsi-lab-08-01-vrf-lite-and-l3vpn/README.md) | Fundamentals | Part A VRF-Lite with overlapping addresses (exam); Part B MPLS L3VPN with MP-BGP VPNv4 (supplementary) |
+| [enarsi-lab-08-02-l3vpn-vrf-lite-troubleshooting](labs/enarsi-lab-08-02-l3vpn-vrf-lite-troubleshooting/README.md) | Intermediate | Prefix tracking through L3VPN tables; five tickets: RT import, BGP→EIGRP seed metric, static redistribution, VRF membership on a multi-VRF CE, OSPF `capability vrf-lite` |
+| [enarsi-lab-08-03-extranet-shared-services](labs/enarsi-lab-08-03-extranet-shared-services/README.md) | Advanced | Extranet RT design with a shared-services VRF and import map, `as-override`, and a policy audit that finds an isolation leak |
 
 Previous: [07 — VPN Technologies](../07-vpn-technologies/README.md) · Next: [09 — Infrastructure Services and Security](../09-infrastructure-services-and-security/README.md)
 

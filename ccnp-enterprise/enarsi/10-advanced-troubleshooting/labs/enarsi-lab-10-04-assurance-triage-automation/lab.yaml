@@ -1,0 +1,41 @@
+id: enarsi-lab-10-04-assurance-triage-automation
+title: Assurance-Driven Multi-Fault Triage with Python - Monitoring Gap, iBGP AS Mismatch, Dependent DHCP Failures, NTP and a Hidden Route-Reflector Fault
+track: ccnp-enarsi
+module: 10-advanced-troubleshooting
+level: advanced
+difficulty: expert
+estimated_time_minutes: 210
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 4.7 Troubleshoot network problems using Cisco DNA Center assurance (connectivity, monitoring, device health, network health)"
+  - "ENARSI 300-410 v1.1: 1.11.b BGP neighbor relationship; 1.11.c route reflectors; 4.2 SNMP; 4.4 DHCP relay"
+  - "ENCOR 350-401 v1.2: 4.5 Cisco DNA Center workflows; 6.5 Python and REST API; 6.1 Interpret basic Python components and scripts"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image (CML; GNS3/EVE-NG need a legal image) - CML-Free substitutes IOL"
+  - "Ubuntu 22.04/24.04 (free) for CC (python3, net-snmp tools, rsyslog, chrony) and HOST (isc-dhcp-client, traceroute); 5 nodes, exactly the CML-Free limit"
+  - "Offline: no appliance needed (snapshots in data/). Optional live mode needs a Catalyst Center reachable over HTTPS and a read-only account"
+summary: >-
+  Three Assurance snapshots (before, after the first round of fixes, after all fixes) describe a three-site network.
+  The learner extends and runs a Python triage tool that separates a monitoring gap from real faults, groups the two
+  ends of one BGP adjacency, attaches DHCP onboarding failures to the routing fault they depend on, and orders the
+  remaining root causes. Each verdict is confirmed and fixed on IOSv routers with four injected faults: an SNMP ACL
+  that hides a healthy branch, an iBGP remote-as typo, a wrong NTP server and a missing route-reflector-client
+  statement that Assurance only reveals after the first repairs.
+nodes:
+  - {name: HQ-R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/HQ-R1.cfg, role: "HQ, OSPF, iBGP route reflector, DHCP server"}
+  - {name: BR1-R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/BR1-R1.cfg, role: "Branch-1, RR client, LAN 10.1.10.0/24 on Lo10"}
+  - {name: BR2-R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/BR2-R1.cfg, role: "Branch-2, RR client, DHCP relay"}
+  - {name: CC, type: server, image: "Ubuntu 22.04 (python3, net-snmp, rsyslog, chrony)", role: "Catalyst Center stand-in 10.0.99.20, NTP/syslog/SNMP manager"}
+  - {name: HOST, type: workstation, image: "Ubuntu 22.04 (dhclient, traceroute)", role: "Branch-2 user"}
+links:
+  - {a: "HQ-R1:Gi0/0", b: "BR1-R1:Gi0/0", subnet: "10.255.1.0/30"}
+  - {a: "HQ-R1:Gi0/2", b: "BR2-R1:Gi0/0", subnet: "10.255.2.0/30"}
+  - {a: "HQ-R1:Gi0/1", b: "CC:eth0", subnet: "10.0.99.0/24"}
+  - {a: "BR2-R1:Gi0/1", b: "HOST:eth0", subnet: "10.2.10.0/24"}
+objectives:
+  - "enarsi-300-410-v1.1:4.7"
+  - "encor-350-401-v1.2:4.5"
+  - "encor-350-401-v1.2:6.1"
+  - "encor-350-401-v1.2:6.5"

@@ -35,7 +35,7 @@ module focuses on precise syntax and the evidence each feature produces.
 | 4.4 IPv4 and IPv6 DHCP | DHCP |
 | 4.5 IP SLA (jitter, tracking objects, delay, connectivity) | IP SLA |
 | 4.6 NetFlow (v5, v9, Flexible NetFlow) | NetFlow |
-| 4.7 Cisco DNA Center assurance | Covered conceptually in [ENCOR 20 — Network Assurance](../../encor/20-network-assurance/README.md) |
+| 4.7 Cisco DNA Center assurance | Theory and labs in [10 — Advanced Troubleshooting](../10-advanced-troubleshooting/README.md) |
 
 ## Key Concepts
 
@@ -117,6 +117,41 @@ Feature support in virtual switch images such as IOSvL2 is partial.
 | Brute force | `login block-for 120 attempts 3 within 60`, `exec-timeout 10 0` |
 | HTTP(S) | `no ip http server`; if needed `ip http secure-server` + `ip http authentication aaa` |
 | File transfer | `ip scp server enable` (requires AAA authorization exec); TFTP is unauthenticated |
+
+### File transfer: TFTP, FTP and SCP ((T)FTP — 4.1.c)
+
+Routers copy configurations and images with three protocols. In TFTP and FTP the router is a **client**; in SCP the
+router is normally the **server** and the management station pulls or pushes files.
+
+| | TFTP | FTP | SCP |
+|---|---|---|---|
+| Transport | UDP 69 (then ephemeral ports) | TCP 21 control + TCP data (active: server port 20 → client; passive: client → server high port) | TCP 22 (inside SSH) |
+| Authentication | None | Username/password in clear text | SSH user + AAA |
+| Confidentiality | None | None | Encrypted |
+| Router role | Client (`copy ... tftp:`), can also be a server (`tftp-server flash:file`) | Client | Server (`ip scp server enable`) or client (`copy scp:`) |
+| Typical failure | Server cannot create files, wrong source address, UDP blocked | `530 Login incorrect` (IOS logs in as `anonymous` unless `ip ftp username` is set), active-mode data blocked by a firewall | `Privilege denied` (no AAA exec authorization at level 15), modern OpenSSH using SFTP (use `scp -O`) |
+
+Key IOS commands:
+
+```text
+ip tftp source-interface GigabitEthernet0/1        ! source address seen by the server
+ip ftp source-interface GigabitEthernet0/1
+ip ftp username labftp
+ip ftp password CHANGE_ME_LAB_ONLY
+ip ftp passive                                     ! use passive mode through firewalls
+copy running-config tftp://10.0.99.10/R1-confg
+copy ftp://10.0.99.10/image.bin flash:
+archive
+ path ftp://10.0.99.10/$h-$t                       ! $h hostname, $t timestamp
+ write-memory                                      ! archive on every write memory
+ time-period 1440                                  ! and once a day
+```
+
+Troubleshooting flow: (1) can the router reach the server from the configured source interface
+(`ping 10.0.99.10 source Gi0/1`)? (2) does the server see the request (`tcpdump -ni eth0 port 69` or `port 21`)?
+(3) what does the server log say (permissions, `--create` for tftpd-hpa, `write_enable` for vsftpd)? (4) on the
+router, `debug ip tftp` / `debug ip ftp` show the protocol exchange. Prefer SCP or SFTP for anything that contains
+secrets; TFTP and FTP send configurations in clear text.
 
 ### SNMP
 
@@ -344,9 +379,13 @@ It restricts debug output to a specific interface, address or user, protecting t
 
 ## Labs
 
-| Lab | Topic |
-|---|---|
-| [enarsi-lab-09-01-infrastructure-services](labs/enarsi-lab-09-01-infrastructure-services/README.md) | DHCPv4/v6 server and relay, RA/DHCPv6 guard, uRPF, AAA/TACACS+, SNMPv3, syslog, IP SLA tracking, Flexible NetFlow, CoPP, device access |
+| Lab | Level | Topic |
+|---|---|---|
+| [enarsi-lab-09-01-infrastructure-services](labs/enarsi-lab-09-01-infrastructure-services/README.md) | Fundamentals | DHCPv4/v6 server and relay, RA/DHCPv6 guard, uRPF, AAA/TACACS+, SNMPv3, syslog, IP SLA tracking, Flexible NetFlow, CoPP, device access |
+| [enarsi-lab-09-02-device-management-access](labs/enarsi-lab-09-02-device-management-access/README.md) | Fundamentals | Console/VTY lines, SSH v2, HTTPS, SCP, TFTP/FTP and config archive, IPv4/IPv6 VTY access classes, IPv6 traffic filter that keeps ND working |
+| [enarsi-lab-09-03-management-plane-troubleshooting](labs/enarsi-lab-09-03-management-plane-troubleshooting/README.md) | Intermediate | Seven tickets: VTY access class, console timeout/logging, SCP privilege, TFTP archive, SNMPv2c/v3, syslog severity and timestamps, conditional debugs, NetFlow v5 and FNF v9 export |
+| [enarsi-lab-09-04-urpf-ipv6-fhs-dhcp-troubleshooting](labs/enarsi-lab-09-04-urpf-ipv6-fhs-dhcp-troubleshooting/README.md) | Intermediate | uRPF strict/loose/allow-default, asymmetric routing, DHCPv4 relay and options, stateful DHCPv6 relay and M flag, DHCP snooping, RA guard and DHCPv6 guard roles, rogue-RA test |
+| [enarsi-lab-09-05-edge-services-multifault](labs/enarsi-lab-09-05-edge-services-multifault/README.md) | Advanced | Eleven interacting faults at a dual-stack edge: CoPP classification and sizing, IPv4/IPv6 uRPF, IPv6 edge filter, VTY IPv6 access class, HTTPS, SCP, FTP archive, DHCP pool, RA guard |
 
 Previous: [08 — VRF and MP-BGP](../08-vrf-and-mp-bgp/README.md) · Next: [10 — Advanced Troubleshooting](../10-advanced-troubleshooting/README.md)
 

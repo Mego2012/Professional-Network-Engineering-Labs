@@ -26,6 +26,7 @@ with ten injected faults.
 | 2.3 DMVPN | Capstone tickets T5–T7 |
 | 3.2 ACLs | Capstone tickets T5, T10 |
 | 4.3 Logging and debugs | Debugging section |
+| 4.7 Catalyst Center (DNA Center) Assurance — connectivity, monitoring, device health, network health | [Assurance-driven troubleshooting](#assurance-driven-troubleshooting-catalyst-center--dna-center) and labs 10-02 to 10-04 |
 
 ## Key Concepts
 
@@ -109,6 +110,79 @@ Capture (`monitor capture CAP interface Gi0/1 both match ipv4 host 10.1.10.20 an
 | AD hides the intended path | Static route with AD 1 overrides the dynamic path after a maintenance window |
 | Policy without soft reset | New route map "does not work" |
 | MTU | Small pings work, applications hang — tunnels, MPLS, PPPoE |
+
+### Assurance-driven troubleshooting (Catalyst Center / DNA Center)
+
+Cisco DNA Center was renamed **Catalyst Center** (release 2.3.7 onwards); the exam blueprint still says DNA Center.
+Assurance is the part of the controller that turns telemetry into scores, issues and guided checks. For the exam you
+must be able to read its views and use them to decide *where* to troubleshoot, then confirm on the CLI.
+
+**Where the data comes from.** The appliance collects from managed devices with SNMP and SSH/NETCONF (inventory and
+configuration), syslog and SNMP traps (events), streaming telemetry (model-driven telemetry on IOS XE), NetFlow /
+AVC (application experience) and, for wireless, the controller's own telemetry. A device that the appliance cannot
+reach or authenticate to becomes **Unreachable / No Health** — a monitoring problem, not necessarily a network
+outage. Always check `Inventory → Reachability / Last Sync Status` before trusting a health score.
+
+**Scores (1–10) and bands.**
+
+| Score | Band (colour) | Meaning |
+|---|---|---|
+| 8–10 | Good (green) | Within thresholds |
+| 4–7 | Fair (orange/yellow) | At least one KPI degraded |
+| 1–3 | Poor (red) | At least one KPI critical |
+| 0 / blank | No health (grey) | Not reachable or no data |
+
+| Score | How it is computed (model taught here; check your release notes) |
+|---|---|
+| Device health | The **lowest** of the device's KPI sub-scores: reachability, CPU, memory, interface link errors/discards, plus role-specific KPIs (for example, for routers BGP/OSPF/EIGRP neighbor or WAN link KPIs; for wireless controllers free timers and packet pool; for APs radio utilisation, interference, noise). Unreachable → no health. |
+| Network health | Percentage of devices (of those with a score) whose device health is Good, per site and per device category (access, distribution, core, router, wireless). |
+| Client health | Per client: onboarding score (association, authentication, DHCP) and, once onboarded, connectivity score (RSSI/SNR for wireless, link errors for wired); per site: percentage of Good clients. |
+| Application health | Per application: throughput, latency, packet loss, jitter from NetFlow/AVC (needs flow export from the devices). |
+
+**Issues.** When a KPI crosses a threshold or an event pattern matches a rule, Assurance raises an **issue** with a
+priority (P1 critical … P4 low), a category (availability, connectivity, onboarding, utilisation, device), impacted
+devices/clients and **suggested actions** — guided CLI checks the appliance can run (for example
+`show ip ospf neighbor`, `show interfaces`). Issue examples relevant to ENARSI: device unreachable, interface down,
+BGP/OSPF/EIGRP adjacency failure, high CPU/memory, DHCP/AAA failures during client onboarding, WAN link
+utilisation high. AI-driven issues compare against a learned baseline instead of a static threshold.
+
+**Path trace (flow analysis).** From a source IP to a destination IP (optionally port/protocol) the appliance
+computes the hop-by-hop path from its own topology and routing data and overlays **ACL trace** (which ACL entry
+permits or denies the flow on each interface), interface statistics, QoS and device statistics. It is a model
+calculation, not a probe: it is only as current as the last collection, and it shows the *expected* path. Confirm a
+suspicious hop with `traceroute`, `show ip cef exact-route`, `show access-lists` and counters on the device.
+
+**Intent API (northbound REST).** The same views are available as JSON:
+
+| Purpose | Method and path |
+|---|---|
+| Token (Basic authentication) | `POST /dna/system/api/v1/auth/token` → `{"Token": "..."}`, then header `X-Auth-Token` |
+| Network health | `GET /dna/intent/api/v1/network-health` |
+| Device health | `GET /dna/intent/api/v1/device-health` |
+| Client health | `GET /dna/intent/api/v1/client-health` |
+| Site health | `GET /dna/intent/api/v1/site-health` |
+| Issues | `GET /dna/intent/api/v1/issues` (filters such as `priority`, `issueStatus`, `siteId`) |
+| Path trace | `POST /dna/intent/api/v1/flow-analysis`, then `GET /dna/intent/api/v1/flow-analysis/{flowAnalysisId}` |
+
+**Method.** (1) Start at network or client health to see *which site and which category* is red. (2) Drill into
+device health and read the **KPI that sets the score** (the minimum). (3) Read open issues for that device or site
+and their suggested actions. (4) Use path trace for a failing user flow. (5) Confirm on the CLI with the layered
+command set above and fix. (6) Watch the score recover over the next collection interval — scores lag the fix by
+minutes, so verify on the device first.
+
+| Assurance symptom | First CLI check |
+|---|---|
+| Device "Unreachable" but users fine | SNMP/SSH credentials and ACLs toward the appliance, `show snmp`, `show access-lists`, `show ip ssh` |
+| Device health Poor, CPU KPI | `show processes cpu sorted`, `show processes cpu history` |
+| Interface link-error KPI | `show interfaces counters errors`, `show interfaces \| include CRC\|errors` |
+| Routing-protocol issue (BGP/OSPF/EIGRP) | `show ip bgp summary`, `show ip ospf neighbor`, `show ip eigrp neighbors` |
+| Client onboarding: DHCP | `show ip dhcp binding`, helper address, `show ip dhcp server statistics` |
+| Path trace shows ACL DENY | `show access-lists <name>` hit counters, `show ip interface <if> \| include access list` |
+| Application health missing | `show flow exporter statistics`, `show flow monitor` |
+
+Platform note: Assurance needs a Catalyst Center appliance (physical or virtual) and supported devices (Catalyst
+9000, ISR 4000, Catalyst 8000, IOS XE). IOSv cannot be managed by it; labs 10-02 to 10-04 therefore pair
+representative controller JSON with IOSv devices that show the same faults on the CLI.
 
 ## Configuration Reference
 
@@ -227,11 +301,25 @@ The default source is the egress interface, whose subnet may be routed different
 
 </details>
 
+**Q9.** A router shows device health 3 while CPU is 10, memory 9 and interface link errors 3. What sets the score
+and what do you check first?
+
+<details><summary>Answer</summary>
+
+Device health is the lowest KPI sub-score, so the interface link-error KPI (3) sets it. Check
+`show interfaces counters errors` / CRC and input errors on the interfaces named in the issue.
+
+</details>
+
+
 ## Labs
 
-| Lab | Topic |
-|---|---|
-| [enarsi-lab-10-01-capstone-troubleshooting](labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) | Ten tickets across OSPF, EIGRP, BGP, redistribution, DMVPN and ACLs |
+| Lab | Level | Topic |
+|---|---|---|
+| [enarsi-lab-10-02-assurance-health-scores](labs/enarsi-lab-10-02-assurance-health-scores/README.md) | Fundamentals | Read network, device and client health JSON, find the KPI that sets each score, prepare IOSv devices for assurance collection and confirm KPIs on the CLI |
+| [enarsi-lab-10-03-assurance-issues-path-trace](labs/enarsi-lab-10-03-assurance-issues-path-trace/README.md) | Intermediate | Correlate Assurance issues and a path-trace result with a faulty IOSv network (OSPF MTU, ACL deny, DHCP helper), fix and compare after-fix data |
+| [enarsi-lab-10-01-capstone-troubleshooting](labs/enarsi-lab-10-01-capstone-troubleshooting/README.md) | Advanced | Ten tickets across OSPF, EIGRP, BGP, redistribution, DMVPN and ACLs |
+| [enarsi-lab-10-04-assurance-triage-automation](labs/enarsi-lab-10-04-assurance-triage-automation/README.md) | Advanced | Python triage of Intent API health/issue data (offline fixtures or live), separating monitoring gaps from real faults, multi-fault root cause on IOSv |
 
 Previous: [09 — Infrastructure Services and Security](../09-infrastructure-services-and-security/README.md) · Start: [01 — Advanced OSPF](../01-advanced-ospf/README.md)
 

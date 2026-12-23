@@ -1,0 +1,41 @@
+id: enarsi-lab-09-04-urpf-ipv6-fhs-dhcp-troubleshooting
+title: Branch Edge and Access Tickets - uRPF Modes, IPv6 First-Hop Security and DHCPv4/DHCPv6 Relay and Options
+track: ccnp-enarsi
+module: 09-infrastructure-services-and-security
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 3.2.c Unicast reverse path forwarding (uRPF)"
+  - "ENARSI 300-410 v1.1: 3.4 IPv6 First Hop security features (RA guard, DHCP guard)"
+  - "ENARSI 300-410 v1.1: 4.4 Troubleshoot IPv4 and IPv6 DHCP (client, IOS server, relay, options)"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image (CML; GNS3/EVE-NG need a legal image) - CML-Free substitutes IOL"
+  - "Cisco IOSvL2 15.2 switch image - CML-Free substitutes IOL-L2; RA guard/DHCPv6 guard support differs per image (see section 9)"
+  - "Ubuntu 22.04/24.04 HOST1 (free): isc-dhcp-client, thc-ipv6, tcpdump; 5 nodes, exactly the CML-Free limit"
+summary: >-
+  A branch router (R2) is dual-connected to HQ (R1, the DHCPv4 and stateful DHCPv6 server) and single-homed to an
+  ISP. Branch clients behind an access switch with DHCP snooping, RA guard and DHCPv6 guard get addresses through
+  DHCPv4 and DHCPv6 relay. configs/initial contains eight faults: strict uRPF without allow-default at the Internet
+  edge, strict uRPF on an asymmetric internal path caused by a stray static route, a wrong helper address, a wrong
+  default-router option, a missing managed-config flag, a missing DHCP snooping trust and swapped RA guard / DHCPv6
+  guard roles. The learner fixes them and proves RA guard with a rogue router advertisement from HOST1.
+nodes:
+  - {name: ISP, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP.cfg, role: "Provider, Internet host 198.51.100.1"}
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "HQ router, DHCPv4 and DHCPv6 server"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Branch/Internet edge, uRPF, DHCP relay"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Branch access switch, DHCP snooping, RA guard, DHCPv6 guard"}
+  - {name: HOST1, type: workstation, image: "Ubuntu 22.04 (dhclient, thc-ipv6, tcpdump)", role: "Branch client and rogue-RA test source"}
+links:
+  - {a: "R2:Gi0/2", b: "ISP:Gi0/0", subnet: "203.0.113.0/30", note: "Internet edge"}
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30, 2001:db8:ffff:12::/64", note: "link A"}
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.21.0/30", note: "link B"}
+  - {a: "R2:Gi0/3", b: "SW1:Gi0/0", subnet: "10.1.10.0/24, 2001:db8:1:10::/64", note: "VLAN 10 access"}
+  - {a: "SW1:Gi0/1", b: "HOST1:eth0", subnet: "10.1.10.0/24", note: "VLAN 10 access"}
+objectives:
+  - "enarsi-300-410-v1.1:3.2.c"
+  - "enarsi-300-410-v1.1:3.4"
+  - "enarsi-300-410-v1.1:4.4"

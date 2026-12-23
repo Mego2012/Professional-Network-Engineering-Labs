@@ -278,9 +278,11 @@ Adds every registering spoke to the multicast replication list so routing protoc
 
 ## Labs
 
-| Lab | Topic |
-|---|---|
-| [enarsi-lab-07-01-dmvpn-phase3](labs/enarsi-lab-07-01-dmvpn-phase3/README.md) | Single-hub DMVPN phase 3 with IPsec, EIGRP over the tunnel and an OSPF alternative |
+| Lab | Level | Topic |
+|---|---|---|
+| [enarsi-lab-07-01-dmvpn-phase3](labs/enarsi-lab-07-01-dmvpn-phase3/README.md) | Fundamentals | Single-hub DMVPN phase 3 with IPsec, EIGRP over the tunnel and an OSPF alternative |
+| [enarsi-lab-07-02-dmvpn-phase2-ospf-troubleshooting](labs/enarsi-lab-07-02-dmvpn-phase2-ospf-troubleshooting/README.md) | Intermediate | Phase 2 with OSPF broadcast (hub DR) and IKEv1: six tickets — tunnel source, ISAKMP policy, NHRP multicast map, DR priority, network type, spoke-to-spoke PSK |
+| [enarsi-lab-07-03-dmvpn-fvrf-ikev2-bgp](labs/enarsi-lab-07-03-dmvpn-fvrf-ikev2-bgp/README.md) | Advanced | Front-door VRF, IKEv2, phase 3 with an aggregate-only hub, iBGP `bgp listen range` dynamic neighbors; six layered faults incl. MTU/MSS |
 
 Previous: [06 — MPLS Fundamentals](../06-mpls-fundamentals/README.md) · Next: [08 — VRF and MP-BGP](../08-vrf-and-mp-bgp/README.md)
 

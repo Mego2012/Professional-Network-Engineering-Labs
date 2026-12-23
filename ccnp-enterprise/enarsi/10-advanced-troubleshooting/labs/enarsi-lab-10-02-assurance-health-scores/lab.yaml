@@ -1,0 +1,32 @@
+id: enarsi-lab-10-02-assurance-health-scores
+title: Catalyst Center Assurance Fundamentals - Network, Device and Client Health from JSON, Device Readiness and CLI Confirmation
+track: ccnp-enarsi
+module: 10-advanced-troubleshooting
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENARSI 300-410 v1.1: 4.7 Troubleshoot network problems using Cisco DNA Center assurance (monitoring, device health, network health)"
+  - "ENCOR 350-401 v1.2: 4.5 Describe Cisco DNA Center workflows to apply network configuration, monitoring, and management"
+scope: exam
+platforms: [cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M router image (CML; GNS3/EVE-NG need a legal image) - CML-Free substitutes IOL"
+  - "Ubuntu 22.04/24.04 (free) as Catalyst Center stand-in: python3, snmp (net-snmp tools), rsyslog, nfdump, chrony; 3 nodes, fits CML-Free"
+  - "No Catalyst Center appliance needed: health data is representative JSON in data/; a real appliance (or the Cisco DevNet sandbox) is optional"
+summary: >-
+  The learner reads representative Catalyst Center network, device, client and issue data, recomputes every score by
+  hand and with scripts/health_report.py, names the KPI that sets each device score and the CLI command that confirms
+  it, then prepares two IOSv routers for assurance collection (SNMPv3 with ACL, traps, syslog, NTP, SSH account,
+  Flexible NetFlow) and proves each data source arrives at a Linux stand-in for the appliance.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "HQ router (site Global/Lab/HQ)"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Branch router (site Global/Lab/Branch-1)"}
+  - {name: CC, type: server, image: "Ubuntu 22.04 (python3, net-snmp, rsyslog, nfdump, chrony)", role: "Catalyst Center stand-in 10.0.99.20"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "OSPF area 0"}
+  - {a: "R1:Gi0/1", b: "CC:eth0", subnet: "10.0.99.0/24"}
+objectives:
+  - "enarsi-300-410-v1.1:4.7"
+  - "encor-350-401-v1.2:4.5"
