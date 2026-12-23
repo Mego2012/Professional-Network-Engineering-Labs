@@ -1,0 +1,53 @@
+id: vbr-lab-05-02-replication-basics-and-protection-tiers
+title: Replication Basics and Protection Tiers - Choose Backup, Replica or CDP per Workload, Replicate on One Site and Test Failover Safely
+track: veeam
+module: 05-replication-and-disaster-recovery
+difficulty: intermediate
+estimated_time_minutes: 150
+level: fundamentals
+requirements:
+  - "Veeam Backup & Replication v13 on VBR01 (Community Edition includes replication of a small number of VMs; use the free 30-day trial if you exceed its limits)"
+  - "VBR01, HV01 and nested FS01/APP01 with job BJ-HV-AAP from labs 01-01 and 03-01"
+  - "A second Hyper-V host HV03 (Windows Server 2022 or 2025 Datacenter evaluation, 180-day, free) on the same segment"
+  - "Hyper-V host with nested virtualization and about 8 GB RAM spare for HV03"
+exam_mapping:
+  - "VMCE+ (VBR v13): describe Veeam's replication capabilities; choose backups, replicas or CDP for a use case; articulate Veeam's data protection strategy (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.7"
+  - "veeam-vmce-plus:1.8"
+  - "veeam-vmce-plus:1.1"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Classify six workloads into backup, replica and CDP tiers from their RPO/RTO, then build the simplest replication
+  on one site: FS01 replicated from HV01 to HV03 every 30 minutes (same subnet, no re-IP), plus a replica built from
+  the existing backup instead of production. Count replica checkpoints on the target host, measure the replication RPO,
+  run failover and undo failover with a test file, and compare the source load of both replica sources.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13"
+    role: "Backup server - 10.0.100.40"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V (nested APP01, FS01)"
+    role: "Source Hyper-V host - 10.0.100.41"
+  - name: HV03
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation with Hyper-V, D: volume for replicas, NESTED-SW external switch"
+    role: "Replica target host on the same site - 10.0.100.43"
+    config: scripts/Measure-HvReplicaPoints.ps1
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "HV03:Ethernet", b: "LAB-SW:port19", subnet: "10.0.100.0/24"}

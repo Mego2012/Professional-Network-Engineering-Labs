@@ -1,0 +1,50 @@
+id: ccst-lab-01-05-defense-in-depth-web-server
+title: "Defense-in-depth for a small web server: threat model, layered controls and attack-vector tests"
+track: security
+module: 01-essential-security-principles
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 1.1 Define essential security principles"
+  - "CCST Cybersecurity 100-160: 1.2 Explain common threats and vulnerabilities"
+objectives:
+  - "ccst-cybersecurity-100-160:1.1"
+  - "ccst-cybersecurity-100-160:1.2"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V, KVM or VMware Workstation; GNS3 2.2 optional"
+  - "Ubuntu Server 24.04 LTS (free) for FW1 (nftables) and WEB1 (nginx, fail2ban, restic)"
+  - "Kali Linux (free) for TESTER with nmap, hydra, hping3 and curl"
+  - "A small lab-only wordlist created by the learner (no leaked password lists)"
+  - "6 GB RAM free for three VMs"
+summary: >-
+  Build a threat model for a public web server per attack vector, then add controls in layers - network firewall
+  with rate limits, host firewall, SSH hardening and fail2ban, TLS, least-privilege service account, patching and
+  backups - and prove each layer with a before/after test from an outside tester (scan, password guessing, SYN
+  flood, cleartext sniffing) and a restore test.
+nodes:
+  - name: FW1
+    type: firewall
+    image: "Ubuntu Server 24.04 LTS (Linux nftables router-firewall)"
+    role: "Perimeter firewall between simulated Internet, DMZ and management"
+    config: configs/nftables-fw1.conf
+  - name: WEB1
+    type: server
+    image: "Ubuntu Server 24.04 LTS (nginx, fail2ban)"
+    role: "Public web server www.example.com in the DMZ, 172.16.50.10"
+    config: configs/nginx-www.conf
+  - {name: TESTER, type: vm, image: "Kali Linux rolling", role: "Outside tester on the simulated Internet, 203.0.113.50"}
+  - {name: ADMIN1, type: workstation, image: "Ubuntu Desktop 24.04 (Linux)", role: "Administrator workstation, 10.10.99.21"}
+  - {name: NET-OUT, type: switch, image: "VirtualBox internal network (lab-out)", role: "Simulated Internet 203.0.113.0/24"}
+  - {name: NET-DMZ, type: switch, image: "VirtualBox internal network (lab-dmz)", role: "DMZ 172.16.50.0/24"}
+  - {name: NET-MGMT, type: switch, image: "VirtualBox internal network (lab-mgmt)", role: "Management 10.10.99.0/24"}
+links:
+  - {a: "FW1:eth0", b: "NET-OUT:port1", subnet: "203.0.113.0/24"}
+  - {a: "TESTER:eth0", b: "NET-OUT:port2", subnet: "203.0.113.0/24"}
+  - {a: "FW1:eth1", b: "NET-DMZ:port1", subnet: "172.16.50.0/24"}
+  - {a: "WEB1:eth0", b: "NET-DMZ:port2", subnet: "172.16.50.0/24"}
+  - {a: "FW1:eth2", b: "NET-MGMT:port1", subnet: "10.10.99.0/24"}
+  - {a: "ADMIN1:eth0", b: "NET-MGMT:port2", subnet: "10.10.99.0/24"}

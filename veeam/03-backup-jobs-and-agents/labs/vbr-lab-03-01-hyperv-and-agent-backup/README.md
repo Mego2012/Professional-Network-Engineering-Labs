@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `vbr-lab-03-01-hyperv-and-agent-backup` |
 | Track / Module | Veeam — [03 Backup Jobs and Agents](../../README.md) |
+| Level | 2 Intermediate (lab.yaml `level: intermediate`) — application-aware VM backup, agents, encryption and backup copy together |
 | Difficulty | Intermediate |
 | Estimated time | 180 minutes |
 | Platforms | Hyper-V (nested), VMware Workstation, GNS3 (via tools/gns3_lab.py) |
+| Requirements | VBR v13 (Community Edition or free trial); objects from labs 01-01 and 02-01; Windows Server evaluation (180-day, free) |
 | Exam mapping | VMCE+ — backup jobs, application-aware processing, agents, backup copy, encryption |
 | Validation status | Static review — scripts written against the Veeam PowerShell reference, not executed |
 
@@ -244,3 +246,10 @@ Local admin CORP\svc-vbr-guest | CORP\GG-VBR-GuestAdmins True APP01\Administrato
 - A backup copy job to different storage with its own retention is how 3-2-1 is implemented in practice.
 
 > **ملاحظة:** نجاح المهمة بحالة Warning قد يعني أن النسخة crash-consistent فقط؛ راجع سجل المعالجة الواعية بالتطبيقات دائماً.
+
+## 14. Cleanup and Reset
+
+1. Keep `BJ-HV-AAP`, `AJ-SERVERS` and `BCJ-TO-HARDENED` for module 04 restore labs.
+2. Otherwise disable the jobs, delete them and their backups (copies on `HARDENED-01` stay until immutability expires), remove `PG-AGENT-SERVERS` and uninstall the agent from SRV-PHY01.
+3. Remove the encryption key only after no backup uses it; keep the password in the vault entry until then.
+4. Remove `CORP\svc-vbr-guest` from local Administrators on APP01/FS01 if you do not continue.

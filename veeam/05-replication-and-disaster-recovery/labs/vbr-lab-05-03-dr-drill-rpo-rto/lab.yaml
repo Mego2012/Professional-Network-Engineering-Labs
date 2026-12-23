@@ -1,0 +1,69 @@
+id: vbr-lab-05-03-dr-drill-rpo-rto
+title: DR Drill with Measured RPO and RTO - Planned Migration, Unplanned Site Loss, Failover Plan, DNS Cut-over, Failback and a Written CDP Decision
+track: veeam
+module: 05-replication-and-disaster-recovery
+difficulty: expert
+estimated_time_minutes: 240
+level: advanced
+requirements:
+  - "The two-site lab from vbr-lab-05-01 (RTR01, HV01, DC01, VBRDR01, HV02, DC04) with RJ-HQ-TO-DR and FP-HQ configured"
+  - "Veeam Backup & Replication v13 on VBRDR01 (Community Edition within its workload limit, or the free 30-day trial)"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) and Ubuntu Server 24.04 LTS (free) as in lab 05-01"
+  - "About 48 GB RAM on the lab host for both sites"
+exam_mapping:
+  - "VMCE+ (VBR v13): describe replication capabilities; decide between backups, replicas and CDP; data protection strategy with RPO/RTO (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.7"
+  - "veeam-vmce-plus:1.8"
+  - "veeam-vmce-plus:1.1"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  A timed two-site drill on the lab 05-01 topology. Exercise 1: planned failover (no data loss) of APP01 and FS01 for
+  maintenance with measured downtime. Exercise 2: unplanned loss of HQ - run failover plan FP-HQ, cut over DNS, measure
+  RPO from marker files and RTO from continuous TCP probes, keep the DR workloads protected, then fail back and commit.
+  Injected faults cover missing re-IP, a dependency started in the wrong order and an unreachable backup server, and
+  the drill ends with a written decision on where CDP (vSphere only) or Veeam Recovery Orchestrator would change the result.
+nodes:
+  - name: RTR01
+    type: router
+    image: "Ubuntu Server 24.04 LTS with IP forwarding (WAN simulator)"
+    role: "Routes HQ 10.0.100.0/24 (10.0.100.1) and DR 10.1.100.0/24 (10.1.100.1)"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V (nested APP01, FS01)"
+    role: "HQ Hyper-V host, source proxy - 10.0.100.41"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "HQ AD DS / DNS - 10.0.100.10"
+  - name: VBRDR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication (workgroup)"
+    role: "DR-site backup server owning replication - 10.1.100.40"
+    config: scripts/Watch-ServiceAvailability.ps1
+  - name: HV02
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V (DR-SW external switch)"
+    role: "DR Hyper-V host, target proxy - 10.1.100.41"
+  - name: DC04
+    type: server
+    image: "Windows Server 2025 Standard, additional domain controller corp.example.com"
+    role: "DR AD DS / DNS - 10.1.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "HQ segment 10.0.100.0/24"
+  - name: DR-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "DR segment 10.1.100.0/24"
+links:
+  - {a: "RTR01:eth0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:eth1", b: "DR-SW:port1", subnet: "10.1.100.0/24"}
+  - {a: "VBRDR01:Ethernet", b: "DR-SW:port2", subnet: "10.1.100.0/24"}
+  - {a: "HV02:Ethernet", b: "DR-SW:port3", subnet: "10.1.100.0/24"}
+  - {a: "DC04:Ethernet", b: "DR-SW:port4", subnet: "10.1.100.0/24"}

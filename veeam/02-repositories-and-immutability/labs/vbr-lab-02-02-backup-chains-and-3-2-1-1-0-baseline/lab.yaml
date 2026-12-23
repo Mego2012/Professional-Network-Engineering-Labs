@@ -1,0 +1,48 @@
+id: vbr-lab-02-02-backup-chains-and-3-2-1-1-0-baseline
+title: Backup Chains, Fast Clone and a Measured 3-2-1-1-0 Baseline
+track: veeam
+module: 02-repositories-and-immutability
+difficulty: intermediate
+estimated_time_minutes: 150
+level: fundamentals
+requirements:
+  - "Veeam Backup & Replication v13 Community Edition (free download from veeam.com after registration) on VBR01 from lab 01-01"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) for VBR01, HV01 and the nested APP01"
+  - "Hyper-V host with nested virtualization (or VMware Workstation 17 running the Hyper-V host)"
+  - "Two extra virtual disks on VBR01 (ReFS and NTFS, 100 GB each)"
+exam_mapping:
+  - "VMCE+ (VBR v13): data protection strategy (3-2-1-1-0), backup job configuration, backup methods and retention (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.1"
+  - "veeam-vmce-plus:1.4"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Build two Windows repositories on VBR01 (ReFS 64 KB with fast clone and NTFS without), run the same forward
+  incremental job with a synthetic full against both, measure backup file sizes against real volume consumption and
+  synthetic-full duration, observe retention, and score the current protection against the 3-2-1-1-0 rule to produce
+  a gap list for the next labs.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13 (from lab 01-01), E: ReFS and F: NTFS data disks"
+    role: "Backup server, repositories REPO-REFS and REPO-NTFS - 10.0.100.40"
+    config: scripts/Measure-VbrBackupChain.ps1
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V role (nested APP01)"
+    role: "Hyper-V host, on-host proxy - 10.0.100.41; nested APP01 10.0.100.51"
+    config: scripts/New-LabChangeData.ps1
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

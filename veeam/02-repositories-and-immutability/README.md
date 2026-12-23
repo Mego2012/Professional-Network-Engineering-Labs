@@ -320,9 +320,11 @@ An attacker with root/console access to the repository (or the hypervisor hostin
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [vbr-lab-02-01-hardened-linux-repository](labs/vbr-lab-02-01-hardened-linux-repository/README.md) | Build an Ubuntu hardened repository with XFS reflink, single-use credentials and 7-day immutability; prove that backups cannot be deleted |
+| Lab | Level | Description |
+|---|---|---|
+| [vbr-lab-02-02-backup-chains-and-3-2-1-1-0-baseline](labs/vbr-lab-02-02-backup-chains-and-3-2-1-1-0-baseline/README.md) | Fundamentals | ReFS vs NTFS repositories, forward incremental chains, synthetic full with fast clone measured, retention and a 3-2-1-1-0 scorecard |
+| [vbr-lab-02-03-sobr-object-lock-capacity-tier](labs/vbr-lab-02-03-sobr-object-lock-capacity-tier/README.md) | Intermediate | Scale-out repository with an S3 Object Lock capacity tier (copy + move, encryption), offload checks, deletion attempts and restore with an extent in maintenance |
+| [vbr-lab-02-01-hardened-linux-repository](labs/vbr-lab-02-01-hardened-linux-repository/README.md) | Advanced | Build an Ubuntu hardened repository with XFS reflink, single-use credentials and 7-day immutability; prove that backups cannot be deleted |
 
 ### References
 

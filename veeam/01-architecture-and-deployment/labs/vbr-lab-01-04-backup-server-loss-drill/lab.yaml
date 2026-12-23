@@ -1,0 +1,65 @@
+id: vbr-lab-01-04-backup-server-loss-drill
+title: Backup Server Loss Drill - Rebuild the Software Appliance from an Encrypted Configuration Backup and Assess Windows-to-Appliance Migration
+track: veeam
+module: 01-architecture-and-deployment
+difficulty: expert
+estimated_time_minutes: 240
+level: advanced
+requirements:
+  - "Veeam Software Appliance VSA01 and Veeam Infrastructure Appliance VIA01 from labs 01-02 and 01-03 (Veeam Backup & Replication v13)"
+  - "Windows backup server VBR01 from lab 01-01 on the same v13 build as the appliance (for the migration readiness check)"
+  - "Licence: free 30-day trial licence recommended (same licence on source and target avoids migration warnings)"
+  - "Hyper-V host with nested virtualization or VMware Workstation 17"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for HV01, DC01, ADM01 and VBR01"
+  - "TOTP authenticator app for appliance MFA"
+exam_mapping:
+  - "VMCE+ (VBR v13): configure and manage the Veeam Software Appliance; core components; troubleshooting and working with support (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.3"
+  - "veeam-vmce-plus:1.16"
+  - "veeam-vmce-plus:1.2"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Protect the appliance with an encrypted configuration backup and a Security Officer passphrase, destroy VSA01 at a
+  recorded time, redeploy the appliance, restore the configuration through Veeam Host Management with Security Officer
+  approval, rescan and prove that jobs, immutable restore points and restores work again within a 90-minute RTO; then
+  run the Windows-to-appliance Migration Tool readiness check on VBR01 and escalate one unresolved issue to support.
+nodes:
+  - name: VSA01
+    type: server
+    image: "Veeam Software Appliance v13 (destroyed and redeployed during the drill)"
+    role: "Backup server - 10.0.100.47"
+  - name: VIA01
+    type: server
+    image: "Veeam Infrastructure Appliance v13, Hardened Repository role (from lab 01-03)"
+    role: "Immutable repository VIA-HR-01 - 10.0.100.48"
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13 (from lab 01-01)"
+    role: "Windows backup server, source of the migration readiness check - 10.0.100.40"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V role (nested APP01, FS01)"
+    role: "Hyper-V host - 10.0.100.41"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS / NTP - 10.0.100.10"
+  - name: ADM01
+    type: workstation
+    image: "Windows Server 2025 Standard (admin workstation, workgroup) with the VBR console and D: data disk"
+    role: "Admin workstation and configuration-backup repository CFG-REPO - 10.0.100.30"
+    config: scripts/Measure-BackupServerRecovery.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24, gateway 10.0.100.1"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "VSA01:eth0", b: "LAB-SW:port8", subnet: "10.0.100.0/24"}
+  - {a: "ADM01:Ethernet", b: "LAB-SW:port9", subnet: "10.0.100.0/24"}
+  - {a: "VIA01:eth0", b: "LAB-SW:port10", subnet: "10.0.100.0/24"}

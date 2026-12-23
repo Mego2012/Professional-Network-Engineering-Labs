@@ -1,0 +1,53 @@
+id: vbr-lab-04-03-oracle-recovery-drill
+title: Oracle Recovery Drill - Point-in-Time Recovery of a PDB, Restore to a New Server from Veeam Plug-in Backups and Metadata Recovery on a Hardened Repository
+track: veeam
+module: 04-restore-and-recovery-verification
+difficulty: expert
+estimated_time_minutes: 240
+level: advanced
+requirements:
+  - "Veeam Backup & Replication v13 on VBR01 with the free 30-day trial licence"
+  - "ORA01 with Veeam Plug-in for Oracle RMAN from lab 03-05 (standalone mode) and its backups"
+  - "ORA03: Oracle Linux 8 with the same Oracle Database 19c Enterprise Edition software (OTN development licence) but no database; the plug-in RPMs from the VBR v13 media"
+  - "Optional: hardened repository HARDENED-01 (lab 02-01) or VIA-HR-01 (lab 01-03) for Part D"
+exam_mapping:
+  - "VMCE+ (VBR v13): enterprise application plug-ins; recover applications from backups; basic troubleshooting and working with support (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.13"
+  - "veeam-vmce-plus:1.12"
+  - "veeam-vmce-plus:1.16"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Three timed Oracle incidents on plug-in backups: a bad DELETE recovered with point-in-time recovery of one PDB to the
+  SCN before the error; loss of ORA01 recovered by restoring control file and database onto ORA03 with SEND srcBackup;
+  and missing job metadata (.vacm) on a hardened repository recovered by a repository rescan. Each incident is timed
+  against RPO/RTO targets, faults are injected, and logs are collected for support.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13 (trial licence)"
+    role: "Backup server and LAB-REPO-01 - 10.0.100.40"
+  - name: ORA01
+    type: server
+    image: "Oracle Linux 8 with Oracle Database 19c EE and Veeam Plug-in for Oracle RMAN (from lab 03-05)"
+    role: "Production Oracle server (CDB ORCL, PDB ORCLPDB1) - 10.0.100.55"
+  - name: ORA03
+    type: server
+    image: "Oracle Linux 8 with Oracle Database 19c EE software only and Veeam Plug-in for Oracle RMAN"
+    role: "Recovery target for restore to another server - 10.0.100.57"
+    config: scripts/oracle-drill.sh
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "ORA01:eth0", b: "LAB-SW:port15", subnet: "10.0.100.0/24"}
+  - {a: "ORA03:eth0", b: "LAB-SW:port18", subnet: "10.0.100.0/24"}

@@ -1,0 +1,51 @@
+id: win-lab-04-04-04-hyperv-adapter-teaming-replica-basics
+title: "Hyper-V Basics on Two Hosts: VM Network Adapters, SET and In-Guest Teaming, Live Migration and Replica"
+track: windows-server
+module: 04-infrastructure-services/04-hyper-v
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 3.1: configure Hyper-V network adapter, NIC teaming on host and VM, virtual switch, high availability for VMs and Hyper-V Replica (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Implement Hyper-V networking and high availability"
+objectives:
+  - "az-802:3.1.k"
+  - "az-802:3.1.l"
+  - "az-802:3.1.m"
+  - "az-802:3.1.i"
+  - "az-802:3.1.n"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) for DC01, HV01, HV02 and the guest VM-WEB01 (Windows Server 2022 also works)"
+  - "Physical lab host LABHOST with VT-x/EPT or AMD-V/RVI, 6+ cores, 32+ GB RAM, Hyper-V on Windows Server or Windows 11 Pro/Enterprise"
+  - "Nested virtualization on HV01 and HV02 (exposed virtualization extensions, static memory, MAC address spoofing on both vNICs)"
+  - "Lab domain corp.example.com on DC01 (built in win-lab-02-01-first-domain-controller or any equivalent DC)"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image (bring-your-own image on paid CML)"
+summary: >-
+  Two nested hosts get a basic SET switch, VM-WEB01 gets a tuned synthetic adapter and an in-guest team, then moves
+  between hosts with shared-nothing live migration and is protected by Hyper-V Replica with a test failover.
+nodes:
+  - {name: LABHOST, type: server, image: "Windows Server 2025 or Windows 11 Pro (physical)", role: "Outer Hyper-V host, private switch LAB-SW"}
+  - {name: DC01, type: server, image: "Windows Server 2025", role: "DC and DNS corp.example.com, 10.0.100.10"}
+  - name: HV01
+    type: vm
+    image: "Windows Server 2025 (nested Hyper-V)"
+    role: "Primary host, SET switch, 10.0.100.61"
+    config: scripts/Initialize-LabHyperVHost.ps1
+  - name: HV02
+    type: vm
+    image: "Windows Server 2025 (nested Hyper-V)"
+    role: "Replica and migration target, SET switch, 10.0.100.62"
+    config: scripts/Initialize-LabHyperVHost.ps1
+  - {name: VM-WEB01, type: vm, image: "Windows Server 2025 generation 2", role: "Guest with two NICs teamed in the guest, 10.0.100.80"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Flat lab segment 10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24", note: "SET member 1, MAC spoofing on"}
+  - {a: "HV01:Ethernet 2", b: "LAB-SW:port3", subnet: "10.0.100.0/24", note: "SET member 2, MAC spoofing on"}
+  - {a: "HV02:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24", note: "SET member 1, MAC spoofing on"}
+  - {a: "HV02:Ethernet 2", b: "LAB-SW:port5", subnet: "10.0.100.0/24", note: "SET member 2, MAC spoofing on"}
+  - {a: "VM-WEB01:NIC1", b: "HV01:SETswitch", subnet: "10.0.100.0/24", note: "in-guest team member"}
+  - {a: "VM-WEB01:NIC2", b: "HV01:SETswitch", subnet: "10.0.100.0/24", note: "in-guest team member"}

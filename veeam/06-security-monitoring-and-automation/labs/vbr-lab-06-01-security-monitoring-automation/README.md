@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `vbr-lab-06-01-security-monitoring-automation` |
 | Track / Module | Veeam — [06 Security, Monitoring and Automation](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — security baseline, configuration backup, monitoring and scripting basics |
 | Difficulty | Advanced |
 | Estimated time | 210 minutes |
 | Platforms | Hyper-V (nested), VMware Workstation, GNS3 (via tools/gns3_lab.py) |
+| Requirements | VBR v13; Veeam ONE v13 (Community Edition or trial); Windows Server evaluation (180-day, free); TOTP app; lab SMTP relay |
 | Exam mapping | VMCE+ — security and compliance, malware detection, Veeam ONE monitoring/reporting, configuration backup, automation |
 | Validation status | Static review — scripts written against the Veeam PowerShell and REST references, not executed |
 
@@ -235,3 +237,10 @@ Job type names in the REST output depend on the API version.
 - Automation accounts are a deliberate exception to MFA — scope them to read-only roles and known source hosts.
 
 > **ملاحظة:** نسخة الإعدادات غير المشفّرة لا تحتوي على كلمات المرور المخزنة، لذا فعّل التشفير دائماً.
+
+## 14. Cleanup and Reset
+
+1. Keep MFA, four-eyes authorization and the encrypted configuration backup — they are the baseline for labs 06-02 and 06-03.
+2. Remove the test users created for role checks and any temporary automation account; revoke their REST/API tokens.
+3. To remove Veeam ONE: uninstall it from MON01 and delete its SQL Server database; delete `REPO02-CFG` only after copying the latest `.bco` file elsewhere.
+4. Or revert VBR01, MON01 and REPO02 to their pre-lab checkpoints.

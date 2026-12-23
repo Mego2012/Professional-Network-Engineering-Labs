@@ -1,0 +1,59 @@
+id: vbr-lab-03-03-file-share-archive-copy-and-restore
+title: Unstructured Data at Scale - SMB and NFS Sources, File Versions, Archive to Object Storage, Secondary Copy and Restore Measurements
+track: veeam
+module: 03-backup-jobs-and-agents
+difficulty: advanced
+estimated_time_minutes: 210
+level: intermediate
+requirements:
+  - "Veeam Backup & Replication v13 on VBR01 with the free 30-day trial licence (archive copy mode and secondary targets for unstructured data are not available in Community Edition)"
+  - "SRV-FS02 and job FB-PROJECTS from lab 03-02; MINIO01 object storage from lab 02-03 (MinIO built from source, lab use only, or Ceph RGW)"
+  - "Ubuntu Server 24.04 LTS (free) for the NFS server LNX-NFS01"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for VBR01, SRV-FS02 and DC01"
+  - "Hyper-V host with nested virtualization or VMware Workstation 17"
+exam_mapping:
+  - "VMCE+ (VBR v13): configure unstructured data backup jobs (NAS/SMB/NFS shares); backup and backup copy job scenarios (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.6"
+  - "veeam-vmce-plus:1.4"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Extend file-share protection: add an NFS export from LNX-NFS01, tune file version limits and exclusions, archive
+  previous versions to an object storage archive repository on MINIO01, add a secondary target on a second repository,
+  then restore an entire share to an alternate location, restore a previous file version and measure restore throughput
+  against an RTO target.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13 (trial licence)"
+    role: "Backup server, general-purpose proxy, LAB-REPO-01, REPO-NTFS, CACHE-NTFS - 10.0.100.40"
+    config: scripts/Measure-VbrFileRestore.ps1
+  - name: SRV-FS02
+    type: server
+    image: "Windows Server 2025 Standard evaluation, member of corp.example.com (from lab 03-02)"
+    role: "SMB file server, share Projects and restore target ProjectsRestore - 10.0.100.22"
+  - name: LNX-NFS01
+    type: server
+    image: "Ubuntu Server 24.04 LTS with nfs-kernel-server"
+    role: "NFS server, export /srv/nfs/engineering - 10.0.100.23"
+    config: scripts/setup-nfs-export.sh
+  - name: MINIO01
+    type: server
+    image: "Ubuntu Server 24.04 LTS with MinIO built from source (from lab 02-03)"
+    role: "Object storage, bucket veeam-archive - 10.0.100.49"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "MINIO01:eth0", b: "LAB-SW:port11", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS02:Ethernet", b: "LAB-SW:port12", subnet: "10.0.100.0/24"}
+  - {a: "LNX-NFS01:eth0", b: "LAB-SW:port13", subnet: "10.0.100.0/24"}

@@ -1,0 +1,47 @@
+id: vbr-lab-03-05-oracle-rman-plugin-standalone
+title: Veeam Plug-in for Oracle RMAN in Standalone Mode - Install, Configure, Back Up and Validate an Oracle Database
+track: veeam
+module: 03-backup-jobs-and-agents
+difficulty: intermediate
+estimated_time_minutes: 180
+level: fundamentals
+requirements:
+  - "Veeam Backup & Replication v13 on VBR01 with the free 30-day trial licence (a plug-in-protected server consumes one licence instance)"
+  - "Veeam Plug-in for Oracle RMAN Linux package, included in the Veeam Backup & Replication v13 installation media from veeam.com"
+  - "Oracle Linux 8 (free) and Oracle Database 19c Enterprise Edition downloaded from oracle.com under the Oracle Technology Network licence for development and testing (read the licence terms; Oracle Database Free is not in the plug-in's supported editions list)"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for VBR01 and DC01"
+  - "Hyper-V host or VMware Workstation 17 with 8 GB RAM spare for ORA01"
+exam_mapping:
+  - "VMCE+ (VBR v13): identify enterprise applications supported by Veeam plug-ins and protect them (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.13"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Build ORA01 (Oracle Linux 8, Oracle Database 19c in ARCHIVELOG mode), install Veeam Plug-in for Oracle RMAN from the
+  VBR media, give a dedicated VBR account repository access, run OracleRMANConfigTool --wizard, and let the DBA back up
+  with ordinary RMAN commands to a Veeam repository. Verify the job in the console, the SBT_TAPE configuration and the
+  backup files, then run RESTORE DATABASE VALIDATE and a tablespace restore.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13 (trial licence)"
+    role: "Backup server and repository LAB-REPO-01 - 10.0.100.40"
+  - name: ORA01
+    type: server
+    image: "Oracle Linux 8 with Oracle Database 19c Enterprise Edition (CDB ORCL, PDB ORCLPDB1)"
+    role: "Oracle database server with Veeam Plug-in for Oracle RMAN - 10.0.100.55"
+    config: scripts/rman-lab.sh
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "ORA01:eth0", b: "LAB-SW:port15", subnet: "10.0.100.0/24"}

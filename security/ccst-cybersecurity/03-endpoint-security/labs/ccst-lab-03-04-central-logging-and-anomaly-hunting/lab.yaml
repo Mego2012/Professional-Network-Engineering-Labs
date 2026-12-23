@@ -1,0 +1,40 @@
+id: ccst-lab-03-04-central-logging-and-anomaly-hunting
+title: Central Logging, Audit Policy and Anomaly Hunting with netstat, nslookup and tcpdump
+track: security
+module: ccst-cybersecurity/03-endpoint-security
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCST Cybersecurity 100-160 — 3.2 Endpoint tools that gather security assessment information (netstat, nslookup, tcpdump)"
+  - "CCST Cybersecurity 100-160 — 3.5 Interpret system logs (Event Viewer, audit logs, syslog, anomalies)"
+  - "CCST Cybersecurity 100-160 — 3.6 Malware removal (scanning, reviewing scan logs)"
+objectives:
+  - "ccst-cybersecurity-100-160:3.2"
+  - "ccst-cybersecurity-100-160:3.5"
+  - "ccst-cybersecurity-100-160:3.6"
+level: intermediate
+requirements:
+  - "Windows 11 Enterprise evaluation ISO (free 90-day evaluation)"
+  - "Microsoft Sysinternals Sysmon (free download from Microsoft Learn)"
+  - "Two Ubuntu Server 24.04 LTS VMs (free): rsyslog and auditd are in the Ubuntu archive; ClamAV from lab 03-02"
+  - "Temporary NAT/Internet to install packages and download Sysmon; the exercise runs isolated"
+  - "Hypervisor: Hyper-V, VMware Workstation Pro or VirtualBox; not CML-Free compatible (no Windows images)"
+scope: exam
+platforms: [hyper-v, vmware-workstation, virtualbox, gns3]
+validation_status: static-review
+summary: >-
+  Build a small logging pipeline (Windows advanced audit policy and Sysmon, rsyslog collector over TCP,
+  auditd watches), generate benign suspicious activity including a simulated beacon, and hunt it with
+  Get-WinEvent, ausearch, grep, netstat, nslookup and tcpdump; review ClamAV and Defender scan logs.
+nodes:
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Endpoint with Sysmon and audit policy",
+     config: scripts/Get-LabSecurityEvents.ps1}
+  - {name: LNX01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Central syslog collector, lab DNS, simulated C2 listener",
+     config: configs/rsyslog-collector.conf}
+  - {name: LNX02, type: server, image: "Ubuntu Server 24.04 LTS", role: "File server forwarding syslog, auditd, ClamAV",
+     config: configs/rsyslog-forward.conf}
+  - {name: LAB-NET, type: switch, image: "Hyper-V private virtual switch / VirtualBox internal network", role: "Isolated lab segment"}
+links:
+  - {a: "CL01:Ethernet", b: "LAB-NET:port1", subnet: "10.0.10.0/24"}
+  - {a: "LNX01:ens3", b: "LAB-NET:port2", subnet: "10.0.10.0/24"}
+  - {a: "LNX02:ens3", b: "LAB-NET:port3", subnet: "10.0.10.0/24"}

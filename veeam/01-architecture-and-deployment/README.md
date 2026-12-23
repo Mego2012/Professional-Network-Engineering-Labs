@@ -20,7 +20,7 @@ Veeam Software Appliance, and how to run the whole thing with least privilege.
 
 - Name every VBR infrastructure component (backup server, configuration database, console, backup proxy, backup repository, gateway server, mount server, guest interaction proxy, tape and WAN accelerator roles) and explain what each does in the data path.
 - Explain the *task* concept and size proxies and repositories from the number of concurrent tasks.
-- Choose between a Windows-based installation and the Veeam Software Appliance (v13) and justify the choice.
+- Choose between a Windows-based installation and the Veeam Software Appliance (v13) and justify the choice; deploy and operate the VSA and the Veeam Infrastructure Appliance (Host Management, Security Officer, lockdown, updates, support bundle).
 - Explain why PostgreSQL is the default configuration database since v12 and when Microsoft SQL Server is still used.
 - Identify the network ports used between the console, backup server, proxies, repositories and protected hosts, and build firewall rules from them.
 - Design service accounts with least privilege and place the backup server outside the production trust boundary.
@@ -109,6 +109,49 @@ usually run over a weekend or seeded.
 > are in-place; moving from Windows to the appliance is a migration
 > (configuration backup/restore) — check the v13 upgrade guide for supported
 > paths and prerequisites.
+
+### 3a. Veeam Software Appliance and Veeam Infrastructure Appliance (v13)
+
+v13 ships two Linux appliances built on **Veeam JeOS** (a "just enough OS" based on Rocky Linux from CIQ). Veeam
+manages the operating system and its updates; you never get an unrestricted root shell in normal operation.
+
+| Appliance | Roles | Deploy from |
+|---|---|---|
+| **Veeam Software Appliance (VSA)** | Backup server (with configuration database, web UI and console access), optionally Enterprise Manager | ISO (choose *Veeam Backup & Replication* at boot), OVA for vSphere, VHDX image for Hyper-V |
+| **Veeam Infrastructure Appliance (VIA)** | Managed infrastructure roles: *Infrastructure Server* (proxy, CDP proxy, mount, gateway, WAN accelerator, cache repository…), *with iSCSI/FC/NVMe-oF*, or **Hardened Repository** | ISO, Standard (multi-disk) or Single-Disk layout; UEFI Secure Boot required |
+
+Sizing (VSA, Help Center v13): **8 vCPU / 16 GB RAM** minimum (6 vCPU acceptable up to 5 workloads), **two disks of at
+least 240 GB** (OS and data). Initial configuration runs in a **web UI** that needs DHCP or in the text UI (TUI) on
+the local console; MFA is mandatory for the web accounts. Default NTP server is `time.nist.gov` — change it to your own.
+
+**Host Management** (web UI on TCP **10443**, plus the TUI) is where the appliance OS is administered. Built-in
+accounts:
+
+| Account | Purpose |
+|---|---|
+| `veeamadmin` | Host Administrator: network, time, updates, logs, services |
+| `veeamso` | **Security Officer**: approves sensitive requests; web UI only; password ≥ 15 characters, MFA, recovery token, configuration-backup passphrase at first logon |
+
+Accounts lock after three failed logons. Requests that need **Security Officer approval** include: enabling SSH,
+stopping a service, a temporary root session, resetting a locked account, importing configuration files, changing
+domain membership, adding another Security Officer, enabling high availability, disabling **backup infrastructure
+lockdown**, changing the Host Management certificate, adding trusted certificates, FIPS mode, and **restoring the
+backup server configuration** (including migration from a Windows backup server). Skipping the Security Officer at
+setup cannot be undone without reinstalling.
+
+**Backup infrastructure lockdown** blocks adding new Windows/Linux managed servers until a Security Officer approves —
+a control against an attacker who has the backup admin password. **Updates** come through the Veeam Updater
+(checks `repository.veeam.com` every 12 h; needs a valid licence). Support data: *Host Management → Logs and Services
+→ Logs → Create support bundle*, or the console *Export Logs* wizard. A **time shift protection** stops services if
+the clock jumps; resetting it is a TUI action.
+
+VIA servers are added to the backup server with **certificate-based authentication** and a pairing code (TUI shows
+it); a hardened-repository VIA supports immutability of 7–9999 days and XFS fast clone. Roles not allowed on a VIA:
+tape server, off-host proxy, NDMP.
+
+Migration from Windows to the VSA uses the **Veeam Backup & Replication Migration Tool** (same build, one-way, source
+jobs are disabled) or a configuration backup restored through *Host Management → Backup Infrastructure →
+Configuration Restore* (Security Officer approval, v13 encrypted backups only).
 
 ### 4. Configuration database
 
@@ -337,11 +380,30 @@ Community Edition. Check the current instance limit (historically 10) and featur
 
 </details>
 
+**Q10.** Which account approves enabling SSH or disabling backup infrastructure lockdown on a Veeam Software Appliance, and where does it log on?
+
+<details><summary>Answer</summary>
+
+The **Security Officer** (`veeamso`), in the Host Management web UI (TCP 10443) — not in the text console.
+
+</details>
+
+**Q11.** Name two roles a Veeam Infrastructure Appliance can run and one it cannot.
+
+<details><summary>Answer</summary>
+
+Allowed, for example: backup proxy, hardened repository, mount server, gateway, WAN accelerator, cache repository. Not allowed: tape server, off-host backup proxy, NDMP server.
+
+</details>
+
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [vbr-lab-01-01-deploy-backup-server](labs/vbr-lab-01-01-deploy-backup-server/README.md) | Prepare VBR01 (workgroup), install VBR, add a Hyper-V host with a least-privilege credential, verify ports and services |
+| Lab | Level | Description |
+|---|---|---|
+| [vbr-lab-01-01-deploy-backup-server](labs/vbr-lab-01-01-deploy-backup-server/README.md) | Fundamentals | Prepare VBR01 (workgroup), install VBR, add a Hyper-V host with a least-privilege credential, verify ports and services |
+| [vbr-lab-01-02-software-appliance-deployment](labs/vbr-lab-01-02-software-appliance-deployment/README.md) | Fundamentals | Deploy the Veeam Software Appliance on Hyper-V: sizing, TUI/web initial configuration, MFA, Security Officer, NTP, first connection and verification |
+| [vbr-lab-01-03-appliance-operations-and-support](labs/vbr-lab-01-03-appliance-operations-and-support/README.md) | Intermediate | Add a Veeam Infrastructure Appliance as hardened repository, backup infrastructure lockdown with Security Officer approvals, update window, support bundle, fault scenarios |
+| [vbr-lab-01-04-backup-server-loss-drill](labs/vbr-lab-01-04-backup-server-loss-drill/README.md) | Advanced | Timed loss of the backup server: configuration restore on a new appliance, re-pairing, rescans, RTO/RPO evidence and Windows-to-appliance migration readiness |
 
 ### References
 
@@ -366,3 +428,8 @@ repository. الإصدار الحالي هو v13 (صدر في 2025-11-19) ويم
 445/135 للتثبيت و6160/6162 للخدمات و2500–3300 لنقل البيانات، مع الرجوع دائماً
 إلى قائمة Used Ports الرسمية. النسخة المجانية **Community Edition** مناسبة
 للمختبرات ضمن حدّ عدد محدود من الأجهزة (تحقّق من الحدّ الحالي على veeam.com).
+
+في الإصدار v13 يوجد جهازان مبنيان على Linux (Veeam JeOS): **Veeam Software Appliance** لخادم النسخ نفسه و
+**Veeam Infrastructure Appliance** لأدوار البنية (proxy أو مستودع مُحصَّن). تُدار من **Host Management** (المنفذ 10443)
+بحسابين: `veeamadmin` للإدارة و`veeamso` (**Security Officer**) الذي يوافق على العمليات الحساسة مثل تفعيل SSH أو إلغاء
+**Backup infrastructure lockdown** أو استعادة الإعدادات.

@@ -1,0 +1,41 @@
+id: ccst-lab-03-03-endpoint-policy-compliance-audit
+title: Endpoint Policy Compliance Audit for a Regulated Clinic (Inventory, Deployment, Patching, Encryption, Backup, BYOD)
+track: security
+module: ccst-cybersecurity/03-endpoint-security
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCST Cybersecurity 100-160 — 3.1 Operating system security features (Defender, host firewall, permissions)"
+  - "CCST Cybersecurity 100-160 — 3.3 Verify that endpoint systems meet security policies and standards"
+  - "CCST Cybersecurity 100-160 — 3.4 Implement software and hardware updates (patch compliance)"
+objectives:
+  - "ccst-cybersecurity-100-160:3.1"
+  - "ccst-cybersecurity-100-160:3.3"
+  - "ccst-cybersecurity-100-160:3.4"
+level: intermediate
+requirements:
+  - "Two Windows 11 Enterprise evaluation VMs (free 90-day evaluation); a virtual TPM (Hyper-V Gen 2, VMware vTPM or VirtualBox 7 TPM 2.0) for the BitLocker task"
+  - "Ubuntu Server 24.04 LTS ISO (free)"
+  - "Python 3.10+ on LNX01 (included in Ubuntu) for the BYOD register check"
+  - "winget (App Installer, included in Windows 11) and temporary NAT access for the program-deployment and patch tasks"
+  - "Hypervisor: Hyper-V, VMware Workstation Pro or VirtualBox; not CML-Free compatible (no Windows images)"
+scope: exam
+platforms: [hyper-v, vmware-workstation, virtualbox, gns3]
+validation_status: static-review
+summary: >-
+  Turn a written clinic endpoint policy (mapped to PCI DSS, HIPAA and GDPR) into automated checks,
+  audit two Windows laptops and a Linux server (AV, firewall, admins, encryption, patches, approved
+  software, backup age), audit a BYOD device register, remediate with silent deployment, BitLocker and
+  patching, and produce a before/after compliance report.
+nodes:
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Reception laptop (compliant reference)",
+     config: scripts/Test-LabEndpointCompliance.ps1}
+  - {name: CL02, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Dentist laptop (seeded with findings)",
+     config: scripts/Set-LabComplianceFindings.ps1}
+  - {name: LNX01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Practice-management server, audit workstation",
+     config: scripts/check-linux-compliance.sh}
+  - {name: LAB-NET, type: switch, image: "Hyper-V private virtual switch / VirtualBox internal network", role: "Isolated lab segment"}
+links:
+  - {a: "CL01:Ethernet", b: "LAB-NET:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL02:Ethernet", b: "LAB-NET:port2", subnet: "10.0.10.0/24"}
+  - {a: "LNX01:ens3", b: "LAB-NET:port3", subnet: "10.0.10.0/24"}

@@ -1,0 +1,61 @@
+id: vbr-lab-01-03-appliance-operations-and-support
+title: Operate the Veeam Appliances - Infrastructure Appliance Repository, Lockdown, Updates and Support Bundles
+track: veeam
+module: 01-architecture-and-deployment
+difficulty: advanced
+estimated_time_minutes: 180
+level: intermediate
+requirements:
+  - "Veeam Software Appliance VSA01 from lab 01-02 (Veeam Backup & Replication v13)"
+  - "Veeam Infrastructure Appliance ISO v13 (free download from veeam.com after registration)"
+  - "Licence: free 30-day trial licence recommended - appliance updates and some infrastructure appliance features may not work with Community Edition (check veeam.com)"
+  - "Hyper-V host with nested virtualization (Generation 2 VM with UEFI Secure Boot for the infrastructure appliance) or VMware Workstation 17"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for HV01, DC01 and ADM01"
+  - "TOTP authenticator app for appliance MFA"
+exam_mapping:
+  - "VMCE+ (VBR v13): configure and manage the Veeam Software Appliance; core components; security; troubleshooting and working with support (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.3"
+  - "veeam-vmce-plus:1.2"
+  - "veeam-vmce-plus:1.10"
+  - "veeam-vmce-plus:1.16"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Deploy a Veeam Infrastructure Appliance VIA01 in the Hardened Repository role, add it to the backup server on VSA01
+  with certificate-based trust, create an immutable repository and back up APP01 to it, enable Backup Infrastructure
+  Lockdown and exercise the Security Officer approval workflow, review the Veeam Updater policy, and build a support
+  case package (support bundle, exported logs, timeline) while solving re-pairing and lockdown faults.
+nodes:
+  - name: VSA01
+    type: server
+    image: "Veeam Software Appliance v13 (from lab 01-02)"
+    role: "Backup server and Host Management - 10.0.100.47"
+  - name: VIA01
+    type: server
+    image: "Veeam Infrastructure Appliance v13 (Linux-based), Generation 2 VM with UEFI Secure Boot"
+    role: "Hardened Repository role, repository VIA-HR-01 - 10.0.100.48"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V role (nested APP01, FS01)"
+    role: "Hyper-V host, on-host proxy - 10.0.100.41"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS / NTP - 10.0.100.10"
+  - name: ADM01
+    type: workstation
+    image: "Windows Server 2025 Standard (admin workstation, workgroup) with the VBR console"
+    role: "Admin workstation - 10.0.100.30"
+    config: scripts/Test-ApplianceOperations.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24, gateway 10.0.100.1"
+links:
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "VSA01:eth0", b: "LAB-SW:port8", subnet: "10.0.100.0/24"}
+  - {a: "ADM01:Ethernet", b: "LAB-SW:port9", subnet: "10.0.100.0/24"}
+  - {a: "VIA01:eth0", b: "LAB-SW:port10", subnet: "10.0.100.0/24"}

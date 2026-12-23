@@ -1,0 +1,33 @@
+id: ccst-lab-01-04-openssl-encryption-hashing-basics
+title: "Encryption and hashing with OpenSSL: digests, AES, RSA/ECC, signatures, a self-signed certificate and TLS on the wire"
+track: security
+module: 01-essential-security-principles
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 1.4 Explain encryption methods and applications"
+objectives:
+  - "ccst-cybersecurity-100-160:1.4"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V, KVM or VMware Workstation; GNS3 2.2 optional"
+  - "Ubuntu 24.04 LTS (free) for WS1 and SRV1 with openssl 3.x, netcat-openbsd, tshark"
+  - "Wireshark/tshark (free) to compare cleartext and TLS traffic"
+summary: >-
+  Hash files and detect tampering, encrypt and decrypt with AES-256 using a PBKDF2-derived key, create RSA and ECC
+  key pairs, encrypt to a public key, sign and verify, issue a self-signed certificate with SAN and compare a
+  cleartext session with a TLS 1.3 session in a packet capture.
+nodes:
+  - name: WS1
+    type: workstation
+    image: "Ubuntu Desktop 24.04 (Linux, openssl, tshark)"
+    role: "Learner workstation and TLS client, 10.10.20.21"
+    config: scripts/crypto-basics.sh
+  - {name: SRV1, type: server, image: "Ubuntu Server 24.04 LTS", role: "Test server (openssl s_server / netcat), 10.10.20.10"}
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet)", role: "Isolated segment 10.10.20.0/24"}
+links:
+  - {a: "WS1:eth0", b: "LAB-NET:port1", subnet: "10.10.20.0/24"}
+  - {a: "SRV1:eth0", b: "LAB-NET:port2", subnet: "10.10.20.0/24"}

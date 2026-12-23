@@ -1,0 +1,13 @@
+# /etc/pam.d/common-auth on AAA1 - replace the "primary" block with these lines.
+# Keep a root shell open on the VM console while you edit PAM files.
+auth    requisite                       pam_faillock.so preauth
+auth    [success=2 default=ignore]      pam_unix.so nullok
+auth    [default=die]                   pam_faillock.so authfail
+auth    requisite                       pam_deny.so
+auth    required                        pam_permit.so
+
+# /etc/pam.d/common-account - add as the FIRST line (resets the counter after a successful login):
+# account required                      pam_faillock.so
+
+# /etc/pam.d/common-password - password history (remember the last 5):
+# password required                     pam_pwhistory.so remember=5 use_authtok

@@ -33,7 +33,7 @@ change board accepts the pilot only if it meets the acceptance criteria in secti
 
 | Device | Role | Image | vCPU / RAM / Disk | Qty |
 |---|---|---|---|---|
-| VSA01 | Backup server on the Veeam Software Appliance | Veeam Software Appliance ISO v13, Generation 2 (UEFI) VM | Lab sizing 8 / 16 GB / two empty virtual disks (OS and data) — check the current *System Requirements → Backup Server* page for minimum disk sizes | 1 |
+| VSA01 | Backup server on the Veeam Software Appliance | Veeam Software Appliance ISO v13, Generation 2 (UEFI) VM | 8 / 16 GB (v13 minimum; 6 vCPU are enough for up to 5 workloads) / two empty virtual disks of at least 240 GB each (Disk 1 system and configuration database, Disk 2 catalogs and backups) | 1 |
 | HV01 | Hyper-V host with nested APP01/FS01 (from lab 01-01) | Windows Server 2025 Datacenter evaluation, Hyper-V role | 4 / 12 GB / 200 GB | 1 |
 | DC01 | AD DS, DNS, time source for `corp.example.com` | Windows Server 2025 Standard evaluation | 2 / 4 GB / 60 GB | 1 |
 | ADM01 | Admin workstation: VBR console and `Veeam.Backup.PowerShell` | Windows Server 2025 Standard evaluation (or Windows 11 Enterprise evaluation), workgroup | 2 / 4 GB / 60 GB | 1 |
@@ -47,6 +47,8 @@ Software and licences:
 - An **authenticator app** (TOTP, RFC 6238) for MFA. The appliance clock and the phone clock must agree.
 
 > The appliance **erases every disk attached to the VM** during installation. Attach only new, empty virtual disks.
+> Its operating system, **Veeam JeOS**, is built on Rocky Linux from CIQ and is patched by Veeam Updater, not by you.
+> Besides the ISO, Veeam also publishes a ready-made Hyper-V VM image and an OVA; this lab uses the ISO so you see every step.
 
 ## 4. Topology
 
@@ -117,7 +119,9 @@ support in your build. Use fixed memory: the appliance sizes services at boot. O
 is lab 01-03). Accept the licence agreements and confirm that all disks will be erased. Wait for the installation to
 finish and the VM to reboot into the initial configuration wizard.
 
-**Task 3 — Initial configuration (local console).** In the text-based wizard set, in this order:
+**Task 3 — Initial configuration (local console).** The default method is the web-based initial configuration, which
+needs a DHCP address; because this segment has no DHCP server, use the **text-based UI (TUI)** on the VM console. Set,
+in this order:
 
 | Setting | Value | Why it matters |
 |---|---|---|
@@ -131,7 +135,9 @@ Record in your lab notebook: host name, IP, which accounts exist, and that the S
 
 **Task 4 — Security Officer first log-on.** From ADM01 browse to `https://vsa01.corp.example.com:10443`
 (Veeam Host Management web UI). Accept the self-signed certificate after comparing its thumbprint with the one shown
-on the appliance console. Log on as `veeamso`, complete the first-log-on setup (new password, MFA). Log off.
+on the appliance console. Log on as `veeamso` and complete the first-log-on setup: new password (15 characters minimum, mixed classes), MFA,
+save the **recovery token** in a sealed envelope or password safe, and set the **configuration backup passphrase**
+and hint. The passphrase protects sensitive data in encrypted configuration backups — lab 01-04 needs it. Log off.
 
 **Task 5 — Host Administrator tour.** Log on to the same URL as `veeamadmin` with MFA and open each area; write one
 sentence per area in your notebook:
@@ -213,7 +219,7 @@ network checks only and prints a warning; use the console for criteria 6 and 7.
 - **Symptoms:** log-on to `:10443` fails after the password step with an invalid-code message; the Security Officer is locked out after three attempts.
 - **Diagnose:** the local console of the appliance shows the current time; compare with DC01. `w32tm /query /status` on DC01 confirms DC01 is healthy, so the drift is on the appliance.
 - **Root cause:** TOTP codes are valid only for a short window around the current time. A clock that differs by more than that window makes every code wrong.
-- **Fix:** set the NTP server back to 10.0.100.10 from the local console (TUI), re-enable time integration only if your hypervisor guidance says so, and wait for the clock to synchronise. Locked accounts are reset by the other role (Security Officer resets the Host Administrator and vice versa) — this is why both accounts must exist.
+- **Fix:** set the NTP server back to 10.0.100.10 from the local console (TUI), re-enable time integration only if your hypervisor guidance says so, and wait for the clock to synchronise. A locked Host Administrator is unlocked, or its MFA reset, by the Security Officer; a locked-out Security Officer uses its recovery token — this is why both accounts and the token must exist. Large clock jumps can also trip the appliance's *time shift protection* (reset by the Host Administrator in the TUI: *Host configuration → Reset time shift protection*); read *How Immutability Works* before resetting it on a production system.
 
 ### Fault B — HV01 cannot be added: name resolution on the appliance
 

@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `vbr-lab-05-01-hyperv-replication-failover` |
 | Track / Module | Veeam — [05 Replication and Disaster Recovery](../../README.md) |
+| Level | 2 Intermediate (lab.yaml `level: intermediate`) — two-site replication with re-IP, failover plan and failback |
 | Difficulty | Advanced |
 | Estimated time | 240 minutes |
 | Platforms | Hyper-V (nested), VMware Workstation, GNS3 (via tools/gns3_lab.py) |
+| Requirements | VBR v13 (Community Edition or free trial); Windows Server evaluation (180-day, free); Ubuntu Server 24.04 (free) for RTR01; ~48 GB RAM |
 | Exam mapping | VMCE+ — replication, failover/failback, failover plans, DR planning |
 | Validation status | Static review — scripts written against the Veeam PowerShell reference, not executed |
 
@@ -240,3 +242,10 @@ fs01.corp.example.com  10.0.100.52 10.1.100.52 Failover
 - Measure RTO/RPO in exercises and report them; Veeam Recovery Orchestrator automates testing and produces this evidence for auditors.
 
 > **ملاحظة:** بدون قواعد Re-IP تعمل النسخ في موقع التعافي بعناوين الموقع الرئيسي ولا يمكن الوصول إليها.
+
+## 14. Cleanup and Reset
+
+1. Finish any open failover: *Undo failover* or complete *Failback → Commit failback* so that production VMs run at HQ.
+2. Disable `RJ-HQ-TO-DR`; keep it for lab 05-03, or delete it with *Delete from disk* to remove the replica VMs on HV02.
+3. Delete failover plan `FP-HQ` if not needed and remove the DNS changes made by `Update-DrDnsRecord.ps1` (point records back to 10.0.100.x).
+4. Or revert both sites to their pre-lab checkpoints.

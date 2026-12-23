@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `vbr-lab-02-01-hardened-linux-repository` |
 | Track / Module | Veeam — [02 Repositories and Immutability](../../README.md) |
+| Level | 3 Advanced (lab.yaml `level: advanced`) — hardened repository build, immutability proof and attack attempts |
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | Hyper-V (nested), VMware Workstation, GNS3 (via tools/gns3_lab.py) |
+| Requirements | VBR v13 (Community Edition); Ubuntu Server 24.04 LTS (free); VBR01 and HV01 from lab 01-01 |
 | Exam mapping | VMCE+ — repositories, hardened repository, immutability, backup methods, retention |
 | Validation status | Static review — bash script checked with `bash -n` and ShellCheck, PowerShell not executed |
 
@@ -237,3 +239,10 @@ Folder names on the repository include the job and machine names plus an ID
 - Keep a second, different-media copy (object storage with Object Lock or tape) — one hardened server is still one site and one box.
 
 > **ملاحظة:** المستودع المُحصَّن لا يكفي وحده؛ يجب إزالة صلاحية sudo وتعطيل SSH بعد الإضافة، وإلا يمكن للمهاجم إزالة خاصية عدم التعديل.
+
+## 14. Cleanup and Reset
+
+1. Immutable backups cannot be deleted before their retention ends — that is the point of the lab. Disable `BJ-HV-APP` and wait until the immutability period has passed, or delete the LNXREPO01 VM (lab only).
+2. In the console remove repository `HARDENED-01` from the configuration (*Remove*, not *Delete*), then remove the managed Linux server.
+3. If you keep LNXREPO01 for later labs (02-03, 03-01), leave SSH masked and `veeamrepo` without sudo.
+4. Or revert VBR01 to its pre-lab checkpoint and delete LNXREPO01.

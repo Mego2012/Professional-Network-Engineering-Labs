@@ -17,7 +17,8 @@ that turns the "0" of 3-2-1-1-0 into evidence.
 - Restore guest files (Windows and Linux) and application items with Veeam Explorers for Active Directory, SQL Server and Exchange.
 - Describe cross-platform restore: Instant Recovery to Hyper-V from any backup and restore to Microsoft Azure.
 - Configure secure restore (antivirus scan of mounted disks) and interpret its outcomes.
-- Build a SureBackup job with an application group and virtual lab and interpret verification results.
+- Build a SureBackup job with an application group and virtual lab and interpret verification results; use the content scan only mode for daily integrity and malware checks.
+- Recover databases from Veeam Plug-in backups (point in time, another server) and delegate file restores through Enterprise Manager.
 
 ## Exam Mapping
 
@@ -99,7 +100,7 @@ scanning backups for threats with YARA rules (check your version).
 | **Application group** | VMs that must run first so the verified VM can work (DC/DNS before an application server); started in order, kept running for the job |
 | **Linked jobs / verified VMs** | Backup jobs whose VMs are verified, with roles (DC, DNS, SQL, web…) |
 | **Tests** | Heartbeat (integration services), ping, **application scripts** (port test e.g. 53, 389, 1433, 80), plus **backup file integrity** (CRC of the restore point) and malware scan |
-| **Backup verification only mode** (v12+) | Integrity check and content scan without booting VMs (no virtual lab) |
+| **Backup verification and content scan only** mode (v12+) | CRC integrity check and malware/YARA content scan of VM and file share backups without booting anything — no virtual lab, no application group (`Add-VBRSureBackupContentScanJob`) |
 
 ```mermaid
 flowchart LR
@@ -117,6 +118,28 @@ flowchart LR
 The isolated VMs keep their production IPs; the proxy appliance takes the
 production gateway address *inside* the isolated network and translates
 masquerade addresses so nothing collides with production.
+
+### 5. Restoring application data from plug-in backups
+
+Backups made by Veeam Plug-ins (Oracle RMAN, SAP HANA, SAP on Oracle, SQL Server, Db2, MaxDB) are restored with the
+**application's own tool** — for Oracle, RMAN talks to the plug-in through the `SBT_TAPE` channel:
+
+| Case | How |
+|---|---|
+| Same server | `RESTORE` / `RECOVER` in RMAN; the plug-in finds the server's own backups |
+| Point in time | `SET UNTIL SCN/TIME` + `RESTORE/RECOVER` (whole database or one PDB) |
+| Another server | Same OS distribution; plug-in installed there; `OracleRMANConfigTool --set-auth-data-for-restore` (credentials or a **recovery token** from VBR) and `--get-backup-for-restore`; RMAN channel with `SEND "srcBackup=<ID>"` |
+| GUI alternative | **Veeam Explorer for Oracle** can restore plug-in backups and export recovery scripts |
+| Metadata lost on a hardened repository | Rescan the repository: `.vacm` is regenerated from `.vasm` and the backup is imported |
+
+### 6. Delegated restores with Enterprise Manager
+
+Veeam Backup Enterprise Manager (module 06) federates backup servers in a web UI. For restores it offers: search
+across indexed guest files and file share backups, 1-click guest file restore or download, application item restore,
+and the **Self-Service File Restore Portal** (`https://<em>/selfrestore`, Windows guests, domain users who are local
+administrators of the machine; Enterprise Plus feature). Roles: **Portal Administrator**, **Portal User**, **Restore
+Operator**, each limited by a **restore scope** and allowed operations (custom scopes need Enterprise Plus). Restores
+done there are audited.
 
 ## Configuration Reference
 
@@ -244,9 +267,11 @@ Yes — Instant Recovery to Microsoft Hyper-V works for VM and agent backups fro
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [vbr-lab-04-01-restore-and-surebackup](labs/vbr-lab-04-01-restore-and-surebackup/README.md) | Full VM restore, Instant Recovery, file and AD item restore, secure restore and a SureBackup job with a Hyper-V virtual lab |
+| Lab | Level | Description |
+|---|---|---|
+| [vbr-lab-04-02-restore-basics-content-scan-and-enterprise-manager](labs/vbr-lab-04-02-restore-basics-content-scan-and-enterprise-manager/README.md) | Fundamentals | Restore decision exercise, guest file restore, content scan SureBackup job without a virtual lab, Enterprise Manager installation, roles, restore scope and self-service file restore |
+| [vbr-lab-04-01-restore-and-surebackup](labs/vbr-lab-04-01-restore-and-surebackup/README.md) | Intermediate | Full VM restore, Instant Recovery, file and AD item restore, secure restore and a SureBackup job with a Hyper-V virtual lab |
+| [vbr-lab-04-03-oracle-recovery-drill](labs/vbr-lab-04-03-oracle-recovery-drill/README.md) | Advanced | Timed Oracle drill: PDB point-in-time recovery, restore to a new server with `SEND srcBackup`, `.vacm` regeneration by rescan, RPO/RTO and support evidence |
 
 ### References
 

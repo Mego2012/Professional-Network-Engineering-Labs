@@ -1,0 +1,59 @@
+id: vbr-lab-04-02-restore-basics-content-scan-and-enterprise-manager
+title: Restore Basics - Pick the Restore Type, Verify Backups with a Content Scan SureBackup Job and Delegate File Restores through Enterprise Manager
+track: veeam
+module: 04-restore-and-recovery-verification
+difficulty: intermediate
+estimated_time_minutes: 180
+level: fundamentals
+requirements:
+  - "Veeam Backup & Replication v13 on VBR01 with the free 30-day trial licence (SureBackup sessions in PowerShell need Enterprise or higher; the Self-Service File Restore Portal needs Enterprise Plus)"
+  - "Veeam Backup Enterprise Manager from the same Veeam Backup & Replication v13 ISO (veeam.com)"
+  - "Jobs BJ-HV-AAP (lab 03-01, FS01 indexed) and optionally FB-PROJECTS (lab 03-02)"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for EM01; Windows 11 Enterprise evaluation for ADM01"
+exam_mapping:
+  - "VMCE+ (VBR v13): recover data for VMs, agents and applications; ensure recoverability with SureBackup; implement Enterprise Manager (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.12"
+  - "veeam-vmce-plus:1.9"
+  - "veeam-vmce-plus:1.15"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Practise choosing a restore type for six incidents, perform a guest file restore from the console, create a SureBackup
+  job in "backup verification and content scan only" mode (no virtual lab) for a VM job and a file backup job, then
+  install Veeam Backup Enterprise Manager on EM01, add VBR01, assign Portal Administrator and Restore Operator roles with
+  a restore scope, search and restore a file from the web UI and let a server owner use the Self-Service File Restore
+  Portal. Every restore is checked with a SHA-256 hash.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13 (trial licence), workgroup"
+    role: "Backup server and mount server - 10.0.100.40"
+    config: scripts/New-VbrContentScanJob.ps1
+  - name: EM01
+    type: server
+    image: "Windows Server 2025 Standard evaluation, member of corp.example.com, Veeam Backup Enterprise Manager v13"
+    role: "Enterprise Manager (HTTPS 9443) - 10.0.100.44"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter with Hyper-V (nested APP01, FS01)"
+    role: "Hyper-V host - 10.0.100.41"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: ADM01
+    type: workstation
+    image: "Windows 11 Enterprise evaluation, member of corp.example.com"
+    role: "Browser for Enterprise Manager and self-service portal - 10.0.100.30"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "ADM01:Ethernet", b: "LAB-SW:port9", subnet: "10.0.100.0/24"}
+  - {a: "EM01:Ethernet", b: "LAB-SW:port17", subnet: "10.0.100.0/24"}

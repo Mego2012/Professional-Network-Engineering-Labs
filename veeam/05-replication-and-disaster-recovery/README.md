@@ -124,12 +124,20 @@ lab testing.
 
 ### 6. Continuous Data Protection (CDP)
 
-- Available for **VMware vSphere** (I/O filter installed on ESXi via vCenter);
-  writes are captured continuously and sent to the DR site → RPO of seconds,
-  short-term retention of any point in time (plus long-term points).
-- Needs bandwidth for the full write rate, CDP proxies on both sides and
-  supported vSphere versions. Check your VBR version for Hyper-V support status
-  before planning CDP on Hyper-V.
+- Available for **VMware vSphere only** (I/O filter installed on ESXi through vCenter; standalone ESXi hosts are not
+  supported); writes are captured continuously and sent to the DR site → RPO of seconds, short-term retention of any
+  point in time (plus long-term points).
+- Needs bandwidth for the full write rate, **CDP proxies** on both sides and supported vSphere versions. There is no
+  CDP for Hyper-V — the best Hyper-V RPO is frequent replication (minutes).
+- CDP replicas are not backups: corruption and ransomware writes are replicated in seconds too. Keep backups with
+  immutability for history (3-2-1-1-0).
+
+| Need | Use |
+|---|---|
+| History, immutability, verification, long retention | **Backup** (+ backup copy) |
+| RTO of minutes with full performance, RPO minutes–hours | **Replica** (+ backup) |
+| RPO of seconds on vSphere | **CDP** (+ backup) |
+| RTO of minutes from backups without a second site | **Instant Recovery** |
 
 ### 7. DR runbook essentials
 
@@ -282,9 +290,11 @@ The first replica is built from a backup already present at the DR site, so only
 
 ## Labs
 
-| Lab | Description |
-|---|---|
-| [vbr-lab-05-01-hyperv-replication-failover](labs/vbr-lab-05-01-hyperv-replication-failover/README.md) | Two-site Hyper-V replication with network mapping and re-IP, failover plan, failover/failback and DNS update runbook |
+| Lab | Level | Description |
+|---|---|---|
+| [vbr-lab-05-02-replication-basics-and-protection-tiers](labs/vbr-lab-05-02-replication-basics-and-protection-tiers/README.md) | Fundamentals | Protection tier design (backup, replica, CDP), one-site Hyper-V replication and replica from backup, measured replication RPO, failover and undo failover |
+| [vbr-lab-05-01-hyperv-replication-failover](labs/vbr-lab-05-01-hyperv-replication-failover/README.md) | Intermediate | Two-site Hyper-V replication with network mapping and re-IP, failover plan, failover/failback and DNS update runbook |
+| [vbr-lab-05-03-dr-drill-rpo-rto](labs/vbr-lab-05-03-dr-drill-rpo-rto/README.md) | Advanced | Timed two-site drill: planned failover with RPO 0, unplanned site loss with failover plan and DNS cut-over, client-side RTO probes, DR protection, failback, CDP/Orchestrator decision |
 
 ### References
 

@@ -1,0 +1,60 @@
+id: vbr-lab-03-04-agent-and-file-share-recovery-drill
+title: File Server Recovery Drill - Ransomware Rollback, Instant File Share Recovery and Bare-Metal Recovery of an Agent-Protected Server
+track: veeam
+module: 03-backup-jobs-and-agents
+difficulty: expert
+estimated_time_minutes: 240
+level: advanced
+requirements:
+  - "Veeam Backup & Replication v13 on VBR01 with the free 30-day trial licence (remote bare metal recovery needs a Veeam Data Platform Advanced or Premium licence; Community Edition does not include it)"
+  - "SRV-FS02, AJ-FS02-OS and FB-PROJECTS from lab 03-02 (and optionally lab 03-03)"
+  - "Veeam Recovery Media ISO created from VBR01 for SRV-FS02 (no separate download)"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free); a spare empty VM SRV-FS02-NEW with the same firmware type (UEFI) as SRV-FS02"
+  - "Hyper-V host or VMware Workstation 17 able to boot a VM from an ISO"
+exam_mapping:
+  - "VMCE+ (VBR v13): restore from agent backups including bare-metal recovery; unstructured data recovery options; restore scenarios; troubleshooting and support (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.5"
+  - "veeam-vmce-plus:1.6"
+  - "veeam-vmce-plus:1.12"
+  - "veeam-vmce-plus:1.16"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Two timed incidents on the file server from lab 03-02. First, simulated ransomware encrypts files on the Projects
+  share: keep users working with instant file share recovery, then roll back only the changed files to the last clean
+  point and prove it with a hash manifest. Second, SRV-FS02 "dies": rebuild it on new hardware with Veeam Recovery Media
+  (local, or remote bare metal recovery from the web UI), and measure RPO/RTO against targets while collecting logs.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13 (trial licence)"
+    role: "Backup server, proxy, mount server, LAB-REPO-01, CACHE-NTFS - 10.0.100.40"
+    config: scripts/Get-VbrDrillEvidence.ps1
+  - name: SRV-FS02
+    type: server
+    image: "Windows Server 2025 Standard evaluation with Veeam Agent for Microsoft Windows (from lab 03-02)"
+    role: "File server under attack, share Projects - 10.0.100.22"
+  - name: SRV-FS02-NEW
+    type: server
+    image: "Empty UEFI VM, 2 vCPU / 4 GB / 60 + 40 GB, booted from the Veeam Recovery Media ISO"
+    role: "Replacement hardware for bare-metal recovery - takes over 10.0.100.22"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: ADM01
+    type: workstation
+    image: "Windows 11 Enterprise evaluation"
+    role: "Admin and user workstation, browser for the VBR web UI - 10.0.100.30"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "ADM01:Ethernet", b: "LAB-SW:port9", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS02:Ethernet", b: "LAB-SW:port12", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS02-NEW:Ethernet", b: "LAB-SW:port14", subnet: "10.0.100.0/24"}

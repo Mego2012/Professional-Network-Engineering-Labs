@@ -1,0 +1,40 @@
+<!-- Minimal Sysmon configuration for lab 03-04 (training only; production configs are far larger).
+     Install: Sysmon64.exe -accepteula -i sysmon-lab.xml   Update: Sysmon64.exe -c sysmon-lab.xml
+     If Sysmon rejects the schema version, run "Sysmon64.exe -s" and use the version it prints. -->
+<Sysmon schemaversion="4.50">
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <EventFiltering>
+    <!-- Event 1: log every process creation -->
+    <RuleGroup name="proc" groupRelation="or">
+      <ProcessCreate onmatch="exclude" />
+    </RuleGroup>
+    <!-- Event 3: network connections made by script hosts and common living-off-the-land binaries -->
+    <RuleGroup name="net" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">\powershell.exe</Image>
+        <Image condition="end with">\pwsh.exe</Image>
+        <Image condition="end with">\cmd.exe</Image>
+        <Image condition="end with">\rundll32.exe</Image>
+        <Image condition="end with">\mshta.exe</Image>
+        <Image condition="end with">\certutil.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+    <!-- Event 11: files created in autostart locations -->
+    <RuleGroup name="file" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="contains">\Start Menu\Programs\Startup\</TargetFilename>
+        <TargetFilename condition="contains">\Windows\System32\Tasks\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+    <!-- Event 13: Run / RunOnce registry values -->
+    <RuleGroup name="reg" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+    <!-- Event 22: log every DNS query -->
+    <RuleGroup name="dns" groupRelation="or">
+      <DnsQuery onmatch="exclude" />
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

@@ -1,0 +1,16 @@
+# Add at the TOP of /etc/freeradius/3.0/mods-config/files/authorize on AAA1 (lab users only).
+# Authentication: Cleartext-Password is what the user must prove (lab only; production uses a
+# directory such as LDAP/AD or hashed passwords).
+# Authorization: the reply attributes tell the RADIUS client what the user may do.
+
+alice   Cleartext-Password := "CHANGE_ME_LAB_ONLY"
+        Service-Type = Administrative-User,
+        Reply-Message = "Welcome %{User-Name} - administrator role"
+
+bob     Cleartext-Password := "CHANGE_ME_LAB_ONLY"
+        Service-Type = Login-User,
+        Reply-Message = "Welcome %{User-Name} - read-only role"
+
+# Explicitly disabled account (left-over contractor): always rejected
+contractor1  Auth-Type := Reject
+        Reply-Message = "Account disabled"

@@ -1,0 +1,9 @@
+# /etc/audit/rules.d/lab.rules on LNX02 (lab 03-04)
+# Watch identity files, sudo configuration and the shared data folder; record root command execution.
+-w /etc/passwd -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/sudoers -p wa -k sudoers
+-w /etc/sudoers.d/ -p wa -k sudoers
+-w /srv/share/ -p wa -k share-write
+-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k root-cmd

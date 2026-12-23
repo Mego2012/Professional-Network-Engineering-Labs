@@ -1,0 +1,35 @@
+id: ccst-lab-01-01-cia-risk-hardening-baseline
+title: "Security vocabulary, CIA and a first hardening baseline on an Ubuntu server"
+track: security
+module: 01-essential-security-principles
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 1.1 Define essential security principles"
+objectives:
+  - "ccst-cybersecurity-100-160:1.1"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V, KVM/virt-manager or VMware Workstation; GNS3 2.2 optional"
+  - "Ubuntu Server 24.04 LTS ISO (free) for SRV1"
+  - "Kali Linux (free) or Ubuntu Desktop with nmap for TESTER"
+  - "Spreadsheet or text editor for the risk register (deliverable D1)"
+  - "4 GB RAM free for the two VMs; isolated internal network, no Internet bridge needed after package install"
+summary: >-
+  Build a small asset and risk register that separates vulnerabilities, threats, exploits and risks, map attack
+  vectors and CIA, then measure the attack surface of an Ubuntu server from a tester VM and reduce it with a
+  documented hardening baseline. Ends with a signed rules-of-engagement / ethics statement for the lab.
+nodes:
+  - name: SRV1
+    type: server
+    image: "Ubuntu Server 24.04 LTS"
+    role: "Target small-office server, 10.10.20.10"
+    config: scripts/attack-surface-report.sh
+  - {name: TESTER, type: vm, image: "Kali Linux rolling", role: "Tester / analyst VM with nmap, 10.10.20.50"}
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet)", role: "Isolated lab segment 10.10.20.0/24"}
+links:
+  - {a: "SRV1:eth0", b: "LAB-NET:port1", subnet: "10.10.20.0/24"}
+  - {a: "TESTER:eth0", b: "LAB-NET:port2", subnet: "10.10.20.0/24"}

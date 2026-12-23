@@ -1,0 +1,38 @@
+id: ccst-lab-03-01-os-security-features-and-assessment-tools
+title: OS Security Features, Permissions and Endpoint Assessment Tools on Windows and Ubuntu
+track: security
+module: ccst-cybersecurity/03-endpoint-security
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCST Cybersecurity 100-160 — 3.1 Describe operating system security concepts"
+  - "CCST Cybersecurity 100-160 — 3.2 Endpoint tools that gather security assessment information (netstat, nslookup, tcpdump)"
+  - "CCST Cybersecurity 100-160 — 3.3 Verify that endpoint systems meet security policies (inventory, backups, encryption)"
+objectives:
+  - "ccst-cybersecurity-100-160:3.1"
+  - "ccst-cybersecurity-100-160:3.2"
+  - "ccst-cybersecurity-100-160:3.3"
+level: fundamentals
+requirements:
+  - "Windows 11 Enterprise evaluation ISO (90-day evaluation from the Microsoft Evaluation Center); Windows 11 Pro also works except where noted"
+  - "Ubuntu Server 24.04 LTS ISO (free)"
+  - "Hypervisor: Hyper-V, VMware Workstation Pro (free for personal use) or VirtualBox (free); GNS3 with QEMU templates optional"
+  - "Temporary NAT/Internet access for the Ubuntu VM to install packages (tcpdump, dnsmasq); the lab itself runs isolated"
+  - "Optional: a Mac you own for the macOS comparison steps (macOS cannot legally be virtualised on non-Apple hardware)"
+  - "Not CML-Free compatible: Cisco CML ships no Windows images"
+scope: exam
+platforms: [hyper-v, vmware-workstation, virtualbox, gns3]
+validation_status: static-review
+summary: >-
+  Check and configure Microsoft Defender Antivirus, Windows Defender Firewall and ufw, set least-privilege
+  NTFS and Linux permissions, use netstat/ss, nslookup and tcpdump to prove what the host firewall does,
+  and collect a first hardware/software inventory, BitLocker status and a hash-verified backup.
+nodes:
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "User endpoint",
+     config: scripts/Get-LabEndpointBaseline.ps1}
+  - {name: LNX01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Linux endpoint, lab DNS (dnsmasq)",
+     config: scripts/setup-lnx01.sh}
+  - {name: LAB-NET, type: switch, image: "Hyper-V private virtual switch / VirtualBox internal network", role: "Isolated lab segment"}
+links:
+  - {a: "CL01:Ethernet", b: "LAB-NET:port1", subnet: "10.0.10.0/24"}
+  - {a: "LNX01:ens3", b: "LAB-NET:port2", subnet: "10.0.10.0/24"}

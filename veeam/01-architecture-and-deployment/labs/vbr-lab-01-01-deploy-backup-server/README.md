@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `vbr-lab-01-01-deploy-backup-server` |
 | Track / Module | Veeam — [01 Architecture and Deployment](../../README.md) |
+| Level | 1 Fundamentals (lab.yaml `level: fundamentals`) — first Windows-based backup server, inventory and repository |
 | Difficulty | Intermediate |
 | Estimated time | 150 minutes |
 | Platforms | Hyper-V (nested), VMware Workstation, GNS3 (via tools/gns3_lab.py) |
+| Requirements | VBR v13 Community Edition (free); Windows Server 2022/2025 evaluation (180-day, free); Hyper-V host with nested virtualization |
 | Exam mapping | VMCE+ — core components, deployment, initial configuration, security best practices |
 | Validation status | Static review — scripts written against the Veeam PowerShell reference, not executed on a hypervisor |
 
@@ -250,3 +252,10 @@ then reach the backup console, and unjoin it.
 - v13 offers the Veeam Software Appliance, which bakes these security choices in — evaluate it for new production deployments.
 
 > **ملاحظة:** لا تضمّ خادم Veeam إلى نطاق الإنتاج، فاختراق حساب Domain Admin سيمنح المهاجم الوصول إلى النسخ الاحتياطية.
+
+## 14. Cleanup and Reset
+
+1. Keep VBR01, HV01, `LAB-REPO-01` and the credential `CORP\svc-vbr-hv` — every later Veeam lab builds on them.
+2. To start over: in the console remove the repository (keep files only if you need them) and the managed server HV01, then uninstall Veeam Backup & Replication and its PostgreSQL instance from *Apps & Features* on VBR01.
+3. On HV01 remove `CORP\svc-vbr-hv` from the local Administrators group; on DC01 disable or delete the account.
+4. Or revert VBR01 and HV01 to the checkpoints taken before the lab.

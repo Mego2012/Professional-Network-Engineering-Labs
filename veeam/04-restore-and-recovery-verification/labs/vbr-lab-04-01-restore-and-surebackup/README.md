@@ -6,9 +6,11 @@
 |---|---|
 | Lab ID | `vbr-lab-04-01-restore-and-surebackup` |
 | Track / Module | Veeam — [04 Restore and Recovery Verification](../../README.md) |
+| Level | 2 Intermediate (lab.yaml `level: intermediate`) — restore methods compared and verified, virtual lab and SureBackup |
 | Difficulty | Advanced |
 | Estimated time | 210 minutes |
 | Platforms | Hyper-V (nested), VMware Workstation, GNS3 (via tools/gns3_lab.py) |
+| Requirements | VBR v13 with the free 30-day trial licence; labs 01-01 and 03-01 objects; Windows Server evaluation (180-day, free) |
 | Exam mapping | VMCE+ — restore scenarios, Instant Recovery, Veeam Explorers, secure restore, SureBackup |
 | Validation status | Static review — scripts written against the Veeam PowerShell reference, not executed |
 
@@ -250,3 +252,10 @@ Job finished with Success
 - Use secure restore whenever ransomware is suspected — restoring the infection is the worst possible outcome.
 
 > **ملاحظة:** نجاح مهمة النسخ لا يعني نجاح الاستعادة؛ استخدم SureBackup وتحقق من المحتوى فعلياً.
+
+## 14. Cleanup and Reset
+
+1. Stop any Instant Recovery session (*Home → Instant Recovery → Stop publishing*) and any running SureBackup session.
+2. Delete restored copies (`APP01-restored`, files in `C:\Restore`) and the test AD object if still present.
+3. Keep `VLAB-HV01`, `AG-INFRA` and `SB-APP01` for labs 04-02 and 04-03, or remove them (removing the virtual lab also removes its proxy appliance and isolated switch on HV01).
+4. Or revert VBR01, HV01 and the nested VMs to their pre-lab checkpoints.

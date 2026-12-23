@@ -1,0 +1,48 @@
+id: vbr-lab-03-02-file-server-agent-and-file-share-backup
+title: Protect a Physical File Server - Veeam Agent for the Operating System and a File Backup Job for Its SMB Share
+track: veeam
+module: 03-backup-jobs-and-agents
+difficulty: intermediate
+estimated_time_minutes: 150
+level: fundamentals
+requirements:
+  - "Veeam Backup & Replication v13 on VBR01 (from lab 01-01); Community Edition for the agent part, free 30-day trial licence if your Community Edition does not include file share backup (check veeam.com)"
+  - "Veeam Agent for Microsoft Windows (deployed by VBR from the protection group, no separate download)"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free from the Microsoft Evaluation Center) for VBR01, SRV-FS02 and DC01"
+  - "Hyper-V host or VMware Workstation 17 (SRV-FS02 plays a physical server)"
+exam_mapping:
+  - "VMCE+ (VBR v13): protect physical servers with Veeam agents; configure unstructured data (NAS/SMB) backup jobs; configure a backup job (confirm on veeam.com)"
+objectives:
+  - "veeam-vmce-plus:1.5"
+  - "veeam-vmce-plus:1.6"
+  - "veeam-vmce-plus:1.4"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Treat SRV-FS02 as a physical file server: deploy Veeam Agent for Microsoft Windows through a protection group and
+  back up its operating system volume with a managed agent job, add its SMB share as an unstructured data source
+  (VSS snapshot mode, NTFS cache repository) and protect it with a file backup job, then measure incremental behaviour
+  and restore one file from each backup against a SHA-256 manifest.
+nodes:
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13 (from lab 01-01), F: NTFS volume"
+    role: "Backup server, general-purpose proxy, LAB-REPO-01 and cache repository CACHE-NTFS - 10.0.100.40"
+  - name: SRV-FS02
+    type: server
+    image: "Windows Server 2025 Standard evaluation, member of corp.example.com, D: data volume"
+    role: "'Physical' file server with share \\\\srv-fs02\\Projects - 10.0.100.22"
+    config: scripts/New-LabShareData.ps1
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS02:Ethernet", b: "LAB-SW:port12", subnet: "10.0.100.0/24"}
