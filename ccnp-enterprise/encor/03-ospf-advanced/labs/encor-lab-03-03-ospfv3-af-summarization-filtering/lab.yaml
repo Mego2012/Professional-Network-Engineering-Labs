@@ -1,0 +1,38 @@
+id: encor-lab-03-03-ospfv3-af-summarization-filtering
+title: OSPFv3 Address Families with Inter-Area Summarization, Filtering and Path Preference
+track: ccnp-encor
+module: 03-ospf-advanced
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.2.b Configure simple OSPFv2/v3 environments, including multiple normal areas, summarization and filtering"
+  - "ENARSI 300-410 v1.1: 1.10.a Address families (IPv4, IPv6)"
+  - "ENARSI 300-410 v1.1: 1.10.d Path preference"
+  - "ENARSI 300-410 v1.1: 1.5 Troubleshoot manual and auto-summarization with any routing protocol"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  One OSPFv3 process carries IPv4 and IPv6 address families across three normal areas; the ABR summarizes
+  four branch subnets per family and hides a lab subnet with not-advertise, an ASBR injects a partner prefix
+  through a route-map, a distribute-list filters the RIB without touching the LSDB, and interface cost picks
+  the preferred of two backbone links.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Area 1 internal, branch subnets"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "ABR 0/1, summarization"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "ABR 0/2"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "Area 2 internal, ASBR, RIB filtering"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30", note: "area 1"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/1", subnet: "10.255.23.0/30", note: "area 0, cost 10 (preferred)"}
+  - {a: "R2:Gi0/2", b: "R3:Gi0/2", subnet: "10.255.32.0/30", note: "area 0, cost 50 (backup)"}
+  - {a: "R3:Gi0/0", b: "R4:Gi0/0", subnet: "10.255.34.0/30", note: "area 2"}
+objectives:
+  - "encor-350-401-v1.2:3.2.b"
+  - "enarsi-300-410-v1.1:1.10.a"
+  - "enarsi-300-410-v1.1:1.10.d"
+  - "enarsi-300-410-v1.1:1.5"

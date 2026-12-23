@@ -1,0 +1,36 @@
+id: encor-lab-07-03-fhrp-ipsla-dual-stack-fault-hunt
+title: Dual-Stack FHRP Fault Hunt — HSRPv2 IPv6, VRRPv3, MD5 Authentication and IP SLA Tracking
+track: ccnp-encor
+module: 07-first-hop-redundancy
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.3.c Configure first hop redundancy protocols, such as HSRP, VRRP"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-L2"
+  - "Ubuntu 22.04/24.04 (free) as the dual-stack host PC1 (iproute2, ping, tcpdump)"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Two dual-stack gateways run HSRPv2 for IPv4 and IPv6 with MD5 key-chain authentication on VLAN 10 and
+  VRRPv3 for both address families on VLAN 20, with IP SLA probes pinned to each uplink. The start state
+  has five faults. After the repair the learner proves why IP SLA tracking detects a far-end failure that
+  interface tracking misses, and tunes preemption delay.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "HSRP active VLAN 10 (v4/v6), VRRP backup VLAN 20"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "HSRP standby VLAN 10, VRRP master VLAN 20 (v4/v6)"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Core / data centre, IP SLA target Lo0"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch"}
+  - {name: PC1, type: workstation, image: "Ubuntu 22.04/24.04", role: "VLAN 10 10.0.10.11/24 and SLAAC 2001:db8:10::/64"}
+links:
+  - {a: "R1:Gi0/1", b: "R3:Gi0/1", subnet: "10.255.1.0/30, 2001:db8:ff:1::/64"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/2", subnet: "10.255.2.0/30, 2001:db8:ff:2::/64"}
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", note: "802.1Q trunk VLANs 10,20, native 999"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", note: "802.1Q trunk VLANs 10,20, native 999"}
+  - {a: "SW1:Gi0/2", b: "PC1:eth0", subnet: "10.0.10.0/24, 2001:db8:10::/64"}
+objectives:
+  - "encor-350-401-v1.2:3.3.c"

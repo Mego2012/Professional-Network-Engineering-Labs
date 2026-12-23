@@ -1,0 +1,35 @@
+id: encor-lab-04-02-eigrp-vs-ospf-side-by-side
+title: EIGRP and OSPF Side by Side — Distance Vector vs Link State on One Topology
+track: ccnp-encor
+module: 04-eigrp
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.2.a Compare routing concepts of EIGRP and OSPF (load balancing, path selection, metrics)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Classic-mode EIGRP and single-area OSPF run on the same four-router diamond. The learner compares
+  the topology table with the LSDB, composite metric with cost, unequal-cost with equal-cost load
+  balancing, administrative distance, and measures failover with a feasible successor versus an SPF run.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "HQ, measurement point"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Primary transit"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Secondary transit (higher delay)"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "Branch"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.12.0/30"}
+  - {a: "R1:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.13.0/30", note: "delay 20 (200 us) on both ends"}
+  - {a: "R2:Gi0/2", b: "R4:Gi0/1", subnet: "10.255.24.0/30"}
+  - {a: "R3:Gi0/2", b: "R4:Gi0/2", subnet: "10.255.34.0/30"}
+objectives:
+  - "encor-350-401-v1.2:3.2.a"
+  - "enarsi-300-410-v1.1:1.1"
+  - "enarsi-300-410-v1.1:1.9.c"
+  - "enarsi-300-410-v1.1:1.9.e"
+  - "enarsi-300-410-v1.1:1.9.f"

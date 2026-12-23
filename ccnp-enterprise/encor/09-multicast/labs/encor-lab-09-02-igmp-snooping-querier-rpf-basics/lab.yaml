@@ -1,0 +1,34 @@
+id: encor-lab-09-02-igmp-snooping-querier-rpf-basics
+title: Multicast on the Receiver LAN — IGMPv2/v3, Querier vs PIM DR, IGMP Snooping and the RPF Check
+track: ccnp-encor
+module: 09-multicast
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 90
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.3.d Describe multicast protocols, such as RPF check, PIM SM, IGMP v2/v3, SSM, bidir, and MSDP"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-L2"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  A receiver LAN with two PIM routers and an IGMP-snooping switch. The learner identifies the IGMP
+  querier and the PIM DR (different routers), follows an IGMPv2 join and leave, compares IGMPv3
+  messages, watches snooping limit flooding, and creates and repairs an RPF failure.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "RP 10.0.0.1 and first-hop router (source Loopback100)"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Receiver LAN router .2 (IGMP querier)"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Receiver LAN router .3 (PIM DR)"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch with IGMP snooping"}
+  - {name: RCV1, type: workstation, image: "IOSv 15.9(3)M", config: configs/final/RCV1.cfg, role: "Receiver host 10.0.10.10"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.12.0/30"}
+  - {a: "R1:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.13.0/30"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/0", subnet: "10.0.10.0/24"}
+  - {a: "R3:Gi0/0", b: "SW1:Gi0/1", subnet: "10.0.10.0/24"}
+  - {a: "RCV1:Gi0/0", b: "SW1:Gi0/2", subnet: "10.0.10.0/24"}
+objectives:
+  - "encor-350-401-v1.2:3.3.d"

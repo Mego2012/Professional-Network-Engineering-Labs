@@ -257,9 +257,11 @@ It listens to IGMP messages and forwards multicast frames only to ports with int
 
 ## Labs
 
-| Lab | Scope | Topics |
-|---|---|---|
-| [encor-lab-09-01-pim-sm-static-rp-igmp](labs/encor-lab-09-01-pim-sm-static-rp-igmp/README.md) | Exam (describe-level concepts made hands-on) | PIM-SM, static RP, IGMPv2/v3, RPF with ECMP, SPT switchover, SSM |
+| Lab | Level | Scope | Topics |
+|---|---|---|---|
+| [encor-lab-09-02-igmp-snooping-querier-rpf-basics](labs/encor-lab-09-02-igmp-snooping-querier-rpf-basics/README.md) | Fundamentals | Exam (describe-level concepts made hands-on) | IGMPv2/v3 messages, querier vs PIM DR, IGMP snooping, RPF check and RPF failure |
+| [encor-lab-09-03-msdp-interdomain-and-bidir](labs/encor-lab-09-03-msdp-interdomain-and-bidir/README.md) | Intermediate | Exam (describe-level concepts made hands-on) | Two PIM-SM domains joined by MSDP, SSM without an RP, PIM bidir with DF election |
+| [encor-lab-09-01-pim-sm-static-rp-igmp](labs/encor-lab-09-01-pim-sm-static-rp-igmp/README.md) | Advanced | Exam (describe-level concepts made hands-on) | PIM-SM, static RP, IGMPv2/v3, RPF with ECMP, SPT switchover, SSM |
 
 ## References
 

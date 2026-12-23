@@ -314,9 +314,11 @@ It tells routers in other areas how to reach an ASBR (the ASBR's router ID and t
 
 ## Labs
 
-| Lab | Scope | Topics |
-|---|---|---|
-| [encor-lab-03-01-multi-area-ospf-stub-nssa](labs/encor-lab-03-01-multi-area-ospf-stub-nssa/README.md) | Exam | Three areas, totally stubby and NSSA, inter-area and external summarization, filter-list, LSA analysis, network types |
+| Lab | Level | Scope | Topics |
+|---|---|---|---|
+| [encor-lab-03-02-ospfv2-v3-multi-area-basics](labs/encor-lab-03-02-ospfv2-v3-multi-area-basics/README.md) | Fundamentals | Exam | Dual-stack OSPFv2 and classic OSPFv3 in three normal areas, router IDs, DR/BDR vs point-to-point, passive interfaces, LSA types |
+| [encor-lab-03-03-ospfv3-af-summarization-filtering](labs/encor-lab-03-03-ospfv3-af-summarization-filtering/README.md) | Intermediate | Exam | OSPFv3 address families, `area range` summarization and not-advertise, route-map redistribution, distribute-list RIB filtering, cost-based path preference |
+| [encor-lab-03-01-multi-area-ospf-stub-nssa](labs/encor-lab-03-01-multi-area-ospf-stub-nssa/README.md) | Advanced | Exam | Three areas, totally stubby and NSSA, inter-area and external summarization, filter-list, LSA analysis, network types |
 
 ## References
 

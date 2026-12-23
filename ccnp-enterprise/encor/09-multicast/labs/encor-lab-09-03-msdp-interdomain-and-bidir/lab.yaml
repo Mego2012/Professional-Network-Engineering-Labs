@@ -1,0 +1,32 @@
+id: encor-lab-09-03-msdp-interdomain-and-bidir
+title: Two PIM Domains — MSDP Source Sharing, SSM Without an RP, and PIM Bidir
+track: ccnp-encor
+module: 09-multicast
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 105
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.3.d Describe multicast protocols, such as RPF check, PIM SM, IGMP v2/v3, SSM, bidir, and MSDP"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Domain A (RP R2) and domain B (RP R3) each run PIM-SM with their own RP. The learner proves that a
+  receiver in B cannot find a source in A, fixes it with an MSDP peering between the RPs, compares the
+  result with SSM (no RP, no MSDP), and builds a PIM bidir group range with DF election.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Domain A first-hop router (source Lo100 10.1.100.1)"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Domain A RP, bidir RP, MSDP peer"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Domain B RP, MSDP peer"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "Domain B last-hop router (IGMPv3), bidir source Lo100"}
+  - {name: RCV, type: workstation, image: "IOSv 15.9(3)M", config: configs/final/RCV.cfg, role: "Receiver host 10.2.10.10"}
+links:
+  - {a: "R1:Gi0/1", b: "R2:Gi0/1", subnet: "10.255.12.0/30"}
+  - {a: "R2:Gi0/2", b: "R3:Gi0/1", subnet: "10.255.23.0/30", note: "inter-domain link"}
+  - {a: "R3:Gi0/2", b: "R4:Gi0/1", subnet: "10.255.34.0/30"}
+  - {a: "R4:Gi0/0", b: "RCV:Gi0/0", subnet: "10.2.10.0/24"}
+objectives:
+  - "encor-350-401-v1.2:3.3.d"

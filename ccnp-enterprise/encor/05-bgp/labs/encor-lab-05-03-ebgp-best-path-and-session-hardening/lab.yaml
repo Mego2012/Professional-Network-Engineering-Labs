@@ -1,0 +1,37 @@
+id: encor-lab-05-03-ebgp-best-path-and-session-hardening
+title: eBGP Best-Path Selection Step by Step and Neighbor Session Hardening
+track: ccnp-encor
+module: 05-bgp
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 105
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.2.c Configure and verify eBGP between directly connected neighbors (best path selection algorithm and neighbor relationships)"
+  - "ENARSI 300-410 v1.1: 1.11.b Neighbor relationship and authentication"
+  - "ENARSI 300-410 v1.1: 1.11.c Path preference (attributes and best-path)"
+  - "ENARSI 300-410 v1.1: 1.11.e Policies (inbound/outbound filtering, path manipulation)"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  On the dual-homed topology of Lab 05-02 the learner walks one prefix through the best-path algorithm
+  (weight, local preference, AS-path length, origin, MED, eBGP tie-breakers), builds the final outbound and
+  inbound policy, and hardens the eBGP sessions with TCP MD5, GTSM, timers and maximum-prefix.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Enterprise edge AS 65001"}
+  - {name: ISP1, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP1.cfg, role: "Provider AS 64500"}
+  - {name: ISP2, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP2.cfg, role: "Provider AS 64501"}
+  - {name: ISP3, type: isp, image: "IOSv 15.9(3)M", config: configs/final/ISP3.cfg, role: "Content network AS 64502"}
+links:
+  - {a: "R1:Gi0/0", b: "ISP1:Gi0/0", subnet: "198.51.100.0/30"}
+  - {a: "R1:Gi0/1", b: "ISP2:Gi0/0", subnet: "198.51.100.4/30"}
+  - {a: "ISP1:Gi0/1", b: "ISP3:Gi0/0", subnet: "198.51.100.8/30"}
+  - {a: "ISP2:Gi0/1", b: "ISP3:Gi0/1", subnet: "198.51.100.12/30"}
+objectives:
+  - "encor-350-401-v1.2:3.2.c"
+  - "enarsi-300-410-v1.1:1.11.b"
+  - "enarsi-300-410-v1.1:1.11.c"
+  - "enarsi-300-410-v1.1:1.11.e"

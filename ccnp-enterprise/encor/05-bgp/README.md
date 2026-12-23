@@ -302,9 +302,11 @@ TTL 1, so eBGP peers must be directly connected unless `ebgp-multihop` or `ttl-s
 
 ## Labs
 
-| Lab | Scope | Topics |
-|---|---|---|
-| [encor-lab-05-01-ebgp-ibgp-path-selection](labs/encor-lab-05-01-ebgp-ibgp-path-selection/README.md) | Exam (tasks 4–6 supplementary) | eBGP with two ISPs, iBGP loopback peering, next-hop-self, weight vs local preference, AS-path prepending |
+| Lab | Level | Scope | Topics |
+|---|---|---|---|
+| [encor-lab-05-02-ebgp-direct-neighbors-basics](labs/encor-lab-05-02-ebgp-direct-neighbors-basics/README.md) | Fundamentals | Exam | Directly connected eBGP sessions and states, `network` with a Null0 anchor, no-transit prefix-list, reading the BGP table |
+| [encor-lab-05-03-ebgp-best-path-and-session-hardening](labs/encor-lab-05-03-ebgp-best-path-and-session-hardening/README.md) | Intermediate | Exam | Best-path algorithm one attribute at a time (weight, LP, AS path, origin, MED), inbound/outbound policy, MD5, GTSM, timers, maximum-prefix |
+| [encor-lab-05-01-ebgp-ibgp-path-selection](labs/encor-lab-05-01-ebgp-ibgp-path-selection/README.md) | Advanced | Exam (tasks 4–6 supplementary) | eBGP with two ISPs, iBGP loopback peering, next-hop-self, weight vs local preference, AS-path prepending |
 
 ## References
 

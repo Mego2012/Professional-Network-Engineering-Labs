@@ -1,0 +1,37 @@
+id: encor-lab-04-03-eigrp-stub-summary-auth-fault-hunt
+title: EIGRP Hub-and-Branch Fault Hunt — Authentication, AS, Summarization, Stub and Leak-Map
+track: ccnp-encor
+module: 04-eigrp
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.2.a Compare routing concepts of EIGRP and OSPF (path operations, query scope vs area design)"
+  - "ENARSI 300-410 v1.1: 1.9.b Neighbor relationship and authentication"
+  - "ENARSI 300-410 v1.1: 1.9.d Stubs"
+  - "ENARSI 300-410 v1.1: 1.5 Troubleshoot manual summarization"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "4 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  A named-mode EIGRP hub-and-branch network with HMAC-SHA-256 authentication, a hub summary and stub
+  branches joined by a backdoor link is delivered with four faults. After repairing it, the learner
+  measures query scope with and without stub/summary and uses a stub leak-map to make the backdoor useful.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "Core / data centre"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "Hub, summarizes 10.20.0.0/16 to the core"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Branch A stub with leak-map"}
+  - {name: R4, type: router, image: "IOSv 15.9(3)M", config: configs/final/R4.cfg, role: "Branch B stub"}
+links:
+  - {a: "R1:Gi0/0", b: "R2:Gi0/0", subnet: "10.255.12.0/30"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/0", subnet: "10.255.23.0/30"}
+  - {a: "R2:Gi0/2", b: "R4:Gi0/0", subnet: "10.255.24.0/30"}
+  - {a: "R3:Gi0/1", b: "R4:Gi0/1", subnet: "10.255.34.0/30", note: "branch backdoor"}
+objectives:
+  - "encor-350-401-v1.2:3.2.a"
+  - "enarsi-300-410-v1.1:1.9.b"
+  - "enarsi-300-410-v1.1:1.9.d"
+  - "enarsi-300-410-v1.1:1.5"

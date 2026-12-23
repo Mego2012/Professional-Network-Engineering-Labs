@@ -1,0 +1,36 @@
+id: encor-lab-07-02-hsrpv2-vrrpv3-gateway-basics
+title: HSRPv2 and VRRPv3 Gateway Basics — Election, Virtual MAC, Preemption and Failover
+track: ccnp-encor
+module: 07-first-hop-redundancy
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 75
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 3.3.c Configure first hop redundancy protocols, such as HSRP, VRRP"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9(3)M (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-XE"
+  - "Cisco IOSvL2 15.2 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - CML-Free substitutes IOL-L2"
+  - "VPCS (free, bundled with GNS3) or an Alpine Linux node (CML) as the host"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  Two routers give VLAN 10 an HSRPv2 gateway and VLAN 20 a VRRPv3 gateway. The learner configures both,
+  predicts and verifies the active/master election, finds the virtual MAC in the host's ARP cache,
+  measures failover with a continuous ping and compares preemption behaviour of the two protocols.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9(3)M", config: configs/final/R1.cfg, role: "HSRP active VLAN 10, VRRP backup VLAN 20"}
+  - {name: R2, type: router, image: "IOSv 15.9(3)M", config: configs/final/R2.cfg, role: "HSRP standby VLAN 10, VRRP master VLAN 20"}
+  - {name: R3, type: router, image: "IOSv 15.9(3)M", config: configs/final/R3.cfg, role: "Core / data centre"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "VLAN 10 10.0.10.11/24 (moved to VLAN 20 in Task 5)"}
+links:
+  - {a: "R1:Gi0/1", b: "R3:Gi0/1", subnet: "10.255.1.0/30"}
+  - {a: "R2:Gi0/1", b: "R3:Gi0/2", subnet: "10.255.2.0/30"}
+  - {a: "R1:Gi0/0", b: "SW1:Gi0/0", note: "802.1Q trunk VLANs 10,20, native 999"}
+  - {a: "R2:Gi0/0", b: "SW1:Gi0/1", note: "802.1Q trunk VLANs 10,20, native 999"}
+  - {a: "SW1:Gi0/2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+objectives:
+  - "encor-350-401-v1.2:3.3.c"
+  - "ccna-200-301-v1.1:3.5"

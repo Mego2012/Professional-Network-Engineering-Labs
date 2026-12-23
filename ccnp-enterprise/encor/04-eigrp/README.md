@@ -279,9 +279,11 @@ No. Each router uses the hold time advertised by its neighbour. AS number, K val
 
 ## Labs
 
-| Lab | Scope | Topics |
-|---|---|---|
-| [encor-lab-04-01-eigrp-named-mode-variance-stub](labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) | Supplementary | Named mode, wide metrics, feasible successors, variance, stub, summarization |
+| Lab | Level | Scope | Topics |
+|---|---|---|---|
+| [encor-lab-04-02-eigrp-vs-ospf-side-by-side](labs/encor-lab-04-02-eigrp-vs-ospf-side-by-side/README.md) | Fundamentals | Exam | EIGRP and OSPF on one topology: AD, topology table vs LSDB, metric vs cost, unequal vs equal-cost load balancing, failover timing |
+| [encor-lab-04-01-eigrp-named-mode-variance-stub](labs/encor-lab-04-01-eigrp-named-mode-variance-stub/README.md) | Intermediate | Supplementary | Named mode, wide metrics, feasible successors, variance, stub, summarization |
+| [encor-lab-04-03-eigrp-stub-summary-auth-fault-hunt](labs/encor-lab-04-03-eigrp-stub-summary-auth-fault-hunt/README.md) | Advanced | Exam | Four-fault hunt (AS, HMAC-SHA-256 authentication, summary interface, receive-only stub), query-scope measurement vs OSPF areas, stub leak-map |
 
 ## References
 

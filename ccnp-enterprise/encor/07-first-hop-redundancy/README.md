@@ -255,9 +255,11 @@ To give a recovering router time to bring up its routing protocols and uplinks b
 
 ## Labs
 
-| Lab | Scope | Topics |
-|---|---|---|
-| [encor-lab-07-01-hsrp-vrrp-glbp](labs/encor-lab-07-01-hsrp-vrrp-glbp/README.md) | Exam (GLBP part supplementary) | HSRPv2 with authentication and object tracking, VRRPv2 load sharing, GLBP comparison |
+| Lab | Level | Scope | Topics |
+|---|---|---|---|
+| [encor-lab-07-02-hsrpv2-vrrpv3-gateway-basics](labs/encor-lab-07-02-hsrpv2-vrrpv3-gateway-basics/README.md) | Fundamentals | Exam | HSRPv2 and VRRPv3 election, virtual MAC, preemption defaults, measured failover |
+| [encor-lab-07-01-hsrp-vrrp-glbp](labs/encor-lab-07-01-hsrp-vrrp-glbp/README.md) | Intermediate | Exam (GLBP part supplementary) | HSRPv2 with authentication and object tracking, VRRPv2 load sharing, GLBP comparison |
+| [encor-lab-07-03-fhrp-ipsla-dual-stack-fault-hunt](labs/encor-lab-07-03-fhrp-ipsla-dual-stack-fault-hunt/README.md) | Advanced | Exam | Five-fault hunt: HSRPv2 IPv6, VRRPv3 dual stack, MD5 key chain, tracking decrement, pinned IP SLA probe, preemption delay |
 
 ## References
 
