@@ -30,7 +30,7 @@ for VM in vm1 vm2; do
     --disk path="$IMG_DIR/$VM.qcow2",format=qcow2,bus=virtio \
     --os-variant ubuntu24.04 \
     --network network=default,model=virtio \
-    --cloud-init user-data="$WORK/user-data",meta-data="$WORK/meta-data-$VM" \
+    --cloud-init "user-data=$WORK/user-data,meta-data=$WORK/meta-data-$VM" \
     --graphics none --noautoconsole
 done
 virsh --connect qemu:///system list --all

@@ -1,0 +1,35 @@
+id: encor-lab-08-11-vxlan-bgp-evpn-frr
+title: VXLAN with a BGP EVPN Control Plane - FRR Leaf VTEPs, Route Reflector Spine, ARP Suppression and MAC Mobility
+track: ccnp-encor
+module: 08-vrf-gre-and-ipsec
+difficulty: advanced
+level: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 2.3.b Describe network virtualization concepts - VXLAN"
+scope: exam
+platforms: [containerlab, cml, gns3, eve-ng]
+validation_status: static-review
+requirements:
+  - "FRRouting 9.x or 10.x on Linux for LEAF1/LEAF2: containerlab with the quay.io/frrouting/frr image, or Ubuntu 24.04 nodes with the frr package (free)"
+  - "FRRouting 9.x/10.x for LEAF1/LEAF2: containerlab with the quay.io/frrouting/frr image, or Ubuntu 24.04 with the frr package (free)"
+  - "Alpine Linux (free) for H1 and H2; Wireshark (free)"
+summary: >-
+  Replaces flood-and-learn with BGP EVPN. Two FRR leaves are VTEPs for L2 VNI 100 and peer over iBGP l2vpn evpn with
+  a route-reflector spine on an OSPF underlay. The learner reads EVPN type-3 (inclusive multicast) routes that build
+  the flood list, type-2 (MAC/IP) routes that program remote MACs without data-plane learning, enables ARP
+  suppression, moves a host between leaves to watch the MAC mobility sequence number, and compares the result with
+  the static VXLAN of Lab 08-10.
+nodes:
+  - {name: SPINE, type: router, image: "Cat8000v 17.9+", config: configs/final/SPINE.cfg, role: "OSPF underlay + iBGP EVPN route reflector, Lo0 10.0.0.1"}
+  - {name: LEAF1, type: server, image: "Linux FRR container (frrouting/frr 9.x)", role: "VTEP 10.0.0.11, VNI 100"}
+  - {name: LEAF2, type: server, image: "Linux FRR container (frrouting/frr 9.x)", role: "VTEP 10.0.0.12, VNI 100"}
+  - {name: H1, type: workstation, image: "Alpine Linux", role: "10.0.100.11/24 (VNI 100)"}
+  - {name: H2, type: workstation, image: "Alpine Linux", role: "10.0.100.12/24 (VNI 100)"}
+links:
+  - {a: "LEAF1:eth1", b: "SPINE:Gi2", subnet: "10.255.1.0/30", note: "underlay OSPF"}
+  - {a: "LEAF2:eth1", b: "SPINE:Gi3", subnet: "10.255.2.0/30", note: "underlay OSPF"}
+  - {a: "H1:eth1", b: "LEAF1:eth2", subnet: "10.0.100.0/24", note: "access port in br100"}
+  - {a: "H2:eth1", b: "LEAF2:eth2", subnet: "10.0.100.0/24", note: "access port in br100"}
+objectives:
+  - "encor-350-401-v1.2:2.3.b"

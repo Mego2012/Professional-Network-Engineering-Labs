@@ -24,11 +24,11 @@ covered in [ENARSI 07](../../enarsi/07-vpn-technologies/README.md).
 
 | ENCOR v1.2 topic (Virtualization) | Depth | Covered in |
 |---|---|---|
-| Describe device virtualization technologies (hypervisor type 1 and 2, VM, virtual switching) | Describe | Key Concepts → Device virtualization |
-| Configure and verify data path virtualization technologies — VRF | Configure | Key Concepts → VRF; Lab 08-01 |
-| Configure and verify data path virtualization — GRE and IPsec tunnelling | Configure | Key Concepts → GRE, IPsec; Lab 08-01 |
-| Describe network virtualization concepts — LISP | Describe | Key Concepts → LISP |
-| Describe network virtualization concepts — VXLAN | Describe | Key Concepts → VXLAN |
+| Describe device virtualization technologies (hypervisor type 1 and 2, VM, virtual switching) | Describe | Key Concepts → Device virtualization; Labs 08-04, 08-05, 08-06 |
+| Configure and verify data path virtualization technologies — VRF | Configure | Key Concepts → VRF; Labs 08-01, 08-02, 08-03 |
+| Configure and verify data path virtualization — GRE and IPsec tunnelling | Configure | Key Concepts → GRE, IPsec; Labs 08-01, 08-02, 08-03 |
+| Describe network virtualization concepts — LISP | Describe | Key Concepts → LISP; Labs 08-07, 08-08, 08-09 |
+| Describe network virtualization concepts — VXLAN | Describe | Key Concepts → VXLAN; Labs 08-10, 08-11, 08-06 |
 
 > Objective wording follows the published ENCOR blueprint; v1.2 (live since
 > 2026-03-19) removed wireless items, so numbering may differ — confirm on the
@@ -344,9 +344,19 @@ IKEv2.
 
 ## Labs
 
-| Lab | Scope | Topics |
-|---|---|---|
-| [encor-lab-08-01-vrf-lite-gre-ipsec-vti](labs/encor-lab-08-01-vrf-lite-gre-ipsec-vti/README.md) | Exam | Two customers with overlapping addresses in VRF-Lite, GRE over IPsec (tunnel protection) and native IPsec VTI, per-VRF OSPF |
+| Lab | Level | ENCOR v1.2 topics | Description |
+|---|---|---|---|
+| [encor-lab-08-01-vrf-lite-gre-ipsec-vti](labs/encor-lab-08-01-vrf-lite-gre-ipsec-vti/README.md) | Advanced | 2.2.a, 2.2.b | Two customers with overlapping addresses in VRF-Lite, GRE over IPsec (tunnel protection) and native IPsec VTI, per-VRF OSPF |
+| [encor-lab-08-02-vrf-lite-gre-basics](labs/encor-lab-08-02-vrf-lite-gre-basics/README.md) | Fundamentals | 2.2.a, 2.2.b | First VRF, GRE tunnel in a VRF, GRE overhead measurement, crypto map migrated to tunnel protection |
+| [encor-lab-08-03-fvrf-ikev2-svti](labs/encor-lab-08-03-fvrf-ikev2-svti/README.md) | Intermediate | 2.2.a, 2.2.b | Front-door VRF + inside VRF, IKEv2 static VTI, OSPF in the VRF, DPD/rekey operations |
+| [encor-lab-08-04-kvm-hypervisor-vms-linux-bridge](labs/encor-lab-08-04-kvm-hypervisor-vms-linux-bridge/README.md) | Fundamentals | 2.1.a, 2.1.b, 2.1.c | KVM host, type 1/type 2 classification, VMs from cloud images, lifecycle/snapshots, Linux bridge virtual switch |
+| [encor-lab-08-05-ovs-vlans-virtual-router](labs/encor-lab-08-05-ovs-vlans-virtual-router/README.md) | Intermediate | 2.1.a, 2.1.b, 2.1.c | Open vSwitch VLAN port groups, Catalyst 8000V router-on-a-stick VM, OVS mirror, KVM vs TCG / virtio vs e1000e measurements |
+| [encor-lab-08-06-ovs-vxlan-live-migration](labs/encor-lab-08-06-ovs-vxlan-live-migration/README.md) | Advanced | 2.1.a, 2.1.b, 2.1.c, 2.3.b | Two hypervisors as VXLAN VTEPs on OVS, tenant isolation, live migration, hypervisor memo, four-fault troubleshooting |
+| [encor-lab-08-07-lisp-basics](labs/encor-lab-08-07-lisp-basics/README.md) | Fundamentals | 2.3.a | MS/MR and two xTRs, registration, map-request flow, lig, LISP capture |
+| [encor-lab-08-08-lisp-ipv6-eid-multihoming-pxtr](labs/encor-lab-08-08-lisp-ipv6-eid-multihoming-pxtr/README.md) | Intermediate | 2.3.a | IPv6 EIDs over IPv4 RLOCs, multihomed site with priority/weight, PITR/PETR interworking |
+| [encor-lab-08-09-lisp-multi-fault-troubleshooting](labs/encor-lab-08-09-lisp-multi-fault-troubleshooting/README.md) | Advanced | 2.3.a | Five-ticket LISP troubleshooting and third-site onboarding design |
+| [encor-lab-08-10-vxlan-linux-static-capture](labs/encor-lab-08-10-vxlan-linux-static-capture/README.md) | Fundamentals | 2.3.b | Static Linux VTEPs over a routed underlay, flood-and-learn, Wireshark dissection, MTU/DF behaviour |
+| [encor-lab-08-11-vxlan-bgp-evpn-frr](labs/encor-lab-08-11-vxlan-bgp-evpn-frr/README.md) | Intermediate | 2.3.b | FRR BGP EVPN leaves with RR spine, type-2/type-3 routes, ARP suppression, MAC mobility |
 
 ## References
 

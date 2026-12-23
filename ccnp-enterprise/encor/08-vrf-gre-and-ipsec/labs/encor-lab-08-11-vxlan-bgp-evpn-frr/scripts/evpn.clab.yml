@@ -1,0 +1,44 @@
+# containerlab topology for encor-lab-08-11 (all-FRR variant, free).
+# Deploy: sudo containerlab deploy -t evpn.clab.yml     Destroy: sudo containerlab destroy -t evpn.clab.yml
+name: encor-08-11-evpn
+topology:
+  kinds:
+    linux:
+      image: quay.io/frrouting/frr:9.1.0
+  nodes:
+    spine:
+      kind: linux
+      binds:
+        - ../configs/final/frr/spine.conf:/etc/frr/frr.conf
+        - daemons:/etc/frr/daemons
+    leaf1:
+      kind: linux
+      binds:
+        - ../configs/final/frr/leaf1.conf:/etc/frr/frr.conf
+        - daemons:/etc/frr/daemons
+        - leaf-vxlan.sh:/leaf-vxlan.sh
+      exec:
+        - bash /leaf-vxlan.sh 1
+    leaf2:
+      kind: linux
+      binds:
+        - ../configs/final/frr/leaf2.conf:/etc/frr/frr.conf
+        - daemons:/etc/frr/daemons
+        - leaf-vxlan.sh:/leaf-vxlan.sh
+      exec:
+        - bash /leaf-vxlan.sh 2
+    h1:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip addr add 10.0.100.11/24 dev eth1
+    h2:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip addr add 10.0.100.12/24 dev eth1
+  links:
+    - endpoints: ["leaf1:eth1", "spine:eth1"]
+    - endpoints: ["leaf2:eth1", "spine:eth2"]
+    - endpoints: ["h1:eth1", "leaf1:eth2"]
+    - endpoints: ["h2:eth1", "leaf2:eth2"]
