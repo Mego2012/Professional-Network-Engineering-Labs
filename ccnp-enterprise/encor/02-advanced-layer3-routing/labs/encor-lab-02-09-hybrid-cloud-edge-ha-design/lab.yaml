@@ -1,0 +1,42 @@
+id: encor-lab-02-09-hybrid-cloud-edge-ha-design
+title: Hybrid Campus-to-Cloud Edge — Redundant IPsec/BGP Design, BFD, Graceful Restart and SSO/NSF Placement
+track: ccnp-encor
+module: 02-advanced-layer3-routing
+level: advanced
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 1.1.a High-level enterprise network design (cloud, hybrid with tiered campus and fabric)"
+  - "ENCOR 350-401 v1.2: 1.1.b High availability techniques (redundancy, SSO, NSF/graceful restart, BFD)"
+  - "ENCOR 350-401 v1.2: 2.2.b GRE and IPsec tunneling"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.9+ for CE1, CE2 and CLOUD-GW (CML reference platform; GNS3/EVE-NG need a legally obtained image)"
+  - "Cisco IOSv 15.9 for CORE and INET (CML reference platform)"
+  - "5 nodes: fits the 5-node CML-Free limit"
+  - "SSO itself needs dual supervisors or StackWise Virtual hardware (e.g. Catalyst 9500/9600) - interpreted from representative output only"
+summary: >-
+  Two campus edge routers each build an IKEv2/IPsec VTI to a cloud virtual-network gateway stand-in, run eBGP
+  with BFD and graceful restart, prefer CE1 deterministically in both directions (local preference in,
+  AS-path prepending out) and inject cloud prefixes into the campus OSPF core with NSF. The learner measures
+  failover, verifies GR/NSF capabilities, interprets SSO output from a StackWise Virtual pair, finds the
+  remaining single points of failure and writes a hybrid design decision record against fixed criteria.
+nodes:
+  - {name: CORE, type: router, image: "IOSv 15.9", config: configs/final/CORE.cfg, role: "Campus core (OSPF, NSF helper)"}
+  - {name: CE1, type: router, image: "Cat8000v 17.9+", config: configs/final/CE1.cfg, role: "Primary cloud edge (AS 65001)"}
+  - {name: CE2, type: router, image: "Cat8000v 17.9+", config: configs/final/CE2.cfg, role: "Secondary cloud edge (AS 65001)"}
+  - {name: INET, type: isp, image: "IOSv 15.9", config: configs/final/INET.cfg, role: "Simulated Internet"}
+  - {name: CLOUD-GW, type: router, image: "Cat8000v 17.9+", config: configs/final/CLOUD-GW.cfg, role: "Cloud VNet gateway stand-in (AS 65150)"}
+links:
+  - {a: "CORE:Gi0/0", b: "CE1:Gi2", subnet: "10.255.61.0/30", note: "OSPF area 0"}
+  - {a: "CORE:Gi0/1", b: "CE2:Gi2", subnet: "10.255.61.4/30", note: "OSPF area 0"}
+  - {a: "CE1:Gi3", b: "CE2:Gi3", subnet: "10.255.61.8/30", note: "iBGP"}
+  - {a: "CE1:Gi1", b: "INET:Gi0/0", subnet: "203.0.113.0/30"}
+  - {a: "CE2:Gi1", b: "INET:Gi0/1", subnet: "203.0.113.4/30"}
+  - {a: "CLOUD-GW:Gi1", b: "INET:Gi0/2", subnet: "198.51.100.0/30", note: "tunnel endpoints 198.51.100.10/.11 on loopbacks"}
+objectives:
+  - "encor-350-401-v1.2:1.1.a"
+  - "encor-350-401-v1.2:1.1.b"
+  - "encor-350-401-v1.2:2.2.b"

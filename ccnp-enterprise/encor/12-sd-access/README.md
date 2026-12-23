@@ -336,6 +336,10 @@ E2 registers the EID with the MS; the MS sends a Map-Notify to E1, which marks t
 | Lab | Description |
 |---|---|
 | [encor-lab-12-01-lisp-fabric-isis-underlay](labs/encor-lab-12-01-lisp-fabric-isis-underlay/README.md) | IS-IS routed underlay plus a LISP map-server/map-resolver and two xTR "edge nodes" on Cat8000v, with each device mapped to its SD-Access role. Catalyst Center steps documented separately. |
+| [encor-lab-12-02-fabric-planes-packet-anatomy](labs/encor-lab-12-02-fabric-planes-packet-anatomy/README.md) | Capture LISP Map-Register/Notify/Request/Reply and the encapsulated data plane, prove the intermediate node holds no EID state, craft and decode VXLAN-GPO (VNI + SGT) with scapy, verify the 50-byte overhead against a 9100-byte underlay. |
+| [encor-lab-12-03-traditional-campus-to-fabric-mapping](labs/encor-lab-12-03-traditional-campus-to-fabric-mapping/README.md) | Inventory a running traditional campus and map VLANs/SVIs/ACLs to VNs, pools with the same anycast gateway, SGTs, contracts, border and Layer 2 hand-offs; checked by a Python design checker. |
+| [encor-lab-12-04-border-vrf-handoff-fusion-legacy](labs/encor-lab-12-04-border-vrf-handoff-fusion-legacy/README.md) | Border VRF-lite hand-off per VN with eBGP, fusion router leaking shared services with route targets, VN isolation, and OSPF connection to a traditional campus. |
+| [encor-lab-12-05-lisp-border-pxtr-legacy-interworking](labs/encor-lab-12-05-lisp-border-pxtr-legacy-interworking/README.md) | Border as LISP proxy ITR/ETR towards a non-LISP OSPF campus (use-petr, EID aggregate, on-demand resolution), packet walk in both directions and four-fault troubleshooting. |
 
 ## References
 

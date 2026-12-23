@@ -1,0 +1,40 @@
+id: encor-lab-02-08-three-tier-routed-access-design
+title: Three-Tier Campus with Routed Access — Failure Domains, Summarization, ECMP and Fast Convergence
+track: ccnp-encor
+module: 02-advanced-layer3-routing
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 1.1.a High-level enterprise network design (3-tier, routed access as fabric underlay)"
+  - "ENCOR 350-401 v1.2: 3.2.b Configure simple OSPFv2 environments (multiple areas, summarization)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for core and distribution (CML reference platform; GNS3/EVE-NG need a legally obtained image)"
+  - "Cisco IOSvL2 15.2 for the routed access switch (CML reference platform) - CML-Free may substitute IOL-L2"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  A three-tier campus block: a two-router core, two distribution routers acting as area 0/area 1 ABRs that
+  summarize the building to one prefix and make the access area totally stubby, and a routed access switch
+  that is the users' gateway with two ECMP uplinks and fast hellos (BFD in core/distribution). The learner
+  proves the failure domain is contained, measures convergence and compares the design with Layer 2 access.
+nodes:
+  - {name: CORE1, type: router, image: "IOSv 15.9", config: configs/final/CORE1.cfg, role: "Core 1 - DC/WAN edge stand-in 10.0.200.0/24"}
+  - {name: CORE2, type: router, image: "IOSv 15.9", config: configs/final/CORE2.cfg, role: "Core 2 - DC/WAN edge stand-in 10.0.201.0/24"}
+  - {name: DSW1, type: router, image: "IOSv 15.9", config: configs/final/DSW1.cfg, role: "Distribution 1 - ABR, summary 10.0.0.0/19"}
+  - {name: DSW2, type: router, image: "IOSv 15.9", config: configs/final/DSW2.cfg, role: "Distribution 2 - ABR, summary 10.0.0.0/19"}
+  - {name: ASW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/ASW1.cfg, role: "Routed access - gateway for 10.0.10.0/24, 10.0.20.0/24"}
+links:
+  - {a: "CORE1:Gi0/0", b: "CORE2:Gi0/0", subnet: "10.255.0.0/30", note: "area 0"}
+  - {a: "CORE1:Gi0/1", b: "DSW1:Gi0/0", subnet: "10.255.0.4/30", note: "area 0, BFD"}
+  - {a: "CORE1:Gi0/2", b: "DSW2:Gi0/0", subnet: "10.255.0.8/30", note: "area 0, BFD"}
+  - {a: "CORE2:Gi0/1", b: "DSW1:Gi0/1", subnet: "10.255.0.12/30", note: "area 0, BFD"}
+  - {a: "CORE2:Gi0/2", b: "DSW2:Gi0/1", subnet: "10.255.0.16/30", note: "area 0, BFD"}
+  - {a: "DSW1:Gi0/2", b: "DSW2:Gi0/2", subnet: "10.255.0.20/30", note: "area 0 interconnect"}
+  - {a: "DSW1:Gi0/3", b: "ASW1:Gi0/0", subnet: "10.255.1.0/30", note: "area 1 totally stubby, fast hellos"}
+  - {a: "DSW2:Gi0/3", b: "ASW1:Gi0/1", subnet: "10.255.1.4/30", note: "area 1 totally stubby, fast hellos"}
+objectives:
+  - "encor-350-401-v1.2:1.1.a"
+  - "encor-350-401-v1.2:3.2.b"

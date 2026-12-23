@@ -20,6 +20,8 @@ PTP) and network address translation (NAT/PAT).
 - Configure and verify policy-based routing with route maps, `set ip next-hop verify-availability` and object tracking.
 - Interpret NTP configurations (server, peer, master, authentication, access control, stratum) and PTP configurations (clock roles, domains, BMCA, delay mechanisms).
 - Configure and verify static NAT, dynamic NAT, PAT (overload) and static port forwarding, and read the NAT translation table.
+- Compare two-tier, three-tier, fabric and cloud enterprise designs and choose one against stated requirements.
+- Explain high-availability techniques — redundancy, FHRP, BFD, SSO and NSF/graceful restart — and where each applies.
 
 ## Exam Mapping
 
@@ -30,6 +32,8 @@ PTP) and network address translation (NAT/PAT).
 | Infrastructure / Layer 3 — describe policy-based routing (3.2.d) | Describe | Key Concepts → PBR; Labs 02-01, 02-02, 02-03 |
 | Infrastructure / IP services — interpret network time protocol configurations such as NTP and PTP (3.3.a) | Interpret | Key Concepts → Time synchronization; Labs 02-04, 02-05, 02-06 |
 | Infrastructure / IP services — configure NAT/PAT (3.3.b) | Configure | Key Concepts → NAT and PAT; Labs 02-04, 02-05, 02-06 |
+| Architecture — high-level enterprise network design: 2-tier, 3-tier, fabric, cloud (1.1.a) | Explain / design | Key Concepts → Enterprise design; Labs 02-07, 02-08, 02-09 |
+| Architecture — high-availability techniques: redundancy, FHRP, SSO (1.1.b) | Explain | Key Concepts → High-availability techniques; Labs 02-07, 02-09 (and [07-01](../07-first-hop-redundancy/labs/encor-lab-07-01-hsrp-vrrp-glbp/README.md)) |
 
 > Objective wording follows the published ENCOR blueprint; v1.2 (live since
 > 2026-03-19) removed wireless items, so numbering may differ — confirm on the
@@ -280,6 +284,91 @@ addresses (pool or static) — PAT on the interface address needs nothing extra;
 unless an ALG handles them, and it hides many hosts behind one address, which complicates logging (use `ip nat log translations syslog`).
 NVI (`ip nat enable`) is an alternative model that removes the inside/outside distinction; this module uses the classic model.
 
+### Enterprise design: tiered, fabric and cloud (1.1.a) and high availability (1.1.b)
+
+Routing design starts with **where the Layer 2 / Layer 3 boundary sits** and **how failures are
+contained**. ENCOR expects you to compare four high-level designs and the high-availability (HA)
+techniques that go with them.
+
+#### Hierarchical (tiered) campus
+
+| Layer | Job | Typical features |
+|---|---|---|
+| **Access** | Connect endpoints; enforce edge policy | Port security/802.1X, PoE, QoS trust boundary, voice VLAN |
+| **Distribution** | Aggregate access switches; policy and summarization boundary; L2/L3 boundary in classic designs | FHRP or routed access, route summarization, ACLs, STP root |
+| **Core** | Fast, simple transport between distribution blocks, WAN, DC and Internet edge | L3 only, ECMP, no policy, no STP, high-speed links |
+
+```mermaid
+flowchart TB
+    subgraph Three-tier
+      C1["Core 1"] === C2["Core 2"]
+      C1 --- D1["Dist block A"] & D2["Dist block B"] & D3["Dist block C"]
+      C2 --- D1 & D2 & D3
+    end
+    subgraph Two-tier ["Two-tier (collapsed core)"]
+      CC1["Core/Dist 1"] === CC2["Core/Dist 2"]
+      CC1 --- A1["Access"] & A2["Access"]
+      CC2 --- A1 & A2
+    end
+```
+
+- **Two-tier / collapsed core**: core and distribution are the same pair of switches. Right for a
+  single building or small campus; fewer boxes and hops. It stops scaling when you add buildings:
+  connecting *n* distribution pairs to each other without a core needs a full mesh of
+  *n(n−1)/2* block-to-block connections (each normally two or four links), while a core needs
+  only *2n* uplink pairs.
+- **Three-tier**: adds a dedicated core once there are roughly three or more distribution blocks,
+  or when the WAN/DC/Internet edges must attach to something independent of any one building.
+- **Layer 2 access** (VLANs trunked to the distribution, FHRP gateway, STP) versus **routed
+  access** (the access switch is the gateway, L3 point-to-point uplinks, ECMP, no STP between
+  tiers): routed access converges faster (IGP + ECMP, sub-second with BFD/fast hellos), removes
+  STP blocking and FHRP, and contains broadcast domains to one switch — but a VLAN can no longer
+  span closets, which is what fabric overlays restore.
+- **Design rules**: summarize at the distribution boundary (each block is a separate failure
+  domain / OSPF area), keep the core free of policy, use redundant *triangles* not squares,
+  dual-home every lower tier to two upper-tier devices.
+
+#### Fabric
+
+A **fabric** separates an **underlay** (a simple routed network, ideally routed access with
+ECMP and an IGP such as IS-IS) from an **overlay** (VXLAN tunnels with a control plane such as LISP
+or BGP EVPN). It delivers what tiered L3 designs lose — any subnet anywhere, host mobility, an
+anycast gateway on every access switch — without stretching STP, plus segmentation (VNs/VRFs and
+SGTs) independent of topology. SD-Access ([Module 12](../12-sd-access/README.md)) is Cisco's campus
+fabric; the physical topology is still hierarchical, the *logic* moves into the overlay.
+
+#### Cloud
+
+Cloud designs extend the enterprise to IaaS/SaaS: the "edge" becomes an **Internet or
+co-location edge** with IPsec or private circuits (e.g. Direct Connect / ExpressRoute style
+services) to provider virtual network gateways, usually with **BGP** for dynamic routing and two
+tunnels or circuits per gateway for redundancy. Design concerns: duplicate tunnels to separate
+provider endpoints, BGP path preference (local preference / AS-path prepending / MED) to make the
+primary deterministic, MTU/MSS for IPsec overhead, and security/visibility now at the cloud edge.
+SD-WAN Cloud OnRamp ([Module 11](../11-sd-wan-architecture/README.md)) automates the same pattern.
+
+| Design | Best fit | Main strengths | Main costs / limits |
+|---|---|---|---|
+| Two-tier | One building, up to ~2 distribution blocks | Simple, cheap, few hops | Does not scale to many blocks |
+| Three-tier | Large multi-building campus | Scalable, isolates failure domains, clean edge attachment | More devices, more links |
+| Fabric | Mobility, segmentation, automation at scale | Any subnet anywhere, no STP, policy follows user | Controller/licensing, overlay skills, MTU |
+| Cloud | Workloads in IaaS/SaaS | Elastic, no hardware | Internet dependence, tunnel/BGP design, shared responsibility |
+
+#### High-availability techniques
+
+| Technique | Protects against | Layer |
+|---|---|---|
+| **Redundant links and devices** (dual-homed triangles, EtherChannel, ECMP) | Link or box failure | Physical / L2 / L3 |
+| **FHRP** (HSRP, VRRP, GLBP — [Module 07](../07-first-hop-redundancy/README.md)) | Loss of the default gateway in L2 access | L3 gateway |
+| **Fast detection** (BFD, fast IGP hellos, UDLD) | Slow failure detection | L2/L3 |
+| **SSO** (Stateful Switchover) | Active supervisor/route processor failure: the standby takes over with synchronized L2/L3 state | Control plane inside one chassis or StackWise Virtual pair |
+| **NSF** / graceful restart (IETF/Cisco) | Neighbours tearing down routes during an SSO switchover: forwarding continues on the existing FIB while the control plane restarts | Routing protocols (OSPF, EIGRP, BGP, IS-IS) |
+| **StackWise / StackWise Virtual / VSS** | Two switches as one logical device: multichassis EtherChannel, no FHRP, no STP blocking | Distribution / core |
+
+SSO and NSF are a pair: SSO keeps the *box* forwarding through a supervisor failover, NSF-aware
+neighbours keep their routes to it. Do not combine NSF/SSO with very aggressive IGP or BFD timers
+on the same adjacency — the neighbour may declare the peer dead before graceful restart completes.
+
 ### Beyond the exam
 
 - **CEF polarisation:** with the same hash on every hop, flows can all choose the
@@ -513,6 +602,22 @@ On outside → inside traffic the ACL is evaluated before translation, so it see
 
 </details>
 
+**Q15.** A campus has six buildings, each with its own pair of distribution switches. Why is a dedicated core recommended instead of a collapsed core?
+
+<details><summary>Answer</summary>
+
+Without a core, the distribution pairs must be meshed: 6 × 5 / 2 = 15 block-to-block connections (60 links with 2 × 2 squares). A two-switch core needs only 4 × 6 = 24 uplinks, keeps each building a separate failure domain and gives the WAN/DC/Internet edges one place to attach.
+
+</details>
+
+**Q16.** What do SSO and NSF each contribute when the active supervisor of a core switch fails?
+
+<details><summary>Answer</summary>
+
+SSO lets the hot-standby supervisor take over with synchronized state while the hardware keeps forwarding on the existing FIB; NSF (graceful restart) makes NSF-aware neighbours keep their routes to the switch while its routing protocols re-converge, so no routing churn spreads through the network.
+
+</details>
+
 ## Labs
 
 | Lab | Level | Scope | Topics |
@@ -523,6 +628,9 @@ On outside → inside traffic the ACL is evaluated before translation, so it see
 | [encor-lab-02-04-ntp-and-nat-edge-basics](labs/encor-lab-02-04-ntp-and-nat-edge-basics/README.md) | Fundamentals | Exam | NTP client/server hierarchy and stratum, static NAT, PAT overload, reading the translation table |
 | [encor-lab-02-05-ntp-auth-ptp-and-nat-services](labs/encor-lab-02-05-ntp-auth-ptp-and-nat-services/README.md) | Intermediate | Exam | NTP authentication, peers and access groups, Linux chrony client, PTP configuration interpretation, dynamic NAT pool, port forwarding |
 | [encor-lab-02-06-time-and-nat-fault-hunt](labs/encor-lab-02-06-time-and-nat-fault-hunt/README.md) | Advanced | Exam | Multi-fault NTP and NAT ticket, PTP grandmaster/domain incident from representative outputs |
+| [encor-lab-02-07-collapsed-core-two-tier-redundancy](labs/encor-lab-02-07-collapsed-core-two-tier-redundancy/README.md) | Fundamentals | Exam | Two-tier collapsed core, dual-homed access, STP root/HSRP alignment, failure measurement, two- vs three-tier link arithmetic (1.1.a, 1.1.b) |
+| [encor-lab-02-08-three-tier-routed-access-design](labs/encor-lab-02-08-three-tier-routed-access-design/README.md) | Intermediate | Exam | Three-tier block with routed access, summarizing ABRs, totally stubby access area, ECMP, BFD/fast hellos, failure-domain proof (1.1.a) |
+| [encor-lab-02-09-hybrid-cloud-edge-ha-design](labs/encor-lab-02-09-hybrid-cloud-edge-ha-design/README.md) | Advanced | Exam | Redundant IPsec/eBGP cloud edge with BFD, graceful restart, OSPF NSF, SSO interpretation, SPOF analysis and hybrid design record (1.1.a, 1.1.b) |
 
 ## References
 
@@ -564,3 +672,9 @@ CEF مع جدول الـ adjacency الذي يحتوي ترويسة الطبقة
 ترجمة العناوين NAT تغيّر عنوان المصدر عند العبور من واجهة `ip nat inside` إلى `ip nat outside`: الترجمة الثابتة
 static للخوادم، والديناميكية من pool، والـ PAT (overload) لعدد كبير من المستخدمين خلف عنوان واحد باستخدام المنافذ.
 نقرأ الجدول بالأمر `show ip nat translations` ونميّز inside local وinside global وoutside local وoutside global.
+
+تصميم الشبكة المؤسسية يبدأ بتحديد مكان الحد بين الطبقة الثانية والثالثة: تصميم الطبقتين (collapsed core) يناسب
+مبنى واحداً، وتصميم الطبقات الثلاث (access و distribution و core) يناسب الحرم متعدد المباني لأن الـ core ينمو
+خطياً ويعزل كل مبنى كمجال أعطال مستقل. الـ routed access يجعل البوابة على محول الـ access ويلغي STP بين الطبقات،
+وهو الـ underlay الذي يبنى عليه الـ fabric مثل SD-Access. أما الربط بالسحابة فيحتاج حافتين ونفقين IPsec و BGP مع
+تفضيل واضح للمسار الأساسي. تقنيات الإتاحة العالية تشمل الروابط والأجهزة المكررة و FHRP و BFD و SSO مع NSF.

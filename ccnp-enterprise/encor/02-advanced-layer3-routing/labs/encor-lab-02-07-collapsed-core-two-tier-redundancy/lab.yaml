@@ -1,0 +1,39 @@
+id: encor-lab-02-07-collapsed-core-two-tier-redundancy
+title: Two-Tier Collapsed-Core Campus — Build, Align Redundancy, Fail It and Decide When to Add a Core
+track: ccnp-encor
+module: 02-advanced-layer3-routing
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "ENCOR 350-401 v1.2: 1.1.a High-level enterprise network design (2-tier, 3-tier)"
+  - "ENCOR 350-401 v1.2: 1.1.b High availability techniques (redundancy, FHRP)"
+scope: exam
+platforms: [cml, eve-ng, gns3]
+validation_status: static-review
+requirements:
+  - "Cisco IOSvL2 15.2 (CML reference platform; GNS3/EVE-NG need a legally obtained image) - CML-Free may substitute IOL-L2"
+  - "VPCS (free, bundled with GNS3) or an Alpine Linux node as PC1"
+  - "5 nodes: fits the 5-node CML-Free limit"
+summary: >-
+  A two-building campus on a collapsed core: two core/distribution switches joined by an LACP
+  EtherChannel, two dual-homed access switches, Rapid PVST+ roots aligned with HSRPv2 active gateways per
+  VLAN. The learner measures outage during uplink and core-switch failures, then calculates link counts for
+  two-tier versus three-tier designs and writes a scale decision for 2, 4 and 8 buildings.
+nodes:
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW1.cfg, role: "Core/distribution 1 - root + HSRP active VLAN 10/99"}
+  - {name: DSW2, type: multilayer-switch, image: "IOSvL2 15.2", config: configs/final/DSW2.cfg, role: "Core/distribution 2 - root + HSRP active VLAN 20"}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW1.cfg, role: "Access, building 1"}
+  - {name: ASW2, type: switch, image: "IOSvL2 15.2", config: configs/final/ASW2.cfg, role: "Access, building 2"}
+  - {name: PC1, type: workstation, image: "VPCS", role: "VLAN 10 10.0.10.11/24 gw 10.0.10.1"}
+links:
+  - {a: "DSW1:Gi0/0", b: "DSW2:Gi0/0", note: "Po1 LACP trunk"}
+  - {a: "DSW1:Gi0/1", b: "DSW2:Gi0/1", note: "Po1 LACP trunk"}
+  - {a: "DSW1:Gi0/2", b: "ASW1:Gi0/0", note: "trunk 10,20,99 native 999"}
+  - {a: "DSW2:Gi0/2", b: "ASW1:Gi0/1", note: "trunk 10,20,99 native 999"}
+  - {a: "DSW1:Gi0/3", b: "ASW2:Gi0/0", note: "trunk 10,20,99 native 999"}
+  - {a: "DSW2:Gi0/3", b: "ASW2:Gi0/1", note: "trunk 10,20,99 native 999"}
+  - {a: "ASW1:Gi0/2", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+objectives:
+  - "encor-350-401-v1.2:1.1.a"
+  - "encor-350-401-v1.2:1.1.b"
