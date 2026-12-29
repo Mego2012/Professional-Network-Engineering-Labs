@@ -1,0 +1,35 @@
+id: secplus-lab-02-03-infrastructure-endpoint-physical-signal-vectors
+title: "Threat vectors in the estate: network, remote access, endpoint, supply chain, USB, IoT, OT, physical and signal-based"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.3 Describe threat vectors and sources (network, remote access, endpoint, supply chain, USB, IoT, OT, physical, signal)"
+objectives:
+  - "comptia-security-plus-sy0-801:2.3.f"
+  - "comptia-security-plus-sy0-801:2.3.g"
+  - "comptia-security-plus-sy0-801:2.3.h"
+  - "comptia-security-plus-sy0-801:2.3.i"
+  - "comptia-security-plus-sy0-801:2.3.j"
+  - "comptia-security-plus-sy0-801:2.3.l"
+  - "comptia-security-plus-sy0-801:2.3.m"
+  - "comptia-security-plus-sy0-801:2.3.n"
+  - "comptia-security-plus-sy0-801:2.3.o"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) with Python 3.10+, scapy and tshark (Wireshark CLI)"
+  - "Optional: GNS3 with any router/switch image you are licensed for, to reproduce the SNMP/Telnet flows live"
+summary: >-
+  Generate a synthetic capture with one exchange per network-reachable vector (SNMP and Telnet to infrastructure,
+  hypervisor management, RDP, VNC, IKE, an MSP agent, camera, printer, MQTT sensor and a Modbus coil write), classify
+  it with tshark and a Python mapper, then read endpoint (living-off-the-land), USB, RF/Bluetooth/NFC and supplier
+  evidence and finish with a physical walk-through of locks, vestibule and access passes.
+nodes:
+  - {name: ANALYST, type: workstation, image: "Ubuntu 24.04 + Python 3 + scapy + tshark", role: "Analyst 10.2.10.50", config: scripts/classify_vectors.py}
+  - {name: SW1, type: switch, image: "Hypervisor internal network / GNS3 switch", role: "Lab segment"}
+links:
+  - {a: "ANALYST:eth0", b: "SW1:port1", subnet: "10.2.10.0/24"}
