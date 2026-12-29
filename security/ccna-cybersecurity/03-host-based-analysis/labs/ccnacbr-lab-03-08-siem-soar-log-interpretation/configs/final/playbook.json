@@ -1,0 +1,17 @@
+{
+  "_comment": "Lab 03-08 SOAR playbook - corrected",
+  "dedup_key": ["rule_id", "agent"],
+  "asset_lookup_field": "agent",
+  "steps": [
+    {"do": "enrich_asset"},
+    {"do": "enrich_user"},
+    {"do": "check_ti"},
+    {"do": "decide", "rules": [
+      {"if": "approved_test", "then": "close_benign"},
+      {"if": "ti_hit", "then": "escalate"},
+      {"if": "level>=12", "then": "escalate"},
+      {"if": "privileged_user_or_high_asset", "then": "escalate"},
+      {"else": "queue_analyst"}]},
+    {"do": "contain", "actions": ["collect_file", "hash_file", "quarantine_file"]}
+  ]
+}

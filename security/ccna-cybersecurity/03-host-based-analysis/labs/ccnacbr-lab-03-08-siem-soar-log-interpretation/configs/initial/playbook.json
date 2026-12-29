@@ -1,0 +1,16 @@
+{
+  "_comment": "Lab 03-08 SOAR playbook AS HANDED OVER",
+  "dedup_key": ["rule_id"],
+  "asset_lookup_field": "dstip",
+  "steps": [
+    {"do": "enrich_asset"},
+    {"do": "enrich_user"},
+    {"do": "check_ti"},
+    {"do": "decide", "rules": [
+      {"if": "ti_hit", "then": "escalate"},
+      {"if": "source_internal", "then": "close_low"},
+      {"if": "level>=12", "then": "escalate"},
+      {"else": "close_low"}]},
+    {"do": "contain", "actions": ["quarantine_file", "collect_file", "hash_file"]}
+  ]
+}
