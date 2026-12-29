@@ -204,5 +204,5 @@ suppress gen_id 1, sig_id 9011001, track by_src, ip 10.20.99.71
 ## 14. Cleanup and Reset
 
 1. `rm -rf shift/ so/ so-old/ so-fixed/` on SOC-WS.
-2. If imported into Security Onion: delete the imported pcap case (`so-import-pcap` imports are removable via the Grid/Cases UI) or revert the VM snapshot.
+2. If imported into Security Onion: revert the VM snapshot taken before the import.
 3. Keep `rules/threshold.config` as shipped for the next learner: `git checkout -- rules/threshold.config`.
