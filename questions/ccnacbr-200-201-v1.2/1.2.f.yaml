@@ -1,0 +1,585 @@
+certification: ccnacbr-200-201-v1.2
+topic: 1.2.f
+questions:
+- id: ccnacbr-200-201-v1.2-1.2.f-q0001
+  difficulty: easy
+  type: single
+  question: Under the shared responsibility model for IaaS, who is normally responsible for patching the guest operating system
+    of a cloud VM?
+  choices:
+  - id: A
+    text: The internet service provider
+    explanation: Incorrect. ISPs do not manage cloud guest systems.
+  - id: B
+    text: Nobody, because cloud VMs patch themselves automatically by default
+    explanation: Incorrect. Patching is not automatic unless configured.
+  - id: C
+    text: The cloud provider, because it owns the physical servers and hypervisor in the data center
+    explanation: Incorrect. The provider handles the physical and virtualization layers only.
+  - id: D
+    text: The customer
+    explanation: Correct. In IaaS the customer manages the OS and everything above it.
+  answer:
+  - D
+  explanation: In IaaS, the provider secures facilities, hardware and the hypervisor; the customer secures the guest OS, applications,
+    data, identities and network configuration.
+  references:
+  - https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0002
+  difficulty: easy
+  type: single
+  question: In which cloud service model does the customer manage the least of the technology stack?
+  choices:
+  - id: A
+    text: Infrastructure as a service (IaaS) where the customer manages the operating system, middleware and applications
+    explanation: Incorrect. IaaS leaves the most to the customer.
+  - id: B
+    text: Platform as a service (PaaS)
+    explanation: Incorrect. PaaS leaves the application and data to the customer.
+  - id: C
+    text: Software as a service (SaaS)
+    explanation: Correct. The provider runs the application; the customer manages data, users and settings.
+  - id: D
+    text: On-premises virtualization
+    explanation: Incorrect. On-premises means the customer manages everything.
+  answer:
+  - C
+  explanation: Responsibility shifts toward the provider from IaaS to PaaS to SaaS. In all models the customer remains responsible
+    for its data, identities and access configuration.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0003
+  difficulty: easy
+  type: single
+  question: Which cloud security responsibility always stays with the customer, regardless of service model?
+  choices:
+  - id: A
+    text: Replacing failed disks in the provider's storage arrays
+    explanation: Incorrect. Hardware maintenance is the provider's duty.
+  - id: B
+    text: Patching the hypervisor
+    explanation: Incorrect. The provider patches the hypervisor.
+  - id: C
+    text: Managing user accounts and access to the customer's data
+    explanation: Correct. Identity and data access remain the customer's duty.
+  - id: D
+    text: Physical security of the provider's data centers, including guards and badge readers at each entrance
+    explanation: Incorrect. Physical security is the provider's duty.
+  answer:
+  - C
+  explanation: Even in SaaS, the customer decides who can access what, configures sharing and protects credentials. Many cloud
+    breaches come from customer misconfiguration.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0004
+  difficulty: easy
+  type: single
+  question: What is a cloud access security broker (CASB)?
+  choices:
+  - id: A
+    text: A control point that gives visibility and policy enforcement for users' cloud application use
+    explanation: Correct. CASBs monitor and control SaaS usage.
+  - id: B
+    text: A type of hypervisor
+    explanation: Incorrect. A CASB is not a hypervisor.
+  - id: C
+    text: A physical appliance installed inside the cloud provider's data center by the customer for routing purposes
+    explanation: Incorrect. Customers do not install appliances in provider facilities.
+  - id: D
+    text: A billing portal for cloud services
+    explanation: Incorrect. Billing is unrelated.
+  answer:
+  - A
+  explanation: CASBs discover shadow IT, enforce DLP and access policies for SaaS, and detect risky behavior, using API connections,
+    proxies or both.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0005
+  difficulty: easy
+  type: single
+  question: Which cloud log source records management actions such as "who created this storage bucket"?
+  choices:
+  - id: A
+    text: The web server access log on one VM
+    explanation: Incorrect. That records HTTP requests, not cloud management actions.
+  - id: B
+    text: The guest OS performance counters exported every minute from each virtual machine in the region
+    explanation: Incorrect. Performance counters do not show who made API calls.
+  - id: C
+    text: The provider's control-plane audit log (for example, an API activity log)
+    explanation: Correct. Control-plane audit logs record API calls and who made them.
+  - id: D
+    text: A NetFlow export from the office router
+    explanation: Incorrect. Office flows do not show cloud API actions.
+  answer:
+  - C
+  explanation: Control-plane audit logs (for example, AWS CloudTrail, Azure Activity Log) are a key SOC data source for cloud.
+    They record the identity, action, resource and source of API calls.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0006
+  difficulty: easy
+  type: single
+  question: What is a common cause of cloud data exposure incidents?
+  choices:
+  - id: A
+    text: Misconfigured storage permissions that allow public access
+    explanation: Correct. Public buckets or shares are a frequent cause of leaks.
+  - id: B
+    text: Enabling multifactor authentication for administrators
+    explanation: Incorrect. MFA reduces risk.
+  - id: C
+    text: Using too many availability zones
+    explanation: Incorrect. Redundancy does not expose data.
+  - id: D
+    text: Failure of the provider's physical cooling systems in a single availability zone during a heat wave
+    explanation: Incorrect. Cooling failures affect availability, not data exposure.
+  answer:
+  - A
+  explanation: Customer misconfiguration, such as public storage, overly broad IAM roles and exposed management ports, is
+    a leading cause of cloud incidents.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0007
+  difficulty: medium
+  type: single
+  question: What does a cloud security posture management (CSPM) tool do?
+  choices:
+  - id: A
+    text: Replaces the provider's identity system
+    explanation: Incorrect. CSPM uses, not replaces, identity services.
+  - id: B
+    text: Runs antivirus scans on employees' laptops
+    explanation: Incorrect. That is endpoint protection.
+  - id: C
+    text: Encrypts the network traffic between the customer's office and the cloud region using IPsec tunnels
+    explanation: Incorrect. That is a VPN.
+  - id: D
+    text: Continuously checks cloud configurations against security policies and reports drift or risky settings
+    explanation: Correct. CSPM finds misconfigurations.
+  answer:
+  - D
+  explanation: CSPM tools read provider APIs to find public storage, open security groups, missing encryption and logging
+    gaps, and map findings to benchmarks.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0008
+  difficulty: medium
+  type: single
+  question: A company moves an application from its data center to a PaaS offering. Which security task moves from the company
+    to the provider?
+  choices:
+  - id: A
+    text: Deciding which users can access the application
+    explanation: Incorrect. Access decisions stay with the customer.
+  - id: B
+    text: Patching the runtime platform and operating system beneath the application
+    explanation: Correct. In PaaS the provider maintains the platform.
+  - id: C
+    text: Writing secure application code and validating every user input against injection attacks
+    explanation: Incorrect. Application code stays with the customer.
+  - id: D
+    text: Classifying the application's data
+    explanation: Incorrect. Data classification stays with the customer.
+  answer:
+  - B
+  explanation: PaaS removes OS and runtime maintenance from the customer. The customer still owns code security, data, identities
+    and configuration of the service.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO controls help reduce risk from stolen cloud administrator credentials? (Choose two.)
+  choices:
+  - id: A
+    text: Disabling the control-plane audit log to save cost
+    explanation: Incorrect. Disabling logs removes visibility.
+  - id: B
+    text: Just-in-time elevation so administrator rights exist only when approved and needed
+    explanation: Correct. Standing privilege is reduced.
+  - id: C
+    text: Sharing one root account among all administrators for simplicity
+    explanation: Incorrect. Shared accounts remove accountability.
+  - id: D
+    text: Allowing management console access from any country
+    explanation: Incorrect. Broad access increases risk.
+  - id: E
+    text: Phishing-resistant multifactor authentication for administrator accounts
+    explanation: Correct. MFA blocks most stolen-password logins.
+  answer:
+  - B
+  - E
+  explanation: Protect cloud identities with MFA, least privilege, just-in-time access, conditional access and alerts on privileged
+    actions.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0010
+  difficulty: medium
+  type: single
+  question: A SOC analyst wants to see which internal VMs in a cloud virtual network talked to an external IP address. Which
+    data source should be used?
+  choices:
+  - id: A
+    text: The cloud provider's monthly billing report showing the total compute hours consumed by each VM in the account
+    explanation: Incorrect. Billing does not show connections.
+  - id: B
+    text: Control-plane audit logs only
+    explanation: Incorrect. They record management API calls, not data-plane traffic.
+  - id: C
+    text: The operating system boot log
+    explanation: Incorrect. Boot logs do not show connections.
+  - id: D
+    text: VPC or VNet flow logs
+    explanation: Correct. Flow logs record connections in the cloud network.
+  answer:
+  - D
+  explanation: Cloud flow logs give 5-tuple, bytes and accept/reject data for virtual networks. They must be enabled and sent
+    to the SIEM to be useful.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0011
+  difficulty: medium
+  type: single
+  question: Why is "lift and shift" of on-premises security tools to the cloud often insufficient?
+  choices:
+  - id: A
+    text: On-premises tools cannot run on any operating system that is offered by cloud providers today
+    explanation: Incorrect. Many tools run on cloud VMs.
+  - id: B
+    text: Cloud adds control-plane APIs, identity-based access and ephemeral resources that traditional tools do not monitor
+    explanation: Correct. New attack surfaces need cloud-native controls.
+  - id: C
+    text: Cloud environments have no network traffic
+    explanation: Incorrect. Cloud workloads generate network traffic.
+  - id: D
+    text: Cloud providers forbid all security tools
+    explanation: Incorrect. Providers allow security tools.
+  answer:
+  - B
+  explanation: Cloud security must cover the management plane (APIs, IAM) as well as workloads. CSPM, cloud workload protection
+    and identity monitoring complement traditional tools.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0012
+  difficulty: medium
+  type: single
+  question: A storage bucket policy contains the following statement. What is the risk?
+  exhibit: |
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::corp-example-reports/*"
+    }
+  choices:
+  - id: A
+    text: Anyone on the internet can read every object in the bucket
+    explanation: Correct. Principal "*" with GetObject allows public reads.
+  - id: B
+    text: Objects can be deleted by anyone
+    explanation: Incorrect. The action only allows reads.
+  - id: C
+    text: The bucket is encrypted with a public key
+    explanation: Incorrect. The policy says nothing about encryption.
+  - id: D
+    text: Only the account owner can read objects, because "*" means the owner in bucket policies by default
+    explanation: Incorrect. "*" means everyone.
+  answer:
+  - A
+  explanation: A wildcard principal makes the bucket's objects public. CSPM tools and provider public-access blocks help prevent
+    this common misconfiguration.
+  references:
+  - https://aws.amazon.com/compliance/shared-responsibility-model/
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0013
+  difficulty: medium
+  type: single
+  question: Which cloud deployment model is shared by several organizations with common requirements, such as government agencies?
+  choices:
+  - id: A
+    text: Public cloud offered to any customer who signs up with a credit card on the provider website
+    explanation: Incorrect. That is open to the general public.
+  - id: B
+    text: Hybrid cloud
+    explanation: Incorrect. Hybrid combines two or more models.
+  - id: C
+    text: Private cloud
+    explanation: Incorrect. A private cloud serves one organization.
+  - id: D
+    text: Community cloud
+    explanation: Correct. A community cloud serves a specific group with shared concerns.
+  answer:
+  - D
+  explanation: NIST SP 800-145 defines private, community, public and hybrid deployment models. Each changes who shares infrastructure
+    and how controls are governed.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0014
+  difficulty: medium
+  type: single
+  question: A SaaS provider is breached and customer data in the service is exposed. Which customer control would most limit
+    the impact?
+  choices:
+  - id: A
+    text: Using a stronger password on the customer's office Wi-Fi network and changing it every month
+    explanation: Incorrect. Office Wi-Fi is unrelated to the SaaS breach.
+  - id: B
+    text: Increasing the SaaS storage quota
+    explanation: Incorrect. Quota does not protect data.
+  - id: C
+    text: Enabling a host firewall on the provider's servers
+    explanation: Incorrect. Customers cannot manage provider servers.
+  - id: D
+    text: Encrypting sensitive fields with customer-managed keys before or as data is stored
+    explanation: Correct. Data stays protected even if the provider platform is breached.
+  answer:
+  - D
+  explanation: Customer-managed or client-side encryption, data minimisation and contract terms reduce exposure from provider-side
+    incidents.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0015
+  difficulty: medium
+  type: single
+  question: Which statement about multi-cloud visibility is correct?
+  choices:
+  - id: A
+    text: All cloud providers use exactly the same log format, field names and retention defaults by law
+    explanation: Incorrect. Formats differ between providers.
+  - id: B
+    text: Multi-cloud removes the need for a SIEM
+    explanation: Incorrect. Central correlation is still needed.
+  - id: C
+    text: Each provider has different log formats and services, so the SOC must normalise them in a central tool
+    explanation: Correct. Different schemas complicate correlation.
+  - id: D
+    text: Cloud logs cannot be exported
+    explanation: Incorrect. Providers support exporting logs.
+  answer:
+  - C
+  explanation: Multi-cloud environments multiply log types. Central collection, normalisation and consistent identity mapping
+    are needed for detection.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0016
+  difficulty: hard
+  type: single
+  question: A SOC sees the following cloud audit events. What is the most likely activity?
+  exhibit: |
+    02:13 user=svc-build ConsoleLogin success src=203.0.113.88 mfa=false
+    02:15 user=svc-build CreateAccessKey for user=svc-build
+    02:16 user=svc-build StopLogging trail=org-audit
+    02:20 user=svc-build RunInstances type=gpu.8xlarge count=40
+  choices:
+  - id: A
+    text: A compromised service account used for persistence, defense evasion and cryptomining
+    explanation: Correct. Key creation, logging stop and GPU instances fit this pattern.
+  - id: B
+    text: A provider maintenance task
+    explanation: Incorrect. Provider maintenance does not use customer service accounts.
+  - id: C
+    text: A failed brute-force attempt
+    explanation: Incorrect. The login succeeded.
+  - id: D
+    text: A scheduled build job scaling up compute at night as described in the pipeline documentation
+    explanation: Incorrect. Build service accounts should not log in to the console or stop audit logging.
+  answer:
+  - A
+  explanation: Console logins by service accounts, new access keys, disabling audit trails and sudden GPU instances are classic
+    cloud compromise indicators. Revoke keys and restore logging immediately.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0017
+  difficulty: hard
+  type: single
+  question: Which design best protects a cloud environment's audit logs from an attacker who gains administrator rights in
+    a workload account?
+  choices:
+  - id: A
+    text: Keep logs only on the VMs that produced them
+    explanation: Incorrect. Local logs are easy to delete.
+  - id: B
+    text: Send logs to a separate security account with write-only delivery and object lock
+    explanation: Correct. Workload admins cannot delete or alter logs in another account.
+  - id: C
+    text: Store the logs in a bucket in the same workload account protected by a strong password on the root user
+    explanation: Incorrect. An admin in that account can still change them.
+  - id: D
+    text: Rely on the provider to keep logs forever without configuration
+    explanation: Incorrect. Retention must be configured.
+  answer:
+  - B
+  explanation: Centralising logs in a dedicated, locked-down account with immutable storage preserves evidence even when a
+    workload account is compromised.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0018
+  difficulty: hard
+  type: multiple
+  question: Which statements about the shared responsibility model are true? (Choose two.)
+  choices:
+  - id: A
+    text: In IaaS, the provider patches the customer's guest operating systems
+    explanation: Incorrect. The customer patches guests.
+  - id: B
+    text: The provider is responsible for the security of the physical infrastructure and the virtualization layer
+    explanation: Correct. The provider secures the underlying platform.
+  - id: C
+    text: Customers remain responsible for configuring access to their data in every service model
+    explanation: Correct. Data and identity stay with the customer.
+  - id: D
+    text: In SaaS, the provider is responsible for deciding which customer employees may access data
+    explanation: Incorrect. Access decisions belong to the customer.
+  - id: E
+    text: Shared responsibility means the provider is liable for all customer misconfigurations
+    explanation: Incorrect. Misconfigurations are the customer's responsibility.
+  answer:
+  - B
+  - C
+  explanation: The model divides duties by layer. Misunderstanding it leads to gaps, such as assuming the provider secures
+    customer data permissions.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0019
+  difficulty: hard
+  type: single
+  question: A company uses serverless functions. Which visibility challenge is specific to this model?
+  choices:
+  - id: A
+    text: No host or OS to install agents on, so the SOC depends on provider logs and function-level instrumentation
+    explanation: Correct. Serverless removes the host layer from customer control.
+  - id: B
+    text: Serverless functions run forever on one fixed server, so every incident must be handled on that machine
+    explanation: Incorrect. Functions are short-lived and provider-managed.
+  - id: C
+    text: Serverless functions cannot write any logs at all
+    explanation: Incorrect. Functions can log to provider logging services.
+  - id: D
+    text: Serverless functions only run inside the company data center
+    explanation: Incorrect. Serverless is a cloud model.
+  answer:
+  - A
+  explanation: In serverless, monitoring relies on provider audit logs, function logs, tracing and IAM analysis. The function's
+    permissions are a key part of the attack surface.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0020
+  difficulty: hard
+  type: single
+  question: A cloud workload protection platform (CWPP) and a CSPM are both deployed. Which statement best describes how they
+    differ?
+  choices:
+  - id: A
+    text: CSPM scans running processes inside containers for malware
+    explanation: Incorrect. That is workload protection.
+  - id: B
+    text: CWPP protects running workloads such as VMs and containers, while CSPM checks configuration of cloud resources and
+      services
+    explanation: Correct. One focuses on runtime, the other on configuration.
+  - id: C
+    text: They are identical tools sold under different names
+    explanation: Incorrect. They address different layers.
+  - id: D
+    text: CWPP manages user identities and single sign-on across all SaaS applications that employees use
+    explanation: Incorrect. That is identity management.
+  answer:
+  - B
+  explanation: CSPM answers "is the cloud configured safely?" CWPP answers "is the workload behaving safely?" Many vendors
+    combine them in a CNAPP offering.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0021
+  difficulty: hard
+  type: single
+  question: During a cloud incident, an analyst wants to keep evidence from a compromised VM before it is terminated by autoscaling.
+    What is the best first step?
+  choices:
+  - id: A
+    text: Immediately terminate the instance to stop the attacker and rely on the provider to keep a copy forever
+    explanation: Incorrect. Termination may destroy evidence.
+  - id: B
+    text: Change the VM's hostname so the attacker loses track
+    explanation: Incorrect. This does not preserve evidence.
+  - id: C
+    text: Take a disk snapshot and, if possible, a memory capture, and suspend termination of the instance
+    explanation: Correct. Preserving evidence comes before the resource disappears.
+  - id: D
+    text: Increase the autoscaling group size
+    explanation: Incorrect. More instances do not preserve evidence.
+  answer:
+  - C
+  explanation: Cloud forensic readiness includes snapshot automation, termination protection for suspect instances and isolation
+    using security groups rather than deletion.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.f-q0022
+  difficulty: hard
+  type: single
+  question: A security group allows inbound TCP 3389 from 0.0.0.0/0 to a cloud Windows VM. Which statement best describes
+    the risk and fix?
+  choices:
+  - id: A
+    text: The rule is safe because RDP traffic is always encrypted
+    explanation: Incorrect. Encryption does not stop brute force or exploits.
+  - id: B
+    text: RDP is exposed to the whole internet for brute force and exploits; restrict it to a bastion or VPN source
+    explanation: Correct. Limiting the source removes broad exposure.
+  - id: C
+    text: The rule only allows outbound traffic, so it poses no inbound risk to the VM at all
+    explanation: Incorrect. The rule is inbound.
+  - id: D
+    text: The fix is to change the VM's DNS name
+    explanation: Incorrect. Renaming does not reduce exposure.
+  answer:
+  - B
+  explanation: Exposed management ports are frequently attacked. Use bastions, VPNs, just-in-time access and CSPM alerts for
+    0.0.0.0/0 on administrative ports.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  source: original
