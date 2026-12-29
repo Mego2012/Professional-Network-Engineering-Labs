@@ -63,7 +63,7 @@ Not applicable — single management network; RADIUS for switch ports and VLANs 
 ## 7. Configuration Files
 
 - [configs/clients.conf.snippet](configs/clients.conf.snippet) — RADIUS client definition with shared secret.
-- [configs/authorize-users.txt](configs/authorize-users.txt) — users with different authorization attributes and a
+- [configs/authorize-users.conf](configs/authorize-users.conf) — users with different authorization attributes and a
   disabled account.
 - [configs/pwquality.conf](configs/pwquality.conf), [configs/faillock.conf](configs/faillock.conf),
   [configs/pam-common-auth.snippet](configs/pam-common-auth.snippet) — password policy and lockout.
@@ -82,7 +82,7 @@ sudo systemctl stop freeradius            # we will run it in debug mode first
 ### Task 2 — Add a RADIUS client and users (authentication + authorization)
 
 1. Append `configs/clients.conf.snippet` to `/etc/freeradius/3.0/clients.conf`; set the secret to your lab value.
-2. Insert `configs/authorize-users.txt` at the top of `/etc/freeradius/3.0/mods-config/files/authorize`, with your
+2. Insert `configs/authorize-users.conf` at the top of `/etc/freeradius/3.0/mods-config/files/authorize`, with your
    lab passwords.
 3. Start in debug mode in one terminal: `sudo freeradius -X` (wait for `Ready to process requests`).
 
