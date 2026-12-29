@@ -1,0 +1,589 @@
+certification: ccst-cybersecurity-100-160
+topic: '3.2'
+questions:
+- id: ccst-cybersecurity-100-160-3.2-q0001
+  difficulty: easy
+  type: single
+  question: Which tool lists a computer's active TCP connections and listening ports?
+  choices:
+  - id: A
+    text: nslookup
+    explanation: Incorrect. nslookup queries DNS.
+  - id: B
+    text: tcpdump, which only lists ports that are already in the LISTEN state
+    explanation: Incorrect. tcpdump captures packets; it does not list socket tables.
+  - id: C
+    text: netstat
+    explanation: Correct. netstat shows connections, listening sockets and (with options) owning processes.
+  - id: D
+    text: ipconfig
+    explanation: Incorrect. ipconfig shows interface configuration.
+  answer:
+  - C
+  explanation: On Windows, netstat -ano adds numeric addresses and process IDs. On Linux, ss -tulpn is the modern equivalent.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0002
+  difficulty: easy
+  type: single
+  question: Which tool queries DNS servers to find the IP address of a hostname?
+  choices:
+  - id: A
+    text: tcpdump
+    explanation: Incorrect. tcpdump captures traffic; it does not send DNS queries.
+  - id: B
+    text: netstat
+    explanation: Incorrect. netstat lists connections.
+  - id: C
+    text: nslookup
+    explanation: Correct. nslookup sends DNS queries and shows the answers.
+  - id: D
+    text: arp -a, which shows the hostname-to-IP mappings cached by the local resolver
+    explanation: Incorrect. arp shows IP-to-MAC mappings.
+  answer:
+  - C
+  explanation: nslookup and dig let analysts check what a name resolves to, which server answered and whether records look
+    suspicious.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0003
+  difficulty: easy
+  type: single
+  question: Which tool captures packets on a Linux interface from the command line?
+  choices:
+  - id: A
+    text: netstat -r, which records every packet passing through the routing table
+    explanation: Incorrect. netstat -r shows the routing table.
+  - id: B
+    text: tcpdump
+    explanation: Correct. tcpdump captures and displays or saves packets.
+  - id: C
+    text: nslookup
+    explanation: Incorrect. nslookup only queries DNS.
+  - id: D
+    text: chmod
+    explanation: Incorrect. chmod changes file permissions.
+  answer:
+  - B
+  explanation: tcpdump uses libpcap and BPF filters. Captures saved with -w can be analyzed later in Wireshark.
+  references:
+  - https://www.tcpdump.org/manpages/tcpdump.1.html
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0004
+  difficulty: easy
+  type: single
+  question: In netstat output, what does the state LISTENING (or LISTEN) mean?
+  choices:
+  - id: A
+    text: The connection is being closed
+    explanation: Incorrect. That is a closing state such as TIME_WAIT.
+  - id: B
+    text: A connection to a remote server has been fully established and is transferring data
+    explanation: Incorrect. That is ESTABLISHED.
+  - id: C
+    text: The port is blocked by the firewall
+    explanation: Incorrect. netstat does not show firewall decisions.
+  - id: D
+    text: A local service is waiting for incoming connections on that port
+    explanation: Correct. The port is open for connections.
+  answer:
+  - D
+  explanation: Unexpected listening ports can reveal unauthorized services or backdoors. Compare them against an approved
+    baseline.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0005
+  difficulty: easy
+  type: single
+  question: Which netstat option on Windows shows the process ID that owns each connection?
+  choices:
+  - id: A
+    text: -e, which adds the executable path and the user account for each connection
+    explanation: Incorrect. -e shows Ethernet statistics.
+  - id: B
+    text: -o
+    explanation: Correct. -o adds the owning PID column.
+  - id: C
+    text: -s
+    explanation: Incorrect. -s shows per-protocol statistics.
+  - id: D
+    text: -r
+    explanation: Incorrect. -r shows the routing table.
+  answer:
+  - B
+  explanation: Combine -a (all), -n (numeric) and -o (PID), then map the PID to a process with Task Manager or Get-Process.
+    -b shows the executable but needs elevation.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0006
+  difficulty: easy
+  type: single
+  question: Which tcpdump option writes captured packets to a file instead of printing them?
+  choices:
+  - id: A
+    text: -c
+    explanation: Incorrect. -c limits the number of packets captured.
+  - id: B
+    text: -n, which also compresses the output so that it uses less disk space
+    explanation: Incorrect. -n disables name resolution.
+  - id: C
+    text: -w
+    explanation: Correct. -w file.pcap saves raw packets.
+  - id: D
+    text: -r
+    explanation: Incorrect. -r reads from a saved file.
+  answer:
+  - C
+  explanation: Saving to pcap preserves evidence for later analysis; record capture time and source, and compute a hash if
+    it is kept as evidence.
+  references:
+  - https://www.tcpdump.org/manpages/tcpdump.1.html
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0007
+  difficulty: medium
+  type: single
+  question: 'Exhibit: netstat output on a workstation. Which line should an analyst investigate first?'
+  exhibit: |
+    C:\> netstat -ano
+      Proto  Local Address        Foreign Address        State        PID
+      TCP    0.0.0.0:135          0.0.0.0:0              LISTENING    1044
+      TCP    0.0.0.0:445          0.0.0.0:0              LISTENING    4
+      TCP    0.0.0.0:4444         0.0.0.0:0              LISTENING    6120
+      TCP    192.168.5.23:51544   203.0.113.10:443       ESTABLISHED  7312
+  choices:
+  - id: A
+    text: The HTTPS connection to 203.0.113.10
+    explanation: Incorrect. Outbound HTTPS is common; it is lower priority.
+  - id: B
+    text: The listener on TCP 4444 owned by PID 6120
+    explanation: Correct. 4444 is not a normal Windows service port and is common for reverse shells.
+  - id: C
+    text: The listener on TCP 445 owned by PID 4
+    explanation: Incorrect. SMB owned by the System process is normal.
+  - id: D
+    text: The listener on TCP 135 owned by PID 1044, the RPC endpoint mapper used by Windows itself
+    explanation: Incorrect. RPC on 135 is normal on Windows.
+  answer:
+  - B
+  explanation: Identify the process behind PID 6120 (tasklist /fi "PID eq 6120" or Get-Process -Id 6120), check its path and
+    signature and compare against the baseline.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0008
+  difficulty: medium
+  type: single
+  question: 'Exhibit: an nslookup result for a domain a user clicked in an email. What does the answer show?'
+  exhibit: |
+    C:\> nslookup login-corp-example.com
+    Server:  dns1.corp.example.com
+    Address:  10.0.0.53
+
+    Non-authoritative answer:
+    Name:    login-corp-example.com
+    Address:  198.51.100.45
+  choices:
+  - id: A
+    text: The name resolved to an external address from a non-authoritative cached answer
+    explanation: Correct. The internal resolver returned a cached record.
+  - id: B
+    text: The domain is hosted on the company's internal web server
+    explanation: Incorrect. 198.51.100.45 is not an internal address.
+  - id: C
+    text: The DNS query failed
+    explanation: Incorrect. An address was returned.
+  - id: D
+    text: The domain is guaranteed to be safe because it resolves
+    explanation: Incorrect. Malicious domains resolve too.
+  answer:
+  - A
+  explanation: '"Non-authoritative" means the answer came from a resolver''s cache, not the zone''s authoritative server.
+    Look-alike domains should be checked against threat intelligence and blocked if malicious.'
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0009
+  difficulty: medium
+  type: single
+  question: Which tcpdump command captures only DNS traffic on interface eth0?
+  choices:
+  - id: A
+    text: tcpdump -i eth0 dns-only
+    explanation: Incorrect. dns-only is not a valid filter expression.
+  - id: B
+    text: tcpdump -w eth0 port 53
+    explanation: Incorrect. -w expects a file name, not an interface.
+  - id: C
+    text: tcpdump -i eth0 port 53
+    explanation: Correct. The BPF filter port 53 matches DNS over UDP and TCP.
+  - id: D
+    text: tcpdump -i eth0 host 53, which matches packets sent to the DNS server at address 53
+    explanation: Incorrect. host expects an address, not a port.
+  answer:
+  - C
+  explanation: BPF filters combine keywords such as host, net, port, tcp, udp, src and dst with and/or/not.
+  references:
+  - https://www.tcpdump.org/manpages/pcap-filter.7.html
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0010
+  difficulty: medium
+  type: single
+  question: Why might an analyst use nslookup with a specific server, such as "nslookup www.example.com 192.0.2.53"?
+  choices:
+  - id: A
+    text: To compare that server's answer with the default resolver's, for example to detect poisoning
+    explanation: Correct. Different answers can reveal tampering or split-horizon DNS.
+  - id: B
+    text: To permanently change the computer's default DNS server for all future lookups
+    explanation: Incorrect. The argument applies only to that query.
+  - id: C
+    text: To capture all DNS packets on the network
+    explanation: Incorrect. nslookup does not capture traffic.
+  - id: D
+    text: To list the open ports on the DNS server
+    explanation: Incorrect. nslookup does not scan ports.
+  answer:
+  - A
+  explanation: Querying several resolvers is a quick way to troubleshoot DNS and spot suspicious redirection.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0011
+  difficulty: medium
+  type: single
+  question: 'Exhibit: tcpdump output on a server. What does it most likely show?'
+  exhibit: |
+    14:01:02.101 IP 198.51.100.9.40001 > 10.1.1.20.22: Flags [S], seq 1001
+    14:01:02.102 IP 198.51.100.9.40001 > 10.1.1.20.23: Flags [S], seq 1001
+    14:01:02.102 IP 198.51.100.9.40001 > 10.1.1.20.25: Flags [S], seq 1001
+    14:01:02.103 IP 198.51.100.9.40001 > 10.1.1.20.80: Flags [S], seq 1001
+    14:01:02.103 IP 198.51.100.9.40001 > 10.1.1.20.443: Flags [S], seq 1001
+  choices:
+  - id: A
+    text: Normal web browsing by a user at 198.51.100.9 who has opened several tabs at once
+    explanation: Incorrect. Browsing would target 80/443 only, with full handshakes.
+  - id: B
+    text: A SYN port scan from 198.51.100.9
+    explanation: Correct. SYN packets to many ports within milliseconds is scanning.
+  - id: C
+    text: An established SSH session
+    explanation: Incorrect. Only SYNs are shown; nothing is established.
+  - id: D
+    text: A DNS zone transfer
+    explanation: Incorrect. No traffic to port 53 is shown.
+  answer:
+  - B
+  explanation: '[S] marks SYN. Rapid SYNs to sequential ports from one source are classic reconnaissance; check the firewall
+    and IDS for related events.'
+  references:
+  - https://www.tcpdump.org/manpages/tcpdump.1.html
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0012
+  difficulty: medium
+  type: multiple
+  question: Which TWO pieces of information does "netstat -ano" provide on Windows? Choose two.
+  choices:
+  - id: A
+    text: Local and remote addresses with ports
+    explanation: Correct. Each socket's endpoints are shown.
+  - id: B
+    text: The process ID that owns each connection
+    explanation: Correct. The -o option adds the PID.
+  - id: C
+    text: The executable's digital signature
+    explanation: Incorrect. netstat does not check signatures.
+  - id: D
+    text: The packet payloads exchanged
+    explanation: Incorrect. netstat does not capture traffic.
+  - id: E
+    text: The DNS name of each process
+    explanation: Incorrect. Processes do not have DNS names; -n suppresses name resolution.
+  answer:
+  - A
+  - B
+  explanation: Pair netstat with tasklist or Get-Process to identify the program behind suspicious connections.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0013
+  difficulty: medium
+  type: single
+  question: Which nslookup query type shows the mail servers for a domain?
+  choices:
+  - id: A
+    text: set type=AAAA, which also returns mail exchangers for IPv6-capable domains
+    explanation: Incorrect. AAAA returns IPv6 addresses.
+  - id: B
+    text: set type=PTR
+    explanation: Incorrect. PTR maps addresses back to names.
+  - id: C
+    text: set type=CNAME
+    explanation: Incorrect. CNAME returns an alias.
+  - id: D
+    text: set type=MX
+    explanation: Correct. MX records name a domain's mail exchangers.
+  answer:
+  - D
+  explanation: Checking MX, TXT (SPF, DMARC) and other records helps analyze phishing and validate email security settings.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0014
+  difficulty: medium
+  type: single
+  question: Why should tcpdump be run with -n when capturing on a busy network during an investigation?
+  choices:
+  - id: A
+    text: It captures only new connections
+    explanation: Incorrect. -n has no such filter.
+  - id: B
+    text: It encrypts the capture file so that the evidence cannot be modified later
+    explanation: Incorrect. -n does not encrypt.
+  - id: C
+    text: It sets the capture to non-promiscuous mode
+    explanation: Incorrect. Non-promiscuous mode is -p.
+  - id: D
+    text: It disables name lookups, avoiding extra DNS traffic and delays
+    explanation: Correct. Reverse lookups can slow output and alert an attacker who monitors DNS.
+  answer:
+  - D
+  explanation: -nn also disables port-name translation. Numeric output is precise and keeps the analysis host from generating
+    its own lookups.
+  references:
+  - https://www.tcpdump.org/manpages/tcpdump.1.html
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0015
+  difficulty: hard
+  type: single
+  question: 'Exhibit: Linux socket listing on a web server. Which finding is most concerning?'
+  exhibit: |
+    $ sudo ss -tulpn
+    Netid State  Local Address:Port  Peer Address:Port Process
+    tcp   LISTEN 0.0.0.0:22          0.0.0.0:*         users:(("sshd",pid=812))
+    tcp   LISTEN 0.0.0.0:443         0.0.0.0:*         users:(("nginx",pid=1020))
+    tcp   LISTEN 0.0.0.0:3306        0.0.0.0:*         users:(("mysqld",pid=1144))
+    tcp   LISTEN 0.0.0.0:31337       0.0.0.0:*         users:(("kworkerd",pid=2290))
+  choices:
+  - id: A
+    text: nginx on port 443
+    explanation: Incorrect. HTTPS is the server's job.
+  - id: B
+    text: sshd on port 22, because SSH must never run on any server that is reachable from the network
+    explanation: Incorrect. SSH is normal for administration when restricted.
+  - id: C
+    text: '"kworkerd" listening on 31337, a name that imitates kernel worker threads'
+    explanation: Correct. Kernel threads do not own listening sockets.
+  - id: D
+    text: The fact that ss was run with sudo
+    explanation: Incorrect. sudo is needed to see process names.
+  answer:
+  - C
+  explanation: Malware often imitates system process names. MySQL on 0.0.0.0 is also worth tightening, but a fake kernel-thread
+    name on an unusual port is the strongest indicator.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://attack.mitre.org/techniques/T1036/
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0016
+  difficulty: hard
+  type: single
+  question: An analyst needs to capture traffic from host 10.1.1.50 on eth0, excluding SSH, and save it for Wireshark. Which
+    command does this?
+  choices:
+  - id: A
+    text: tcpdump -i eth0 -r host50.pcap host 10.1.1.50 not ssh
+    explanation: Incorrect. -r reads a file, and "not ssh" is not a valid primitive.
+  - id: B
+    text: tcpdump -i eth0 -w host50.pcap host 10.1.1.50 and not port 22
+    explanation: Correct. The filter selects the host and excludes SSH; -w saves a pcap.
+  - id: C
+    text: tcpdump -w eth0 -i host50.pcap 10.1.1.50
+    explanation: Incorrect. The options are mixed up.
+  - id: D
+    text: tcpdump -i eth0 host 10.1.1.50 > host50.pcap, which redirects packets into a pcap file
+    explanation: Incorrect. Redirecting text output does not create a valid pcap.
+  answer:
+  - B
+  explanation: Excluding the analyst's own SSH session keeps the capture clean when working remotely.
+  references:
+  - https://www.tcpdump.org/manpages/pcap-filter.7.html
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0017
+  difficulty: hard
+  type: single
+  question: 'Exhibit: a Windows host shows many connections like these. What is the most likely explanation?'
+  exhibit: |
+    TCP 192.168.8.40:50211  10.0.0.21:445   SYN_SENT  5532
+    TCP 192.168.8.40:50212  10.0.0.22:445   SYN_SENT  5532
+    TCP 192.168.8.40:50213  10.0.0.23:445   SYN_SENT  5532
+    TCP 192.168.8.40:50214  10.0.0.24:445   SYN_SENT  5532
+  choices:
+  - id: A
+    text: Malware is scanning the network for SMB to spread laterally
+    explanation: Correct. Sequential outbound SMB attempts from one process indicate worm-like behavior.
+  - id: B
+    text: The DNS server is down
+    explanation: Incorrect. DNS failures do not create SMB SYNs.
+  - id: C
+    text: The user mapped one network drive
+    explanation: Incorrect. One mapped drive would contact one server.
+  - id: D
+    text: The host is receiving an SMB attack from 10.0.0.21-24
+    explanation: Incorrect. SYN_SENT means this host started the connections.
+  answer:
+  - A
+  explanation: Isolate the host and identify PID 5532. Blocking workstation-to-workstation SMB limits lateral movement.
+  references:
+  - https://attack.mitre.org/techniques/T1021/002/
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO conclusions can be drawn from this nslookup output? Choose two.
+  exhibit: |
+    C:\> nslookup -type=TXT corp.example.com
+    corp.example.com  text = "v=spf1 ip4:198.51.100.0/24 include:_spf.mail.example.net -all"
+    _dmarc.corp.example.com  text = "v=DMARC1; p=none; rua=mailto:dmarc@corp.example.com"
+  choices:
+  - id: A
+    text: Only listed senders are authorized by SPF, and others fail (-all)
+    explanation: Correct. -all is a hard fail.
+  - id: B
+    text: SPF allows any sender because it includes another domain
+    explanation: Incorrect. The include adds specific senders.
+  - id: C
+    text: The domain has no mail servers
+    explanation: Incorrect. MX records were not queried.
+  - id: D
+    text: DKIM is disabled for the domain
+    explanation: Incorrect. DKIM is not shown by these queries.
+  - id: E
+    text: DMARC is in monitoring mode (p=none), so failing mail is not quarantined or rejected
+    explanation: Correct. p=none only reports.
+  answer:
+  - A
+  - E
+  explanation: Moving DMARC from p=none to quarantine or reject after monitoring reduces spoofing of the domain.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc7208
+  - https://www.rfc-editor.org/rfc/rfc7489
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0019
+  difficulty: hard
+  type: single
+  question: A capture is needed on a switch-connected server to troubleshoot a suspicious session, but the analyst sees only
+    broadcasts and the server's own traffic. Why?
+  choices:
+  - id: A
+    text: A switch forwards unicast frames only to the destination port; other hosts' traffic needs a SPAN or TAP
+    explanation: Correct. Promiscuous mode alone cannot see other ports' unicast frames.
+  - id: B
+    text: tcpdump cannot capture unicast traffic on any Linux interface
+    explanation: Incorrect. It captures unicast to and from the host.
+  - id: C
+    text: The server must be in the DMZ
+    explanation: Incorrect. Location is not the reason.
+  - id: D
+    text: The analyst forgot to use -n
+    explanation: Incorrect. -n affects name resolution only.
+  answer:
+  - A
+  explanation: Endpoint captures see the host's own traffic. Network-wide visibility needs SPAN, TAPs or flow data.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0020
+  difficulty: hard
+  type: single
+  question: 'Exhibit: a tcpdump excerpt from a workstation. What is most likely occurring?'
+  exhibit: |
+    09:12:01.000 IP 10.2.2.15.53122 > 203.0.113.200.8080: Flags [P.], length 64
+    09:13:01.002 IP 10.2.2.15.53123 > 203.0.113.200.8080: Flags [P.], length 64
+    09:14:01.001 IP 10.2.2.15.53124 > 203.0.113.200.8080: Flags [P.], length 64
+    09:15:01.003 IP 10.2.2.15.53125 > 203.0.113.200.8080: Flags [P.], length 64
+  choices:
+  - id: A
+    text: Periodic beaconing to a possible C2 server every 60 seconds
+    explanation: Correct. Identical small payloads at fixed intervals indicate automated callbacks.
+  - id: B
+    text: A normal NTP time synchronization
+    explanation: Incorrect. NTP uses UDP 123.
+  - id: C
+    text: A user streaming high-definition video from a content site on port 8080
+    explanation: Incorrect. Streaming would show large, continuous transfers.
+  - id: D
+    text: A DNS lookup failure
+    explanation: Incorrect. No DNS traffic is shown.
+  answer:
+  - A
+  explanation: Regular timing, fixed sizes and an unusual destination port are beaconing indicators. Correlate with process
+    data and threat intelligence for 203.0.113.200.
+  references:
+  - https://attack.mitre.org/techniques/T1071/001/
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0021
+  difficulty: medium
+  type: single
+  question: Which command on a Windows endpoint clears the local DNS resolver cache after a malicious domain has been blocked?
+  choices:
+  - id: A
+    text: netstat -f, which also removes stale DNS cache entries on the host
+    explanation: Incorrect. -f shows FQDNs for remote addresses.
+  - id: B
+    text: nslookup -flush
+    explanation: Incorrect. nslookup has no flush option.
+  - id: C
+    text: tcpdump -c 0
+    explanation: Incorrect. tcpdump does not manage the DNS cache.
+  - id: D
+    text: ipconfig /flushdns
+    explanation: Correct. It clears cached DNS entries on the client.
+  answer:
+  - D
+  explanation: ipconfig /displaydns shows cached names, which can be useful evidence before flushing.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
+- id: ccst-cybersecurity-100-160-3.2-q0022
+  difficulty: easy
+  type: single
+  question: Which tool would an analyst use to check whether a suspicious hostname currently resolves to an IP address?
+  choices:
+  - id: A
+    text: tcpdump -w, which saves DNS lookups for later replay
+    explanation: Incorrect. tcpdump does not perform lookups.
+  - id: B
+    text: netstat
+    explanation: Incorrect. netstat does not query DNS.
+  - id: C
+    text: chown
+    explanation: Incorrect. chown changes file ownership.
+  - id: D
+    text: nslookup
+    explanation: Correct. It shows the DNS answer for the hostname.
+  answer:
+  - D
+  explanation: Record both the name and the resolved addresses; malicious domains often change addresses (fast flux).
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netstat
+  source: original
