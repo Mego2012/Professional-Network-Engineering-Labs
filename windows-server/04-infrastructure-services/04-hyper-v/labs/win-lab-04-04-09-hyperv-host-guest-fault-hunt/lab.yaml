@@ -1,0 +1,48 @@
+id: win-lab-04-04-09-hyperv-host-guest-fault-hunt
+title: "Hyper-V Host and Guest Fault Hunt: Enhanced Session, Integration Services, Disk QoS, Teaming and GPU Evidence"
+track: windows-server
+module: 04-infrastructure-services/04-hyper-v
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 3.1.a, 3.1.e, 3.1.f, 3.1.g, 3.1.j, 3.1.l Manage Hyper-V hosts and guests (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:3.1.a"
+  - "az-802:3.1.e"
+  - "az-802:3.1.f"
+  - "az-802:3.1.g"
+  - "az-802:3.1.j"
+  - "az-802:3.1.l"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) for DC01, HV01, HV02 and VM-WEB01"
+  - "Two nested hosts with SET-LAB and VM-WEB01 with an in-guest team and a data disk, as built in win-lab-04-04-04"
+  - "Physical lab host with SLAT, 6+ cores, 32+ GB RAM"
+  - "GPU tickets 7-8 are evidence-based (no GPU hardware needed); with hardware, reproduce them on the lab 04-04-08 host"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image"
+summary: >-
+  Six injected faults across two nested hosts (Enhanced Session policy on one host only, VSS off with production-only
+  checkpoints, Shutdown service off, a 50-IOPS disk cap, an adapter without AllowTeaming and a SET switch reduced to
+  one member) plus two evidence-based GPU tickets (DDA MMIO and GPU-P migration mismatch). Measurable success criteria.
+nodes:
+  - {name: LABHOST, type: server, image: "Windows Server 2025 or Windows 11 Pro (physical)", role: "Outer Hyper-V host, private switch LAB-SW"}
+  - {name: DC01, type: server, image: "Windows Server 2025", role: "DC and DNS corp.example.com, 10.0.100.10"}
+  - name: HV01
+    type: vm
+    image: "Windows Server 2025 (nested Hyper-V)"
+    role: "Host 10.0.100.61, SET-LAB"
+    config: scripts/Invoke-LabHostGuestFaults.ps1
+  - {name: HV02, type: vm, image: "Windows Server 2025 (nested Hyper-V)", role: "Host 10.0.100.62, SET-LAB"}
+  - {name: VM-WEB01, type: vm, image: "Windows Server 2025 generation 2", role: "Guest with in-guest team 10.0.100.80"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Flat lab segment 10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24", note: "SET member 1"}
+  - {a: "HV01:Ethernet 2", b: "LAB-SW:port3", subnet: "10.0.100.0/24", note: "SET member 2"}
+  - {a: "HV02:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24", note: "SET member 1"}
+  - {a: "HV02:Ethernet 2", b: "LAB-SW:port5", subnet: "10.0.100.0/24", note: "SET member 2"}
+  - {a: "VM-WEB01:NIC1", b: "HV01:SETswitch", subnet: "10.0.100.0/24"}
+  - {a: "VM-WEB01:NIC2", b: "HV01:SETswitch", subnet: "10.0.100.0/24"}

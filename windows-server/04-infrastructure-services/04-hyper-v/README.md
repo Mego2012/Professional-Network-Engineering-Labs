@@ -413,7 +413,13 @@ DDA for the NVMe device (`Dismount-VMHostAssignableDevice`, `Add-VMAssignableDev
 |---|---|---|
 | [win-lab-04-04-02-hyperv-vm-management-basics](labs/win-lab-04-04-02-hyperv-vm-management-basics/README.md) | Fundamentals | Nested host, external/internal/private switches, differencing VHDX, dynamic memory, integration services, Enhanced Session, PowerShell Direct, checkpoints, export/import |
 | [win-lab-04-04-03-hyperv-set-teaming-and-qos](labs/win-lab-04-04-03-hyperv-set-teaming-and-qos/README.md) | Intermediate | Converged SET switch with tagged host vNICs, bandwidth weights and affinity; VM adapter policy (VLAN, guards, ACLs, caps), in-guest NIC teaming, metering and IOPS limits |
+| [win-lab-04-04-04-hyperv-adapter-teaming-replica-basics](labs/win-lab-04-04-04-hyperv-adapter-teaming-replica-basics/README.md) | Fundamentals | Two hosts: SET switch, VM adapter guards, in-guest team, shared-nothing live migration, Replica test failover |
+| [win-lab-04-04-05-hyperv-dda-gpu-partitioning-basics](labs/win-lab-04-04-05-hyperv-dda-gpu-partitioning-basics/README.md) | Fundamentals | Physical host survey (IOMMU, location paths, MMIO), DDA assignment and return, GPU partitions for two VMs |
+| [win-lab-04-04-06-hyperv-guest-access-integration-memory](labs/win-lab-04-04-06-hyperv-guest-access-integration-memory/README.md) | Intermediate | Enhanced Session, PowerShell Direct, SSH Direct, integration services and dynamic/runtime memory with five faults |
+| [win-lab-04-04-07-hyperv-vhd-management-replica](labs/win-lab-04-04-07-hyperv-vhd-management-replica/README.md) | Intermediate | Differencing chains, convert/resize/compact/merge, VHD Sets, Replica recovery points and planned failover with five faults |
+| [win-lab-04-04-08-hyperv-dda-gpu-p-operations](labs/win-lab-04-04-08-hyperv-dda-gpu-p-operations/README.md) | Intermediate | DDA re-assignment, MMIO sizing, GPU partition recovery and GPU-P migration readiness with four faults |
 | [win-lab-04-04-hyperv-vswitch-replica](labs/win-lab-04-04-hyperv-vswitch-replica/README.md) | Advanced | Two nested hosts: trunked vNICs, Kerberos shared-nothing live migration, Hyper-V Replica test/planned/reverse failover and multi-fault troubleshooting |
+| [win-lab-04-04-09-hyperv-host-guest-fault-hunt](labs/win-lab-04-04-09-hyperv-host-guest-fault-hunt/README.md) | Advanced | Fault hunt across two hosts: Enhanced Session policy, VSS/Shutdown services, disk QoS, guest and host teaming, GPU evidence tickets |
 
 Related: [Failover clustering](../05-failover-clustering/README.md), [backup and DR](../../05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
 
