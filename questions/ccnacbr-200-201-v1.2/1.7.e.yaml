@@ -1,0 +1,559 @@
+certification: ccnacbr-200-201-v1.2
+topic: 1.7.e
+questions:
+- id: ccnacbr-200-201-v1.2-1.7.e-q0001
+  difficulty: easy
+  type: single
+  question: What does the CVSS v3.1 Scope (S) metric capture?
+  choices:
+  - id: A
+    text: Whether an exploit is publicly available
+    explanation: Incorrect. That is temporal.
+  - id: B
+    text: Whether the vulnerability affects one host or the whole internet, measured by the number of exposed devices
+    explanation: Incorrect. Scope is not a count of affected hosts.
+  - id: C
+    text: Whether exploiting the vulnerable component can affect resources beyond its own security authority
+    explanation: Correct. Scope asks if impact crosses an authority boundary.
+  - id: D
+    text: Whether the user must click a link
+    explanation: Incorrect. That is UI.
+  answer:
+  - C
+  explanation: Scope is Changed when the impacted component is governed by a different security authority from the vulnerable
+    component, such as a guest VM breaking into the hypervisor.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0002
+  difficulty: easy
+  type: single
+  question: What are the two values of Scope?
+  choices:
+  - id: A
+    text: Unchanged (U) and Changed (C)
+    explanation: Correct. These are the Scope values.
+  - id: B
+    text: None and Required
+    explanation: Incorrect. UI values.
+  - id: C
+    text: Local and Network
+    explanation: Incorrect. AV values.
+  - id: D
+    text: Low and High, with High used when the vulnerability affects more than one department
+    explanation: Incorrect. Not Scope values.
+  answer:
+  - A
+  explanation: S:U means impact stays within the vulnerable component's authority; S:C means it reaches another authority.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0003
+  difficulty: easy
+  type: single
+  question: Which classic scenario is an example of Scope Changed?
+  choices:
+  - id: A
+    text: A local privilege escalation on a single server
+    explanation: Incorrect. Same OS authority.
+  - id: B
+    text: A virtual machine escape that lets code in a guest control the hypervisor
+    explanation: Correct. The hypervisor is a different security authority.
+  - id: C
+    text: A SQL injection that reads data from the same database that the vulnerable application manages directly
+    explanation: Incorrect. That usually stays within the same authority.
+  - id: D
+    text: A denial of service against a web server
+    explanation: Incorrect. Same component.
+  answer:
+  - B
+  explanation: Sandbox escapes, VM escapes and container escapes are standard Scope Changed examples.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0004
+  difficulty: easy
+  type: single
+  question: Which Scope value usually produces a higher base score?
+  choices:
+  - id: A
+    text: Unchanged, because limiting the effect to one component makes the vulnerability more dangerous to the organization
+    explanation: Incorrect. Unchanged scores lower.
+  - id: B
+    text: Scope does not affect the base score
+    explanation: Incorrect. It does.
+  - id: C
+    text: Changed
+    explanation: Correct. Changed scope increases the impact calculation.
+  - id: D
+    text: They always give the same score
+    explanation: Incorrect. They differ.
+  answer:
+  - C
+  explanation: For the same metrics, S:C typically raises the score; for example 9.8 becomes 10.0 with full impact and no
+    privileges.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0005
+  difficulty: easy
+  type: single
+  question: In CVSS v3.1, what is a security authority?
+  choices:
+  - id: A
+    text: The person who discovered the vulnerability
+    explanation: Incorrect. Not the meaning.
+  - id: B
+    text: The vendor's legal department
+    explanation: Incorrect. Not the meaning.
+  - id: C
+    text: The government agency that publishes official CVSS scores for every vulnerability in every country
+    explanation: Incorrect. Not the meaning.
+  - id: D
+    text: A mechanism, such as an application, operating system or hypervisor, that controls access to a set of resources
+    explanation: Correct. Authorities define privileges and access.
+  answer:
+  - D
+  explanation: Scope changes when the impacted resources are under a different authority from the vulnerable component.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0006
+  difficulty: easy
+  type: single
+  question: What is the vector abbreviation for Scope Changed?
+  choices:
+  - id: A
+    text: S:H, because high scope is used when an attack spreads beyond the first component
+    explanation: Incorrect. Not valid.
+  - id: B
+    text: SC:Y
+    explanation: Incorrect. Not valid.
+  - id: C
+    text: S:X
+    explanation: Incorrect. X means Not Defined in modified metrics.
+  - id: D
+    text: S:C
+    explanation: Correct. C stands for Changed.
+  answer:
+  - D
+  explanation: Base vectors use S:U or S:C; modified (environmental) vectors use MS with the same values.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0007
+  difficulty: medium
+  type: single
+  question: Why is reflected cross-site scripting commonly scored with Scope Changed?
+  choices:
+  - id: A
+    text: Because XSS has no impact on users
+    explanation: Incorrect. It affects users' browsers.
+  - id: B
+    text: The vulnerable component is the web application, but the impact occurs in the victim's browser, a different authority
+    explanation: Correct. The browser is a separate security authority.
+  - id: C
+    text: Because XSS always gives the attacker administrator privileges on the web server operating system
+    explanation: Incorrect. XSS runs script in the browser.
+  - id: D
+    text: Because XSS requires physical access
+    explanation: Incorrect. It does not.
+  answer:
+  - B
+  explanation: Vulnerable component (web app) and impacted component (browser) differ, so S:C is typical, as in the 6.1 vector.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0008
+  difficulty: medium
+  type: single
+  question: Calculate the base score of CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N and the same vector with S:C.
+  choices:
+  - id: A
+    text: 6.5 with S:U and 7.2 with S:C
+    explanation: Correct. Changed scope raises the score.
+  - id: B
+    text: 7.2 with S:U and 6.5 with S:C, because Scope Changed always reduces the impact of low-severity vulnerabilities
+    explanation: Incorrect. The order is reversed.
+  - id: C
+    text: 5.4 with S:U and 6.1 with S:C
+    explanation: Incorrect. Those values include UI:R.
+  - id: D
+    text: 6.5 for both
+    explanation: Incorrect. Scope changes the score.
+  answer:
+  - A
+  explanation: Scope Changed uses a different impact formula and multiplies by 1.08, which raises the score.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO scenarios usually justify S:C? (Choose two.)
+  choices:
+  - id: A
+    text: A buffer overflow that crashes the same service it exists in
+    explanation: Incorrect. Impact stays in the component.
+  - id: B
+    text: A SQL injection that reads tables the application can already access
+    explanation: Incorrect. Same authority in most cases.
+  - id: C
+    text: A local privilege escalation from user to root on the same Linux host
+    explanation: Incorrect. The same OS authority governs both.
+  - id: D
+    text: A container breakout from an unprivileged container to the host kernel
+    explanation: Correct. The host is a different authority.
+  - id: E
+    text: A browser sandbox escape that lets web content run code in the operating system
+    explanation: Correct. The OS is a different authority.
+  answer:
+  - D
+  - E
+  explanation: S:C applies when an exploit crosses isolation boundaries into another authority's resources.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0010
+  difficulty: medium
+  type: single
+  question: A local privilege escalation from a standard user to root on the same Linux server is scored how for Scope?
+  choices:
+  - id: A
+    text: Changed, because gaining root always crosses into a different security authority in every case
+    explanation: Incorrect. Root and user share the OS authority.
+  - id: B
+    text: Changed only on weekends
+    explanation: Incorrect. Not a rule.
+  - id: C
+    text: Scope does not apply to local vulnerabilities
+    explanation: Incorrect. Scope always applies.
+  - id: D
+    text: Unchanged, because the operating system is the same authority before and after
+    explanation: Correct. Escalation within one OS does not change scope.
+  answer:
+  - D
+  explanation: The specification gives in-OS privilege escalation as Scope Unchanged; the OS kernel remains the governing
+    authority.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0011
+  difficulty: medium
+  type: single
+  question: A SOC sees this pair of vectors for one hypervisor flaw (before and after review). What changed and why does it
+    matter?
+  exhibit: |
+    initial:  CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H  7.8
+    revised:  CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H  8.8
+  choices:
+  - id: A
+    text: The impact metrics changed from Low to High
+    explanation: Incorrect. They were High in both.
+  - id: B
+    text: Privileges required increased from low to high after the review, which raised the score
+    explanation: Incorrect. PR is still L.
+  - id: C
+    text: Scope became Changed because the flaw lets a guest affect the hypervisor and other guests, raising the score
+    explanation: Correct. Crossing into the hypervisor changes scope.
+  - id: D
+    text: The attack vector changed from local to network
+    explanation: Incorrect. AV is still L.
+  answer:
+  - C
+  explanation: 'Recognising scope changes matters: VM escapes threaten every workload on the host, not just the vulnerable
+    guest.'
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0012
+  difficulty: medium
+  type: single
+  question: Which statement about Scope and impact metrics is correct when Scope is Changed?
+  choices:
+  - id: A
+    text: Scope Changed removes availability impact
+    explanation: Incorrect. Not a rule.
+  - id: B
+    text: Impact metrics reflect the greatest impact across the vulnerable and impacted components
+    explanation: Correct. v3.1 scores the most severe impact.
+  - id: C
+    text: Impact metrics must only describe the vulnerable component and ignore what happens in the impacted component
+    explanation: Incorrect. Impact includes the impacted component.
+  - id: D
+    text: Impact metrics are set to None when scope changes
+    explanation: Incorrect. They are scored normally.
+  answer:
+  - B
+  explanation: In v3.1, C, I and A reflect the highest impact on either the vulnerable or the impacted component.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0013
+  difficulty: medium
+  type: single
+  question: A flaw in a web application lets an attacker read files owned by other applications on the same server through
+    the OS, which the app should not access. How might Scope be analysed?
+  choices:
+  - id: A
+    text: If the impact reaches resources governed by the OS outside the app's authority, Scope Changed may apply
+    explanation: Correct. Analysts check whether authorities differ.
+  - id: B
+    text: Scope only applies to cloud systems
+    explanation: Incorrect. It applies everywhere.
+  - id: C
+    text: Scope is always Changed for any file read
+    explanation: Incorrect. Not automatically.
+  - id: D
+    text: Scope is always Unchanged when two applications run on the same physical server, regardless of authorities
+    explanation: Incorrect. Shared hardware does not decide scope.
+  answer:
+  - A
+  explanation: Scope decisions require understanding which authority controls the impacted resources. The CVSS user guide
+    gives additional examples.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0014
+  difficulty: medium
+  type: single
+  question: Why does CVSS adjust PR weights when Scope is Changed?
+  choices:
+  - id: A
+    text: Because Scope Changed vulnerabilities never require privileges, so PR must be ignored completely
+    explanation: Incorrect. PR still applies.
+  - id: B
+    text: Because PR becomes part of the impact sub-score
+    explanation: Incorrect. PR stays in exploitability.
+  - id: C
+    text: Because escaping to another authority makes the privileges needed in the vulnerable component less limiting
+    explanation: Correct. PR:L and PR:H weights rise under S:C.
+  - id: D
+    text: They are not adjusted
+    explanation: Incorrect. They are adjusted.
+  answer:
+  - C
+  explanation: Under S:C, PR:L weight is 0.68 (vs 0.62) and PR:H is 0.5 (vs 0.27).
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0015
+  difficulty: medium
+  type: single
+  question: Calculate the base score for CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H.
+  choices:
+  - id: A
+    text: '9.6'
+    explanation: Incorrect. That needs UI:R.
+  - id: B
+    text: '10.0'
+    explanation: Correct. This is the maximum CVSS v3.1 base score.
+  - id: C
+    text: '9.1'
+    explanation: Incorrect. That needs PR:H.
+  - id: D
+    text: 9.8, because Scope Changed cannot increase a score that already has all impacts High and no privileges
+    explanation: Incorrect. S:C raises it to 10.0.
+  answer:
+  - B
+  explanation: The 9.8 score with S:U becomes 10.0 with S:C, the maximum.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0016
+  difficulty: hard
+  type: multiple
+  question: Which statements about Scope are true? (Choose two.)
+  choices:
+  - id: A
+    text: Sandbox escapes are typical Scope Changed examples
+    explanation: Correct. The sandbox and host are different authorities.
+  - id: B
+    text: Scope is part of the temporal metrics
+    explanation: Incorrect. It is a base metric.
+  - id: C
+    text: Scope Changed always means the attack spreads to other networks
+    explanation: Incorrect. Not necessarily.
+  - id: D
+    text: CVSS v3.1 defines Scope by security authority, not by network or physical boundaries alone
+    explanation: Correct. Authority is the deciding factor.
+  - id: E
+    text: Every vulnerability in a web browser is Scope Changed
+    explanation: Incorrect. Only those crossing authorities.
+  answer:
+  - A
+  - D
+  explanation: Scope is a base metric that affects both impact and PR weighting.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0017
+  difficulty: hard
+  type: single
+  question: A vulnerability in a network firewall allows an attacker to bypass its rules and reach internal hosts, but does
+    not compromise the firewall itself. How does the CVSS v3.1 guidance view such a case?
+  choices:
+  - id: A
+    text: It is always Scope Unchanged with no impact, because the firewall software itself was not modified
+    explanation: Incorrect. Bypass affects protected resources.
+  - id: B
+    text: The firewall's protection of other resources is affected, which analysts may score as Scope Changed with impact
+      on those protected resources
+    explanation: Correct. Protected resources are under other authorities.
+  - id: C
+    text: It is AV:P, because firewalls are physical devices in the data center
+    explanation: Incorrect. Physical access is not required.
+  - id: D
+    text: Scope does not apply to network devices
+    explanation: Incorrect. It applies.
+  answer:
+  - B
+  explanation: The specification discusses vulnerabilities whose main impact is on resources a component protects. Document
+    reasoning when scoring such cases.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0018
+  difficulty: hard
+  type: single
+  question: Calculate the base score of CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H.
+  choices:
+  - id: A
+    text: '6.8'
+    explanation: Incorrect. Not this vector.
+  - id: B
+    text: '9.9'
+    explanation: Incorrect. That requires AV:N.
+  - id: C
+    text: 7.8, because scope changed vectors with a local attack vector use the unchanged formula
+    explanation: Incorrect. S:C uses the changed formula.
+  - id: D
+    text: '8.8'
+    explanation: Correct. Local, low-privilege escape with full impact and changed scope scores 8.8.
+  answer:
+  - D
+  explanation: The same vector with S:U scores 7.8. Changing scope raises it to 8.8.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0019
+  difficulty: hard
+  type: single
+  question: An analyst wants to model that, in their environment, a container escape cannot affect other workloads because
+    each container runs on a dedicated VM. Which metric should be adjusted?
+  choices:
+  - id: A
+    text: Modified Scope (MS) and possibly modified impacts in the environmental metrics
+    explanation: Correct. Local isolation changes the environmental view.
+  - id: B
+    text: Exploit Code Maturity
+    explanation: Incorrect. That is temporal.
+  - id: C
+    text: Report Confidence
+    explanation: Incorrect. RC is about report reliability.
+  - id: D
+    text: The base Scope in the vendor's published vector, changed to U for everyone who uses the product
+    explanation: Incorrect. Base metrics stay generic.
+  answer:
+  - A
+  explanation: Environmental metrics let organizations model their architecture; the base score must stay the same for all.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0020
+  difficulty: hard
+  type: single
+  question: Which explanation best shows why Scope was added in CVSS v3.0 and kept in v3.1?
+  choices:
+  - id: A
+    text: To identify the vendor
+    explanation: Incorrect. Not Scope.
+  - id: B
+    text: To replace the impact metrics with a single yes-or-no question about whether the vulnerability is serious
+    explanation: Incorrect. Impact metrics remain.
+  - id: C
+    text: To measure the number of affected customers
+    explanation: Incorrect. Not Scope.
+  - id: D
+    text: To capture vulnerabilities whose impact escapes the vulnerable component, such as VM escapes, which earlier versions
+      under-scored
+    explanation: Correct. Scope fixes this blind spot.
+  answer:
+  - D
+  explanation: Scope helps reflect the severity of isolation breaks, which can affect many tenants or systems.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0021
+  difficulty: hard
+  type: single
+  question: A SOC sees these two hypervisor vulnerabilities on hosts with 200 guests each. Which deserves priority?
+  exhibit: |
+    V1 guest crash only:   CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H
+    V2 guest-to-host RCE:  CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
+  choices:
+  - id: A
+    text: V2, because it crosses into the hypervisor with full impact and can affect all guests
+    explanation: Correct. Scope Changed and high impact make it critical for shared hosts.
+  - id: B
+    text: V1, because availability impact always matters more than confidentiality and integrity impacts in data centers
+    explanation: Incorrect. V2 includes availability and more.
+  - id: C
+    text: Both are equal because both need local access
+    explanation: Incorrect. Impact and scope differ.
+  - id: D
+    text: Neither, because hypervisors cannot be attacked from guests
+    explanation: Incorrect. V2 shows they can.
+  answer:
+  - A
+  explanation: For multi-tenant platforms, Scope Changed flaws affecting the hypervisor threaten every guest and should be
+    patched urgently.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.e-q0022
+  difficulty: hard
+  type: single
+  question: A web app flaw lets an attacker steal session cookies from other users' browsers via stored XSS. The analyst scored
+    S:U. What is the most likely correction?
+  choices:
+  - id: A
+    text: S:U is correct because the browser and server are always considered the same authority under v3.1
+    explanation: Incorrect. They are different authorities.
+  - id: B
+    text: PR should be changed to H
+    explanation: Incorrect. Nothing indicates admin rights are needed.
+  - id: C
+    text: S:C, because the impact occurs in victims' browsers, which are a different authority from the web application
+    explanation: Correct. XSS impact is in the browser.
+  - id: D
+    text: AV should be changed to P
+    explanation: Incorrect. No physical access is needed.
+  answer:
+  - C
+  explanation: CVSS v3.1 examples score XSS with S:C because the script runs in the browser's security context.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
