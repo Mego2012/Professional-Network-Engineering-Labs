@@ -1,0 +1,10 @@
+# Lab 02-07 - rule set handed over by a previous analyst. It loads (mostly) but misses most attacks.
+# Find and fix the faults; do not look at lab.rules until you have tried.
+alert tcp any any -> $HOME_NET any (msg:"LAB RECON TCP SYN scan - one source, many ports"; flow:stateless; flags:S,12; threshold:type both, track by_src, count 25, seconds 5; classtype:attempted-recon; sid:9002001; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB WEB SQL injection tautology in URI"; flow:established,to_server; http.uri; pcre:"/'\s*or\s*'?\d+'?\s*=\s*'?\d+/i"; classtype:web-application-attack; sid:9002002; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB WEB SQL injection UNION SELECT in URI"; flow:established,to_server; http.uri; content:"union"; content:"select"; distance:0; classtype:web-application-attack; sid:9002003; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB WEB command injection in POST body"; flow:established,to_server; http.method; content:"POST"; http.request_body; pcre:"/(%3B|;|%26%26|&&|%7C|\|)\+?\s*(cat|id|whoami|uname|nc|wget|curl)\b/i"; classtype:web-application-attack; sid:9002004; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB WEB reflected XSS script tag in URI"; flow:established,to_server; http.uri.raw; content:"<script"; nocase; classtype:web-application-attack; sid:9002005; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"LAB DOS SYN flood to web server"; flow:stateless; flags:S,12; threshold:type both, track by_src, count 2000, seconds 2; classtype:attempted-dos; sid:9002006; rev:1;)
+alert udp any any -> $HOME_NET 53 (msg:"LAB DOS DNS amplification - many large DNS responses to one host"; dsize:>512; threshold:type both, track by_dst, count 20, seconds 10; classtype:attempted-dos; sid:9002007; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB WEB sqlmap user agent"; flow:established,to_server; http.user_agent; content:"sqlmap"; nocase; classtype:web-application-attack; sid:9002008; rev:1;)

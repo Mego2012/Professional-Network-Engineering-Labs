@@ -1,0 +1,16 @@
+# Lab 02-07 - working rule set (local SIDs 9002001-9002099). Use with HOME_NET=[10.20.0.0/16].
+# Reconnaissance: one source sending SYNs to many destination ports of one host (attack-surface mapping)
+alert tcp any any -> $HOME_NET any (msg:"LAB RECON TCP SYN scan - one source, many ports"; flow:stateless; flags:S,12; threshold:type both, track by_src, count 25, seconds 5; classtype:attempted-recon; sid:9002001; rev:1;)
+# SQL injection - http.uri is normalised (percent-decoded), so the rule can match the decoded text
+alert http any any -> $HOME_NET any (msg:"LAB WEB SQL injection tautology in URI"; flow:established,to_server; http.uri; pcre:"/'\s*or\s*'?\d+'?\s*=\s*'?\d+/i"; classtype:web-application-attack; sid:9002002; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB WEB SQL injection UNION SELECT in URI"; flow:established,to_server; http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; classtype:web-application-attack; sid:9002003; rev:1;)
+# Command injection in a form body - the body is NOT decoded, so match the encoded separators too
+alert http any any -> $HOME_NET any (msg:"LAB WEB command injection in POST body"; flow:established,to_server; http.method; content:"POST"; http.request_body; pcre:"/(%3B|\x3b|%26%26|&&|%7C|\|)\+?\s*(cat|id|whoami|uname|nc|wget|curl)\b/i"; classtype:web-application-attack; sid:9002004; rev:1;)
+# Reflected XSS
+alert http any any -> $HOME_NET any (msg:"LAB WEB reflected XSS script tag in URI"; flow:established,to_server; http.uri; content:"<script"; nocase; classtype:web-application-attack; sid:9002005; rev:1;)
+# DoS: SYN flood towards a web server
+alert tcp any any -> $HOME_NET 80 (msg:"LAB DOS SYN flood to web server"; flow:stateless; flags:S,12; threshold:type both, track by_dst, count 200, seconds 2; classtype:attempted-dos; sid:9002006; rev:1;)
+# DDoS technique: reflected/amplified DNS - many large responses to one host
+alert udp any 53 -> $HOME_NET any (msg:"LAB DOS DNS amplification - many large DNS responses to one host"; dsize:>512; threshold:type both, track by_dst, count 20, seconds 10; classtype:attempted-dos; sid:9002007; rev:1;)
+# Tool fingerprint (low fidelity, easy to change - context only)
+alert http any any -> $HOME_NET any (msg:"LAB WEB sqlmap user agent"; flow:established,to_server; http.user_agent; content:"sqlmap"; nocase; classtype:web-application-attack; sid:9002008; rev:1;)

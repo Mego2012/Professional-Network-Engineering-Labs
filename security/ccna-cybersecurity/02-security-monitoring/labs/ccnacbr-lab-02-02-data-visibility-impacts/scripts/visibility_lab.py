@@ -18,7 +18,7 @@ from pathlib import Path
 
 from scapy.all import ESP, GRE, IP, TCP, UDP, Ether, Raw, rdpcap, wrpcap
 
-BASE = 1764583200.0  # 2026-12-01 10:00:00 UTC
+BASE = 1796119200.0  # 2026-12-01 10:00:00 UTC
 HTTP_REQ = (b"GET /payroll/report.pdf HTTP/1.1\r\nHost: intranet.corp.example.com\r\n"
             b"User-Agent: curl/8.5.0\r\nCookie: session=LAB-ONLY\r\n\r\n")
 
