@@ -1,0 +1,579 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.2.e
+questions:
+- id: ccnacbr-200-201-v1.2-4.2.e-q0001
+  difficulty: easy
+  type: single
+  question: In alert triage, what does a 'benign' verdict mean?
+  choices:
+  - id: A
+    text: The alert was caused by a broken rule that matched data the rule author never intended to match
+    explanation: Incorrect. That describes a false positive caused by poor rule logic.
+  - id: B
+    text: A real attack occurred and no alert was raised
+    explanation: Incorrect. That is a false negative.
+  - id: C
+    text: The alert fired on real, accurately detected activity that is authorised or harmless
+    explanation: Correct. The detection logic worked as designed, but the activity is legitimate.
+  - id: D
+    text: A real attack caused damage
+    explanation: Incorrect. That is a true positive with impact.
+  answer:
+  - C
+  explanation: 'Benign (sometimes ''benign true positive''): the rule correctly saw what it looks for, but the activity is approved, such as an admin using PsExec.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0002
+  difficulty: easy
+  type: single
+  question: Which example is best described as a benign alert?
+  choices:
+  - id: A
+    text: An alert on a help page that mentions 'cmd.exe', caused by an overly broad content match in the rule
+    explanation: 'Incorrect. This is a false positive: the rule matched incidental text.'
+  - id: B
+    text: Ransomware encrypting a share with no alert
+    explanation: Incorrect. That is a false negative with impact.
+  - id: C
+    text: A web shell detected on a public server
+    explanation: Incorrect. That is a true positive.
+  - id: D
+    text: An alert on a port scan run by the authorised vulnerability management team
+    explanation: Correct. The scan really happened and matches the rule, but it is approved activity.
+  answer:
+  - D
+  explanation: Benign = correct detection of legitimate behaviour. False positive = incorrect detection.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0003
+  difficulty: easy
+  type: single
+  question: What is the security impact of an alert confirmed as benign?
+  choices:
+  - id: A
+    text: No security impact; the activity was legitimate
+    explanation: Correct. Approved activity does not harm assets, though triage consumed time.
+  - id: B
+    text: Full compromise of the host, requiring immediate isolation and forensic imaging of its disk
+    explanation: Incorrect. Benign activity does not compromise hosts.
+  - id: C
+    text: Data exfiltration
+    explanation: Incorrect. Legitimate activity is not exfiltration.
+  - id: D
+    text: Loss of availability for all users
+    explanation: Incorrect. Benign activity does not cause outages by definition.
+  answer:
+  - A
+  explanation: Benign events have no impact, but they still cost analyst time, so recurring ones should be documented or filtered.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0004
+  difficulty: easy
+  type: single
+  question: Which information most often allows an analyst to mark an alert as benign?
+  choices:
+  - id: A
+    text: A higher alert severity than usual for that rule and a long rule description from the vendor
+    explanation: Incorrect. Severity and description do not prove legitimacy.
+  - id: B
+    text: A change ticket or authorisation record that matches the activity
+    explanation: Correct. Documented approval with matching time, host and action shows the activity is legitimate.
+  - id: C
+    text: The alert arrived on a Monday
+    explanation: Incorrect. The day of the week is not evidence.
+  - id: D
+    text: The source port was ephemeral
+    explanation: Incorrect. Ephemeral client ports are normal for all traffic.
+  answer:
+  - B
+  explanation: 'Verify approvals: who requested, who approved, when, which systems. The activity must match the record.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0005
+  difficulty: easy
+  type: single
+  question: Why do many SOCs track 'benign' separately from 'false positive'?
+  choices:
+  - id: A
+    text: Benign events must always be escalated to law enforcement and regulators within one business day
+    explanation: Incorrect. Legitimate activity is not reported to law enforcement.
+  - id: B
+    text: False positives cannot be stored in a SIEM
+    explanation: Incorrect. Both types are stored.
+  - id: C
+    text: Benign events need allow-listing or context, while false positives need rule fixes
+    explanation: Correct. Different causes lead to different improvements.
+  - id: D
+    text: Benign events only occur on weekends
+    explanation: Incorrect. Benign events occur any time.
+  answer:
+  - C
+  explanation: 'Benign: rule fine, context missing. False positive: rule logic wrong. Fixes differ.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0006
+  difficulty: easy
+  type: single
+  question: A backup server connects to every server on TCP 445 at 01:00 each night, triggering an 'SMB sweep' alert. The backup schedule is documented. What is the verdict?
+  choices:
+  - id: A
+    text: False negative
+    explanation: Incorrect. An alert was raised.
+  - id: B
+    text: True positive with impact
+    explanation: Incorrect. The activity is legitimate.
+  - id: C
+    text: True negative
+    explanation: Incorrect. An alert was raised, so it cannot be a true negative.
+  - id: D
+    text: Benign
+    explanation: Correct. The sweep is real and detected correctly, but it is the approved backup job.
+  answer:
+  - D
+  explanation: Add context (asset role and schedule) to reduce repeated triage of known benign behaviour.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. The help-desk ticket shows the administrator was asked to restart a service on 10.94.3.15 at 14:00. What is the most appropriate verdict?
+  exhibit: |
+    14:02:10 EDR alert "Remote service creation (PsExec-like)" host=10.94.3.15
+      service=PSEXESVC  initiated_by=CORP\adm_lchen from 10.94.1.25 (IT admin jump host)
+      command="sc.exe stop Spooler && sc.exe start Spooler"
+  choices:
+  - id: A
+    text: 'Benign: the remote execution matches the approved help-desk task'
+    explanation: Correct. The tool, account, target and time match the documented request.
+  - id: B
+    text: 'False positive: PsExec never creates services on remote hosts, so the rule is wrong'
+    explanation: Incorrect. PsExec does create a service; the rule correctly detected it.
+  - id: C
+    text: 'True positive with impact: PsExec is always malicious'
+    explanation: Incorrect. PsExec is a legitimate admin tool when used by authorised staff.
+  - id: D
+    text: 'False negative: the alert should not have fired'
+    explanation: Incorrect. Alerting when it should not is not a false negative.
+  answer:
+  - A
+  explanation: Dual-use tools are a frequent source of benign alerts. Check user, host, time and ticket every time, because attackers use the same tools.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two conditions together justify a benign verdict for an alert on remote administration activity? (Choose two.)
+  choices:
+  - id: A
+    text: The account, source host and target match an approved change or ticket
+    explanation: Correct. The activity is authorised by a documented process.
+  - id: B
+    text: The user is a member of the Domain Admins group
+    explanation: Incorrect. Privileged membership does not prove a particular action was approved; the account may be compromised.
+  - id: C
+    text: The commands executed are consistent with the stated task
+    explanation: Correct. The actions themselves fit the legitimate purpose.
+  - id: D
+    text: The activity occurred inside the corporate network
+    explanation: Incorrect. Attackers also operate from inside after compromise.
+  - id: E
+    text: The tool is signed by a well-known vendor
+    explanation: Incorrect. Attackers abuse signed tools.
+  answer:
+  - A
+  - C
+  explanation: Both authorisation and consistency of actions are needed; one alone can be faked or misread.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0009
+  difficulty: medium
+  type: single
+  question: 'An IDS alerts ''Possible data exfiltration: large upload to cloud storage''. The upload is the marketing team''s approved weekly video upload to the company''s own cloud account. Which verdict fits best?'
+  choices:
+  - id: A
+    text: False positive, because no upload occurred and the IDS misread the traffic volume completely
+    explanation: Incorrect. The upload did occur.
+  - id: B
+    text: Benign, because the detected large upload really occurred and is authorised
+    explanation: Correct. The rule correctly detected a large upload; the context makes it legitimate.
+  - id: C
+    text: True positive with impact
+    explanation: Incorrect. The upload is approved and goes to the company's own account.
+  - id: D
+    text: False negative
+    explanation: Incorrect. An alert was raised.
+  answer:
+  - B
+  explanation: Context from the business turns a correct technical detection into a benign verdict.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0010
+  difficulty: medium
+  type: single
+  question: What is the main risk of auto-closing all alerts from a host that is usually benign, such as a vulnerability scanner?
+  choices:
+  - id: A
+    text: The scanner will stop working because alerts are closed automatically and the licence server notices
+    explanation: Incorrect. Closing alerts does not affect the scanner's operation.
+  - id: B
+    text: The SIEM will run out of storage
+    explanation: Incorrect. Auto-closing does not increase storage use.
+  - id: C
+    text: If the host is compromised, the attacker's activity will be auto-closed too
+    explanation: Correct. Blanket trust in a host creates a blind spot attackers can use.
+  - id: D
+    text: The alert volume will increase dramatically
+    explanation: Incorrect. Auto-closing reduces visible alert volume.
+  answer:
+  - C
+  explanation: Scope exceptions narrowly (time windows, target ranges, specific signatures) and watch for activity outside them.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0011
+  difficulty: medium
+  type: single
+  question: An analyst sees 'Mimikatz-like LSASS access' on a host, and the penetration-testing team confirms it is their tool during an approved test. How should the event be recorded?
+  choices:
+  - id: A
+    text: False positive, because penetration testers are not attackers and the alert should never fire for them
+    explanation: Incorrect. The behaviour was real; the rule was right to alert.
+  - id: B
+    text: True positive with impact requiring a full incident
+    explanation: Incorrect. The activity was authorised; verify scope but no incident.
+  - id: C
+    text: True negative
+    explanation: Incorrect. An alert was raised.
+  - id: D
+    text: Benign (authorised test) and noted as evidence the detection works
+    explanation: Correct. The detection correctly caught real behaviour performed with authorisation.
+  answer:
+  - D
+  explanation: Penetration tests often produce benign alerts that also validate detection coverage. Verify the test scope and timing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0012
+  difficulty: medium
+  type: single
+  question: Review the exhibit. The vulnerability scanner is 10.94.0.50 and the approved scan window is 22:00-02:00. Which alert needs further investigation?
+  exhibit: |
+    22:05 [1:9010010:1] LAB SSH version scan  10.94.0.50 -> 10.94.2.0/24
+    23:40 [1:9010022:1] LAB SMB probe         10.94.0.50 -> 10.94.3.0/24
+    03:15 [1:9010031:1] LAB RDP brute force   10.94.0.50 -> 10.94.9.12
+  choices:
+  - id: A
+    text: The alert at 03:15, because it falls outside the approved window
+    explanation: Correct. Scanner activity outside the window could mean misuse or compromise.
+  - id: B
+    text: The alert at 22:05, because it is the first scan alert of the night and mentions SSH
+    explanation: Incorrect. It falls inside the approved window.
+  - id: C
+    text: The alert at 23:40, because SMB scans are always malicious
+    explanation: Incorrect. SMB checks are a normal part of approved scanning.
+  - id: D
+    text: None, because all alerts come from the scanner and the scanner is always trusted
+    explanation: Incorrect. Trust must be bounded by the approved window.
+  answer:
+  - A
+  explanation: Benign context has limits (time, targets, techniques). Activity outside them is no longer automatically benign.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0013
+  difficulty: medium
+  type: single
+  question: Which statement correctly compares a false positive and a benign alert?
+  choices:
+  - id: A
+    text: A benign alert means the rule is broken and must be rewritten before it can be enabled again on the sensor
+    explanation: Incorrect. That is the usual remedy for false positives.
+  - id: B
+    text: A false positive misidentifies the activity; a benign alert identifies it correctly but it is authorised
+    explanation: Correct. The detection is wrong in one case and right but harmless in the other.
+  - id: C
+    text: Both mean that an attack occurred
+    explanation: Incorrect. Neither involves an attack.
+  - id: D
+    text: A false positive has impact, a benign alert has none
+    explanation: Incorrect. Neither has security impact.
+  answer:
+  - B
+  explanation: 'Ask: did the detected behaviour really happen? If no, false positive. If yes but authorised, benign.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0014
+  difficulty: medium
+  type: single
+  question: A DNS analytics rule alerts on very long subdomain queries. Investigation shows they come from an endpoint security product that encodes file hashes in DNS lookups to its vendor's reputation service. What is the verdict and best follow-up?
+  choices:
+  - id: A
+    text: False negative; disable DNS logging for the vendor domain and all similar long lookups
+    explanation: Incorrect. An alert fired, and disabling logging would create a blind spot.
+  - id: B
+    text: True positive; block the vendor's domain
+    explanation: Incorrect. Blocking would break a legitimate security service.
+  - id: C
+    text: Benign; document the vendor domain as a known exception for this rule
+    explanation: Correct. The DNS pattern is real but legitimate; a narrow exception prevents repeated triage.
+  - id: D
+    text: True negative; no follow-up
+    explanation: Incorrect. An alert fired, so it is not a true negative.
+  answer:
+  - C
+  explanation: Some legitimate software looks like tunnelling. Exceptions should name the exact domain and be reviewed periodically.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0015
+  difficulty: medium
+  type: single
+  question: An alert fires for 'New local administrator account created' on a server. The change-management system shows an approved request for a new service account on that server two days earlier, but for a different account name. What should the analyst conclude?
+  choices:
+  - id: A
+    text: Benign, because a similar change was approved for the same server two days earlier by the change board
+    explanation: Incorrect. A different name and time do not match the approval.
+  - id: B
+    text: False positive, because account creation cannot be detected reliably
+    explanation: Incorrect. Account creation events are reliable Windows events.
+  - id: C
+    text: True negative
+    explanation: Incorrect. An alert was raised.
+  - id: D
+    text: The evidence does not support a benign verdict yet; the mismatch needs follow-up
+    explanation: Correct. The approval does not match the account created, so authorisation is not proven.
+  answer:
+  - D
+  explanation: Benign requires matching evidence. Partial matches are leads for verification, not closure.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0016
+  difficulty: medium
+  type: single
+  question: Why can an allow-list entry for a benign recurring alert become a security problem over time?
+  choices:
+  - id: A
+    text: The environment changes, and the entry may later hide malicious activity
+    explanation: Correct. Hosts are repurposed and attackers abuse trusted paths; stale entries create blind spots.
+  - id: B
+    text: Allow-list entries increase the false positive rate of every rule in the SIEM
+    explanation: Incorrect. They suppress alerts, so they cannot raise false positives.
+  - id: C
+    text: Allow-lists encrypt alert data
+    explanation: Incorrect. Allow-lists do not encrypt anything.
+  - id: D
+    text: Allow-lists require the IDS to run inline
+    explanation: Incorrect. They work in any deployment mode.
+  answer:
+  - A
+  explanation: Give exceptions an owner, a reason and an expiry or review date.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which verdict is best supported, and why?
+  exhibit: |
+    Ticket CHG-55120: "Collect application logs from app07 for vendor support" approved for CORP\adm_rsingh 10:00-11:00
+    EDR on app07 (10:22-10:31, user CORP\adm_rsingh):
+      copy C:\App\logs\*.log \\10.94.1.25\share\
+      rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump 624 C:\Temp\l.dmp full
+      net user helpdesk2 * /add & net localgroup administrators helpdesk2 /add
+  choices:
+  - id: A
+    text: 'Benign: the admin account and ticket match, so all activity is authorised regardless of what was executed'
+    explanation: Incorrect. The actions do not match the ticket's purpose.
+  - id: B
+    text: 'Not benign: the commands go beyond the approved task and include credential theft'
+    explanation: Correct. The ticket covers log collection, but the activity dumps credentials and adds a user.
+  - id: C
+    text: 'False positive: the EDR misread the commands'
+    explanation: Incorrect. The commands are logged verbatim and are real.
+  - id: D
+    text: 'True negative: the activity was approved'
+    explanation: Incorrect. An alert fired, and the activity was not fully approved.
+  answer:
+  - B
+  explanation: A valid ticket does not cover actions outside its scope. Compare actions, not just identities.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0018
+  difficulty: hard
+  type: single
+  question: A SOC measures that 70% of its closed alerts are 'benign'. Which improvement would most reduce this load without weakening detection?
+  choices:
+  - id: A
+    text: Disable every rule that has ever produced a benign alert in the past twelve months of operation
+    explanation: Incorrect. Many good rules occasionally fire on approved activity.
+  - id: B
+    text: Hire more analysts and keep the rules unchanged
+    explanation: Incorrect. This adds cost without reducing waste.
+  - id: C
+    text: Enrich alerts with asset roles, schedules and approved-tool context so known benign cases are scored lower
+    explanation: Correct. Context lets the SIEM recognise approved patterns while keeping alerts for anything outside them.
+  - id: D
+    text: Reclassify all benign alerts as true negatives
+    explanation: Incorrect. Relabelling does not reduce work and misuses the definitions.
+  answer:
+  - C
+  explanation: Context enrichment (CMDB, identity, change calendar, scanner lists) is the main lever against benign alert volume.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two signals suggest that an alert from a normally benign IT automation server might now be malicious? (Choose two.)
+  choices:
+  - id: A
+    text: The server runs its usual nightly patch job
+    explanation: Incorrect. This is expected behaviour.
+  - id: B
+    text: The server runs a command never seen in its automation history
+    explanation: Correct. New behaviour from a trusted system deserves investigation.
+  - id: C
+    text: The server's alerts appear at the usual time
+    explanation: Incorrect. Normal timing is consistent with benign activity.
+  - id: D
+    text: The server connects to an external IP address that has no business relationship
+    explanation: Correct. Automation servers normally talk to internal systems and known vendors.
+  - id: E
+    text: The server uses its documented service account
+    explanation: Incorrect. Expected identity is consistent with benign activity.
+  answer:
+  - B
+  - D
+  explanation: Baseline the behaviour of trusted systems; deviations are high-value signals because attackers love trusted paths.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0020
+  difficulty: hard
+  type: single
+  question: An analyst marks a 'PowerShell download cradle' alert as benign because the user is a developer. No ticket exists, and the downloaded script came from a paste site. What is wrong with this decision?
+  choices:
+  - id: A
+    text: Nothing is wrong, because developers are allowed to run any PowerShell command they choose at any time
+    explanation: Incorrect. Being a developer is not blanket authorisation.
+  - id: B
+    text: PowerShell alerts can never be benign
+    explanation: Incorrect. PowerShell is widely used legitimately; each case needs evidence.
+  - id: C
+    text: The alert should be marked as a true negative instead
+    explanation: Incorrect. An alert fired, so it is not a true negative.
+  - id: D
+    text: Role alone does not establish authorisation; the source and content must be verified
+    explanation: Correct. Developers are targeted too, and paste-site scripts are common attacker staging.
+  answer:
+  - D
+  explanation: Benign needs positive evidence (approval, expected source, expected content), not assumptions about the user.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0021
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A rule alerts on 'Large outbound transfer > 1 GB'. Classify each event.
+  exhibit: |
+    1  10.94.5.10 -> backup.example.com      3.2 GB  01:00  (nightly off-site backup, documented)
+    2  10.94.6.44 -> 203.0.113.77 (rclone)   1.8 GB  02:40  (HR export, no approval, user on leave)
+    3  10.94.7.20 -> cdn-upload.example.com  1.1 GB  09:15  (marketing weekly video upload, approved)
+  choices:
+  - id: A
+    text: 1 benign; 2 true positive with impact; 3 benign
+    explanation: Correct. Line 1 and 3 match documented jobs; line 2 is an unapproved upload of sensitive data.
+  - id: B
+    text: All three are false positives because large transfers are common in any organisation of this size
+    explanation: Incorrect. Each transfer really occurred; the question is authorisation.
+  - id: C
+    text: All three are true positives with impact
+    explanation: Incorrect. Lines 1 and 3 are approved.
+  - id: D
+    text: 1 false negative; 2 benign; 3 true negative
+    explanation: Incorrect. Alerts fired for all three, and line 2 is unauthorised.
+  answer:
+  - A
+  explanation: 'Same detection, different verdicts: authorisation and content decide.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.e-q0022
+  difficulty: hard
+  type: single
+  question: A detection fires on 'Domain admin logon to a workstation'. The admin was rebuilding that workstation under an approved ticket, but the same logon also left cached domain admin credentials on it. How should the analyst record the event?
+  choices:
+  - id: A
+    text: True positive with impact, because any domain admin logon to any workstation proves that the domain is compromised
+    explanation: Incorrect. The logon was approved; there is no evidence of an attacker.
+  - id: B
+    text: Benign activity, plus a hygiene finding because privileged credentials were exposed on a workstation
+    explanation: Correct. The logon was authorised, but it created a credential-theft risk worth reporting.
+  - id: C
+    text: False positive, because the rule should ignore approved tickets
+    explanation: Incorrect. The rule correctly detected the logon; it cannot read tickets.
+  - id: D
+    text: False negative, because the risky logon should have been blocked
+    explanation: Incorrect. An alert was raised.
+  answer:
+  - B
+  explanation: Benign does not mean 'nothing to learn'. Approved activity can still reveal weak practices (tiering violations) that attackers exploit.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
