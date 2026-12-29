@@ -1,0 +1,593 @@
+certification: ccnacbr-200-201-v1.2
+topic: '1.1'
+questions:
+- id: ccnacbr-200-201-v1.2-1.1-q0001
+  difficulty: easy
+  type: single
+  question: A SOC ticket says an attacker read a payroll export from a misconfigured file share but changed nothing. Which
+    CIA property was violated?
+  choices:
+  - id: A
+    text: Confidentiality
+    explanation: Correct. Data was disclosed to an unauthorised party.
+  - id: B
+    text: Integrity
+    explanation: Incorrect. Nothing was modified, so integrity still holds.
+  - id: C
+    text: Availability
+    explanation: Incorrect. The share and the file stayed usable for authorised staff.
+  - id: D
+    text: Accountability of actions
+    explanation: Incorrect. Accountability is a related property about tracing actions, not one of the three CIA properties.
+  answer:
+  - A
+  explanation: Confidentiality means only authorised subjects can read data. Unauthorised reading, copying or exfiltration
+    breaks it even when the data is left untouched.
+  references:
+  - https://csrc.nist.gov/glossary/term/confidentiality
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0002
+  difficulty: easy
+  type: single
+  question: An analyst sees that the hash of a deployed web application file no longer matches the hash recorded at release
+    time. Which property is the file-integrity monitoring tool protecting?
+  choices:
+  - id: A
+    text: Availability
+    explanation: Incorrect. The file is still served, so availability is not what the hash measures.
+  - id: B
+    text: Integrity
+    explanation: Correct. A hash mismatch shows the file was changed after release.
+  - id: C
+    text: Authenticity of the user
+    explanation: Incorrect. User authenticity is proved by authentication, not by file hashes.
+  - id: D
+    text: Confidentiality
+    explanation: Incorrect. Hashing does not hide content; it detects change.
+  answer:
+  - B
+  explanation: File-integrity monitoring compares current hashes with a trusted baseline. Any unplanned difference is an integrity
+    event that needs review.
+  references:
+  - https://csrc.nist.gov/glossary/term/integrity
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0003
+  difficulty: easy
+  type: single
+  question: A SYN flood exhausts the connection table of a public web server so customers receive time-outs. Which CIA property
+    is under attack?
+  choices:
+  - id: A
+    text: Availability
+    explanation: Correct. Legitimate users cannot use the service when they need it.
+  - id: B
+    text: Non-repudiation
+    explanation: Incorrect. Non-repudiation concerns proof of origin, which a flood does not affect.
+  - id: C
+    text: Integrity
+    explanation: Incorrect. The flood does not modify stored data or code.
+  - id: D
+    text: Confidentiality
+    explanation: Incorrect. No data is disclosed by a SYN flood.
+  answer:
+  - A
+  explanation: Denial-of-service attacks target availability. Controls include SYN cookies, rate limiting, upstream scrubbing
+    and redundant capacity.
+  references:
+  - https://csrc.nist.gov/glossary/term/availability
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0004
+  difficulty: easy
+  type: single
+  question: Which control mainly supports confidentiality of data sent between a branch office and the data center over the
+    internet?
+  choices:
+  - id: A
+    text: A second WAN link from a different provider
+    explanation: Incorrect. Redundant links support availability, not secrecy.
+  - id: B
+    text: A nightly backup of the branch file server
+    explanation: Incorrect. Backups support availability and recovery.
+  - id: C
+    text: An IPsec VPN that encrypts the traffic
+    explanation: Correct. Encryption in transit stops eavesdroppers from reading the data.
+  - id: D
+    text: A checksum appended to every file transfer
+    explanation: Incorrect. A checksum detects change (integrity) but does not hide content.
+  answer:
+  - C
+  explanation: Confidentiality controls include encryption in transit and at rest, access control and data classification.
+    Redundancy and backups are availability controls; checksums are integrity controls.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0005
+  difficulty: easy
+  type: single
+  question: Which mechanism provides non-repudiation for an approved purchase order sent by email?
+  choices:
+  - id: A
+    text: TLS encryption between the sending and receiving mail servers
+    explanation: Incorrect. Transport encryption protects the hop, not proof of who wrote the message.
+  - id: B
+    text: Storing the message in a RAID 1 mailbox volume
+    explanation: Incorrect. RAID protects availability of the storage.
+  - id: C
+    text: A digital signature created with the sender's private key
+    explanation: Correct. Only the holder of the private key could have produced the signature.
+  - id: D
+    text: A shared-key HMAC known to both parties
+    explanation: Incorrect. Either party holding the shared key could have produced the HMAC, so it cannot prove origin to
+      a third party.
+  answer:
+  - C
+  explanation: Non-repudiation is usually listed beside the CIA triad. It needs an asymmetric signature tied to one identity;
+    symmetric MACs prove integrity but not which of the key holders acted.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0006
+  difficulty: easy
+  type: single
+  question: During an incident review, the team notes that cleared Windows security logs made it impossible to show which
+    administrator changed a firewall rule. Which property related to the CIA triad was lost?
+  choices:
+  - id: A
+    text: Confidentiality of the rule base
+    explanation: Incorrect. Nobody is said to have read the rules without authorisation.
+  - id: B
+    text: Availability of the firewall
+    explanation: Incorrect. The firewall kept running; the problem is missing evidence.
+  - id: C
+    text: Authentication of the firewall
+    explanation: Incorrect. The firewall's identity is not in question.
+  - id: D
+    text: Accountability
+    explanation: Correct. Actions can no longer be traced to the subject who performed them.
+  answer:
+  - D
+  explanation: Accountability (the accounting in AAA) depends on complete, protected audit logs. Clearing logs also violates
+    the integrity of the audit trail itself.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0007
+  difficulty: medium
+  type: single
+  question: A ransomware operator first copies a customer database to an external server and then encrypts the original files.
+    Which statement classifies the impact correctly?
+  choices:
+  - id: A
+    text: Integrity and availability are affected, but confidentiality is not
+    explanation: Incorrect. The external copy is a disclosure, so confidentiality is affected.
+  - id: B
+    text: Only confidentiality is affected because the data left the network
+    explanation: Incorrect. This ignores that the originals are now changed and unusable.
+  - id: C
+    text: Confidentiality, integrity and availability are all affected
+    explanation: Correct. Theft breaks confidentiality, encryption changes data and blocks access.
+  - id: D
+    text: Only availability is affected because the files are encrypted
+    explanation: Incorrect. This ignores the earlier theft and the modification of the files.
+  answer:
+  - C
+  explanation: Double-extortion ransomware hits all three properties. Analysts should classify each effect separately because
+    each drives a different response, such as breach notification for the theft and restore from backup for the encryption.
+  references:
+  - https://www.cisa.gov/stopransomware
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0008
+  difficulty: medium
+  type: single
+  question: A security team sets account lockout to three failed attempts. Attackers then script failed logins against every
+    user name and lock the whole help desk out. What does this illustrate?
+  choices:
+  - id: A
+    text: That availability attacks can only come from network floods and never from abuse of application logic
+    explanation: Incorrect. Logic abuse like mass lockout is also a denial-of-service technique.
+  - id: B
+    text: That lockout policies provide no confidentiality benefit at all
+    explanation: Incorrect. Lockout slows password guessing, which does help confidentiality.
+  - id: C
+    text: A failure of integrity, because the password database was modified
+    explanation: Incorrect. Lock counters change, but the impact described is loss of access.
+  - id: D
+    text: A control that protects confidentiality has been turned against availability
+    explanation: Correct. Lockout guards accounts but can be abused to deny service.
+  answer:
+  - D
+  explanation: CIA properties are often in tension. Designers balance lockout thresholds, use progressive delays or risk-based
+    checks so that a confidentiality control does not become an easy availability attack.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0009
+  difficulty: medium
+  type: single
+  question: Which pair of controls most directly protects the integrity of system logs sent to a central collector?
+  choices:
+  - id: A
+    text: Larger disks on the collector and longer retention
+    explanation: Incorrect. Capacity helps keep logs available, not unaltered.
+  - id: B
+    text: Signed or hashed log batches stored on write-once storage
+    explanation: Correct. Hashes or signatures detect change and write-once storage prevents it.
+  - id: C
+    text: Encrypting the log channel with TLS and limiting who can read the index
+    explanation: Incorrect. TLS protects data in transit, but read restrictions are about confidentiality.
+  - id: D
+    text: Running two collectors behind a load balancer
+    explanation: Incorrect. Redundancy supports availability of the collector.
+  answer:
+  - B
+  explanation: Log integrity matters because attackers try to erase traces. Hash chains, digital signatures, WORM storage
+    and strict write permissions let investigators trust the evidence.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0010
+  difficulty: medium
+  type: single
+  question: A cloud administrator encrypts a storage bucket with a customer-managed key, then the key is deleted by mistake
+    with no backup. Which property is now at greatest risk?
+  choices:
+  - id: A
+    text: Confidentiality
+    explanation: Incorrect. Losing the key does not expose the data to anyone.
+  - id: B
+    text: Integrity
+    explanation: Incorrect. The ciphertext has not been changed.
+  - id: C
+    text: Non-repudiation
+    explanation: Incorrect. No signed transaction depends on the deleted key.
+  - id: D
+    text: Availability
+    explanation: Correct. The data still exists but nobody can decrypt it, so it is unusable.
+  answer:
+  - D
+  explanation: Encryption protects confidentiality but adds an availability dependency on key management. Key backup, deletion
+    waiting periods and separation of duties reduce this risk.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0011
+  difficulty: medium
+  type: single
+  question: An attacker on the same Wi-Fi network performs an ARP spoofing attack and silently changes the bank account number
+    in an invoice being uploaded. Which properties are violated?
+  choices:
+  - id: A
+    text: Confidentiality and integrity
+    explanation: Correct. The attacker reads traffic in the path and alters its content.
+  - id: B
+    text: Confidentiality and availability
+    explanation: Incorrect. The changed account number is an integrity violation, and service was not denied.
+  - id: C
+    text: Integrity only
+    explanation: Incorrect. Intercepting the traffic also exposed its content to the attacker.
+  - id: D
+    text: Availability only
+    explanation: Incorrect. The upload still succeeds, so availability is not the main impact.
+  answer:
+  - A
+  explanation: A man-in-the-middle position allows both eavesdropping and modification. TLS with certificate validation protects
+    against both, and out-of-band checks of payment details reduce fraud.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0012
+  difficulty: medium
+  type: single
+  question: Which SOC observation most strongly suggests an integrity incident rather than a confidentiality incident?
+  exhibit: |
+    2026-03-04T02:11:09Z host=web01 fim: /var/www/html/index.php sha256 changed
+    2026-03-04T02:11:09Z host=web01 fim: owner=www-data size 4812 -> 5391
+    2026-03-04T02:11:10Z host=web01 change-ticket: none
+  choices:
+  - id: A
+    text: A user downloading the public home page many times
+    explanation: Incorrect. Reading public content breaks no CIA property.
+  - id: B
+    text: A large outbound transfer from the web server to an unknown external address at 02:00
+    explanation: Incorrect. That pattern points to data theft, a confidentiality issue.
+  - id: C
+    text: A spike in HTTP 503 errors returned to customers
+    explanation: Incorrect. 503 errors point to an availability problem.
+  - id: D
+    text: An unplanned change to a web page file with no matching change ticket
+    explanation: Correct. Unapproved modification of content is the definition of an integrity event.
+  answer:
+  - D
+  explanation: The exhibit shows file-integrity monitoring detecting a changed index.php without an approved change. That
+    points to defacement or a web shell, both integrity violations that need investigation.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0013
+  difficulty: medium
+  type: multiple
+  question: Which statements about the CIA triad are true? (Choose two.)
+  choices:
+  - id: A
+    text: Hashing data protects its confidentiality
+    explanation: Incorrect. Hashes detect change; they do not keep data secret in transit or at rest.
+  - id: B
+    text: Availability is outside the scope of security and belongs to operations only
+    explanation: Incorrect. Availability is one of the three core security properties.
+  - id: C
+    text: Integrity only applies to data at rest, not to data in transit
+    explanation: Incorrect. Data in transit can be altered by a man-in-the-middle, so integrity applies there too.
+  - id: D
+    text: Backups and redundant links are primarily availability controls
+    explanation: Correct. They keep data and services usable after failures or attacks.
+  - id: E
+    text: One incident can violate more than one CIA property at the same time
+    explanation: Correct. Many incidents, such as ransomware with data theft, affect several properties.
+  answer:
+  - D
+  - E
+  explanation: 'The CIA triad applies to data in all states and to systems. Controls map to properties: encryption for confidentiality,
+    hashes and signatures for integrity, redundancy and backups for availability.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0014
+  difficulty: medium
+  type: single
+  question: A hospital places a read-only copy of patient allergy data on every ward workstation so clinicians can still see
+    it during a network outage. Which property does this design favour?
+  choices:
+  - id: A
+    text: Availability
+    explanation: Correct. Data stays usable when the central system cannot be reached.
+  - id: B
+    text: Integrity
+    explanation: Incorrect. Read-only copies stop local edits but are not the main purpose of the design.
+  - id: C
+    text: Non-repudiation
+    explanation: Incorrect. The design does not prove who did what.
+  - id: D
+    text: Confidentiality
+    explanation: Incorrect. More copies on more devices increase exposure rather than reduce it.
+  answer:
+  - A
+  explanation: Design choices often trade one property for another. Extra copies favour availability, so they need compensating
+    confidentiality controls such as disk encryption and screen locks.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0015
+  difficulty: medium
+  type: single
+  question: Which threat to confidentiality is hardest to detect with network monitoring alone?
+  choices:
+  - id: A
+    text: A host sending a 4 GB compressed archive to a personal cloud storage service late at night
+    explanation: Incorrect. Flow records and proxy logs show this kind of transfer.
+  - id: B
+    text: Cleartext FTP logins crossing the core switch
+    explanation: Incorrect. A network sensor would see the cleartext credentials.
+  - id: C
+    text: A workstation querying many long random-looking DNS subdomains
+    explanation: Incorrect. DNS logging can reveal tunnelling patterns.
+  - id: D
+    text: An authorised user photographing sensitive records on screen with a personal phone
+    explanation: Correct. No traffic crosses the monitored network, so network tools see nothing.
+  answer:
+  - D
+  explanation: Network telemetry only sees data that travels over the network. Physical or visual leaks need administrative
+    controls, endpoint controls and user awareness instead.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0016
+  difficulty: medium
+  type: single
+  question: A database administrator updates prices in the production database directly, skipping the change process, and
+    enters a wrong value. No attacker is involved. Is this an integrity issue?
+  choices:
+  - id: A
+    text: No, because integrity only covers changes made by external attackers
+    explanation: Incorrect. Accidental and insider changes also break integrity.
+  - id: B
+    text: Yes, because integrity also covers unauthorised or improper changes made by insiders, including errors
+    explanation: Correct. Integrity is about data being accurate and changed only through authorised, intended processes.
+  - id: C
+    text: No, because the administrator had valid credentials, so every change they make is authorised by definition and cannot
+      break integrity
+    explanation: Incorrect. Having access is not the same as following the authorised change process.
+  - id: D
+    text: Yes, but only if the database files were also encrypted by the administrator
+    explanation: Incorrect. Encryption is not required for an integrity issue.
+  answer:
+  - B
+  explanation: Integrity is broken by any improper modification, malicious or accidental. Change control, separation of duties
+    and audit trails reduce the risk.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0017
+  difficulty: hard
+  type: single
+  question: A company wants to prove to auditors that archived financial records have not changed in seven years. Which approach
+    gives the strongest assurance?
+  choices:
+  - id: A
+    text: Encrypt the archive with AES-256 and restrict the decryption key to two named senior administrators in finance
+    explanation: Incorrect. Encryption protects confidentiality; key holders could still replace the archive.
+  - id: B
+    text: Store records on WORM storage and keep signed hash manifests that are verified on a schedule
+    explanation: Correct. The data cannot be rewritten and any change would fail signature checks.
+  - id: C
+    text: Allow only the finance group to read the archive share and log their access
+    explanation: Incorrect. Read controls and logging do not prevent or detect modification on their own.
+  - id: D
+    text: Replicate the archive to a second data center every night
+    explanation: Incorrect. Replication copies changes too, so it protects availability, not integrity.
+  answer:
+  - B
+  explanation: Long-term integrity assurance combines immutability (write-once media or object lock) with cryptographic evidence
+    (hashes, signatures, trusted time stamps) checked regularly.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0018
+  difficulty: hard
+  type: single
+  question: An organization moves its VPN concentrator behind a DDoS scrubbing service and adds a second concentrator in another
+    region. Then it enables full packet decryption on the scrubbing provider to improve filtering. Which new concern does
+    the last step introduce?
+  choices:
+  - id: A
+    text: Availability, because scrubbing services always add downtime
+    explanation: Incorrect. Scrubbing is designed to improve availability.
+  - id: B
+    text: Integrity, because decryption changes every payload byte
+    explanation: Incorrect. Decryption followed by re-encryption does not by itself alter the content.
+  - id: C
+    text: Confidentiality, because a third party can now see decrypted traffic
+    explanation: Correct. Decrypting at the provider exposes content outside the organization's control.
+  - id: D
+    text: Accountability, because VPN users can no longer be identified
+    explanation: Incorrect. User identification is not affected by upstream decryption.
+  answer:
+  - C
+  explanation: Improving one property can weaken another. Giving a provider decryption keys trades confidentiality for better
+    availability, so it needs contracts, key controls and risk acceptance.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0019
+  difficulty: hard
+  type: single
+  question: Which scenario is primarily an integrity violation even though the attacker never changes any stored data?
+  choices:
+  - id: A
+    text: An attacker reads cached session credentials from browser memory on a shared kiosk and reuses them later
+    explanation: Incorrect. Reading secrets is a confidentiality violation.
+  - id: B
+    text: An attacker copies a public price list from the website
+    explanation: Incorrect. Copying public data breaks no CIA property.
+  - id: C
+    text: An attacker replays a captured, valid "transfer funds" request so the action runs twice
+    explanation: Correct. The system state is improperly changed by an unauthorised repeat transaction.
+  - id: D
+    text: An attacker floods the payment API until it rejects requests
+    explanation: Incorrect. That is an availability violation.
+  answer:
+  - C
+  explanation: Integrity covers the correctness of transactions and system state, not only stored files. Anti-replay protections
+    such as nonces, timestamps and sequence numbers protect it.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0020
+  difficulty: hard
+  type: single
+  question: A SOC analyst must rank three open alerts by CIA impact for a hospital where patient safety depends on real-time
+    systems. Which alert most likely deserves the highest priority?
+  exhibit: |
+    A1 Medication-dispensing cabinets report "server unreachable" on two wards
+    A2 One user forwarded an internal staff rota to a personal mailbox
+    A3 FIM reports a changed banner text on the public visitor web page
+  choices:
+  - id: A
+    text: A1, because loss of availability of clinical systems can directly harm patients
+    explanation: Correct. In this business context availability failures carry the highest impact.
+  - id: B
+    text: A2, because confidentiality incidents always outrank other alert types
+    explanation: Incorrect. No CIA property always ranks first; impact depends on the business.
+  - id: C
+    text: A3, because any integrity change on a public site must be handled first
+    explanation: Incorrect. A banner change is low impact compared with clinical outage.
+  - id: D
+    text: All three have equal priority because each violates one CIA property
+    explanation: Incorrect. Priority depends on impact, not just on which property is touched.
+  answer:
+  - A
+  explanation: Which CIA property matters most depends on the organization. In clinical environments, availability of safety
+    systems can outrank a minor data leak or a cosmetic integrity change.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0021
+  difficulty: hard
+  type: multiple
+  question: Which statements about integrity controls are accurate? (Choose two.)
+  choices:
+  - id: A
+    text: A CRC-32 checksum reliably detects deliberate tampering by an attacker
+    explanation: Incorrect. CRCs catch accidental errors; attackers can forge matching values.
+  - id: B
+    text: Digital signatures only protect confidentiality
+    explanation: Incorrect. Signatures provide integrity and non-repudiation, not secrecy.
+  - id: C
+    text: An HMAC proves a message was not altered by anyone lacking the shared key
+    explanation: Correct. HMAC gives integrity and origin assurance between key holders.
+  - id: D
+    text: A plain SHA-256 hash sent alongside a file over the same channel can be replaced by a man-in-the-middle
+    explanation: Correct. An attacker who changes the file can also recompute the hash.
+  - id: E
+    text: Encrypting a file with AES-CBC alone guarantees nobody can modify the ciphertext undetected
+    explanation: Incorrect. Unauthenticated encryption modes do not detect tampering.
+  answer:
+  - C
+  - D
+  explanation: A hash is only trustworthy if it comes over a protected channel or is signed. Keyed MACs, digital signatures
+    and authenticated encryption (such as AES-GCM) give tamper detection against attackers.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: ccnacbr-200-201-v1.2-1.1-q0022
+  difficulty: hard
+  type: single
+  question: A DLP alert shows an employee uploading a design file to a personal cloud drive. Later the file appears, altered,
+    on a competitor's site. Which classification best fits the incident record?
+  choices:
+  - id: A
+    text: Availability breach, because the company lost exclusive use of the file
+    explanation: Incorrect. The file remains usable internally.
+  - id: B
+    text: Confidentiality breach of the original data; the altered public copy does not change the integrity of the company's
+      master file
+    explanation: Correct. The company's master stays intact; the harm is disclosure.
+  - id: C
+    text: Integrity breach, because the file was changed after leaving the company
+    explanation: Incorrect. Changes to a stolen copy do not alter the company's own data.
+  - id: D
+    text: No CIA impact, because the employee had authorised access to the file
+    explanation: Incorrect. Authorised access does not authorise disclosure to outsiders.
+  answer:
+  - B
+  explanation: Classify impact by what happened to the organization's own assets. The master file is unchanged and available;
+    the data was disclosed without authorisation, which is a confidentiality breach.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
