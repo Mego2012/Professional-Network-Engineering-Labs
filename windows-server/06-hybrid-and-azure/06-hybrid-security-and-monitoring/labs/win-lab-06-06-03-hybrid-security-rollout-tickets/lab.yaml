@@ -1,0 +1,45 @@
+id: win-lab-06-06-03-hybrid-security-rollout-tickets
+title: "Hybrid Security Rollout - Password Protection to Enforced, Defender for Servers Scope, Recommendations and a Blocked MDE Extension"
+track: windows-server
+module: 06-hybrid-and-azure/06-hybrid-security-and-monitoring
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 6.1.h Defender for Servers; 6.2.b Entra Password Protection for AD DS"
+  - "Modern AZ-802 7.2.f troubleshoot VM and Azure Arc extension issues (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:6.1.h"
+  - "az-802:6.2.b"
+  - "az-802:7.2.f"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "End state of lab 06-06-01 (Defender for Servers P1, Password Protection in audit mode on DC01)"
+  - "A second DC (DC02, Windows Server 2025 evaluation) without the DC agent; Entra ID P1 trial still active"
+  - "Azure subscription you own; cost drivers: Defender for Servers per server-hour, one B2s VM"
+summary: >-
+  Move Password Protection from audit to enforced after reviewing audit events, cover every DC, decide Defender for
+  Servers scope per machine, work through recommendations, and close four tickets - a rejected password, a DC without
+  the agent, a blocked MDE extension on an Arc server and a development VM that should not be billed.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DC agent, 10.0.100.10"}
+  - {name: DC02, type: server, image: "Windows Server 2025 evaluation", role: "DC (no agent at start), 10.0.100.11"}
+  - {name: PROXY01, type: server, image: "Windows Server 2025 evaluation", role: "Password Protection proxy, 10.0.100.25"}
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 evaluation + Azure Connected Machine agent"
+    role: "Arc-enabled server, 10.0.100.20"
+    config: scripts/Invoke-LabSecurityTicket.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "rg-lab-06-06-03: VM-AZ01 (production), VM-DEV01 (development), Defender for Cloud, Entra tenant"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "PROXY01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "LAB-SW:uplink", b: "AZURE:nat0", note: "outbound HTTPS 443 only"}
