@@ -1,0 +1,520 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.2.b
+questions:
+- id: ccnacbr-200-201-v1.2-2.2.b-q0001
+  difficulty: easy
+  type: single
+  question: What type of data does NetFlow provide to a security analyst?
+  choices:
+  - id: A
+    text: Summary records of conversations, with addresses, ports and counters
+    explanation: Correct. NetFlow exports flow records describing who talked to whom, when and how much.
+  - id: B
+    text: Complete copies of every packet including the application payload bytes
+    explanation: Incorrect. That is full packet capture.
+  - id: C
+    text: Signature-based alerts that name the exploit that was used in the attack
+    explanation: Incorrect. Alerts come from IDS/IPS.
+  - id: D
+    text: Logs of user logins collected from Windows domain controllers
+    explanation: Incorrect. Authentication logs come from hosts, not NetFlow.
+  answer:
+  - A
+  explanation: 'NetFlow is session/flow metadata: it shows communication patterns without content.'
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0002
+  difficulty: easy
+  type: single
+  question: Which set of fields traditionally defines a flow in NetFlow?
+  choices:
+  - id: A
+    text: Username, host name, process name and parent process identifier
+    explanation: Incorrect. These are endpoint telemetry fields.
+  - id: B
+    text: URL, HTTP method, user agent and response code
+    explanation: Incorrect. These are proxy/transaction fields.
+  - id: C
+    text: MAC address, VLAN, switch port and spanning-tree role
+    explanation: Incorrect. These are layer 2 attributes, not the classic flow key.
+  - id: D
+    text: Source and destination IP, ports, protocol, ToS and input interface
+    explanation: Correct. The classic NetFlow v5 key fields identify a unidirectional flow.
+  answer:
+  - D
+  explanation: A flow is a unidirectional set of packets sharing key fields. Bidirectional conversations appear as two flows
+    unless stitched by the collector.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0003
+  difficulty: easy
+  type: single
+  question: Which NetFlow version introduced template-based, flexible record formats?
+  choices:
+  - id: A
+    text: Version 5
+    explanation: Incorrect. v5 has a fixed record format.
+  - id: B
+    text: Version 1
+    explanation: Incorrect. v1 is the original fixed format.
+  - id: C
+    text: Version 9
+    explanation: Correct. NetFlow v9 (RFC 3954) uses templates to describe record fields.
+  - id: D
+    text: Version 7
+    explanation: Incorrect. v7 is a fixed format variant for some switches.
+  answer:
+  - C
+  explanation: Templates let exporters send new field types, a design carried into IPFIX (RFC 7011).
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0004
+  difficulty: easy
+  type: single
+  question: What is IPFIX in relation to NetFlow?
+  choices:
+  - id: A
+    text: A Cisco firewall feature that blocks flows matching a threat list
+    explanation: Incorrect. IPFIX exports data; it does not block.
+  - id: B
+    text: The IETF standard flow-export protocol derived from NetFlow v9
+    explanation: Correct. IPFIX standardized and extended NetFlow v9 concepts.
+  - id: C
+    text: A packet-capture file format used by Wireshark and tcpdump for storage
+    explanation: Incorrect. That is pcap/pcapng.
+  - id: D
+    text: A routing protocol that distributes flow statistics between routers
+    explanation: Incorrect. IPFIX is not a routing protocol.
+  answer:
+  - B
+  explanation: IPFIX is sometimes called NetFlow v10 and uses templates and information elements.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0005
+  difficulty: easy
+  type: single
+  question: Which component receives, stores and analyzes NetFlow records?
+  choices:
+  - id: A
+    text: A flow exporter
+    explanation: Incorrect. The exporter (router, switch, firewall) creates and sends the records.
+  - id: B
+    text: A flow collector
+    explanation: Correct. Exporters send records to a collector for storage and analysis.
+  - id: C
+    text: A SPAN destination port
+    explanation: Incorrect. SPAN copies packets, not flow records.
+  - id: D
+    text: A syslog relay
+    explanation: Incorrect. Syslog relays forward log messages, not flow exports.
+  answer:
+  - B
+  explanation: Exporters build flow cache entries and export them; collectors such as Secure Network Analytics analyze them.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0006
+  difficulty: easy
+  type: single
+  question: Which security question can NetFlow answer best?
+  choices:
+  - id: A
+    text: Which internal hosts talked to a known malicious IP address last week?
+    explanation: Correct. Flow records keep who-talked-to-whom history efficiently.
+  - id: B
+    text: What exact command did the attacker type in the SSH session last week?
+    explanation: Incorrect. Commands are encrypted payload.
+  - id: C
+    text: Which file name was inside the encrypted ZIP attachment?
+    explanation: Incorrect. File names in attachments require content inspection.
+  - id: D
+    text: What password was used in the failed login attempt?
+    explanation: Incorrect. Passwords are not in flow records.
+  answer:
+  - A
+  explanation: Long flow retention makes NetFlow ideal for scoping contact with indicators across time.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What is the most likely activity?
+  exhibit: |
+    Start     Src IP        SrcPort  Dst IP        DstPort Proto Pkts  Bytes
+    02:00:01  10.10.4.31    49822    203.0.113.80  443     TCP   41k   3.9 GB
+    02:00:01  203.0.113.80  443      10.10.4.31    49822   TCP   22k   1.2 MB
+  choices:
+  - id: A
+    text: A large software download to 10.10.4.31 from an update server on the internet
+    explanation: Incorrect. A download would show most bytes inbound to the host.
+  - id: B
+    text: A port scan from 203.0.113.80 against many ports of the internal host 10.10.4.31
+    explanation: Incorrect. Only one port pair is used.
+  - id: C
+    text: A DNS amplification attack against 10.10.4.31
+    explanation: Incorrect. The traffic is TCP 443, not UDP 53.
+  - id: D
+    text: A large upload from 10.10.4.31 to an external host, possibly exfiltration
+    explanation: Correct. Outbound bytes far exceed inbound bytes at an unusual hour.
+  answer:
+  - D
+  explanation: Asymmetric byte counts and timing in flow data are classic exfiltration indicators even when content is encrypted.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0008
+  difficulty: medium
+  type: single
+  question: Why is a NetFlow record typically much smaller than the traffic it describes?
+  choices:
+  - id: A
+    text: It compresses each packet with gzip before export to the collector
+    explanation: Incorrect. Flow export does not compress packets.
+  - id: B
+    text: It stores only every hundredth packet in full, including the payload
+    explanation: Incorrect. That describes sampling of packets, not flow records.
+  - id: C
+    text: It summarizes many packets into one record without payload
+    explanation: Correct. Counters replace the packets themselves.
+  - id: D
+    text: It removes encrypted traffic before export, keeping cleartext only
+    explanation: Incorrect. Encrypted flows are exported like any other.
+  answer:
+  - C
+  explanation: A few dozen bytes can represent gigabytes of traffic, which allows months of retention.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0009
+  difficulty: medium
+  type: single
+  question: What is the effect of sampled NetFlow (for example, 1 in 1000 packets) on security monitoring?
+  choices:
+  - id: A
+    text: All flows are still exported exactly, only their payload is removed
+    explanation: Incorrect. Sampling makes counters estimates and can miss flows entirely.
+  - id: B
+    text: Encrypted traffic becomes visible because fewer packets are processed
+    explanation: Incorrect. Sampling has no effect on encryption.
+  - id: C
+    text: Small or short flows, such as single-packet scans, may be missed
+    explanation: Correct. Sampling reduces load but loses low-volume events.
+  - id: D
+    text: The collector can rebuild the missing packets using the flow templates
+    explanation: Incorrect. Templates describe fields, not missing data.
+  answer:
+  - C
+  explanation: Unsampled flow is preferred for security; sampled flow suits capacity planning.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0010
+  difficulty: medium
+  type: single
+  question: Which Cisco IOS configuration element defines which fields are keys and which are collected in Flexible NetFlow?
+  choices:
+  - id: A
+    text: flow exporter
+    explanation: Incorrect. The exporter defines destination, transport and version.
+  - id: B
+    text: flow record
+    explanation: Correct. The flow record defines match (key) and collect fields.
+  - id: C
+    text: flow monitor
+    explanation: Incorrect. The monitor ties a record and exporter together and applies cache settings.
+  - id: D
+    text: ip flow-top-talkers
+    explanation: Incorrect. That is a legacy reporting command.
+  answer:
+  - B
+  explanation: Flexible NetFlow uses record, exporter and monitor objects; the monitor is applied to an interface.
+  references:
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/netmgmt/b-flexible-netflow.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0011
+  difficulty: medium
+  type: single
+  question: An analyst sees thousands of flows from one internal host to many internal hosts on TCP 445, each with 1 to 3
+    packets. What does this suggest?
+  choices:
+  - id: A
+    text: Scanning or worm-like lateral movement over SMB
+    explanation: Correct. Many short flows to one port across hosts indicate scanning.
+  - id: B
+    text: Normal file sharing with a single file server used by the department
+    explanation: Incorrect. Normal use targets few servers with larger flows.
+  - id: C
+    text: A backup job copying large files to a storage array during the night
+    explanation: Incorrect. Backups show few, large flows.
+  - id: D
+    text: A DNS outage causing retransmissions to the resolver
+    explanation: Incorrect. The port is SMB, not DNS.
+  answer:
+  - A
+  explanation: Flow fan-out patterns (one source, many destinations, small flows) are typical scanning signatures.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0012
+  difficulty: medium
+  type: single
+  question: Which TCP flag information can a NetFlow record provide?
+  choices:
+  - id: A
+    text: The full sequence of flags of every individual packet in order
+    explanation: Incorrect. Order per packet is not kept.
+  - id: B
+    text: Only whether TLS was negotiated successfully between the hosts
+    explanation: Incorrect. TLS state is not a TCP flag.
+  - id: C
+    text: No TCP information, because NetFlow only records UDP traffic
+    explanation: Incorrect. NetFlow records TCP, UDP, ICMP and more.
+  - id: D
+    text: The cumulative OR of TCP flags seen in the flow
+    explanation: Correct. Records include a tcp_flags field combining all flags observed.
+  answer:
+  - D
+  explanation: Flows with only the SYN flag can reveal scan attempts that never completed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0013
+  difficulty: medium
+  type: single
+  question: What timing information does a NetFlow record contain?
+  choices:
+  - id: A
+    text: The time each individual packet arrived, accurate to a microsecond
+    explanation: Incorrect. Per-packet times are only in captures.
+  - id: B
+    text: The time zone of the user who generated the traffic
+    explanation: Incorrect. User time zones are not known to the exporter.
+  - id: C
+    text: The time the user logged in to the domain
+    explanation: Incorrect. Login times are in authentication logs.
+  - id: D
+    text: Flow start and end timestamps
+    explanation: Correct. Records contain first and last packet times, giving duration.
+  answer:
+  - D
+  explanation: Start/end times allow duration analysis, such as long-lived beacons or sessions.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0014
+  difficulty: medium
+  type: multiple
+  question: Which two limitations of NetFlow should an analyst remember? (Choose two.)
+  choices:
+  - id: A
+    text: It does not contain payload, so content cannot be inspected
+    explanation: Correct. Flows carry header metadata only.
+  - id: B
+    text: It cannot record traffic on TCP port 443
+    explanation: Incorrect. Flow export covers all ports.
+  - id: C
+    text: Flows behind NAT may show translated rather than original addresses
+    explanation: Correct. Export location determines which addresses appear.
+  - id: D
+    text: It requires an agent installed on every endpoint
+    explanation: Incorrect. Flows are exported by network devices.
+  - id: E
+    text: It records only traffic that a firewall has blocked
+    explanation: Incorrect. Flows record forwarded traffic regardless of policy.
+  answer:
+  - A
+  - C
+  explanation: Flow analysis must account for missing content and the exporter's position relative to NAT.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0015
+  difficulty: medium
+  type: single
+  question: Which flow characteristic is a common indicator of command-and-control beaconing?
+  choices:
+  - id: A
+    text: One very large flow from an internal host to a backup appliance during the night
+    explanation: Incorrect. That fits a backup job.
+  - id: B
+    text: Many flows to different public DNS resolvers at random times of day
+    explanation: Incorrect. That is irregular and not periodic.
+  - id: C
+    text: Regular, similar-sized flows to one external host at fixed intervals
+    explanation: Correct. Periodicity and consistent size suggest automated check-ins.
+  - id: D
+    text: Flows that only appear during working hours to the company's mail server
+    explanation: Incorrect. That matches normal user behavior.
+  answer:
+  - C
+  explanation: Statistical analysis of flow timing reveals beaconing even in encrypted traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit from a Flexible NetFlow configuration. Why does the collector receive no records?
+  exhibit: |
+    flow exporter EXP1
+     destination 192.0.2.50
+     transport udp 2055
+    flow monitor MON1
+     record netflow ipv4 original-input
+     exporter EXP1
+    interface GigabitEthernet0/1
+     ip address 10.0.0.1 255.255.255.0
+  choices:
+  - id: A
+    text: UDP port 2055 cannot be used for NetFlow export to a collector
+    explanation: Incorrect. 2055 is a common NetFlow port.
+  - id: B
+    text: The monitor is never applied to an interface with ip flow monitor
+    explanation: Correct. Without ip flow monitor MON1 input on an interface, no flows are cached.
+  - id: C
+    text: The exporter needs a source interface or nothing is exported
+    explanation: Incorrect. source is optional; the missing piece is the monitor binding.
+  - id: D
+    text: The predefined record netflow ipv4 original-input does not exist in IOS
+    explanation: Incorrect. It is a valid predefined record.
+  answer:
+  - B
+  explanation: Flexible NetFlow requires record, exporter, monitor, and the monitor applied to interfaces in the desired direction.
+  references:
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/netmgmt/b-flexible-netflow.html
+  - https://www.rfc-editor.org/rfc/rfc3954
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0017
+  difficulty: hard
+  type: single
+  question: An analyst sees flows from a host to 198.51.100.9 on UDP 53 averaging 480 bytes per packet, about 30 flows per
+    minute, all day. Normal DNS queries from this host average 70 bytes. What is the best interpretation?
+  choices:
+  - id: A
+    text: Possible DNS tunneling or exfiltration to a controlled resolver
+    explanation: Correct. Unusually large, frequent DNS packets to one server suggest data hidden in DNS.
+  - id: B
+    text: Normal DNSSEC validation traffic to the company's internal recursive resolver
+    explanation: Incorrect. The destination is external, and the pattern is constant.
+  - id: C
+    text: A misconfigured NTP client that is using port 53 by mistake
+    explanation: Incorrect. The pattern does not fit NTP.
+  - id: D
+    text: A failing switch port that causes packet duplication
+    explanation: Incorrect. Duplication would not increase packet size.
+  answer:
+  - A
+  explanation: Flow size and rate anomalies on allowed protocols can expose covert channels without payload inspection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0018
+  difficulty: hard
+  type: single
+  question: Where should NetFlow be exported to see the original private addresses of internal hosts talking to the internet
+    through a PAT router?
+  choices:
+  - id: A
+    text: On the router's inside interface, or with NAT-aware fields such as NSEL
+    explanation: Correct. Inside-interface flows show pre-translation addresses.
+  - id: B
+    text: On the internet service provider's edge router in front of the PAT device
+    explanation: Incorrect. The ISP sees only the translated public address.
+  - id: C
+    text: On the collector itself, which can reverse NAT without logs
+    explanation: Incorrect. Collectors cannot reverse PAT without translation data.
+  - id: D
+    text: Anywhere, because NetFlow always includes both pre- and post-NAT addresses
+    explanation: Incorrect. Only some exporters provide NAT fields.
+  answer:
+  - A
+  explanation: Export point matters. Firewalls using NSEL can include both pre- and post-translation fields.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0019
+  difficulty: hard
+  type: single
+  question: Which pair of data sources best attributes a suspicious NetFlow conversation to a specific user?
+  choices:
+  - id: A
+    text: NetFlow plus the routing table of the core switch at the time of the alert
+    explanation: Incorrect. Routes show paths, not users.
+  - id: B
+    text: NetFlow plus a list of the organization's public IP ranges and ASNs
+    explanation: Incorrect. That shows ownership of address space only.
+  - id: C
+    text: NetFlow alone, because the record includes the user name of each host
+    explanation: Incorrect. Standard flow records have no user name.
+  - id: D
+    text: NetFlow plus DHCP and authentication logs mapping IP to host and user at that time
+    explanation: Correct. Flows give IPs; DHCP and login logs map them to devices and accounts.
+  answer:
+  - D
+  explanation: Flow data must be enriched with identity sources (DHCP, AD, ISE, VPN logs) for attribution.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0020
+  difficulty: hard
+  type: multiple
+  question: A collector shows a flow lasting 14 hours from a workstation to an external IP on TCP 443 with steady low throughput.
+    Which explanations are plausible? (Choose two.)
+  choices:
+  - id: A
+    text: A port scan, because scans always produce long flows
+    explanation: Incorrect. Scans produce many short flows.
+  - id: B
+    text: A reverse shell or C2 channel kept open over HTTPS
+    explanation: Correct. Long-lived, low-throughput sessions fit interactive C2.
+  - id: C
+    text: A volumetric DDoS against the workstation
+    explanation: Incorrect. DDoS involves high volume from many sources.
+  - id: D
+    text: A legitimate long-lived connection such as a chat or push-notification client
+    explanation: Correct. Many applications keep persistent TLS sessions.
+  - id: E
+    text: A file download that completed in a few seconds
+    explanation: Incorrect. That would be a short, high-throughput flow.
+  answer:
+  - B
+  - D
+  explanation: Flow data raises hypotheses that need enrichment (reputation, process telemetry, proxy logs) to confirm.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0021
+  difficulty: hard
+  type: single
+  question: Why do flow-based security analytics tools build a baseline of normal behavior for each host?
+  choices:
+  - id: A
+    text: Because NetFlow cannot be stored for more than one hour on any collector
+    explanation: Incorrect. Collectors routinely store months of flows.
+  - id: B
+    text: To decrypt TLS sessions once enough samples of the traffic have been gathered
+    explanation: Incorrect. Baselines do not decrypt traffic.
+  - id: C
+    text: To detect deviations such as new peers, ports or volumes without signatures
+    explanation: Correct. Baselines enable anomaly detection on flow data.
+  - id: D
+    text: Because flow export only works after a baseline period is complete
+    explanation: Incorrect. Export works immediately.
+  answer:
+  - C
+  explanation: Behavioral analytics (for example, Secure Network Analytics) use flow baselines to score anomalies.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.b-q0022
+  difficulty: hard
+  type: single
+  question: A NetFlow v9 collector suddenly shows records with unknown fields after an exporter reboot. What is the most likely
+    cause?
+  choices:
+  - id: A
+    text: NetFlow v9 records are encrypted and the key was reset on reboot
+    explanation: Incorrect. v9 does not encrypt records.
+  - id: B
+    text: Data arrived before the exporter re-sent its template
+    explanation: Correct. Collectors need the template to decode v9/IPFIX data records.
+  - id: C
+    text: The exporter switched from TCP to SCTP transport automatically after reboot
+    explanation: Incorrect. Transport is configured, not automatic.
+  - id: D
+    text: The collector disk is full and fields are being truncated
+    explanation: Incorrect. Truncation would not produce unknown-template errors.
+  answer:
+  - B
+  explanation: Template timeouts and refresh intervals matter for v9/IPFIX over UDP.
+  references: *id001
+  source: original
