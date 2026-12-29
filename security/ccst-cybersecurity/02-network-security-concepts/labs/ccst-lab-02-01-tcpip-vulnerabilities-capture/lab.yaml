@@ -1,0 +1,32 @@
+id: ccst-lab-02-01-tcpip-vulnerabilities-capture
+title: "TCP/IP protocol weaknesses in a packet capture: TCP, UDP, HTTP, ARP, ICMP, DHCP and DNS, and a SYN flood with and without SYN cookies"
+track: security
+module: 02-network-security-concepts
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.1 Describe TCP/IP protocol vulnerabilities (TCP, UDP, HTTP, ARP, ICMP, DHCP, DNS)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.1"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V or VMware Workstation; GNS3 2.2 optional"
+  - "Ubuntu Server 24.04 LTS (free) for SRV1 with dnsmasq, nginx and apache2-utils"
+  - "Ubuntu Desktop 24.04 (free) for CL1 with curl, dnsutils and traceroute"
+  - "Kali Linux (free) for KALI1 with tshark/Wireshark and hping3"
+summary: >-
+  Capture each TCP/IP protocol named in objective 2.1 while using it normally, identify the field it trusts without
+  verification (first DHCP offer, any ARP reply, DNS transaction ID, UDP source, cleartext HTTP, TCP state on SYN),
+  recover a Basic-auth password from HTTP, and compare a SYN flood against the lab server with SYN cookies off and on.
+nodes:
+  - {name: SRV1, type: server, image: "Ubuntu Server 24.04 LTS (dnsmasq, nginx)", role: "DHCP/DNS/web 10.10.10.10", config: configs/dnsmasq-lab.conf}
+  - {name: CL1, type: workstation, image: "Ubuntu Desktop 24.04", role: "DHCP client"}
+  - {name: KALI1, type: workstation, image: "Kali Linux", role: "Capture host 10.10.10.50", config: scripts/protocol-tour.sh}
+  - {name: LAB-LAN, type: switch, image: "VirtualBox internal network (lablan)", role: "Isolated LAN 10.10.10.0/24"}
+links:
+  - {a: "SRV1:eth0", b: "LAB-LAN:port1", subnet: "10.10.10.0/24"}
+  - {a: "CL1:eth0", b: "LAB-LAN:port2", subnet: "10.10.10.0/24"}
+  - {a: "KALI1:eth0", b: "LAB-LAN:port3", subnet: "10.10.10.0/24"}
