@@ -20,6 +20,9 @@ After this module you can:
 - Disable SMBv1, require SMB signing and encryption, and phase in NTLM restrictions using audit mode first.
 - Explain AppLocker versus Windows Defender Application Control (WDAC, now *App Control for Business*).
 - Audit local Administrators group membership across servers and remediate drift with Group Policy.
+- Configure **exploit protection** (system and per-program mitigations, audit mode, XML deployment) and **Microsoft Defender SmartScreen** on servers (AZ-802 6.1.a, 6.1.d).
+- Apply and customise the **OSConfig** security baseline for Windows Server 2025 and handle drift (6.1.f).
+- Harden and restrict access to **domain controllers**, set secure **user account options** and control the **built-in administrative groups** (6.2.d–6.2.g).
 
 ## Exam Mapping
 
@@ -29,6 +32,7 @@ After this module you can:
 | **Legacy** | 70-742 Identity with Windows Server 2016 | Implement Group Policy; manage AD DS security | GPO-based baselines, restricted groups |
 | **Legacy** | 70-740 Installation, Storage and Compute | Configure Windows Server security features | SMBv1 removal, Server Core attack surface |
 | **Legacy (related)** | 70-744 Securing Windows Server 2016 | Privileged access, JEA, LAPS, Credential Guard, AppLocker | Historical depth for the same topics |
+| **Modern** | AZ-802 6.1.a–6.1.d, 6.1.f, 6.1.g, 6.2.a, 6.2.d–6.2.g | Exploit protection, App Control, Credential Guard, SmartScreen, OSConfig, Windows LAPS, password policy, DC hardening and access, account options, built-in admin groups | Sections 10–13 and labs 05-01-04 to 05-01-10 |
 
 Blueprints change: confirm on the official Microsoft Learn exam page before you study.
 
@@ -180,6 +184,95 @@ Local Administrators membership drifts over time ("just for the install"). Contr
 - Domain groups per server or per role (`SRV01-LocalAdmins`) following AGDLP (see [Module 02-02](../../02-active-directory/02-ous-users-and-groups/README.md)).
 - Regular audits with `Get-LocalGroupMember -Group Administrators` remotely (lab 05-01 script).
 
+### 10. Exploit protection and Microsoft Defender SmartScreen (6.1.a, 6.1.d)
+
+**Exploit protection** (part of Microsoft Defender Exploit Guard, built into Windows Server 2019+) applies memory and
+process mitigations system-wide or per executable.
+
+| Level | Examples | Notes |
+|---|---|---|
+| System | DEP, mandatory ASLR, bottom-up ASLR, SEHOP, CFG, heap terminate | Defaults are mostly *on by default*; forcing mandatory ASLR can break old apps |
+| Per program | Arbitrary code guard (ACG), block low-integrity images, block remote images, code integrity guard, disallow child processes, export/import address filtering | Configure only for the programs that need it (browsers, document readers, internet-facing services) |
+| Audit mode | Many per-program mitigations support *Audit*; events in `Microsoft-Windows-Security-Mitigations/KernelMode` and `/UserMode` | Audit first on servers running line-of-business apps |
+
+Tools: `Get-ProcessMitigation -System`, `Get-ProcessMitigation -Name w3wp.exe`, `Set-ProcessMitigation -Name app.exe -Enable DisallowChildProcessCreation`,
+export with `Get-ProcessMitigation -RegistryConfigFilePath C:\EP\settings.xml`, import with `Set-ProcessMitigation -PolicyFilePath`;
+deploy centrally with GPO *Windows Components > Windows Defender Exploit Guard > Exploit Protection > Use a common set
+of exploit protection settings* pointing to the XML on a share.
+
+**Microsoft Defender SmartScreen** checks the reputation of downloaded apps and URLs. On servers with Desktop
+Experience it matters for administrators who browse or run downloaded tools.
+
+| Component | GPO path | Values |
+|---|---|---|
+| Apps and files in File Explorer | *Windows Components > File Explorer > Configure Windows Defender SmartScreen* | Enabled + *Warn* or *Warn and prevent bypass* |
+| Microsoft Edge | *Microsoft Edge > SmartScreen settings > Configure Microsoft Defender SmartScreen* and *Prevent bypassing Microsoft Defender SmartScreen prompts for sites/downloads* | Enabled |
+
+SmartScreen evaluates files carrying the **Mark of the Web** (alternate data stream `Zone.Identifier`); files copied
+from a trusted share or unblocked with `Unblock-File` are not checked. Registry evidence:
+`HKLM\SOFTWARE\Policies\Microsoft\Windows\System` `EnableSmartScreen` and `ShellSmartScreenLevel` (`Warn`/`Block`).
+
+### 11. OSConfig security baseline for Windows Server 2025 (6.1.f)
+
+OSConfig is a local configuration agent with **drift control**. Its security baseline scenarios exist per role:
+
+| Scenario | For |
+|---|---|
+| `SecurityBaseline/WS2025/MemberServer` | Domain-joined member servers |
+| `SecurityBaseline/WS2025/DomainController` | Domain controllers |
+| `SecurityBaseline/WS2025/WorkgroupMember` | Non-domain servers |
+| `SecuredCore`, `Defender/Antivirus`, `AppControl/WS2025/...` | Secured-core settings, Defender AV defaults, App Control starter policies |
+
+```powershell
+Install-Module -Name Microsoft.OSConfig -Scope AllUsers -Repository PSGallery
+Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WS2025/MemberServer -Default   # restart afterwards
+Get-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WS2025/MemberServer |
+  Select-Object Name, @{n='Status';e={$_.Compliance.Status}}, @{n='Reason';e={$_.Compliance.Reason}}
+Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WS2025/MemberServer -Name <SettingName> -Value <Value>   # documented deviation
+Remove-OSConfigDesiredConfiguration -Scenario SecurityBaseline/WS2025/MemberServer                                    # roll back
+```
+
+Drift control re-applies the desired value periodically (every few hours by default), so a local change "comes
+back". Conflicts with GPO must be designed, not discovered: decide per setting which channel owns it. Azure Arc
+machine configuration and Windows Admin Center can apply the same baseline at scale.
+
+### 12. Domain controller hardening and access (6.2.d, 6.2.e)
+
+| Control | Implementation | Verify |
+|---|---|---|
+| Minimal footprint | Server Core, only AD DS/DNS roles; no browsers, no agents that are not Tier 0 | `Get-WindowsFeature \| Where Installed` |
+| Default Domain Controllers Policy + DC baseline | Microsoft/OSConfig DC baseline; Print Spooler disabled on DCs | `Get-Service Spooler` Disabled |
+| LDAP signing and channel binding | *Domain controller: LDAP server signing requirements* = Require; *LDAP server channel binding token requirements* = Always | Directory Service events 2886/2887/2889 while auditing |
+| Who may log on | *Allow log on locally* / *through Remote Desktop Services* = Administrators (Tier 0 admins only); *Deny log on* for Tier 1/2 admin groups and service accounts | `secedit /export` or `gpresult /h` on a DC |
+| Network access | Windows Firewall: RDP/WinRM only from PAW subnet; no outbound Internet | `Get-NetFirewallRule -Enabled True -Direction Inbound` |
+| DSRM password | Managed and rotated by **Windows LAPS** (*Enable password backup for DSRM accounts*) | `Get-LapsADPassword -Identity DC01` |
+| Physical/virtual | Encrypted disks (BitLocker/vTPM), protected VMs, restricted hypervisor admins | Host review |
+
+### 13. Account security options and built-in administrative groups (6.2.a, 6.2.f, 6.2.g)
+
+| User account option (userAccountControl) | Recommendation |
+|---|---|
+| *Account is sensitive and cannot be delegated* | Set on every privileged account (or use Protected Users) |
+| *Smart card is required for interactive logon* | For Tier 0 where smart cards/Windows Hello for Business exist; rotates the NT hash when toggled |
+| *Do not require Kerberos preauthentication* | Never — enables AS-REP roasting (`Get-ADUser -Filter 'DoesNotRequirePreAuth -eq $true'`) |
+| *Store password using reversible encryption* | Never (`AllowReversiblePasswordEncryption`) |
+| *Password not required* / *Password never expires* | Only for documented exceptions (gMSA instead of service users) |
+| *This account supports Kerberos AES 128/256* | Set for accounts that must use AES |
+| Logon hours / *Log On To* / account expiry | Contractors and temporary admins |
+
+Password policy: one domain policy in the **Default Domain Policy** (length, history, age, complexity, lockout) plus
+**fine-grained password policies** (PSOs, `New-ADFineGrainedPasswordPolicy`) for admins and service accounts —
+lowest *precedence* number wins, PSOs apply to users and global groups only.
+
+| Built-in group | Keep it |
+|---|---|
+| Enterprise Admins, Schema Admins | **Empty**; add a member only for a change window |
+| Domain Admins, Administrators | Few named Tier 0 accounts; no service accounts |
+| Account Operators, Server Operators, Print Operators, Backup Operators | **Empty** — they hold powerful rights on DCs; delegate with OU permissions instead |
+| DnsAdmins, Group Policy Creator Owners | Tightly controlled (DnsAdmins can load code into the DNS service) |
+
+All of these are protected by **AdminSDHolder** (SDProp resets their ACLs and sets `adminCount=1` on members).
+
 ## Configuration Reference
 
 ```powershell
@@ -322,6 +415,30 @@ entry not listed. GPP Local Users and Groups with *Update* can add/remove specif
 
 </details>
 
+**Q10.** A file downloaded by an administrator runs without a SmartScreen prompt although SmartScreen is set to *Warn and prevent bypass*. Give a likely reason.
+
+<details><summary>Answer</summary>
+
+The file lacks the Mark of the Web (copied from a share, extracted by a tool that drops the `Zone.Identifier` stream, or unblocked with `Unblock-File`); SmartScreen only evaluates files marked as coming from the Internet zone.
+
+</details>
+
+**Q11.** You changed a setting that the OSConfig baseline manages; a few hours later the old value is back. Why, and what is the correct way to deviate?
+
+<details><summary>Answer</summary>
+
+OSConfig drift control re-applies desired configuration. Record a documented deviation with `Set-OSConfigDesiredConfiguration -Name <setting> -Value <value>` (or remove the scenario) instead of editing the registry/GPO locally.
+
+</details>
+
+**Q12.** Why should Account Operators and Server Operators be empty in a hardened domain?
+
+<details><summary>Answer</summary>
+
+Both groups can log on to domain controllers and manage objects/services there (Server Operators can change services and back up files; Account Operators can modify most accounts), giving a quiet path to Tier 0. Use OU delegation instead.
+
+</details>
+
 ## Labs
 
 | Lab | Level | Purpose | Time |
@@ -329,6 +446,13 @@ entry not listed. GPP Local Users and Groups with *Update* can add/remove specif
 | [win-lab-05-01-baseline-hardening-and-laps](labs/win-lab-05-01-baseline-hardening-and-laps/README.md) | Fundamentals | Import a security baseline, remove SMBv1/require signing, deploy Windows LAPS and audit local Administrators | 120 min |
 | [win-lab-05-01-02-tier0-silo-and-credential-guard](labs/win-lab-05-01-02-tier0-silo-and-credential-guard/README.md) | Intermediate | Tier 0 isolation: Deny-logon rights, built-in group clean-up, Kerberos armoring, authentication policy silo for admins/DCs/PAW, Credential Guard | 150 min |
 | [win-lab-05-01-03-baseline-drift-and-exploit-protection](labs/win-lab-05-01-03-baseline-drift-and-exploit-protection/README.md) | Advanced | OSConfig baseline and exploit protection by GPO, then hunt five injected drifts and remediate with a rollback file | 180 min |
+| [win-lab-05-01-04-app-control-exploit-protection-smartscreen](labs/win-lab-05-01-04-app-control-exploit-protection-smartscreen/README.md) | Fundamentals | App Control audit policy with CiTool, exploit protection XML by GPO, SmartScreen for File Explorer and Edge | 120 min |
+| [win-lab-05-01-05-app-control-enforcement-rollout](labs/win-lab-05-01-05-app-control-enforcement-rollout/README.md) | Intermediate | Audit → supplemental policy → enforce for an LOB app, per-app exploit mitigations in audit, SmartScreen bypass prevention; four tickets | 150 min |
+| [win-lab-05-01-06-endpoint-protection-fault-hunt](labs/win-lab-05-01-06-endpoint-protection-fault-hunt/README.md) | Advanced | Six-fault hunt across App Control, SmartScreen and Credential Guard (VBS prerequisites, policy precedence, MOTW) | 180 min |
+| [win-lab-05-01-07-osconfig-baseline-and-credential-guard](labs/win-lab-05-01-07-osconfig-baseline-and-credential-guard/README.md) | Fundamentals | Apply the OSConfig member-server baseline, read compliance, record a deviation, enable and verify Credential Guard on a vTPM VM | 120 min |
+| [win-lab-05-01-08-osconfig-drift-and-laps-rollout](labs/win-lab-05-01-08-osconfig-drift-and-laps-rollout/README.md) | Intermediate | OSConfig vs GPO ownership, drift tickets, Windows LAPS rollout with encryption and post-authentication actions; four tickets | 150 min |
+| [win-lab-05-01-09-domain-controller-hardening](labs/win-lab-05-01-09-domain-controller-hardening/README.md) | Fundamentals | Password policy and PSOs, DC logon restrictions, LDAP signing audit, built-in group clean-up, risky account options report | 150 min |
+| [win-lab-05-01-10-dc-hardening-audit-hunt](labs/win-lab-05-01-10-dc-hardening-audit-hunt/README.md) | Advanced | Six injected DC weaknesses (AS-REP roastable admin, reversible encryption, operator group, DC logon right, LDAP signing off, DSRM password not managed by LAPS) | 180 min |
 
 Reusable tooling: [windows-server/scripts](../../scripts/README.md) (for example `Get-AcademyServerHealth.ps1`).
 
@@ -341,6 +465,11 @@ Reusable tooling: [windows-server/scripts](../../scripts/README.md) (for example
 - SMB security hardening: <https://learn.microsoft.com/windows-server/storage/file-server/smb-security-hardening>
 - Restrict NTLM: <https://learn.microsoft.com/windows/security/threat-protection/security-policy-settings/network-security-restrict-ntlm-ntlm-authentication-in-this-domain>
 - App Control for Business: <https://learn.microsoft.com/windows/security/application-security/application-control/app-control-for-business/>
+
+- Exploit protection: <https://learn.microsoft.com/defender-endpoint/exploit-protection>
+- Microsoft Defender SmartScreen: <https://learn.microsoft.com/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/>
+- OSConfig security baselines for Windows Server 2025: <https://learn.microsoft.com/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines>
+- Securing domain controllers: <https://learn.microsoft.com/windows-server/identity/ad-ds/plan/security-best-practices/securing-domain-controllers-against-attack>
 
 ## ملخص بالعربية
 
@@ -360,3 +489,10 @@ Credential Guard يعزل الأسرار عن ذاكرة LSASS باستخدام 
 تدقيق أولاً ثم إصلاح التطبيقات ثم المنع. للتحكم بالتطبيقات يُفضَّل WDAC لأنه حدّ أمني على مستوى
 النواة، مع AppLocker للاستثناءات حسب المستخدم. وأخيراً يجب تدقيق عضوية مجموعة Administrators
 المحلية بانتظام وضبطها عبر Group Policy Preferences.
+
+**Exploit protection** يطبّق إجراءات حماية الذاكرة والعمليات (DEP وASLR وCFG وغيرها) على النظام كله أو لبرامج محددة، ويُوزَّع
+كملف XML عبر GPO بعد تجربته في وضع التدقيق. **SmartScreen** يفحص سمعة الملفات المنزّلة التي تحمل Mark of the Web ويمكن
+منع تجاوز تحذيراته. **OSConfig** في Windows Server 2025 يطبّق خط الأساس الأمني حسب الدور مع التحكم في الانحراف، فيعيد القيم
+تلقائياً، لذلك نسجّل الاستثناءات بالأمر `Set-OSConfigDesiredConfiguration`. ولحماية **وحدات التحكم بالمجال** نقلل الأدوار،
+ونفرض توقيع LDAP، ونحصر تسجيل الدخول على مسؤولي Tier 0، وندير كلمة مرور DSRM بواسطة Windows LAPS، ونمنع خيارات الحسابات
+الخطرة مثل تعطيل Kerberos preauthentication، ونُبقي مجموعات Account/Server/Print/Backup Operators فارغة.

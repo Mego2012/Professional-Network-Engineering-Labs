@@ -1,0 +1,39 @@
+id: win-lab-05-01-10-dc-hardening-audit-hunt
+title: "DC Hardening Audit Hunt - AS-REP Roastable Admin, Reversible-Encryption PSO, Backup Operators, Open RDP, LDAP Signing, Unmanaged DSRM"
+track: windows-server
+module: 05-security-and-troubleshooting/01-hardening-and-security-policies
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 6.2.d harden domain controllers; 6.2.e restrict access to domain controllers; 6.2.f user account security options"
+  - "Modern AZ-802 6.1.g Windows LAPS (DSRM password backup) - confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:6.1.g"
+  - "az-802:6.2.d"
+  - "az-802:6.2.e"
+  - "az-802:6.2.f"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Hardened end state of lab 05-01-09 (DC01, DC02, PAW01); domain functional level 2016 or later"
+  - "Windows Server 2025 evaluation (180-day, free) x2; Windows 11 Enterprise evaluation (free) with RSAT"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Starting from hardened domain controllers with Windows LAPS backing up the DSRM password, a partner injects six
+  regressions. Find them with the read-only report and native tools, explain the attack path each one opens, fix them
+  and prove six measurable criteria. Defensive lab - no attack tools are run.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 evaluation (Server Core)"
+    role: "DC, DNS, PDC emulator, 10.0.100.10"
+    config: scripts/Invoke-LabDcHardeningFault.ps1
+  - {name: DC02, type: server, image: "Windows Server 2025 evaluation (Server Core)", role: "DC, DNS, 10.0.100.11"}
+  - {name: PAW01, type: workstation, image: "Windows 11 Enterprise evaluation + RSAT", role: "Tier 0 admin workstation, 10.0.100.51"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "PAW01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
