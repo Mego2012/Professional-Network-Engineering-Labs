@@ -1,0 +1,49 @@
+id: win-lab-06-03-04-azure-vm-network-secure-access
+title: "Azure VM Networking and Secure Access: Secondary NIC, ASGs, Accelerated Networking, NIC DNS, Bastion Standard and JIT"
+track: windows-server
+module: 06-hybrid-and-azure/03-azure-iaas-vms
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 3.2.d Manage just-in-time (JIT) VM access and Azure Bastion (confirm on learn.microsoft.com)"
+  - "Modern AZ-802 3.2.e Manage Azure Virtual Machines network configuration"
+objectives:
+  - "az-802:3.2.d"
+  - "az-802:3.2.e"
+scope: modern
+platforms: [physical]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Azure subscription you own; Owner (custom role creation) and permission to enable Defender for Servers Plan 2"
+  - "Azure Bastion Standard (hourly) + Standard public IP; Defender for Servers Plan 2 for JIT (trial, then per server-hour)"
+  - "PowerShell 7.2+ with Az and Bicep CLI; Azure CLI with the bastion extension for native client (Windows workstation for 'az network bastion rdp')"
+  - "Cost drivers: Standard_D2s_v5 + Standard_B2s_v2 Windows VMs while running, Bastion Standard per hour, Standard public IP"
+  - "A test user or group in your Microsoft Entra tenant for the JIT requester role"
+  - "Not CML-Free compatible: cloud-only lab"
+summary: >-
+  vm-web01 gains a secondary NIC in a management subnet and accelerated networking, ASG-based NSG rules separate web
+  and app tiers, vm-app01 uses NIC-level DNS that overrides the VNet, Bastion Standard provides native-client RDP,
+  tunneling and file copy, and JIT on vm-app01 is restricted to the Bastion subnet and a least-privilege requester role.
+nodes:
+  - {name: AZURE, type: cloud, image: "Azure region", role: "rg-lab-0603-04"}
+  - {name: VNET-LAB, type: switch, image: "Azure virtual network", role: "snet-web 10.20.1.0/24, snet-mgmt 10.20.4.0/24, AzureBastionSubnet 10.20.250.0/26"}
+  - name: vm-web01
+    type: vm
+    image: "Windows Server 2025 Datacenter, Standard_D2s_v5"
+    role: "asg-web, 10.20.1.10 + secondary NIC 10.20.4.10, DNS server for corp.example.com"
+    config: scripts/main.bicep
+  - name: vm-app01
+    type: vm
+    image: "Windows Server 2025 Datacenter, Standard_B2s_v2"
+    role: "asg-app, 10.20.1.20, NIC DNS 10.20.1.10"
+    config: scripts/main.bicep
+  - {name: BASTION, type: controller, image: "Azure Bastion Standard (2 scale units)", role: "Native client, IP connect, file copy"}
+  - {name: ADMIN, type: workstation, image: "Windows 11 with Az PowerShell and Azure CLI", role: "Learner workstation"}
+links:
+  - {a: "vm-web01:nic-vm-web01", b: "VNET-LAB:snet-web", subnet: "10.20.1.0/24"}
+  - {a: "vm-web01:nic-vm-web01-mgmt", b: "VNET-LAB:snet-mgmt", subnet: "10.20.4.0/24"}
+  - {a: "vm-app01:nic-vm-app01", b: "VNET-LAB:snet-web", subnet: "10.20.1.0/24"}
+  - {a: "BASTION:ipconfig", b: "VNET-LAB:AzureBastionSubnet", subnet: "10.20.250.0/26"}
+  - {a: "ADMIN:https", b: "BASTION:pip-bas-lab", note: "TLS 443, native client tunnel"}
+  - {a: "VNET-LAB:uplink", b: "AZURE:region"}
