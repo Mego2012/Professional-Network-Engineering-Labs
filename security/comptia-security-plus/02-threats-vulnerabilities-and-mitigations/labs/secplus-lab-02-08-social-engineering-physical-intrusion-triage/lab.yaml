@@ -1,0 +1,41 @@
+id: secplus-lab-02-08-social-engineering-physical-intrusion-triage
+title: "Social engineering and physical intrusion triage: phish mailbox analysis, badge/CCTV correlation and actor attribution"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.2 Describe common threat actors and motivations"
+  - "CompTIA Security+ SY0-801: 2.3 Describe threat vectors and sources (APT, message, image, attachment, browser, human, physical)"
+  - "CompTIA Security+ SY0-801: 2.5.b Physical attacks, 2.5.d Social engineering attacks"
+objectives:
+  - "comptia-security-plus-sy0-801:2.2.a"
+  - "comptia-security-plus-sy0-801:2.2.b"
+  - "comptia-security-plus-sy0-801:2.2.c"
+  - "comptia-security-plus-sy0-801:2.3.a"
+  - "comptia-security-plus-sy0-801:2.3.b"
+  - "comptia-security-plus-sy0-801:2.3.c"
+  - "comptia-security-plus-sy0-801:2.3.d"
+  - "comptia-security-plus-sy0-801:2.3.e"
+  - "comptia-security-plus-sy0-801:2.3.k"
+  - "comptia-security-plus-sy0-801:2.3.n"
+  - "comptia-security-plus-sy0-801:2.5.b"
+  - "comptia-security-plus-sy0-801:2.5.d"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) with Python 3.10+ (standard library only)"
+  - "Optional: Thunderbird (free) on an isolated VM to view the .eml headers in a mail client"
+summary: >-
+  Build a mailbox of seven reported messages (whaling/BEC from a look-alike domain, spear phishing with a deceptive
+  link, quishing via a PDF QR code, a macro document disguised as .doc, a legitimate renewal, a vendor account
+  compromise and an exact-domain spoof), triage them with a configurable script, correlate badge and CCTV records to
+  expose a tailgating "printer technician", repair a broken triage configuration with six planted faults and
+  attribute the campaign to an actor type and motivation.
+nodes:
+  - {name: ANALYST, type: workstation, image: "Ubuntu 24.04 + Python 3", role: "SOC analyst 10.2.10.50", config: scripts/phish_triage.py}
+  - {name: SW1, type: switch, image: "Hypervisor internal network", role: "Lab segment"}
+links:
+  - {a: "ANALYST:eth0", b: "SW1:port1", subnet: "10.2.10.0/24"}
