@@ -1,0 +1,54 @@
+id: ccnacbr-lab-01-06-siem-soar-log-pipeline
+title: SIEM, SOAR and Log Pipeline - Wazuh Agents vs Agentless Syslog, Zeek Profiles, Sliding Windows and 5-Tuple Pivots
+track: security
+module: ccna-cybersecurity/01-security-concepts
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.2.a, 1.2.b, 1.2.d Security deployments (systems, agentless vs agent-based, SIEM/SOAR/logs)"
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.3.b, 1.3.e, 1.3.g Threat hunting, run book automation, sliding window anomaly detection"
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.8, 1.9, 1.10, 1.11 Visibility, traffic profiles, 5-tuple, detection types"
+objectives:
+  - "ccnacbr-200-201-v1.2:1.2.a"
+  - "ccnacbr-200-201-v1.2:1.2.b"
+  - "ccnacbr-200-201-v1.2:1.2.d"
+  - "ccnacbr-200-201-v1.2:1.3.b"
+  - "ccnacbr-200-201-v1.2:1.3.e"
+  - "ccnacbr-200-201-v1.2:1.3.g"
+  - "ccnacbr-200-201-v1.2:1.8"
+  - "ccnacbr-200-201-v1.2:1.9"
+  - "ccnacbr-200-201-v1.2:1.10"
+  - "ccnacbr-200-201-v1.2:1.11"
+level: intermediate
+requirements:
+  - "Wazuh 4.x all-in-one OVA or Ubuntu install (free, open source); 4 vCPU / 8 GB RAM for WAZUH01"
+  - "Ubuntu Server 24.04 LTS ISO (free) for GW01, CL01, CL02 and INET01"
+  - "Zeek LTS packages from the openSUSE Build Service repository (free); nftables, conntrack, nginx, openssl from Ubuntu"
+  - "One-time Internet access for package installation; the exercise itself runs on isolated networks"
+  - "Hypervisor with 16 GB RAM free: VirtualBox, VMware Workstation or Hyper-V; GNS3 with QEMU VMs optional"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3]
+validation_status: static-review
+summary: >-
+  Build a small SOC pipeline: Wazuh agents on an endpoint and on a Zeek/NAT gateway, agentless syslog from an
+  unmanaged PC, custom rules for a beacon signature, a sliding-window beacon and brute-force rule and a
+  data-loss volume rule, active response and a SOAR-style integration that opens enriched cases. Generate
+  activity, hunt, pivot an outside 5-tuple through the NAT log to the inside host, and fix five injected
+  pipeline faults.
+nodes:
+  - {name: WAZUH01, type: server, image: "Wazuh 4.x all-in-one OVA or Ubuntu Server 24.04 LTS + Wazuh",
+     role: "SIEM: manager, indexer, dashboard; custom-soar integration", config: configs/wazuh/local_rules.xml}
+  - {name: GW01, type: router, image: "Ubuntu Server 24.04 LTS", role: "Router + PAT (nftables), conntrack log, Zeek sensor, Wazuh agent",
+     config: scripts/gw01-setup.sh}
+  - {name: CL01, type: workstation, image: "Ubuntu Server 24.04 LTS", role: "Finance laptop with Wazuh agent (agent-based)"}
+  - {name: CL02, type: workstation, image: "Ubuntu Server 24.04 LTS", role: "Kiosk PC without agent; rsyslog to WAZUH01 (agentless)",
+     config: scripts/simulate-activity.sh}
+  - {name: INET01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Simulated Internet: nginx drop/beacon server, tuple log",
+     config: scripts/inet01-setup.sh}
+  - {name: USR-SW, type: switch, image: "Hypervisor internal network / GNS3 Ethernet switch", role: "User segment"}
+links:
+  - {a: "CL01:ens3", b: "USR-SW:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL02:ens3", b: "USR-SW:port2", subnet: "10.0.10.0/24"}
+  - {a: "GW01:ens3", b: "USR-SW:port3", subnet: "10.0.10.0/24"}
+  - {a: "GW01:ens4", b: "WAZUH01:eth0", subnet: "10.0.50.0/24"}
+  - {a: "GW01:ens5", b: "INET01:ens3", subnet: "203.0.113.0/24", note: "INET01 also holds 198.51.100.77/32"}

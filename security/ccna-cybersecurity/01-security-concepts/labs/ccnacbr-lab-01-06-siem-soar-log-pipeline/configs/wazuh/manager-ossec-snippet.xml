@@ -1,0 +1,26 @@
+<!--
+  Lab ccnacbr-lab-01-06 - add these blocks inside <ossec_config> of /var/ossec/etc/ossec.conf on WAZUH01.
+-->
+
+<!-- Agentless log collection: accept syslog from the user VLAN (CL02 has no agent). -->
+<remote>
+  <connection>syslog</connection>
+  <port>514</port>
+  <protocol>udp</protocol>
+  <allowed-ips>10.0.10.0/24</allowed-ips>
+</remote>
+
+<!-- Run book automation on the endpoint: block the brute-force source on the AGENT host for 10 minutes. -->
+<active-response>
+  <command>firewall-drop</command>
+  <location>local</location>
+  <rules_id>100203</rules_id>
+  <timeout>600</timeout>
+</active-response>
+
+<!-- SOAR-style integration: every alert of level 10 or higher is passed to the custom-soar script. -->
+<integration>
+  <name>custom-soar</name>
+  <level>10</level>
+  <alert_format>json</alert_format>
+</integration>

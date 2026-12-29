@@ -1,0 +1,53 @@
+<!--
+  Lab ccnacbr-lab-01-06 - custom Wazuh rules. Copy to /var/ossec/etc/rules/local_rules.xml on WAZUH01,
+  then test with /var/ossec/bin/wazuh-logtest and run systemctl restart wazuh-manager.
+  Rule ids 100200-100299 are reserved for this lab.
+-->
+<group name="lab0106,zeek,">
+
+  <!-- Volume threshold on a traffic-profile feature: one Zeek connection from an inside host that
+       sent 10 000 000 bytes or more (orig_bytes = payload sent by the originator). -->
+  <rule id="100200" level="10">
+    <decoded_as>json</decoded_as>
+    <location>/opt/zeek/logs/current/conn.log</location>
+    <field name="id.orig_h">^10\.</field>
+    <field name="orig_bytes" type="pcre2">^\d{8,}$</field>
+    <description>Lab: possible data loss - $(id.orig_h):$(id.orig_p) sent $(orig_bytes) bytes to $(id.resp_h):$(id.resp_p)/$(proto)</description>
+    <mitre>
+      <id>T1048</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule-based (signature): beacon URI taken from threat intelligence. -->
+  <rule id="100201" level="7">
+    <decoded_as>json</decoded_as>
+    <location>/opt/zeek/logs/current/http.log</location>
+    <field name="uri">^/sync/check-in</field>
+    <description>Lab: beacon URI /sync/check-in from $(id.orig_h) to $(host)</description>
+  </rule>
+
+  <!-- Sliding window on the rule above: 5 beacons from the same host within 600 s. -->
+  <rule id="100202" level="12" frequency="5" timeframe="600">
+    <if_matched_sid>100201</if_matched_sid>
+    <same_field>id.orig_h</same_field>
+    <description>Lab: repeated beacon (5 in 600 s) from $(id.orig_h) - likely C2</description>
+    <mitre>
+      <id>T1071.001</id>
+    </mitre>
+  </rule>
+
+</group>
+
+<group name="lab0106,sshd,authentication_failures,">
+
+  <!-- Sliding window on SSH invalid-user attempts (built-in child rule 5710). -->
+  <rule id="100203" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>5710</if_matched_sid>
+    <same_source_ip />
+    <description>Lab: SSH brute force - 8 invalid-user attempts in 120 s from $(srcip)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+
+</group>
