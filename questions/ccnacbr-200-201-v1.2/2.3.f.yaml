@@ -1,0 +1,510 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.3.f
+questions:
+- id: ccnacbr-200-201-v1.2-2.3.f-q0001
+  difficulty: easy
+  type: single
+  question: Why does peer-to-peer (P2P) traffic complicate security monitoring?
+  choices:
+  - id: A
+    text: Hosts connect directly to many peers on changing ports, not to a few servers
+    explanation: Correct. The many-to-many pattern is hard to baseline and filter.
+  - id: B
+    text: P2P traffic always uses port 80, so it hides inside normal web browsing at all times
+    explanation: Incorrect. P2P uses varied ports.
+  - id: C
+    text: P2P traffic cannot be captured by network sensors
+    explanation: Incorrect. It can be captured.
+  - id: D
+    text: P2P only works within a single VLAN
+    explanation: Incorrect. P2P works across the internet.
+  answer:
+  - A
+  explanation: Distributed traffic patterns make policy enforcement and detection harder.
+  references: &id001
+  - https://attack.mitre.org/techniques/T1090/
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0002
+  difficulty: easy
+  type: single
+  question: Which is a common security risk of file-sharing P2P applications in an enterprise?
+  choices:
+  - id: A
+    text: They encrypt every file on the mapped network shares automatically
+    explanation: Incorrect. That describes ransomware.
+  - id: B
+    text: They disable the operating system firewall permanently
+    explanation: Incorrect. They usually open specific ports.
+  - id: C
+    text: They prevent users from browsing the web
+    explanation: Incorrect. They do not block browsing.
+  - id: D
+    text: Malware disguised as shared files and accidental data sharing
+    explanation: Correct. Users may download malware or expose folders.
+  answer:
+  - D
+  explanation: P2P use is often prohibited by policy for these reasons.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0003
+  difficulty: easy
+  type: single
+  question: Which technology helps identify P2P traffic that uses random ports?
+  choices:
+  - id: A
+    text: A standard ACL matching on source IP addresses only
+    explanation: Incorrect. Standard ACLs do not identify applications.
+  - id: B
+    text: DHCP snooping
+    explanation: Incorrect. DHCP snooping protects DHCP.
+  - id: C
+    text: Application identification (DPI) such as NBAR2 or NGFW detectors
+    explanation: Correct. DPI recognizes protocols regardless of port.
+  - id: D
+    text: Port security on access switches
+    explanation: Incorrect. Port security limits MAC addresses.
+  answer:
+  - C
+  explanation: Application recognition is needed because P2P avoids fixed ports.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0004
+  difficulty: easy
+  type: single
+  question: What is a botnet that uses P2P for command and control?
+  choices:
+  - id: A
+    text: A botnet that communicates only via e-mail attachments sent from one server
+    explanation: Incorrect. That is not P2P.
+  - id: B
+    text: A botnet whose bots exchange commands with each other instead of one central server
+    explanation: Correct. P2P botnets avoid single points of failure.
+  - id: C
+    text: A botnet controlled through a single IRC server
+    explanation: Incorrect. That is centralized C2.
+  - id: D
+    text: A group of honeypots run by researchers
+    explanation: Incorrect. Honeypots are not botnets.
+  answer:
+  - B
+  explanation: P2P C2 is resilient to takedown of individual nodes.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0005
+  difficulty: easy
+  type: single
+  question: Which flow pattern is most typical of P2P applications?
+  choices:
+  - id: A
+    text: One host connecting to one internal file server on TCP port 445
+    explanation: Incorrect. That is normal file sharing.
+  - id: B
+    text: One host connecting to many external IPs on various high ports
+    explanation: Correct. P2P creates broad fan-out.
+  - id: C
+    text: Many hosts connecting to one web proxy on TCP 8080
+    explanation: Incorrect. That is proxy usage.
+  - id: D
+    text: One host sending NTP requests to one time server
+    explanation: Incorrect. That is NTP.
+  answer:
+  - B
+  explanation: Fan-out to many peers is a key P2P indicator in NetFlow.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0006
+  difficulty: easy
+  type: single
+  question: Why can P2P traffic consume significant bandwidth unexpectedly?
+  choices:
+  - id: A
+    text: Clients upload shared content to other peers as well as downloading
+    explanation: Correct. Seeding uploads data to others.
+  - id: B
+    text: P2P software duplicates every packet it sends
+    explanation: Incorrect. It does not duplicate packets.
+  - id: C
+    text: P2P only works on gigabit links
+    explanation: Incorrect. It works on any link.
+  - id: D
+    text: P2P traffic is always broadcast traffic
+    explanation: Incorrect. P2P uses unicast connections.
+  answer:
+  - A
+  explanation: Upload volume to many peers also creates potential data exposure.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What is the most likely activity on 10.6.7.12?
+  exhibit: |
+    Src 10.6.7.12  Distinct Dst IPs (1h): 1,412  Distinct Dst Ports: 980
+    Top protocols: UDP 62%, TCP 38%   Bytes out: 6.2 GB  Bytes in: 7.1 GB
+    Dst countries: 54
+  choices:
+  - id: A
+    text: A normal web browser visiting a few news sites through the corporate proxy
+    explanation: Incorrect. That would show few destinations via a proxy.
+  - id: B
+    text: A database server replicating to one replica
+    explanation: Incorrect. Replication uses one destination.
+  - id: C
+    text: A printer sending scan jobs to e-mail
+    explanation: Incorrect. Volume and fan-out do not match.
+  - id: D
+    text: A P2P file-sharing client
+    explanation: Correct. Many peers, random ports, two-way volume and many countries fit P2P.
+  answer:
+  - D
+  explanation: P2P and some botnets look similar; application ID and endpoint checks distinguish them.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two characteristics make P2P botnets harder to disrupt than centralized botnets? (Choose two.)
+  choices:
+  - id: A
+    text: No single C2 server whose takedown stops the botnet
+    explanation: Correct. Commands spread among peers.
+  - id: B
+    text: Their traffic is always unencrypted and easy to read
+    explanation: Incorrect. Many encrypt traffic.
+  - id: C
+    text: Peers relay commands, so blocking one IP has little effect
+    explanation: Correct. Many paths exist.
+  - id: D
+    text: They can only use port 6667
+    explanation: Incorrect. They use various ports.
+  - id: E
+    text: They require victims to install a browser extension
+    explanation: Incorrect. That is not required.
+  answer:
+  - A
+  - C
+  explanation: Detection focuses on infected hosts and peer communication patterns.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0009
+  difficulty: medium
+  type: single
+  question: How does P2P traffic affect firewall policy visibility when the firewall only uses port-based rules?
+  choices:
+  - id: A
+    text: The firewall blocks all P2P automatically because P2P traffic is always UDP
+    explanation: Incorrect. P2P uses TCP and UDP.
+  - id: B
+    text: The firewall logs each peer's file names
+    explanation: Incorrect. File names are not visible to port rules.
+  - id: C
+    text: P2P on random or allowed ports goes unrecognized
+    explanation: Correct. Port rules cannot identify P2P protocols.
+  - id: D
+    text: P2P traffic cannot cross NAT devices
+    explanation: Incorrect. P2P uses NAT traversal.
+  answer:
+  - C
+  explanation: NGFW application control provides the needed visibility.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0010
+  difficulty: medium
+  type: single
+  question: Which NAT traversal technique do many P2P applications use to connect peers behind NAT?
+  choices:
+  - id: A
+    text: ARP spoofing
+    explanation: Incorrect. ARP spoofing is an attack on local networks.
+  - id: B
+    text: MAC address flooding
+    explanation: Incorrect. MAC flooding attacks switches.
+  - id: C
+    text: UDP hole punching
+    explanation: Correct. Peers create outbound mappings that allow incoming traffic.
+  - id: D
+    text: BGP hijacking
+    explanation: Incorrect. BGP hijacking affects routing.
+  answer:
+  - C
+  explanation: Hole punching creates direct paths that bypass the expected client-server model.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0011
+  difficulty: medium
+  type: single
+  question: What makes P2P traffic difficult to baseline for anomaly detection?
+  choices:
+  - id: A
+    text: P2P traffic has fixed, identical sizes every time it runs on a host
+    explanation: Incorrect. Sizes vary widely.
+  - id: B
+    text: Peers and destinations change constantly
+    explanation: Correct. Peer sets vary from hour to hour.
+  - id: C
+    text: P2P traffic only occurs at night
+    explanation: Incorrect. It occurs any time.
+  - id: D
+    text: P2P is always blocked by ISPs
+    explanation: Incorrect. ISPs generally do not block it.
+  answer:
+  - B
+  explanation: Analysts baseline the presence of P2P itself rather than specific peers.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0012
+  difficulty: medium
+  type: single
+  question: Why can P2P collaboration and voice applications (for example, media sessions between two clients) reduce central
+    visibility?
+  choices:
+  - id: A
+    text: Media flows go directly between endpoints, bypassing the central servers
+    explanation: Correct. Media can take a direct path.
+  - id: B
+    text: Media is always relayed through the company's web proxy where it is fully logged
+    explanation: Incorrect. Direct media avoids the proxy.
+  - id: C
+    text: Peers send media as e-mail attachments
+    explanation: Incorrect. Media is streamed.
+  - id: D
+    text: Direct media requires IPv6 multicast
+    explanation: Incorrect. It uses unicast.
+  answer:
+  - A
+  explanation: Relay-only or TURN policies can force media through monitored points when needed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0013
+  difficulty: medium
+  type: single
+  question: An IDS alert names a P2P protocol from a server subnet that has no business need for it. What is the most likely
+    concern?
+  choices:
+  - id: A
+    text: An expected Windows update delivery optimization between internal peers on a client VLAN
+    explanation: Incorrect. The subnet is servers and the alert is unexpected.
+  - id: B
+    text: A normal backup job
+    explanation: Incorrect. Backups do not use P2P protocols.
+  - id: C
+    text: The IDS has the wrong time zone
+    explanation: Incorrect. Time zone does not cause such alerts.
+  - id: D
+    text: A compromised server joining a P2P botnet or unapproved software
+    explanation: Correct. Unexpected P2P on servers suggests compromise.
+  answer:
+  - D
+  explanation: Context (asset role) decides whether P2P is benign or suspicious.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0014
+  difficulty: medium
+  type: single
+  question: Which data source best shows which files a P2P client shared from a workstation?
+  choices:
+  - id: A
+    text: NetFlow records collected from the edge router for that host
+    explanation: Incorrect. NetFlow has no file names.
+  - id: B
+    text: ACL hit counters on the WAN interface
+    explanation: Incorrect. Counters do not name files.
+  - id: C
+    text: DHCP lease logs
+    explanation: Incorrect. DHCP logs do not name files.
+  - id: D
+    text: Endpoint data such as the client configuration and file system logs
+    explanation: Correct. Shared folders are defined on the host.
+  answer:
+  - D
+  explanation: Network data shows the activity; endpoint data shows the content.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0015
+  difficulty: medium
+  type: single
+  question: Which statement about BitTorrent-style traffic in NetFlow is correct?
+  choices:
+  - id: A
+    text: It shows a single long flow to one well-known server address
+    explanation: Incorrect. That is client-server.
+  - id: B
+    text: It shows only DNS traffic
+    explanation: Incorrect. P2P uses its own protocols.
+  - id: C
+    text: It shows many parallel flows to diverse peers with high volume in both directions
+    explanation: Correct. Swarming creates many bidirectional flows.
+  - id: D
+    text: It is invisible because NetFlow ignores UDP
+    explanation: Incorrect. NetFlow records UDP.
+  answer:
+  - C
+  explanation: Recognizing swarm patterns helps even without application identification.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0016
+  difficulty: hard
+  type: multiple
+  question: Which two monitoring approaches detect P2P use when application signatures fail because of encryption? (Choose
+    two.)
+  choices:
+  - id: A
+    text: Reading the decrypted payload of each peer connection
+    explanation: Incorrect. Encryption prevents that.
+  - id: B
+    text: Behavioral analysis of fan-out and connection counts per host
+    explanation: Correct. Many peers is a strong behavioral signal.
+  - id: C
+    text: Checking the HTTP Host header
+    explanation: Incorrect. P2P traffic often is not HTTP.
+  - id: D
+    text: Endpoint inventory of installed software
+    explanation: Correct. The client is visible on the host.
+  - id: E
+    text: Inspecting cookies
+    explanation: Incorrect. There are no cookies.
+  answer:
+  - B
+  - D
+  explanation: Combining network behavior with endpoint inventory overcomes encryption.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0017
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which conclusion is most accurate?
+  exhibit: |
+    Host 10.7.1.30, 03:00-04:00
+     UDP flows to 812 external IPs on random ports, each 1-3 packets of 120 bytes
+     No user logged in; process svchost32.exe in C:\ProgramData
+  choices:
+  - id: A
+    text: A user downloading a large movie with a torrent client
+    explanation: Incorrect. No user is logged in and packets are small.
+  - id: B
+    text: Likely a P2P botnet node, since a disguised process talks to many peers
+    explanation: Correct. The fake process name and peer pattern indicate infection.
+  - id: C
+    text: Windows Update delivery optimization working as designed
+    explanation: Incorrect. The legitimate process is svchost.exe in System32, not svchost32.exe.
+  - id: D
+    text: A DNS server forwarding queries
+    explanation: Incorrect. The host is not a DNS server.
+  answer:
+  - B
+  explanation: Process location and name plus peer behavior point to malware.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0018
+  difficulty: hard
+  type: single
+  question: Why might blocking known P2P tracker domains not stop a P2P client from finding peers?
+  choices:
+  - id: A
+    text: Clients can find peers through DHT and peer exchange without trackers
+    explanation: Correct. Decentralized discovery avoids trackers.
+  - id: B
+    text: Trackers are always reached by IP address only, so domains do not matter
+    explanation: Incorrect. Some use domains, but DHT is the key.
+  - id: C
+    text: P2P clients never contact trackers
+    explanation: Incorrect. Many do.
+  - id: D
+    text: DNS blocking stops all P2P permanently
+    explanation: Incorrect. Peers can use cached peer lists.
+  answer:
+  - A
+  explanation: Decentralized discovery makes P2P resilient to simple blocking.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0019
+  difficulty: hard
+  type: single
+  question: What is a data visibility concern when a P2P client on a laptop seeds a folder that accidentally contains company
+    documents?
+  choices:
+  - id: A
+    text: Data spreads to many external peers with no record of the receivers
+    explanation: Correct. Many peers receive pieces of the data.
+  - id: B
+    text: Only one external peer can receive the data, so the exposure is easy to track and reverse
+    explanation: Incorrect. Many peers can download.
+  - id: C
+    text: The P2P protocol encrypts files so peers cannot read them
+    explanation: Incorrect. Peers receive readable files.
+  - id: D
+    text: The data is visible only inside the LAN
+    explanation: Incorrect. P2P works across the internet.
+  answer:
+  - A
+  explanation: Data spread through P2P is practically impossible to recall.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0020
+  difficulty: hard
+  type: single
+  question: Which policy approach best balances visibility and business needs for P2P technology?
+  choices:
+  - id: A
+    text: Allow all P2P traffic and rely on users to report problems to the help desk later
+    explanation: Incorrect. That loses control and visibility.
+  - id: B
+    text: Block all UDP traffic in the organization
+    explanation: Incorrect. That breaks DNS, voice and more.
+  - id: C
+    text: Block all traffic on high ports
+    explanation: Incorrect. That breaks many applications.
+  - id: D
+    text: Allow approved P2P uses, block others by application ID, and alert on violations
+    explanation: Correct. Granular control preserves needed uses.
+  answer:
+  - D
+  explanation: Application-aware policy is the practical way to manage P2P.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0021
+  difficulty: hard
+  type: single
+  question: A hunt finds that several hosts connect to each other directly on TCP 49152-65535 inside the LAN with encrypted
+    payloads, and none are file servers. Which hypothesis is most consistent?
+  choices:
+  - id: A
+    text: Normal client requests to the domain controller for Group Policy updates
+    explanation: Incorrect. Those target domain controllers on known ports.
+  - id: B
+    text: Printer discovery broadcasts
+    explanation: Incorrect. Broadcasts are not direct encrypted sessions.
+  - id: C
+    text: Peer-to-peer malware propagating or coordinating laterally
+    explanation: Correct. Direct encrypted host-to-host links among non-servers suggest P2P malware.
+  - id: D
+    text: Normal DHCP renewals
+    explanation: Incorrect. DHCP uses UDP 67/68.
+  answer:
+  - C
+  explanation: Internal P2P patterns can reveal lateral movement or malware meshes.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.f-q0022
+  difficulty: medium
+  type: single
+  question: Which port-independent clue in flow data suggests that a host is running a P2P client rather than a web browser?
+  choices:
+  - id: A
+    text: Outbound connections to a small set of corporate SaaS applications on TCP 443
+    explanation: Incorrect. That fits normal browsing.
+  - id: B
+    text: A large share of inbound connections from external peers
+    explanation: Correct. P2P clients accept connections; browsers only initiate them.
+  - id: C
+    text: DNS queries to the internal resolver before each connection
+    explanation: Incorrect. Browsers also do this.
+  - id: D
+    text: A short, single HTTPS session each morning
+    explanation: Incorrect. That does not fit P2P.
+  answer:
+  - B
+  explanation: Unsolicited inbound sessions (often via UPnP or hole punching) are typical for P2P nodes.
+  references: *id001
+  source: original
