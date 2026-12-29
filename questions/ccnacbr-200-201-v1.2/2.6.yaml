@@ -1,0 +1,510 @@
+certification: ccnacbr-200-201-v1.2
+topic: '2.6'
+questions:
+- id: ccnacbr-200-201-v1.2-2.6-q0001
+  difficulty: easy
+  type: single
+  question: What is SQL injection?
+  choices:
+  - id: A
+    text: Inserting SQL code into input so the application runs unintended database queries
+    explanation: Correct. Unsanitized input changes the query.
+  - id: B
+    text: Sending a flood of requests to the database server to make it unavailable to users
+    explanation: Incorrect. That is DoS.
+  - id: C
+    text: Injecting JavaScript that runs in another user's browser
+    explanation: Incorrect. That is XSS.
+  - id: D
+    text: Running operating system commands through a web form
+    explanation: Incorrect. That is command injection.
+  answer:
+  - A
+  explanation: Parameterized queries are the primary defense.
+  references: &id001
+  - https://owasp.org/www-project-top-ten/
+  - https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0002
+  difficulty: easy
+  type: single
+  question: What is cross-site scripting (XSS)?
+  choices:
+  - id: A
+    text: Running SQL statements against the back-end database through unsanitized form fields
+    explanation: Incorrect. That is SQL injection.
+  - id: B
+    text: Running shell commands on the server
+    explanation: Incorrect. That is command injection.
+  - id: C
+    text: Guessing passwords
+    explanation: Incorrect. That is brute force.
+  - id: D
+    text: Injecting script that runs in other users' browsers in the site's context
+    explanation: Correct. XSS targets users through the vulnerable site.
+  answer:
+  - D
+  explanation: Output encoding and Content Security Policy mitigate XSS.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0003
+  difficulty: easy
+  type: single
+  question: What is command injection?
+  choices:
+  - id: A
+    text: Inserting HTML into a web page comment so other users see a modified page layout
+    explanation: Incorrect. That is HTML injection or XSS.
+  - id: B
+    text: Changing SQL queries
+    explanation: Incorrect. That is SQL injection.
+  - id: C
+    text: Supplying input that the application passes to an operating system shell
+    explanation: Correct. The attacker's commands run on the server.
+  - id: D
+    text: Intercepting traffic
+    explanation: Incorrect. That is MITM.
+  answer:
+  - C
+  explanation: Avoid shell calls with user input; use safe APIs and allow lists.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0004
+  difficulty: easy
+  type: single
+  question: Which input is a classic SQL injection test?
+  choices:
+  - id: A
+    text: <script>alert(1)</script>
+    explanation: Incorrect. That tests XSS.
+  - id: B
+    text: ''' OR ''1''=''1'
+    explanation: Correct. It makes a WHERE clause always true.
+  - id: C
+    text: ; cat /etc/passwd
+    explanation: Incorrect. That tests command injection.
+  - id: D
+    text: ../../etc/passwd
+    explanation: Incorrect. That tests path traversal.
+  answer:
+  - B
+  explanation: Recognizing payload styles helps classify web attacks in logs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0005
+  difficulty: easy
+  type: single
+  question: Which type of XSS is stored on the server and served to every visitor of a page?
+  choices:
+  - id: A
+    text: Reflected XSS
+    explanation: Incorrect. Reflected XSS comes from the current request.
+  - id: B
+    text: Stored (persistent) XSS
+    explanation: Correct. The payload is saved, for example in a comment.
+  - id: C
+    text: DOM-based XSS
+    explanation: Incorrect. DOM XSS occurs in client-side code.
+  - id: D
+    text: Blind SQL injection
+    explanation: Incorrect. That is a SQL attack.
+  answer:
+  - B
+  explanation: Stored XSS can affect many users without further attacker interaction.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0006
+  difficulty: easy
+  type: single
+  question: What is the best primary defense against SQL injection?
+  choices:
+  - id: A
+    text: Parameterized queries (prepared statements)
+    explanation: Correct. Data is kept separate from code.
+  - id: B
+    text: Hiding error messages from users while still building queries with string concatenation
+    explanation: Incorrect. That only hides symptoms.
+  - id: C
+    text: Using HTTPS
+    explanation: Incorrect. Encryption does not stop injection.
+  - id: D
+    text: Using a longer database password
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Least-privilege database accounts limit impact.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (web server log). Which attack is shown?
+  exhibit: |
+    203.0.113.41 - - "GET /tools/ping.php?host=192.0.2.1;id HTTP/1.1" 200 312
+    203.0.113.41 - - "GET /tools/ping.php?host=192.0.2.1;cat%20/etc/passwd HTTP/1.1" 200 2911
+  choices:
+  - id: A
+    text: Stored cross-site scripting that inserts a script into the page for other visitors
+    explanation: Incorrect. No script payload.
+  - id: B
+    text: SQL injection
+    explanation: Incorrect. No SQL syntax.
+  - id: C
+    text: CSRF
+    explanation: Incorrect. No forged cross-site request.
+  - id: D
+    text: OS command injection, likely successful
+    explanation: Correct. Shell separators followed by commands and larger responses suggest execution.
+  answer:
+  - D
+  explanation: The semicolon chains a second command after ping.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two log indicators suggest an SQL injection attempt? (Choose two.)
+  choices:
+  - id: A
+    text: Parameters containing UNION SELECT or comment sequences like --
+    explanation: Correct. These are SQL syntax.
+  - id: B
+    text: Requests for /favicon.ico
+    explanation: Incorrect. Normal.
+  - id: C
+    text: Database error messages returned for crafted input
+    explanation: Correct. Errors show the input reached the query.
+  - id: D
+    text: A user agent from a common browser
+    explanation: Incorrect. Normal.
+  - id: E
+    text: HTTP 304 Not Modified responses
+    explanation: Incorrect. Caching behavior.
+  answer:
+  - A
+  - C
+  explanation: Error-based and union-based techniques leave clear traces.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0009
+  difficulty: medium
+  type: single
+  question: What is the impact of a successful reflected XSS attack on a victim?
+  choices:
+  - id: A
+    text: The attacker gains root access to the web server's operating system immediately
+    explanation: Incorrect. XSS executes in browsers.
+  - id: B
+    text: The database is deleted
+    explanation: Incorrect. XSS does not directly affect the database.
+  - id: C
+    text: The attacker's script runs in the victim's session, possibly stealing session data
+    explanation: Correct. Scripts run with the site's privileges in the browser.
+  - id: D
+    text: The victim's computer is physically damaged
+    explanation: Incorrect. Not realistic.
+  answer:
+  - C
+  explanation: HttpOnly cookies limit session theft via XSS.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0010
+  difficulty: medium
+  type: single
+  question: What is cross-site request forgery (CSRF)?
+  choices:
+  - id: A
+    text: Injecting SQL into a login form to bypass authentication without credentials
+    explanation: Incorrect. That is SQLi.
+  - id: B
+    text: Stealing a session by sniffing Wi-Fi
+    explanation: Incorrect. That is interception.
+  - id: C
+    text: Tricking a logged-in user's browser into sending an unwanted request to a site
+    explanation: Correct. The browser sends credentials automatically.
+  - id: D
+    text: Running commands on a server
+    explanation: Incorrect. That is command injection.
+  answer:
+  - C
+  explanation: Anti-CSRF tokens and SameSite cookies mitigate it.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0011
+  difficulty: medium
+  type: single
+  question: Which security control can block common web attacks such as SQLi and XSS at the network edge?
+  choices:
+  - id: A
+    text: A layer 2 switch with port security enabled on access ports
+    explanation: Incorrect. It does not inspect HTTP.
+  - id: B
+    text: A web application firewall (WAF)
+    explanation: Correct. WAFs inspect HTTP requests for attack patterns.
+  - id: C
+    text: DHCP snooping
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: NTP authentication
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: WAFs complement but do not replace secure coding.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0012
+  difficulty: medium
+  type: single
+  question: Which attack reads files outside the web root by manipulating paths?
+  choices:
+  - id: A
+    text: Directory (path) traversal
+    explanation: Correct. ../ sequences escape the intended directory.
+  - id: B
+    text: Cross-site scripting that runs script in a victim's browser session
+    explanation: Incorrect. XSS runs in browsers.
+  - id: C
+    text: SQL injection
+    explanation: Incorrect. That targets databases.
+  - id: D
+    text: CSRF
+    explanation: Incorrect. That forges requests.
+  answer:
+  - A
+  explanation: Input validation and canonicalization prevent traversal.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0013
+  difficulty: medium
+  type: single
+  question: What is blind SQL injection?
+  choices:
+  - id: A
+    text: Injection that happens only when the database administrator is not watching the logs
+    explanation: Incorrect. That is not a technique.
+  - id: B
+    text: XSS in an image tag
+    explanation: Incorrect. That is XSS.
+  - id: C
+    text: A password spray
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Injection where results are inferred from true/false behavior or timing
+    explanation: Correct. No data is shown directly.
+  answer:
+  - D
+  explanation: Time-based payloads like SLEEP() reveal blind SQLi.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0014
+  difficulty: medium
+  type: single
+  question: Why is input encoding at output important to prevent XSS?
+  choices:
+  - id: A
+    text: It encrypts the user's data so that attackers cannot read it in transit between hosts
+    explanation: Incorrect. Encoding is not encryption.
+  - id: B
+    text: It speeds up page loading
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: It removes the need for HTTPS
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: It makes the browser treat user data as text, not code
+    explanation: Correct. Encoding neutralizes script characters.
+  answer:
+  - D
+  explanation: Context-aware encoding is required (HTML, attribute, JavaScript, URL).
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0015
+  difficulty: medium
+  type: single
+  question: An attacker submits <img src=x onerror=alert(document.cookie)> in a profile field and every visitor's browser
+    shows a pop-up. Which attack is this?
+  choices:
+  - id: A
+    text: Reflected SQL injection that pulls cookie data from the profile database table
+    explanation: Incorrect. No SQL is involved.
+  - id: B
+    text: Command injection
+    explanation: Incorrect. No OS command is involved.
+  - id: C
+    text: Stored XSS
+    explanation: Correct. The payload is saved and runs for visitors.
+  - id: D
+    text: Directory traversal
+    explanation: Incorrect. No path manipulation.
+  answer:
+  - C
+  explanation: Event handler payloads bypass simple <script> filters.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. What is the most likely conclusion?
+  exhibit: |
+    10:01 POST /login user=admin' AND SLEEP(5)-- pass=x  -> 200 in 5.02 s
+    10:01 POST /login user=admin' AND SLEEP(0)-- pass=x  -> 200 in 0.03 s
+    10:02 POST /login user=admin' AND IF(SUBSTRING(@@version,1,1)='8',SLEEP(5),0)-- -> 200 in 5.01 s
+  choices:
+  - id: A
+    text: A slow server under normal load that responds inconsistently to every user login attempt
+    explanation: Incorrect. Delays correlate exactly with SLEEP values.
+  - id: B
+    text: Successful time-based blind SQLi that is fingerprinting the database
+    explanation: Correct. Response delays confirm injected SQL runs.
+  - id: C
+    text: A cross-site scripting attack
+    explanation: Incorrect. No script payload.
+  - id: D
+    text: A brute-force password attack
+    explanation: Incorrect. The payloads are SQL.
+  answer:
+  - B
+  explanation: Timing correlation with injected SLEEP proves execution even without visible output.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two measures best limit the damage if SQL injection is found in an application? (Choose two.)
+  choices:
+  - id: A
+    text: Showing detailed database errors to users
+    explanation: Incorrect. That helps attackers.
+  - id: B
+    text: Least-privilege database accounts for the application
+    explanation: Correct. Limits what injected queries can do.
+  - id: C
+    text: Disabling HTTPS
+    explanation: Incorrect. Unrelated and harmful.
+  - id: D
+    text: Parameterized queries in the vulnerable code path
+    explanation: Correct. Fixes the root cause.
+  - id: E
+    text: Running the database as an administrator
+    explanation: Incorrect. Increases impact.
+  answer:
+  - B
+  - D
+  explanation: Fixing code and limiting privileges reduce both likelihood and impact.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0018
+  difficulty: hard
+  type: single
+  question: A WAF logs "XSS blocked" for a request, but the application also returns the payload unencoded in an error page
+    reachable by a different URL encoding. What does this show?
+  choices:
+  - id: A
+    text: WAF rules can be bypassed by encoding tricks; the code must be fixed
+    explanation: Correct. Defense in depth requires secure code.
+  - id: B
+    text: The WAF is fully effective and no code change is ever needed for this vulnerability
+    explanation: Incorrect. Bypass exists.
+  - id: C
+    text: XSS cannot exist when HTTPS is used
+    explanation: Incorrect. HTTPS does not stop XSS.
+  - id: D
+    text: The issue is SQL injection
+    explanation: Incorrect. It is XSS.
+  answer:
+  - A
+  explanation: WAFs reduce risk but do not replace output encoding.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0019
+  difficulty: hard
+  type: single
+  question: Which web attack could let an attacker make the server send requests to internal systems such as cloud metadata
+    services?
+  choices:
+  - id: A
+    text: Server-side request forgery (SSRF)
+    explanation: Correct. The server fetches attacker-chosen URLs.
+  - id: B
+    text: Reflected XSS that runs in the browser of a user who clicked a crafted link
+    explanation: Incorrect. That runs client-side.
+  - id: C
+    text: CSRF
+    explanation: Incorrect. That uses the victim's browser.
+  - id: D
+    text: Clickjacking
+    explanation: Incorrect. That tricks clicks.
+  answer:
+  - A
+  explanation: SSRF to 169.254.169.254 can expose cloud credentials.
+  references:
+  - https://owasp.org/www-project-top-ten/
+  - https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0020
+  difficulty: hard
+  type: single
+  question: Which log source best confirms that a command injection attack executed on a Linux web server?
+  choices:
+  - id: A
+    text: The WAF's count of blocked requests per day from all external sources combined
+    explanation: Incorrect. Counts do not confirm execution.
+  - id: B
+    text: DNS logs of client workstations
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Switch port statistics
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Process logs showing the web server user spawning shell commands
+    explanation: Correct. Process creation by the web user is strong evidence.
+  answer:
+  - D
+  explanation: Host telemetry (auditd, EDR) confirms what web logs suggest.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0021
+  difficulty: hard
+  type: single
+  question: Why can a single SQL injection flaw in a public site lead to a large data breach?
+  choices:
+  - id: A
+    text: SQL injection always gives the attacker physical access to the data center
+    explanation: Incorrect. It is a logical attack.
+  - id: B
+    text: The flaw encrypts the whole database
+    explanation: Incorrect. That is ransomware.
+  - id: C
+    text: The application's database account can usually read many tables
+    explanation: Correct. Injection inherits the application's database rights.
+  - id: D
+    text: SQL injection only affects the attacker's own data
+    explanation: Incorrect. It can read others' data.
+  answer:
+  - C
+  explanation: Least privilege and data segmentation reduce breach size.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.6-q0022
+  difficulty: medium
+  type: single
+  question: Which HTTP response pattern in logs most suggests that a path traversal attempt succeeded?
+  choices:
+  - id: A
+    text: A 404 response for every request that contains ../ sequences in the path or the query string
+    explanation: Incorrect. 404 means the file was not found.
+  - id: B
+    text: A 200 response with a size matching a system file such as /etc/passwd
+    explanation: Correct. A successful response of the right size indicates the file was served.
+  - id: C
+    text: A 403 response from the WAF
+    explanation: Incorrect. The request was blocked.
+  - id: D
+    text: A 301 redirect to the home page
+    explanation: Incorrect. That does not serve the file.
+  answer:
+  - B
+  explanation: Response code plus size helps confirm traversal success.
+  references: *id001
+  source: original
