@@ -1,0 +1,579 @@
+certification: ccnacbr-200-201-v1.2
+topic: 5.7.b
+questions:
+- id: ccnacbr-200-201-v1.2-5.7.b-q0001
+  difficulty: easy
+  type: single
+  question: In a network profile, what does session duration describe?
+  choices:
+  - id: A
+    text: How many bytes a connection transferred in total
+    explanation: Incorrect. Throughput.
+  - id: B
+    text: How many ports a host listens on
+    explanation: Incorrect. Server profiling.
+  - id: C
+    text: How long a user has worked at the company
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: How long connections between endpoints last
+    explanation: Correct. Measured from the first to the last packet of a session.
+  answer:
+  - D
+  explanation: Duration distributions per service reveal unusual long or regular sessions.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0002
+  difficulty: easy
+  type: single
+  question: Which Zeek conn.log field records the length of a connection?
+  choices:
+  - id: A
+    text: uid
+    explanation: Incorrect. Unique identifier.
+  - id: B
+    text: orig_h
+    explanation: Incorrect. Originator address.
+  - id: C
+    text: duration
+    explanation: Correct. Seconds between the first and last packet.
+  - id: D
+    text: missed_bytes
+    explanation: Incorrect. Bytes missed by the sensor.
+  answer:
+  - C
+  explanation: Zeek's duration field supports profiling of session lengths.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0003
+  difficulty: easy
+  type: single
+  question: What is a typical normal duration for a DNS query/response over UDP?
+  choices:
+  - id: A
+    text: Well under one second
+    explanation: Correct. DNS exchanges are short.
+  - id: B
+    text: Several hours
+    explanation: Incorrect. Abnormal for DNS.
+  - id: C
+    text: Exactly 24 hours
+    explanation: Incorrect. Abnormal.
+  - id: D
+    text: About 30 minutes
+    explanation: Incorrect. Abnormal.
+  answer:
+  - A
+  explanation: Long DNS sessions could indicate tunneling.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0004
+  difficulty: easy
+  type: single
+  question: Which session pattern is suspicious for a workstation's HTTPS traffic to one external IP?
+  choices:
+  - id: A
+    text: Many short sessions to a popular news site during lunch
+    explanation: Incorrect. Normal browsing.
+  - id: B
+    text: A single TLS session lasting 14 hours
+    explanation: Correct. Very long sessions can be tunnels or interactive C2.
+  - id: C
+    text: A two-second session to a software update server
+    explanation: Incorrect. Normal.
+  - id: D
+    text: Short sessions to the corporate proxy
+    explanation: Incorrect. Normal.
+  answer:
+  - B
+  explanation: Compare with the baseline duration distribution for the service and host role.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0005
+  difficulty: easy
+  type: single
+  question: Why is a baseline of session durations useful to analysts?
+  choices:
+  - id: A
+    text: Because it allows analysts to decrypt session contents
+    explanation: Incorrect. Durations do not decrypt.
+  - id: B
+    text: It defines normal so that unusually long or regular sessions stand out
+    explanation: Correct. Anomalies are relative to the profile.
+  - id: C
+    text: Because it lists all user passwords
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Because it replaces firewall rules
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: Without a baseline, an analyst cannot judge whether 40 minutes is long for a given service.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0006
+  difficulty: easy
+  type: single
+  question: Which statistic is best for describing typical session duration for a service?
+  choices:
+  - id: A
+    text: The median, with the 95th percentile
+    explanation: Correct. Robust to outliers and shows spread.
+  - id: B
+    text: The single longest session ever observed
+    explanation: Incorrect. An outlier.
+  - id: C
+    text: The total number of sessions
+    explanation: Incorrect. Count, not duration.
+  - id: D
+    text: The first session of the day
+    explanation: Incorrect. Not representative.
+  answer:
+  - A
+  explanation: Median and high percentiles describe the distribution better than a mean.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0007
+  difficulty: medium
+  type: single
+  question: A host makes a 3-second HTTPS connection to the same external domain every 300 seconds, around the clock. Which
+    behaviour does this suggest?
+  choices:
+  - id: A
+    text: Normal user web browsing during business hours
+    explanation: Incorrect. Runs around the clock with fixed timing.
+  - id: B
+    text: A large file download
+    explanation: Incorrect. Short sessions.
+  - id: C
+    text: A DDoS attack against the host
+    explanation: Incorrect. Outbound and low volume.
+  - id: D
+    text: Beaconing to a command-and-control server
+    explanation: Correct. Regular short sessions at fixed intervals are typical of beacons.
+  answer:
+  - D
+  explanation: Regularity of session start times and similar durations are beaconing signals; legitimate update checks can
+    look similar, so validate.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0008
+  difficulty: medium
+  type: single
+  question: Refer to the exhibit. Which connection is the most unusual compared with the baseline?
+  exhibit: |
+    service baseline (30 days, internal clients -> Internet via proxy 3128)
+      HTTPS median 8 s   p95 95 s   max 1,800 s
+    conn.log extract
+      10.10.5.21  -> 10.10.0.8:3128   duration 12.4
+      10.10.5.33  -> 10.10.0.8:3128   duration 61.0
+      10.10.6.40  -> 198.51.100.77:443 duration 31,522.9
+      10.10.5.47  -> 10.10.0.8:3128   duration 4.1
+  choices:
+  - id: A
+    text: 10.10.5.21 via the proxy, 12.4 s
+    explanation: Incorrect. Near the median.
+  - id: B
+    text: 10.10.5.33 via the proxy, 61 s
+    explanation: Incorrect. Below p95.
+  - id: C
+    text: 10.10.6.40 to 198.51.100.77:443
+    explanation: Correct. It bypasses the proxy and lasts almost nine hours.
+  - id: D
+    text: 10.10.5.47 via the proxy, 4.1 s
+    explanation: Incorrect. Normal.
+  answer:
+  - C
+  explanation: Both the duration and the direct path (proxy bypass) make it the strongest anomaly.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO legitimate services commonly produce very long sessions that should be documented in the profile? (Choose
+    two.)
+  choices:
+  - id: A
+    text: Database connections from application servers using connection pools
+    explanation: Correct. Pooled connections stay open for long periods.
+  - id: B
+    text: DNS lookups
+    explanation: Incorrect. Short.
+  - id: C
+    text: Site-to-site VPN tunnels
+    explanation: Correct. Tunnels stay up continuously.
+  - id: D
+    text: NTP queries
+    explanation: Incorrect. Short.
+  - id: E
+    text: ICMP echo
+    explanation: Incorrect. Short.
+  answer:
+  - A
+  - C
+  explanation: Documented long-lived services prevent false alerts while making unexpected long sessions visible.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0010
+  difficulty: medium
+  type: single
+  question: Why can session duration help detect an interactive reverse shell even when the traffic is encrypted?
+  choices:
+  - id: A
+    text: The session stays open for a long time with small, irregular packets
+    explanation: Correct. Interactive use has a distinct timing and size profile.
+  - id: B
+    text: Because encrypted reverse shells always use port 4444 and can be recognized by port alone
+    explanation: Incorrect. Ports vary.
+  - id: C
+    text: Because duration reveals the commands typed
+    explanation: Incorrect. Content is not revealed.
+  - id: D
+    text: Because reverse shells cannot use TLS
+    explanation: Incorrect. They can.
+  answer:
+  - A
+  explanation: Metadata such as duration, bytes and packet timing remains visible.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0011
+  difficulty: medium
+  type: single
+  question: A user's RDP session to a jump host normally lasts up to 2 hours. Today one session lasted 3 days. What should
+    the analyst consider?
+  choices:
+  - id: A
+    text: Nothing, because RDP sessions cannot be abused once the user has authenticated successfully
+    explanation: Incorrect. They can.
+  - id: B
+    text: Possible session hijack or an attacker maintaining access
+    explanation: Correct. Unusually long sessions to admin systems need review.
+  - id: C
+    text: The jump host's clock is wrong
+    explanation: Incorrect. Possible but should not be assumed.
+  - id: D
+    text: RDP always lasts days
+    explanation: Incorrect. Contradicts the baseline.
+  answer:
+  - B
+  explanation: Check whether the session was idle, who was connected and what was accessed; enforce session time limits.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0012
+  difficulty: medium
+  type: single
+  question: Which policy control directly limits the risk shown by unusually long administrative sessions?
+  choices:
+  - id: A
+    text: Larger log files on the jump host to store session events for a longer period of time
+    explanation: Incorrect. Retention does not limit sessions.
+  - id: B
+    text: Disabling NTP
+    explanation: Incorrect. Harmful.
+  - id: C
+    text: Idle and maximum session timeouts
+    explanation: Correct. Timeouts force re-authentication.
+  - id: D
+    text: Faster network links
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Session-duration profiling tells administrators what timeout values are realistic for each role.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0013
+  difficulty: medium
+  type: single
+  question: What does a very large number of extremely short TCP sessions from one host to many destinations usually indicate?
+  choices:
+  - id: A
+    text: A long file transfer
+    explanation: Incorrect. One long session.
+  - id: B
+    text: A video conference
+    explanation: Incorrect. Long sessions.
+  - id: C
+    text: A VPN tunnel
+    explanation: Incorrect. Long session.
+  - id: D
+    text: Scanning
+    explanation: Correct. Probes create many short, often failed, connections.
+  answer:
+  - D
+  explanation: Duration combined with destination count and connection state (REJ, S0) identifies scans.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0014
+  difficulty: medium
+  type: single
+  question: Why should session duration be profiled per service and not across all traffic combined?
+  choices:
+  - id: A
+    text: Because combining services makes the profile encrypt itself
+    explanation: Incorrect. Nonsense.
+  - id: B
+    text: Because duration is identical for all services
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Each protocol has a different normal duration
+    explanation: Correct. A single distribution hides service differences.
+  - id: D
+    text: Because flow tools cannot record duration for TCP
+    explanation: Incorrect. They can.
+  answer:
+  - C
+  explanation: Separate baselines for DNS, HTTPS, SMB, database and admin protocols.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0015
+  difficulty: medium
+  type: single
+  question: Which Zeek conn_state value suggests a connection attempt that never completed the handshake?
+  choices:
+  - id: A
+    text: SF
+    explanation: Incorrect. Normal establishment and termination.
+  - id: B
+    text: S0
+    explanation: Correct. Connection attempt seen, no reply.
+  - id: C
+    text: RSTO
+    explanation: Incorrect. Established, originator aborted.
+  - id: D
+    text: OTH
+    explanation: Incorrect. No SYN seen, midstream traffic.
+  answer:
+  - B
+  explanation: S0 with near-zero duration indicates scans or blocked attempts.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0016
+  difficulty: medium
+  type: single
+  question: A long-lived HTTPS session to a cloud storage provider coincides with a large outbound byte count. Which conclusion
+    is most reasonable?
+  choices:
+  - id: A
+    text: Possible bulk upload; check whether the user and app are approved
+    explanation: Correct. Duration plus volume indicates a large transfer.
+  - id: B
+    text: Certain malware infection because cloud storage is never used legitimately in any company
+    explanation: Incorrect. Often legitimate.
+  - id: C
+    text: A DNS failure
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A port scan
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Combine duration with throughput and identity context.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO techniques help distinguish malicious beaconing from benign periodic traffic such as update checks?
+    (Choose two.)
+  choices:
+  - id: A
+    text: Checking the destination's reputation, age and whether many hosts in the organization contact it
+    explanation: Correct. Benign services are widely used and known.
+  - id: B
+    text: Assuming all periodic traffic is malicious
+    explanation: Incorrect. Many legitimate services are periodic.
+  - id: C
+    text: Blocking all outbound HTTPS
+    explanation: Incorrect. Disruptive.
+  - id: D
+    text: Ignoring traffic shorter than one second
+    explanation: Incorrect. Beacons can be short.
+  - id: E
+    text: Looking for jitter patterns and identifying the process that makes the connection
+    explanation: Correct. Process attribution confirms the source.
+  answer:
+  - A
+  - E
+  explanation: Context (destination prevalence, process, signature) separates beacons from updaters.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0018
+  difficulty: hard
+  type: single
+  question: An attacker adds random jitter of up to 30 percent to beacon intervals. How does this affect duration and timing
+    analysis?
+  choices:
+  - id: A
+    text: It makes detection impossible because any variation in timing hides all beaconing completely
+    explanation: Incorrect. Statistics still reveal patterns.
+  - id: B
+    text: It increases session duration to hours
+    explanation: Incorrect. Not necessarily.
+  - id: C
+    text: It encrypts the traffic
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Regularity is harder to see, but statistical analysis over many sessions still shows a central interval
+    explanation: Correct. Jitter blurs but does not remove periodicity.
+  answer:
+  - D
+  explanation: Histogram or frequency analysis of intervals reveals jittered beacons.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0019
+  difficulty: hard
+  type: single
+  question: A Zeek sensor restarts every night at 02:00. What effect could this have on session duration data for long-lived
+    connections?
+  choices:
+  - id: A
+    text: Durations will be doubled because the sensor counts each connection twice after restarting
+    explanation: Incorrect. Not typical.
+  - id: B
+    text: Long sessions may be split or truncated, so durations look shorter
+    explanation: Correct. Sensor restarts break connection tracking.
+  - id: C
+    text: No effect on any field
+    explanation: Incorrect. Restarts affect tracking.
+  - id: D
+    text: All sessions will be marked as S0
+    explanation: Incorrect. Not accurate.
+  answer:
+  - B
+  explanation: Know the limits of the data source when interpreting profiles.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0020
+  difficulty: hard
+  type: single
+  question: Why might an SSH session from an administrator subnet lasting 8 hours be normal for one server but abnormal for
+    another?
+  choices:
+  - id: A
+    text: Because SSH durations are random and can never be profiled meaningfully on any system
+    explanation: Incorrect. They can be profiled.
+  - id: B
+    text: Because SSH sessions always time out after 10 minutes
+    explanation: Incorrect. Not by default.
+  - id: C
+    text: Because only Windows servers have profiles
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Normal depends on the server's role and admin practices recorded in its profile
+    explanation: Correct. Profiles are per role.
+  answer:
+  - D
+  explanation: A build server with long maintenance sessions differs from a database that sees short checks.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0021
+  difficulty: hard
+  type: single
+  question: Which observation combines session duration and direction to indicate DNS tunneling?
+  choices:
+  - id: A
+    text: Short DNS queries to the internal resolver for common domains during business hours
+    explanation: Incorrect. Normal.
+  - id: B
+    text: A single DNS query that failed
+    explanation: Incorrect. Not tunneling.
+  - id: C
+    text: Many DNS sessions with unusually large, long query names and constant activity to one domain
+    explanation: Correct. Tunneling creates abnormal DNS volume and patterns.
+  - id: D
+    text: NTP traffic to a public time server
+    explanation: Incorrect. Not DNS.
+  answer:
+  - C
+  explanation: Look at query length, frequency, volume and duration per domain.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.b-q0022
+  difficulty: hard
+  type: single
+  question: A profile shows that 99 percent of SMB sessions from workstations to the file server last under 10 minutes. One
+    workstation holds an SMB session open for 9 hours while reading thousands of files. What is the best next step?
+  choices:
+  - id: A
+    text: Identify the user and process and check for bulk collection or ransomware
+    explanation: Correct. Long sessions with mass file access are high-risk.
+  - id: B
+    text: Ignore it because SMB is an internal protocol and internal traffic is always trusted by design
+    explanation: Incorrect. Internal threats are common.
+  - id: C
+    text: Shut down the file server immediately without analysis
+    explanation: Incorrect. Disproportionate first step.
+  - id: D
+    text: Increase the baseline to 9 hours
+    explanation: Incorrect. Hides the anomaly.
+  answer:
+  - A
+  explanation: Correlate with file audit logs and EDR process data before containment decisions.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/
+  source: original
