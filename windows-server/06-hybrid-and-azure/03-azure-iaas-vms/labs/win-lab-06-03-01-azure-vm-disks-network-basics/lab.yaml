@@ -1,0 +1,41 @@
+id: win-lab-06-03-01-azure-vm-disks-network-basics
+title: "Azure Windows Server VM Basics: Bicep Deployment, Static Private IP, Data Disks, Snapshot and Resize"
+track: windows-server
+module: 06-hybrid-and-azure/03-azure-iaas-vms
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802 3.2.a Manage storage for Windows Server VMs in Azure (confirm on learn.microsoft.com)"
+  - "Modern AZ-802 3.2.b Manage capacity, including resizing and VM scale sets"
+  - "Modern AZ-802 3.2.e Manage Azure Virtual Machines network configuration"
+objectives:
+  - "az-802:3.2.a"
+  - "az-802:3.2.b"
+  - "az-802:3.2.e"
+scope: modern
+platforms: [physical]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Azure subscription you own (free account credit or pay-as-you-go); Contributor on a resource group"
+  - "PowerShell 7.2+ with the Az module (Az.Accounts, Az.Resources, Az.Compute, Az.Network) and the Bicep CLI on PATH"
+  - "Windows Server 2025 Datacenter Marketplace image (licence included in the VM price; Azure Hybrid Benefit optional)"
+  - "Cost drivers: Standard_B2s_v2 VM compute while running, two Standard SSD managed disks, one incremental snapshot; delete the resource group at the end"
+  - "Not CML-Free compatible: cloud-only lab, no emulator nodes"
+summary: >-
+  Deploy vm-ws01 from Bicep without a public IP, give its NIC a static private IP, initialize and grow a data disk online
+  with Run Command, add a second disk, take an incremental snapshot, check quota and resize the VM within the
+  no-temp-disk size family.
+nodes:
+  - {name: AZURE, type: cloud, image: "Azure region (learner's choice)", role: "Resource group rg-lab-0603-01"}
+  - {name: VNET-LAB, type: switch, image: "Azure virtual network", role: "vnet-lab 10.20.0.0/16, snet-servers 10.20.1.0/24 with NSG"}
+  - name: vm-ws01
+    type: vm
+    image: "Windows Server 2025 Datacenter (Marketplace, Gen 2, Trusted Launch)"
+    role: "Lab VM, 10.20.1.10 static on the NIC, OS disk + LUN 0/1 data disks"
+    config: scripts/main.bicep
+  - {name: ADMIN, type: workstation, image: "Any OS with PowerShell 7 + Az module", role: "Learner workstation (Azure Resource Manager over HTTPS)"}
+links:
+  - {a: "vm-ws01:nic-vm-ws01", b: "VNET-LAB:snet-servers", subnet: "10.20.1.0/24"}
+  - {a: "VNET-LAB:uplink", b: "AZURE:arm", note: "Platform connectivity; no public IP on the VM"}
+  - {a: "ADMIN:https", b: "AZURE:arm", note: "Azure Resource Manager API (Run Command, deployments)"}
