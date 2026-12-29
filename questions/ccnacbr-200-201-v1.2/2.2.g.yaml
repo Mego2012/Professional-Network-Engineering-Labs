@@ -1,0 +1,513 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.2.g
+questions:
+- id: ccnacbr-200-201-v1.2-2.2.g-q0001
+  difficulty: easy
+  type: single
+  question: What type of data does an e-mail content filter (secure e-mail gateway) provide?
+  choices:
+  - id: A
+    text: 'Message tracking: sender, recipients, subject, verdicts and actions'
+    explanation: Correct. E-mail gateways log message metadata and security verdicts.
+  - id: B
+    text: Per-packet captures of all SMTP sessions stored on disk for a full year
+    explanation: Incorrect. Gateways log messages, not full packet captures.
+  - id: C
+    text: Process creation events on mail clients
+    explanation: Incorrect. That is endpoint telemetry.
+  - id: D
+    text: NetFlow records of mail server traffic
+    explanation: Incorrect. NetFlow comes from network devices.
+  answer:
+  - A
+  explanation: E-mail security logs show what was received, how it was classified (spam, malware, phishing) and what happened
+    to it.
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc7489
+  - https://www.rfc-editor.org/rfc/rfc7208
+  - https://www.rfc-editor.org/rfc/rfc6376
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0002
+  difficulty: easy
+  type: single
+  question: Which e-mail authentication mechanism lets a domain publish which servers may send mail for it?
+  choices:
+  - id: A
+    text: DKIM
+    explanation: Incorrect. DKIM signs messages with a domain key.
+  - id: B
+    text: S/MIME
+    explanation: Incorrect. S/MIME provides end-to-end signing/encryption by users.
+  - id: C
+    text: IMAP
+    explanation: Incorrect. IMAP is a mailbox access protocol.
+  - id: D
+    text: SPF
+    explanation: Correct. Sender Policy Framework lists authorized sending hosts in DNS.
+  answer:
+  - D
+  explanation: SPF results (pass, fail, softfail) appear in gateway logs and headers.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0003
+  difficulty: easy
+  type: single
+  question: What does a DKIM signature allow a receiving gateway to verify?
+  choices:
+  - id: A
+    text: That the sender's IP address appears in the SPF record of the envelope domain
+    explanation: Incorrect. That is SPF.
+  - id: B
+    text: That the message was encrypted end-to-end between users
+    explanation: Incorrect. DKIM does not encrypt.
+  - id: C
+    text: That signed headers and body were not altered and come from the domain
+    explanation: Correct. DKIM uses a public key in DNS to verify the signature.
+  - id: D
+    text: That the recipient's mailbox has enough storage
+    explanation: Incorrect. Storage is unrelated.
+  answer:
+  - C
+  explanation: DKIM results help detect tampering and spoofing.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0004
+  difficulty: easy
+  type: single
+  question: Which mechanism tells receivers what to do when SPF and DKIM fail to align with the From domain?
+  choices:
+  - id: A
+    text: MX record
+    explanation: Incorrect. MX records route inbound mail.
+  - id: B
+    text: DMARC
+    explanation: Correct. DMARC publishes a policy (none, quarantine, reject) and reporting addresses.
+  - id: C
+    text: PTR record
+    explanation: Incorrect. PTR records map IPs to names.
+  - id: D
+    text: STARTTLS
+    explanation: Incorrect. STARTTLS encrypts the SMTP session.
+  answer:
+  - B
+  explanation: DMARC aggregate reports also give domain owners visibility of spoofing attempts.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0005
+  difficulty: easy
+  type: single
+  question: An e-mail gateway quarantines a message with verdict "Malware". What data supports that verdict?
+  choices:
+  - id: A
+    text: The sender used an uncommon e-mail client with an unusual header layout
+    explanation: Incorrect. Client type alone is not malware detection.
+  - id: B
+    text: An attachment matched an antimalware signature or sandbox result
+    explanation: Correct. Malware verdicts come from attachment scanning.
+  - id: C
+    text: The message was sent outside business hours
+    explanation: Incorrect. Timing is not a malware verdict.
+  - id: D
+    text: The recipient has a full mailbox
+    explanation: Incorrect. Mailbox size is unrelated.
+  answer:
+  - B
+  explanation: Gateways scan attachments with AV engines, file reputation and sandboxing.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0006
+  difficulty: easy
+  type: single
+  question: Which part of a message is most useful to trace the servers it passed through?
+  choices:
+  - id: A
+    text: The Received headers
+    explanation: Correct. Each relay adds a Received header with host and time.
+  - id: B
+    text: The Subject line
+    explanation: Incorrect. The subject is user text.
+  - id: C
+    text: The message body signature block
+    explanation: Incorrect. Signatures are user text.
+  - id: D
+    text: The MIME boundary string
+    explanation: Incorrect. Boundaries separate parts only.
+  answer:
+  - A
+  explanation: Received headers are read from bottom (origin) to top (final relay).
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What is the most likely conclusion?
+  exhibit: |
+    From: "Payroll" <payroll@corp-example.com>
+    Return-Path: <bounce@mailer.example.net>
+    Authentication-Results: mx.corp.example.com; spf=fail smtp.mailfrom=corp-example.com; dkim=none; dmarc=fail (p=none)
+    Subject: Action required: update your bank details
+  choices:
+  - id: A
+    text: A legitimate internal message because the From address uses a familiar name
+    explanation: Incorrect. Display names are easily forged.
+  - id: B
+    text: A message rejected by the gateway because DMARC failed
+    explanation: Incorrect. The policy is p=none, so it was not rejected by DMARC.
+  - id: C
+    text: A DKIM-signed newsletter from the payroll vendor
+    explanation: Incorrect. dkim=none means no signature.
+  - id: D
+    text: A spoofed payroll message whose authentication failed
+    explanation: Correct. SPF failed, no DKIM, DMARC failed, and the lure targets bank details.
+  answer:
+  - D
+  explanation: Authentication-Results headers summarize SPF, DKIM and DMARC; p=none means monitoring only, so content filtering
+    must catch it.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two data elements from an e-mail gateway help scope a phishing campaign? (Choose two.)
+  choices:
+  - id: A
+    text: All recipients of messages with the same sender and subject
+    explanation: Correct. Message tracking finds everyone who received it.
+  - id: B
+    text: The CPU temperature of the mail server
+    explanation: Incorrect. Hardware metrics are unrelated.
+  - id: C
+    text: URLs extracted from the message bodies
+    explanation: Correct. Extracted URLs can be checked in proxy logs for clicks.
+  - id: D
+    text: The TCP window size of SMTP sessions
+    explanation: Incorrect. Window size is not useful for scoping.
+  - id: E
+    text: The BIOS serial number of recipients' laptops
+    explanation: Incorrect. Hardware inventory does not scope phishing.
+  answer:
+  - A
+  - C
+  explanation: Message tracking plus URL extraction lets the SOC find recipients and then check who clicked.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0009
+  difficulty: medium
+  type: single
+  question: What does URL rewriting by an e-mail content filter provide?
+  choices:
+  - id: A
+    text: Encryption of every link so attackers cannot read the URL in transit
+    explanation: Incorrect. Rewriting is not encryption.
+  - id: B
+    text: Automatic deletion of messages that contain any links
+    explanation: Incorrect. Messages are delivered with rewritten links.
+  - id: C
+    text: Click-time checks, so links are evaluated when users click
+    explanation: Correct. Rewritten links pass through a service that checks reputation at click time.
+  - id: D
+    text: A shorter subject line for mobile devices
+    explanation: Incorrect. Rewriting affects links, not subjects.
+  answer:
+  - C
+  explanation: Click-time protection catches links that turn malicious after delivery and logs who clicked.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0010
+  difficulty: medium
+  type: single
+  question: Which gateway feature helps detect business e-mail compromise (BEC) messages that contain no links or attachments?
+  choices:
+  - id: A
+    text: Antivirus scanning of attachments using signature databases
+    explanation: Incorrect. There are no attachments.
+  - id: B
+    text: Sandboxing of URLs in the body
+    explanation: Incorrect. There are no URLs.
+  - id: C
+    text: Impersonation detection comparing display names and look-alike domains
+    explanation: Correct. BEC relies on spoofed identities and urgency, not malware.
+  - id: D
+    text: Blocking all external e-mail
+    explanation: Incorrect. That is not practical.
+  answer:
+  - C
+  explanation: BEC detection uses sender analysis, look-alike domain checks and language cues.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0011
+  difficulty: medium
+  type: single
+  question: Why do e-mail gateways often detonate attachments in a sandbox before delivery?
+  choices:
+  - id: A
+    text: To compress the attachment so it uses less mailbox storage
+    explanation: Incorrect. Sandboxes do not compress.
+  - id: B
+    text: To catch unknown malware by observing behavior
+    explanation: Correct. Sandboxing detects threats without existing signatures.
+  - id: C
+    text: To convert attachments into plain text for faster reading
+    explanation: Incorrect. Conversion is a different feature.
+  - id: D
+    text: To verify the sender's SPF record
+    explanation: Incorrect. SPF checks happen on the SMTP envelope.
+  answer:
+  - B
+  explanation: Sandbox verdicts appear in message tracking and can trigger retrospective actions.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0012
+  difficulty: medium
+  type: single
+  question: Which log entry would show that a malicious message was removed from mailboxes after delivery?
+  choices:
+  - id: A
+    text: A post-delivery remediation (clawback) entry for the message ID
+    explanation: Correct. Retrospective remediation logs removal from mailboxes.
+  - id: B
+    text: An SPF pass result recorded when the message first arrived
+    explanation: Incorrect. SPF says nothing about removal.
+  - id: C
+    text: A DNS MX lookup by the sending server
+    explanation: Incorrect. MX lookups route mail.
+  - id: D
+    text: A TLS handshake log for the SMTP session
+    explanation: Incorrect. TLS logs describe transport encryption.
+  answer:
+  - A
+  explanation: Post-delivery actions are important evidence for incident response timelines.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0013
+  difficulty: medium
+  type: single
+  question: An e-mail content filter blocks a message because an attachment is a password-protected ZIP. Why is this a common
+    rule?
+  choices:
+  - id: A
+    text: ZIP files cannot be opened by Windows or macOS without third-party software
+    explanation: Incorrect. Both open ZIP files natively.
+  - id: B
+    text: Password-protected files are always larger than 25 MB
+    explanation: Incorrect. Size is unrelated.
+  - id: C
+    text: ZIP files are not allowed by SMTP standards
+    explanation: Incorrect. SMTP carries any MIME content.
+  - id: D
+    text: Encrypted archives prevent scanning and are a common malware vehicle
+    explanation: Correct. The gateway cannot inspect the content.
+  answer:
+  - D
+  explanation: Gateways may quarantine, strip or flag encrypted attachments that evade inspection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0014
+  difficulty: medium
+  type: single
+  question: Which DMARC policy instructs receivers to reject messages that fail alignment?
+  choices:
+  - id: A
+    text: p=none
+    explanation: Incorrect. none only requests reports.
+  - id: B
+    text: p=quarantine
+    explanation: Incorrect. quarantine places failing mail in spam or quarantine.
+  - id: C
+    text: p=allow
+    explanation: Incorrect. allow is not a DMARC policy value.
+  - id: D
+    text: p=reject
+    explanation: Correct. reject tells receivers to refuse failing mail.
+  answer:
+  - D
+  explanation: Domains often move from none to quarantine to reject as they gain confidence.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0015
+  difficulty: medium
+  type: single
+  question: What does DLP scanning by an outbound e-mail filter provide?
+  choices:
+  - id: A
+    text: Verification that inbound mail is free of malware before delivery
+    explanation: Incorrect. That is inbound malware scanning.
+  - id: B
+    text: Resolution of MX records for external domains
+    explanation: Incorrect. DNS lookups are routing.
+  - id: C
+    text: Detection of sensitive data, such as card numbers, in outgoing mail
+    explanation: Correct. Data loss prevention inspects outbound content.
+  - id: D
+    text: Measurement of mailbox storage per user
+    explanation: Incorrect. Storage reporting is unrelated.
+  answer:
+  - C
+  explanation: Outbound filtering logs reveal potential leaks and policy violations.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0016
+  difficulty: medium
+  type: single
+  question: Which e-mail header combination most strongly suggests a look-alike domain attack?
+  choices:
+  - id: A
+    text: Received headers that list three internal relays inside the corporate network
+    explanation: Incorrect. Internal relays are normal.
+  - id: B
+    text: From domain corp-examp1e.com, while the real domain is corp-example.com
+    explanation: Correct. Replacing l with 1 creates a look-alike domain.
+  - id: C
+    text: A message with DKIM pass for corp.example.com
+    explanation: Incorrect. A passing signature from the real domain is not look-alike.
+  - id: D
+    text: A Reply-To identical to the From address
+    explanation: Incorrect. Matching addresses are normal.
+  answer:
+  - B
+  explanation: Gateways compare sender domains to protected brands to flag typosquatting.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0017
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit from message tracking. What should the analyst do first?
+  exhibit: |
+    MID 88121 From: ap@vendor-example.net To: 42 recipients Subject: Invoice 2026-11
+    08:12 Delivered (attachment Invoice.html, verdict: Clean)
+    10:40 Retrospective verdict: Phishing (credential harvesting page)
+    10:41 Remediation: deleted from 38 mailboxes; 4 failed (mailboxes on-prem)
+  choices:
+  - id: A
+    text: Remove it from the 4 remaining mailboxes and check proxy logs for clicks
+    explanation: Correct. Some copies remain, and users may have entered credentials.
+  - id: B
+    text: Close the case because the gateway already remediated the message
+    explanation: Incorrect. Four mailboxes still contain it.
+  - id: C
+    text: Block the SMTP protocol at the firewall
+    explanation: Incorrect. That would stop all mail.
+  - id: D
+    text: Reset the passwords of all 42 recipients without checking whether anyone clicked
+    explanation: Incorrect. Targeted action based on evidence is better.
+  answer:
+  - A
+  explanation: Retrospective verdicts start an investigation; incomplete remediation and click data drive the next steps.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0018
+  difficulty: hard
+  type: single
+  question: A gateway shows spf=pass, dkim=pass, dmarc=pass for a phishing e-mail. What is the most likely explanation?
+  choices:
+  - id: A
+    text: The attacker sent from a domain they control, so authentication succeeded
+    explanation: Correct. Authentication proves domain origin, not intent.
+  - id: B
+    text: SPF, DKIM and DMARC checks are broken on the gateway and must be repaired
+    explanation: Incorrect. Passing results are valid.
+  - id: C
+    text: The message was sent from inside the organization by the IT department
+    explanation: Incorrect. The results do not prove internal origin.
+  - id: D
+    text: Phishing messages cannot pass DMARC under any circumstances
+    explanation: Incorrect. Attackers can authenticate their own domains.
+  answer:
+  - A
+  explanation: Authentication reduces spoofing of protected domains, but content and reputation analysis remain necessary.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0019
+  difficulty: hard
+  type: multiple
+  question: Which pair of data sources confirms that a phishing link from an e-mail led to a credential compromise? (Choose
+    two.)
+  choices:
+  - id: A
+    text: The gateway's SPF result for the message
+    explanation: Incorrect. SPF does not show compromise.
+  - id: B
+    text: Proxy or URL-rewrite click logs showing the user visited the link
+    explanation: Correct. Click logs show exposure.
+  - id: C
+    text: The size of the e-mail in kilobytes
+    explanation: Incorrect. Size is irrelevant.
+  - id: D
+    text: Identity provider sign-in logs showing a new login from an unusual location
+    explanation: Correct. Sign-in logs show use of the credentials.
+  - id: E
+    text: The MIME boundary string
+    explanation: Incorrect. Boundaries are not evidence of compromise.
+  answer:
+  - B
+  - D
+  explanation: E-mail data shows delivery; web and identity data show the outcome.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0020
+  difficulty: hard
+  type: single
+  question: An attachment named "report.pdf.exe" was stripped by the gateway. Which filter data led to this action?
+  choices:
+  - id: A
+    text: A failed DKIM check on the sender domain, which always strips attachments from messages
+    explanation: Incorrect. DKIM failure does not determine file stripping.
+  - id: B
+    text: The recipient's mailbox quota
+    explanation: Incorrect. Quota does not cause stripping.
+  - id: C
+    text: The SMTP session using TLS 1.2
+    explanation: Incorrect. Transport encryption does not cause stripping.
+  - id: D
+    text: True file type detection showing an executable behind a misleading name
+    explanation: Correct. Content filters check true file type, not just the extension.
+  answer:
+  - D
+  explanation: Double extensions and type mismatches are classic delivery tricks detected by content filters.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0021
+  difficulty: hard
+  type: single
+  question: Why might an e-mail gateway not see a malicious attachment that a user received?
+  choices:
+  - id: A
+    text: E-mail gateways can only inspect messages sent with plain-text bodies
+    explanation: Incorrect. They inspect HTML and attachments.
+  - id: B
+    text: Attachments over 1 KB are never scanned by any gateway
+    explanation: Incorrect. Scanning limits are much higher.
+  - id: C
+    text: It came through a channel that bypasses the gateway, such as a webmail account
+    explanation: Correct. The gateway only inspects mail routed through it.
+  - id: D
+    text: Gateways inspect only outbound mail
+    explanation: Incorrect. Most inspect inbound mail.
+  answer:
+  - C
+  explanation: Visibility depends on mail flow; direct-to-cloud or personal accounts bypass corporate filtering.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.g-q0022
+  difficulty: hard
+  type: single
+  question: A SOC sees outbound mail from one internal user to hundreds of external addresses in minutes, with identical subjects
+    and links. Which conclusion is most likely?
+  choices:
+  - id: A
+    text: The user is running a legitimate approved marketing campaign through the official platform
+    explanation: Incorrect. Approved campaigns use dedicated platforms.
+  - id: B
+    text: The account is compromised and sending spam or phishing
+    explanation: Correct. Sudden mass outbound mail suggests account takeover.
+  - id: C
+    text: The gateway duplicated one message hundreds of times
+    explanation: Incorrect. Duplication bugs do not change recipients.
+  - id: D
+    text: An inbound spam wave is reflected in the outbound log
+    explanation: Incorrect. Outbound logs show mail sent by internal users.
+  answer:
+  - B
+  explanation: Outbound message tracking detects compromised accounts used for further attacks.
+  references: *id001
+  source: original
