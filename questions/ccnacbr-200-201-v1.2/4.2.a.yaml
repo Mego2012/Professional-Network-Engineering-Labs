@@ -1,0 +1,572 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.2.a
+questions:
+- id: ccnacbr-200-201-v1.2-4.2.a-q0001
+  difficulty: easy
+  type: single
+  question: What is a false positive in security monitoring?
+  choices:
+  - id: A
+    text: Malicious activity that happened without any alert being raised by the monitoring tools in place
+    explanation: Incorrect. That is a false negative.
+  - id: B
+    text: An alert correctly raised for a real attack
+    explanation: Incorrect. That is a true positive.
+  - id: C
+    text: An alert raised for activity that is not actually malicious
+    explanation: Correct. The detection fired, but the condition it looks for is not really present.
+  - id: D
+    text: Normal activity that correctly produced no alert
+    explanation: Incorrect. That is a true negative.
+  answer:
+  - C
+  explanation: False positive = alert, no attack. Its cost is wasted analyst time and alert fatigue, not direct damage.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0002
+  difficulty: easy
+  type: single
+  question: What is the direct impact of a single false positive on the protected environment?
+  choices:
+  - id: A
+    text: A confirmed compromise of the host named in the alert, requiring a full rebuild from known-good media
+    explanation: Incorrect. A false positive means no compromise occurred.
+  - id: B
+    text: Data was exfiltrated without detection
+    explanation: Incorrect. That describes a false negative with impact.
+  - id: C
+    text: The attacker gains persistence
+    explanation: Incorrect. No attacker is involved in a false positive.
+  - id: D
+    text: No security impact on assets; the cost is analyst time
+    explanation: Correct. Nothing malicious happened, so there is no compromise; the impact is operational.
+  answer:
+  - D
+  explanation: False positives have no impact on assets but, in volume, cause alert fatigue that can lead to missed real attacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0003
+  difficulty: easy
+  type: single
+  question: Why are high false-positive rates dangerous for a SOC?
+  choices:
+  - id: A
+    text: Analysts become fatigued and may overlook or dismiss real alerts
+    explanation: Correct. Alert fatigue lowers attention, so true positives get lost in the noise.
+  - id: B
+    text: They automatically disable the IDS sensors that generated them
+    explanation: Incorrect. Sensors do not disable themselves because of false positives.
+  - id: C
+    text: They increase the network bandwidth used by users
+    explanation: Incorrect. Alerts do not change user bandwidth.
+  - id: D
+    text: They encrypt the SIEM database
+    explanation: Incorrect. False positives have nothing to do with encryption.
+  answer:
+  - A
+  explanation: Tuning to reduce false positives is a core SOC activity because it protects detection of real attacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0004
+  difficulty: easy
+  type: single
+  question: An IPS blocks a legitimate business application because its traffic matches an exploit signature. How is this classified?
+  choices:
+  - id: A
+    text: A true positive, because the signature matched
+    explanation: Incorrect. A match on benign traffic is a false positive, regardless of the signature.
+  - id: B
+    text: A false positive with operational impact on business traffic
+    explanation: Correct. No attack occurred, but the prevention action disrupted legitimate traffic.
+  - id: C
+    text: A false negative, because the signature should not have matched
+    explanation: Incorrect. False negatives are missed attacks, not wrong alerts.
+  - id: D
+    text: A true negative
+    explanation: Incorrect. A true negative means no alert on benign traffic.
+  answer:
+  - B
+  explanation: Inline prevention turns false positives into availability problems, which is why IPS rules are tuned before blocking mode.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0005
+  difficulty: easy
+  type: single
+  question: Which action is a common way to reduce a recurring false positive?
+  choices:
+  - id: A
+    text: Deleting all detection rules on the sensor so that no false positives can ever happen again
+    explanation: Incorrect. That removes all detection, creating false negatives.
+  - id: B
+    text: Raising the priority of the alert so analysts look faster
+    explanation: Incorrect. Higher priority makes the noise worse.
+  - id: C
+    text: Tuning or suppressing the rule for the specific benign source and destination
+    explanation: Correct. Narrow tuning removes the noise while keeping coverage elsewhere.
+  - id: D
+    text: Ignoring the alert type permanently without documenting why
+    explanation: Incorrect. Undocumented blanket ignoring creates blind spots.
+  answer:
+  - C
+  explanation: 'Document every tuning decision: rule, scope, reason, approver and review date.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0006
+  difficulty: easy
+  type: single
+  question: A vulnerability scanner run by the security team triggers dozens of IDS exploit alerts. Assuming the scan was scheduled and approved, how are these alerts best described?
+  choices:
+  - id: A
+    text: True positives that prove the network has been compromised
+    explanation: Incorrect. Authorised scanning does not indicate compromise.
+  - id: B
+    text: False negatives
+    explanation: Incorrect. Alerts were raised, so these are not false negatives.
+  - id: C
+    text: Events with no relationship to the scanner
+    explanation: Incorrect. The source is the scanner, so they are directly related.
+  - id: D
+    text: False positives with respect to malicious intent, caused by authorised scanning
+    explanation: Correct. The traffic looks like attacks, but it is approved activity with no malicious intent.
+  answer:
+  - D
+  explanation: Many SOCs classify authorised activity separately as 'benign' or 'expected'; pre-registering scanner addresses avoids wasted triage.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. After investigation, the analyst learns 10.90.1.50 is the patch server, and the content is part of a signed update package. What is the verdict?
+  exhibit: |
+    [1:9005020:1] LAB Possible shellcode NOP sled {TCP} 10.90.1.50:8530 -> 10.90.20.14:50112
+    payload excerpt: 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 ...
+  choices:
+  - id: A
+    text: 'False positive: the content matched, but the traffic is a legitimate update'
+    explanation: Correct. The rule matched bytes that occur naturally in the update; nothing malicious happened.
+  - id: B
+    text: 'True positive: the patch server is spreading malware'
+    explanation: Incorrect. There is no evidence of malice, and the package is signed and expected.
+  - id: C
+    text: 'False negative: the IDS missed the real attack'
+    explanation: Incorrect. An alert was raised; there is no missed attack described.
+  - id: D
+    text: 'True negative: no alert was raised'
+    explanation: Incorrect. An alert was raised.
+  answer:
+  - A
+  explanation: Context (asset role, schedule, signatures, hashes) turns a raw match into a verdict.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two pieces of evidence most strongly support classifying an alert as a false positive? (Choose two.)
+  choices:
+  - id: A
+    text: The matched traffic is documented, expected behaviour of a known application
+    explanation: Correct. Known, expected behaviour explains why the rule matched.
+  - id: B
+    text: The alert has a high severity rating
+    explanation: Incorrect. Severity is the rule's rating; it does not show whether this instance was malicious.
+  - id: C
+    text: Host and network evidence show no follow-on activity such as new processes or connections
+    explanation: Correct. No indicators of compromise supports the absence of an attack.
+  - id: D
+    text: The source IP address is external
+    explanation: Incorrect. External sources are common for both benign and malicious traffic.
+  - id: E
+    text: The rule is new
+    explanation: Incorrect. A new rule may be noisy, but newness alone is not evidence.
+  answer:
+  - A
+  - C
+  explanation: Base verdicts on evidence about the specific event, not on rule metadata.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0009
+  difficulty: medium
+  type: single
+  question: A rule alerting on 'cmd.exe' in HTTP traffic fires on a help-desk knowledge-base page that explains how to open a command prompt. What does this illustrate?
+  choices:
+  - id: A
+    text: A true positive, because cmd.exe is always malicious
+    explanation: Incorrect. cmd.exe is a normal Windows component; mentioning it is harmless.
+  - id: B
+    text: A false positive caused by a content match on benign text
+    explanation: Correct. The string appears in a harmless article, so the alert is wrong.
+  - id: C
+    text: A false negative, because the rule should have alerted earlier
+    explanation: Incorrect. The rule did alert; there is no missed detection.
+  - id: D
+    text: A true negative, because the page was served
+    explanation: Incorrect. An alert was raised, so it cannot be a true negative.
+  answer:
+  - B
+  explanation: Broad content matches without context (direction, URI, position) produce false positives; tighten rules with flow, buffer and pcre options.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0010
+  difficulty: medium
+  type: single
+  question: An alert says 'Outbound connection to known malicious IP 203.0.113.66'. The analyst finds the IP belongs to a shared hosting provider and the list entry was added 18 months ago for a site that has since been removed. The host visited a legitimate site now on that IP. What is the verdict?
+  choices:
+  - id: A
+    text: 'True positive: any contact with a listed IP means compromise'
+    explanation: Incorrect. IP reputation changes; contact alone does not prove compromise.
+  - id: B
+    text: 'False negative: the threat feed missed an attack'
+    explanation: Incorrect. The feed raised an alert; the problem is that it was wrong.
+  - id: C
+    text: False positive caused by stale threat intelligence on a shared IP
+    explanation: Correct. The indicator is outdated, and the IP now hosts legitimate content.
+  - id: D
+    text: Benign true negative
+    explanation: Incorrect. An alert was raised, so it is not a true negative.
+  answer:
+  - C
+  explanation: 'Indicator hygiene: age out IP indicators, especially for shared hosting and CDNs.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0011
+  difficulty: medium
+  type: single
+  question: What is the relationship between rule sensitivity and false positives?
+  choices:
+  - id: A
+    text: More sensitive rules always reduce both false positives and false negatives at the same time without trade-off
+    explanation: Incorrect. In practice there is a trade-off between the two error types.
+  - id: B
+    text: Sensitivity has no effect on false positives
+    explanation: Incorrect. Sensitivity directly affects how often benign traffic matches.
+  - id: C
+    text: Less sensitive rules always increase false positives
+    explanation: Incorrect. Less sensitive rules usually reduce false positives and increase false negatives.
+  - id: D
+    text: More sensitive rules usually catch more attacks but also raise more false positives
+    explanation: Correct. Broader matching widens the net for both real attacks and benign look-alikes.
+  answer:
+  - D
+  explanation: Tuning balances false positives against false negatives according to asset value and risk tolerance.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0012
+  difficulty: medium
+  type: single
+  question: Which metric directly measures the share of alerts that turned out to be false positives?
+  choices:
+  - id: A
+    text: False positives divided by all alerts raised
+    explanation: Correct. This ratio (the false discovery rate) shows how much of the alert queue is noise.
+  - id: B
+    text: True negatives divided by all benign events processed
+    explanation: Incorrect. That is specificity (the true negative rate).
+  - id: C
+    text: True positives divided by all real attacks
+    explanation: Incorrect. That is detection rate (recall/sensitivity).
+  - id: D
+    text: Mean time to respond to incidents
+    explanation: Incorrect. MTTR measures response speed, not accuracy.
+  answer:
+  - A
+  explanation: Track per-rule false positive ratios to target tuning effort where it matters.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0013
+  difficulty: medium
+  type: single
+  question: An antivirus engine flags a newly compiled in-house tool as 'Gen.Heuristic.Suspicious'. Code review and sandbox analysis show only expected behaviour. Which classification and action are appropriate?
+  choices:
+  - id: A
+    text: True positive; delete the in-house tool from all hosts and ban the development team from compiling new code
+    explanation: Incorrect. Analysis shows no malicious behaviour.
+  - id: B
+    text: False positive; submit the file to the vendor and add a narrow hash-based exclusion
+    explanation: Correct. A heuristic hit on clean code is a false positive; a hash exclusion limits the exception to that exact file.
+  - id: C
+    text: False negative; the antivirus missed real malware
+    explanation: Incorrect. The engine raised an alert; nothing was missed.
+  - id: D
+    text: True negative; nothing was detected
+    explanation: Incorrect. Something was detected.
+  answer:
+  - B
+  explanation: Prefer hash- or signer-based exclusions over folder-wide ones, which attackers can abuse.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0014
+  difficulty: medium
+  type: single
+  question: A SIEM correlation rule alerts on 'impossible travel' when a user logs in from two countries within 10 minutes. Investigation shows the second login came through the company's cloud VPN exit node abroad. What is the verdict?
+  choices:
+  - id: A
+    text: True positive indicating account takeover
+    explanation: Incorrect. The second location is explained by the corporate VPN.
+  - id: B
+    text: False negative
+    explanation: Incorrect. An alert was raised.
+  - id: C
+    text: False positive caused by the VPN egress location
+    explanation: Correct. Both logins are the same legitimate user; geography was distorted by the VPN.
+  - id: D
+    text: True negative
+    explanation: Incorrect. An alert was raised, so it is not a true negative.
+  answer:
+  - C
+  explanation: Enrich correlation rules with known VPN and proxy egress ranges to reduce such false positives.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0015
+  difficulty: medium
+  type: single
+  question: Why should an analyst still document a false positive instead of simply closing it?
+  choices:
+  - id: A
+    text: Closing a false positive without notes automatically raises the attacker's privileges on the host
+    explanation: Incorrect. Closing an alert does not affect privileges.
+  - id: B
+    text: Documentation is required to keep the IDS sensor running
+    explanation: Incorrect. Sensors do not depend on case notes.
+  - id: C
+    text: False positives must be reported to law enforcement
+    explanation: Incorrect. Benign events are not reported to law enforcement.
+  - id: D
+    text: Documentation supports tuning, trend metrics and faster triage next time
+    explanation: Correct. Records show which rules are noisy and why, guiding improvements.
+  answer:
+  - D
+  explanation: A good case record states evidence, verdict, reasoning and any tuning request.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0016
+  difficulty: medium
+  type: single
+  question: An email gateway quarantines a legitimate invoice from a long-standing supplier because the PDF contained JavaScript used for form fields. The business could not pay the supplier on time. How is this event best described?
+  choices:
+  - id: A
+    text: A false positive with business impact
+    explanation: Correct. The detection was wrong, and the block delayed a business process.
+  - id: B
+    text: A true positive with no impact
+    explanation: Incorrect. The file was legitimate, so it is not a true positive.
+  - id: C
+    text: A false negative with business impact
+    explanation: Incorrect. The gateway did act; false negatives are missed threats.
+  - id: D
+    text: A true negative with business impact
+    explanation: Incorrect. A true negative would let the email through.
+  answer:
+  - A
+  explanation: False positives have no security impact but can have business impact when controls block legitimate activity.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which verdict and reasoning are most appropriate?
+  exhibit: |
+    alert: [1:9006001:1] LAB Possible /etc/passwd access {TCP} 10.90.5.20:51234 -> 10.90.2.10:80
+    http: GET /docs/admin-guide/changing-passwd-policy.html  status=200 length=14820 content_type=text/html
+  choices:
+  - id: A
+    text: 'True positive: any request containing ''passwd'' is a successful attack on the server'
+    explanation: Incorrect. The string appears in a harmless context and the response is ordinary documentation.
+  - id: B
+    text: 'False positive: the rule matched the word ''passwd'' in a documentation URL, and the server returned a normal page'
+    explanation: Correct. The URI is a documentation path, not a traversal, and the response is a normal help page.
+  - id: C
+    text: 'False negative: the IDS should have blocked the request'
+    explanation: Incorrect. There was an alert; blocking is unrelated to the verdict type.
+  - id: D
+    text: 'True negative: nothing malicious and no alert'
+    explanation: Incorrect. An alert was raised.
+  answer:
+  - B
+  explanation: 'Read the full context: URI structure, response size and content type. A rule looking for ''passwd'' without ''../'' sequences is too broad.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0018
+  difficulty: hard
+  type: single
+  question: A team wants to measure the false positive rate of a new rule before enabling it in blocking mode. Which approach gives the most reliable answer?
+  choices:
+  - id: A
+    text: Enable blocking immediately and count user complaints about broken applications over the next quarter
+    explanation: Incorrect. Complaints undercount and cause disruption.
+  - id: B
+    text: Test the rule only against a PCAP of the exploit it targets
+    explanation: Incorrect. That confirms detection (true positives) but says nothing about benign matches.
+  - id: C
+    text: Run the rule in alert-only mode on production traffic and review a representative sample of alerts
+    explanation: Correct. Real traffic in detect mode shows how often benign activity matches without disrupting anything.
+  - id: D
+    text: Trust the vendor's severity rating
+    explanation: Incorrect. Severity does not measure false positive rate in your environment.
+  answer:
+  - C
+  explanation: 'Validate both sides: known-bad PCAPs for detection, production traffic in detect mode for false positives.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two tuning approaches reduce false positives while keeping the rule useful for real attacks? (Choose two.)
+  choices:
+  - id: A
+    text: Disabling the rule on all sensors
+    explanation: Incorrect. Disabling removes detection entirely.
+  - id: B
+    text: Adding flow and direction constraints, such as to_server and established
+    explanation: Correct. Restricting where the rule can match removes many incidental matches.
+  - id: C
+    text: Changing the rule action from alert to pass for all traffic
+    explanation: Incorrect. A pass action lets all matching traffic through without alerting.
+  - id: D
+    text: Scoping the content match to the relevant buffer, such as the HTTP URI instead of the whole packet
+    explanation: Correct. Buffer-specific matching avoids matches in unrelated parts of the traffic.
+  - id: E
+    text: Raising the rule's priority
+    explanation: Incorrect. Priority affects queue order, not accuracy.
+  answer:
+  - B
+  - D
+  explanation: Precise rules (direction, buffer, position, pcre) beat suppression lists when the rule itself is too broad.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0020
+  difficulty: hard
+  type: single
+  question: An analyst marks an alert as a false positive without investigation because 'this rule is always noisy'. Two weeks later, the same rule's alert on the same host is found to be the first sign of a breach. What process failure occurred?
+  choices:
+  - id: A
+    text: The IDS sensor produced a false negative for the original alert that was raised on the host two weeks earlier
+    explanation: Incorrect. The sensor did alert; the failure was in human triage.
+  - id: B
+    text: The rule had a true negative that the analyst misread
+    explanation: Incorrect. An alert was raised, so it was never a true negative.
+  - id: C
+    text: The antivirus engine failed to update its definitions
+    explanation: Incorrect. The scenario concerns triage of the IDS alert.
+  - id: D
+    text: Assuming a verdict from rule history instead of evidence, turning a true positive into a missed detection
+    explanation: Correct. Each alert must be assessed on its own evidence; noisy rules can still fire on real attacks.
+  answer:
+  - D
+  explanation: Alert fatigue causes 'analyst false negatives'. Fix noisy rules so analysts can trust and examine what remains.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0021
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Both alerts fire on the same rule. Which assessment is most appropriate?
+  exhibit: |
+    Alert 1: [1:9006100:2] LAB Command injection attempt  10.90.6.33 -> 10.90.2.20:80
+      GET /kb/search?q=how+to+use+%3B+in+bash   -> 200, text/html, 9211 bytes (help article)
+    Alert 2: [1:9006100:2] LAB Command injection attempt  198.51.100.45 -> 10.90.2.20:80
+      GET /ping.php?host=127.0.0.1%3Bls+-la      -> 200, text/plain, 1033 bytes ("drwxr-xr-x 5 www-data ...")
+  choices:
+  - id: A
+    text: Alert 1 is likely a false positive and alert 2 a true positive, because only alert 2's response shows command output
+    explanation: 'Correct. Same rule, different context: the second response returns directory listing output, showing execution.'
+  - id: B
+    text: Both are true positives because they share the same SID
+    explanation: Incorrect. The SID alone does not determine the verdict; context differs.
+  - id: C
+    text: Both are false positives because the rule is known to be noisy
+    explanation: Incorrect. Noisiness of the rule does not clear alert 2, whose response shows execution.
+  - id: D
+    text: Both are false negatives
+    explanation: Incorrect. Alerts were raised for both.
+  answer:
+  - A
+  explanation: 'Judge each alert by its own evidence: request context, response content and follow-on activity.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.a-q0022
+  difficulty: hard
+  type: single
+  question: A detection has a 2% false positive rate per benign event. The network produces 1,000,000 benign events and 10 real attacks per day, and the rule detects all 10 attacks. Roughly what share of the rule's alerts are false positives?
+  choices:
+  - id: A
+    text: About 2%, because the false positive rate is 2% and that rate applies directly to the alert queue
+    explanation: Incorrect. 2% is the rate per benign event, not the share of alerts; the base rate makes the alert queue mostly noise.
+  - id: B
+    text: More than 99%
+    explanation: Correct. 2% of 1,000,000 is 20,000 false alerts against 10 true ones, so almost every alert is false.
+  - id: C
+    text: About 50%, because there are only two possible outcomes
+    explanation: Incorrect. Verdict shares depend on base rates, not on the number of outcomes.
+  - id: D
+    text: 0%, because all real attacks were detected
+    explanation: Incorrect. Detecting every attack says nothing about how many benign events also alerted.
+  answer:
+  - B
+  explanation: 'The base-rate fallacy: when attacks are rare, even a small false positive rate floods the queue. This is why precision per rule matters.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
