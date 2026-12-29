@@ -1,0 +1,507 @@
+certification: ccnacbr-200-201-v1.2
+topic: 3.3.c
+questions:
+- id: ccnacbr-200-201-v1.2-3.3.c-q0001
+  difficulty: easy
+  type: single
+  question: What is an indicator of compromise (IOC)?
+  choices:
+  - id: A
+    text: An observable artifact that suggests a system has been compromised
+    explanation: Correct. IOCs are forensic evidence of past or ongoing intrusion.
+  - id: B
+    text: A security policy that requires users to change their passwords every ninety days or less
+    explanation: Incorrect. That is a policy.
+  - id: C
+    text: A vulnerability scanner report
+    explanation: Incorrect. That lists weaknesses.
+  - id: D
+    text: A firewall configuration backup
+    explanation: Incorrect. Not an indicator.
+  answer:
+  - A
+  explanation: Examples include malicious hashes, IPs, domains and registry keys.
+  references: &id001
+  - https://oasis-open.github.io/cti-documentation/
+  - https://csrc.nist.gov/pubs/sp/800/150/final
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0002
+  difficulty: easy
+  type: single
+  question: Which item is a typical IOC?
+  choices:
+  - id: A
+    text: The company's public website address listed on its marketing brochures for customers
+    explanation: Incorrect. Not malicious.
+  - id: B
+    text: The default gateway of the office
+    explanation: Incorrect. Not an indicator.
+  - id: C
+    text: The CEO's name
+    explanation: Incorrect. Not an indicator.
+  - id: D
+    text: The SHA-256 hash of a known malware file
+    explanation: Correct. Hashes identify specific malicious files.
+  answer:
+  - D
+  explanation: Hash IOCs are precise but easy for attackers to change.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0003
+  difficulty: easy
+  type: single
+  question: Why are file hashes useful as IOCs?
+  choices:
+  - id: A
+    text: They describe the general behavior of a malware family even when its code changes
+    explanation: Incorrect. Behavior is not captured by hashes.
+  - id: B
+    text: They reveal the attacker's identity
+    explanation: Incorrect. They do not.
+  - id: C
+    text: They uniquely identify a specific file's content
+    explanation: Correct. Any change produces a different hash.
+  - id: D
+    text: They encrypt the file
+    explanation: Incorrect. Hashing is not encryption.
+  answer:
+  - C
+  explanation: Analysts search fleets for matching hashes to scope infections.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0004
+  difficulty: easy
+  type: single
+  question: Which IOC type is easiest for an attacker to change?
+  choices:
+  - id: A
+    text: A unique technique used in many campaigns over several years by the same group
+    explanation: Incorrect. Behaviors are harder to change.
+  - id: B
+    text: A file hash
+    explanation: Correct. Recompiling or repacking changes it.
+  - id: C
+    text: The attacker's overall goal
+    explanation: Incorrect. Goals change slowly.
+  - id: D
+    text: The victim's industry
+    explanation: Incorrect. Not an attacker IOC.
+  answer:
+  - B
+  explanation: The Pyramid of Pain ranks hashes as trivial for attackers to change.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0005
+  difficulty: easy
+  type: single
+  question: Where are IOCs commonly shared between organizations?
+  choices:
+  - id: A
+    text: Public social media posts that contain the full packet captures of the victim's network
+    explanation: Incorrect. Not appropriate.
+  - id: B
+    text: Threat intelligence platforms and feeds using formats such as STIX
+    explanation: Correct. Standard formats enable sharing.
+  - id: C
+    text: DHCP servers
+    explanation: Incorrect. Not a sharing mechanism.
+  - id: D
+    text: Printer queues
+    explanation: Incorrect. Not a sharing mechanism.
+  answer:
+  - B
+  explanation: STIX describes indicators; TAXII transports them.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0006
+  difficulty: easy
+  type: single
+  question: Which IOC would be found in a host's registry?
+  choices:
+  - id: A
+    text: A Run key value pointing to a malicious executable
+    explanation: Correct. Registry persistence entries are host IOCs.
+  - id: B
+    text: A NetFlow record showing a connection to an external server on port 443 for an hour
+    explanation: Incorrect. That is a network observable.
+  - id: C
+    text: An IDS signature
+    explanation: Incorrect. That is a detection rule.
+  - id: D
+    text: A DNS server setting
+    explanation: Incorrect. Normally benign.
+  answer:
+  - A
+  explanation: Host IOCs include files, registry keys, services and scheduled tasks.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (TI report excerpt). Which items are IOCs?
+  exhibit: |
+    Malware: loader.dll  SHA256: 4be1...9c0
+    C2: update-cdn.example.net (203.0.113.55)
+    Persistence: HKCU\...\Run\"OneDriveSync" = rundll32 loader.dll,Start
+    Technique: DLL side-loading via signed binary
+  choices:
+  - id: A
+    text: Only the technique, because it describes how the attacker behaves across many campaigns over time
+    explanation: Incorrect. A technique is a TTP, not an IOC.
+  - id: B
+    text: None, because IOCs must be IP addresses only
+    explanation: Incorrect. IOCs include many types.
+  - id: C
+    text: Only the malware name
+    explanation: Incorrect. Names are labels, not observables.
+  - id: D
+    text: The hash, C2 domain and IP, and Run key value
+    explanation: Correct. These are concrete observables.
+  answer:
+  - D
+  explanation: Techniques support IOA and behavioral detection; observables support IOC matching.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two IOC types are network-based? (Choose two.)
+  choices:
+  - id: A
+    text: Malicious domain names
+    explanation: Correct. Domains are network observables.
+  - id: B
+    text: Registry Run keys
+    explanation: Incorrect. Host-based.
+  - id: C
+    text: C2 IP addresses
+    explanation: Correct. IPs are network observables.
+  - id: D
+    text: Mutex names
+    explanation: Incorrect. Host-based.
+  - id: E
+    text: Scheduled task names
+    explanation: Incorrect. Host-based.
+  answer:
+  - A
+  - C
+  explanation: Network IOCs are matched against DNS, proxy and firewall logs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0009
+  difficulty: medium
+  type: single
+  question: Why can IP address IOCs become stale quickly?
+  choices:
+  - id: A
+    text: IP addresses are encrypted after 24 hours and can no longer be read from any logs
+    explanation: Incorrect. Not true.
+  - id: B
+    text: IP addresses cannot be logged
+    explanation: Incorrect. They are logged.
+  - id: C
+    text: Attackers rotate infrastructure, and IPs are reassigned to innocent users
+    explanation: Correct. IPs change owners.
+  - id: D
+    text: IOCs never expire
+    explanation: Incorrect. They do become stale.
+  answer:
+  - C
+  explanation: IOC feeds should include timestamps and expiry.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0010
+  difficulty: medium
+  type: single
+  question: How are IOCs used in retrospective hunting?
+  choices:
+  - id: A
+    text: Automatically deleting all logs older than the IOC's publication date from the SIEM
+    explanation: Incorrect. That destroys evidence.
+  - id: B
+    text: Blocking only future traffic without checking history
+    explanation: Incorrect. History may show compromise.
+  - id: C
+    text: Searching historical logs for past matches
+    explanation: Correct. New IOCs are checked against past data.
+  - id: D
+    text: Rewriting firewall rules daily
+    explanation: Incorrect. Not hunting.
+  answer:
+  - C
+  explanation: Retrospective search reveals compromises that happened before the IOC was known.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0011
+  difficulty: medium
+  type: single
+  question: What is the main limitation of IOC-based detection?
+  choices:
+  - id: A
+    text: It cannot be automated and requires an analyst to read every log entry manually
+    explanation: Incorrect. It is easily automated.
+  - id: B
+    text: It detects only what is already known
+    explanation: Correct. New or changed artifacts evade IOC lists.
+  - id: C
+    text: It never produces matches
+    explanation: Incorrect. It does.
+  - id: D
+    text: It only works offline
+    explanation: Incorrect. It works online.
+  answer:
+  - B
+  explanation: IOA and behavioral detection complement IOC matching.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0012
+  difficulty: medium
+  type: single
+  question: Which IOC would help detect a specific malware instance running in memory?
+  choices:
+  - id: A
+    text: A unique mutex name created by the malware
+    explanation: Correct. Mutexes identify running instances.
+  - id: B
+    text: The total number of processes on the host, which is always higher when malware is running
+    explanation: Incorrect. Not specific.
+  - id: C
+    text: The screen resolution
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: The keyboard layout
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Memory forensics and EDR can search for such artifacts.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0013
+  difficulty: medium
+  type: single
+  question: Which IOC context field helps reduce false positives?
+  choices:
+  - id: A
+    text: The color code assigned to the IOC by the analyst when it was added to the platform
+    explanation: Incorrect. Cosmetic.
+  - id: B
+    text: The IOC's character length
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: The analyst's name only
+    explanation: Incorrect. Not enough context.
+  - id: D
+    text: First-seen and last-seen dates with confidence
+    explanation: Correct. Context shows freshness and reliability.
+  answer:
+  - D
+  explanation: Contextualized IOCs are more actionable.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0014
+  difficulty: medium
+  type: single
+  question: A hash IOC matches a file on 3 hosts. What is the best next step?
+  choices:
+  - id: A
+    text: Delete the IOC from the platform because three matches is too few to be meaningful
+    explanation: Incorrect. Matches are significant.
+  - id: B
+    text: Ignore it because the file may be renamed
+    explanation: Incorrect. Hash matches regardless of name.
+  - id: C
+    text: Reboot all servers in the company
+    explanation: Incorrect. Disproportionate.
+  - id: D
+    text: Contain the hosts and investigate how the file arrived
+    explanation: Correct. Matches indicate likely compromise.
+  answer:
+  - D
+  explanation: IOC matches start scoping and response, beginning with containment of matching hosts.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0015
+  difficulty: medium
+  type: single
+  question: How do IOCs support attribution in an investigation?
+  choices:
+  - id: A
+    text: A single IOC match always proves exactly which threat actor carried out the attack
+    explanation: Incorrect. Indicators can be shared or reused.
+  - id: B
+    text: IOCs reveal the attacker's real identity
+    explanation: Incorrect. They usually do not.
+  - id: C
+    text: Overlaps with known campaigns can link activity to tracked actors
+    explanation: Correct. Shared indicators suggest relationships.
+  - id: D
+    text: IOCs are irrelevant to attribution
+    explanation: Incorrect. They contribute evidence.
+  answer:
+  - C
+  explanation: Attribution needs multiple independent indicators.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. What should the analyst conclude?
+  exhibit: |
+    IOC feed: 198.51.100.200 (C2, first seen 2024-03-10, last seen 2024-05-02, confidence medium)
+    Proxy log 2026-12-03: 40 hosts -> 198.51.100.200:443 SNI=static.example-cdn.com, category CDN
+  choices:
+  - id: A
+    text: All 40 hosts are definitely compromised because the IP matched a known C2 address
+    explanation: Incorrect. Reassignment is likely.
+  - id: B
+    text: The IOC is probably stale; the IP now appears to serve a CDN
+    explanation: Correct. Old, medium-confidence IP IOCs may be reassigned.
+  - id: C
+    text: The proxy log is wrong
+    explanation: Incorrect. No evidence.
+  - id: D
+    text: The IOC should be marked high confidence
+    explanation: Incorrect. The opposite.
+  answer:
+  - B
+  explanation: IOC age and context prevent false alarms.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two IOCs are hardest for attackers to change, according to the Pyramid of Pain concept? (Choose two.)
+  choices:
+  - id: A
+    text: File hashes
+    explanation: Incorrect. Trivial to change.
+  - id: B
+    text: Network or host artifacts tied to their tools' behavior
+    explanation: Correct. Changing tooling costs effort.
+  - id: C
+    text: IP addresses
+    explanation: Incorrect. Easy to change.
+  - id: D
+    text: Tools themselves (custom malware frameworks)
+    explanation: Correct. Replacing tools is costly.
+  - id: E
+    text: Domain names
+    explanation: Incorrect. Simple to change.
+  answer:
+  - B
+  - D
+  explanation: The higher up the pyramid, the more pain defenders cause attackers.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0018
+  difficulty: hard
+  type: single
+  question: Why might a SOC see hash IOC matches on a file share but no infections on endpoints?
+  choices:
+  - id: A
+    text: The file is stored but has not been executed
+    explanation: Correct. Presence is not execution.
+  - id: B
+    text: Hash matches on file shares are always false because hashing does not work on network storage
+    explanation: Incorrect. Hashing works anywhere.
+  - id: C
+    text: Endpoints cannot run files from shares
+    explanation: Incorrect. They can.
+  - id: D
+    text: The IOC is for a printer driver
+    explanation: Incorrect. No evidence.
+  answer:
+  - A
+  explanation: Check execution artifacts to decide impact.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0019
+  difficulty: hard
+  type: single
+  question: Which statement about using IOCs from a public report is correct?
+  choices:
+  - id: A
+    text: Validate them for false positives before automated blocking
+    explanation: Correct. Public IOCs may include shared or benign infrastructure.
+  - id: B
+    text: Block every IOC immediately without review because public reports are always accurate and complete
+    explanation: Incorrect. Errors and shared infrastructure occur.
+  - id: C
+    text: Public IOCs are useless
+    explanation: Incorrect. They can be valuable.
+  - id: D
+    text: Public IOCs never include hashes
+    explanation: Incorrect. Many do.
+  answer:
+  - A
+  explanation: Blocking a shared cloud IP can disrupt business.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0020
+  difficulty: hard
+  type: single
+  question: Which IOC format is designed for describing indicators with relationships to actors and campaigns?
+  choices:
+  - id: A
+    text: CSV files with one IP per line and no additional context or relationships
+    explanation: Incorrect. CSV lacks relationships.
+  - id: B
+    text: PCAP
+    explanation: Incorrect. Packet capture format.
+  - id: C
+    text: EVTX
+    explanation: Incorrect. Windows event format.
+  - id: D
+    text: STIX 2.1
+    explanation: Correct. STIX objects link indicators, malware, actors and campaigns.
+  answer:
+  - D
+  explanation: Structured formats enable automated, contextual sharing.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0021
+  difficulty: hard
+  type: single
+  question: A YARA rule matches a file in a sandbox report. How does this relate to IOCs?
+  choices:
+  - id: A
+    text: YARA rules are identical to hash IOCs and match only one exact file at a time
+    explanation: Incorrect. YARA matches patterns.
+  - id: B
+    text: YARA is a network protocol
+    explanation: Incorrect. It is a pattern-matching tool.
+  - id: C
+    text: It matches patterns, so it can find variants that hashes miss
+    explanation: Correct. Pattern rules detect families.
+  - id: D
+    text: YARA rules cannot be shared
+    explanation: Incorrect. They are commonly shared.
+  answer:
+  - C
+  explanation: Pattern-based IOCs are more resilient than single hashes.
+  references:
+  - https://yara.readthedocs.io/en/stable/
+  - https://oasis-open.github.io/cti-documentation/
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.c-q0022
+  difficulty: medium
+  type: single
+  question: Which IOC type would most likely reveal a compromised account rather than a compromised file?
+  choices:
+  - id: A
+    text: A malicious file hash found in the Downloads folder of a workstation that is used by several staff members
+    explanation: Incorrect. That indicates a file on a host.
+  - id: B
+    text: A login from an IP address listed as attacker infrastructure
+    explanation: Correct. Authentication events with bad sources indicate account misuse.
+  - id: C
+    text: A suspicious mutex name
+    explanation: Incorrect. Host process artifact.
+  - id: D
+    text: A malicious service name
+    explanation: Incorrect. Host persistence artifact.
+  answer:
+  - B
+  explanation: Identity logs are an important place to match network IOCs.
+  references: *id001
+  source: original
