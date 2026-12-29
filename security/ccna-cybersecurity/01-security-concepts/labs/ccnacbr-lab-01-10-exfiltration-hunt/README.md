@@ -18,11 +18,11 @@ All evidence is synthetic (seed 1017): RFC 1918 inside addresses, RFC 5737 publi
 ## 1. Objective
 
 - Write a **hunting hypothesis** from threat intelligence and test it with data, not with alerts (1.3.b, 1.3.a).
-- Isolate one session by its **5-tuple** across PAT, an explicit proxy, DHCP and logons (1.8).
+- Isolate one session by its **5-tuple** across PAT, an explicit proxy, DHCP and logons (1.10).
 - Explain each **visibility challenge** met on the way: NAT/PAT, proxy, TLS, DNS resolver forwarding, DNS-over-HTTPS,
-  DHCP churn, time zones (1.9).
+  DHCP churn, time zones (1.8).
 - Detect **DNS tunnelling** with a **sliding-window** model (unique sub-domains, label length, entropy) and an upload
-  with a **traffic profile** (bytes out vs in, destination category) (1.3.g, 1.10).
+  with a **traffic profile** (bytes out vs in, destination category) (1.3.g, 1.9).
 - Compare what a **rule** (TI match, allowlist) finds with what the **behavioural/statistical** models find (1.11).
 - Describe the **threat actor** from the evidence and the STIX bundle without over-attributing (1.3.d).
 - Find five analysis faults in a colleague's hunt configuration.
@@ -126,13 +126,13 @@ python3 hunt.py --config $C volume
 
 Everything says "nothing". Before you fix anything, write down which assumption each command depends on.
 
-**Task 4 — Pivot correctly (1.8, 1.9)**
+**Task 4 — Pivot correctly (1.10, 1.8)**
 
 Do the chain by hand first (e.g. `grep ',203.0.113.5,40112,' ../data/generated/nat.csv`, then search `proxy.csv`,
 `dhcp.csv`, `auth.csv`), then fix the colleague's configuration step by step until
 `hunt.py --config <yours> pivot …` reaches step 4. For every stop, name the visibility challenge.
 
-**Task 5 — Detect the behaviour (1.3.g, 1.10, 1.11)**
+**Task 5 — Detect the behaviour (1.3.g, 1.9, 1.11)**
 
 1. `hunt.py dns`: explain *unique*, *mlen*, *H* (Shannon entropy per character; random base32 approaches
    log2(32) = 5) and why a sliding window is needed. What window would an attacker who sends one query per minute
