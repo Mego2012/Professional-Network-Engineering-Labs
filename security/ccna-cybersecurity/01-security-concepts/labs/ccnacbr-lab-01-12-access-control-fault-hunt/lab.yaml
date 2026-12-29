@@ -1,0 +1,38 @@
+id: ccnacbr-lab-01-12-access-control-fault-hunt
+title: Access Control Fault Hunt on a Finance File Server - DAC, MAC, RBAC, Rule-, Time- and Attribute-Based Controls
+track: security
+module: ccna-cybersecurity/01-security-concepts
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.1 CIA triad"
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.6.a–h DAC, MAC, nondiscretionary, AAA, rule-based, time-based, RBAC, ABAC"
+objectives:
+  - "ccnacbr-200-201-v1.2:1.1"
+  - "ccnacbr-200-201-v1.2:1.6.a"
+  - "ccnacbr-200-201-v1.2:1.6.b"
+  - "ccnacbr-200-201-v1.2:1.6.c"
+  - "ccnacbr-200-201-v1.2:1.6.d"
+  - "ccnacbr-200-201-v1.2:1.6.e"
+  - "ccnacbr-200-201-v1.2:1.6.f"
+  - "ccnacbr-200-201-v1.2:1.6.g"
+  - "ccnacbr-200-201-v1.2:1.6.h"
+level: advanced
+requirements:
+  - "Ubuntu Server 24.04 LTS VM (free) for SRV-FILES01 with acl, auditd, apparmor-utils, nftables, openssh-server"
+  - "Analyst workstation with Python 3.10+; the sibling lab ccnacbr-lab-01-02-access-control-models-linux (its abac_pdp.py)"
+  - "Optional second VM on 10.0.99.0/24 and 10.0.10.0/24 to test SSH reachability"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, physical]
+validation_status: static-review
+summary: >-
+  A finance file server was built with nine access-control faults spread over every model: world-readable payroll,
+  an owner-granted named-user ACL, a mover still in a privileged group, sudo rules with a pager escape and an
+  argument wildcard, a "temporary" SSH-from-anywhere rule, an AppArmor profile in complain mode, a time rule with
+  no PAM module, no audit watch, and an ABAC policy edited into permitting self-approval. Collect evidence, run a
+  rule-based audit, find what it cannot see, fix, and prove the result.
+nodes:
+  - {name: SRV-FILES01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Finance file server 10.0.100.60 (as-found state)",
+     config: scripts/build-faulty.sh}
+  - {name: ANALYST01, type: workstation, image: "Any OS with Python 3.10+", role: "Audit workstation 10.0.99.10"}
+links: []

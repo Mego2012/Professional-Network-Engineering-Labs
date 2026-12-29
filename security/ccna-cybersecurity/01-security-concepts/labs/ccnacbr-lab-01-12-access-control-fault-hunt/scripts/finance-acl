@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# /usr/local/sbin/finance-acl (lab 01-12): the ONLY permission change the finance-admin role may make through sudo.
+# Grants finance-ro read on one path that must resolve inside /srv/finance (no symlink or ../ escapes).
+# Usage: sudo finance-acl grant-read <path>   |   sudo finance-acl show <path>
+set -euo pipefail
+base=/srv/finance
+[ "$#" -eq 2 ] || { echo "usage: finance-acl grant-read|show <path>" >&2; exit 1; }
+action="$1"; target="$(realpath -e -- "$2")"
+case "$target" in "$base"|"$base"/*) ;; *) echo "refused: $target is outside $base" >&2; exit 2 ;; esac
+case "$action" in
+  grant-read) setfacl -m g:finance-ro:rX -- "$target"; logger -t finance-acl "${SUDO_USER:-?} grant-read $target" ;;
+  show) getfacl -p -- "$target" ;;
+  *) echo "usage: finance-acl grant-read|show <path>" >&2; exit 1 ;;
+esac

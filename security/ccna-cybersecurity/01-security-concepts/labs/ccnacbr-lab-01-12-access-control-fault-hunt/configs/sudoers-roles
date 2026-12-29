@@ -1,0 +1,5 @@
+# /etc/sudoers.d/roles on SRV-FILES01 (lab 01-12) - install with: visudo -cf <file> && install -m 0440 <file> /etc/sudoers.d/roles
+# Role web-support: restart the web front end and read its logs
+%web-support ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx, /usr/bin/less /var/log/nginx/*
+# Role finance-admin: manage the finance share permissions
+%finance-admin ALL=(root) /usr/bin/setfacl -m g\:finance-ro\:rX /srv/finance/*, /usr/bin/getfacl /srv/finance/*

@@ -1,0 +1,13 @@
+# /etc/apparmor.d/usr.local.bin.report-export (lab 01-12). Intended: ENFORCE mode, read-only access to reports.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile report-export /usr/local/bin/report-export flags=(complain) {
+  include <abstractions/base>
+  include <abstractions/python>
+  /usr/bin/python3* ix,
+  /usr/local/bin/report-export r,
+  /srv/finance/reports/ r,
+  /srv/finance/reports/** r,
+  /tmp/report-export-*.csv w,
+}
