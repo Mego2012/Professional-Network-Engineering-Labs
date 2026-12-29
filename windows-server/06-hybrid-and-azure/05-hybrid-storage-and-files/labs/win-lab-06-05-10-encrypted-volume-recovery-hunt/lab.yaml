@@ -1,0 +1,38 @@
+id: win-lab-06-05-10-encrypted-volume-recovery-hunt
+title: "Encrypted Volume Recovery Hunt - Recovery-Mode Boot, Missing Escrow, Moved Data Disk, Damaged Metadata with repair-bde and Rotation Audit"
+track: windows-server
+module: 06-hybrid-and-azure/05-hybrid-storage-and-files
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 5.3.j Manage BitLocker Drive Encryption; 5.3.k Manage and recover encrypted volumes"
+  - "Modern AZ-802 7.2.g Troubleshoot disk encryption issues (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:5.3.j"
+  - "az-802:5.3.k"
+  - "az-802:7.2.g"
+scope: modern
+platforms: [hyper-v]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Starting state: completed win-lab-06-05-08-bitlocker-server-volumes (escrow GPO, encrypted SRV-APP01)"
+  - "Windows Server 2025 evaluation (180-day, free) x3: DC01, SRV-APP01, SRV-APP02; Hyper-V host for the instructor fault steps"
+  - "Three extra VHDX files: HR (moved disk, 4 GB), ARCH (to be damaged, 2 GB), RESTORE (repair target, 3 GB)"
+summary: >-
+  Five encryption incidents on SRV-APP01: a recovery-mode boot after a firmware change with several stale AD records,
+  a volume encrypted without escrow, a data disk moved to SRV-APP02 without auto-unlock, a volume whose BitLocker
+  metadata was overwritten (repair-bde with the key package), and an audit that finds unrotated recovery passwords.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, escrow store, 10.0.100.10"}
+  - name: SRV-APP01
+    type: server
+    image: "Windows Server 2025 evaluation (Gen 2, vTPM)"
+    role: "Encrypted server C:, E:, F: (ARCH), 10.0.100.60"
+    config: scripts/Get-LabBitLockerAudit.ps1
+  - {name: SRV-APP02, type: server, image: "Windows Server 2025 evaluation (Gen 2, vTPM)", role: "Receives the moved HR disk, 10.0.100.61"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-APP01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-APP02:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
