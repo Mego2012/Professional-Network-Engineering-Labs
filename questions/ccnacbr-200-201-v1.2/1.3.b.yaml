@@ -1,0 +1,575 @@
+certification: ccnacbr-200-201-v1.2
+topic: 1.3.b
+questions:
+- id: ccnacbr-200-201-v1.2-1.3.b-q0001
+  difficulty: easy
+  type: single
+  question: What is threat hunting?
+  choices:
+  - id: A
+    text: Buying a new firewall
+    explanation: Incorrect. Purchasing controls is not hunting.
+  - id: B
+    text: Waiting for the SIEM to raise an alert and then closing it after checking the source IP reputation in a feed
+    explanation: Incorrect. That is reactive alert triage.
+  - id: C
+    text: Proactively searching for threats that have evaded existing detections
+    explanation: Correct. Hunting looks for what alerts missed.
+  - id: D
+    text: Running a vulnerability scan every month
+    explanation: Incorrect. Scanning finds weaknesses, not active threats.
+  answer:
+  - C
+  explanation: Threat hunting assumes compromise may already exist and searches telemetry, usually starting from a hypothesis,
+    for attacker activity that automated detections missed.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0002
+  difficulty: easy
+  type: single
+  question: What usually starts a structured threat hunt?
+  choices:
+  - id: A
+    text: A hypothesis about attacker behavior that might be present in the environment
+    explanation: Correct. Hypothesis-driven hunting is the common model.
+  - id: B
+    text: A firewall license renewal
+    explanation: Incorrect. Licensing does not start hunts.
+  - id: C
+    text: A customer complaint about slow website loading times during a sales campaign on a holiday weekend
+    explanation: Incorrect. Performance complaints are operations issues.
+  - id: D
+    text: A random choice of log file
+    explanation: Incorrect. Hunts are focused, not random.
+  answer:
+  - A
+  explanation: Hunts start from a hypothesis (for example, from threat intelligence or ATT&CK techniques), an indicator, or
+    an anomaly found in data, and then test it.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0003
+  difficulty: easy
+  type: single
+  question: How does threat hunting differ from incident response?
+  choices:
+  - id: A
+    text: Hunting happens only after a breach has been publicly announced by the company in the press
+    explanation: Incorrect. Hunting is proactive.
+  - id: B
+    text: Hunting looks for unknown compromise proactively; incident response handles a confirmed or suspected incident
+    explanation: Correct. Hunting comes before a known incident.
+  - id: C
+    text: Incident response never uses logs
+    explanation: Incorrect. IR relies heavily on logs.
+  - id: D
+    text: They are identical activities
+    explanation: Incorrect. They have different triggers and goals.
+  answer:
+  - B
+  explanation: A hunt that finds malicious activity becomes an incident and is handed to incident response. Hunting also improves
+    detections even when nothing is found.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0004
+  difficulty: easy
+  type: single
+  question: Which data source is commonly used by threat hunters to look for suspicious process activity on Windows hosts?
+  choices:
+  - id: A
+    text: The company's org chart
+    explanation: Incorrect. Org charts are not telemetry.
+  - id: B
+    text: The DHCP scope options
+    explanation: Incorrect. DHCP options do not show processes.
+  - id: C
+    text: The printer queue status page for the office printers in each building, refreshed every hour
+    explanation: Incorrect. Printer queues are not process telemetry.
+  - id: D
+    text: Process creation events, such as Sysmon event ID 1 or Security event 4688
+    explanation: Correct. They show which processes ran with which command lines.
+  answer:
+  - D
+  explanation: Process creation logs with command lines and parent processes are among the most valuable hunting sources for
+    endpoint activity.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0005
+  difficulty: easy
+  type: single
+  question: What is a valuable output of a hunt that finds no malicious activity?
+  choices:
+  - id: A
+    text: Nothing; a hunt that finds no threat is wasted time and should not be recorded anywhere
+    explanation: Incorrect. Negative results still teach lessons.
+  - id: B
+    text: A purchase order for new hardware
+    explanation: Incorrect. Purchases are not a hunt output.
+  - id: C
+    text: New or improved detection rules and documented visibility gaps
+    explanation: Correct. Hunts improve defenses even without findings.
+  - id: D
+    text: Deletion of the logs used in the hunt
+    explanation: Incorrect. Logs should be kept.
+  answer:
+  - C
+  explanation: Hunts produce detections, data quality findings, baseline knowledge and confidence about what is not present.
+    Documenting them builds a hunting library.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0006
+  difficulty: easy
+  type: single
+  question: Which framework is widely used to plan hunts by technique?
+  choices:
+  - id: A
+    text: RAID levels
+    explanation: Incorrect. RAID is storage redundancy.
+  - id: B
+    text: MITRE ATT&CK
+    explanation: Correct. ATT&CK catalogues adversary tactics and techniques.
+  - id: C
+    text: ITIL
+    explanation: Incorrect. ITIL is IT service management.
+  - id: D
+    text: The OSI model, which describes seven networking layers from physical up to application
+    explanation: Incorrect. OSI is a networking model.
+  answer:
+  - B
+  explanation: ATT&CK techniques give hunters a structured list of behaviors to hypothesise about and a way to track hunt
+    coverage.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0007
+  difficulty: medium
+  type: single
+  question: A hunter's hypothesis is "an attacker is using scheduled tasks for persistence." Which search best tests it?
+  choices:
+  - id: A
+    text: Count failed VPN logons from last year
+    explanation: Incorrect. That does not test the hypothesis.
+  - id: B
+    text: Review the antivirus license count
+    explanation: Incorrect. License counts are irrelevant.
+  - id: C
+    text: Look for newly created scheduled tasks with unusual names, paths or creators across hosts
+    explanation: Correct. The search tests the stated behavior directly.
+  - id: D
+    text: Look for the highest bandwidth users on the internet link during the last month and list them by department
+    explanation: Incorrect. Bandwidth does not test scheduled task persistence.
+  answer:
+  - C
+  explanation: A good hunt uses data that directly tests the hypothesis. Task creation events (for example, Security event
+    4698) and stack counting of task paths reveal outliers.
+  references:
+  - https://attack.mitre.org/techniques/T1053/005/
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0008
+  difficulty: medium
+  type: single
+  question: What is "stacking" (least frequency analysis) in threat hunting?
+  choices:
+  - id: A
+    text: Counting how often values occur across many hosts and examining the rare ones
+    explanation: Correct. Rare values are often worth investigating.
+  - id: B
+    text: Combining several antivirus products on one host
+    explanation: Incorrect. That is not stacking analysis.
+  - id: C
+    text: Adding more SIEM servers to a cluster so that searches finish faster during busy hunting periods
+    explanation: Incorrect. That is scaling infrastructure.
+  - id: D
+    text: Creating a stack of printed reports
+    explanation: Incorrect. Physical reports are not the technique.
+  answer:
+  - A
+  explanation: 'Stacking finds outliers: a service binary on 3 of 5,000 hosts or a parent-child process pair seen once stands
+    out from common values.'
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0009
+  difficulty: medium
+  type: single
+  question: A hunter queries proxy logs for HTTP requests with very regular intervals from one host to one domain. What behavior
+    is being hunted?
+  choices:
+  - id: A
+    text: DHCP lease renewals
+    explanation: Incorrect. DHCP renewals do not go to web proxies.
+  - id: B
+    text: Software license audits
+    explanation: Incorrect. License audits do not create beacons.
+  - id: C
+    text: Command-and-control beaconing
+    explanation: Correct. Regular check-ins suggest an implant.
+  - id: D
+    text: Users reading news websites during lunch breaks at roughly the same time every day of the working week
+    explanation: Incorrect. Human browsing is irregular.
+  answer:
+  - C
+  explanation: Malware often beacons at fixed intervals with jitter. Hunting for periodic, low-volume connections to rare
+    domains finds C2 that signatures missed.
+  references:
+  - https://attack.mitre.org/techniques/T1071/
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0010
+  difficulty: medium
+  type: multiple
+  question: Which TWO are prerequisites for effective threat hunting? (Choose two.)
+  choices:
+  - id: A
+    text: A requirement that every hunt must find malware
+    explanation: Incorrect. Many hunts find nothing malicious.
+  - id: B
+    text: Disabling all automated detections during the hunt
+    explanation: Incorrect. Detections keep running.
+  - id: C
+    text: Knowledge of what normal activity looks like in the environment
+    explanation: Correct. Baselines show what is abnormal.
+  - id: D
+    text: A guarantee that the environment is not compromised
+    explanation: Incorrect. Hunting assumes it might be.
+  - id: E
+    text: Sufficient, retained telemetry from endpoints and network
+    explanation: Correct. Hunters need data to search.
+  answer:
+  - C
+  - E
+  explanation: Hunting depends on data coverage, retention, analyst skill and an understanding of normal behavior.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0011
+  difficulty: medium
+  type: single
+  question: An analyst runs the following hunt query result. Which item deserves investigation first?
+  exhibit: |
+    parent_process     child_process      count
+    explorer.exe       chrome.exe         18233
+    services.exe       svchost.exe        9921
+    winword.exe        powershell.exe     2
+    explorer.exe       outlook.exe        6011
+  choices:
+  - id: A
+    text: explorer.exe spawning chrome.exe, because it has the highest count in the result
+    explanation: Incorrect. High counts reflect normal use.
+  - id: B
+    text: winword.exe spawning powershell.exe
+    explanation: Correct. Office spawning PowerShell is rare and a classic macro attack pattern.
+  - id: C
+    text: explorer.exe spawning outlook.exe
+    explanation: Incorrect. Users start Outlook from the desktop.
+  - id: D
+    text: services.exe spawning svchost.exe
+    explanation: Incorrect. This is normal Windows behavior.
+  answer:
+  - B
+  explanation: Stacking parent-child pairs makes rare, suspicious relationships stand out. Office applications launching script
+    interpreters often indicate malicious documents.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0012
+  difficulty: medium
+  type: single
+  question: What is the main reason hunters need longer log retention than alerting alone requires?
+  choices:
+  - id: A
+    text: Because SIEM rules stop working if logs are kept for less than five years in total under every regulation
+    explanation: Incorrect. Rules do not depend on long retention.
+  - id: B
+    text: Because retention improves network speed
+    explanation: Incorrect. Retention does not affect network speed.
+  - id: C
+    text: Because older logs are smaller
+    explanation: Incorrect. Age does not change log size.
+  - id: D
+    text: Attackers may have been present for weeks or months before a hunt starts
+    explanation: Correct. Dwell time requires looking back.
+  answer:
+  - D
+  explanation: Attackers often dwell for long periods. Hunts need historic data to find initial access and scope the activity.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0013
+  difficulty: medium
+  type: single
+  question: Which statement describes intelligence-driven hunting?
+  choices:
+  - id: A
+    text: Using threat reports about relevant actors to form hypotheses and search for their techniques
+    explanation: Correct. TI feeds hunt hypotheses.
+  - id: B
+    text: Hunting only for the indicators that the SIEM already alerts on in real time every day
+    explanation: Incorrect. Those are already covered.
+  - id: C
+    text: Asking users whether they have noticed hackers
+    explanation: Incorrect. User reports are not hunting.
+  - id: D
+    text: Searching logs at random without any goal
+    explanation: Incorrect. Hunts need focus.
+  answer:
+  - A
+  explanation: Intelligence-driven hunts translate TTPs from reports into queries. Other models are anomaly-driven and situational
+    (crown-jewel) hunts.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0014
+  difficulty: medium
+  type: single
+  question: A hunt finds a confirmed web shell on a server. What should happen next?
+  choices:
+  - id: A
+    text: Wait for the next scheduled hunt to check again
+    explanation: Incorrect. Delay lets the attacker continue.
+  - id: B
+    text: Delete the web shell quietly and close the hunt without telling anyone else in the SOC or IT
+    explanation: Incorrect. Quiet deletion destroys evidence and misses scope.
+  - id: C
+    text: Publish the server's address on social media
+    explanation: Incorrect. That is not a response step.
+  - id: D
+    text: Escalate to incident response and preserve evidence
+    explanation: Correct. Confirmed compromise becomes an incident.
+  answer:
+  - D
+  explanation: Hunts hand confirmed findings to incident response for scoping, containment and eradication, and the hunt team
+    turns the finding into a detection.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0015
+  difficulty: medium
+  type: single
+  question: Which metric best shows the value of a hunting program over time?
+  choices:
+  - id: A
+    text: The number of new detections created from hunts and threats found that alerts missed
+    explanation: Correct. These show improvement in coverage.
+  - id: B
+    text: The total number of queries typed by hunters, counted every week regardless of results
+    explanation: Incorrect. Activity is not value.
+  - id: C
+    text: The color of the hunting dashboard
+    explanation: Incorrect. Display is irrelevant.
+  - id: D
+    text: The number of firewall rules deleted
+    explanation: Incorrect. Not a hunting metric.
+  answer:
+  - A
+  explanation: 'Hunting programs measure outcomes: threats found, detections created, gaps fixed and dwell time reduced.'
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0016
+  difficulty: hard
+  type: single
+  question: A hunter suspects Kerberoasting. Which data and pattern best support this hypothesis?
+  choices:
+  - id: A
+    text: DHCP logs showing a new lease
+    explanation: Incorrect. DHCP is unrelated.
+  - id: B
+    text: Domain controller event 4769 with RC4 encryption requested for many service accounts by one user in a short time
+    explanation: Correct. Bulk RC4 service ticket requests are a Kerberoasting signal.
+  - id: C
+    text: Event 4624 logon type 2 for the same user at the same workstation each morning during normal business hours
+    explanation: Incorrect. Normal interactive logons are not Kerberoasting.
+  - id: D
+    text: Web proxy logs with HTTP 404 errors
+    explanation: Incorrect. Web errors are unrelated.
+  answer:
+  - B
+  explanation: Kerberoasting requests service tickets to crack offline. Many 4769 events with weak encryption types from one
+    account are a good hunting lead.
+  references:
+  - https://attack.mitre.org/techniques/T1558/003/
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about hunting are true? (Choose two.)
+  choices:
+  - id: A
+    text: Hunting can only be done with commercial tools
+    explanation: Incorrect. Open tools and queries work too.
+  - id: B
+    text: A successful hunt technique should be turned into an automated detection where possible
+    explanation: Correct. Automation scales the hunt's findings.
+  - id: C
+    text: A hunt must always produce at least one incident
+    explanation: Incorrect. Many hunts find nothing malicious.
+  - id: D
+    text: Hunting can reveal data gaps, such as missing logs from a critical server
+    explanation: Correct. Gaps are valuable findings.
+  - id: E
+    text: Hunting replaces the need for SIEM alerts
+    explanation: Incorrect. Hunting complements alerts.
+  answer:
+  - B
+  - D
+  explanation: 'The hunting loop is: hypothesis, investigate, find patterns, automate. Visibility gaps found during hunts
+    should be fixed.'
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0018
+  difficulty: hard
+  type: single
+  question: A hunter wants to find lateral movement using remote service creation. Which combination is most useful?
+  choices:
+  - id: A
+    text: Printer logs and badge reader logs
+    explanation: Incorrect. These do not show service creation.
+  - id: B
+    text: Windows event 7045 (new service installed) correlated with network logons (4624 type 3) from the same source
+    explanation: Correct. Remote service creation produces both.
+  - id: C
+    text: DNS cache sizes on domain controllers
+    explanation: Incorrect. Cache size does not show service creation.
+  - id: D
+    text: Antivirus definition update events and Windows Update history from all clients over the last month
+    explanation: Incorrect. Update events are unrelated.
+  answer:
+  - B
+  explanation: Tools such as PsExec create services remotely. Correlating service installation with network logons from another
+    host reveals lateral movement.
+  references:
+  - https://attack.mitre.org/techniques/T1021/002/
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0019
+  difficulty: hard
+  type: single
+  question: During a hunt, an analyst finds an unusual binary on 2 of 4,000 hosts. The binary is signed by an obscure vendor.
+    What should the analyst do next?
+  choices:
+  - id: A
+    text: Ignore it because it is signed
+    explanation: Incorrect. Signed malware exists.
+  - id: B
+    text: Declare a major incident immediately because any rare binary is always malicious on every network
+    explanation: Incorrect. Rare does not mean malicious.
+  - id: C
+    text: Delete it from both hosts without recording anything
+    explanation: Incorrect. This destroys evidence.
+  - id: D
+    text: Investigate its origin, behavior and network activity before drawing a conclusion
+    explanation: Correct. Rarity is a lead, not proof.
+  answer:
+  - D
+  explanation: 'Outliers from stacking need context: who installed it, when, what it does and where it connects. Many will
+    be benign niche software; some will be threats.'
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0020
+  difficulty: hard
+  type: single
+  question: A hunt team has limited time. Which approach gives the best prioritisation?
+  choices:
+  - id: A
+    text: Focus on techniques used by relevant threat actors against the organization's most critical assets
+    explanation: Correct. Prioritise by threat and impact.
+  - id: B
+    text: Hunt only for malware hashes from last year
+    explanation: Incorrect. Old hashes are low value.
+  - id: C
+    text: Hunt only on test systems
+    explanation: Incorrect. Test systems are usually less important.
+  - id: D
+    text: Hunt for every ATT&CK technique in alphabetical order regardless of relevance to the environment
+    explanation: Incorrect. This ignores priority.
+  answer:
+  - A
+  explanation: Prioritising hunts by threat relevance and asset criticality gives the most risk reduction per hour of hunting.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0021
+  difficulty: hard
+  type: single
+  question: A hunter queries DNS logs and finds the following. What is the best interpretation?
+  exhibit: |
+    host 10.40.2.19 queries in 10 min: 1,842
+    example query: 4f2a9c1e7b3d0a55e6.ex4mple-cdn.net TXT
+    unique subdomains: 1,839
+  choices:
+  - id: A
+    text: Normal web browsing, because browsers often send more than a thousand TXT queries to one domain every few minutes
+    explanation: Incorrect. Browsers do not behave this way.
+  - id: B
+    text: A DHCP misconfiguration
+    explanation: Incorrect. DHCP does not create DNS queries like this.
+  - id: C
+    text: An NTP synchronisation problem
+    explanation: Incorrect. NTP does not use DNS TXT queries this way.
+  - id: D
+    text: Possible DNS tunnelling or exfiltration, because of high volumes of unique, random-looking subdomain TXT queries
+    explanation: Correct. The pattern fits data encoding in DNS.
+  answer:
+  - D
+  explanation: Many unique, long, high-entropy subdomains under one domain, often with TXT records, are a strong DNS tunnelling
+    indicator.
+  references:
+  - https://attack.mitre.org/techniques/T1071/004/
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.b-q0022
+  difficulty: hard
+  type: single
+  question: A hunter finds suspicious activity but the relevant endpoint logs have rolled over. Which lesson should feed back
+    into the program?
+  choices:
+  - id: A
+    text: Reduce the SIEM ingest to save money
+    explanation: Incorrect. That worsens the problem.
+  - id: B
+    text: Ask users to remember what they did
+    explanation: Incorrect. Memory is not evidence.
+  - id: C
+    text: Review and extend retention for sources that hunts depend on, and forward them centrally
+    explanation: Correct. Hunting needs historic data.
+  - id: D
+    text: Stop hunting on endpoints, because endpoint data is never useful for any type of investigation
+    explanation: Incorrect. Endpoint data is very useful.
+  answer:
+  - C
+  explanation: Hunts expose gaps in data collection and retention. Feeding those gaps back into logging strategy improves
+    future hunts and investigations.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
