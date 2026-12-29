@@ -1,0 +1,590 @@
+certification: veeam-vmce-plus
+topic: '1.2'
+questions:
+- id: veeam-vmce-plus-1.2-q0001
+  difficulty: easy
+  type: single
+  question: Which VBR component runs the scheduler and coordinates jobs, and stores its settings in the configuration database?
+  choices:
+  - id: A
+    text: The backup server
+    explanation: Correct. It is the core component that manages jobs, infrastructure and restore operations.
+  - id: B
+    text: The backup proxy
+    explanation: Incorrect. The proxy moves data; it does not schedule or coordinate jobs.
+  - id: C
+    text: The mount server
+    explanation: Incorrect. The mount server mounts restore points; it does not run the scheduler.
+  - id: D
+    text: The gateway server in front of a network share
+    explanation: Incorrect. A gateway runs a data mover for storage that cannot host Veeam components.
+  answer:
+  - A
+  explanation: The backup server is the control plane of VBR. It keeps infrastructure, jobs, sessions and restore point metadata
+    in the configuration database.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0002
+  difficulty: easy
+  type: single
+  question: Which component retrieves VM data from the source, processes it (compression, deduplication, encryption) and sends
+    it to the target?
+  choices:
+  - id: A
+    text: Backup proxy
+    explanation: Correct. The proxy is the data mover on the source side of the data path.
+  - id: B
+    text: Configuration database
+    explanation: Incorrect. The database stores configuration, not backup data streams.
+  - id: C
+    text: Veeam ONE collection service gathering monitoring data
+    explanation: Incorrect. Veeam ONE monitors; it is not in the backup data path.
+  - id: D
+    text: Enterprise Manager
+    explanation: Incorrect. Enterprise Manager is a management and reporting layer.
+  answer:
+  - A
+  explanation: The backup proxy sits between the source and the backup repository and does the heavy data processing so the
+    backup server is not in the data path.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0003
+  difficulty: easy
+  type: single
+  question: Which component stores backup files, VM copies and replica metadata?
+  choices:
+  - id: A
+    text: WAN accelerator
+    explanation: Incorrect. The cache speeds up WAN transfers; it is not the backup store.
+  - id: B
+    text: Mount server
+    explanation: Incorrect. It mounts restore points for restores; it does not keep backups.
+  - id: C
+    text: Backup repository
+    explanation: Correct. A backup repository is the storage location for backup data.
+  - id: D
+    text: Guest interaction proxy
+    explanation: Incorrect. It deploys the runtime process into guests; it stores no backups.
+  answer:
+  - C
+  explanation: Repositories can be Windows or Linux servers, hardened repositories, network shares, deduplicating appliances
+    or object storage.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0004
+  difficulty: easy
+  type: single
+  question: A backup repository is an SMB share on a NAS that cannot run Veeam services. Which component runs the Veeam data
+    mover on its behalf?
+  choices:
+  - id: A
+    text: Tape server
+    explanation: Incorrect. A tape server writes to tape devices only.
+  - id: B
+    text: Mount server
+    explanation: Incorrect. The mount server serves restores, not data writes for shares.
+  - id: C
+    text: Guest interaction proxy in the DMZ
+    explanation: Incorrect. It handles guest processing, not storage access.
+  - id: D
+    text: Gateway server
+    explanation: Correct. The gateway bridges the backup server and storage that cannot host Veeam components.
+  answer:
+  - D
+  explanation: Gateway servers are used for SMB and NFS shares, deduplicating appliances and object storage. Veeam can select
+    a gateway automatically.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0005
+  difficulty: easy
+  type: single
+  question: Which component mounts disks from a restore point so that guest files can be browsed during file-level restore?
+  choices:
+  - id: A
+    text: Configuration database
+    explanation: Incorrect. The database holds metadata only.
+  - id: B
+    text: Backup proxy
+    explanation: Incorrect. The proxy is used for backup and some restores, not for file-level mounting.
+  - id: C
+    text: Mount server
+    explanation: Correct. The Veeam Mount Service on this server mounts restore point disks.
+  - id: D
+    text: Gateway server
+    explanation: Incorrect. The gateway handles writes to special storage; mounting is done elsewhere.
+  answer:
+  - C
+  explanation: A mount server is associated with each repository. It is used for file-level restore, Instant Recovery and
+    malware scans that need mounted disks.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0006
+  difficulty: easy
+  type: single
+  question: On a Windows-based backup server, the VBR console on an administrator workstation connects to which TCP port of
+    the backup server by default?
+  choices:
+  - id: A
+    text: '''9419'''
+    explanation: Incorrect. TCP 9419 is the VBR REST API port.
+  - id: B
+    text: '''9392'''
+    explanation: Correct. TCP 9392 is used by the console to reach the Veeam Backup Service.
+  - id: C
+    text: '''6162'''
+    explanation: Incorrect. TCP 6162 is used by the Veeam Data Mover service.
+  - id: D
+    text: '''9443'''
+    explanation: Incorrect. TCP 9443 is the default Enterprise Manager web UI port.
+  answer:
+  - B
+  explanation: Remote consoles use TCP 9392. Build firewall rules from the Used Ports section of the Help Center for your
+    exact version.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0007
+  difficulty: medium
+  type: single
+  question: What does VBR count as one task when it sizes backup proxies and repositories for VM backup?
+  choices:
+  - id: A
+    text: One VM disk processed by the job
+    explanation: Correct. Task slots on proxies and repositories are consumed per disk.
+  - id: B
+    text: One restore point written per day for each job
+    explanation: Incorrect. Restore points are results; tasks are units of concurrent processing.
+  - id: C
+    text: One hypervisor host
+    explanation: Incorrect. Hosts are sources, not task units.
+  - id: D
+    text: One backup job, no matter how many VMs it contains
+    explanation: Incorrect. A job usually creates many tasks, one per disk.
+  answer:
+  - A
+  explanation: Proxies and repositories have a maximum concurrent tasks setting. When slots are busy, jobs wait for resources.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0008
+  difficulty: medium
+  type: single
+  question: Many jobs stay in the "waiting for resources" state while the proxies show free CPU. Which component is most likely
+    limiting throughput?
+  choices:
+  - id: A
+    text: The configuration database transaction log size on the backup server
+    explanation: Incorrect. Database size does not create waiting-for-resources states in this way.
+  - id: B
+    text: The repository task limit
+    explanation: Correct. Too few repository task slots leave proxy streams waiting.
+  - id: C
+    text: The number of guest credentials stored in the Credentials Manager
+    explanation: Incorrect. Credential count has no effect on task scheduling.
+  - id: D
+    text: The Enterprise Manager licence
+    explanation: Incorrect. Licensing does not throttle task slots.
+  answer:
+  - B
+  explanation: VBR resource scheduling allocates proxy and repository slots together. If the repository's maximum concurrent
+    tasks is low, proxies stay idle.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0009
+  difficulty: medium
+  type: single
+  question: In a Hyper-V environment, what is the difference between an on-host and an off-host backup proxy?
+  choices:
+  - id: A
+    text: On-host proxies can be used only with SMB3 storage
+    explanation: Incorrect. On-host mode works for local, CSV and SMB3 storage.
+  - id: B
+    text: On-host backups need a hardware VSS provider on every host while off-host does not
+    explanation: Incorrect. It is the off-host mode that relies on transportable snapshots.
+  - id: C
+    text: Off-host proxies run inside each guest OS as an agent
+    explanation: Incorrect. Off-host proxies are separate Windows servers, not guest agents.
+  - id: D
+    text: Off-host uses a separate server reading a storage snapshot
+    explanation: Correct. On-host uses the Hyper-V host itself; off-host moves the load to a dedicated server.
+  answer:
+  - D
+  explanation: On-host is simple and uses host resources. Off-host offloads hosts but requires compatible storage and a transportable
+    snapshot.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0010
+  difficulty: medium
+  type: single
+  question: A branch VM network cannot be reached from the backup server, but a Windows server in the branch can reach the
+    guests. Which component should be placed there for application-aware processing?
+  choices:
+  - id: A
+    text: A second configuration database instance dedicated to the branch
+    explanation: Incorrect. The database is not involved in guest interaction.
+  - id: B
+    text: An Enterprise Manager server
+    explanation: Incorrect. Enterprise Manager does not interact with guest OSes.
+  - id: C
+    text: A tape server
+    explanation: Incorrect. Tape does not handle guest processing.
+  - id: D
+    text: A guest interaction proxy
+    explanation: Correct. It deploys the runtime process into guests it can reach.
+  answer:
+  - D
+  explanation: The guest interaction proxy performs guest OS processing (application-aware processing, indexing) for VMs it
+    can reach when the backup server cannot.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0011
+  difficulty: medium
+  type: single
+  question: Which component pair is used to reduce traffic for backup copy and replication over a slow WAN link?
+  choices:
+  - id: A
+    text: A tape server and a tape library at the remote site
+    explanation: Incorrect. Tape is an offline medium, not a WAN optimisation method.
+  - id: B
+    text: Source and target WAN accelerators
+    explanation: Correct. WAN acceleration uses global caching and deduplication between a pair.
+  - id: C
+    text: A gateway server and a guest interaction proxy in the remote site
+    explanation: Incorrect. These roles do not perform WAN optimisation.
+  - id: D
+    text: A pair of mount servers
+    explanation: Incorrect. Mount servers serve restores, not WAN optimisation.
+  answer:
+  - B
+  explanation: WAN accelerators are deployed as a pair (source and target). They are used by backup copy and replication jobs.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0012
+  difficulty: medium
+  type: single
+  question: Which database engine does a new Windows installation of VBR v12 or v13 use by default for the configuration database?
+  choices:
+  - id: A
+    text: SQLite
+    explanation: Incorrect. SQLite is not used for the VBR configuration database.
+  - id: B
+    text: SQL Server Express
+    explanation: Incorrect. SQL Server is still supported but is no longer the default for new installs.
+  - id: C
+    text: PostgreSQL
+    explanation: Correct. PostgreSQL became the default for new installations in v12.
+  - id: D
+    text: MySQL
+    explanation: Incorrect. MySQL is not a supported configuration database.
+  answer:
+  - C
+  explanation: The configuration database holds configuration and metadata only. Upgraded installations may keep SQL Server
+    until migrated.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0013
+  difficulty: medium
+  type: single
+  question: Which statement about losing the backup server is correct?
+  choices:
+  - id: A
+    text: Backups in the repositories stay usable; the configuration is restored to a rebuilt server from a configuration
+      backup
+    explanation: Correct. Backup files live in repositories, not on the server.
+  - id: B
+    text: Backups can be read only by a server with the same hostname and IP
+    explanation: Incorrect. A new server can import backups or restore the configuration.
+  - id: C
+    text: Restores require Veeam Support to regenerate the encryption keys
+    explanation: Incorrect. Keys are restored from encrypted configuration backups or Enterprise Manager.
+  - id: D
+    text: All backups are lost because the catalog is stored only on the server
+    explanation: Incorrect. Backups and their metadata files remain in the repositories.
+  answer:
+  - A
+  explanation: The backup server can be reinstalled and its configuration restored from a configuration backup, after which
+    repositories are rescanned.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0014
+  difficulty: medium
+  type: single
+  question: Which VBR component is required to deploy Veeam components to a Windows server being added as a managed server?
+  choices:
+  - id: A
+    text: Veeam Installer Service (TCP 6160), pushed over the admin share and RPC
+    explanation: Correct. The backup server pushes components through the installer service.
+  - id: B
+    text: Veeam ONE Reporter service installed on the monitoring server
+    explanation: Incorrect. Veeam ONE is a separate monitoring product.
+  - id: C
+    text: Enterprise Manager REST API over TCP 9398 on the backup server
+    explanation: Incorrect. Enterprise Manager does not deploy managed server components.
+  - id: D
+    text: Veeam Data Analyzer Service started on the remote server by the console
+    explanation: Incorrect. The Data Analyzer Service is used for malware detection.
+  answer:
+  - A
+  explanation: When a Windows server is added, VBR uses the admin share and RPC to install the Veeam Installer Service, which
+    then installs other components such as the Data Mover.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0015
+  difficulty: medium
+  type: single
+  question: Which repository role is placed on a server so that malware scans and file-level restores do not need to send
+    mounted data across the WAN from a remote repository?
+  choices:
+  - id: A
+    text: A second configuration database in the branch
+    explanation: Incorrect. The database does not mount disks.
+  - id: B
+    text: A tape server in each branch for staging restores
+    explanation: Incorrect. Tape servers are not used for file-level mounts.
+  - id: C
+    text: A WAN accelerator on the backup server, which mounts disks for all sites
+    explanation: Incorrect. WAN accelerators do not mount restore points.
+  - id: D
+    text: A mount server near that repository
+    explanation: Correct. Mounting near the data avoids long-distance traffic.
+  answer:
+  - D
+  explanation: Each repository is associated with a mount server. Placing it close to the repository keeps restore and scan
+    traffic local.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0016
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. Backup data transfer fails although components installed successfully. What is the most
+    likely cause?
+  exhibit: |
+    VBR01 -> PRX01  TCP 6160 open, TCP 6162 open
+    PRX01 -> REPO01 TCP 6162 open
+    PRX01 -> REPO01 TCP 2500-3300 blocked by firewall
+    Job log: Failed to connect to target agent
+  choices:
+  - id: A
+    text: The REST API port 9419 is closed between the proxy and the repository
+    explanation: Incorrect. The REST API is a management interface, not a data channel.
+  - id: B
+    text: The console port 9392 is closed between the backup server and the proxy
+    explanation: Incorrect. The console port is used by remote consoles, not by data movers.
+  - id: C
+    text: The data transfer port range is blocked
+    explanation: Correct. Data movers use TCP 2500-3300 by default for data channels.
+  - id: D
+    text: SSH TCP 22 is closed
+    explanation: Incorrect. SSH is used for deployment on Linux; data uses the Data Mover ports.
+  answer:
+  - C
+  explanation: Component deployment uses 6160/6162, but data flows between data movers over the dynamic range TCP 2500-3300.
+    That range must be open between proxy and repository.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0017
+  difficulty: hard
+  type: single
+  question: Why does Veeam guidance recommend not installing every role on one all-in-one server beyond small or lab deployments?
+  choices:
+  - id: A
+    text: An all-in-one server cannot be protected by configuration backup jobs
+    explanation: Incorrect. Configuration backup works for any deployment type.
+  - id: B
+    text: It becomes a single point of failure for both the control plane and the backup data it stores locally
+    explanation: Correct. One server failure stops jobs and removes the local backups together.
+  - id: C
+    text: All-in-one installations cannot use application-aware processing on Windows guests
+    explanation: Incorrect. AAP works in all-in-one deployments.
+  - id: D
+    text: All-in-one deployments are not licensed for more than one hypervisor host
+    explanation: Incorrect. Licensing is not tied to deployment layout.
+  answer:
+  - B
+  explanation: Distributed deployments place proxies and repositories near the data and separate failure domains. All-in-one
+    suits labs and very small sites.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0018
+  difficulty: hard
+  type: single
+  question: A vSphere backup job is expected to use hot-add but the session shows Network (NBD) mode. Which explanation is
+    most likely?
+  choices:
+  - id: A
+    text: Network mode is always preferred when application-aware processing is on
+    explanation: Incorrect. Guest processing does not select the transport mode.
+  - id: B
+    text: Hot-add is not supported for VMs that have changed block tracking enabled
+    explanation: Incorrect. CBT is compatible with all transport modes.
+  - id: C
+    text: The repository is a hardened Linux repository, which forces NBD
+    explanation: Incorrect. Repository type does not choose the source transport mode.
+  - id: D
+    text: The proxy VM cannot reach the source datastore
+    explanation: Correct. Hot-add needs a proxy VM with access to the VM's datastore.
+  answer:
+  - D
+  explanation: Automatic selection tries Direct storage access, then Virtual appliance (hot-add), then Network mode. If the
+    proxy cannot hot-add the disks, it falls back to NBD.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two statements about the gateway server are correct? (Choose two.)
+  choices:
+  - id: A
+    text: VBR can select a gateway automatically
+    explanation: Correct. Automatic selection is available; a specific server can also be set.
+  - id: B
+    text: It stores the configuration database for the repository
+    explanation: Incorrect. Gateways move data; they do not host the configuration database.
+  - id: C
+    text: It is used for SMB shares, NFS shares and object storage
+    explanation: Correct. These targets cannot run Veeam data movers themselves.
+  - id: D
+    text: It is required for every Windows repository with local disks
+    explanation: Incorrect. Windows repositories run their own data mover.
+  - id: E
+    text: It must be the backup server itself
+    explanation: Incorrect. Any suitable managed server can act as a gateway.
+  answer:
+  - A
+  - C
+  explanation: A gateway server bridges the backup server and storage without Veeam components. It can be chosen automatically
+    or assigned per repository.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about the VBR REST API on the backup server is correct?
+  choices:
+  - id: A
+    text: It is available only through Enterprise Manager on TCP 9398
+    explanation: Incorrect. The Enterprise Manager REST API is a separate, older API.
+  - id: B
+    text: It listens on TCP 9392 and uses the same session as the console without tokens
+    explanation: Incorrect. The console port is not the REST API.
+  - id: C
+    text: It supports MFA codes in every non-interactive request
+    explanation: Incorrect. MFA is not supported for REST API non-interactive connections; use service accounts.
+  - id: D
+    text: It listens on TCP 9419 and needs x-api-version
+    explanation: Correct. Clients get an OAuth2 token and must send the API version header.
+  answer:
+  - D
+  explanation: The VBR REST API uses HTTPS on TCP 9419 with OAuth 2.0 bearer tokens. MFA must be disabled for service accounts
+    that use it.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0021
+  difficulty: hard
+  type: single
+  question: An architect must explain where PostgreSQL fits in a v13 Windows deployment. Which statement is correct?
+  choices:
+  - id: A
+    text: It replaces the need for a configuration backup job because it is transactional
+    explanation: Incorrect. A configuration backup is still needed to recover from server loss.
+  - id: B
+    text: It holds infrastructure, job and restore point metadata while backup data stays in repositories
+    explanation: Correct. Backup data lives in repositories; the database describes it.
+  - id: C
+    text: It stores the backup blocks of each restore point for deduplication
+    explanation: Incorrect. Backup blocks are stored in backup files in repositories.
+  - id: D
+    text: It must run on the repository server to keep metadata next to data
+    explanation: Incorrect. The database is local to the backup server or remote; it does not need to be on the repository.
+  answer:
+  - B
+  explanation: The configuration database can be local or remote. It must be protected with the configuration backup job,
+    ideally encrypted and on a separate repository.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
+- id: veeam-vmce-plus-1.2-q0022
+  difficulty: medium
+  type: single
+  question: Which VBR role writes backups to tape devices for an offline copy?
+  choices:
+  - id: A
+    text: Tape server
+    explanation: Correct. The tape server connects to tape devices and writes backup data.
+  - id: B
+    text: Gateway server
+    explanation: Incorrect. Gateways handle shares and object storage, not tape.
+  - id: C
+    text: WAN accelerator
+    explanation: Incorrect. WAN accelerators optimise WAN transfers only.
+  - id: D
+    text: Mount server
+    explanation: Incorrect. Mount servers do not write to tape.
+  answer:
+  - A
+  explanation: Tape is a classic air-gapped medium. Tape servers are optional components managed by the backup server.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html
+  source: original
