@@ -1,0 +1,624 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.1.a
+questions:
+- id: ccnacbr-200-201-v1.2-4.1.a-q0001
+  difficulty: easy
+  type: single
+  question: An analyst sees an event that names a rule signature ID (SID), a revision number, a classification and the 5-tuple of the matching packet. Which source technology most likely produced it?
+  choices:
+  - id: A
+    text: A network IDS/IPS sensor
+    explanation: Correct. Signature ID, revision and classtype are the hallmarks of an IDS/IPS rule match.
+  - id: B
+    text: A NetFlow collector
+    explanation: Incorrect. Flow records carry counters and the 5-tuple but never a rule SID or classification.
+  - id: C
+    text: An HTTP forward proxy
+    explanation: Incorrect. Proxy logs record URLs, methods and status codes, not signature IDs.
+  - id: D
+    text: A DHCP server lease audit log
+    explanation: Incorrect. DHCP logs record leases, MAC addresses and hostnames only.
+  answer:
+  - A
+  explanation: IDS/IPS events are signature or anomaly matches, so they identify the rule (SID/rev), a message and a class, plus the packet or flow that matched.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0002
+  difficulty: easy
+  type: single
+  question: What is the main operational difference between an IDS and an IPS?
+  choices:
+  - id: A
+    text: An IDS relies only on signatures, while an IPS relies only on behavioural anomaly detection
+    explanation: Incorrect. Both commonly use signatures and anomaly methods; detection method is not the difference.
+  - id: B
+    text: An IPS sits inline and can drop matching traffic; an IDS only watches a copy and alerts
+    explanation: 'Correct. Placement decides capability: only an inline device can block the packet that triggers a rule.'
+  - id: C
+    text: An IDS inspects only headers while an IPS inspects only application payloads
+    explanation: Incorrect. Both can inspect headers and payloads; inspection depth is not the distinguishing factor.
+  - id: D
+    text: An IPS must run on the endpoint while an IDS must run on a network sensor
+    explanation: Incorrect. Both exist as network and host variants (NIDS/NIPS and HIDS/HIPS).
+  answer:
+  - B
+  explanation: IDS = passive (SPAN/TAP copy, alert only). IPS = inline (traffic passes through it, so it can drop, reset or rewrite).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0003
+  difficulty: easy
+  type: single
+  question: Which field in an IDS alert tells the analyst which detection logic fired?
+  choices:
+  - id: A
+    text: The TTL of the matching packet
+    explanation: Incorrect. TTL is a packet attribute that may be logged but does not identify the rule.
+  - id: B
+    text: The sensor's management IP address
+    explanation: Incorrect. That identifies the sensor, not which logic fired on it.
+  - id: C
+    text: The signature ID and message
+    explanation: Correct. The SID and its msg text identify the exact rule that matched.
+  - id: D
+    text: The flow byte counter
+    explanation: Incorrect. A byte count describes volume, not the rule that matched.
+  answer:
+  - C
+  explanation: Pivot on the SID to read the rule text, its references and false-positive notes before deciding on a verdict.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0004
+  difficulty: easy
+  type: single
+  question: An IPS log entry shows the action 'blocked' for a matched signature. What does this tell you that an IDS alert for the same signature would not?
+  choices:
+  - id: A
+    text: The destination host was certainly compromised before the block
+    explanation: Incorrect. A block indicates prevention; it does not prove earlier compromise.
+  - id: B
+    text: The source host has been quarantined from the network by access control
+    explanation: Incorrect. Blocking a packet is not the same as quarantining the host; that would be a NAC action.
+  - id: C
+    text: The signature is a false positive that was automatically suppressed
+    explanation: Incorrect. Suppression removes alerts; 'blocked' is an enforcement action on matching traffic.
+  - id: D
+    text: The packet that matched was dropped before it reached the destination
+    explanation: Correct. An inline IPS reports a drop action; a passive IDS can only report that it saw the packet.
+  answer:
+  - D
+  explanation: Action fields (allowed, alerted, blocked, dropped, reset) only appear meaningfully on inline devices. On a passive IDS the traffic was delivered whatever the alert says.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0005
+  difficulty: easy
+  type: single
+  question: Which detection method compares traffic against a learned or defined baseline of normal behaviour rather than against known attack patterns?
+  choices:
+  - id: A
+    text: Anomaly-based detection
+    explanation: Correct. Anomaly detection flags deviations from a baseline, so it can catch unknown attacks but raises more false positives.
+  - id: B
+    text: Signature-based detection
+    explanation: Incorrect. Signature detection matches known patterns such as content strings or byte sequences.
+  - id: C
+    text: Hash-based reputation lookup
+    explanation: Incorrect. Reputation compares a hash or address to a list of known items; it does not use a behavioural baseline.
+  - id: D
+    text: Static stateless packet filtering
+    explanation: Incorrect. Filtering permits or denies by header fields; it is an enforcement method, not a detection baseline.
+  answer:
+  - A
+  explanation: Signature = known-bad patterns, low false positives, blind to new attacks. Anomaly = deviation from normal, can find new attacks, needs tuning.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0006
+  difficulty: easy
+  type: single
+  question: Where is a passive network IDS sensor usually connected?
+  choices:
+  - id: A
+    text: Between two routers so that all traffic passes through it
+    explanation: Incorrect. That is an inline (IPS) deployment, not a passive one.
+  - id: B
+    text: To a SPAN port or network TAP that copies traffic to it
+    explanation: Correct. A passive sensor receives a copy of traffic, so it never sits in the forwarding path.
+  - id: C
+    text: On every endpoint as a kernel driver
+    explanation: Incorrect. That describes a host-based agent, not a network sensor.
+  - id: D
+    text: Behind the DNS resolver as a forwarding target
+    explanation: Incorrect. A DNS forwarder is a service role, not a way of feeding a sensor.
+  answer:
+  - B
+  explanation: 'SPAN/TAP feeding keeps the sensor out of the traffic path: no latency or outage risk, but also no ability to block.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Which statement best describes this event?
+  exhibit: |
+    12/03-09:14:22.418201  [**] [1:9000417:3] LAB Possible C2 beacon - fixed interval HTTPS POST [**]
+    [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 10.20.30.44:49822 -> 203.0.113.80:443
+  choices:
+  - id: A
+    text: A firewall deny log showing that an external host attempted to reach an internal web server
+    explanation: Incorrect. There is no deny action, and the direction is from inside to outside.
+  - id: B
+    text: A proxy log entry showing a user downloading a file over HTTPS
+    explanation: Incorrect. Proxy logs record URL, method and status; this record has a SID and classification.
+  - id: C
+    text: A network IDS alert for an outbound connection from an internal host that matched a malware command-and-control signature
+    explanation: Correct. The internal 10.20.30.44 is the source, the external 203.0.113.80 is the destination, and the classtype is trojan-activity.
+  - id: D
+    text: A NetFlow record showing a long-lived flow between two internal hosts
+    explanation: Incorrect. 203.0.113.80 is not internal, and flow records do not contain signature text.
+  answer:
+  - C
+  explanation: 'Read the direction from the arrow: 10.20.30.44:49822 -> 203.0.113.80:443. An internal client beaconing outward with a trojan-activity classtype points to possible C2 that needs host follow-up.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0008
+  difficulty: medium
+  type: single
+  question: In the exhibit, what is the meaning of '1:9000417:3'?
+  exhibit: |
+    12/03-09:14:22.418201  [**] [1:9000417:3] LAB Possible C2 beacon - fixed interval HTTPS POST [**]
+    [Classification: A Network Trojan was detected] [Priority: 1] {TCP} 10.20.30.44:49822 -> 203.0.113.80:443
+  choices:
+  - id: A
+    text: Priority 1, sensor 9000417, interface 3
+    explanation: Incorrect. Priority is printed separately; the bracketed triple is gid:sid:rev.
+  - id: B
+    text: Severity 1, event count 9000417, sensor 3
+    explanation: Incorrect. The triple is not a counter; it identifies the rule and its version.
+  - id: C
+    text: Protocol 1 (ICMP), destination port 9000417, TTL 3
+    explanation: Incorrect. Ports cannot exceed 65535, and the protocol appears in braces as {TCP}.
+  - id: D
+    text: Generator ID 1, signature ID 9000417, revision 3
+    explanation: Correct. Snort/Suricata fast-log format prints gid:sid:rev in that order.
+  answer:
+  - D
+  explanation: gid 1 is the standard rule engine; the SID identifies the rule and rev shows how many times it has been edited. Local rules commonly use SIDs of 1,000,000 or more.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0009
+  difficulty: medium
+  type: single
+  question: Review the Suricata EVE record. Which conclusion is correct?
+  exhibit: |
+    {"timestamp":"2026-12-03T10:02:11.551+0000","event_type":"alert","src_ip":"192.0.2.10","src_port":51544,
+     "dest_ip":"198.51.100.25","dest_port":80,"proto":"TCP",
+     "alert":{"action":"allowed","gid":1,"signature_id":9004001,"rev":2,
+              "signature":"LAB SQLi UNION SELECT in URI","category":"Web Application Attack","severity":1},
+     "http":{"hostname":"shop.example.com","url":"/item.php?id=7%20UNION%20SELECT%20user,pass%20FROM%20users",
+             "http_method":"GET","status":200,"length":5812}}
+  choices:
+  - id: A
+    text: The traffic was allowed through because the sensor only alerted
+    explanation: Correct. 'action':'allowed' with event_type 'alert' means detection only; the request was delivered.
+  - id: B
+    text: The traffic was dropped by the sensor before reaching the web server
+    explanation: Incorrect. A drop would show action 'blocked'; here it is 'allowed'.
+  - id: C
+    text: The alert came from a host-based agent on 192.0.2.10
+    explanation: Incorrect. EVE alerts come from a network sensor inspecting the flow, not from the client host.
+  - id: D
+    text: The web server 198.51.100.25 was the source of the attack
+    explanation: Incorrect. src_ip is 192.0.2.10 and the flow is to_server, so the server is the target.
+  answer:
+  - A
+  explanation: EVE JSON is Suricata's structured log. Check event_type, alert.action, src/dest and the http block. Allowed means you must verify the server's response and logs for impact.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0010
+  difficulty: medium
+  type: single
+  question: In the EVE record in the exhibit, which field is most useful for deciding whether the attack had impact?
+  exhibit: |
+    {"event_type":"alert","src_ip":"192.0.2.10","dest_ip":"198.51.100.25","dest_port":80,
+     "alert":{"action":"allowed","signature_id":9004001,"signature":"LAB SQLi UNION SELECT in URI","severity":1},
+     "http":{"url":"/item.php?id=7%20UNION%20SELECT%20user,pass%20FROM%20users","status":200,"length":5812}}
+  choices:
+  - id: A
+    text: The alert severity value of 1
+    explanation: Incorrect. Severity reflects the rule author's rating, not what happened on the target.
+  - id: B
+    text: The HTTP status 200 and response length
+    explanation: Correct. A 200 with an unusually large body suggests the injected query returned data, which needs confirming on the server.
+  - id: C
+    text: The source port 51544
+    explanation: Incorrect. An ephemeral client port says nothing about outcome.
+  - id: D
+    text: The signature revision number in the rule metadata
+    explanation: Incorrect. The revision is rule maintenance metadata, not an outcome indicator.
+  answer:
+  - B
+  explanation: Alerts describe the attempt. Outcome evidence comes from the response (status, size, content) and the target's own logs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0011
+  difficulty: medium
+  type: multiple
+  question: Which two items are typical of events produced by an IDS/IPS rather than by a stateful firewall? (Choose two.)
+  choices:
+  - id: A
+    text: A message describing the suspected attack, such as 'ET SCAN Nmap SYN scan'
+    explanation: Correct. IDS/IPS rules carry descriptive messages naming the threat.
+  - id: B
+    text: An access-list or policy rule name with action permit or deny
+    explanation: Incorrect. That is the normal shape of a firewall log.
+  - id: C
+    text: A classification or category such as 'attempted-recon' or 'trojan-activity'
+    explanation: Correct. Rules are grouped into classtypes that express intent.
+  - id: D
+    text: A translated NAT address and port for the session
+    explanation: Incorrect. NAT translation is logged by firewalls and routers that perform it.
+  - id: E
+    text: Total bytes and packets exported at flow timeout
+    explanation: Incorrect. Byte and packet totals exported at timeout are NetFlow/IPFIX characteristics.
+  answer:
+  - A
+  - C
+  explanation: Firewall logs answer 'which policy allowed or denied this connection'. IDS/IPS logs answer 'which threat pattern did this traffic match'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0012
+  difficulty: medium
+  type: single
+  question: A Suricata rule contains 'flow:to_server,established;'. What does this option add to the detection?
+  choices:
+  - id: A
+    text: The rule automatically blocks the session once the server replies
+    explanation: Incorrect. flow options restrict matching; blocking needs a drop action on an inline sensor.
+  - id: B
+    text: The rule matches only the first SYN packet from the client
+    explanation: Incorrect. A lone SYN belongs to a session that is not yet established.
+  - id: C
+    text: The rule only matches packets sent toward the server on a connection that completed its handshake
+    explanation: Correct. flow:established requires a tracked session; to_server restricts direction.
+  - id: D
+    text: The rule ignores the payload and inspects only the TCP header
+    explanation: Incorrect. Flow options are combined with content options; they do not disable payload inspection.
+  answer:
+  - C
+  explanation: Flow keywords use the engine's state table to cut false positives, such as stray packets from scans that never established a session.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0013
+  difficulty: medium
+  type: single
+  question: Review the exhibit. A sensor produced these alerts within two seconds. What activity do they most likely represent?
+  exhibit: |
+    [1:9001100:1] LAB SMB sweep {TCP} 10.1.9.77:50011 -> 10.1.5.20:445
+    [1:9001100:1] LAB SMB sweep {TCP} 10.1.9.77:50012 -> 10.1.5.21:445
+    [1:9001100:1] LAB SMB sweep {TCP} 10.1.9.77:50013 -> 10.1.5.22:445
+    [1:9001100:1] LAB SMB sweep {TCP} 10.1.9.77:50014 -> 10.1.5.23:445
+    ... 250 similar lines, destinations 10.1.5.24 - 10.1.5.254
+  choices:
+  - id: A
+    text: A distributed denial-of-service attack against one host from many sources
+    explanation: Incorrect. There is one source and many destinations, the reverse of a DDoS pattern.
+  - id: B
+    text: Normal Windows file sharing traffic between two internal file servers in the same VLAN
+    explanation: Incorrect. Normal SMB use involves a few hosts, not a sweep of the whole subnet.
+  - id: C
+    text: A vertical scan of all ports on 10.1.5.20
+    explanation: Incorrect. A vertical scan targets many ports on one host; here the port is fixed.
+  - id: D
+    text: A horizontal scan of TCP 445 across one subnet from a single internal host
+    explanation: Correct. One source contacts many destinations on the same port in quick succession.
+  answer:
+  - D
+  explanation: Horizontal scan = one port, many hosts (worm-like propagation or recon). Vertical scan = many ports, one host.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0014
+  difficulty: medium
+  type: single
+  question: Why does an IDS that inspects traffic to an HTTPS server see the source and destination addresses but usually cannot match signatures on the requested URL path?
+  choices:
+  - id: A
+    text: The URL path is inside the encrypted TLS payload, while IP and TCP headers stay in clear text
+    explanation: Correct. TLS encrypts the HTTP request; without decryption the sensor only sees headers, SNI and certificate data.
+  - id: B
+    text: HTTPS traffic uses UDP, which IDS sensors cannot reassemble
+    explanation: Incorrect. Classic HTTPS runs over TCP 443; HTTP/3 uses QUIC over UDP but that is not why paths are hidden.
+  - id: C
+    text: IDS sensors discard all packets destined to port 443 by default
+    explanation: Incorrect. Sensors process port 443 traffic; they simply cannot read the encrypted part.
+  - id: D
+    text: The URL path is carried in the IP options field, which sensors ignore
+    explanation: Incorrect. The URL is part of the HTTP request, not an IP option.
+  answer:
+  - A
+  explanation: Encryption limits IDS visibility to metadata (addresses, ports, SNI, JA3/JA4-style fingerprints, certificates) unless traffic is decrypted at a proxy or the sensor holds keys.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0015
+  difficulty: medium
+  type: single
+  question: An analyst must decide whether an event came from a host-based IPS (HIPS) or a network IPS. Which detail points to a HIPS?
+  choices:
+  - id: A
+    text: The event shows the source and destination MAC addresses of the captured Ethernet frame
+    explanation: Incorrect. A network sensor on the segment sees MAC addresses; this does not indicate a host agent.
+  - id: B
+    text: The event names a local process image path and the user account that launched it
+    explanation: Correct. Only software on the host can see process names and user context.
+  - id: C
+    text: The event includes the VLAN ID on which the packet was observed
+    explanation: Incorrect. VLAN tags are visible to network sensors connected to trunks or SPAN sessions.
+  - id: D
+    text: The event lists a TCP sequence number and window size
+    explanation: Incorrect. TCP header fields are visible to any network sensor.
+  answer:
+  - B
+  explanation: Host-based tools add process, user, file and registry context. Network tools add segment-level visibility across many hosts.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0016
+  difficulty: medium
+  type: single
+  question: A rule fires 4,000 times a day on traffic between a backup server and a storage array. Investigation shows the matching content is part of a normal file transfer. What is the most appropriate tuning action?
+  choices:
+  - id: A
+    text: Disable the rule globally on every sensor in the enterprise
+    explanation: Incorrect. Global disabling also removes detection for real attacks on other hosts.
+  - id: B
+    text: Move the sensor from the SPAN port to inline mode
+    explanation: Incorrect. Inline mode would start blocking backup traffic, making things worse.
+  - id: C
+    text: Suppress or threshold that SID for the specific backup server and array addresses
+    explanation: Correct. Targeted suppression removes the known-benign pair while keeping the rule active everywhere else.
+  - id: D
+    text: Increase the rule's priority so analysts notice it faster
+    explanation: Incorrect. Raising priority on a known false positive increases alert fatigue.
+  answer:
+  - C
+  explanation: 'Tune as narrowly as possible: suppress by SID plus source/destination, document the reason, and review the suppression periodically.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0017
+  difficulty: medium
+  type: single
+  question: Which IDS/IPS deployment mode adds a single point of failure to the network path unless fail-open bypass hardware is used?
+  choices:
+  - id: A
+    text: Passive mode fed by a SPAN session
+    explanation: Incorrect. A failed passive sensor stops seeing traffic, but forwarding continues.
+  - id: B
+    text: Passive mode fed by an optical TAP
+    explanation: Incorrect. Passive TAPs keep the link up even if the sensor fails.
+  - id: C
+    text: Offline analysis of stored PCAP files
+    explanation: Incorrect. Offline analysis does not touch production forwarding at all.
+  - id: D
+    text: Inline IPS mode
+    explanation: Correct. Because all traffic passes through the device, a failure or overload interrupts forwarding.
+  answer:
+  - D
+  explanation: Inline means latency, throughput limits and failure risk; designs use bypass modules (fail-open) or HA pairs to reduce the risk.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0018
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A Snort-style rule and a packet summary are shown. Why did the rule NOT fire?
+  exhibit: |
+    alert tcp $EXTERNAL_NET any -> $HOME_NET $HTTP_PORTS (msg:"LAB cmd.exe in request"; flow:to_server,established;
+        content:"cmd.exe"; sid:9002001; rev:1;)
+
+    Packet: 198.51.100.66:40512 -> 10.10.10.80:8080  TCP [PSH,ACK]
+    Payload: GET /scripts/..%c0%af../winnt/system32/CMD.EXE?/c+dir HTTP/1.1
+  choices:
+  - id: A
+    text: The payload contains 'CMD.EXE' in upper case, but the content match is case sensitive
+    explanation: Correct. Without the nocase modifier, content matching is case sensitive, so 'cmd.exe' does not match 'CMD.EXE'.
+  - id: B
+    text: The packet is going to TCP port 8080, but the rule only covers the standard HTTP port 80
+    explanation: Incorrect. $HTTP_PORTS commonly includes 8080, and the rule uses that variable rather than a fixed port.
+  - id: C
+    text: Rules with 'alert' actions never match established sessions
+    explanation: Incorrect. Alert rules match established sessions; that is what the flow option requires.
+  - id: D
+    text: The source address is outside $EXTERNAL_NET because it is a documentation range
+    explanation: Incorrect. Addresses in documentation ranges are still valid for variable matching.
+  answer:
+  - A
+  explanation: 'Small rule details decide detection: case sensitivity, direction, ports, buffers and offsets. Always test a rule against a known-bad PCAP.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0019
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A passive IDS shows alerts with the same SID for a web exploit against 10.30.0.15, but the web server log has no matching request. Which explanation is most consistent with the evidence?
+  exhibit: |
+    IDS (sensor on the Internet side of FW1):
+      09:41:07 [1:9003310:2] LAB Apache path traversal attempt {TCP} 203.0.113.9:55100 -> 10.30.0.15:80
+    FW1:
+      09:41:07 %ASA-4-106023: Deny tcp src outside:203.0.113.9/55100 dst dmz:10.30.0.15/80 by access-group "OUTSIDE_IN"
+    web01 access.log: (no entries from 203.0.113.9)
+  choices:
+  - id: A
+    text: The web server is compromised and has erased its log
+    explanation: Incorrect. Log tampering is possible but there is direct evidence (the deny) that explains the gap more simply.
+  - id: B
+    text: The sensor sees traffic before the firewall, and the firewall denied the connection, so the request never reached the server
+    explanation: 'Correct. The firewall deny for the same 5-tuple explains why the server never logged it: an attempt with no impact.'
+  - id: C
+    text: The IDS signature is malformed and fires on almost all traffic crossing the sensor, whatever its content or source
+    explanation: Incorrect. A malformed rule would fire on unrelated traffic too, not only this source.
+  - id: D
+    text: The IDS is mislabelling outbound traffic as inbound
+    explanation: Incorrect. The firewall log confirms the same direction as the alert.
+  answer:
+  - B
+  explanation: Correlate sensor placement with enforcement points. An outside-the-firewall sensor alerts on attempts that the firewall may already stop, which is why placement must be known before judging impact.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0020
+  difficulty: hard
+  type: multiple
+  question: Which two statements correctly compare network IDS/IPS events with host-based antivirus events for the same incident? (Choose two.)
+  choices:
+  - id: A
+    text: The network sensor can always identify the logged-on user from the packet headers
+    explanation: Incorrect. User identity is not in IP or TCP headers; it needs identity integration.
+  - id: B
+    text: The network sensor can show which other internal hosts the attacker contacted, which the single host agent cannot
+    explanation: Correct. A sensor on a shared segment or uplink sees many hosts at once.
+  - id: C
+    text: The host agent can see encrypted traffic only after it has crossed the network sensor
+    explanation: Incorrect. Host agents see data in clear text before encryption or after decryption on the host itself.
+  - id: D
+    text: The host agent can name the file path and process that executed, which the network sensor cannot
+    explanation: Correct. Process and file context only exists on the endpoint.
+  - id: E
+    text: Both technologies use the same SID numbering, so their events can be joined by SID
+    explanation: Incorrect. AV detections use vendor threat names, not IDS SIDs; they are joined by host, time and hash.
+  answer:
+  - B
+  - D
+  explanation: Network = breadth (many hosts, lateral movement). Host = depth (process, file, user). Correlate using IP, hostname and time.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0021
+  difficulty: hard
+  type: single
+  question: An IPS in inline mode drops a packet that matches a high-confidence exploit signature, but the attacker's TCP session stays open and the attacker retransmits the same segment. What IPS behaviour would end the session cleanly instead of relying only on drops?
+  choices:
+  - id: A
+    text: Switching the sensor to promiscuous mode on a SPAN port
+    explanation: Incorrect. Passive mode removes the ability to drop at all.
+  - id: B
+    text: Lowering the rule priority so that it is evaluated later
+    explanation: Incorrect. Rule order does not change what happens to the session after a match.
+  - id: C
+    text: Configuring the rule action to reject, sending TCP resets to both endpoints
+    explanation: Correct. A reject/reset action tears down the session rather than leaving it half-open with silent drops.
+  - id: D
+    text: Enabling NetFlow export on the IPS so that the flow collector can stop the session
+    explanation: Incorrect. Flow collectors are passive analysis tools and cannot end sessions.
+  answer:
+  - C
+  explanation: 'Typical inline actions: pass, alert, drop (silent), reject (drop plus RST or ICMP unreachable). Reject tells both sides the session is gone.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0022
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the most likely reason the same SID fires twice for one HTTP request?
+  exhibit: |
+    sensor=edge-ids01  sid=9004001 rev=2 192.0.2.10:51544 -> 198.51.100.25:80  ts=10:02:11.551 tcp_seq=3384125521
+    sensor=dmz-ids02   sid=9004001 rev=2 192.0.2.10:51544 -> 198.51.100.25:80  ts=10:02:11.553 tcp_seq=3384125521
+  choices:
+  - id: A
+    text: The attacker sent the request twice with the same source port and sequence number
+    explanation: Incorrect. Identical source port and sequence numbers would be a retransmission, which engines do not alert on twice.
+  - id: B
+    text: The signature has two content matches, and each content match generates its own alert
+    explanation: Incorrect. A rule produces one alert when all its conditions match, not one per content.
+  - id: C
+    text: The second alert is the IPS confirming that the server returned a 200 response
+    explanation: Incorrect. A response check would be a different rule or field; the SID and flow here are identical.
+  - id: D
+    text: Two sensors on different segments each saw the request, so each created an alert
+    explanation: Correct. Different sensor names with identical flow details point to duplicate visibility, not two attacks.
+  answer:
+  - D
+  explanation: Multiple sensors in the path (edge, core, DMZ) duplicate events. De-duplicate by flow ID, 5-tuple and time before counting incidents.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.a-q0023
+  difficulty: hard
+  type: single
+  question: An attacker splits an exploit string across several small TCP segments and sends some of them out of order. Which sensor capability is required to still detect the string?
+  choices:
+  - id: A
+    text: TCP stream reassembly before content matching
+    explanation: Correct. Reassembly rebuilds the byte stream in sequence order, so matching works across segment boundaries.
+  - id: B
+    text: Per-packet matching with a larger maximum packet size
+    explanation: Incorrect. Matching per packet still sees only fragments of the string.
+  - id: C
+    text: Stateless ACL inspection of the TCP flags
+    explanation: Incorrect. Flags do not reveal a string split across payloads.
+  - id: D
+    text: NetFlow export with a shorter active timeout
+    explanation: Incorrect. Flow records do not contain payload, so no string can be matched.
+  answer:
+  - A
+  explanation: Evasion through segmentation, overlapping segments or IP fragmentation is defeated by normalisation and stream/fragment reassembly in the sensor.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/intro.html
+  source: original
