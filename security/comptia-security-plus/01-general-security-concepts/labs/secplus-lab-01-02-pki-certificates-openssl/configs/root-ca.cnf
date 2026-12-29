@@ -1,0 +1,28 @@
+# Minimal OpenSSL config for the lab root CA (Security+ lab 01-02)
+[ req ]
+distinguished_name = dn
+prompt             = no
+x509_extensions    = v3_root
+
+[ dn ]
+C  = US
+O  = Corp Example Lab
+CN = Corp Example Lab Root CA
+
+[ v3_root ]
+basicConstraints       = critical, CA:true
+keyUsage               = critical, keyCertSign, cRLSign
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+
+[ v3_server ]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+subjectAltName         = @san
+
+[ san ]
+DNS.1 = intranet.corp.example.com
+DNS.2 = *.apps.corp.example.com
