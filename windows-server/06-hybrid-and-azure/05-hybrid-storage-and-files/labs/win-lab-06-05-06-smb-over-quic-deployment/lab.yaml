@@ -1,0 +1,39 @@
+id: win-lab-06-05-06-smb-over-quic-deployment
+title: "SMB over QUIC Deployment - AD CS Certificate, Certificate Mapping, UDP 443, QUIC-Only Client and KDC Proxy"
+track: windows-server
+module: 06-hybrid-and-azure/05-hybrid-storage-and-files
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802 5.2.d Configure Server Message Block (SMB) over QUIC (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:5.2.d"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) x3: DC01 with AD CS, SRV-FS01 file server, R-EDGE router (RRAS)"
+  - "Windows 11 Enterprise 24H2 evaluation (90-day, free) as the remote client"
+  - "Hypervisor: Hyper-V, VirtualBox or VMware Workstation with two virtual switches"
+summary: >-
+  Issue an SMB over QUIC certificate from an enterprise CA, map it with New-SmbServerCertificateMapping, open UDP 443,
+  block TCP 445 at the edge, connect a Windows 11 client from the simulated Internet with -TransportType QUIC, then add a
+  KDC proxy so the remote client authenticates with Kerberos instead of NTLM.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS, Enterprise CA CORP-CA, 10.0.100.10"}
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2025 evaluation"
+    role: "File server fs.corp.example.com, share Data, KDC proxy, 10.0.100.40"
+    config: scripts/Set-LabQuicServer.ps1
+  - {name: R-EDGE, type: router, image: "Windows Server 2025 evaluation with RRAS", role: "Edge: permits UDP 443 to 10.0.100.40, drops TCP 445"}
+  - {name: CL-REMOTE, type: workstation, image: "Windows 11 Enterprise 24H2 evaluation", role: "Remote client, 198.51.100.50"}
+  - {name: LAN-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+  - {name: INET-SW, type: switch, image: "Hyper-V private virtual switch", role: "Simulated Internet 198.51.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAN-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAN-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "R-EDGE:LAN", b: "LAN-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R-EDGE:INET", b: "INET-SW:port1", subnet: "198.51.100.0/24"}
+  - {a: "CL-REMOTE:Ethernet", b: "INET-SW:port2", subnet: "198.51.100.0/24"}
