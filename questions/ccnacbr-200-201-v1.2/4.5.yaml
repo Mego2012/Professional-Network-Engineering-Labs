@@ -1,0 +1,572 @@
+certification: ccnacbr-200-201-v1.2
+topic: '4.5'
+questions:
+- id: ccnacbr-200-201-v1.2-4.5-q0001
+  difficulty: easy
+  type: single
+  question: Which data source contains the actual payload of network conversations?
+  choices:
+  - id: A
+    text: NetFlow records exported by the edge router to the collector every few minutes
+    explanation: Incorrect. NetFlow stores metadata only, not payload.
+  - id: B
+    text: Full packet capture from a TAP or SPAN
+    explanation: Correct. PCAP stores complete packets, headers and payload, so content can be reconstructed.
+  - id: C
+    text: A DHCP lease table
+    explanation: Incorrect. DHCP leases map addresses to devices; they contain no traffic.
+  - id: D
+    text: An SNMP interface counter
+    explanation: Incorrect. Interface counters are totals with no content.
+  answer:
+  - B
+  explanation: PCAP = what was said. NetFlow = who talked to whom, when and how much.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0002
+  difficulty: easy
+  type: single
+  question: What is the main disadvantage of full packet capture compared with NetFlow?
+  choices:
+  - id: A
+    text: It cannot record the source and destination IP addresses of conversations
+    explanation: Incorrect. PCAP includes every header field.
+  - id: B
+    text: It works only for UDP
+    explanation: Incorrect. PCAP captures all protocols.
+  - id: C
+    text: It needs far more storage, so retention is usually short
+    explanation: Correct. Storing every byte of every packet consumes large amounts of disk.
+  - id: D
+    text: It cannot be analysed with Wireshark
+    explanation: Incorrect. Wireshark is a standard PCAP analysis tool.
+  answer:
+  - C
+  explanation: A busy 10 Gbps link can fill many terabytes per day of PCAP; flows for the same link may take gigabytes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0003
+  difficulty: easy
+  type: single
+  question: Which question is best answered with NetFlow rather than PCAP?
+  choices:
+  - id: A
+    text: What file name and content were transferred inside an FTP session yesterday afternoon
+    explanation: Incorrect. Content needs PCAP.
+  - id: B
+    text: What exact SQL query an attacker sent
+    explanation: Incorrect. Payload needs PCAP or application logs.
+  - id: C
+    text: Which HTTP User-Agent string a client used
+    explanation: Incorrect. Header content inside the payload needs PCAP or proxy logs.
+  - id: D
+    text: Which hosts communicated with a suspicious IP during the past 60 days
+    explanation: Correct. Flow data's compact size allows long retention across the whole network.
+  answer:
+  - D
+  explanation: Use flows for broad, long-term scoping; use PCAP for deep content analysis.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0004
+  difficulty: easy
+  type: single
+  question: Which statement describes the visibility of NetFlow for encrypted traffic?
+  choices:
+  - id: A
+    text: It records the same metadata as for clear-text traffic
+    explanation: Correct. Addresses, ports, bytes and timing are visible regardless of encryption.
+  - id: B
+    text: It records the decrypted content if the exporter is a router that also terminates IPsec tunnels for remote users
+    explanation: Incorrect. NetFlow never records content.
+  - id: C
+    text: It cannot record encrypted flows at all
+    explanation: Incorrect. Encrypted flows are recorded like any other.
+  - id: D
+    text: It records only the TLS certificate
+    explanation: Incorrect. Standard NetFlow does not carry certificates.
+  answer:
+  - A
+  explanation: Flow analysis is unaffected by encryption, which makes it valuable in an encrypted world.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0005
+  difficulty: easy
+  type: single
+  question: What is an advantage of PCAP for incident response?
+  choices:
+  - id: A
+    text: Months of retention on very small amounts of storage, even on busy 100 Gbps links
+    explanation: Incorrect. PCAP needs large storage; long retention is expensive.
+  - id: B
+    text: Exact reconstruction of sessions, including transferred files
+    explanation: Correct. Full content allows file extraction and payload analysis.
+  - id: C
+    text: Automatic user identification
+    explanation: Incorrect. PCAP does not identify users by itself.
+  - id: D
+    text: Coverage of traffic that never crossed the capture point
+    explanation: Incorrect. PCAP only covers traffic at the capture point.
+  answer:
+  - B
+  explanation: PCAP is the ground truth for network forensics, within its limited time window and location.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0006
+  difficulty: easy
+  type: single
+  question: Which data source is typically generated by routers and switches without dedicated capture hardware?
+  choices:
+  - id: A
+    text: Full packet capture written to the router's internal flash memory continuously for weeks
+    explanation: Incorrect. Network devices are not designed for continuous full capture.
+  - id: B
+    text: Antivirus logs
+    explanation: Incorrect. Antivirus logs come from endpoints.
+  - id: C
+    text: NetFlow/IPFIX records
+    explanation: Correct. Many routers, switches and firewalls export flow records natively.
+  - id: D
+    text: Proxy access logs
+    explanation: Incorrect. Proxy logs come from proxy servers.
+  answer:
+  - C
+  explanation: Flow export is a cheap way to gain wide visibility using existing infrastructure.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Which source produced each line?
+  exhibit: |
+    1  2026-12-08 10:14:02.110  12.4  TCP  10.97.2.15:50211 -> 198.51.100.9:80  PKTS 44  BYTES 51.2 K  FLAGS .AP.SF
+    2  0040  47 45 54 20 2f 64 6f 77 6e 6c 6f 61 64 2f 74 6f   GET /download/to
+       0050  6f 6c 73 2e 7a 69 70 20 48 54 54 50 2f 31 2e 31   ols.zip HTTP/1.1
+  choices:
+  - id: A
+    text: Line 1 PCAP; line 2 NetFlow, since flow records include the first bytes of each session payload
+    explanation: Incorrect. Flow records do not include payload.
+  - id: B
+    text: Both lines came from NetFlow
+    explanation: Incorrect. Line 2 contains payload, which NetFlow does not store.
+  - id: C
+    text: Both lines came from a firewall deny log
+    explanation: Incorrect. Neither line is a firewall policy decision.
+  - id: D
+    text: Line 1 NetFlow; line 2 PCAP
+    explanation: Correct. Line 1 is a flow summary with counters; line 2 shows payload bytes from a captured packet.
+  answer:
+  - D
+  explanation: Counters and durations indicate flows; hex and ASCII payload indicate packet capture.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two characteristics belong to transactional (NetFlow) data rather than full packet capture? (Choose two.)
+  choices:
+  - id: A
+    text: Aggregated packet and byte counts per flow
+    explanation: Correct. Flows summarise many packets into counters.
+  - id: B
+    text: The complete HTTP response body
+    explanation: Incorrect. Bodies are payload, available only in PCAP.
+  - id: C
+    text: Start and end timestamps with duration
+    explanation: Correct. Flow records include first-seen and last-seen times.
+  - id: D
+    text: Each packet's individual TCP sequence number
+    explanation: Incorrect. Per-packet header values are in PCAP, not flows.
+  - id: E
+    text: The ability to export files from the session
+    explanation: Incorrect. File extraction requires payload.
+  answer:
+  - A
+  - C
+  explanation: Flows summarise; PCAP preserves every packet.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0009
+  difficulty: medium
+  type: single
+  question: An analyst needs to know whether a specific malicious document was downloaded by a host at 10:14 today. The SOC has 7 days of PCAP at the Internet edge and 90 days of NetFlow. Which source provides proof of the content?
+  choices:
+  - id: A
+    text: The edge PCAP, because file content can be extracted and hashed
+    explanation: Correct. Only PCAP contains the bytes needed to confirm which file was transferred.
+  - id: B
+    text: NetFlow, because the byte count proves which file it was, regardless of how many files share that size
+    explanation: Incorrect. Byte counts suggest size, but do not prove content.
+  - id: C
+    text: Neither, because downloads are never visible on the network
+    explanation: Incorrect. Unencrypted downloads are fully visible in PCAP.
+  - id: D
+    text: The DHCP log
+    explanation: Incorrect. DHCP logs do not contain downloads.
+  answer:
+  - A
+  explanation: Flows point to candidate sessions; PCAP confirms content (if unencrypted or decrypted).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0010
+  difficulty: medium
+  type: single
+  question: Why do many SOCs keep long NetFlow retention and short PCAP retention?
+  choices:
+  - id: A
+    text: Regulations always forbid keeping PCAP for longer than 24 hours in every country
+    explanation: Incorrect. There is no such universal rule.
+  - id: B
+    text: Flows are cheap to store and support broad scoping, while PCAP is costly
+    explanation: Correct. The cost-to-value balance favours long flow and short packet retention.
+  - id: C
+    text: PCAP becomes unreadable after a week
+    explanation: Incorrect. PCAP files do not degrade.
+  - id: D
+    text: NetFlow contains more detail than PCAP
+    explanation: Incorrect. PCAP contains more detail.
+  answer:
+  - B
+  explanation: 'Common designs: weeks to months of flows; hours to days of full PCAP, sometimes triggered capture for longer.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0011
+  difficulty: medium
+  type: single
+  question: A data source shows 'bytes=6,821,004, packets=5,212, duration=00:03:12' for a session. Which question can it NOT answer?
+  choices:
+  - id: A
+    text: How long the session lasted, based on its first and last packet timestamps
+    explanation: Incorrect. Duration is in the record.
+  - id: B
+    text: How much data was exchanged
+    explanation: Incorrect. Byte count is in the record.
+  - id: C
+    text: Which commands the attacker typed inside the session
+    explanation: Correct. Command content is payload; flow metadata cannot reveal it.
+  - id: D
+    text: How many packets were exchanged
+    explanation: Incorrect. Packet count is in the record.
+  answer:
+  - C
+  explanation: Metadata answers 'how much and how long', never 'what'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0012
+  difficulty: medium
+  type: single
+  question: Which approach combines the strengths of both data types?
+  choices:
+  - id: A
+    text: Delete the flows once the PCAP is available, because PCAP always covers a longer period of time
+    explanation: Incorrect. PCAP usually covers a shorter period.
+  - id: B
+    text: Use only PCAP and stop flow collection
+    explanation: Incorrect. This loses long-term, broad visibility.
+  - id: C
+    text: Use only flows and stop packet capture
+    explanation: Incorrect. This loses content for deep analysis.
+  - id: D
+    text: Use flow analytics to find suspicious sessions, then retrieve PCAP for those sessions
+    explanation: Correct. Flows narrow the search; PCAP provides content for the few sessions that matter.
+  answer:
+  - D
+  explanation: Flow-to-PCAP pivoting is a standard network forensics workflow.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0013
+  difficulty: medium
+  type: single
+  question: What is a 'triggered' or 'rolling buffer' packet capture strategy?
+  choices:
+  - id: A
+    text: Keeping a short rolling window of PCAP and saving it permanently when an alert fires
+    explanation: Correct. This keeps storage low while preserving packets around important events.
+  - id: B
+    text: Capturing only NetFlow and converting it into PCAP later when an investigation needs the payload
+    explanation: Incorrect. PCAP cannot be rebuilt from flows.
+  - id: C
+    text: Capturing only the first packet of each flow
+    explanation: Incorrect. That is not a rolling buffer.
+  - id: D
+    text: Encrypting PCAP files after one hour
+    explanation: Incorrect. Encryption is unrelated to the capture strategy.
+  answer:
+  - A
+  explanation: Rolling buffers and alert-triggered retention extend the usefulness of PCAP without full-time storage.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0014
+  difficulty: medium
+  type: single
+  question: An analyst sees a long flow from an internal host to 203.0.113.80:443 with 4 GB outbound. PCAP is available for the period. What extra information can the PCAP add without decryption?
+  choices:
+  - id: A
+    text: The full plaintext of every file uploaded during the session, without any decryption keys
+    explanation: Incorrect. Content remains encrypted without keys.
+  - id: B
+    text: TLS handshake details such as SNI, certificate and cipher
+    explanation: Correct. These are in the clear (mostly) in the PCAP but not in standard flow records.
+  - id: C
+    text: The user's password
+    explanation: Incorrect. Passwords are encrypted within TLS and should not be visible.
+  - id: D
+    text: Nothing, because PCAP of TLS sessions is empty
+    explanation: Incorrect. PCAP contains all packets, including handshakes and encrypted records.
+  answer:
+  - B
+  explanation: Even encrypted PCAP yields metadata (SNI, certificates, JA3/JA4-style fingerprints, packet sizes and timing).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0015
+  difficulty: medium
+  type: single
+  question: What does a 'flow' in NetFlow terminology represent?
+  choices:
+  - id: A
+    text: A single packet captured on the wire together with its full payload and link-layer header
+    explanation: Incorrect. That describes a packet in PCAP.
+  - id: B
+    text: A complete bidirectional TCP conversation, always in one record
+    explanation: Incorrect. Classic NetFlow records are unidirectional.
+  - id: C
+    text: A unidirectional sequence of packets sharing the same key fields within a time window
+    explanation: Correct. Flows group packets by keys such as 5-tuple, ToS and interface.
+  - id: D
+    text: A file transferred over the network
+    explanation: Incorrect. A flow is not a file.
+  answer:
+  - C
+  explanation: Some tools stitch directions into bidirectional 'conversations', but the exported records are unidirectional.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which conclusion can be drawn only from the PCAP and not from the NetFlow record?
+  exhibit: |
+    NetFlow: 10.97.4.22:51544 -> 198.51.100.20:80  TCP  pkts 1,640  bytes 2.3 M  duration 8.1 s
+    PCAP (stream 7): GET /share/payroll.zip HTTP/1.1  Host: files.example.net
+                     HTTP/1.1 200 OK  Content-Type: application/zip  Content-Length: 2381204
+  choices:
+  - id: A
+    text: The client exchanged about 2.3 MB with the server over a period of roughly eight seconds of transfer time
+    explanation: Incorrect. Bytes and duration are already in the flow record.
+  - id: B
+    text: The connection used TCP port 80
+    explanation: Incorrect. Ports are in the flow record.
+  - id: C
+    text: The client was 10.97.4.22
+    explanation: Incorrect. Addresses are in the flow record.
+  - id: D
+    text: The client downloaded a ZIP file named 'payroll.zip'
+    explanation: Correct. The file name is in the HTTP payload, visible only in packet data.
+  answer:
+  - D
+  explanation: Payload-derived facts (file names, URLs, commands) require PCAP or application logs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0017
+  difficulty: hard
+  type: single
+  question: A security architect must monitor 40 branch offices with limited WAN bandwidth and no budget for capture appliances. Which design gives the best broad visibility?
+  choices:
+  - id: A
+    text: Enable flow export on branch routers to a central collector
+    explanation: Correct. Flows use little bandwidth, need no new hardware and cover all branch traffic crossing the routers.
+  - id: B
+    text: Mirror all branch traffic over the WAN to a central PCAP appliance using ERSPAN sessions on each branch router
+    explanation: Incorrect. This would saturate WAN links.
+  - id: C
+    text: Install full packet capture servers in all 40 branches
+    explanation: Incorrect. This exceeds the budget constraint.
+  - id: D
+    text: Rely only on endpoint antivirus
+    explanation: Incorrect. Antivirus offers no network-wide view.
+  answer:
+  - A
+  explanation: Flow data scales across many sites; reserve PCAP for central chokepoints or temporary investigations.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two statements correctly compare data from taps/traffic monitoring with NetFlow for detecting a slow, low-volume C2 channel? (Choose two.)
+  choices:
+  - id: A
+    text: Sampled NetFlow always captures every beacon
+    explanation: Incorrect. Sampling can miss small, infrequent flows.
+  - id: B
+    text: Flow records expose periodicity and constant sizes over long periods
+    explanation: Correct. Long flow retention reveals patterns across days or weeks.
+  - id: C
+    text: PCAP is better for detecting patterns over 60 days on a large network
+    explanation: Incorrect. PCAP retention is usually too short for that.
+  - id: D
+    text: PCAP can reveal the protocol details and content of individual check-ins
+    explanation: Correct. Packet data shows exactly what is exchanged in each beacon.
+  - id: E
+    text: NetFlow shows the C2 commands
+    explanation: Incorrect. Commands are payload.
+  answer:
+  - B
+  - D
+  explanation: Flows for patterns over time; PCAP for detail of individual sessions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0019
+  difficulty: hard
+  type: single
+  question: An analyst exports flows with 1:1000 sampling and finds no record of a suspected 10-packet connection. Which conclusion is correct?
+  choices:
+  - id: A
+    text: The connection definitely never happened, because NetFlow records every connection it sees
+    explanation: Incorrect. Sampled NetFlow does not record every packet or flow.
+  - id: B
+    text: The absence proves nothing; sampling may have skipped all 10 packets
+    explanation: Correct. With heavy sampling, small flows are likely to be missed entirely.
+  - id: C
+    text: The connection must have been encrypted
+    explanation: Incorrect. Encryption does not stop flow recording.
+  - id: D
+    text: The PCAP must also be missing the connection
+    explanation: Incorrect. PCAP does not sample in the same way and may contain it.
+  answer:
+  - B
+  explanation: Know the limitations of each source before drawing negative conclusions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0020
+  difficulty: hard
+  type: single
+  question: An investigation needs to show a court exactly what data left the network. The SOC has NetFlow and decrypting proxy logs, but no PCAP. What is the main evidentiary gap?
+  choices:
+  - id: A
+    text: NetFlow cannot show that any data left the network at all, so the case cannot proceed
+    explanation: Incorrect. Flows clearly show transfers and volumes.
+  - id: B
+    text: Proxy logs always contain full file copies
+    explanation: Incorrect. Proxy logs record requests, not file copies, unless configured for content capture.
+  - id: C
+    text: Without content, they can show volume and destination but not the exact data
+    explanation: Correct. Flow and proxy metadata indicate transfer, but not the specific bytes.
+  - id: D
+    text: There is no gap; metadata always proves content
+    explanation: Incorrect. Metadata does not prove content.
+  answer:
+  - C
+  explanation: Consider evidentiary needs when designing capture and retention.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0021
+  difficulty: hard
+  type: single
+  question: Review the exhibit. The flow record and the PCAP disagree on the byte count for the same session. What is the most likely explanation?
+  exhibit: |
+    NetFlow (client->server):  10.97.5.8:50100 -> 198.51.100.30:443  bytes 18,420
+    PCAP conversation (both directions, frame bytes): 10.97.5.8 <-> 198.51.100.30:443  bytes 1,212,644
+  choices:
+  - id: A
+    text: The PCAP is corrupted because PCAP byte counts must always match the flow record exactly for every session
+    explanation: Incorrect. Differences are expected due to direction and counting methods.
+  - id: B
+    text: NetFlow encrypts bytes, changing the count
+    explanation: Incorrect. NetFlow does not encrypt traffic.
+  - id: C
+    text: The server sent no data
+    explanation: Incorrect. The PCAP shows data from the server.
+  - id: D
+    text: The flow record counts both IP headers and payload for one direction only, while the PCAP total includes both directions
+    explanation: Correct. Flow records are unidirectional; summing both directions in PCAP gives a larger figure.
+  answer:
+  - D
+  explanation: 'Compare like with like: one direction versus both, and Layer 3 versus Layer 2 byte counts.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.5-q0022
+  difficulty: medium
+  type: single
+  question: Which data source would best show that an internal host used an unusual TCP option or malformed header to evade inspection?
+  choices:
+  - id: A
+    text: Full packet capture
+    explanation: Correct. Individual header fields and options are preserved only in packet data.
+  - id: B
+    text: NetFlow v5 records, because they store every TCP option seen during the life of each flow
+    explanation: Incorrect. NetFlow v5 stores only cumulative TCP flags, not options.
+  - id: C
+    text: Interface byte counters from SNMP
+    explanation: Incorrect. Counters have no header detail.
+  - id: D
+    text: Proxy access logs
+    explanation: Incorrect. Proxy logs record HTTP-level fields, not TCP options.
+  answer:
+  - A
+  explanation: Header-level anomalies (options, fragmentation, odd flag combinations) require PCAP.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
