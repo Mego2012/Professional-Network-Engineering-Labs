@@ -1,0 +1,35 @@
+id: secplus-lab-05-01-governance-document-library
+title: Build and Lint a Governance Document Library (Policies, Standards, Procedures, Guidelines, Plans)
+track: security
+module: comptia-security-plus/05-security-program-management-and-oversight
+difficulty: beginner
+estimated_time_minutes: 150
+exam_mapping:
+  - "CompTIA Security+ SY0-801 V8 — 5.1 Explain the importance of governance, risk, and compliance artifacts"
+objectives:
+  - "comptia-security-plus-sy0-801:5.1.a"
+  - "comptia-security-plus-sy0-801:5.1.b"
+  - "comptia-security-plus-sy0-801:5.1.c"
+  - "comptia-security-plus-sy0-801:5.1.d"
+  - "comptia-security-plus-sy0-801:5.1.e"
+level: fundamentals
+requirements:
+  - "Ubuntu 24.04 LTS or Windows 11 analyst workstation with Python 3.10+ and Git (all free)"
+  - "Optional: Ubuntu Server 24.04 LTS VM running Gitea (free, open source) to practise review-and-approve through pull requests"
+  - "Hypervisor: VirtualBox, Hyper-V or VMware Workstation; no emulator images needed (not a CML/GNS3 network lab)"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Classify governance artefacts into policies, standards, procedures (SOPs, runbooks), guidelines and plans,
+  build a document register from Markdown front matter with a linter that checks hierarchy, approval authority,
+  review dates and the required policy set, then fix the library by writing the missing BYOD, clean desk,
+  vulnerability disclosure and disaster recovery documents.
+nodes:
+  - {name: ANALYST01, type: workstation, image: "Ubuntu 24.04 LTS Desktop or Windows 11", role: "Document author (Python, Git)",
+     config: scripts/doc_register.py}
+  - {name: DOCS01, type: server, image: "Ubuntu Server 24.04 LTS with Gitea (optional)", role: "Version-controlled policy repository"}
+  - {name: GRC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Lab segment"}
+links:
+  - {a: "ANALYST01:ens3", b: "GRC-NET:port1", subnet: "10.0.105.0/24"}
+  - {a: "DOCS01:ens3", b: "GRC-NET:port2", subnet: "10.0.105.0/24"}
