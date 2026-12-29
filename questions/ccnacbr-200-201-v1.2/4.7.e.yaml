@@ -1,0 +1,579 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.7.e
+questions:
+- id: ccnacbr-200-201-v1.2-4.7.e-q0001
+  difficulty: easy
+  type: single
+  question: Which Wireshark statistics view shows the percentage of packets and bytes for each protocol in a capture?
+  choices:
+  - id: A
+    text: Statistics > Flow Graph, which draws arrows between hosts and colours each protocol differently
+    explanation: Incorrect. Flow Graph visualises sequences, not protocol percentages.
+  - id: B
+    text: Edit > Preferences > Protocols
+    explanation: Incorrect. This configures dissectors.
+  - id: C
+    text: View > Time Display Format
+    explanation: Incorrect. This changes time display.
+  - id: D
+    text: Statistics > Protocol Hierarchy
+    explanation: Correct. It shows a tree of protocols with packet and byte percentages.
+  answer:
+  - D
+  explanation: Protocol Hierarchy is the first step to spot unexpected protocols (IRC, Tor, tunnelling).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0002
+  difficulty: easy
+  type: single
+  question: Which IP protocol number identifies TCP in the IPv4 Protocol field?
+  choices:
+  - id: A
+    text: '6'
+    explanation: Correct. IANA assigns protocol number 6 to TCP.
+  - id: B
+    text: 17, which is also used for TCP when the packet carries a SYN flag
+    explanation: Incorrect. 17 is UDP, regardless of flags.
+  - id: C
+    text: '1'
+    explanation: Incorrect. 1 is ICMP.
+  - id: D
+    text: '50'
+    explanation: Incorrect. 50 is ESP.
+  answer:
+  - A
+  explanation: 'Common values: 1 ICMP, 6 TCP, 17 UDP, 47 GRE, 50 ESP, 51 AH, 58 ICMPv6.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0003
+  difficulty: easy
+  type: single
+  question: Which display filter shows only ICMP packets in Wireshark?
+  choices:
+  - id: A
+    text: ip.proto == 6, which selects ICMP traffic for both IPv4 and IPv6 captures
+    explanation: Incorrect. Protocol 6 is TCP.
+  - id: B
+    text: icmp
+    explanation: Correct. Typing the protocol name filters on that protocol.
+  - id: C
+    text: tcp.port == 1
+    explanation: Incorrect. ICMP has no ports.
+  - id: D
+    text: udp
+    explanation: Incorrect. That shows UDP.
+  answer:
+  - B
+  explanation: For ICMPv6 use the filter 'icmpv6'; 'icmp' matches only ICMP for IPv4.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0004
+  difficulty: easy
+  type: single
+  question: Which protocol is connectionless and provides no delivery guarantees?
+  choices:
+  - id: A
+    text: TCP, which only guarantees delivery if the application asks for it in the payload
+    explanation: Incorrect. TCP always provides reliable, ordered delivery.
+  - id: B
+    text: SSH
+    explanation: Incorrect. SSH runs over TCP.
+  - id: C
+    text: UDP
+    explanation: Correct. UDP sends datagrams without handshakes, acknowledgements or retransmission.
+  - id: D
+    text: HTTPS
+    explanation: Incorrect. HTTPS runs over TCP (or QUIC for HTTP/3, which adds its own reliability).
+  answer:
+  - C
+  explanation: UDP's lack of handshake makes source spoofing easy, which is why reflection attacks use it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0005
+  difficulty: easy
+  type: single
+  question: What is the purpose of identifying protocols in a PCAP during intrusion analysis?
+  choices:
+  - id: A
+    text: To decrypt every session automatically using the protocol's built-in default keys
+    explanation: Incorrect. Protocols do not provide default decryption keys.
+  - id: B
+    text: To change the protocol of captured packets
+    explanation: Incorrect. Analysis does not modify packets.
+  - id: C
+    text: To assign IP addresses to hosts
+    explanation: Incorrect. That is DHCP's job.
+  - id: D
+    text: To understand what services and behaviours are present and spot unexpected ones
+    explanation: Correct. Protocols reveal how hosts communicate and highlight anomalies.
+  answer:
+  - D
+  explanation: Unexpected protocols (Telnet, TFTP, IRC, SMB to the Internet) are often the first clue.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0006
+  difficulty: easy
+  type: single
+  question: Which protocol is used by ping?
+  choices:
+  - id: A
+    text: ICMP (echo request and echo reply)
+    explanation: Correct. Ping sends ICMP type 8 requests and expects type 0 replies.
+  - id: B
+    text: UDP on port 7, which is the echo service that every operating system uses for ping
+    explanation: Incorrect. The echo service is different from ICMP ping.
+  - id: C
+    text: TCP on port 80
+    explanation: Incorrect. Ping does not use TCP.
+  - id: D
+    text: ARP
+    explanation: Incorrect. ARP resolves addresses on the local segment.
+  answer:
+  - A
+  explanation: Large or frequent ICMP payloads may indicate tunnelling.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Which protocol is unexpected for this corporate network, where file transfers must use SFTP?
+  exhibit: |
+    Protocol Hierarchy (excerpt)
+      Ethernet  100%
+        IPv4    99.6%
+          TCP   81.2%   TLS 62.0%   HTTP 9.1%   SMB2 6.5%
+          UDP   18.1%   DNS 2.4%    TFTP 15.3%
+        ARP     0.4%
+  choices:
+  - id: A
+    text: DNS, because the corporate resolver should never receive queries from any internal hosts at all
+    explanation: Incorrect. DNS to the internal resolver is normal.
+  - id: B
+    text: TFTP
+    explanation: Correct. TFTP (UDP 69) is unauthenticated and clear text, often used by attackers to move tools.
+  - id: C
+    text: TLS
+    explanation: Incorrect. TLS for web traffic is normal.
+  - id: D
+    text: ARP
+    explanation: Incorrect. ARP is normal on every LAN.
+  answer:
+  - B
+  explanation: Look for clear-text or legacy protocols that policy forbids.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two clues in a PCAP indicate that a protocol is running on a non-standard port? (Choose two.)
+  choices:
+  - id: A
+    text: Wireshark shows only 'TCP' or 'Data' for the payload until 'Decode As' is used
+    explanation: Correct. Dissectors rely on ports; on unusual ports the payload is not decoded automatically.
+  - id: B
+    text: The source port is ephemeral
+    explanation: Incorrect. Ephemeral client ports are normal.
+  - id: C
+    text: The payload starts with a recognisable banner, such as 'SSH-2.0-' on port 8080
+    explanation: Correct. Banners reveal the real protocol regardless of port.
+  - id: D
+    text: The TTL is 128
+    explanation: Incorrect. TTL relates to OS, not protocol.
+  - id: E
+    text: The frame contains an Ethernet header
+    explanation: Incorrect. All Ethernet frames have one.
+  answer:
+  - A
+  - C
+  explanation: Use 'Decode As' and payload inspection to identify protocols on unexpected ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0009
+  difficulty: medium
+  type: single
+  question: An analyst finds ICMP echo requests from a host every second, each carrying 1,000 bytes of high-entropy data, to an external IP. What is the likely explanation?
+  choices:
+  - id: A
+    text: A normal Windows ping, which always sends 1,000 bytes of random data by default to measure bandwidth
+    explanation: Incorrect. Windows ping sends 32 bytes of a fixed alphabet pattern by default.
+  - id: B
+    text: A DNS lookup
+    explanation: Incorrect. DNS uses UDP/TCP 53.
+  - id: C
+    text: ICMP tunnelling of data to an external host
+    explanation: Correct. Normal pings carry small, patterned payloads; large random payloads suggest a covert channel.
+  - id: D
+    text: ARP cache refreshing
+    explanation: Incorrect. ARP is not ICMP.
+  answer:
+  - C
+  explanation: Protocol misuse is detected by comparing content and volume against normal behaviour.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0010
+  difficulty: medium
+  type: single
+  question: Which protocol and IP protocol number indicate IPsec ESP traffic in a capture?
+  choices:
+  - id: A
+    text: AH, protocol 6, which carries encrypted payload over TCP for site-to-site VPNs
+    explanation: Incorrect. AH is protocol 51 and does not encrypt.
+  - id: B
+    text: GRE, protocol 1
+    explanation: Incorrect. GRE is 47; protocol 1 is ICMP.
+  - id: C
+    text: UDP, protocol 17 on port 53
+    explanation: Incorrect. UDP 53 is DNS.
+  - id: D
+    text: ESP, protocol 50
+    explanation: Correct. ESP is IP protocol 50 (or UDP 4500 when NAT traversal is used).
+  answer:
+  - D
+  explanation: Unexpected VPN protocols from workstations can mean unapproved tunnels.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0011
+  difficulty: medium
+  type: single
+  question: A PCAP shows QUIC traffic (UDP 443) from browsers. What is a visibility consequence for analysts?
+  choices:
+  - id: A
+    text: The application data is encrypted and runs over UDP, so TCP-based tools and filters miss it
+    explanation: Correct. QUIC (used by HTTP/3) encrypts most of its headers and payload and is not TCP.
+  - id: B
+    text: QUIC sends all HTTP headers in clear text, so it is easier to inspect than HTTPS over TCP
+    explanation: Incorrect. QUIC encrypts headers and payload.
+  - id: C
+    text: QUIC uses ICMP
+    explanation: Incorrect. QUIC uses UDP.
+  - id: D
+    text: QUIC cannot be captured
+    explanation: Incorrect. Packets are captured; their content is encrypted.
+  answer:
+  - A
+  explanation: Some organisations block UDP 443 to force fallback to TCP/TLS where their proxies can inspect it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0012
+  difficulty: medium
+  type: single
+  question: What does the presence of Telnet (TCP 23) traffic in a production capture imply?
+  choices:
+  - id: A
+    text: Secure, encrypted administration that meets modern policy requirements for remote access
+    explanation: Incorrect. Telnet is not encrypted.
+  - id: B
+    text: Credentials and commands are sent in clear text and can be read from the capture
+    explanation: Correct. Telnet has no encryption; follow the stream to see everything typed.
+  - id: C
+    text: The network uses IPv6
+    explanation: Incorrect. Telnet runs over IPv4 or IPv6.
+  - id: D
+    text: A web server is running
+    explanation: Incorrect. Telnet is not a web protocol.
+  answer:
+  - B
+  explanation: Clear-text admin protocols are both a policy violation and an attacker opportunity.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0013
+  difficulty: medium
+  type: single
+  question: Which Wireshark feature forces a dissector to interpret traffic on a given port as a specific protocol?
+  choices:
+  - id: A
+    text: Statistics > I/O Graphs, then set the graph style to the protocol name in the drop-down list
+    explanation: Incorrect. I/O Graphs plot traffic over time.
+  - id: B
+    text: Edit > Mark Packet
+    explanation: Incorrect. Marking highlights packets.
+  - id: C
+    text: Analyze > Decode As
+    explanation: Correct. Decode As maps ports or other fields to the chosen dissector.
+  - id: D
+    text: View > Reload
+    explanation: Incorrect. Reload re-reads the file but does not change dissection rules.
+  answer:
+  - C
+  explanation: Decode As is essential when protocols run on non-default ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0014
+  difficulty: medium
+  type: single
+  question: A capture contains GRE (protocol 47) packets between an internal host and an external address. What should the analyst do to inspect the inner traffic?
+  choices:
+  - id: A
+    text: Nothing, because GRE always encrypts its payload with a pre-shared key negotiated by IKE
+    explanation: Incorrect. GRE has no built-in encryption.
+  - id: B
+    text: Convert GRE to ICMP
+    explanation: Incorrect. Protocol conversion is not an analysis step.
+  - id: C
+    text: Filter on tcp.port == 47
+    explanation: Incorrect. 47 is an IP protocol number, not a TCP port.
+  - id: D
+    text: Examine the encapsulated inner packets, which Wireshark decodes inside the GRE header
+    explanation: Correct. GRE is not encrypted by default; inner IP packets are visible.
+  answer:
+  - D
+  explanation: Unexpected tunnels (GRE, IP-in-IP, 6in4) can hide traffic from port-based controls.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0015
+  difficulty: medium
+  type: single
+  question: Which protocol would you expect to see when a Windows host resolves a local name that DNS cannot resolve, and why is it relevant to attacks?
+  choices:
+  - id: A
+    text: LLMNR or NBT-NS, which attackers can spoof to capture credentials
+    explanation: Correct. Multicast/broadcast name resolution allows poisoning tools to answer and collect authentication.
+  - id: B
+    text: SNMP, which Windows uses as a fallback to translate names into addresses on the local network
+    explanation: Incorrect. SNMP is a management protocol.
+  - id: C
+    text: NTP
+    explanation: Incorrect. NTP synchronises time.
+  - id: D
+    text: BGP
+    explanation: Incorrect. BGP is a routing protocol.
+  answer:
+  - A
+  explanation: Disabling LLMNR and NBT-NS removes a common credential-theft vector.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0016
+  difficulty: medium
+  type: single
+  question: An analyst sees SMB1 negotiation in a capture between workstations. Why is this noteworthy?
+  choices:
+  - id: A
+    text: SMB1 is the newest and most secure version of the protocol and should be required on all hosts
+    explanation: Incorrect. SMB1 is the oldest version.
+  - id: B
+    text: SMB1 is deprecated and associated with serious vulnerabilities exploited by worms
+    explanation: Correct. SMB1 should be disabled; its presence increases risk.
+  - id: C
+    text: SMB1 runs over UDP 53
+    explanation: Incorrect. SMB runs over TCP 445 (or NetBIOS 139).
+  - id: D
+    text: SMB1 is used only by printers
+    explanation: Incorrect. SMB1 can be used by many legacy systems.
+  answer:
+  - B
+  explanation: 'Protocol versions matter: SMB1, SSLv3, TLS 1.0 and SNMPv1 are red flags.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the most likely interpretation?
+  exhibit: |
+    10.103.4.22 -> 10.103.0.53  DNS  Standard query TXT mfzwizlomfxgk3tumvzgc3dmfzxa.data.example.biz
+    10.103.0.53 -> 10.103.4.22  DNS  Standard query response TXT "aGVsbG8gZnJvbSB0aGUgbGFi..."
+    10.103.4.22 -> 10.103.0.53  DNS  Standard query TXT nbswy3dpeb3w64tmmqqgc3dmfzxa.data.example.biz
+    ... 18,000 similar queries in 30 minutes
+  choices:
+  - id: A
+    text: Normal DNS lookups for a content delivery network that uses long host names for load balancing
+    explanation: Incorrect. CDN names are not random base32 strings in such volume.
+  - id: B
+    text: A DNS zone transfer
+    explanation: Incorrect. Zone transfers use AXFR over TCP.
+  - id: C
+    text: 'DNS tunnelling: data is encoded in query names and TXT responses'
+    explanation: Correct. Long, high-entropy labels under one domain and TXT replies are classic tunnelling traits.
+  - id: D
+    text: An NTP amplification attack
+    explanation: Incorrect. The protocol is DNS.
+  answer:
+  - C
+  explanation: Identify protocol misuse by examining query names, record types, sizes and rates.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0018
+  difficulty: hard
+  type: single
+  question: A host's traffic is 98% TLS to one external IP on TCP 443, but the TLS handshake shows no SNI and a self-signed certificate with random subject fields. What does this combination suggest?
+  choices:
+  - id: A
+    text: A normal connection to a large public website that always uses self-signed certificates and omits SNI for privacy
+    explanation: Incorrect. Major websites use CA-signed certificates and SNI.
+  - id: B
+    text: A DNS failure
+    explanation: Incorrect. DNS is not involved here.
+  - id: C
+    text: An NTP server
+    explanation: Incorrect. NTP is UDP 123.
+  - id: D
+    text: Possible C2 using TLS to blend in, with an attacker-generated certificate
+    explanation: Correct. Legitimate services usually present SNI and CA-signed certificates with meaningful names.
+  answer:
+  - D
+  explanation: TLS metadata (SNI, certificate fields, fingerprints) helps classify encrypted protocols.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two protocol observations would justify suspecting an unauthorised tunnel? (Choose two.)
+  choices:
+  - id: A
+    text: Normal TLS to a well-known SaaS with valid certificates
+    explanation: Incorrect. This is expected.
+  - id: B
+    text: SSH traffic to an external host on TCP 443
+    explanation: Correct. SSH on an HTTPS port suggests tunnelling past egress rules.
+  - id: C
+    text: DNS queries to the internal resolver for internal names
+    explanation: Incorrect. This is expected.
+  - id: D
+    text: Large HTTP POSTs with base64 bodies to the same URI every few seconds
+    explanation: Correct. HTTP-based tunnels often look like this.
+  - id: E
+    text: ARP requests on the local segment
+    explanation: Incorrect. ARP is normal.
+  answer:
+  - B
+  - D
+  explanation: Tunnels hide one protocol inside another permitted one; look for mismatches and abnormal patterns.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which protocol is the attacker using to move laterally, and what does the capture reveal?
+  exhibit: |
+    10.103.7.55 -> 10.103.2.20  SMB2  Tree Connect Request  \\10.103.2.20\ADMIN$
+    10.103.7.55 -> 10.103.2.20  SMB2  Create Request File: svc_upd.exe
+    10.103.7.55 -> 10.103.2.20  SMB2  Write Request  Len:73802
+    10.103.7.55 -> 10.103.2.20  SMB2  Create Request File: svcctl
+    10.103.7.55 -> 10.103.2.20  DCERPC  SVCCTL CreateServiceW / StartServiceW
+  choices:
+  - id: A
+    text: 'SMB2 to the ADMIN$ share, creating a service: remote execution'
+    explanation: Correct. Writing an executable to ADMIN$ and opening the Service Control Manager pipe is classic remote service execution.
+  - id: B
+    text: HTTP, because the attacker downloads a web page from the server's administrative interface
+    explanation: Incorrect. No HTTP is present.
+  - id: C
+    text: DNS, because the svcctl string is a domain name
+    explanation: Incorrect. svcctl is a named pipe used for service control over SMB/DCE-RPC.
+  - id: D
+    text: ICMP, because the packets are small
+    explanation: Incorrect. The packets are SMB2 over TCP 445.
+  answer:
+  - A
+  explanation: 'Learn the protocol fingerprints of lateral movement: SMB + svcctl, WMI/DCOM, WinRM, RDP.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0021
+  difficulty: hard
+  type: single
+  question: An analyst's Protocol Hierarchy shows 30% of bytes as 'Data' under TCP on port 8443. What is the best next step?
+  choices:
+  - id: A
+    text: Ignore it, because 'Data' always means encrypted traffic that cannot be analysed in any way
+    explanation: Incorrect. 'Data' means no dissector matched, not necessarily encryption.
+  - id: B
+    text: Inspect the payload and try Decode As with likely protocols to identify the traffic
+    explanation: Correct. Undecoded data on an uncommon port needs manual identification.
+  - id: C
+    text: Delete those packets from the capture
+    explanation: Incorrect. Deleting evidence prevents analysis.
+  - id: D
+    text: Assume it is DNS
+    explanation: Incorrect. DNS uses port 53 and is normally decoded.
+  answer:
+  - B
+  explanation: 'Unknown protocols are worth time: they may be custom C2 or misidentified legitimate services.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.e-q0022
+  difficulty: hard
+  type: single
+  question: A capture shows IPv6 traffic tunnelled in IPv4 (protocol 41) from a workstation to an external relay, while the corporate network is IPv4-only. Why is this a concern?
+  choices:
+  - id: A
+    text: Protocol 41 is a routing protocol that the workstation uses to advertise itself to every Internet router
+    explanation: Incorrect. Protocol 41 is IPv6 encapsulation.
+  - id: B
+    text: Protocol 41 always carries malware
+    explanation: Incorrect. It can be legitimate, but here it bypasses policy.
+  - id: C
+    text: IPv6-in-IPv4 tunnels can bypass IPv4-only security controls and monitoring
+    explanation: Correct. Controls that only inspect IPv4 payloads may not look inside the tunnel.
+  - id: D
+    text: Protocol 41 cannot be captured
+    explanation: Incorrect. It is visible as encapsulated packets.
+  answer:
+  - C
+  explanation: Block or monitor transition tunnels (6in4, Teredo, 6to4) where IPv6 is not managed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
