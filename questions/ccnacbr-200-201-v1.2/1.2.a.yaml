@@ -1,0 +1,581 @@
+certification: ccnacbr-200-201-v1.2
+topic: 1.2.a
+questions:
+- id: ccnacbr-200-201-v1.2-1.2.a-q0001
+  difficulty: easy
+  type: single
+  question: Which security system is an example of a network security control?
+  choices:
+  - id: A
+    text: Full-disk encryption enabled on all company workstations and servers
+    explanation: Incorrect. Disk encryption protects data on a host.
+  - id: B
+    text: An inline intrusion prevention system on the internet edge
+    explanation: Correct. An IPS inspects packets as they cross the network.
+  - id: C
+    text: A web application firewall module compiled into the application server process
+    explanation: Incorrect. A WAF module protects one application, so it is an application control.
+  - id: D
+    text: An endpoint detection and response agent installed on every laptop in the company
+    explanation: Incorrect. EDR runs on the host, so it is an endpoint control.
+  answer:
+  - B
+  explanation: 'Network controls sit in the traffic path or watch it: firewalls, IPS, network sandboxes, NetFlow collectors
+    and network sensors. Endpoint and application controls run on hosts or inside services.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0002
+  difficulty: easy
+  type: single
+  question: Which visibility does an endpoint security agent give that a network IPS normally cannot?
+  choices:
+  - id: A
+    text: The TCP flags in packets crossing the perimeter
+    explanation: Incorrect. That is packet-level detail available on the network.
+  - id: B
+    text: The total byte count of a flow between two subnets
+    explanation: Incorrect. Flow records from routers already give byte counts.
+  - id: C
+    text: The source and destination IP addresses of a packet on the wire
+    explanation: Incorrect. Network sensors see addresses too.
+  - id: D
+    text: Which process opened a connection
+    explanation: Correct. The agent sees the process, user and command line behind activity.
+  answer:
+  - D
+  explanation: Endpoint telemetry ties activity to processes, users, files and registry keys. Network tools see packets and
+    flows but not which program on the host created them.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0003
+  difficulty: easy
+  type: single
+  question: A company protects its customer portal with a control that inspects HTTP requests for SQL injection and cross-site
+    scripting patterns. What type of control is it?
+  choices:
+  - id: A
+    text: A web application firewall
+    explanation: Correct. A WAF understands HTTP and blocks application-layer attacks.
+  - id: B
+    text: A stateful packet filter that tracks TCP sessions on the edge router
+    explanation: Incorrect. A stateful filter tracks connections but does not parse application payloads in depth.
+  - id: C
+    text: A NetFlow collector
+    explanation: Incorrect. NetFlow records metadata, not request content.
+  - id: D
+    text: A host-based antivirus scanner that checks files written to the server disk
+    explanation: Incorrect. Antivirus scans files, not HTTP request parameters.
+  answer:
+  - A
+  explanation: A WAF is an application security system. It understands HTTP methods, parameters and cookies and can block
+    injection, XSS and other OWASP Top 10 attack patterns.
+  references:
+  - https://owasp.org/www-project-top-ten/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0004
+  difficulty: easy
+  type: single
+  question: Which tool is an application security system rather than a network or endpoint security system?
+  choices:
+  - id: A
+    text: A network TAP feeding a packet broker in the data center core
+    explanation: Incorrect. A TAP copies traffic for network monitoring.
+  - id: B
+    text: A host firewall configured through group policy on Windows clients
+    explanation: Incorrect. A host firewall protects one endpoint.
+  - id: C
+    text: An email security gateway that scans message attachments and links
+    explanation: Correct. It understands the email application protocol and its content.
+  - id: D
+    text: A switch port security feature limiting MAC addresses per port
+    explanation: Incorrect. Port security is a network access control.
+  answer:
+  - C
+  explanation: 'Application security systems protect a specific service: web (WAF), email (secure email gateway), DNS (DNS
+    security), identity (IdP policies). They inspect content in that application''s context.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0005
+  difficulty: easy
+  type: single
+  question: What is the main purpose of a next-generation firewall's application identification feature?
+  choices:
+  - id: A
+    text: To install security agents on hosts that connect through the firewall automatically
+    explanation: Incorrect. Firewalls do not deploy host agents.
+  - id: B
+    text: To encrypt all traffic leaving the network with IPsec without configuration
+    explanation: Incorrect. Encryption is a separate VPN function.
+  - id: C
+    text: To classify traffic by application regardless of port
+    explanation: Correct. App-ID style engines identify the application from the traffic itself.
+  - id: D
+    text: To replace the need for endpoint protection on servers in the DMZ
+    explanation: Incorrect. Network controls do not replace host controls.
+  answer:
+  - C
+  explanation: Applications often use common ports such as 443. NGFWs identify the real application so policy can permit,
+    deny or limit it no matter which port is used.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0006
+  difficulty: easy
+  type: single
+  question: Which deployment places a security control directly on the server or workstation it protects?
+  choices:
+  - id: A
+    text: Perimeter security only
+    explanation: Incorrect. The perimeter is a network location, not the host.
+  - id: B
+    text: Endpoint security
+    explanation: Correct. Endpoint controls run on the host itself.
+  - id: C
+    text: Physical security
+    explanation: Incorrect. Physical security protects buildings and hardware access.
+  - id: D
+    text: Network security
+    explanation: Incorrect. Network controls sit in or beside the traffic path.
+  answer:
+  - B
+  explanation: Endpoint security includes antimalware, EDR, host firewalls, host IPS, application allow lists and disk encryption.
+    These see host activity that network tools cannot see.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0007
+  difficulty: medium
+  type: single
+  question: A user's laptop downloads a malicious file over HTTPS. The perimeter IPS does not decrypt TLS. Which control is
+    most likely to detect the file?
+  choices:
+  - id: A
+    text: The perimeter IPS signature for the malware family, because the signature matches encrypted bytes
+    explanation: Incorrect. Encrypted payloads do not match content signatures.
+  - id: B
+    text: The endpoint antimalware or EDR agent on the laptop
+    explanation: Correct. It sees the file after decryption when it is written or executed.
+  - id: C
+    text: A NetFlow collector, because flow records include file hashes
+    explanation: Incorrect. Flow records hold metadata, not file contents or hashes.
+  - id: D
+    text: The edge router access list, because it inspects downloaded files
+    explanation: Incorrect. ACLs filter on headers, not file contents.
+  answer:
+  - B
+  explanation: Encryption blinds network content inspection unless the network decrypts. Endpoint controls see data in clear
+    at the host, which is why network and endpoint security complement each other.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0008
+  difficulty: medium
+  type: single
+  question: Which combination gives the SOC the most complete view of an attack that starts with a phishing link and ends
+    with data sent to an external server?
+  choices:
+  - id: A
+    text: Email gateway logs, endpoint telemetry and firewall or proxy logs
+    explanation: 'Correct. Each covers a different stage: delivery, execution and exfiltration.'
+  - id: B
+    text: Email gateway logs only, because the attack started with a message
+    explanation: Incorrect. Mail logs do not show what happened after the click.
+  - id: C
+    text: Firewall logs only, because every stage of the attack crosses the perimeter firewall at some point
+    explanation: Incorrect. Firewalls do not see email content or process execution.
+  - id: D
+    text: Endpoint telemetry only, because the laptop is where the attack actually happens
+    explanation: Incorrect. The endpoint may miss the delivery path and the full egress picture.
+  answer:
+  - A
+  explanation: Each security system sees part of the kill chain. Correlating application (email), endpoint (process) and network
+    (egress) data lets analysts reconstruct the full incident.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0009
+  difficulty: medium
+  type: single
+  question: A network security team deploys a sensor that receives a copy of traffic from a SPAN port. What is a limitation
+    of this design?
+  choices:
+  - id: A
+    text: It adds latency to every packet forwarded by the switch
+    explanation: Incorrect. A copy is sent; the original forwarding is not delayed by the sensor.
+  - id: B
+    text: It can detect but cannot block traffic by itself
+    explanation: Correct. Out-of-band sensors see copies of packets and are not in the forwarding path.
+  - id: C
+    text: It can only inspect UDP traffic and ignores every TCP session that crosses the monitored link
+    explanation: Incorrect. SPAN copies all selected traffic, TCP and UDP.
+  - id: D
+    text: It decrypts TLS automatically and creates privacy problems
+    explanation: Incorrect. A passive sensor cannot decrypt TLS without keys.
+  answer:
+  - B
+  explanation: Passive (IDS) deployments get traffic from SPAN or TAPs and alert. Inline (IPS) deployments sit in the path
+    and can drop packets but add a possible point of failure.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0010
+  difficulty: medium
+  type: single
+  question: Which statement correctly compares a host-based IPS with a network-based IPS?
+  choices:
+  - id: A
+    text: They are the same product; the name depends only on the vendor
+    explanation: Incorrect. The deployment location changes what each can see and do.
+  - id: B
+    text: A host IPS can only inspect traffic leaving the host, never incoming traffic
+    explanation: Incorrect. A host IPS can inspect both directions.
+  - id: C
+    text: A host IPS can see decrypted traffic and process context on its host, while a network IPS protects many hosts from
+      one point
+    explanation: Correct. Each has different coverage strengths.
+  - id: D
+    text: A network IPS always sees more than a host IPS because it sits on the perimeter of the network
+    explanation: Incorrect. The network IPS is blind to encrypted payloads and internal-only traffic.
+  answer:
+  - C
+  explanation: A network IPS covers whole segments with one device. A host IPS runs on each system, sees decrypted data and
+    local activity, but needs installation and management on every host.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0011
+  difficulty: medium
+  type: single
+  question: Which threat is an application security control best placed to stop?
+  choices:
+  - id: A
+    text: A broadcast storm caused by a switching loop between two access-layer switches in the same building
+    explanation: Incorrect. That is a layer 2 network fault.
+  - id: B
+    text: A request that injects a SQL statement into a login form field
+    explanation: Correct. A WAF or secure coding blocks malicious input at the application layer.
+  - id: C
+    text: A stolen laptop whose disk is read by an attacker in another country
+    explanation: Incorrect. Disk encryption on the endpoint handles this.
+  - id: D
+    text: A rogue DHCP server handing out a wrong default gateway on a user VLAN
+    explanation: Incorrect. DHCP snooping on switches handles this.
+  answer:
+  - B
+  explanation: Application controls understand application data. Input validation, parameterised queries and WAF rules protect
+    against injection; layer 2 and physical threats need other controls.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0012
+  difficulty: medium
+  type: single
+  question: A company relies on a perimeter firewall only. An attacker gains a foothold on one workstation and moves laterally
+    to a file server in the same VLAN. Why did the firewall not see it?
+  choices:
+  - id: A
+    text: Perimeter firewalls block all lateral movement automatically unless disabled
+    explanation: Incorrect. They only see traffic routed through them.
+  - id: B
+    text: The attacker used encryption, and firewalls cannot log encrypted sessions
+    explanation: Incorrect. Firewalls can log encrypted sessions; they never saw this one.
+  - id: C
+    text: The firewall was inspecting only IPv6 traffic and ignored every IPv4 session on the internal interfaces
+    explanation: Incorrect. Nothing suggests an address family problem; the path is the reason.
+  - id: D
+    text: East-west traffic inside the VLAN never passed through the perimeter firewall
+    explanation: Correct. Traffic between hosts in one segment stays on the switch.
+  answer:
+  - D
+  explanation: Network controls see only the traffic that passes them. Internal segmentation, host firewalls and endpoint
+    telemetry close the east-west visibility gap.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0013
+  difficulty: medium
+  type: multiple
+  question: Which TWO are endpoint security systems? (Choose two.)
+  choices:
+  - id: A
+    text: Distributed denial-of-service scrubbing service
+    explanation: Incorrect. Scrubbing protects the network path.
+  - id: B
+    text: Application allow-listing on servers
+    explanation: Correct. It controls which programs can run on the host.
+  - id: C
+    text: Secure web gateway in the cloud
+    explanation: Incorrect. A cloud proxy is a network or cloud-delivered control.
+  - id: D
+    text: Host-based firewall
+    explanation: Correct. It filters traffic on the host itself.
+  - id: E
+    text: Network access control on the switch port
+    explanation: Incorrect. NAC is enforced by the network infrastructure.
+  answer:
+  - B
+  - D
+  explanation: Endpoint controls include antimalware, EDR, host firewall, HIPS, allow-listing, disk encryption and patch agents.
+    NAC, proxies and scrubbing services are network controls.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0014
+  difficulty: medium
+  type: single
+  question: A SOC analyst reads this event. Which type of security system produced it?
+  exhibit: |
+    2026-05-12T09:14:22Z sensor=edge-ips1 action=drop sig=ET-EXPLOIT-1002345
+    src=198.51.100.23:51522 dst=10.20.0.15:443 proto=TCP
+  choices:
+  - id: A
+    text: An application allow-listing tool
+    explanation: Incorrect. Allow-listing logs name executables.
+  - id: B
+    text: An endpoint antimalware engine
+    explanation: Incorrect. Antimalware events usually name files and processes, not network drops.
+  - id: C
+    text: A data loss prevention agent on the user's laptop
+    explanation: Incorrect. DLP events name documents and data rules, not exploit signatures on the edge.
+  - id: D
+    text: A network intrusion prevention system
+    explanation: Correct. The event shows a sensor dropping a packet by signature between addresses.
+  answer:
+  - D
+  explanation: A network IPS logs the signature, action and 5-tuple of traffic it inspected inline. The action=drop field
+    shows it is deployed in the path.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0015
+  difficulty: medium
+  type: single
+  question: Why do many organizations deploy a WAF in front of web applications even when the applications follow secure coding
+    practices?
+  choices:
+  - id: A
+    text: It adds a layer that can block known attack patterns and virtually patch flaws while code fixes are prepared
+    explanation: Correct. Defense in depth assumes code may still contain flaws.
+  - id: B
+    text: Because a WAF also encrypts the database that sits behind the application
+    explanation: Incorrect. Database encryption is a separate control.
+  - id: C
+    text: Because secure coding practices are not recognised by any standard or framework and so must be replaced entirely
+    explanation: Incorrect. Secure coding is recommended by OWASP and NIST SSDF.
+  - id: D
+    text: Because a WAF removes the need for TLS certificates on the site
+    explanation: Incorrect. TLS is still required.
+  answer:
+  - A
+  explanation: A WAF is a compensating and complementary control. It can apply virtual patches and block common attacks while
+    developers fix the underlying code.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0016
+  difficulty: hard
+  type: single
+  question: A SOC wants to detect command-and-control from a server that uses TLS to a cloud service. The network team refuses
+    TLS decryption. Which approach still gives useful detection?
+  choices:
+  - id: A
+    text: Combine EDR process telemetry with network metadata such as SNI, JA3-style fingerprints, timing and byte counts
+    explanation: Correct. Metadata and host context remain visible without decryption.
+  - id: B
+    text: Block all TLS traffic from servers to the internet permanently, then remove the need for detection
+    explanation: Incorrect. This breaks legitimate services and is not a detection approach.
+  - id: C
+    text: Use a WAF on the server, because WAFs inspect outbound TLS from the server to the internet
+    explanation: Incorrect. A WAF protects inbound application requests.
+  - id: D
+    text: Rely on IPS content signatures on the perimeter, because they match C2 commands inside TLS records
+    explanation: Incorrect. Without decryption the content is not visible.
+  answer:
+  - A
+  explanation: Encrypted traffic analysis uses metadata (destinations, certificate details, fingerprints, beacon intervals).
+    Endpoint telemetry adds which process made the connection.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0017
+  difficulty: hard
+  type: single
+  question: During a review, an architect notes that the NGFW, EDR and WAF each send alerts to separate consoles. What is
+    the main operational risk?
+  choices:
+  - id: A
+    text: The WAF will stop logging because it detects the NGFW
+    explanation: Incorrect. Products do not stop logging for that reason.
+  - id: B
+    text: The organization will fail every compliance audit automatically
+    explanation: Incorrect. Compliance depends on requirements, not on console count.
+  - id: C
+    text: The products will block each other's traffic and cause outages across the whole data center
+    explanation: Incorrect. Separate consoles do not cause traffic conflicts.
+  - id: D
+    text: Analysts may miss an attack whose stages each look minor in one console
+    explanation: Correct. Without correlation the attack chain is not seen as a whole.
+  answer:
+  - D
+  explanation: Different security systems see different parts of an attack. Sending their logs into a SIEM for correlation
+    lets low-severity events on separate layers combine into a high-confidence alert.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0018
+  difficulty: hard
+  type: multiple
+  question: Which statements about network versus endpoint controls are true? (Choose two.)
+  choices:
+  - id: A
+    text: Network controls make host patching unnecessary
+    explanation: Incorrect. Patching remains necessary for defense in depth.
+  - id: B
+    text: Endpoint controls can be disabled by an attacker who gains administrator rights on the host
+    explanation: Correct. Tamper protection helps, but host compromise can blind host tools.
+  - id: C
+    text: Endpoint controls can only be deployed on Windows systems
+    explanation: Incorrect. Endpoint products exist for Linux, macOS and mobile platforms.
+  - id: D
+    text: Network controls always see the full content of TLS 1.3 traffic without any decryption setup
+    explanation: Incorrect. Content is encrypted unless decrypted by a proxy with keys.
+  - id: E
+    text: Network controls cannot see traffic that stays inside a host, such as process injection
+    explanation: Correct. Activity inside memory never reaches the wire.
+  answer:
+  - B
+  - E
+  explanation: 'Network and endpoint controls fail in different ways: hosts can be tampered with by privileged attackers;
+    networks lose sight of encrypted or host-internal activity. Using both reduces blind spots.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0019
+  difficulty: hard
+  type: single
+  question: An attacker uses a legitimate, signed remote administration tool on a server. The NGFW allows the traffic because
+    the application is approved. Which control is most likely to flag the misuse?
+  choices:
+  - id: A
+    text: The NGFW application signature, because approved applications are always logged as malicious
+    explanation: Incorrect. Approved applications are allowed by design.
+  - id: B
+    text: The email gateway, because remote administration tools always arrive by email
+    explanation: Incorrect. The tool is already present on the server.
+  - id: C
+    text: Endpoint behavioral detection that sees the tool spawned by an unusual parent process at an unusual time
+    explanation: Correct. Host context reveals that the use is abnormal.
+  - id: D
+    text: A layer 2 port security feature on the server switch port
+    explanation: Incorrect. Port security limits MAC addresses, not tool misuse.
+  answer:
+  - C
+  explanation: Living-off-the-land attacks abuse trusted tools. Endpoint behavior analytics (parent process, command line,
+    user, time) separates misuse from normal administration.
+  references:
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0020
+  difficulty: hard
+  type: single
+  question: A company runs its web front end behind a CDN with an integrated WAF, its servers in a private subnet, and an
+    EDR agent on each server. Logs show an HTTP request that the WAF allowed, followed by the web server process spawning
+    a shell. Which conclusion is most reasonable?
+  choices:
+  - id: A
+    text: The EDR agent caused the shell because agents run commands during scans
+    explanation: Incorrect. EDR agents do not spawn shells from web server processes.
+  - id: B
+    text: The private subnet design failed because the web server was reachable directly from the internet
+    explanation: Incorrect. The request came through the CDN as designed.
+  - id: C
+    text: The WAF blocked the attack, so the shell is a false positive
+    explanation: Incorrect. The log shows the WAF allowed the request.
+  - id: D
+    text: The WAF missed the attack, and the EDR caught post-exploitation activity
+    explanation: 'Correct. The layers worked as designed: one failed and another detected.'
+  answer:
+  - D
+  explanation: 'A web server spawning a shell is a strong post-exploitation indicator. This is why application and endpoint
+    controls are layered: when one misses, another sees the next stage.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0021
+  difficulty: hard
+  type: single
+  question: A SOC lead must choose where to place a new control to detect DNS tunnelling from any device, including IoT devices
+    that cannot run agents. Which placement is best?
+  choices:
+  - id: A
+    text: Install an EDR agent on each IoT device so it can inspect DNS queries locally
+    explanation: Incorrect. IoT devices usually cannot run agents.
+  - id: B
+    text: Deploy a WAF on the public website, because DNS tunnelling targets web applications
+    explanation: Incorrect. DNS tunnelling uses the DNS protocol, not the website.
+  - id: C
+    text: Monitor and log queries at the internal DNS resolvers and block direct outbound DNS at the firewall
+    explanation: Correct. All devices must use the resolvers, which see every query.
+  - id: D
+    text: Enable full-disk encryption on the DNS servers
+    explanation: Incorrect. Encryption at rest does not detect tunnelling.
+  answer:
+  - C
+  explanation: Network-level controls cover devices that cannot run endpoint software. Forcing DNS through monitored resolvers
+    gives one point to analyse query length, entropy and volume.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.a-q0022
+  difficulty: medium
+  type: single
+  question: A network sandbox on the mail path detonates attachments before delivery. Which attacker technique reduces its
+    effectiveness most?
+  choices:
+  - id: A
+    text: Malware that checks for a virtual machine and stays dormant when it finds one
+    explanation: Correct. Sandbox-aware malware hides its behavior during analysis.
+  - id: B
+    text: Sending the attachment to many users at the same time from a single compromised external mailbox
+    explanation: Incorrect. Volume does not stop each copy being detonated.
+  - id: C
+    text: Sending the message during business hours
+    explanation: Incorrect. Timing of delivery does not defeat detonation.
+  - id: D
+    text: Using a file name with a .pdf extension
+    explanation: Incorrect. The sandbox analyses content, not only the extension.
+  answer:
+  - A
+  explanation: Network sandboxes are strong against unknown files but can be evaded by environment checks, long sleep timers
+    or user-interaction triggers. Endpoint controls give a second chance after delivery.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
