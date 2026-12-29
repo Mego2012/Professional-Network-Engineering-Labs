@@ -1,0 +1,23 @@
+id,name,src_zone,src,dst_zone,dst,service,action,hits_90d,owner,comment
+1,mgmt-to-all,MGMT,10.0.99.0/24,any,any,any,permit,18210,netops,admin jump hosts
+2,users-web-proxy,USERS,10.0.10.0/23,DMZ,172.16.50.20/32,tcp/3128,permit,9921344,netops,explicit proxy
+3,users-to-servers-web,USERS,10.0.10.0/23,SERVERS,10.0.120.0/24,tcp/443,permit,4410023,apps,intranet apps
+4,users-to-fileserver,USERS,10.0.10.0/23,SERVERS,10.0.120.20/32,tcp/445,permit,2201887,it,file shares
+5,users-to-erp,USERS,10.0.10.0/24,SERVERS,10.0.120.30/32,tcp/443,permit,0,finance,ERP web
+6,users-dns,USERS,10.0.10.0/23,SERVERS,10.0.120.53/32,udp/53,permit,8812004,netops,internal DNS
+7,temp-vendor-rdp,OUTSIDE,any,SERVERS,10.0.120.40/32,tcp/3389,permit,1120,,vendor support 2023 - temporary
+8,web-published,OUTSIDE,any,DMZ,172.16.50.10/32,tcp/443,permit,55120334,web,public website
+9,web-published-http,OUTSIDE,any,DMZ,172.16.50.10/32,tcp/80,permit,1204411,web,redirect to https
+10,dmz-web-to-db,DMZ,172.16.50.10/32,SERVERS,10.0.120.60/32,tcp/5432,permit,3302112,web,app database
+11,dmz-to-servers-any,DMZ,172.16.50.0/24,SERVERS,10.0.120.0/24,any,permit,40211,,troubleshooting 2022
+12,block-dmz-to-internal,DMZ,172.16.50.0/24,SERVERS,10.0.0.0/8,any,deny,0,security,DMZ isolation
+13,guest-internet,GUEST,10.0.30.0/24,OUTSIDE,any,any,permit,7781203,netops,guest wifi
+14,guest-dns-internal,GUEST,10.0.30.0/24,SERVERS,10.0.120.53/32,udp/53,permit,550123,netops,guests use internal DNS
+15,users-internet,USERS,10.0.10.0/23,OUTSIDE,any,any,permit,12002113,netops,staff internet
+16,users-internet-web,USERS,10.0.10.0/24,OUTSIDE,any,tcp/443,permit,0,netops,staff web
+17,vpn-users-servers,VPN,10.200.0.0/22,SERVERS,10.0.120.0/24,tcp/443,permit,880211,it,remote workers
+18,vpn-users-ssh,VPN,10.200.0.0/22,SERVERS,10.0.120.0/24,tcp/22,permit,22101,it,admins on vpn
+19,iot-cloud,IOT,10.0.40.0/24,OUTSIDE,any,tcp/443,permit,2210004,facilities,cameras to vendor cloud
+20,iot-to-users,IOT,10.0.40.0/24,USERS,10.0.10.0/23,any,permit,311,facilities,
+21,any-any-cleanup,any,any,any,any,any,permit,99120,,added during migration
+22,default-deny,any,any,any,any,any,deny,0,security,log

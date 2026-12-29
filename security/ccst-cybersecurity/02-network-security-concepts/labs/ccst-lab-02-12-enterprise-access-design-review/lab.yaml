@@ -1,0 +1,28 @@
+id: ccst-lab-02-12-enterprise-access-design-review
+title: "Enterprise secure-access design review: zone policy, firewall rule-base audit script, VPN and NAC decision records"
+track: security
+module: 02-network-security-concepts
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.5 Implement secure access technologies (ACL, firewall, VPN, NAC)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.5"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, physical]
+validation_status: static-review
+requirements:
+  - "Any workstation or VM with Python 3.10+ (free, standard library only)"
+  - "Spreadsheet editor (LibreOffice Calc, free) and a text editor"
+  - "Optional: the Lab 02-07 topology in GNS3, EVE-NG or CML to test single rules"
+summary: >-
+  Review a 22-rule first-match firewall rule base against an approved zone policy and a draft secure-access design.
+  A script finds any-any, shadowed, redundant, low-to-high, broad, unused and ownerless rules; the learner finds the
+  intent problems the script cannot see, rejects seeded design flaws (VPN without MFA, VPN in the user VLAN, NAC that
+  fails open, open guest Wi-Fi with internal DNS, 1:1 migration, short local log retention), writes a remediated rule
+  base that audits clean and records decisions with residual risk.
+nodes:
+  - {name: ANALYST01, type: workstation, image: "Ubuntu 24.04 LTS Desktop (or any OS with Python 3.10+)", role: "Review workstation",
+     config: scripts/rulebase_audit.py}
+links: []

@@ -1,0 +1,21 @@
+id,name,src_zone,src,dst_zone,dst,service,action,hits_90d,owner,comment
+1,mgmt-ssh,MGMT,10.0.99.10/31,SERVERS,10.0.120.0/24,tcp/22,permit,9120,netops,jump hosts only (CHG-1042)
+2,mgmt-https,MGMT,10.0.99.10/31,SERVERS,10.0.120.0/24,tcp/443,permit,4022,netops,jump hosts only (CHG-1042)
+3,users-web-proxy,USERS,10.0.10.0/23,DMZ,172.16.50.20/32,tcp/3128,permit,9921344,netops,all staff web via proxy
+4,users-to-servers-web,USERS,10.0.10.0/23,SERVERS,10.0.120.0/24,tcp/443,permit,4410023,apps,intranet apps incl. ERP
+5,users-to-fileserver,USERS,10.0.10.0/23,SERVERS,10.0.120.20/32,tcp/445,permit,2201887,it,file shares
+6,users-dns-udp,USERS,10.0.10.0/23,SERVERS,10.0.120.53/32,udp/53,permit,8812004,netops,internal DNS
+7,users-dns-tcp,USERS,10.0.10.0/23,SERVERS,10.0.120.53/32,tcp/53,permit,12011,netops,internal DNS large answers
+8,web-published,OUTSIDE,any,DMZ,172.16.50.10/32,tcp/443,permit,55120334,web,public website
+9,web-published-http,OUTSIDE,any,DMZ,172.16.50.10/32,tcp/80,permit,1204411,web,redirect to https
+10,dmz-web-to-db,DMZ,172.16.50.10/32,SERVERS,10.0.120.60/32,tcp/5432,permit,3302112,web,app database
+11,block-dmz-to-internal,DMZ,172.16.50.0/24,SERVERS,10.0.0.0/8,any,deny,212,security,DMZ isolation - log
+12,dmz-web-updates,DMZ,172.16.50.10/32,OUTSIDE,any,tcp/443,permit,88120,web,OS and app updates
+13,proxy-internet,DMZ,172.16.50.20/32,OUTSIDE,any,tcp/80-443,permit,9900211,netops,proxy egress
+14,guest-web,GUEST,10.0.30.0/24,OUTSIDE,any,tcp/80-443,permit,7701203,netops,guest wifi (ports 80-443 range kept for brevity)
+15,guest-quic,GUEST,10.0.30.0/24,OUTSIDE,any,udp/443,permit,80000,netops,guest wifi QUIC
+16,guest-public-dns,GUEST,10.0.30.0/24,OUTSIDE,198.51.100.53/32,udp/53,permit,550123,netops,public resolver only
+17,vpn-users-servers,VPN,10.200.0.0/22,SERVERS,10.0.120.0/24,tcp/443,permit,880211,it,remote workers (MFA)
+18,vpn-admins-jump,VPN,10.200.3.0/24,MGMT,10.0.99.10/32,tcp/22,permit,22101,it,VPN-ADMINS pool to jump host only (MFA)
+19,iot-cloud,IOT,10.0.40.0/24,OUTSIDE,any,tcp/443,permit,2210004,facilities,cameras to vendor cloud
+20,default-deny,any,any,any,any,any,deny,401223,security,explicit final rule - log

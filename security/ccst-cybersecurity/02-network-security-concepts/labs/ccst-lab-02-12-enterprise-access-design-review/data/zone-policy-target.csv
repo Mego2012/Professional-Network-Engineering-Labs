@@ -1,0 +1,16 @@
+from_zone,to_zone,allowed,notes
+USERS,SERVERS,"tcp/443 to app servers; tcp/445 to file server; udp+tcp/53 to internal DNS",least privilege per service
+USERS,DMZ,tcp/3128 to proxy,all web via proxy
+USERS,OUTSIDE,none direct (proxy only),proxy performs filtering and logging
+USERS,IOT,none,
+VPN,SERVERS / MGMT,tcp/443 to SERVERS for all VPN users; tcp/22 only from the VPN-ADMINS pool 10.200.3.0/24 to the jump host 10.0.99.10,identity-based pools
+GUEST,OUTSIDE,"tcp/80,443 and udp/443; dns to public resolver",no internal DNS
+GUEST,any internal,none,
+DMZ,SERVERS,tcp/5432 from web server to database only,
+DMZ,OUTSIDE,tcp/443 for updates from the web server,
+OUTSIDE,DMZ,"tcp/443 and tcp/80 to the web server",
+OUTSIDE,SERVERS,none,vendors use the VPN with MFA and time-limited accounts
+IOT,OUTSIDE,tcp/443 to the vendor cloud,
+IOT,any internal,none,
+MGMT,network and servers,"ssh, https, snmpv3 from jump hosts 10.0.99.10-11 only",
+any,any,deny and log,explicit final rule
