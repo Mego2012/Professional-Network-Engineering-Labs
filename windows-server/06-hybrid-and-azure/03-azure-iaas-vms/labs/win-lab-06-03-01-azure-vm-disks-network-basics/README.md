@@ -8,7 +8,7 @@
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes (deployment ≈ 10 minutes) |
 | Platforms | Microsoft Azure (your own subscription); learner workstation with PowerShell 7 |
-| Requirements | Azure subscription (free credit or pay-as-you-go); Az PowerShell + Bicep CLI; cost drivers: one `Standard_B2s_v2` VM while running, two Standard SSD disks, one snapshot; not CML-Free compatible |
+| Requirements | Azure subscription (free credit or pay-as-you-go); Az PowerShell + Bicep CLI; cost drivers: one `Standard_B2s_v2` VM while running, two Standard SSD disks, one snapshot; cloud lab (emulator topology is a diagram aid only) |
 | Exam mapping | AZ-802 3.2.a storage, 3.2.b capacity/resizing, 3.2.e VM network configuration — confirm on learn.microsoft.com |
 | Scope | Modern — Windows Server 2025 on Azure IaaS |
 | Validation status | Static review — not deployed by the authors; outputs are representative |

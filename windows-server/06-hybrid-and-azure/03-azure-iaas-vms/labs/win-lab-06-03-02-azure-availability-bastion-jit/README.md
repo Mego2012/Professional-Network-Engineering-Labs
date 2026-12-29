@@ -8,7 +8,7 @@
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |
 | Platforms | Microsoft Azure (your own subscription, region with availability zones); PowerShell 7 workstation |
-| Requirements | Azure subscription; Defender for Servers Plan 2 for JIT (trial, then per server-hour); Bastion Developer (free, limited regions) or Basic (hourly); three `Standard_B2s_v2` VMs while running; not CML-Free compatible |
+| Requirements | Azure subscription; Defender for Servers Plan 2 for JIT (trial, then per server-hour); Bastion Developer (free, limited regions) or Basic (hourly); three `Standard_B2s_v2` VMs while running; cloud lab (emulator topology is a diagram aid only) |
 | Exam mapping | AZ-802 3.2.c availability sets and zones, 3.2.d JIT and Azure Bastion — confirm on learn.microsoft.com |
 | Scope | Modern — Windows Server 2025 on Azure IaaS |
 | Validation status | Static review — not deployed by the authors; outputs are representative |

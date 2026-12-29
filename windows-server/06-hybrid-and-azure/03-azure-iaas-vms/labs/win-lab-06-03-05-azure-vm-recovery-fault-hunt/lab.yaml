@@ -1,0 +1,48 @@
+id: win-lab-06-03-05-azure-vm-recovery-fault-hunt
+title: "Azure Windows Server VM Fault Hunt: Serial Console, Run Command, Network Watcher and Seven Injected Faults"
+track: windows-server
+module: 06-hybrid-and-azure/03-azure-iaas-vms
+difficulty: expert
+estimated_time_minutes: 240
+exam_mapping:
+  - "Modern AZ-802 3.2.a-3.2.e Manage Windows Server VMs in Azure (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:3.2.a"
+  - "az-802:3.2.b"
+  - "az-802:3.2.c"
+  - "az-802:3.2.d"
+  - "az-802:3.2.e"
+scope: modern
+platforms: [physical]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Azure subscription you own; Virtual Machine Contributor or higher for serial console; Network Watcher enabled in the region"
+  - "PowerShell 7.2+ with Az and Bicep CLI; browser for serial console and Bastion"
+  - "Cost drivers: two Standard_B2s_v2 Windows VMs, Standard public IP, Azure Bastion Basic while deployed (hourly), small extra disks"
+  - "Optional: Defender for Servers Plan 2 to finish fault 5 with JIT (trial, then per server-hour)"
+  - "Cloud lab: the GNS3/CML topology is only a diagram aid; nothing runs in an emulator"
+summary: >-
+  A healthy file server and management VM are broken in seven ways (guest static IP, blocked VM agent, offline data disk,
+  temp-disk resize trap, exposed RDP rule, undersized Bastion subnet, cross-zone disk). The learner repairs them with
+  boot diagnostics, serial console/SAC, Run Command, effective rules, IP flow verify and snapshots.
+nodes:
+  - name: AZURE
+    type: cloud
+    image: "Azure region with zones"
+    role: "rg-lab-0603-05; Bastion Basic in AzureBastionSubnet 10.20.250.0/26 (deployed during fault 6)"
+  - {name: VNET-LAB, type: switch, image: "Azure virtual network", role: "snet-servers 10.20.1.0/24 (+ AzureBastionSubnet after repair)"}
+  - name: vm-fs01
+    type: vm
+    image: "Windows Server 2025 Datacenter, zone 1"
+    role: "File server 10.20.1.30, public IP, LUN 0 data disk"
+    config: scripts/main.bicep
+  - {name: vm-mgmt01, type: vm, image: "Windows Server 2025 Datacenter", role: "Management/test VM 10.20.1.40", config: scripts/main.bicep}
+  - {name: ADMIN, type: workstation, image: "PowerShell 7 + Az, browser", role: "Learner workstation"}
+  - {name: INET, type: switch, image: "Unmanaged switch (represents the Internet / Azure front end)", role: "Joins ADMIN and the VNet uplink"}
+links:
+  - {a: "vm-fs01:nic-vm-fs01", b: "VNET-LAB:snet-servers", subnet: "10.20.1.0/24"}
+  - {a: "vm-mgmt01:nic-vm-mgmt01", b: "VNET-LAB:snet-servers", subnet: "10.20.1.0/24"}
+  - {a: "VNET-LAB:uplink", b: "INET:port1"}
+  - {a: "ADMIN:eth0", b: "INET:port2", note: "HTTPS to Azure Resource Manager, portal serial console"}
+  - {a: "INET:uplink", b: "AZURE:nat0", note: "Emulator NAT cloud standing in for the Internet path to Azure"}

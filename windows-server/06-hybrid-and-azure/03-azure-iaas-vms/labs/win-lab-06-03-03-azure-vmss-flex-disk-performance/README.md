@@ -8,7 +8,7 @@
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | Microsoft Azure (region with three zones); PowerShell 7 + Azure CLI (Cloud Shell is fine) |
-| Requirements | Azure subscription with ≥ 8 free BSv2 vCPUs; cost drivers: 3–5 `Standard_B2s_v2` VMs, NAT gateway + public IP, Premium SSD after conversion; not CML-Free compatible |
+| Requirements | Azure subscription with ≥ 8 free BSv2 vCPUs; cost drivers: 3–5 `Standard_B2s_v2` VMs, NAT gateway + public IP, Premium SSD after conversion; cloud lab (emulator topology is a diagram aid only) |
 | Exam mapping | AZ-802 3.2.a storage, 3.2.b capacity and scale sets, 3.2.c zones — confirm on learn.microsoft.com |
 | Scope | Modern — Windows Server 2025 on Azure IaaS |
 | Validation status | Static review — not deployed by the authors; outputs are representative |

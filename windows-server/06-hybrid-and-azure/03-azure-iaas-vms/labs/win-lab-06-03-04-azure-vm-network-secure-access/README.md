@@ -8,7 +8,7 @@
 | Difficulty | Advanced |
 | Estimated time | 180 minutes |
 | Platforms | Microsoft Azure; Windows 11 workstation with Az PowerShell and Azure CLI |
-| Requirements | Azure subscription (Owner); Bastion Standard + public IP (hourly); Defender for Servers P2 (trial/per server-hour); `Standard_D2s_v5` + `Standard_B2s_v2`; an Entra test user; not CML-Free compatible |
+| Requirements | Azure subscription (Owner); Bastion Standard + public IP (hourly); Defender for Servers P2 (trial/per server-hour); `Standard_D2s_v5` + `Standard_B2s_v2`; an Entra test user; cloud lab (emulator topology is a diagram aid only) |
 | Exam mapping | AZ-802 3.2.d JIT and Azure Bastion, 3.2.e VM network configuration — confirm on learn.microsoft.com |
 | Scope | Modern — Windows Server 2025 on Azure IaaS |
 | Validation status | Static review — not deployed by the authors; outputs are representative |
