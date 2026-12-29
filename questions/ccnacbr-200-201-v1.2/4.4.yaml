@@ -1,0 +1,573 @@
+certification: ccnacbr-200-201-v1.2
+topic: '4.4'
+questions:
+- id: ccnacbr-200-201-v1.2-4.4-q0001
+  difficulty: easy
+  type: single
+  question: What is the defining characteristic of inline traffic interrogation?
+  choices:
+  - id: A
+    text: Traffic passes through the inspection device, which can block it in real time
+    explanation: Correct. Being in the forwarding path lets the device drop or modify traffic.
+  - id: B
+    text: The device receives a copy of the traffic from a switch and analyses it later without affecting delivery
+    explanation: Incorrect. That describes passive monitoring via SPAN or TAP.
+  - id: C
+    text: The device only reads flow records exported by routers
+    explanation: Incorrect. That is flow analysis, not inline interrogation.
+  - id: D
+    text: The device scans files on endpoints
+    explanation: Incorrect. That is host-based scanning.
+  answer:
+  - A
+  explanation: Inline = in the path (IPS, NGFW). Passive = copy of traffic (IDS, NDR, packet capture).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0002
+  difficulty: easy
+  type: single
+  question: What is a network TAP?
+  choices:
+  - id: A
+    text: A software feature on a firewall that blocks malicious packets inline based on signatures and reputation
+    explanation: Incorrect. That describes inline IPS functionality.
+  - id: B
+    text: A hardware device that copies all traffic on a link to a monitoring port
+    explanation: Correct. TAPs sit on the cable and copy both directions to monitoring tools.
+  - id: C
+    text: A protocol for exporting flow records
+    explanation: Incorrect. Flow export uses NetFlow or IPFIX.
+  - id: D
+    text: A switch command that disables a port
+    explanation: Incorrect. That is 'shutdown', not a TAP.
+  answer:
+  - B
+  explanation: TAPs give a faithful copy, including errored frames, without depending on the switch's CPU.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0003
+  difficulty: easy
+  type: single
+  question: What is SPAN on a Cisco switch?
+  choices:
+  - id: A
+    text: A routing protocol that spans multiple areas and distributes routes between the core and the access layer
+    explanation: Incorrect. SPAN is not a routing protocol.
+  - id: B
+    text: A spanning-tree variant that blocks loops
+    explanation: Incorrect. Spanning tree is STP, not SPAN.
+  - id: C
+    text: A feature that mirrors traffic from source ports or VLANs to a destination port
+    explanation: Correct. SPAN (port mirroring) copies selected traffic to a monitoring port.
+  - id: D
+    text: An encryption method for trunk links
+    explanation: Incorrect. SPAN does not encrypt.
+  answer:
+  - C
+  explanation: SPAN = Switched Port Analyzer; RSPAN and ERSPAN extend it across switches or over IP.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0004
+  difficulty: easy
+  type: single
+  question: What is the main advantage of passive monitoring through a TAP or SPAN compared with inline inspection?
+  choices:
+  - id: A
+    text: It can block attacks faster than an inline IPS because it sees the traffic before the inline device does
+    explanation: Incorrect. Passive tools cannot block packets in the path.
+  - id: B
+    text: It decrypts all TLS traffic automatically
+    explanation: Incorrect. Passive monitoring does not decrypt by itself.
+  - id: C
+    text: It requires no storage or analysis tools
+    explanation: Incorrect. Captured traffic still needs analysis and storage.
+  - id: D
+    text: A monitoring failure does not interrupt production traffic
+    explanation: Correct. The tool is out of the path, so its failure or overload does not break connectivity.
+  answer:
+  - D
+  explanation: Passive = zero risk to forwarding, no prevention. Inline = prevention, with latency and failure risk.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0005
+  difficulty: easy
+  type: single
+  question: Which deployment is required if an organisation wants to drop exploit traffic before it reaches a server?
+  choices:
+  - id: A
+    text: Inline IPS in the path to the server
+    explanation: Correct. Only an inline device can drop packets before they are delivered.
+  - id: B
+    text: Passive IDS on a SPAN port that mirrors the server's switch port and raises alerts to the SIEM
+    explanation: Incorrect. A passive IDS can only alert.
+  - id: C
+    text: NetFlow collector on the core
+    explanation: Incorrect. Flow collectors are passive analysis tools.
+  - id: D
+    text: Packet capture appliance on a TAP
+    explanation: Incorrect. Capture appliances record traffic; they do not block it.
+  answer:
+  - A
+  explanation: Prevention needs inline placement, which is why IPS devices sit between zones.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0006
+  difficulty: easy
+  type: single
+  question: Which risk is introduced by placing an inspection device inline?
+  choices:
+  - id: A
+    text: It can no longer see any of the traffic it is supposed to inspect because the switch filters it first
+    explanation: Incorrect. Inline devices see all traffic passing through them.
+  - id: B
+    text: It becomes a potential point of failure and adds latency
+    explanation: Correct. All traffic depends on it, so failure or overload affects availability.
+  - id: C
+    text: It loses the ability to block traffic
+    explanation: Incorrect. Blocking is the main reason to go inline.
+  - id: D
+    text: It cannot generate logs
+    explanation: Incorrect. Inline devices log normally.
+  answer:
+  - B
+  explanation: Mitigate with high availability, hardware bypass (fail-open) and careful capacity planning.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What does this configuration do?
+  exhibit: |
+    monitor session 1 source interface GigabitEthernet1/0/10 both
+    monitor session 1 destination interface GigabitEthernet1/0/48
+  choices:
+  - id: A
+    text: Places Gi1/0/48 inline between the server and the rest of the network so that it can drop traffic
+    explanation: Incorrect. SPAN destination ports receive copies; they are not inline.
+  - id: B
+    text: Blocks all traffic on Gi1/0/10
+    explanation: Incorrect. SPAN does not block traffic.
+  - id: C
+    text: Copies traffic received and sent on Gi1/0/10 to Gi1/0/48 for a monitoring tool
+    explanation: Correct. 'both' mirrors ingress and egress traffic of the source port to the destination port.
+  - id: D
+    text: Encrypts traffic from Gi1/0/10 before sending it to Gi1/0/48
+    explanation: Incorrect. SPAN does not encrypt.
+  answer:
+  - C
+  explanation: SPAN sessions define sources (ports/VLANs, rx/tx/both) and a destination port feeding an IDS or capture tool.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0008
+  difficulty: medium
+  type: single
+  question: Why can SPAN miss traffic that a TAP would capture?
+  choices:
+  - id: A
+    text: SPAN only mirrors broadcast traffic and ignores unicast traffic between hosts on the same VLAN
+    explanation: Incorrect. SPAN mirrors all traffic of the selected sources.
+  - id: B
+    text: TAPs work only on wireless networks
+    explanation: Incorrect. TAPs are used on copper and fibre links.
+  - id: C
+    text: SPAN encrypts packets so the IDS cannot read them
+    explanation: Incorrect. SPAN does not encrypt.
+  - id: D
+    text: The switch may drop mirrored packets when the destination port is oversubscribed or under load
+    explanation: Correct. SPAN is a lower-priority copy; mirroring several busy ports into one can exceed the destination's capacity.
+  answer:
+  - D
+  explanation: SPAN also typically drops errored frames and may alter timing; TAPs give a more complete copy.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two statements correctly describe passive TAPs? (Choose two.)
+  choices:
+  - id: A
+    text: They copy traffic even if the monitoring tool fails
+    explanation: Correct. Passive TAPs keep the production link working without power or tool dependency.
+  - id: B
+    text: They can drop malicious packets
+    explanation: Incorrect. Passive TAPs cannot modify or drop production traffic.
+  - id: C
+    text: They provide both directions of a full-duplex link to the monitoring side
+    explanation: Correct. TAPs split transmit and receive so both directions are visible.
+  - id: D
+    text: They require configuring the switch's CPU to copy packets
+    explanation: Incorrect. TAPs are independent of the switch.
+  - id: E
+    text: They decrypt TLS traffic
+    explanation: Incorrect. TAPs copy bits; they do not decrypt.
+  answer:
+  - A
+  - C
+  explanation: TAP = reliable, complete visibility; still passive, so no prevention.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0010
+  difficulty: medium
+  type: single
+  question: An organisation deploys an IPS inline and wants to ensure that a power failure of the IPS does not cut the Internet link. Which feature addresses this?
+  choices:
+  - id: A
+    text: A fail-open bypass module
+    explanation: Correct. Bypass hardware connects the link directly when the IPS fails, keeping traffic flowing.
+  - id: B
+    text: A fail-closed configuration that stops all traffic when the IPS is unavailable until it is restored
+    explanation: Incorrect. Fail-closed blocks traffic during a failure, the opposite of the goal.
+  - id: C
+    text: Switching the IPS to NetFlow export mode
+    explanation: Incorrect. Flow export does not maintain the link.
+  - id: D
+    text: Adding a SPAN session
+    explanation: Incorrect. SPAN does not bypass a failed inline device.
+  answer:
+  - A
+  explanation: Fail-open favours availability; fail-closed favours security. Choose by risk and business needs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0011
+  difficulty: medium
+  type: single
+  question: Which statement best compares an IDS and an IPS in terms of deployment?
+  choices:
+  - id: A
+    text: An IDS is always inline and an IPS is always passive, since the IPS needs to see copies of traffic
+    explanation: Incorrect. The opposite is true.
+  - id: B
+    text: An IDS is typically passive (SPAN/TAP), an IPS is typically inline
+    explanation: Correct. Deployment mode determines whether blocking is possible.
+  - id: C
+    text: Both must be deployed on endpoints
+    explanation: Incorrect. Both have network variants.
+  - id: D
+    text: Neither can see encrypted traffic metadata
+    explanation: Incorrect. Both can see headers and TLS metadata.
+  answer:
+  - B
+  explanation: 'Many products can run either way: ''IPS in IDS mode'' (passive/tap mode) is common during tuning.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0012
+  difficulty: medium
+  type: single
+  question: An analyst finds that an IDS fed by SPAN sees only traffic in one direction for a server. What is the most likely configuration issue?
+  choices:
+  - id: A
+    text: The IDS is in inline mode and drops the reverse traffic before it is mirrored
+    explanation: Incorrect. An IDS on a SPAN port is passive.
+  - id: B
+    text: The server is using UDP
+    explanation: Incorrect. UDP traffic is mirrored in both directions like any other.
+  - id: C
+    text: The SPAN source is configured for rx or tx only instead of both
+    explanation: Correct. Mirroring one direction gives half of each conversation.
+  - id: D
+    text: The server's NIC is in promiscuous mode
+    explanation: Incorrect. The server's NIC mode does not affect SPAN.
+  answer:
+  - C
+  explanation: One-directional visibility breaks stream reassembly and many detections; verify SPAN direction and asymmetric paths.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0013
+  difficulty: medium
+  type: single
+  question: What is ERSPAN used for?
+  choices:
+  - id: A
+    text: Encrypting mirrored traffic between two switches on the same VLAN so that attackers cannot see it
+    explanation: Incorrect. ERSPAN encapsulates in GRE but does not encrypt.
+  - id: B
+    text: Blocking traffic inline on a router
+    explanation: Incorrect. ERSPAN is passive mirroring.
+  - id: C
+    text: Exporting NetFlow records
+    explanation: Incorrect. Flow export uses NetFlow/IPFIX.
+  - id: D
+    text: Mirroring traffic across a routed network to a remote monitoring tool, encapsulated in GRE
+    explanation: Correct. ERSPAN carries mirrored traffic over Layer 3 to tools in another location.
+  answer:
+  - D
+  explanation: 'SPAN: local. RSPAN: across a Layer 2 VLAN. ERSPAN: across Layer 3 (GRE).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0014
+  difficulty: medium
+  type: single
+  question: A security team wants to analyse traffic on a 10 Gbps link that is 70% utilised in each direction, using a single 10 Gbps monitoring interface on a SPAN session with 'both' directions. What problem should they expect?
+  choices:
+  - id: A
+    text: 'Oversubscription: about 14 Gbps of mirrored traffic cannot fit into a 10 Gbps port'
+    explanation: Correct. Both directions combined exceed the destination port's capacity, so packets are dropped.
+  - id: B
+    text: No problem, because SPAN compresses mirrored packets to half their original size before sending
+    explanation: Incorrect. SPAN does not compress traffic.
+  - id: C
+    text: The production link will slow down to 5 Gbps
+    explanation: Incorrect. SPAN drops mirrored copies; it does not slow production traffic.
+  - id: D
+    text: The IDS will block the production traffic
+    explanation: Incorrect. A passive IDS cannot block.
+  answer:
+  - A
+  explanation: Full-duplex links can carry up to twice the line rate in total; use TAPs with separate outputs or packet brokers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0015
+  difficulty: medium
+  type: single
+  question: What is a network packet broker used for in monitoring designs?
+  choices:
+  - id: A
+    text: Routing production traffic between data centres over the fastest available WAN path
+    explanation: Incorrect. Brokers handle monitoring copies, not production routing.
+  - id: B
+    text: Aggregating, filtering and distributing copied traffic from TAPs/SPAN to several tools
+    explanation: Correct. Brokers sit between visibility sources and tools, balancing and filtering the load.
+  - id: C
+    text: Blocking malware in emails
+    explanation: Incorrect. That is an email security gateway.
+  - id: D
+    text: Signing NetFlow records
+    explanation: Incorrect. Flow records are not signed by packet brokers.
+  answer:
+  - B
+  explanation: Brokers can deduplicate, slice payloads, strip headers and load-balance flows to multiple IDS sensors.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0016
+  difficulty: medium
+  type: single
+  question: During IPS tuning, a team runs the IPS in 'inline tap' or 'monitor-only' mode. What does this achieve?
+  choices:
+  - id: A
+    text: It blocks traffic twice for extra security, once at ingress and once at egress of the device
+    explanation: Incorrect. Monitor modes do not block.
+  - id: B
+    text: It turns the IPS into a router
+    explanation: Incorrect. Mode changes do not make it a router.
+  - id: C
+    text: The device sees traffic as it would inline but only alerts, so tuning causes no outages
+    explanation: Correct. Monitor-only mode measures what would be blocked without blocking it.
+  - id: D
+    text: It exports all packets to a NetFlow collector
+    explanation: Incorrect. Flow export is separate.
+  answer:
+  - C
+  explanation: Tune in monitor mode, then switch high-confidence signatures to blocking.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A passive IDS on SPAN reports TCP sessions with missing segments and failed reassembly for traffic to the web farm. Which change is most likely to fix it?
+  exhibit: |
+    monitor session 1 source interface Te1/0/1 - 4 both     ! four 10G uplinks to web farm
+    monitor session 1 destination interface Te1/0/48          ! single 10G port to IDS
+    show interfaces Te1/0/48 | include drops
+      Total output drops: 48211934
+    IDS stats: tcp.reassembly_gap 1.2M   tcp.segment_memcap_drop 0
+  choices:
+  - id: A
+    text: Move the IDS inline so that the IDS can request retransmissions of missing segments from the servers
+    explanation: Incorrect. IDS sensors do not request retransmissions; inline mode adds risk.
+  - id: B
+    text: Disable TCP reassembly on the IDS
+    explanation: Incorrect. That would reduce detection further.
+  - id: C
+    text: Increase the SPAN session number from 1 to 2
+    explanation: Incorrect. The session number has no effect on capacity.
+  - id: D
+    text: Replace the oversubscribed SPAN session with TAPs or a packet broker feeding a faster sensor interface
+    explanation: Correct. Drops on the SPAN destination cause missing segments; enough capacity restores complete streams.
+  answer:
+  - D
+  explanation: Sensor input health is as important as rule quality; watch drop counters on SPAN destinations.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0018
+  difficulty: hard
+  type: single
+  question: A company must choose between inline IPS and passive IDS for its core data centre switch fabric carrying 400 Gbps of east-west traffic. Which reasoning is most sound?
+  choices:
+  - id: A
+    text: Passive monitoring via TAPs and brokers avoids latency and outage risk at that scale; prevention is placed at segment boundaries
+    explanation: Correct. Inline inspection at 400 Gbps is costly and risky; targeted inline points and passive core visibility are a common design.
+  - id: B
+    text: Inline IPS on every core link is always best, because more blocking means more security regardless of performance or cost
+    explanation: Incorrect. This ignores availability, latency and cost trade-offs.
+  - id: C
+    text: No monitoring is needed for east-west traffic
+    explanation: Incorrect. Lateral movement happens east-west, so visibility matters.
+  - id: D
+    text: Passive IDS can block traffic if configured with high priority
+    explanation: Incorrect. Priority does not give a passive device blocking ability.
+  answer:
+  - A
+  explanation: 'Design: prevent at chokepoints (Internet edge, zone boundaries), monitor broadly (TAPs, flows) inside.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two observations indicate that an inline IPS, rather than a passive IDS, handled a malicious session? (Choose two.)
+  choices:
+  - id: A
+    text: The event shows 'action=alert' and the server returned 200
+    explanation: Incorrect. This is passive-style detection only.
+  - id: B
+    text: The server never received the exploit request, as shown by its logs
+    explanation: Correct. Prevention means the request did not reach the target.
+  - id: C
+    text: The event includes the source MAC address
+    explanation: Incorrect. Both inline and passive sensors can log MAC addresses.
+  - id: D
+    text: The IPS event shows action 'dropped' with the session reset
+    explanation: Correct. Drop and reset actions require inline placement.
+  - id: E
+    text: The event has a high priority
+    explanation: Incorrect. Priority does not indicate deployment mode.
+  answer:
+  - B
+  - D
+  explanation: 'Look for prevention evidence: drop/reset actions and absence of the request at the destination.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0020
+  difficulty: hard
+  type: single
+  question: An inline IPS is placed between a firewall pair in active/standby mode and the core. After a firewall failover, users report that existing sessions break. What is the most likely inline-related cause?
+  choices:
+  - id: A
+    text: The IPS decrypted the sessions and lost the keys during the failover, so all traffic became unreadable
+    explanation: Incorrect. IPS devices typically do not decrypt in this design.
+  - id: B
+    text: The IPS has no state for sessions now arriving on a different physical path and drops them as mid-session packets
+    explanation: Correct. Inline devices that track state can reject packets of sessions they did not see start.
+  - id: C
+    text: TAPs always fail during firewall failovers
+    explanation: Incorrect. No TAP is involved.
+  - id: D
+    text: SPAN sessions are reset during failover
+    explanation: Incorrect. SPAN is not part of the inline path.
+  answer:
+  - B
+  explanation: Inline designs must consider asymmetric paths and failover; use state sync or configure mid-stream pickup carefully.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0021
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which deployment mode was the sensor in, and what is the implication?
+  exhibit: |
+    sensor=dc-ids03 mode=tap  sid=9011007 msg="LAB Remote code execution attempt" action=alert
+    198.51.100.71:40221 -> 10.96.3.40:8080  http.status=200  http.length=412
+  choices:
+  - id: A
+    text: Inline (IPS mode); the exploit was blocked, so no further action is needed on the server or elsewhere
+    explanation: Incorrect. Nothing shows a drop; the server responded.
+  - id: B
+    text: Inline in fail-closed mode; all traffic was blocked
+    explanation: Incorrect. The server responded, so traffic was not blocked.
+  - id: C
+    text: Passive (IDS mode); the exploit reached the server, so the server must be checked for compromise
+    explanation: Correct. action=alert with the server's 200 response shows the traffic was delivered.
+  - id: D
+    text: NetFlow mode; no payload was seen
+    explanation: Incorrect. The event includes payload details, so the sensor inspected content.
+  answer:
+  - C
+  explanation: 'Deployment mode affects outcome: passive alerts require follow-up on the target.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.4-q0022
+  difficulty: hard
+  type: single
+  question: A team must monitor a link between two buildings but may not risk any outage, and needs to see Layer 1 and Layer 2 errors as well as all traffic. Which visibility method best meets these requirements?
+  choices:
+  - id: A
+    text: A SPAN session on the building switch, because SPAN always forwards errored and runt frames to the destination port
+    explanation: Incorrect. SPAN normally drops errored frames and may drop traffic under load.
+  - id: B
+    text: An inline IPS in fail-closed mode
+    explanation: Incorrect. Inline fail-closed risks an outage if the device fails.
+  - id: C
+    text: NetFlow export from both building switches
+    explanation: Incorrect. Flow records do not contain frames or Layer 1 errors.
+  - id: D
+    text: A passive optical TAP on the fibre link feeding the monitoring tool
+    explanation: Correct. A passive TAP needs no power to keep the link up and copies every frame, including errored ones.
+  answer:
+  - D
+  explanation: 'Choose the visibility method by requirements: completeness and zero outage risk point to passive TAPs.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10570-41.html
+  source: original
