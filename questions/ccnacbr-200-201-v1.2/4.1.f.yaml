@@ -1,0 +1,591 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.1.f
+questions:
+- id: ccnacbr-200-201-v1.2-4.1.f-q0001
+  difficulty: easy
+  type: single
+  question: What does a NetFlow record contain?
+  choices:
+  - id: A
+    text: A complete copy of every packet, including application payload, for later reconstruction in Wireshark
+    explanation: Incorrect. Full packet capture keeps payload; NetFlow does not.
+  - id: B
+    text: 'Metadata about a flow: 5-tuple, timestamps, packet and byte counts, and TCP flags'
+    explanation: Correct. NetFlow summarises conversations; it does not keep payload.
+  - id: C
+    text: Only the URLs that users visited
+    explanation: Incorrect. URLs are logged by proxies, not by standard NetFlow.
+  - id: D
+    text: Only the MAC address table of the exporting switch
+    explanation: Incorrect. MAC tables are not exported as flow records.
+  answer:
+  - B
+  explanation: 'NetFlow/IPFIX = transaction data: who talked to whom, when, how long and how much.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0002
+  difficulty: easy
+  type: single
+  question: Which key fields traditionally define a single flow in NetFlow v5?
+  choices:
+  - id: A
+    text: Source MAC address, destination MAC address, VLAN ID, EtherType and the physical switch port only
+    explanation: Incorrect. These are Layer 2 attributes, not the classic flow keys.
+  - id: B
+    text: URL, user name and HTTP status
+    explanation: Incorrect. These are application-level proxy fields.
+  - id: C
+    text: Source and destination IP, source and destination port, protocol, ToS and input interface
+    explanation: Correct. These seven keys identify a unidirectional flow.
+  - id: D
+    text: Threat name, file hash and host name
+    explanation: Incorrect. These are antivirus event fields.
+  answer:
+  - C
+  explanation: 'A flow is unidirectional: a TCP conversation usually produces two flow records, one for each direction.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0003
+  difficulty: easy
+  type: single
+  question: Which device role sends flow records to a collector?
+  choices:
+  - id: A
+    text: The DNS resolver that answers queries for the clients
+    explanation: Incorrect. DNS resolvers do not export flow records by role.
+  - id: B
+    text: The DHCP server
+    explanation: Incorrect. DHCP servers assign addresses; they are not flow exporters.
+  - id: C
+    text: The web proxy's authentication module
+    explanation: Incorrect. Proxy authentication is unrelated to flow export.
+  - id: D
+    text: The exporter, such as a router, switch or firewall
+    explanation: Correct. Exporters observe traffic, build the flow cache and export expired records.
+  answer:
+  - D
+  explanation: Exporter -> collector -> analyser. Records are usually sent over UDP (often port 2055 or 4739 for IPFIX).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0004
+  difficulty: easy
+  type: single
+  question: Why is NetFlow well suited to long-term retention compared with full packet capture?
+  choices:
+  - id: A
+    text: Records are small summaries, so months of data fit where full capture would hold hours
+    explanation: Correct. Without payload, flow storage needs a tiny fraction of the space.
+  - id: B
+    text: NetFlow compresses payload with a lossless algorithm that keeps every byte of every packet
+    explanation: Incorrect. NetFlow does not store payload at all.
+  - id: C
+    text: NetFlow only records encrypted traffic
+    explanation: Incorrect. NetFlow records all traffic types.
+  - id: D
+    text: NetFlow records are stored on the endpoints
+    explanation: Incorrect. Records are stored on collectors.
+  answer:
+  - A
+  explanation: 'Trade-off: flows provide wide and long visibility; PCAP provides deep but short visibility.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0005
+  difficulty: easy
+  type: single
+  question: Which question can NetFlow answer that a firewall deny log alone cannot?
+  choices:
+  - id: A
+    text: Which IDS signature matched the exploit payload inside an allowed session
+    explanation: Incorrect. Signature matching is an IDS function.
+  - id: B
+    text: How much data an allowed internal host sent to an external address over time
+    explanation: Correct. Flow records cover allowed traffic with byte counts, not just denied attempts.
+  - id: C
+    text: Which file a user opened from their desktop
+    explanation: Incorrect. File activity is endpoint data.
+  - id: D
+    text: Which password a user typed into a website
+    explanation: Incorrect. No network monitoring source should show passwords, and NetFlow has no payload.
+  answer:
+  - B
+  explanation: Flows see everything that crosses the exporter, which makes them ideal for volume and conversation analysis.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0006
+  difficulty: easy
+  type: single
+  question: In flow data, what does a TCP flags summary of '....S.' with 1 packet and 44 bytes typically indicate?
+  choices:
+  - id: A
+    text: A completed file transfer
+    explanation: Incorrect. A transfer would have many packets, ACK and PSH flags and larger byte counts.
+  - id: B
+    text: A normal HTTPS session that closed gracefully after a long period of data exchange
+    explanation: Incorrect. That would show A, P, S and F flags and many packets.
+  - id: C
+    text: A lone SYN with no further packets, as seen in scans or unanswered attempts
+    explanation: Correct. Only the SYN flag and a single small packet means the handshake never progressed in this direction.
+  - id: D
+    text: An ICMP echo reply
+    explanation: Incorrect. ICMP has no TCP flags.
+  answer:
+  - C
+  explanation: The cumulative OR of TCP flags in a flow is a quick way to tell scans and failed connections from complete sessions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0007
+  difficulty: medium
+  type: multiple
+  question: Review the exhibit (nfdump output). Which two activities does it show? (Choose two.)
+  exhibit: |
+    Date first seen          Duration Proto  Src IP Addr:Port        Dst IP Addr:Port       Packets   Bytes  Flags
+    2026-12-06 02:10:01.120   1800.4  TCP    10.80.4.19:50332   ->  198.51.100.77:443       48211   2.1 G  .AP.SF
+    2026-12-06 02:10:02.004      0.0  TCP    10.80.4.19:50333   ->  10.80.4.20:445              1      44  ....S.
+    2026-12-06 02:10:02.005      0.0  TCP    10.80.4.19:50334   ->  10.80.4.21:445              1      44  ....S.
+    2026-12-06 02:10:02.006      0.0  TCP    10.80.4.19:50335   ->  10.80.4.22:445              1      44  ....S.
+  choices:
+  - id: A
+    text: A long, large outbound transfer from 10.80.4.19 to an external host at night
+    explanation: Correct. 30 minutes and 2.1 GB to 198.51.100.77:443 at 02:10 is worth an exfiltration check.
+  - id: B
+    text: An inbound attack from 198.51.100.77 against an internal web server
+    explanation: Incorrect. The flow direction is from 10.80.4.19 to the external host.
+  - id: C
+    text: A sweep of TCP 445 from 10.80.4.19 across neighbouring internal hosts
+    explanation: Correct. Single-SYN flows to .20, .21, .22 on port 445 show internal scanning.
+  - id: D
+    text: A DNS amplification attack
+    explanation: Incorrect. No UDP 53 traffic appears.
+  - id: E
+    text: Normal Windows file sharing with completed sessions
+    explanation: Incorrect. The 445 flows are single SYNs without replies or data.
+  answer:
+  - A
+  - C
+  explanation: Flow data alone shows exfiltration-sized transfers and lateral scanning; confirm with endpoint and proxy evidence.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0008
+  difficulty: medium
+  type: single
+  question: In the exhibit, what do the flags '.AP.SF' on the first record indicate?
+  exhibit: |
+    Date first seen          Duration Proto  Src IP Addr:Port        Dst IP Addr:Port       Packets   Bytes  Flags
+    2026-12-06 02:10:01.120   1800.4  TCP    10.80.4.19:50332   ->  198.51.100.77:443       48211   2.1 G  .AP.SF
+    2026-12-06 02:10:02.004      0.0  TCP    10.80.4.19:50333   ->  10.80.4.20:445              1      44  ....S.
+    2026-12-06 02:10:02.005      0.0  TCP    10.80.4.19:50334   ->  10.80.4.21:445              1      44  ....S.
+    2026-12-06 02:10:02.006      0.0  TCP    10.80.4.19:50335   ->  10.80.4.22:445              1      44  ....S.
+  choices:
+  - id: A
+    text: The connection was reset by the server before any application data was sent by either side
+    explanation: Incorrect. A reset would show R; data flags and FIN show a graceful close.
+  - id: B
+    text: The flow is UDP with fragmentation flags
+    explanation: Incorrect. The protocol is TCP; these are TCP flags.
+  - id: C
+    text: The flow was blocked by an access list on the exporter
+    explanation: Incorrect. NetFlow records traffic seen; flags do not indicate ACL drops.
+  - id: D
+    text: The flow contained ACK, PSH, SYN and FIN flags, a complete TCP session with data
+    explanation: Correct. Seeing SYN, ACK, PSH and FIN together shows a normal open, data transfer and close.
+  answer:
+  - D
+  explanation: nfdump flag order is U A P R S F; a dot means the flag was not seen.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0009
+  difficulty: medium
+  type: single
+  question: Why can NetFlow detect data exfiltration over encrypted channels even though it cannot read the content?
+  choices:
+  - id: A
+    text: Volume, duration, timing and destination stay visible even when payload is encrypted
+    explanation: Correct. Encryption hides content, not the fact that 2 GB moved to an unusual host.
+  - id: B
+    text: NetFlow decrypts the TLS traffic by using the exporting router's own private key and certificate
+    explanation: Incorrect. Exporters do not decrypt traffic.
+  - id: C
+    text: Encrypted traffic always uses UDP, which NetFlow records in full
+    explanation: Incorrect. HTTPS uses TCP, and NetFlow never records full payloads.
+  - id: D
+    text: NetFlow includes the file names transferred inside the session
+    explanation: Incorrect. File names are application data, which NetFlow does not contain.
+  answer:
+  - A
+  explanation: Behavioural analytics on flows (baselines, peer comparison, top talkers) work on encrypted traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0010
+  difficulty: medium
+  type: single
+  question: What is the purpose of the active timeout on a flow exporter?
+  choices:
+  - id: A
+    text: To drop any flow that lasts longer than the configured timeout value, protecting the router from long sessions
+    explanation: Incorrect. Timeouts control export; they do not drop traffic.
+  - id: B
+    text: To export records for long-lived flows periodically instead of only when they end
+    explanation: Correct. Long sessions are split into several records so collectors see them in near real time.
+  - id: C
+    text: To encrypt flow records after the timeout expires
+    explanation: Incorrect. Timeouts do not encrypt records.
+  - id: D
+    text: To set how long the collector keeps records on disk
+    explanation: Incorrect. Retention is a collector setting, not an exporter timeout.
+  answer:
+  - B
+  explanation: Active timeout (e.g. 60 s or 30 min) exports long flows in chunks; inactive timeout (e.g. 15 s) exports idle flows.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0011
+  difficulty: medium
+  type: single
+  question: Which characteristic of NetFlow v9 and IPFIX makes them more flexible than NetFlow v5?
+  choices:
+  - id: A
+    text: They store full packet payload for every flow
+    explanation: Incorrect. Neither version stores full payload.
+  - id: B
+    text: They support only IPv4 and use a fixed record format with no options
+    explanation: Incorrect. That is a limitation of v5, not v9/IPFIX.
+  - id: C
+    text: Template-based records that can describe many field types, including IPv6 and MPLS
+    explanation: Correct. Templates define which fields each record carries, so new fields can be added.
+  - id: D
+    text: They require TCP 179 between exporter and collector
+    explanation: Incorrect. TCP 179 is BGP; flow export normally uses UDP, with SCTP or TCP options for IPFIX.
+  answer:
+  - C
+  explanation: 'v5: fixed IPv4 format. v9 (RFC 3954) and IPFIX (RFC 7011): template-based, extensible.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0012
+  difficulty: medium
+  type: single
+  question: A flow collector shows an internal host sending 1,000 small UDP flows per minute to many external addresses on UDP 53, while the corporate resolver is 10.0.0.53. What does this suggest?
+  choices:
+  - id: A
+    text: Normal behaviour, because all clients query external root servers directly
+    explanation: Incorrect. Clients use the configured resolver; only resolvers talk to root servers.
+  - id: B
+    text: A NetFlow exporter error that marks TCP traffic as UDP
+    explanation: Incorrect. Protocol fields are reliable in flow records.
+  - id: C
+    text: The host is acting as a DHCP server
+    explanation: Incorrect. DHCP uses UDP 67/68.
+  - id: D
+    text: The host is bypassing the corporate resolver, possibly malware using its own DNS servers
+    explanation: Correct. Clients should send DNS only to the internal resolver; direct external DNS hints at malware or tunnelling.
+  answer:
+  - D
+  explanation: Policy baselines (e.g. 'only the resolver may send DNS out') make flow anomalies easy to spot.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0013
+  difficulty: medium
+  type: single
+  question: Which flow data field would best help distinguish a client from a server in a TCP conversation?
+  choices:
+  - id: A
+    text: 'The port numbers: the server usually uses a well-known port and the client an ephemeral one'
+    explanation: Correct. Low, well-known destination ports and high ephemeral source ports identify roles.
+  - id: B
+    text: The byte count, because servers always send fewer bytes than clients in every TCP session they handle
+    explanation: Incorrect. Servers often send more bytes (downloads), so bytes alone are unreliable.
+  - id: C
+    text: The IP version
+    explanation: Incorrect. Both ends use the same IP version.
+  - id: D
+    text: The exporter ID
+    explanation: Incorrect. The exporter ID identifies the device that saw the flow, not roles.
+  answer:
+  - A
+  explanation: Combine port numbers with the first-seen timestamp and the SYN flag to determine who initiated the connection.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0014
+  difficulty: medium
+  type: single
+  question: A collector receives no flow records from a branch router after a configuration change. Which troubleshooting step is most relevant?
+  choices:
+  - id: A
+    text: Reinstall the collector operating system and restore its flow database from the last backup
+    explanation: Incorrect. Start with configuration checks before rebuilding systems.
+  - id: B
+    text: Verify the exporter destination, UDP port and that the monitor is applied to an interface
+    explanation: Correct. Missing destination, wrong port or an unapplied monitor are the usual reasons no records arrive.
+  - id: C
+    text: Change the router's OSPF area
+    explanation: Incorrect. Routing area changes do not configure flow export.
+  - id: D
+    text: Disable NAT on the branch
+    explanation: Incorrect. NAT does not stop flow export.
+  answer:
+  - B
+  explanation: Check flow exporter, flow monitor and interface application, and verify reachability of the collector on the export port.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0015
+  difficulty: medium
+  type: single
+  question: What is sampled NetFlow, and what is its main drawback for security analysis?
+  choices:
+  - id: A
+    text: Every packet is examined twice for accuracy
+    explanation: Incorrect. Sampling examines fewer packets, not more.
+  - id: B
+    text: Flows are sampled only for encrypted traffic, while clear-text traffic is always fully recorded
+    explanation: Incorrect. Sampling applies to all traffic.
+  - id: C
+    text: Only 1 in N packets is examined, so short or small flows such as scans can be missed
+    explanation: Correct. Sampling reduces load but loses visibility of low-volume activity.
+  - id: D
+    text: Sampling encrypts the records so they cannot be read
+    explanation: Incorrect. Sampling has nothing to do with encryption.
+  answer:
+  - C
+  explanation: Security monitoring prefers unsampled flows where hardware allows; sampled data underestimates counts.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0016
+  difficulty: medium
+  type: single
+  question: An analyst wants to know whether an internal host contacted a known malicious IP address 45 days ago. Proxy logs are kept for 30 days and PCAP for 3 days. Which source is most likely to answer the question?
+  choices:
+  - id: A
+    text: Full packet capture from the core switch
+    explanation: Incorrect. Three days of PCAP cannot cover 45 days ago.
+  - id: B
+    text: The proxy access log for web requests from that host
+    explanation: Incorrect. It only covers 30 days and only web traffic through the proxy.
+  - id: C
+    text: The DHCP server's current lease table
+    explanation: Incorrect. Current leases do not show past connections.
+  - id: D
+    text: NetFlow records retained by the collector for 90 days
+    explanation: Correct. Flow data is compact enough for long retention and records any IP-level contact.
+  answer:
+  - D
+  explanation: 'Retention drives answerability: plan flow retention for the scoping questions incidents will need.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. The exporter is the Internet edge router. What is the most likely explanation of these records?
+  exhibit: |
+    Proto Src IP:Port             Dst IP:Port          Pkts Bytes Flags
+    TCP   203.0.113.11:40001  ->  192.0.2.80:443         1   60   ....S.
+    TCP   203.0.113.12:40002  ->  192.0.2.80:443         1   60   ....S.
+    TCP   198.51.100.9:40003  ->  192.0.2.80:443         1   60   ....S.
+    TCP   192.0.2.80:443      ->  203.0.113.11:40001     1   60   .A..S.
+    ... 85,000 similar inbound SYN records in 60 s from 12,000 distinct sources
+  choices:
+  - id: A
+    text: Many external sources performing a SYN flood against the web server, which keeps replying
+    explanation: Correct. Many sources, single SYN flows to 443, and matching SYN-ACK flows outbound fit a SYN flood.
+  - id: B
+    text: The web server is downloading software updates from many external mirror servers at once
+    explanation: Incorrect. The SYN flows are inbound to the server from many sources.
+  - id: C
+    text: Normal HTTPS browsing with completed sessions
+    explanation: Incorrect. Completed sessions would show ACK/PSH/FIN and larger byte counts.
+  - id: D
+    text: A UDP reflection attack
+    explanation: Incorrect. These are TCP flows.
+  answer:
+  - A
+  explanation: 'Flow fingerprints: many sources, tiny single-packet SYN flows, server SYN-ACK replies without completed handshakes.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0018
+  difficulty: hard
+  type: single
+  question: Why might two flow records describe a single TCP session between 10.1.1.5 and 192.0.2.10?
+  choices:
+  - id: A
+    text: The exporter duplicated the record because of a software bug in every NetFlow implementation
+    explanation: Incorrect. Two records per session is normal design, not a bug.
+  - id: B
+    text: NetFlow records are unidirectional, so each direction of the session produces its own record
+    explanation: Correct. Client-to-server and server-to-client are separate flows that must be paired for analysis.
+  - id: C
+    text: TCP sessions always use two different protocols
+    explanation: Incorrect. Both records carry protocol 6 (TCP).
+  - id: D
+    text: The session was blocked and retried
+    explanation: Incorrect. A retry would usually change the client port and timestamps.
+  answer:
+  - B
+  explanation: Some collectors stitch both directions into a bidirectional view; raw records remain unidirectional.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two conclusions can be drawn reliably from NetFlow data alone? (Choose two.)
+  choices:
+  - id: A
+    text: The 2 GB transfer contained the finance database export
+    explanation: Incorrect. Content cannot be determined from flow data.
+  - id: B
+    text: Host A exchanged about 2 GB with host B over TCP 443 between 02:10 and 02:40
+    explanation: Correct. Addresses, ports, protocol, bytes and timing are all in the records.
+  - id: C
+    text: User jdoe was logged on to host A during the transfer
+    explanation: Incorrect. User identity is not in flow records.
+  - id: D
+    text: Host A attempted connections to many internal hosts on TCP 445
+    explanation: Correct. Destination addresses and ports are in the flow keys.
+  - id: E
+    text: The malware on host A was signed with a stolen certificate
+    explanation: Incorrect. File and certificate information is not in flow records.
+  answer:
+  - B
+  - D
+  explanation: Flows answer who, when, how much and which ports; they cannot answer what content or which user without enrichment.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A host shows the same pattern for three days. Which assessment fits best?
+  exhibit: |
+    Start            Src IP:Port             Dst IP:Port           Pkts  Bytes
+    09:00:00.10  10.80.7.44:51001  ->  203.0.113.99:8443     8   1088
+    09:05:00.12  10.80.7.44:51019  ->  203.0.113.99:8443     8   1090
+    09:10:00.09  10.80.7.44:51044  ->  203.0.113.99:8443     8   1088
+    09:15:00.11  10.80.7.44:51060  ->  203.0.113.99:8443     8   1088
+  choices:
+  - id: A
+    text: A normal time synchronisation session with the corporate NTP server
+    explanation: Incorrect. NTP uses UDP 123, and the destination is external TCP 8443.
+  - id: B
+    text: A backup job that sends gigabytes every five minutes to the off-site backup provider
+    explanation: Incorrect. The byte counts are about 1 KB, far too small for backups.
+  - id: C
+    text: 'Possible C2 beaconing: same destination, regular 5-minute interval and near-constant small size'
+    explanation: Correct. Periodic, small, uniform flows to one external host point to automated check-ins.
+  - id: D
+    text: A DNS zone transfer
+    explanation: Incorrect. Zone transfers use TCP 53 between DNS servers.
+  answer:
+  - C
+  explanation: 'Beacon analysis on flows: interval regularity (low jitter), consistent bytes, long duration of the pattern, rare destination.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0021
+  difficulty: hard
+  type: single
+  question: A flow analyser reports a host with an unusually high ratio of outbound to inbound bytes on TCP 443 compared with its peer group. Which follow-up best determines whether this is malicious?
+  choices:
+  - id: A
+    text: Block all TCP 443 traffic from the host's subnet immediately and permanently
+    explanation: Incorrect. This disrupts business without understanding the cause.
+  - id: B
+    text: Increase the flow sampling rate to 1 in 1000 packets
+    explanation: Incorrect. Sampling more sparsely reduces visibility.
+  - id: C
+    text: Delete the flow records to save space on the collector
+    explanation: Incorrect. Deleting evidence defeats the investigation.
+  - id: D
+    text: Identify the process and destination on the endpoint and check the destination's purpose
+    explanation: Correct. Flows flag the anomaly; endpoint process context and destination checks determine intent.
+  answer:
+  - D
+  explanation: Flow analytics produce leads; confirmation comes from correlating endpoint, proxy and DNS data.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.f-q0022
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Flow records come from a core switch. The DNS server is 10.0.0.53. Which interpretation is best supported?
+  exhibit: |
+    Duration  Proto  Src IP:Port            Dst IP:Port        Pkts     Bytes
+     3600.0   UDP    10.80.9.12:53122   ->  10.0.0.53:53     402118    140.2 M
+     3600.0   UDP    10.0.0.53:53       ->  10.80.9.12:53122 401990     61.7 M
+     3600.0   UDP    10.80.9.13:50211   ->  10.0.0.53:53        212      18.4 K
+  choices:
+  - id: A
+    text: 10.80.9.12 is sending unusually large DNS traffic to the resolver, consistent with DNS tunnelling through it
+    explanation: Correct. Normal clients send a few KB of DNS per hour; 140 MB of queries to the resolver suggests data encoded in DNS.
+  - id: B
+    text: The resolver is attacking 10.80.9.12 with a DNS amplification flood from the inside of the corporate network
+    explanation: Incorrect. The large byte count flows from the client to the resolver, not the other way round.
+  - id: C
+    text: Normal web browsing, because every web page needs hundreds of megabytes of DNS lookups
+    explanation: Incorrect. Browsing produces small DNS volumes.
+  - id: D
+    text: A zone transfer, because zone transfers always use UDP from clients
+    explanation: Incorrect. Zone transfers use TCP 53 between servers, not UDP from workstations.
+  answer:
+  - A
+  explanation: Flow volume per protocol is a cheap tunnelling indicator. Confirm with DNS query logs (long, high-entropy labels under one domain).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc3954
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
