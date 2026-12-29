@@ -1,0 +1,29 @@
+id: ccnacbr-lab-03-06-hids-av-hostfw-tuning
+title: "Troubleshooting endpoint protection: host firewall rule order and policy, AV signature and exclusion faults, YARA rule tuning and FIM scope"
+track: security
+module: ccna-cybersecurity/03-host-based-analysis
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 3.1 Endpoint technologies in security monitoring (HIDS, antimalware/antivirus, host-based firewall)"
+  - "CCNA Cybersecurity 200-201 v1.2: 3.5 Interpret operating system and command line logs to identify an event"
+objectives:
+  - "ccnacbr-200-201-v1.2:3.1.a"
+  - "ccnacbr-200-201-v1.2:3.1.b"
+  - "ccnacbr-200-201-v1.2:3.1.c"
+  - "ccnacbr-200-201-v1.2:3.5"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 LTS (free) with nftables, iproute2, netcat-openbsd, ClamAV, YARA and Python 3; root for the namespace test"
+summary: >-
+  An endpoint protection stack "passes the demo" but misses everything after an intrusion. Test it for real - a
+  host firewall loaded into network namespaces and probed, ClamAV with a custom hash database, YARA rules and a file
+  integrity monitor run against a fake endpoint tree - then find and fix nine planted faults: policy and rule order,
+  log-without-drop, a wrong signature size, a scan exclusion, two brittle YARA rules and a too-narrow FIM scope.
+nodes:
+  - {name: LNX1, type: workstation, image: "Ubuntu 24.04 (nftables, ClamAV, YARA, Python 3)", role: "Endpoint under test (namespaces lablnx1/labadmin/labuser)",
+     config: configs/final/lnx1-hostfw.nft}
+links: []
