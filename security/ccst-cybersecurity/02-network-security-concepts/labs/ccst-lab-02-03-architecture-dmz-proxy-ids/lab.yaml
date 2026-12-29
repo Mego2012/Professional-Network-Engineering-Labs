@@ -1,0 +1,38 @@
+id: ccst-lab-02-03-architecture-dmz-proxy-ids
+title: "Network security architecture: three-legged nftables firewall with a DMZ, Squid forward proxy and Suricata IDS"
+track: security
+module: 02-network-security-concepts
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.3 Describe network infrastructure and technologies (architecture, DMZ, virtualization, cloud, proxy, IDS, IPS)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.3"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V or VMware Workstation; GNS3 2.2 optional; about 8 GB RAM for four VMs"
+  - "Ubuntu Server 24.04 LTS (free) for FW1 (nftables, squid, suricata; three NICs) and WEB1 (nginx)"
+  - "Ubuntu Desktop 24.04 (free) for CL1; Kali Linux or Ubuntu (free) for INET1 with nmap and curl"
+summary: >-
+  Build the classic three-zone design: an nftables firewall with default-deny zone policy, DNAT of a public address
+  to a DMZ web server and masquerade for users; a Squid forward proxy as the only web exit with a block list and
+  access log; and Suricata watching the outside and DMZ interfaces with four custom rules. A worksheet relates the
+  design to virtualisation and the cloud shared-responsibility model. The nftables file passed nft -c here.
+nodes:
+  - {name: FW1, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables, squid, suricata)", role: "Firewall, proxy, IDS", config: configs/nftables-fw1.conf}
+  - {name: WEB1, type: server, image: "Ubuntu Server 24.04 LTS (nginx)", role: "DMZ web server 172.16.50.10"}
+  - {name: CL1, type: workstation, image: "Ubuntu Desktop 24.04", role: "User 10.10.10.21"}
+  - {name: INET1, type: workstation, image: "Kali Linux / Ubuntu", role: "Internet client 203.0.113.50"}
+  - {name: SW-WAN, type: switch, image: "VirtualBox internal network (lab-wan)", role: "Simulated Internet 203.0.113.0/24"}
+  - {name: SW-DMZ, type: switch, image: "VirtualBox internal network (lab-dmz)", role: "DMZ 172.16.50.0/24"}
+  - {name: SW-LAN, type: switch, image: "VirtualBox internal network (lab-lan)", role: "LAN 10.10.10.0/24"}
+links:
+  - {a: "FW1:wan0", b: "SW-WAN:port1", subnet: "203.0.113.0/24"}
+  - {a: "INET1:eth0", b: "SW-WAN:port2", subnet: "203.0.113.0/24"}
+  - {a: "FW1:dmz0", b: "SW-DMZ:port1", subnet: "172.16.50.0/24"}
+  - {a: "WEB1:eth0", b: "SW-DMZ:port2", subnet: "172.16.50.0/24"}
+  - {a: "FW1:lan0", b: "SW-LAN:port1", subnet: "10.10.10.0/24"}
+  - {a: "CL1:eth0", b: "SW-LAN:port2", subnet: "10.10.10.0/24"}

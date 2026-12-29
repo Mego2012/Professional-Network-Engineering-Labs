@@ -1,0 +1,17 @@
+# /etc/netplan/60-fw1.yaml on FW1 - rename the three NICs by MAC address so rules can use stable names.
+# Replace the MAC addresses with the ones shown by "ip link" on your VM.
+network:
+  version: 2
+  ethernets:
+    wan0:
+      match: {macaddress: "08:00:27:00:00:01"}
+      set-name: wan0
+      addresses: [203.0.113.1/24, 203.0.113.10/24]
+    dmz0:
+      match: {macaddress: "08:00:27:00:00:02"}
+      set-name: dmz0
+      addresses: [172.16.50.1/24]
+    lan0:
+      match: {macaddress: "08:00:27:00:00:03"}
+      set-name: lan0
+      addresses: [10.10.10.1/24]
