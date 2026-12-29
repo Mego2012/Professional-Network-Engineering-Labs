@@ -1,0 +1,51 @@
+id: secplus-lab-04-02-segmentation-firewall-ids-deception
+title: Segmentation, Stateful Firewall, NIDS and a First Honeypot
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: beginner
+estimated_time_minutes: 180
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.a Segmentation; 4.1.e Deception and disruption technology; 4.1.f Monitoring/alerting"
+  - "CompTIA Security+ SY0-801 — 4.1.i Intrusion detection/prevention systems; 4.1.j Firewalls (rule-based, rate limiting, Layer 4/7)"
+  - "CompTIA Security+ SY0-801 — 4.4.e Automated alerts; 4.4.f Port mirroring"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.a"
+  - "comptia-security-plus-sy0-801:4.1.e"
+  - "comptia-security-plus-sy0-801:4.1.f"
+  - "comptia-security-plus-sy0-801:4.1.i"
+  - "comptia-security-plus-sy0-801:4.1.j"
+  - "comptia-security-plus-sy0-801:4.4.e"
+  - "comptia-security-plus-sy0-801:4.4.f"
+level: fundamentals
+requirements:
+  - "Ubuntu Server 24.04 LTS VMs (free): FW01 with nftables, IDS01 with Suricata 7 and tshark, HONEY01, WEB01 with nginx"
+  - "Open vSwitch on the hypervisor host or a GNS3 Open vSwitch appliance (free) for the port mirror; VirtualBox promiscuous mode as a fallback"
+  - "Python 3.10+ with scapy (free) for scripts/make_lab_pcap.py"
+  - "Optional: pfSense CE or OPNsense (free) instead of nftables for a GUI firewall"
+scope: exam
+platforms: [gns3, virtualbox, hyper-v]
+validation_status: static-review
+summary: >-
+  Turn a flat any-to-any router into a deny-by-default zone firewall with nftables (stateful rules, DMZ isolation,
+  per-source rate limiting, logging), mirror the server VLAN to a Suricata NIDS, deploy a honeypot, honeyfile and
+  blocklist disruption, and route alerts automatically by priority.
+nodes:
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables)", role: "Zone firewall", config: configs/final/FW01-nftables.conf}
+  - {name: OVS1, type: switch, image: "Open vSwitch", role: "Server and DMZ VLAN switch with mirror to IDS01"}
+  - {name: LNX01, type: workstation, image: "Ubuntu Desktop 24.04 LTS", role: "User VLAN client and internal 'attacker'"}
+  - {name: SRV-APP01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Internal application server, honeyfile", config: configs/final/honeyfile.rules}
+  - {name: HONEY01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Honeypot", config: scripts/honeypot.py}
+  - {name: WEB01, type: server, image: "Ubuntu Server 24.04 LTS (nginx)", role: "DMZ web server"}
+  - {name: IDS01, type: server, image: "Ubuntu Server 24.04 LTS (Suricata 7)", role: "NIDS on mirror port", config: configs/final/local.rules}
+  - {name: EXT01, type: workstation, image: "Ubuntu Desktop 24.04 LTS", role: "Simulated Internet host 198.51.100.66"}
+  - {name: INET, type: switch, image: "Hypervisor internal network", role: "Simulated Internet 203.0.113.0/24 and 198.51.100.0/24"}
+links:
+  - {a: "FW01:wan", b: "INET:port1", subnet: "203.0.113.0/24"}
+  - {a: "EXT01:ens3", b: "INET:port2", subnet: "198.51.100.0/24", note: "FW01 wan also holds 198.51.100.1/24 and is the gateway of EXT01 (simulated ISP edge)"}
+  - {a: "FW01:trunk", b: "OVS1:port1", note: "802.1Q trunk: VLAN 10, 110, 150, 160"}
+  - {a: "LNX01:ens3", b: "OVS1:port2", subnet: "10.0.10.0/24"}
+  - {a: "SRV-APP01:ens3", b: "OVS1:port3", subnet: "10.0.110.0/24"}
+  - {a: "HONEY01:ens3", b: "OVS1:port4", subnet: "10.0.110.0/24"}
+  - {a: "WEB01:ens3", b: "OVS1:port5", subnet: "10.0.150.0/24"}
+  - {a: "IDS01:ens3", b: "OVS1:port6", subnet: "10.0.160.0/24", note: "management"}
+  - {a: "IDS01:ens4", b: "OVS1:port7", note: "mirror destination (no IP)"}

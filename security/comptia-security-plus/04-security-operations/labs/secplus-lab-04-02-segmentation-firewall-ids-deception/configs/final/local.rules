@@ -1,0 +1,9 @@
+# IDS01 /etc/suricata/rules/local.rules — lab 04-02 (sid range 9004200-9004299 reserved for this lab)
+alert tcp any any -> $HOME_NET any (msg:"LAB04-02 TCP SYN scan - many ports from one source"; flow:stateless; flags:S,12; \
+  threshold:type both, track by_src, count 20, seconds 10; classtype:attempted-recon; sid:9004201; rev:1;)
+alert tcp any any -> $HOME_NET 22 (msg:"LAB04-02 SSH connection burst (possible brute force)"; flow:stateless; flags:S,12; \
+  threshold:type both, track by_src, count 8, seconds 30; classtype:attempted-admin; sid:9004202; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB04-02 SQL injection attempt in URI (UNION SELECT)"; flow:to_server,established; \
+  http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; classtype:web-application-attack; sid:9004203; rev:1;)
+alert ip any any -> 10.0.110.66 any (msg:"LAB04-02 Traffic to honeypot HONEY01"; classtype:policy-violation; \
+  threshold:type limit, track by_src, count 1, seconds 300; sid:9004204; rev:1;)
