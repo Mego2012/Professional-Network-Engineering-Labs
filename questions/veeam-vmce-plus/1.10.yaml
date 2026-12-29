@@ -1,0 +1,554 @@
+certification: veeam-vmce-plus
+topic: '1.10'
+questions:
+- id: veeam-vmce-plus-1.10-q0001
+  difficulty: easy
+  type: single
+  question: Which default VBR role can start and stop existing jobs but not change the infrastructure?
+  choices:
+  - id: A
+    text: Restore Operator
+    explanation: Incorrect. It restores data; it does not run jobs.
+  - id: B
+    text: Backup Viewer
+    explanation: Incorrect. It has read-only access.
+  - id: C
+    text: Backup Operator
+    explanation: Correct. It can start and stop jobs, export and copy backups and create VeeamZIP backups.
+  - id: D
+    text: Security Administrator
+    explanation: Incorrect. It manages credentials, the analyzer and approvals.
+  answer:
+  - C
+  explanation: Several roles can be assigned to one user, for example Backup Operator plus Restore Operator.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0002
+  difficulty: easy
+  type: single
+  question: Which second factor does VBR MFA use for console and web UI logins?
+  choices:
+  - id: A
+    text: A one-time password from an authenticator app
+    explanation: Correct. Apps supporting RFC 4226 and RFC 6238 work.
+  - id: B
+    text: A smart card certificate
+    explanation: Incorrect. VBR MFA uses OTP codes.
+  - id: C
+    text: An SMS code sent by Veeam
+    explanation: Incorrect. SMS is not used.
+  - id: D
+    text: A push notification approved in a Veeam mobile app
+    explanation: Incorrect. Push notifications are not supported.
+  answer:
+  - A
+  explanation: Each login after setup needs a 6-digit code from the authenticator application. Clocks must be in sync with
+    UTC.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0003
+  difficulty: easy
+  type: single
+  question: What does four-eyes authorization add to VBR?
+  choices:
+  - id: A
+    text: A second administrator must approve sensitive operations
+    explanation: Correct. Examples include deleting backups.
+  - id: B
+    text: Every job needs two repositories
+    explanation: Incorrect. It is unrelated to storage.
+  - id: C
+    text: Restores need two restore points
+    explanation: Incorrect. It is unrelated to restore points.
+  - id: D
+    text: Two different passwords are needed for every console login
+    explanation: Incorrect. That would be MFA, not four-eyes.
+  answer:
+  - A
+  explanation: Approvers need the Backup Administrator or Security Administrator role. Requests not processed in time (7 days
+    by default) are rejected.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0004
+  difficulty: easy
+  type: single
+  question: Which built-in VBR tool checks the backup server configuration against security best practices?
+  choices:
+  - id: A
+    text: Veeam ONE Business View
+    explanation: Incorrect. It groups VMs by business attributes.
+  - id: B
+    text: SureBackup content scan
+    explanation: Incorrect. It scans backups, not server settings.
+  - id: C
+    text: Best Practices Analyzer for Exchange
+    explanation: Incorrect. This is not a VBR tool.
+  - id: D
+    text: Security & Compliance Analyzer
+    explanation: Correct. It reports Passed or Not implemented per parameter.
+  answer:
+  - D
+  explanation: Run the analyzer regularly, especially after significant changes to the backup infrastructure.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0005
+  difficulty: easy
+  type: single
+  question: Which algorithm does VBR use to encrypt data encryption keys with password-based secret keys?
+  choices:
+  - id: A
+    text: RC4 stream cipher
+    explanation: Incorrect. RC4 is not used.
+  - id: B
+    text: AES-256 in CBC mode
+    explanation: Correct. The documentation names 256-bit AES with a 256-bit key.
+  - id: C
+    text: DES in ECB mode
+    explanation: Incorrect. DES is not used.
+  - id: D
+    text: MD5 hashing
+    explanation: Incorrect. Hashing is not encryption.
+  answer:
+  - B
+  explanation: The secret key is derived from the password with 600,000 HMAC-SHA256 iterations and a 512-bit salt.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0006
+  difficulty: easy
+  type: single
+  question: Which security recommendation does Veeam give for the network that carries backup traffic?
+  choices:
+  - id: A
+    text: Enable SMB 1.0 for compatibility
+    explanation: Incorrect. Veeam recommends disabling SMB 1.0.
+  - id: B
+    text: Use an isolated network between components
+    explanation: Correct. It limits exposure of backup traffic.
+  - id: C
+    text: Open all ports between sites
+    explanation: Incorrect. Open only the ports in use.
+  - id: D
+    text: Keep TLS 1.0 enabled on all servers for older clients
+    explanation: Incorrect. Disable TLS 1.0 and 1.1 if not needed.
+  answer:
+  - B
+  explanation: Segment the network, open only needed ports and disable outdated protocols such as SSL 2.0/3.0 and LLMNR/NetBIOS
+    broadcasts.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0007
+  difficulty: medium
+  type: single
+  question: Which accounts must have MFA disabled so that they keep working with VBR?
+  choices:
+  - id: A
+    text: Accounts of administrators who approve four-eyes authorization requests
+    explanation: Incorrect. Approvers should keep MFA.
+  - id: B
+    text: Service accounts for REST API, Enterprise Manager and Veeam ONE
+    explanation: Correct. Non-interactive connections do not support MFA.
+  - id: C
+    text: All Backup Administrator accounts
+    explanation: Incorrect. Interactive admins should keep MFA.
+  - id: D
+    text: Accounts that use the web UI
+    explanation: Incorrect. The web UI supports MFA.
+  answer:
+  - B
+  explanation: MFA is not supported for PowerShell or non-interactive connections. Use dedicated service accounts with the
+    least privilege.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0008
+  difficulty: medium
+  type: multiple
+  question: Which operations require approval when four-eyes authorization is enabled? (Choose two.)
+  choices:
+  - id: A
+    text: Starting a backup job manually
+    explanation: Incorrect. Job starts are not protected.
+  - id: B
+    text: Adding or deleting users and groups
+    explanation: Correct. User changes are protected.
+  - id: C
+    text: Deleting backup files from disk
+    explanation: Correct. Deleting backups needs a second approver.
+  - id: D
+    text: Viewing session logs
+    explanation: Incorrect. Viewing is never protected.
+  - id: E
+    text: Running a file-level restore
+    explanation: Incorrect. Restores are not on the list.
+  answer:
+  - B
+  - C
+  explanation: The list also includes removing repositories, MFA changes, auto logoff changes, and disabling or reducing immutability.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0009
+  difficulty: medium
+  type: single
+  question: With four-eyes authorization enabled, what happens if an administrator tries to delete backups with PowerShell?
+  choices:
+  - id: A
+    text: The deletion is not allowed
+    explanation: Correct. Delete operations through PowerShell, REST and EM are blocked.
+  - id: B
+    text: The backups move to the recycle bin
+    explanation: Incorrect. There is no recycle bin.
+  - id: C
+    text: A request is sent to a second admin
+    explanation: Incorrect. Delete requests come from the console or web UI.
+  - id: D
+    text: The deletion runs with a warning
+    explanation: Incorrect. Delete is blocked.
+  answer:
+  - A
+  explanation: Four-eyes also restricts edit, rename and delete operations in the Files view.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0010
+  difficulty: medium
+  type: single
+  question: Which statement about four-eyes authorization limits is correct?
+  choices:
+  - id: A
+    text: It replaces the need for MFA
+    explanation: Incorrect. The two controls work together.
+  - id: B
+    text: It cannot protect a compromised backup server
+    explanation: Correct. Follow security guidelines as well.
+  - id: C
+    text: It works with one administrator
+    explanation: Incorrect. Another user must approve.
+  - id: D
+    text: It makes immutable files deletable after approval
+    explanation: Incorrect. Immutable files cannot be deleted.
+  answer:
+  - B
+  explanation: Four-eyes protects against accidental or single-account actions, not against an attacker who controls the server
+    itself.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0011
+  difficulty: hard
+  type: single
+  question: Why should the Restore Operator role be assigned with caution?
+  choices:
+  - id: A
+    text: It can change MFA settings
+    explanation: Incorrect. Only Backup Administrators manage MFA.
+  - id: B
+    text: It can restore malicious files from any backup
+    explanation: Correct. This could be used for privilege escalation.
+  - id: C
+    text: It can delete repositories and the backups stored in them
+    explanation: Incorrect. It cannot remove repositories.
+  - id: D
+    text: It can edit job schedules
+    explanation: Incorrect. It does not edit jobs.
+  answer:
+  - B
+  explanation: The role can overwrite VMs, disks and files and migrate Instant Recovery VMs to production.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0012
+  difficulty: medium
+  type: single
+  question: What is the Incident API Operator role used for?
+  choices:
+  - id: A
+    text: REST API requests that manage malware detection events
+    explanation: Correct. It has no console access.
+  - id: B
+    text: Approving four-eyes requests
+    explanation: Incorrect. That is for Backup or Security Administrators.
+  - id: C
+    text: Managing Enterprise Manager keysets and password recovery requests
+    explanation: Incorrect. Key management is in Enterprise Manager.
+  - id: D
+    text: Running SureBackup jobs
+    explanation: Incorrect. SureBackup is run by administrators or operators.
+  answer:
+  - A
+  explanation: Because these users use only the REST API, MFA must be disabled for the account.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0013
+  difficulty: medium
+  type: single
+  question: What happens to stored credentials when a configuration backup is not encrypted?
+  choices:
+  - id: A
+    text: They are encrypted with a default key
+    explanation: Incorrect. No default key is used.
+  - id: B
+    text: They are uploaded to Veeam
+    explanation: Incorrect. VBR does not send credentials to Veeam.
+  - id: C
+    text: They are stored in clear text
+    explanation: Incorrect. VBR does not write them unencrypted.
+  - id: D
+    text: They are not included in the backup
+    explanation: Correct. You must re-enter them after a restore.
+  answer:
+  - D
+  explanation: Credentials, encryption keys and certificates are only in encrypted configuration backups. With passwords in
+    the Password Manager, the job does not start until encryption is enabled.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0014
+  difficulty: medium
+  type: single
+  question: Which option protects encrypted backups if the encryption password is forgotten?
+  choices:
+  - id: A
+    text: The password hint field alone
+    explanation: Incorrect. A hint is not a recovery method.
+  - id: B
+    text: A support ticket that asks Veeam to decrypt
+    explanation: Incorrect. Veeam has no back door.
+  - id: C
+    text: Password loss protection in Enterprise Manager
+    explanation: Correct. It uses Enterprise Manager keys.
+  - id: D
+    text: Four-eyes authorization
+    explanation: Incorrect. It does not recover passwords.
+  answer:
+  - C
+  explanation: Password loss protection requires a paid licence, and the backup server must be connected to one Enterprise
+    Manager.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0015
+  difficulty: medium
+  type: single
+  question: What does Veeam recommend for appliance deployments to protect against a malicious system administrator?
+  choices:
+  - id: A
+    text: Join the appliance to the production Active Directory domain for central control
+    explanation: Incorrect. Separation from production identity is safer.
+  - id: B
+    text: Set up a Security Officer account at initial configuration
+    explanation: Correct. It adds approval for sensitive changes.
+  - id: C
+    text: Share one admin account across the team
+    explanation: Incorrect. Shared accounts remove accountability.
+  - id: D
+    text: Enable SSH root login for audits
+    explanation: Incorrect. Root access should be limited.
+  answer:
+  - B
+  explanation: The Security Officer cannot be added later without reinstalling if skipped at setup, so plan it from the start.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0016
+  difficulty: medium
+  type: single
+  question: Which external system can generate and rotate keys for VBR backup encryption instead of passwords?
+  choices:
+  - id: A
+    text: An NTP server
+    explanation: Incorrect. NTP provides time.
+  - id: B
+    text: A syslog server
+    explanation: Incorrect. Syslog receives events.
+  - id: C
+    text: A RADIUS server
+    explanation: Incorrect. RADIUS handles network authentication.
+  - id: D
+    text: A KMS server
+    explanation: Correct. KMS keys are asymmetric and managed externally.
+  answer:
+  - D
+  explanation: KMS keys can be used for job-level encryption of backup, backup copy, agent, file and log jobs. Configuration
+    backups do not support KMS keys.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0017
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. An automation script stopped working after MFA was enabled. What is the correct fix?
+  exhibit: |
+    PS> Connect-VBRServer -Server vbr01 -Credential (Get-Credential)
+    Connect-VBRServer : Failed to connect. MFA is required for this account.
+    Account: VBR01\svc-report  Role: Backup Administrator
+  choices:
+  - id: A
+    text: Disable MFA for all users
+    explanation: Incorrect. This removes protection everywhere.
+  - id: B
+    text: Store the OTP secret in the script
+    explanation: Incorrect. That would leak the secret.
+  - id: C
+    text: Keep using an interactive administrator account and type the code each time the task runs
+    explanation: Incorrect. Interactive admins should keep MFA.
+  - id: D
+    text: Disable MFA for a dedicated service account with the least role
+    explanation: Correct. Narrow its role too.
+  answer:
+  - D
+  explanation: MFA is not supported for PowerShell. Use a service account excluded from MFA, and give it only the role the
+    script needs instead of Backup Administrator.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0018
+  difficulty: hard
+  type: single
+  question: An organisation wants the backup server out of reach of an attacker who controls production Active Directory.
+    Which design is recommended?
+  choices:
+  - id: A
+    text: Grant Domain Admins the Backup Administrator role
+    explanation: Incorrect. That gives attackers a direct path.
+  - id: B
+    text: Use one shared domain account for all Veeam services
+    explanation: Incorrect. One leaked password opens everything.
+  - id: C
+    text: Disable MFA so domain logins work
+    explanation: Incorrect. MFA blocks stolen credential use.
+  - id: D
+    text: Keep the backup server out of the production domain
+    explanation: Correct. Use a workgroup or separate management domain.
+  answer:
+  - D
+  explanation: Combined with MFA, least privilege and immutable copies, isolation limits damage from an AD compromise.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two statements about MFA on VBR are correct? (Choose two.)
+  choices:
+  - id: A
+    text: MFA cannot be enabled for user groups
+    explanation: Correct. Only user accounts are supported.
+  - id: B
+    text: PowerShell logons prompt for an OTP
+    explanation: Incorrect. MFA is not supported for PowerShell.
+  - id: C
+    text: Enterprise Manager supports native MFA
+    explanation: Incorrect. EM uses MFA only through SAML.
+  - id: D
+    text: Only Backup Administrators can manage MFA
+    explanation: Correct. Other roles cannot change MFA.
+  - id: E
+    text: Push approvals are supported
+    explanation: Incorrect. Only OTP codes are supported.
+  answer:
+  - A
+  - D
+  explanation: To enable MFA, remove groups from the user list, leave specific users and select the MFA option.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0020
+  difficulty: hard
+  type: single
+  question: A Security & Compliance Analyzer item on a Linux backup server shows "Not implemented" for "Secure Boot should
+    be enabled". What should the team do?
+  choices:
+  - id: A
+    text: Ignore it; Linux servers do not support Secure Boot
+    explanation: Incorrect. The check exists for Linux servers.
+  - id: B
+    text: Reinstall VBR on Windows to pass the item
+    explanation: Incorrect. Unnecessary; the setting can be fixed.
+  - id: C
+    text: Enable UEFI Secure Boot or exclude the item with a reason
+    explanation: Correct. Unimplemented items need review.
+  - id: D
+    text: Disable the firewall so the analyzer can scan
+    explanation: Incorrect. The firewall should stay enabled.
+  answer:
+  - C
+  explanation: Secure Boot reduces the risk of rootkits. The analyzer allows excluding parameters that do not apply.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0021
+  difficulty: hard
+  type: single
+  question: Which approach correctly protects an encryption password used in a PowerShell job script?
+  choices:
+  - id: A
+    text: Use ConvertTo-SecureString -AsPlainText on a literal
+    explanation: Incorrect. The literal remains in plain text.
+  - id: B
+    text: Put it in a variable at the top of the script
+    explanation: Incorrect. Plain text secrets leak.
+  - id: C
+    text: Read it with Read-Host -AsSecureString or a vault
+    explanation: Correct. Never store it in plain text.
+  - id: D
+    text: Save it in a text file next to the script
+    explanation: Incorrect. Files are easily copied.
+  answer:
+  - C
+  explanation: Secrets should come from a prompt or a secret store such as Microsoft.PowerShell.SecretManagement.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
+- id: veeam-vmce-plus-1.10-q0022
+  difficulty: medium
+  type: single
+  question: What does the Backup Viewer role allow?
+  choices:
+  - id: A
+    text: Approving four-eyes requests
+    explanation: Incorrect. That needs Backup or Security Administrator.
+  - id: B
+    text: Starting and stopping jobs and exporting backups
+    explanation: Incorrect. That is the Backup Operator.
+  - id: C
+    text: Read-only view of jobs and session details
+    explanation: Correct. It cannot start or change jobs.
+  - id: D
+    text: Restoring files from backups
+    explanation: Incorrect. That is the Restore Operator.
+  answer:
+  - C
+  explanation: Custom roles can also be created to give tailored permissions and access scopes.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html
+  source: original
