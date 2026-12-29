@@ -1,0 +1,507 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.4.d
+questions:
+- id: ccnacbr-200-201-v1.2-2.4.d-q0001
+  difficulty: easy
+  type: single
+  question: What is statistical data in network security monitoring?
+  choices:
+  - id: A
+    text: Aggregated measurements, such as traffic volume per hour or protocol shares
+    explanation: Correct. Statistical data summarizes many sessions over time.
+  - id: B
+    text: Individual HTTP requests with URLs and user agents for every client on the network
+    explanation: Incorrect. That is transaction data.
+  - id: C
+    text: Complete packets
+    explanation: Incorrect. That is FPC.
+  - id: D
+    text: IDS alerts
+    explanation: Incorrect. That is alert data.
+  answer:
+  - A
+  explanation: Statistics show trends and anomalies at a high level.
+  references: &id001
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0002
+  difficulty: easy
+  type: single
+  question: Which is an example of statistical data?
+  choices:
+  - id: A
+    text: A Zeek dns.log entry
+    explanation: Incorrect. That is transaction data.
+  - id: B
+    text: A single NetFlow record
+    explanation: Incorrect. That is session data.
+  - id: C
+    text: An IPS alert for SQL injection
+    explanation: Incorrect. That is alert data.
+  - id: D
+    text: A graph of bytes per hour on the internet link
+    explanation: Correct. It aggregates traffic over time.
+  answer:
+  - D
+  explanation: Statistical data is the most summarized network data type.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0003
+  difficulty: easy
+  type: single
+  question: What is the main security use of statistical data?
+  choices:
+  - id: A
+    text: Extracting malware samples from transferred files
+    explanation: Incorrect. That needs FPC.
+  - id: B
+    text: Reading e-mail subjects
+    explanation: Incorrect. That needs e-mail logs.
+  - id: C
+    text: Baselining normal behavior and spotting anomalies
+    explanation: Correct. Deviations from baselines indicate possible incidents.
+  - id: D
+    text: Identifying the exact exploit used
+    explanation: Incorrect. That needs alerts or payload.
+  answer:
+  - C
+  explanation: Baselines support anomaly detection such as unusual traffic spikes.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0004
+  difficulty: easy
+  type: single
+  question: Which technique compares current traffic to a moving historical average to detect unusual activity?
+  choices:
+  - id: A
+    text: Signature matching against a list of known exploit patterns in payload
+    explanation: Incorrect. That is signature-based detection.
+  - id: B
+    text: Anomaly detection using a baseline
+    explanation: Correct. Baseline comparison flags deviations.
+  - id: C
+    text: Hash comparison
+    explanation: Incorrect. That identifies files.
+  - id: D
+    text: Port scanning
+    explanation: Incorrect. That is reconnaissance.
+  answer:
+  - B
+  explanation: Statistical anomaly detection can find unknown threats.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0005
+  difficulty: easy
+  type: single
+  question: Why does statistical data have very low storage needs?
+  choices:
+  - id: A
+    text: It is stored in encrypted form, which makes files smaller than plain text
+    explanation: Incorrect. Encryption does not shrink data.
+  - id: B
+    text: It stores aggregates rather than individual records
+    explanation: Correct. Aggregation reduces volume.
+  - id: C
+    text: It records only failed connections
+    explanation: Incorrect. It aggregates all traffic.
+  - id: D
+    text: It is deleted every hour
+    explanation: Incorrect. Retention is configurable.
+  answer:
+  - B
+  explanation: Low cost allows years of statistical history.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0006
+  difficulty: easy
+  type: single
+  question: Which protocol is commonly used to poll interface counters for statistical traffic graphs?
+  choices:
+  - id: A
+    text: SNMP
+    explanation: Correct. SNMP polls interface counters.
+  - id: B
+    text: SMTP
+    explanation: Incorrect. SMTP transfers e-mail.
+  - id: C
+    text: FTP
+    explanation: Incorrect. FTP transfers files.
+  - id: D
+    text: TFTP
+    explanation: Incorrect. TFTP transfers files simply.
+  answer:
+  - A
+  explanation: Counter-based graphs show volume trends per interface.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What should the analyst investigate?
+  exhibit: |
+    Outbound bytes on internet link (daily average, last 30 days): 120 GB
+    Outbound bytes on 2026-11-14 between 01:00 and 04:00: 310 GB
+    Inbound bytes on 2026-11-14: normal
+  choices:
+  - id: A
+    text: A normal increase caused by users downloading software updates during the working day
+    explanation: Incorrect. The spike is outbound and at night.
+  - id: B
+    text: An inbound DDoS attack
+    explanation: Incorrect. Inbound traffic is normal.
+  - id: C
+    text: A routing loop
+    explanation: Incorrect. A loop would affect both directions.
+  - id: D
+    text: An unusual outbound spike overnight that could be exfiltration
+    explanation: Correct. Outbound volume far above baseline at night is suspicious.
+  answer:
+  - D
+  explanation: Statistical data flags when and where; session data identifies who.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two security questions can statistical data help answer? (Choose two.)
+  choices:
+  - id: A
+    text: Is today's DNS query volume abnormally high?
+    explanation: Correct. Volume trends are statistics.
+  - id: B
+    text: Which URL did a user visit at 10:01?
+    explanation: Incorrect. That needs transaction data.
+  - id: C
+    text: Has the share of traffic to a new country changed sharply?
+    explanation: Correct. Distribution changes are statistics.
+  - id: D
+    text: What was in the e-mail attachment?
+    explanation: Incorrect. That needs content.
+  - id: E
+    text: What command did the attacker run?
+    explanation: Incorrect. That needs host or payload data.
+  answer:
+  - A
+  - C
+  explanation: Statistics highlight trends; drill-down needs detailed data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0009
+  difficulty: medium
+  type: single
+  question: What is the main limitation of statistical data for investigations?
+  choices:
+  - id: A
+    text: It can only be collected from firewalls running the latest operating system version
+    explanation: Incorrect. Many sources provide statistics.
+  - id: B
+    text: It requires full packet capture to exist
+    explanation: Incorrect. Statistics can come from counters and flows.
+  - id: C
+    text: It lacks detail to identify specific hosts or actions
+    explanation: Correct. Aggregates do not show individual events.
+  - id: D
+    text: It cannot show time trends
+    explanation: Incorrect. It is built for time trends.
+  answer:
+  - C
+  explanation: Analysts pivot from statistics to session or transaction data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0010
+  difficulty: medium
+  type: single
+  question: Which detection method in 1.3 terminology relates closely to statistical data?
+  choices:
+  - id: A
+    text: Reverse engineering of malware binaries in a disassembler
+    explanation: Incorrect. That is malware analysis.
+  - id: B
+    text: Chain of custody
+    explanation: Incorrect. That is evidence handling.
+  - id: C
+    text: Sliding window anomaly detection
+    explanation: Correct. It compares metrics within a moving time window.
+  - id: D
+    text: Role-based access control
+    explanation: Incorrect. That is access control.
+  answer:
+  - C
+  explanation: Sliding windows smooth normal variation and highlight sudden changes.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0011
+  difficulty: medium
+  type: single
+  question: How can a SOC reduce false positives in statistical anomaly detection?
+  choices:
+  - id: A
+    text: Use a single fixed threshold for all hours and days, regardless of business patterns
+    explanation: Incorrect. Fixed thresholds ignore normal cycles.
+  - id: B
+    text: Baseline by time of day and day of week
+    explanation: Correct. Seasonal baselines reflect normal cycles.
+  - id: C
+    text: Disable baselining
+    explanation: Incorrect. That removes detection.
+  - id: D
+    text: Collect fewer metrics
+    explanation: Incorrect. That reduces visibility.
+  answer:
+  - B
+  explanation: Business cycles such as backups and month-end should be modeled.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0012
+  difficulty: medium
+  type: single
+  question: Which statistic could reveal a DDoS attack early?
+  choices:
+  - id: A
+    text: A sudden rise in inbound packets per second to one destination
+    explanation: Correct. Packet-rate spikes indicate floods.
+  - id: B
+    text: A gradual decline in outbound e-mail volume over the course of several months
+    explanation: Incorrect. That is slow and unrelated.
+  - id: C
+    text: The number of employees in the company
+    explanation: Incorrect. Not a traffic statistic.
+  - id: D
+    text: A stable DNS query rate
+    explanation: Incorrect. Stable rates do not indicate attacks.
+  answer:
+  - A
+  explanation: Rate-based statistics are key to DDoS detection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0013
+  difficulty: medium
+  type: single
+  question: Which tool view in Wireshark gives statistical data about a capture?
+  choices:
+  - id: A
+    text: Follow TCP Stream, which shows the reassembled payload of the selected conversation
+    explanation: Incorrect. That shows content.
+  - id: B
+    text: Export Objects
+    explanation: Incorrect. That saves files.
+  - id: C
+    text: Packet details pane
+    explanation: Incorrect. That shows one packet.
+  - id: D
+    text: Statistics > Protocol Hierarchy
+    explanation: Correct. It shows protocol percentages.
+  answer:
+  - D
+  explanation: Even from FPC, statistical summaries guide where to look.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0014
+  difficulty: medium
+  type: single
+  question: A protocol-share report shows SMB traffic to the internet rising from 0% to 3%. Why is this important?
+  choices:
+  - id: A
+    text: SMB is a normal internet protocol that all web browsers use to load web pages
+    explanation: Incorrect. Browsers use HTTP/HTTPS.
+  - id: B
+    text: It means the SMB server was patched
+    explanation: Incorrect. Patching does not create traffic share.
+  - id: C
+    text: It means encryption failed
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: SMB should not normally leave the network, suggesting misconfiguration or malicious activity
+    explanation: Correct. Internet SMB is a known risk.
+  answer:
+  - D
+  explanation: Distribution changes in statistics reveal policy violations.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0015
+  difficulty: medium
+  type: single
+  question: Why are statistical dashboards useful for SOC leadership?
+  choices:
+  - id: A
+    text: They replace the need for analysts to investigate individual alerts in the queue
+    explanation: Incorrect. Detail work is still needed.
+  - id: B
+    text: They contain all forensic evidence for court
+    explanation: Incorrect. They are summaries.
+  - id: C
+    text: They show trends in traffic, alerts and incidents at a glance
+    explanation: Correct. Aggregates support decisions.
+  - id: D
+    text: They decrypt network traffic
+    explanation: Incorrect. They do not.
+  answer:
+  - C
+  explanation: Statistics support reporting and capacity planning as well as detection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which conclusion is best supported?
+  exhibit: |
+    DNS queries per minute (enterprise): baseline 4,000 +/- 600
+    14:00-14:20: 4,100   14:20-14:40: 19,800   14:40-15:00: 21,300
+    Top querying host share 14:20-15:00: 10.3.3.33 = 78%
+  choices:
+  - id: A
+    text: The enterprise is under an inbound DNS amplification attack from many internet sources
+    explanation: Incorrect. The queries come from an internal host.
+  - id: B
+    text: One host drives an abnormal DNS spike, possibly tunneling or malware
+    explanation: Correct. Statistics show the spike and the main source.
+  - id: C
+    text: The DNS server is down
+    explanation: Incorrect. Queries are being counted.
+  - id: D
+    text: The baseline is wrong and should be raised
+    explanation: Incorrect. A sudden shift is not a baseline error.
+  answer:
+  - B
+  explanation: Statistical anomaly plus a top-talker breakdown leads to the next pivot.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two weaknesses of purely statistical detection should analysts know? (Choose two.)
+  choices:
+  - id: A
+    text: It cannot detect any increase in traffic
+    explanation: Incorrect. It detects increases.
+  - id: B
+    text: Low-and-slow attacks may stay within normal ranges
+    explanation: Correct. Small changes avoid thresholds.
+  - id: C
+    text: It requires decrypting TLS
+    explanation: Incorrect. It works on metadata.
+  - id: D
+    text: Legitimate business changes can trigger false positives
+    explanation: Correct. New services shift baselines.
+  - id: E
+    text: It only works on IPv6 networks
+    explanation: Incorrect. It works on any network.
+  answer:
+  - B
+  - D
+  explanation: Statistical detection should be combined with signatures and behavior analytics.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0018
+  difficulty: hard
+  type: single
+  question: An attacker exfiltrates 50 MB per day for 60 days through HTTPS. Why might statistical data miss it?
+  choices:
+  - id: A
+    text: The small daily volume stays within normal variation
+    explanation: Correct. Low volume blends into baselines.
+  - id: B
+    text: Statistical data cannot measure HTTPS traffic at all because it is encrypted
+    explanation: Incorrect. Byte counts are measured.
+  - id: C
+    text: Statistical data always resets after 30 days
+    explanation: Incorrect. Retention is configurable.
+  - id: D
+    text: 50 MB is larger than any baseline
+    explanation: Incorrect. It is small for most links.
+  answer:
+  - A
+  explanation: Per-host baselines and long-window analysis improve detection of slow exfiltration.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0019
+  difficulty: hard
+  type: single
+  question: Why do SOCs build statistical baselines per host or per group instead of only for the whole network?
+  choices:
+  - id: A
+    text: Small host-level anomalies are hidden in enterprise totals
+    explanation: Correct. Aggregation hides individual deviations.
+  - id: B
+    text: Per-host baselines need no data at all and work immediately on day one of deployment
+    explanation: Incorrect. Baselines need learning time.
+  - id: C
+    text: Network-wide baselines are illegal
+    explanation: Incorrect. They are not.
+  - id: D
+    text: Per-host baselines remove the need for alerts
+    explanation: Incorrect. Alerts are still produced.
+  answer:
+  - A
+  explanation: Granularity improves sensitivity, because a single host's change is a large share of its own baseline.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about statistical data and encryption is correct?
+  choices:
+  - id: A
+    text: Statistical data becomes completely unavailable when traffic is encrypted end to end
+    explanation: Incorrect. Counters still work.
+  - id: B
+    text: Encryption improves statistical accuracy by adding labels
+    explanation: Incorrect. Encryption adds no labels.
+  - id: C
+    text: Statistics require decrypted URLs
+    explanation: Incorrect. They do not.
+  - id: D
+    text: Volume, timing and protocol-share statistics remain available for encrypted traffic
+    explanation: Correct. Statistics do not need payload.
+  answer:
+  - D
+  explanation: Statistical analysis is robust to encryption.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0021
+  difficulty: hard
+  type: single
+  question: A SOC sees a steady rise in outbound traffic of 2% each week for three months, with no new services. What is the
+    best approach?
+  choices:
+  - id: A
+    text: Ignore it because 2% per week is always caused by business growth in every organization
+    explanation: Incorrect. Growth should be verified.
+  - id: B
+    text: Block all outbound traffic
+    explanation: Incorrect. That is disproportionate.
+  - id: C
+    text: Drill into session data for hosts and destinations behind the growth
+    explanation: Correct. Session data identifies the cause.
+  - id: D
+    text: Delete the statistics to reset the baseline
+    explanation: Incorrect. That destroys evidence.
+  answer:
+  - C
+  explanation: Gradual trends deserve investigation to rule out slow exfiltration or unapproved use.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.d-q0022
+  difficulty: medium
+  type: single
+  question: Which statistical measure is most useful for spotting a host that suddenly contacts far more destinations than
+    usual?
+  choices:
+  - id: A
+    text: Average packet size of the internet link
+    explanation: Incorrect. Link averages hide single hosts.
+  - id: B
+    text: Count of distinct destination IPs per host per hour compared with its baseline
+    explanation: Correct. Fan-out counts expose scanning and worm activity.
+  - id: C
+    text: Total number of VLANs on the core switch
+    explanation: Incorrect. VLAN counts are configuration data.
+  - id: D
+    text: The router's uptime
+    explanation: Incorrect. Uptime is unrelated.
+  answer:
+  - B
+  explanation: Distinct-peer statistics are a simple, effective anomaly signal.
+  references: *id001
+  source: original
