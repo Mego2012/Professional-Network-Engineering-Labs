@@ -20,6 +20,8 @@ AD **site topology**, when a **read-only DC** belongs in Azure, and how this dif
 - Decide between a writable DC and an **RODC in Azure**, and design its Password Replication Policy.
 - Manage DCs in Azure: time hierarchy, VM-GenerationID and backup/restore safety, deallocation and tombstone lifetime, JIT/Bastion access.
 - Retrieve credentials for unattended promotion from **Azure Key Vault** with a **managed identity** instead of scripts with passwords.
+- Place and **transfer FSMO roles** in a hybrid forest, and move the **time root** together with the PDC emulator.
+- Join perimeter servers with **offline domain join** and keep them independent of writable DCs.
 - Troubleshoot Azure-hosted DCs: domain join failures, wrong-site authentication, blocked replication ports, caching mistakes.
 - (Supplementary) Compare Microsoft Entra Connect Sync and Cloud Sync, and PHS, PTA and federation.
 
@@ -29,6 +31,7 @@ AD **site topology**, when a **read-only DC** belongs in Azure, and how this dif
 |---|---|---|
 | **AZ-802** 1.1.b | Deploy and manage domain controllers in Azure | Core of this module |
 | **AZ-802** 1.1.c / 1.1.d | Deploy RODCs; manage account security on an RODC | RODC in Azure — see also [Module 02-01](../../02-active-directory/01-adds-deployment/README.md) |
+| **AZ-802** 1.1.e | Manage and troubleshoot FSMO roles | FSMO placement and PDC/time moves in a hybrid forest — see also [Module 02-04](../../02-active-directory/04-fsmo-and-replication/README.md) |
 | **AZ-802** 1.2.b | Configure and manage AD DS sites | Azure as a site — see also [Module 02-04](../../02-active-directory/04-fsmo-and-replication/README.md) |
 | Supplementary (AZ-800, retired 2026-09-30) | Implement and manage hybrid identities | Entra Connect Sync, Cloud Sync, sign-in methods; not on AZ-802 — confirm on learn.microsoft.com |
 
@@ -134,7 +137,35 @@ The pattern used in the labs: the VM gets a **system-assigned managed identity**
 (`http://169.254.169.254/metadata/identity/oauth2/token?resource=https://vault.azure.net`) and reads the DSRM and
 join secrets at run time. Nothing secret is written to the script, the command line history or the template.
 
-### 6. Hybrid identity synchronisation (Supplementary — not on AZ-802)
+### 6. FSMO placement and time in a hybrid forest
+
+| Role | Scope | Hybrid placement guidance |
+|---|---|---|
+| Schema master, Domain naming master | Forest | Forest root DC in the main datacenter; touched only during schema/domain changes |
+| PDC emulator | Domain | Where most users and the change process live (urgent password replication, lockout processing, GPO editing default, **time root** for the forest root domain) |
+| RID master | Domain | Same DC as the PDC emulator (both are domain-wide and lightly loaded) |
+| Infrastructure master | Domain | Irrelevant if every DC is a GC (common today); otherwise a non-GC DC |
+
+Rules for Azure: keep the roles where the administrative centre of gravity is; **transfer** (`Move-ADDirectoryServerOperationMasterRole`)
+the PDC emulator to an Azure DC only for planned events (datacenter shutdown, migration); **seize** (`-Force`) only
+when the holder will never return, and then never bring that DC back. When the PDC emulator of the forest root moves,
+the time root moves with it: configure the new holder with an external peer list and `/reliable:yes`, set the old
+holder to `/syncfromflags:domhier`, and make sure no DC follows the VM IC (host) time provider.
+
+```mermaid
+flowchart TD
+    NTP["External NTP peers"] --> PDC["Forest root PDC emulator<br/>/reliable:yes"]
+    PDC --> DC["Other DCs of the forest root<br/>NT5DS (domhier)"]
+    DC --> MEM["Members and clients<br/>NT5DS"]
+    PDC --> CHILD["PDC emulators of child domains"]
+    HOST["Hyper-V / Azure host clock<br/>VMICTimeProvider"] -. "disabled on DCs" .-x PDC
+```
+
+**Offline domain join** (`djoin /provision` on a DC, `djoin /requestODJ` on the server) joins a perimeter server
+without line of sight to a writable DC; combined with an RODC whose PRP allows that computer account, the server
+never talks to a writable DC. The blob contains the computer's password and must be handled as a secret.
+
+### 7. Hybrid identity synchronisation (Supplementary — not on AZ-802)
 
 | | Microsoft Entra Connect Sync | Microsoft Entra Cloud Sync |
 |---|---|---|
@@ -212,7 +243,9 @@ Add-ADDSReadOnlyDomainControllerAccount -DomainControllerAccountName AZ-RODC1 -D
 | `repadmin` error 1722 *RPC server unavailable* between HQ and Azure | NSG/firewall blocks RPC dynamic ports or 135 | `Test-NetConnection -Port 135`; NSG effective rules `az network nic list-effective-nsg` |
 | Event 1539/2095 or database warnings after host maintenance | NTDS on a disk with write caching | Move to a caching-None data disk (`ntdsutil files move`) or rebuild the DC |
 | Kerberos errors (KRB_AP_ERR_SKEW) on Azure DC | DC uses VM IC time provider | `w32tm /config /syncfromflags:domhier /update`; disable VMICTimeProvider for DCs |
-| Branch/app accounts cannot log on through Azure RODC when link down | Not in PRP allowed group or not cached | `Get-ADDomainControllerPasswordReplicationPolicyUsage -RevealedAccounts`; prepopulate |
+| Branch/app accounts cannot log on through Azure RODC when link down | Not in PRP allowed group, member of a denied group, or not cached | `Get-ADDomainControllerPasswordReplicationPolicyUsage -RevealedAccounts`; `Get-ADPrincipalGroupMembership`; prepopulate |
+| Perimeter clients report the Azure-wide site | The perimeter /24 subnet object is missing, so the /16 matches | `nltest /dsgetsite`; recreate the more specific subnet |
+| PDC transfer to Azure fails | Current holder offline or replication behind | Start the holder, `repadmin /replsummary`, transfer; seize only for permanent loss |
 
 ## Knowledge Check
 
@@ -296,13 +329,21 @@ It may reintroduce objects deleted elsewhere (lingering objects) and replication
 
 </details>
 
+**Q11.** HQ will be powered off for a day. Which FSMO role do you move to the Azure DC, with which cmdlet, and what else must change?
+
+<details><summary>Answer</summary>
+
+The PDC emulator (and usually the RID master with it), transferred with `Move-ADDirectoryServerOperationMasterRole -Identity AZ-DC1 -OperationMasterRole PDCEmulator,RIDMaster`. Because the forest-root PDC emulator is the time root, configure the Azure DC as the reliable source with external peers and set the HQ DC to follow the domain hierarchy; move both back after maintenance.
+
+</details>
+
 ## Labs
 
 | Lab | Level | Purpose |
 |---|---|---|
 | [win-lab-06-01-01-azure-dc-foundation](labs/win-lab-06-01-01-azure-dc-foundation/README.md) | 1 Fundamentals | Build a DC VM in Azure the supported way (static NIC IP, data disk with caching None, no public IP, VNet custom DNS), promote it and join a member through VNet DNS |
-| [win-lab-06-01-02-hq-to-azure-dc-extension](labs/win-lab-06-01-02-hq-to-azure-dc-extension/README.md) | 2 Intermediate | Extend a simulated on-premises forest into Azure: peering, Azure AD site/subnet/site link, unattended promotion with Key Vault and a managed identity, time hierarchy, and a domain-join ticket |
-| [win-lab-06-01-03-azure-rodc-and-site-fault-hunt](labs/win-lab-06-01-03-azure-rodc-and-site-fault-hunt/README.md) | 3 Advanced | RODC in an Azure perimeter site with a workload PRP, then a multi-fault hunt: wrong subnet mapping, blocked RPC ports, cached-credential failure during a link outage and a disk-caching audit |
+| [win-lab-06-01-02-hq-to-azure-dc-extension](labs/win-lab-06-01-02-hq-to-azure-dc-extension/README.md) | 2 Intermediate | Extend a simulated on-premises forest into Azure: peering, Azure AD site/subnet/site link, unattended promotion with Key Vault and a managed identity, FSMO placement with a PDC emulator transfer and back, time hierarchy, and a domain-join ticket |
+| [win-lab-06-01-03-azure-rodc-and-site-fault-hunt](labs/win-lab-06-01-03-azure-rodc-and-site-fault-hunt/README.md) | 3 Advanced | Staged RODC in an Azure perimeter site with a workload PRP and offline domain join, then a multi-fault hunt: wrong subnet mapping, blocked RPC ports, a PRP-denied service account and a disk-caching audit |
 
 Previous: [Module 05-05 — Backup and Disaster Recovery](../../05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) · Next: [Module 06-02 — Azure Arc and Hybrid Management](../02-azure-arc-and-hybrid-management/README.md).
 
