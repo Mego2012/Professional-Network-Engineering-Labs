@@ -1,0 +1,40 @@
+id: win-lab-03-02-04-dhcp-hot-standby-failover-operations
+title: "DHCP High Availability Operations: Hot Standby Failover, Reserve Pool, MCLT, Replication and Partner-Down Decisions"
+track: windows-server
+module: 03-network-services/02-dhcp-and-ipam
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 4.2.e Implement high availability for DHCP (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:4.2.e"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01, DHCP01 and DHCP02 (domain members, DHCP role authorized)"
+  - "Windows 11 Enterprise evaluation (90-day, free) for CL01 and CL02 (DHCP clients)"
+  - "Hypervisor: Hyper-V, VMware Workstation, VirtualBox (free) or GNS3/CML with self-built Windows QEMU images"
+summary: >-
+  DHCP01 (active) and DHCP02 (standby) share scope USERS 10.0.100.0/24 in hot-standby mode with a 10 % reserve, MCLT
+  1 hour and automatic state switchover. The learner compares it with load balance and split scope, replicates changes,
+  then handles four faults: unreplicated options, a one-sided reservation, clock skew and an active-server outage that
+  requires a partner-down decision.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC and DNS corp.example.com, 10.0.100.10"}
+  - name: DHCP01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DHCP active, 10.0.100.21"
+    config: scripts/New-DhcpHotStandbyLab.ps1
+  - {name: DHCP02, type: server, image: "Windows Server 2022/2025", role: "DHCP standby, 10.0.100.22"}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise", role: "DHCP client"}
+  - {name: CL02, type: workstation, image: "Windows 11 Enterprise", role: "DHCP client (new during outage)"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DHCP01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DHCP02:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "CL02:Ethernet", b: "LAB-SW:port5", subnet: "10.0.100.0/24"}
