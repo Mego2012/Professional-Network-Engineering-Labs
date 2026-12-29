@@ -1,0 +1,54 @@
+id: win-lab-02-02-04-service-accounts-and-group-hygiene
+title: Service Account Modernization and Group Hygiene - Kerberoastable Audit, gMSA and dMSA Migration, Scope Conversion and Token Size
+track: windows-server
+module: 02-active-directory/02-ous-users-and-groups
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "AZ-802: Create and manage AD DS users and groups; select and manage service accounts (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-742: Create and manage AD users, groups and service accounts (retired 2021-01-31)"
+objectives:
+  - "az-802:1.3.a"
+  - "az-802:1.3.c"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2025 evaluation (180 days) for DC01, SRV01 and SRV02 - dMSA needs Windows Server 2025 DCs and hosts"
+  - "Forest corp.example.com from win-lab-02-01-first-domain-controller with OU design from win-lab-02-02-ou-delegation-gmsa"
+  - "IIS role on SRV01 and SRV02 (included in Windows Server)"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free); about 10 GB RAM"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  Audit a domain for user-based service accounts with SPNs (Kerberoasting targets) and oversized group tokens, choose
+  the right account type per service, migrate a two-node IIS farm to a gMSA and a legacy service to a Windows Server
+  2025 dMSA, convert group scopes within the rules, audit who may create dMSA objects, and solve four injected faults:
+  a KDS root key that is not yet effective, a host missing from the gMSA retrieval group, a duplicate SPN and a
+  refused scope conversion.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - forest root DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS/GC, KDS root key - 10.0.100.10"
+    config: scripts/Get-LabServiceAccountInventory.ps1
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 with IIS"
+    os: "Windows Server 2025"
+    role: "Web node 1 (app pool), legacy ReportSvc service - 10.0.100.21"
+    config: scripts/Invoke-LabServiceAccountMigration.ps1
+  - name: SRV02
+    type: server
+    image: "Windows Server 2025 with IIS"
+    os: "Windows Server 2025"
+    role: "Web node 2 (app pool) - 10.0.100.22"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VMware VMnet / VirtualBox NAT Network"
+    role: "10.0.100.0/24, gateway 10.0.100.1"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV02:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
