@@ -1,0 +1,505 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.4.f
+questions:
+- id: ccnacbr-200-201-v1.2-2.4.f-q0001
+  difficulty: easy
+  type: single
+  question: What is alert data in security monitoring?
+  choices:
+  - id: A
+    text: Notifications generated when a detection rule matches activity
+    explanation: Correct. Alerts are judgments by tools that something suspicious happened.
+  - id: B
+    text: Raw packets stored for later analysis without any judgment about whether they are malicious
+    explanation: Incorrect. That is FPC.
+  - id: C
+    text: Counters of total traffic per hour
+    explanation: Incorrect. That is statistical data.
+  - id: D
+    text: DHCP lease records
+    explanation: Incorrect. That is log data.
+  answer:
+  - A
+  explanation: IDS/IPS, AV, EDR and SIEM correlation rules produce alert data.
+  references: &id001
+  - https://docs.suricata.io/en/latest/output/eve/eve-json-format.html
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0002
+  difficulty: easy
+  type: single
+  question: Which tool commonly generates network alert data?
+  choices:
+  - id: A
+    text: A DHCP server
+    explanation: Incorrect. DHCP assigns addresses.
+  - id: B
+    text: An NTP server
+    explanation: Incorrect. NTP synchronizes time.
+  - id: C
+    text: A print server
+    explanation: Incorrect. It manages printing.
+  - id: D
+    text: An intrusion detection system such as Snort or Suricata
+    explanation: Correct. IDS signatures produce alerts.
+  answer:
+  - D
+  explanation: Network IDS alerts usually include signature ID, addresses and a packet sample.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0003
+  difficulty: easy
+  type: single
+  question: What is a false positive alert?
+  choices:
+  - id: A
+    text: A missed attack that produced no alert at all from any tool
+    explanation: Incorrect. That is a false negative.
+  - id: B
+    text: A correct alert for a real attack
+    explanation: Incorrect. That is a true positive.
+  - id: C
+    text: An alert for activity that is not actually malicious
+    explanation: Correct. The rule fired on benign activity.
+  - id: D
+    text: An alert that was deleted
+    explanation: Incorrect. Deletion is not a classification.
+  answer:
+  - C
+  explanation: Tuning reduces false positives while keeping true positives.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0004
+  difficulty: easy
+  type: single
+  question: What is a false negative?
+  choices:
+  - id: A
+    text: An alert for benign traffic that analysts spent time investigating
+    explanation: Incorrect. That is a false positive.
+  - id: B
+    text: A real attack that did not trigger an alert
+    explanation: Correct. The detection missed it.
+  - id: C
+    text: A correctly ignored benign event
+    explanation: Incorrect. That is a true negative.
+  - id: D
+    text: An alert with low priority
+    explanation: Incorrect. Priority is separate.
+  answer:
+  - B
+  explanation: False negatives are dangerous because nothing prompts a response.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0005
+  difficulty: easy
+  type: single
+  question: Which field in an IDS alert identifies the rule that fired?
+  choices:
+  - id: A
+    text: TCP window size
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Signature ID (SID)
+    explanation: Correct. The SID identifies the rule.
+  - id: C
+    text: Ethernet CRC
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: DNS TTL
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Analysts read the rule logic to understand why it fired.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0006
+  difficulty: easy
+  type: single
+  question: Why is alert data often the starting point of an investigation?
+  choices:
+  - id: A
+    text: It points analysts to activity that matched known suspicious patterns
+    explanation: Correct. Alerts prioritize where to look.
+  - id: B
+    text: It contains all the evidence needed, so no other data is ever required
+    explanation: Incorrect. Alerts need context.
+  - id: C
+    text: It is the largest data type
+    explanation: Incorrect. It is small.
+  - id: D
+    text: It is always accurate
+    explanation: Incorrect. Alerts can be false positives.
+  answer:
+  - A
+  explanation: Analysts pivot from alerts to session, transaction and FPC data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (Suricata eve.json, simplified). What does the alert indicate?
+  exhibit: |
+    "event_type":"alert","src_ip":"10.9.4.21","dest_ip":"198.51.100.31","dest_port":443,
+    "alert":{"signature_id":2027865,"signature":"ET MALWARE Observed Cobalt Strike TLS JA3","severity":1,"action":"allowed"}
+  choices:
+  - id: A
+    text: The host was confirmed infected and automatically cleaned by Suricata without analyst action
+    explanation: Incorrect. IDS does not clean hosts.
+  - id: B
+    text: The traffic was blocked by an IPS
+    explanation: Incorrect. action is allowed.
+  - id: C
+    text: The alert is about a web application SQL injection
+    explanation: Incorrect. The signature is about Cobalt Strike TLS.
+  - id: D
+    text: A host may be running a Cobalt Strike beacon, and the traffic was not blocked
+    explanation: Correct. The signature matched and action is allowed.
+  answer:
+  - D
+  explanation: Severity 1 with allowed action needs urgent validation with endpoint data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two items help an analyst validate an IDS alert? (Choose two.)
+  choices:
+  - id: A
+    text: The packet capture or payload that triggered the rule
+    explanation: Correct. Payload shows what matched.
+  - id: B
+    text: The color of the SIEM dashboard
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Host logs showing whether the target was affected
+    explanation: Correct. Host data confirms impact.
+  - id: D
+    text: The name of the IDS vendor
+    explanation: Incorrect. Vendor name does not validate.
+  - id: E
+    text: The number of rules loaded
+    explanation: Incorrect. Rule count does not validate.
+  answer:
+  - A
+  - C
+  explanation: Validation combines alert context with independent evidence.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0009
+  difficulty: medium
+  type: single
+  question: What is alert fatigue?
+  choices:
+  - id: A
+    text: A condition where IDS sensors overheat after generating a large number of alerts in a short time
+    explanation: Incorrect. Not hardware.
+  - id: B
+    text: A tool that groups alerts
+    explanation: Incorrect. That is correlation.
+  - id: C
+    text: Analysts become desensitized by too many alerts, risking missed real threats
+    explanation: Correct. High alert volume reduces attention.
+  - id: D
+    text: An attack technique against SIEMs
+    explanation: Incorrect. It is a human factor.
+  answer:
+  - C
+  explanation: Tuning, correlation and automation reduce fatigue.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0010
+  difficulty: medium
+  type: single
+  question: Why does a SIEM correlate multiple alerts into one incident?
+  choices:
+  - id: A
+    text: To delete duplicate log sources from the network so they no longer send data
+    explanation: Incorrect. It does not delete sources.
+  - id: B
+    text: To encrypt alerts
+    explanation: Incorrect. Correlation does not encrypt.
+  - id: C
+    text: To reduce noise and show the full attack chain
+    explanation: Correct. Correlation links related events.
+  - id: D
+    text: To increase the number of alerts
+    explanation: Incorrect. It reduces them.
+  answer:
+  - C
+  explanation: Correlated incidents give analysts context.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0011
+  difficulty: medium
+  type: single
+  question: An IPS alert shows action "dropped" for an exploit attempt. What does this mean for investigation?
+  choices:
+  - id: A
+    text: The attacker has definitely given up and no further investigation is ever required
+    explanation: Incorrect. Attackers retry.
+  - id: B
+    text: The packet was blocked, but other attempts or earlier activity still need review
+    explanation: Correct. Blocking one attempt does not prove no compromise.
+  - id: C
+    text: The target host was infected
+    explanation: Incorrect. The packet was dropped.
+  - id: D
+    text: The IPS failed
+    explanation: Incorrect. Dropping shows it worked.
+  answer:
+  - B
+  explanation: Analysts check for other vectors and successful attempts.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0012
+  difficulty: medium
+  type: single
+  question: Which alert data comes from endpoints rather than the network?
+  choices:
+  - id: A
+    text: An EDR alert for a suspicious PowerShell command
+    explanation: Correct. EDR monitors host activity.
+  - id: B
+    text: A Suricata alert for a malicious TLS fingerprint observed on the network SPAN
+    explanation: Incorrect. That is network alert data.
+  - id: C
+    text: A NetFlow anomaly
+    explanation: Incorrect. That is network.
+  - id: D
+    text: A firewall deny
+    explanation: Incorrect. That is network.
+  answer:
+  - A
+  explanation: Endpoint alerts add process and user context.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0013
+  difficulty: medium
+  type: single
+  question: What does the priority or severity field in alert data help with?
+  choices:
+  - id: A
+    text: Determining the exact packet length of the traffic that triggered the rule
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Selecting encryption keys
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Choosing VLANs
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Ranking alerts so the most dangerous are handled first
+    explanation: Correct. Severity supports triage.
+  answer:
+  - D
+  explanation: Severity should be adjusted with asset criticality.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0014
+  difficulty: medium
+  type: single
+  question: Why can alert data alone be misleading?
+  choices:
+  - id: A
+    text: Alerts always contain complete payload and host details for every event that occurs
+    explanation: Incorrect. They often lack context.
+  - id: B
+    text: Alerts are generated only after successful attacks
+    explanation: Incorrect. Attempts also trigger alerts.
+  - id: C
+    text: Alerts are encrypted
+    explanation: Incorrect. They are not inherently encrypted.
+  - id: D
+    text: A rule match does not prove an attack succeeded
+    explanation: Correct. Alerts need validation.
+  answer:
+  - D
+  explanation: Context from other data types determines impact.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0015
+  difficulty: medium
+  type: single
+  question: Which term describes correctly ignoring benign traffic?
+  choices:
+  - id: A
+    text: True positive, because the detection system correctly chose to generate an alert
+    explanation: Incorrect. No alert was generated.
+  - id: B
+    text: False positive
+    explanation: Incorrect. That is an alert for benign activity.
+  - id: C
+    text: True negative
+    explanation: Correct. No alert for benign activity.
+  - id: D
+    text: False negative
+    explanation: Incorrect. That is a missed attack.
+  answer:
+  - C
+  explanation: The four outcomes describe detection accuracy.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which classification fits?
+  exhibit: |
+    Alert: "SQL Injection attempt" src=203.0.113.50 dst=10.50.0.10:80
+    Web server log: GET /search?q=O'Brien 200 (user searched for a surname)
+    No further suspicious requests from that source
+  choices:
+  - id: A
+    text: 'True positive: a successful SQL injection exfiltrated data from the database server'
+    explanation: Incorrect. No injection payload or data access appears.
+  - id: B
+    text: 'False positive: the apostrophe in a surname triggered the rule'
+    explanation: Correct. The request is a legitimate search.
+  - id: C
+    text: 'False negative: the attack was missed'
+    explanation: Incorrect. An alert was generated.
+  - id: D
+    text: 'True negative: no alert was generated'
+    explanation: Incorrect. An alert was generated.
+  answer:
+  - B
+  explanation: Validation against application logs identifies false positives and guides rule tuning.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two methods reduce false positives without creating blind spots? (Choose two.)
+  choices:
+  - id: A
+    text: Disable all high-volume signatures
+    explanation: Incorrect. That creates blind spots.
+  - id: B
+    text: Tune rules to the environment, for example by suppressing them for known scanners
+    explanation: Correct. Targeted suppression keeps other coverage.
+  - id: C
+    text: Stop collecting alerts at night
+    explanation: Incorrect. That creates blind spots.
+  - id: D
+    text: Enrich alerts with asset and vulnerability context
+    explanation: Correct. Context helps rank and filter.
+  - id: E
+    text: Delete old alerts daily
+    explanation: Incorrect. That loses history.
+  answer:
+  - B
+  - D
+  explanation: Precise tuning and enrichment improve signal quality.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0018
+  difficulty: hard
+  type: single
+  question: An IDS produced no alert during a confirmed intrusion that used a new exploit. Which explanation and response
+    fit best?
+  choices:
+  - id: A
+    text: A false negative, since no signature existed; add behavioral detection
+    explanation: Correct. Signature-based tools miss unknown attacks.
+  - id: B
+    text: A false positive, so the incident report should be closed and the intrusion record deleted
+    explanation: Incorrect. The intrusion is confirmed.
+  - id: C
+    text: A true negative, so no change is needed
+    explanation: Incorrect. An attack occurred.
+  - id: D
+    text: The IDS was working perfectly
+    explanation: Incorrect. It missed the attack.
+  answer:
+  - A
+  explanation: Layered detection compensates for signature gaps.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0019
+  difficulty: hard
+  type: single
+  question: Why do SOAR platforms consume alert data?
+  choices:
+  - id: A
+    text: To trigger automated playbooks such as enrichment and containment
+    explanation: Correct. Alerts start automated workflows.
+  - id: B
+    text: To generate full packet captures of every connection on the network automatically
+    explanation: Incorrect. SOAR orchestrates; it does not capture packets.
+  - id: C
+    text: To replace detection tools
+    explanation: Incorrect. SOAR depends on them.
+  - id: D
+    text: To encrypt the SIEM
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Automation speeds response while analysts focus on decisions.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0020
+  difficulty: hard
+  type: single
+  question: Which alert-handling practice improves the quality of alert data over time?
+  choices:
+  - id: A
+    text: Closing every alert automatically after 24 hours without looking at it
+    explanation: Incorrect. That hides true positives.
+  - id: B
+    text: Raising every alert to critical
+    explanation: Incorrect. That removes prioritization.
+  - id: C
+    text: Ignoring alerts from new sensors
+    explanation: Incorrect. That creates blind spots.
+  - id: D
+    text: Recording each alert's disposition and feeding it back into tuning
+    explanation: Correct. Feedback loops improve rules.
+  answer:
+  - D
+  explanation: Measuring true/false positive rates drives improvement.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0021
+  difficulty: hard
+  type: single
+  question: A single host triggers 300 low-severity alerts in an hour, each for a different signature. What is the best interpretation?
+  choices:
+  - id: A
+    text: Each alert is low severity, so the activity can be ignored even when it is combined into one view
+    explanation: Incorrect. Aggregation changes the picture.
+  - id: B
+    text: The IDS is broken and must be reinstalled
+    explanation: Incorrect. Not indicated.
+  - id: C
+    text: The volume and variety suggest scanning or an exploit kit; escalate
+    explanation: Correct. Many varied alerts from one source are significant together.
+  - id: D
+    text: The host is a domain controller doing normal work
+    explanation: Incorrect. Normal work does not hit 300 signatures.
+  answer:
+  - C
+  explanation: Correlation by source can elevate many low alerts to a high-priority incident.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.f-q0022
+  difficulty: medium
+  type: single
+  question: Which alert field helps an analyst decide quickly whether a vulnerable asset was targeted?
+  choices:
+  - id: A
+    text: The name of the analyst who wrote the original detection rule many years ago
+    explanation: Incorrect. Authorship does not show exposure.
+  - id: B
+    text: The destination host, matched against asset and vulnerability inventory
+    explanation: Correct. Knowing whether the target runs the vulnerable software sets priority.
+  - id: C
+    text: The alert's color in the console
+    explanation: Incorrect. Cosmetic only.
+  - id: D
+    text: The sensor's serial number
+    explanation: Incorrect. It does not show exposure.
+  answer:
+  - B
+  explanation: Enriching alerts with asset context separates real risk from noise.
+  references: *id001
+  source: original
