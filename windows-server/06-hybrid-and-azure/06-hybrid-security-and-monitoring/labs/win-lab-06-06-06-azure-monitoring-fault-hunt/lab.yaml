@@ -1,0 +1,42 @@
+id: win-lab-06-06-06-azure-monitoring-fault-hunt
+title: "Azure Monitoring Fault Hunt - DCR Association, Wrong Channel, Wrong Workspace, Alert Window, Silent Action Group and VM Insights Gaps"
+track: windows-server
+module: 06-hybrid-and-azure/06-hybrid-security-and-monitoring
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 7.1.f data collection rules; 7.1.g create alerts; 7.1.h VM insights"
+  - "Confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:7.1.f"
+  - "az-802:7.1.g"
+  - "az-802:7.1.h"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - "End state of lab 06-06-02 (law-lab-06-06, dcr-windows-basic, heartbeat and CPU alerts, ag-lab-oncall, VM insights on SRV01 and VM-AZ01)"
+  - "Azure subscription you own; cost drivers: Log Analytics ingestion, one B2s VM, a second small workspace for one fault"
+  - "Windows Server 2025 evaluation (180-day, free) x2; Az PowerShell 12.x+ with Az.Monitor"
+summary: >-
+  Monitoring for SRV01 and VM-AZ01 looks configured but an outage went unnoticed. Six injected faults - missing DCR
+  association, a non-existent event channel in the XPath, a DCR sending to the wrong workspace, an alert condition that
+  can never fire in time, an action group with no receivers and a removed VM insights association. Prove the pipeline
+  end to end with synthetic events and an answer key.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS corp.example.com, 10.0.100.10"}
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 evaluation + Azure Connected Machine agent"
+    role: "Arc-enabled server with AMA, 10.0.100.20"
+    config: scripts/Invoke-LabAzMonitorFault.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "rg-lab-06-06-02: law-lab-06-06, law-lab-other, DCRs, alerts, ag-lab-oncall; VM-AZ01"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "LAB-SW:uplink", b: "AZURE:nat0", note: "outbound HTTPS 443 only"}
