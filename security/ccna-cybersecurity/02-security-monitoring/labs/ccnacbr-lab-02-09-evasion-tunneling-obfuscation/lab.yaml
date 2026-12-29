@@ -1,0 +1,39 @@
+id: ccnacbr-lab-02-09-evasion-tunneling-obfuscation
+title: "Evasion and obfuscation hunt: DNS and ICMP tunnels, encrypted C2, rogue proxies, Tor, P2P, VXLAN encapsulation and encoded parameters"
+track: security
+module: ccna-cybersecurity/02-security-monitoring
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 2.9 Describe evasion and obfuscation techniques (tunneling, encryption, proxies)"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.3 Describe the impact of these technologies on data visibility (c tunneling, d TOR, f P2P, g encapsulation)"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.8 Describe endpoint-based attacks (C2)"
+objectives:
+  - "ccnacbr-200-201-v1.2:2.9"
+  - "ccnacbr-200-201-v1.2:2.3.c"
+  - "ccnacbr-200-201-v1.2:2.3.d"
+  - "ccnacbr-200-201-v1.2:2.3.f"
+  - "ccnacbr-200-201-v1.2:2.3.g"
+  - "ccnacbr-200-201-v1.2:2.8"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3]
+validation_status: static-review
+requirements:
+  - "Ubuntu Server 24.04 (free) for SENSOR with Suricata 7.x, tshark 4.x, tcpdump and Python 3 + scapy"
+  - "Optional: Ubuntu 24.04 VMs with iodine (DNS tunnel) and ptunnel-ng (ICMP tunnel), both free, to generate live tunnels between lab VMs"
+summary: >-
+  Hunt through a synthetic capture that hides a DNS tunnel, an ICMP tunnel, a jittered encrypted C2 channel, an
+  unapproved CONNECT proxy, Tor-like and P2P sessions, a VXLAN-encapsulated request and a base64-encoded URL
+  parameter. Use statistics (length, entropy, rhythm, fan-out), tshark filters and Suricata rules, then find the
+  planted sensor faults - a capture filter that drops ICMP and VXLAN, and decapsulation switched off.
+nodes:
+  - {name: SENSOR, type: server, image: "Ubuntu Server 24.04 (Suricata 7, tshark, tcpdump, scapy)", role: "Hunting sensor 10.20.99.50",
+     config: rules/evasion.rules}
+  - {name: TUN-CLIENT, type: vm, image: "Ubuntu 24.04 (iodine, ptunnel-ng) - optional", role: "Lab tunnel client 10.20.10.58"}
+  - {name: TUN-SERVER, type: vm, image: "Ubuntu 24.04 (iodined, ptunnel-ng) - optional", role: "Lab tunnel server 10.20.100.140"}
+  - {name: SW1, type: switch, image: "GNS3 Ethernet switch / hypervisor internal network", role: "Lab segment with a mirror port"}
+links:
+  - {a: "SENSOR:eth0", b: "SW1:port1", subnet: "10.20.0.0/16 lab segment"}
+  - {a: "TUN-CLIENT:eth0", b: "SW1:port2", subnet: "10.20.0.0/16 lab segment"}
+  - {a: "TUN-SERVER:eth0", b: "SW1:port3", subnet: "10.20.0.0/16 lab segment"}

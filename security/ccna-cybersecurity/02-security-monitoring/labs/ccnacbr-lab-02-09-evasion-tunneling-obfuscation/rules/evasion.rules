@@ -1,0 +1,13 @@
+# Lab 02-09 - evasion hunting rules (local SIDs 9009001-9009099). Teaching thresholds - tune on your baseline.
+# Encapsulation: only matches if the sensor decapsulates VXLAN (Suricata: decoder.vxlan.enabled, default true)
+alert tcp any any -> any 80 (msg:"LAB inner admin export request (seen after decapsulation)"; content:"GET /admin/export"; depth:17; classtype:policy-violation; sid:9009001; rev:1;)
+# DNS tunnelling to the lab tunnel domain; in production use length/entropy analytics instead of a domain name
+alert dns any any -> any any (msg:"LAB DNS query to tunnel domain (possible DNS tunnelling)"; dns.query; content:".t.exfil-lab.example"; endswith; threshold:type limit, track by_src, count 1, seconds 60; classtype:policy-violation; sid:9009002; rev:1;)
+# ICMP tunnelling: echo requests far larger than normal ping payloads
+alert icmp any any -> any any (msg:"LAB ICMP echo with large payload (possible ICMP tunnel)"; itype:8; dsize:>512; threshold:type limit, track by_src, count 1, seconds 60; classtype:policy-violation; sid:9009003; rev:1;)
+# Proxy evasion: CONNECT method sent to anything other than the approved proxy 10.20.99.80
+alert tcp any any -> !10.20.99.80 any (msg:"LAB HTTP CONNECT to a non-approved proxy"; content:"CONNECT "; depth:8; classtype:policy-violation; sid:9009004; rev:1;)
+# Tor default ORPort with a TLS record header (weak on its own - relays can use 443)
+alert tcp any any -> any 9001 (msg:"LAB TLS to port 9001 (possible Tor relay)"; content:"|16 03|"; depth:2; threshold:type limit, track by_src, count 1, seconds 300; classtype:policy-violation; sid:9009005; rev:1;)
+# P2P: BitTorrent handshake
+alert tcp any any -> any any (msg:"LAB BitTorrent handshake (P2P)"; content:"|13|BitTorrent protocol"; depth:20; threshold:type limit, track by_src, count 1, seconds 300; classtype:policy-violation; sid:9009006; rev:1;)
