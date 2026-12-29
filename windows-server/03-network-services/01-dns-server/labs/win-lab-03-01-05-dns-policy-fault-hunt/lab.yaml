@@ -1,0 +1,47 @@
+id: win-lab-03-01-05-dns-policy-fault-hunt
+title: "DNS Policy Fault Hunt: Client Subnets, Zone Scopes, Processing Order, Block Lists, Recursion Scopes and RRL"
+track: windows-server
+module: 03-network-services/01-dns-server
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 4.1.e Implement DNS policies (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:4.1.e"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01 and SRV-DNS02 (workgroup)"
+  - "Windows 11 Enterprise evaluation (90-day, free) for CL01 and CL02"
+  - "Forest corp.example.com on DC01 (any earlier DNS lab baseline)"
+  - "Hypervisor: Hyper-V, VMware Workstation, VirtualBox (free) or GNS3/CML with self-built Windows QEMU images"
+summary: >-
+  SRV-DNS02 answers www.app.example.com per site with client subnets and zone scopes, blocks an advertising domain,
+  allows recursion only on its internal address and limits response rates. Six layered faults (subnet mask, a
+  higher-priority catch-all policy, a missing scoped record, an over-broad block list, a recursion policy on the wrong
+  interface and a hostile RRL profile) are found with a per-site query matrix.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC and DNS corp.example.com, 10.0.100.10 (forwarder target)"}
+  - name: SRV-DNS02
+    type: server
+    image: "Windows Server 2022/2025 (workgroup)"
+    role: "Policy DNS server 10.0.100.13"
+    config: scripts/Initialize-DnsPolicyLab.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "HQ client 10.0.100.50, DNS 10.0.100.13"
+    config: scripts/Test-DnsPolicyMatrix.ps1
+  - name: CL02
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Branch client 10.0.100.200, DNS 10.0.100.13"
+    config: scripts/Test-DnsPolicyMatrix.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24 (HQ .0/25, BRANCH .128/25)"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-DNS02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL02:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
