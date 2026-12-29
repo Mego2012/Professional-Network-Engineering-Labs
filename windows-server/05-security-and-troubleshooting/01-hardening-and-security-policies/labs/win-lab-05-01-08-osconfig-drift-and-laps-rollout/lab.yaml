@@ -1,0 +1,33 @@
+id: win-lab-05-01-08-osconfig-drift-and-laps-rollout
+title: "OSConfig Drift Ownership and Windows LAPS Rollout - GPO vs OSConfig, Encrypted Passwords, Post-Authentication Actions and Four Tickets"
+track: windows-server
+module: 05-security-and-troubleshooting/01-hardening-and-security-policies
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 6.1.f Manage Windows Server security baseline by using OSConfig; 6.1.g Implement Windows LAPS"
+  - "Confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:6.1.f"
+  - "az-802:6.1.g"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) x3 - DC01 (domain functional level 2016 or later), SRV02, SRV03"
+  - "SRV02 with the OSConfig member server baseline from lab 05-01-07 (or apply it in task 1)"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Decide which channel owns each overlapping setting when a GPO and the OSConfig baseline disagree, then roll out
+  Windows LAPS to AD DS with password encryption, a delegated reader group and post-authentication actions, and close
+  four tickets about drift, unreadable passwords, a server that never backs up and a password that never rotates.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "AD DS, DNS, GPMC, 10.0.100.10", config: scripts/Set-LabLapsPolicy.ps1}
+  - {name: SRV02, type: server, image: "Windows Server 2025 evaluation", role: "Member server OU=Servers, OSConfig baseline, 10.0.100.21"}
+  - {name: SRV03, type: server, image: "Windows Server 2025 evaluation", role: "Member server OU=Staging, 10.0.100.22"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV03:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
