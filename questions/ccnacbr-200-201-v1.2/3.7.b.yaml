@@ -1,0 +1,504 @@
+certification: ccnacbr-200-201-v1.2
+topic: 3.7.b
+questions:
+- id: ccnacbr-200-201-v1.2-3.7.b-q0001
+  difficulty: easy
+  type: single
+  question: Why does a sandbox report list URLs contacted by a sample?
+  choices:
+  - id: A
+    text: They reveal download and C2 locations that can be blocked and hunted
+    explanation: Correct. Network destinations are valuable IOCs.
+  - id: B
+    text: They show which websites the analyst visited while writing the report for management
+    explanation: Incorrect. Not relevant.
+  - id: C
+    text: They prove the sample is benign
+    explanation: Incorrect. Not implied.
+  - id: D
+    text: They encrypt the sample
+    explanation: Incorrect. Not related.
+  answer:
+  - A
+  explanation: URLs from detonation feed proxy and DNS blocking.
+  references: &id001
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://www.rfc-editor.org/rfc/rfc3986
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0002
+  difficulty: easy
+  type: single
+  question: Which part of the URL http://cdn-update.example.net/a/b.php?id=7 is the host name?
+  choices:
+  - id: A
+    text: /a/b.php
+    explanation: Incorrect. That is the path.
+  - id: B
+    text: id=7
+    explanation: Incorrect. That is the query.
+  - id: C
+    text: http
+    explanation: Incorrect. That is the scheme.
+  - id: D
+    text: cdn-update.example.net
+    explanation: Correct. The authority part names the host.
+  answer:
+  - D
+  explanation: Analysts may block at the domain or the full URL level.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0003
+  difficulty: easy
+  type: single
+  question: What should analysts do before sharing a malicious URL in a report or chat?
+  choices:
+  - id: A
+    text: Shorten it with a public URL shortener so that it fits into the chat message more easily
+    explanation: Incorrect. Shorteners hide the destination and may expose data.
+  - id: B
+    text: Click it to test it
+    explanation: Incorrect. Risky.
+  - id: C
+    text: Defang it, for example hxxp://example[.]net
+    explanation: Correct. Defanging prevents accidental clicks.
+  - id: D
+    text: Encrypt it with the user's password
+    explanation: Incorrect. Unnecessary.
+  answer:
+  - C
+  explanation: Defanged indicators are a common safety practice.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0004
+  difficulty: easy
+  type: single
+  question: Which URL feature is a common indicator of malicious activity in a sandbox report?
+  choices:
+  - id: A
+    text: The use of HTTPS on a well-known software vendor's official update domain for patches
+    explanation: Incorrect. Usually legitimate.
+  - id: B
+    text: A raw IP address instead of a domain, such as http://203.0.113.9/x.exe
+    explanation: Correct. Direct IP downloads are unusual for legitimate software.
+  - id: C
+    text: A short path such as /
+    explanation: Incorrect. Not indicative alone.
+  - id: D
+    text: The scheme in lowercase
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - B
+  explanation: Executables downloaded from IPs are a strong red flag.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0005
+  difficulty: easy
+  type: single
+  question: What does a URL ending in .exe or .ps1 downloaded by a document suggest?
+  choices:
+  - id: A
+    text: The document is checking for spelling updates from the vendor's dictionary server
+    explanation: Incorrect. Not with .exe or .ps1.
+  - id: B
+    text: The document fetches a payload or script
+    explanation: Correct. Documents should not download executables.
+  - id: C
+    text: The document is printing
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: The document is being saved
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Payload URLs are key IOCs for proxy blocking and retrospective hunting.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0006
+  difficulty: easy
+  type: single
+  question: Which part of a URL often carries encoded victim data in C2 traffic?
+  choices:
+  - id: A
+    text: The query string or path parameters
+    explanation: Correct. Data can be encoded into parameters.
+  - id: B
+    text: The scheme, which carries a different value for each victim system in all cases
+    explanation: Incorrect. The scheme is http or https.
+  - id: C
+    text: The port number only
+    explanation: Incorrect. Ports carry no payload.
+  - id: D
+    text: The TLD only
+    explanation: Incorrect. Not used for data.
+  answer:
+  - A
+  explanation: Encoded parameters may contain host IDs or exfiltrated data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (sandbox network section). Which URL is most likely the C2 endpoint?
+  exhibit: |
+    GET http://www.example.com/ (connectivity check)
+    GET http://198.51.100.61/gate.php?id=5f2a&os=win10&av=def  (every 60 s)
+    GET https://login.microsoftonline.com/ (benign system traffic)
+  choices:
+  - id: A
+    text: http://www.example.com/, because it is the first request that the sample made after it started up
+    explanation: Incorrect. It is a connectivity check.
+  - id: B
+    text: https://login.microsoftonline.com/, because it is encrypted
+    explanation: Incorrect. Benign system traffic.
+  - id: C
+    text: None of them
+    explanation: Incorrect. The gate.php pattern is C2.
+  - id: D
+    text: http://198.51.100.61/gate.php, polled every 60 seconds with host details
+    explanation: Correct. Periodic check-ins with system info indicate C2.
+  answer:
+  - D
+  explanation: Separate benign background traffic from sample-specific requests.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two URL indicators from a sandbox report should be added to blocking lists? (Choose two.)
+  choices:
+  - id: A
+    text: The payload download URL used by the dropper
+    explanation: Correct. Blocks second stage.
+  - id: B
+    text: A Microsoft update URL contacted by the OS during detonation
+    explanation: Incorrect. Benign.
+  - id: C
+    text: The C2 domain contacted repeatedly
+    explanation: Correct. Blocks control.
+  - id: D
+    text: The sandbox vendor's telemetry URL
+    explanation: Incorrect. Benign.
+  - id: E
+    text: A connectivity check to a major search engine
+    explanation: Incorrect. Benign.
+  answer:
+  - A
+  - C
+  explanation: Blocking benign domains causes outages; validate before blocking.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0009
+  difficulty: medium
+  type: single
+  question: Why might blocking only the full URL be less effective than blocking the domain?
+  choices:
+  - id: A
+    text: Proxies cannot match full URLs, so URL blocks never work on any web gateway product
+    explanation: Incorrect. Many proxies match full URLs.
+  - id: B
+    text: Domains never change
+    explanation: Incorrect. They do change.
+  - id: C
+    text: Attackers can change paths while keeping the same domain
+    explanation: Correct. Paths change easily.
+  - id: D
+    text: Full URLs are always encrypted in DNS
+    explanation: Incorrect. DNS carries names, not URLs.
+  answer:
+  - C
+  explanation: Choose the blocking scope carefully to avoid collateral damage.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0010
+  difficulty: medium
+  type: single
+  question: Which URL in a report suggests a compromised legitimate website used to host malware?
+  choices:
+  - id: A
+    text: https://download.vendor.example/releases/agent-5.2.msi, the vendor's official software release channel
+    explanation: Incorrect. Likely legitimate.
+  - id: B
+    text: https://203.0.113.9/
+    explanation: Incorrect. Direct IP, but not a compromised site.
+  - id: C
+    text: https://www.local-bakery.example/wp-content/uploads/2026/inv.zip
+    explanation: Correct. Malware in a small business's WordPress uploads folder suggests compromise.
+  - id: D
+    text: http://localhost/
+    explanation: Incorrect. Local.
+  answer:
+  - C
+  explanation: Blocking the whole domain may affect a legitimate business; notify the owner.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0011
+  difficulty: medium
+  type: single
+  question: What does it mean if a sandbox report shows a URL with a URL-shortener domain?
+  choices:
+  - id: A
+    text: The sample is definitely benign because URL shorteners only allow approved destinations
+    explanation: Incorrect. They are often abused.
+  - id: B
+    text: The real destination is hidden behind a redirect
+    explanation: Correct. Shorteners mask the final URL.
+  - id: C
+    text: The sample uses DNS over HTTPS
+    explanation: Incorrect. Not implied.
+  - id: D
+    text: The sample is a browser extension
+    explanation: Incorrect. Not implied.
+  answer:
+  - B
+  explanation: Follow redirect chains in the report to find the final destination.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0012
+  difficulty: medium
+  type: single
+  question: Which URL characteristic suggests a phishing landing page in a detonation report?
+  choices:
+  - id: A
+    text: A look-alike domain such as micros0ft-login.example.net with a login path
+    explanation: Correct. Brand imitation is a phishing sign.
+  - id: B
+    text: A URL on the organization's own single sign-on domain that is listed in the company's DNS records
+    explanation: Incorrect. Legitimate.
+  - id: C
+    text: A URL with a port number of 443
+    explanation: Incorrect. Normal.
+  - id: D
+    text: A URL using HTTP/2
+    explanation: Incorrect. Normal.
+  answer:
+  - A
+  explanation: Report screenshots often confirm credential forms.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0013
+  difficulty: medium
+  type: single
+  question: Why do sandbox reports show the DNS queries alongside URLs?
+  choices:
+  - id: A
+    text: DNS queries contain the full content of files that were downloaded by the sample
+    explanation: Incorrect. They contain names only.
+  - id: B
+    text: DNS proves the sample is benign
+    explanation: Incorrect. Not implied.
+  - id: C
+    text: DNS replaces the need for URLs
+    explanation: Incorrect. Both are useful.
+  - id: D
+    text: Domains resolve to IPs that can be blocked and pivoted on
+    explanation: Correct. DNS ties names to infrastructure.
+  answer:
+  - D
+  explanation: Passive DNS reveals other domains on the same infrastructure.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0014
+  difficulty: medium
+  type: single
+  question: Which URL encoding trick might hide a malicious destination in a report?
+  choices:
+  - id: A
+    text: Using lowercase letters for the scheme and host name of the URL, as recommended by standards
+    explanation: Incorrect. Normal.
+  - id: B
+    text: Using HTTPS
+    explanation: Incorrect. Normal.
+  - id: C
+    text: Using a short path
+    explanation: Incorrect. Normal.
+  - id: D
+    text: Percent-encoding or using the @ character to disguise the real host
+    explanation: Correct. http://trusted.example@198.51.100.4/ goes to the IP.
+  answer:
+  - D
+  explanation: Parse URLs carefully to identify the real host.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0015
+  difficulty: medium
+  type: single
+  question: Which action is safest for investigating a malicious URL found in a sandbox report?
+  choices:
+  - id: A
+    text: Open it on the analyst's production workstation to see what the user saw during the attack
+    explanation: Incorrect. Risky.
+  - id: B
+    text: Forward it to all employees as an example
+    explanation: Incorrect. Risky.
+  - id: C
+    text: Analyze it in an isolated environment or with a URL analysis service
+    explanation: Correct. Isolation prevents infection.
+  - id: D
+    text: Post it unaltered on social media
+    explanation: Incorrect. Risky.
+  answer:
+  - C
+  explanation: Follow lab-only procedures for live indicators.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which conclusion is best supported?
+  exhibit: |
+    Sandbox redirects: hxxps://docs-share[.]example/view?id=88 -> 302 -> hxxps://cdn7[.]example/x/inv.iso
+    Proxy (company): 12 hosts requested docs-share[.]example/view?id=88 yesterday; 3 also fetched cdn7[.]example/x/inv.iso
+  choices:
+  - id: A
+    text: All twelve hosts are infected because they visited the first URL in the redirect chain
+    explanation: Incorrect. Only three downloaded the payload.
+  - id: B
+    text: Twelve users visited the lure; three downloaded the ISO payload and need host checks
+    explanation: Correct. The proxy data matches both sandbox stages.
+  - id: C
+    text: None are affected because the sandbox URLs are defanged
+    explanation: Incorrect. Defanging is only formatting.
+  - id: D
+    text: The sandbox report is wrong because the URLs use HTTPS
+    explanation: Incorrect. HTTPS does not affect validity.
+  answer:
+  - B
+  explanation: Hunting sandbox URLs in proxy logs scopes exposure precisely.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two pieces of URL data from a sandbox report best support infrastructure pivoting? (Choose two.)
+  choices:
+  - id: A
+    text: The sample's file name
+    explanation: Incorrect. Not infrastructure.
+  - id: B
+    text: The domain and its resolved IP addresses
+    explanation: Correct. Pivot through passive DNS.
+  - id: C
+    text: The sandbox VM's host name
+    explanation: Incorrect. Not attacker infrastructure.
+  - id: D
+    text: The TLS certificate observed for the HTTPS URL
+    explanation: Correct. Certificates link servers.
+  - id: E
+    text: The analyst's browser version
+    explanation: Incorrect. Not relevant.
+  answer:
+  - B
+  - D
+  explanation: Infrastructure pivots reveal related campaigns.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0018
+  difficulty: hard
+  type: single
+  question: A sandbox shows the sample contacting a URL on a popular cloud storage provider. What is the best response?
+  choices:
+  - id: A
+    text: Block the specific object or account, not the whole provider
+    explanation: Correct. Broad blocks disrupt business.
+  - id: B
+    text: Block the entire cloud provider domain for all users immediately and permanently
+    explanation: Incorrect. Excessive collateral damage.
+  - id: C
+    text: Ignore it because cloud providers are always trusted
+    explanation: Incorrect. They are often abused.
+  - id: D
+    text: Report the cloud provider as the attacker
+    explanation: Incorrect. The provider is abused, not the actor.
+  answer:
+  - A
+  explanation: Report abuse to the provider for takedown.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0019
+  difficulty: hard
+  type: single
+  question: Why might a sandbox report show no URLs even though the malware is known to use C2?
+  choices:
+  - id: A
+    text: The sample detected the sandbox or waited, so it never contacted C2
+    explanation: Correct. Evasion or delays hide network behavior.
+  - id: B
+    text: Malware never uses URLs, so the absence of URLs proves that C2 is not used by any sample
+    explanation: Incorrect. Many use URLs.
+  - id: C
+    text: The sandbox blocks all network logging
+    explanation: Incorrect. Not by design.
+  - id: D
+    text: C2 always uses USB devices
+    explanation: Incorrect. Not true.
+  answer:
+  - A
+  explanation: Longer runs or anti-evasion settings may reveal C2.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about URL parameters seen in C2 traffic in a sandbox report is correct?
+  choices:
+  - id: A
+    text: URL parameters are random every time and can never be used to write detection rules for C2
+    explanation: Incorrect. Often they are structured.
+  - id: B
+    text: Parameters are encrypted inside DNS
+    explanation: Incorrect. Not inside DNS.
+  - id: C
+    text: Parameters only appear in POST bodies
+    explanation: Incorrect. GET parameters appear in URLs.
+  - id: D
+    text: Repeated parameter patterns can become network signatures
+    explanation: Correct. Stable patterns support IDS rules.
+  answer:
+  - D
+  explanation: For example, a fixed gate.php?id= pattern can be detected in proxy logs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0021
+  difficulty: medium
+  type: single
+  question: Which proxy log search best checks whether any internal host contacted a C2 URL listed in a sandbox report?
+  choices:
+  - id: A
+    text: Search for the sample's file name in the proxy logs because proxies record the names of processes
+    explanation: Incorrect. Proxies do not log process names.
+  - id: B
+    text: Search the DHCP logs for the URL
+    explanation: Incorrect. DHCP does not record URLs.
+  - id: C
+    text: Search for the C2 domain and path across the report's time window and earlier
+    explanation: Correct. Domain and path matching finds contacts.
+  - id: D
+    text: Search switch logs for the URL
+    explanation: Incorrect. Switches do not log URLs.
+  answer:
+  - C
+  explanation: Retrospective searches find infections that predate the report.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.b-q0022
+  difficulty: medium
+  type: single
+  question: What does a sandbox URL with the path /wp-admin/css/colors/blue/ and an .exe file name most likely indicate?
+  choices:
+  - id: A
+    text: A legitimate WordPress theme update delivered by the official plugin repository
+    explanation: Incorrect. Updates do not serve .exe from theme folders.
+  - id: B
+    text: Malware hosted in a compromised WordPress site's directories
+    explanation: Correct. Attackers hide payloads in legitimate site paths.
+  - id: C
+    text: A CSS stylesheet
+    explanation: Incorrect. The file is an executable.
+  - id: D
+    text: A DNS record
+    explanation: Incorrect. Not a URL feature.
+  answer:
+  - B
+  explanation: Compromised sites are common hosting for malware.
+  references: *id001
+  source: original
