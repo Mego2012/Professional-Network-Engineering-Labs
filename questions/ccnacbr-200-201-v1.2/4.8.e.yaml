@@ -1,0 +1,578 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.8.e
+questions:
+- id: ccnacbr-200-201-v1.2-4.8.e-q0001
+  difficulty: easy
+  type: single
+  question: Which four fields make up the UDP header?
+  choices:
+  - id: A
+    text: Source port, destination port, sequence number and acknowledgement number for reliability
+    explanation: Incorrect. Sequence and acknowledgement numbers are TCP fields.
+  - id: B
+    text: Source port, destination port, length and checksum
+    explanation: Correct. UDP's 8-byte header has exactly these four 16-bit fields.
+  - id: C
+    text: Source address, destination address, TTL and protocol
+    explanation: Incorrect. These are IP header fields.
+  - id: D
+    text: Flags, window, urgent pointer and options
+    explanation: Incorrect. These are TCP fields.
+  answer:
+  - B
+  explanation: 'UDP is minimal: no handshake, no ordering, no retransmission.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0002
+  difficulty: easy
+  type: single
+  question: How long is the UDP header?
+  choices:
+  - id: A
+    text: 20 bytes, the same as the minimum TCP header, so that firewalls can parse both identically
+    explanation: Incorrect. TCP's minimum header is 20 bytes; UDP's is 8.
+  - id: B
+    text: 40 bytes
+    explanation: Incorrect. 40 bytes is the IPv6 base header.
+  - id: C
+    text: 8 bytes
+    explanation: Correct. Four 2-byte fields give an 8-byte header.
+  - id: D
+    text: 4 bytes
+    explanation: Incorrect. Four bytes would only hold the two ports.
+  answer:
+  - C
+  explanation: The UDP length field covers header plus data, minimum 8.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0003
+  difficulty: easy
+  type: single
+  question: Why is UDP preferred by attackers for reflection and amplification attacks?
+  choices:
+  - id: A
+    text: UDP encrypts the payload automatically, which hides the attack from all monitoring tools
+    explanation: Incorrect. UDP provides no encryption.
+  - id: B
+    text: UDP packets are always larger than TCP packets
+    explanation: Incorrect. Size depends on the application.
+  - id: C
+    text: UDP uses port 0 for every service
+    explanation: Incorrect. Services use their own ports.
+  - id: D
+    text: No handshake is needed, so the source address can be spoofed
+    explanation: Correct. Servers reply to whatever source the datagram claims.
+  answer:
+  - D
+  explanation: Connectionless protocols trust the source field, enabling reflection.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0004
+  difficulty: easy
+  type: single
+  question: Which list contains only services that commonly run over UDP?
+  choices:
+  - id: A
+    text: DNS queries, DHCP, NTP, SNMP and syslog
+    explanation: Correct. All of these commonly run over UDP.
+  - id: B
+    text: SSH, HTTPS over TCP, SMTP and IMAP, which need reliable delivery for their sessions
+    explanation: Incorrect. These use TCP.
+  - id: C
+    text: BGP and Telnet
+    explanation: Incorrect. BGP (TCP 179) and Telnet (TCP 23) use TCP.
+  - id: D
+    text: RDP, SSH and SMB
+    explanation: Incorrect. RDP mainly uses TCP 3389, and SSH and SMB use TCP.
+  answer:
+  - A
+  explanation: 'Know the UDP services and their ports: 53, 67/68, 69, 123, 161/162, 514.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0005
+  difficulty: easy
+  type: single
+  question: Which Wireshark display filter shows UDP traffic to port 161?
+  choices:
+  - id: A
+    text: tcp.dstport == 161 || tcp.srcport == 161, because SNMP always runs over TCP
+    explanation: Incorrect. SNMP normally uses UDP.
+  - id: B
+    text: udp.dstport == 161
+    explanation: Correct. This matches UDP datagrams sent to the SNMP agent port.
+  - id: C
+    text: ip.dst == 161
+    explanation: Incorrect. ip.dst takes an address.
+  - id: D
+    text: udp.length == 161
+    explanation: Incorrect. This matches datagram length.
+  answer:
+  - B
+  explanation: SNMP with community 'public' in clear text is a frequent finding.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0006
+  difficulty: easy
+  type: single
+  question: What does a UDP scan usually rely on to identify closed ports?
+  choices:
+  - id: A
+    text: TCP RST packets returned by the target for every UDP datagram sent to a closed port
+    explanation: Incorrect. TCP RSTs do not answer UDP probes.
+  - id: B
+    text: SYN-ACK packets
+    explanation: Incorrect. SYN-ACKs are TCP.
+  - id: C
+    text: ICMP Port Unreachable replies
+    explanation: Correct. A closed UDP port typically triggers ICMP type 3 code 3.
+  - id: D
+    text: ARP replies
+    explanation: Incorrect. ARP is Layer 2 resolution.
+  answer:
+  - C
+  explanation: No reply may mean open or filtered, which makes UDP scans slow and ambiguous.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What does the traffic show?
+  exhibit: |
+    10.107.9.9:40001 -> 10.107.2.30:67   UDP  len=8
+    10.107.2.30      -> 10.107.9.9       ICMP Destination unreachable (Port unreachable)
+    10.107.9.9:40001 -> 10.107.2.30:69   UDP  len=8
+    10.107.2.30      -> 10.107.9.9       ICMP Destination unreachable (Port unreachable)
+    10.107.9.9:40001 -> 10.107.2.30:161  SNMP get-request public
+    10.107.2.30:161  -> 10.107.9.9:40001 SNMP get-response sysDescr="Lab switch"
+  choices:
+  - id: A
+    text: A DNS amplification attack against 10.107.9.9 from many open resolvers on the Internet
+    explanation: Incorrect. There is one target and no DNS amplification.
+  - id: B
+    text: A TCP SYN scan
+    explanation: Incorrect. The probes are UDP.
+  - id: C
+    text: Normal NTP synchronisation
+    explanation: Incorrect. The probes go to many ports, not just 123.
+  - id: D
+    text: 'A UDP port scan: closed ports return ICMP Port Unreachable, and 161 may be open'
+    explanation: Correct. Most probes get ICMP unreachable; the SNMP reply shows port 161 open.
+  answer:
+  - D
+  explanation: 'UDP scan outcomes: application reply = open, ICMP unreachable = closed, silence = open or filtered.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two characteristics of a UDP flow suggest an amplification attack seen at the victim? (Choose two.)
+  choices:
+  - id: A
+    text: Very large UDP datagrams from many sources using the same service source port, such as 53 or 123
+    explanation: Correct. Reflectors answer from their service port with large replies.
+  - id: B
+    text: A completed three-way handshake
+    explanation: Incorrect. UDP has no handshake.
+  - id: C
+    text: No corresponding requests from the victim
+    explanation: Correct. The victim never asked; requests were spoofed by the attacker.
+  - id: D
+    text: Requests and replies of equal size
+    explanation: Incorrect. Amplification needs large replies to small requests.
+  - id: E
+    text: Traffic only to the victim's DNS resolver
+    explanation: Incorrect. Normal resolver traffic is not an attack sign.
+  answer:
+  - A
+  - C
+  explanation: 'Common amplifiers: DNS (53), NTP (123), SSDP (1900), memcached (11211), CLDAP (389), SNMP (161).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0009
+  difficulty: medium
+  type: single
+  question: What does the UDP length field contain?
+  choices:
+  - id: A
+    text: The length of the UDP header plus its data in bytes
+    explanation: Correct. It covers the 8-byte header and payload.
+  - id: B
+    text: The number of datagrams the sender will transmit in the current UDP conversation
+    explanation: Incorrect. UDP has no conversation length field.
+  - id: C
+    text: The length of the IP header
+    explanation: Incorrect. That is the IHL field in IPv4.
+  - id: D
+    text: The TTL
+    explanation: Incorrect. TTL is in the IP header.
+  answer:
+  - A
+  explanation: Mismatches between UDP length and IP payload length indicate malformed packets.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0010
+  difficulty: medium
+  type: single
+  question: A capture shows DHCP traffic from 0.0.0.0:68 to 255.255.255.255:67. Which statement is correct?
+  choices:
+  - id: A
+    text: This is a spoofed attack, because no legitimate host may send packets from 0.0.0.0 on any segment
+    explanation: Incorrect. DHCP explicitly uses 0.0.0.0 before address assignment.
+  - id: B
+    text: This is a normal DHCP client broadcast before it has an address
+    explanation: Correct. DHCP clients use UDP 68 and servers UDP 67.
+  - id: C
+    text: This is a DNS query
+    explanation: Incorrect. DNS uses port 53.
+  - id: D
+    text: This is a TCP SYN
+    explanation: Incorrect. The packet is UDP.
+  answer:
+  - B
+  explanation: Rogue DHCP servers answering these broadcasts can hijack clients; DHCP snooping mitigates it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0011
+  difficulty: medium
+  type: single
+  question: Why can't a stateful firewall track UDP in exactly the same way as TCP?
+  choices:
+  - id: A
+    text: UDP packets are encrypted, so the firewall cannot read the port numbers in the header
+    explanation: Incorrect. UDP is not encrypted.
+  - id: B
+    text: UDP has no ports
+    explanation: Incorrect. UDP has source and destination ports.
+  - id: C
+    text: UDP has no handshake or flags, so state is inferred from the 5-tuple and timeouts
+    explanation: Correct. Firewalls create pseudo-sessions for UDP and expire them after idle time.
+  - id: D
+    text: UDP is only used inside LANs
+    explanation: Incorrect. UDP crosses networks like TCP.
+  answer:
+  - C
+  explanation: UDP timeouts are typically short; long-lived UDP applications send keep-alives.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0012
+  difficulty: medium
+  type: single
+  question: An analyst sees syslog messages sent over UDP 514 from network devices. What is a security limitation of this transport?
+  choices:
+  - id: A
+    text: UDP 514 encrypts messages with a key that is shared by all devices on the network
+    explanation: Incorrect. Plain syslog is not encrypted.
+  - id: B
+    text: UDP cannot carry text
+    explanation: Incorrect. UDP carries any bytes.
+  - id: C
+    text: UDP syslog always duplicates every message
+    explanation: Incorrect. Duplication is not inherent.
+  - id: D
+    text: Messages can be lost or spoofed because UDP has no delivery guarantee or authentication
+    explanation: Correct. UDP syslog is unreliable and unauthenticated; TLS over TCP (RFC 5425) addresses this.
+  answer:
+  - D
+  explanation: Loss of logs during floods is a real risk for UDP syslog.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0013
+  difficulty: medium
+  type: single
+  question: What is the significance of a UDP checksum of 0x0000 in an IPv4 datagram?
+  choices:
+  - id: A
+    text: The sender did not compute a checksum, which IPv4 allows
+    explanation: Correct. Zero means 'no checksum' for UDP over IPv4; IPv6 generally requires one.
+  - id: B
+    text: The datagram is corrupt and must be dropped by every receiver because zero is never valid
+    explanation: Incorrect. Zero is valid in IPv4 meaning no checksum.
+  - id: C
+    text: The datagram is encrypted
+    explanation: Incorrect. Checksums do not indicate encryption.
+  - id: D
+    text: The datagram is a TCP segment
+    explanation: Incorrect. The header is UDP.
+  answer:
+  - A
+  explanation: Know protocol rules to avoid flagging valid but unusual values as attacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0014
+  difficulty: medium
+  type: single
+  question: Which application protocol runs over UDP 443 and carries HTTP/3?
+  choices:
+  - id: A
+    text: DTLS for SIP, which replaced HTTPS on port 443 in recent browsers
+    explanation: Incorrect. DTLS secures datagram protocols but is not HTTP/3's transport.
+  - id: B
+    text: QUIC
+    explanation: Correct. QUIC is a UDP-based transport with built-in TLS 1.3, used by HTTP/3.
+  - id: C
+    text: TFTP
+    explanation: Incorrect. TFTP uses UDP 69.
+  - id: D
+    text: NTP
+    explanation: Incorrect. NTP uses UDP 123.
+  answer:
+  - B
+  explanation: Visibility tools must handle QUIC or policies must force fallback to TCP.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0015
+  difficulty: medium
+  type: single
+  question: A host sends UDP datagrams to an external server on port 53, but the payload is not valid DNS. What does this suggest?
+  choices:
+  - id: A
+    text: A normal DNS query from a host that is configured to use an external resolver on the Internet
+    explanation: Incorrect. A normal query would be valid DNS.
+  - id: B
+    text: A DHCP renewal
+    explanation: Incorrect. DHCP uses 67/68.
+  - id: C
+    text: A non-DNS protocol using port 53 to slip through egress rules
+    explanation: Correct. Port 53 is often allowed outbound; malware may use it for custom C2.
+  - id: D
+    text: A UDP checksum error
+    explanation: Incorrect. Checksums do not change payload format.
+  answer:
+  - C
+  explanation: Validate protocol conformance, not just ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0016
+  difficulty: medium
+  type: single
+  question: What is TFTP's security weakness, as seen in packet captures?
+  choices:
+  - id: A
+    text: TFTP requires strong passwords that are sent in clear text during the login handshake
+    explanation: Incorrect. TFTP has no login at all.
+  - id: B
+    text: TFTP uses TCP 69
+    explanation: Incorrect. TFTP uses UDP.
+  - id: C
+    text: TFTP only works with IPv6
+    explanation: Incorrect. TFTP works with IPv4 and IPv6.
+  - id: D
+    text: No authentication or encryption, so files and file names are visible and accessible
+    explanation: Correct. TFTP (UDP 69) transfers files in clear text without login.
+  answer:
+  - D
+  explanation: Attackers use TFTP to pull network device configs or push tools; Export Objects > TFTP recovers the files.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the amplification factor, and what type of attack is it?
+  exhibit: |
+    Spoofed query (seen at resolver):   192.0.2.80:44321 -> 198.51.100.53:53  DNS ANY example.org   frame 68 bytes
+    Response (seen at victim 192.0.2.80): 198.51.100.53:53 -> 192.0.2.80:44321  DNS ANY response     frame 3,400 bytes
+    Victim sees 120,000 such responses per second from 9,000 resolvers.
+  choices:
+  - id: A
+    text: About 50x; a DNS amplification attack using ANY queries
+    explanation: Correct. 3,400-byte responses to 68-byte queries is a ratio of 50.
+  - id: B
+    text: About 2x; a normal DNS lookup for a large TXT record by the victim's own resolver
+    explanation: Incorrect. The ratio is about 50, and the victim did not send the queries.
+  - id: C
+    text: About 50x; an NTP amplification attack
+    explanation: Incorrect. The traffic is DNS on port 53.
+  - id: D
+    text: No amplification; the sizes are equal
+    explanation: Incorrect. The responses are much larger than the queries.
+  answer:
+  - A
+  explanation: Amplification factor = response size / request size; ANY and DNSSEC responses are popular because they are large.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0018
+  difficulty: hard
+  type: single
+  question: A capture shows a host receiving a burst of UDP datagrams to random high ports from many sources, followed by a flood of ICMP Port Unreachable messages leaving the host. What is the effect on the host?
+  choices:
+  - id: A
+    text: Normal VoIP traffic, since VoIP uses random high UDP ports and the host is rejecting a few calls
+    explanation: Incorrect. VoIP uses negotiated ports, not random floods from many sources.
+  - id: B
+    text: A UDP flood forcing the host to spend resources answering with ICMP unreachable messages
+    explanation: Correct. Random ports are closed, so the host generates an ICMP reply for each datagram.
+  - id: C
+    text: A TCP SYN flood
+    explanation: Incorrect. The datagrams are UDP.
+  - id: D
+    text: A DNS zone transfer
+    explanation: Incorrect. Zone transfers use TCP.
+  answer:
+  - B
+  explanation: Rate-limiting ICMP unreachables reduces the cost of UDP floods.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two UDP-related observations indicate a rogue DHCP server on a LAN? (Choose two.)
+  choices:
+  - id: A
+    text: DHCP DISCOVER broadcasts from clients
+    explanation: Incorrect. Discovers are normal.
+  - id: B
+    text: DHCP OFFER messages from an IP address that is not an authorised DHCP server
+    explanation: Correct. Offers on UDP 67 from unknown hosts indicate a rogue server.
+  - id: C
+    text: DHCP traffic on UDP 67/68
+    explanation: Incorrect. These are normal DHCP ports.
+  - id: D
+    text: Clients receiving a default gateway or DNS server address that differs from the standard
+    explanation: Correct. Rogue servers hand out attacker-controlled gateways or resolvers.
+  - id: E
+    text: Clients renewing leases at half the lease time
+    explanation: Incorrect. This is normal renewal.
+  answer:
+  - B
+  - D
+  explanation: DHCP snooping trusts only uplink ports for server messages.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is most likely happening?
+  exhibit: |
+    10.107.9.9:40100 -> 10.107.0.2:161  SNMP get-request community=public
+    10.107.9.9:40100 -> 10.107.0.2:161  SNMP get-request community=private
+    10.107.9.9:40100 -> 10.107.0.2:161  SNMP get-request community=cisco
+    10.107.9.9:40100 -> 10.107.0.2:161  SNMP get-request community=netadmin
+    10.107.0.2:161   -> 10.107.9.9:40100 SNMP get-response sysName="lab-sw02"
+  choices:
+  - id: A
+    text: A network management station polling interface counters with its configured community string
+    explanation: Incorrect. A legitimate NMS uses one configured community.
+  - id: B
+    text: A syslog flood
+    explanation: Incorrect. The traffic is SNMP on UDP 161.
+  - id: C
+    text: SNMP brute forcing of community strings against a switch
+    explanation: Correct. Repeated get-requests with changing community strings, mostly ignored, indicate guessing.
+  - id: D
+    text: A TFTP transfer
+    explanation: Incorrect. TFTP uses UDP 69.
+  answer:
+  - C
+  explanation: SNMPv1/v2c communities are clear-text passwords; use SNMPv3 and ACLs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0021
+  difficulty: hard
+  type: single
+  question: Why is UDP-based DNS more vulnerable to cache poisoning than TCP-based DNS?
+  choices:
+  - id: A
+    text: UDP DNS responses are encrypted with a weak key that attackers can crack quickly
+    explanation: Incorrect. Plain DNS is not encrypted.
+  - id: B
+    text: UDP DNS always uses port 0
+    explanation: Incorrect. DNS servers use 53.
+  - id: C
+    text: TCP DNS cannot be used by resolvers
+    explanation: Incorrect. TCP DNS is used for large responses and transfers.
+  - id: D
+    text: Without a handshake, forged responses only need to match the transaction ID and port
+    explanation: Correct. Attackers race to deliver a spoofed reply with the right ID and source port before the real one.
+  answer:
+  - D
+  explanation: Transaction ID plus source port randomisation, and DNSSEC validation, defend against poisoning.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.e-q0022
+  difficulty: hard
+  type: single
+  question: A firewall allows UDP 53 out from all hosts. A capture shows one workstation sending 200 MB per hour of UDP 53 to an external IP that is not a public resolver, with high-entropy payloads that do not parse as DNS. What is the best response?
+  choices:
+  - id: A
+    text: Treat it as a covert channel, restrict DNS egress to the internal resolvers and investigate the host
+    explanation: Correct. Large, non-conformant UDP 53 traffic to an unknown host indicates misuse of an allowed port.
+  - id: B
+    text: Increase the firewall's UDP timeout so that the long-running session is tracked more efficiently
+    explanation: Incorrect. This ignores the security problem.
+  - id: C
+    text: Allow it because UDP 53 is a trusted port
+    explanation: Incorrect. Ports are not trust guarantees.
+  - id: D
+    text: Block all UDP everywhere
+    explanation: Incorrect. This would break DNS, NTP and other services.
+  answer:
+  - A
+  explanation: Restricting egress DNS to approved resolvers removes a common tunnelling path.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://www.rfc-editor.org/rfc/rfc8085
+  source: original
