@@ -1,0 +1,43 @@
+id: ccnacbr-lab-02-03-attack-surface-network-web-attacks
+title: "Attack surface vs vulnerability, then network (SYN flood, DDoS, ARP MITM) and web (SQLi, command injection, XSS) attacks in an isolated lab"
+track: security
+module: ccna-cybersecurity/02-security-monitoring
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 2.1 Compare attack surface and vulnerability"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.5 Describe network attacks (protocol-based, DoS, DDoS, MITM)"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.6 Describe web application attacks (SQL injection, command injection, XSS)"
+objectives:
+  - "ccnacbr-200-201-v1.2:2.1"
+  - "ccnacbr-200-201-v1.2:2.5"
+  - "ccnacbr-200-201-v1.2:2.6"
+scope: exam
+platforms: [gns3, cml, eve-ng, virtualbox]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 and IOSvL2 15.2 for SW1 (CML reference images); DAI and SPAN support in IOSvL2 varies by release"
+  - "Kali Linux (free) for KALI with nmap, hping3, dsniff (arpspoof), curl"
+  - "Ubuntu Server 24.04 (free) for WEB1 with Docker and the DVWA training application (deliberately vulnerable - isolated lab only)"
+  - "Ubuntu 24.04 (free) for CL1 and SENSOR (tcpdump, Suricata with the free ET Open rule set, Python 3 + scapy)"
+summary: >-
+  Map the attack surface of a deliberately vulnerable web server and separate it from its vulnerabilities, then
+  run a rate-limited SYN flood, a spoofed-source flood, an ARP-spoofing man-in-the-middle and SQL injection,
+  command injection and reflected XSS against lab-owned systems, and find each attack in captures, flows,
+  ARP tables, web logs and IDS alerts. Mitigate with SYN cookies, Dynamic ARP Inspection and DVWA's higher
+  security level.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Router-on-a-stick 10.20.10.1 / 10.20.100.1"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch: SPAN, Dynamic ARP Inspection"}
+  - {name: KALI, type: workstation, image: "Kali Linux 2025.x", role: "Lab attacker 10.20.10.66 (MAC 02:00:00:00:00:66)"}
+  - {name: CL1, type: workstation, image: "Ubuntu 24.04 Desktop", role: "Victim user 10.20.10.21 (MAC 02:00:00:00:00:21)"}
+  - {name: WEB1, type: server, image: "Ubuntu Server 24.04 + Docker (DVWA)", role: "Target web server 10.20.100.20"}
+  - {name: SENSOR, type: server, image: "Ubuntu Server 24.04 (tcpdump, Suricata)", role: "10.20.99.50; eth1 SPAN", config: scripts/attack_triage.py}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "SW1:GigabitEthernet0/0", subnet: "802.1Q trunk VLAN 10,99,100"}
+  - {a: "SW1:GigabitEthernet0/1", b: "CL1:eth0", subnet: "10.20.10.0/24"}
+  - {a: "SW1:GigabitEthernet0/2", b: "KALI:eth0", subnet: "10.20.10.0/24"}
+  - {a: "SW1:GigabitEthernet0/3", b: "WEB1:eth0", subnet: "10.20.100.0/24"}
+  - {a: "SW1:GigabitEthernet1/0", b: "SENSOR:eth0", subnet: "10.20.99.0/24"}
+  - {a: "SW1:GigabitEthernet1/1", b: "SENSOR:eth1", note: "SPAN destination"}
