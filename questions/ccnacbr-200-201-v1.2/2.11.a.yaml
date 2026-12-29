@@ -1,0 +1,515 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.11.a
+questions:
+- id: ccnacbr-200-201-v1.2-2.11.a-q0001
+  difficulty: easy
+  type: single
+  question: What does a TLS cipher suite define?
+  choices:
+  - id: A
+    text: The set of algorithms used to protect a session
+    explanation: Correct. Cipher suites name algorithms for encryption, integrity and (in TLS 1.2) key exchange and authentication.
+  - id: B
+    text: The list of trusted root certificate authorities stored in the operating system's trust store
+    explanation: Incorrect. That is the trust store.
+  - id: C
+    text: The server's IP address and port
+    explanation: Incorrect. Not part of a cipher suite.
+  - id: D
+    text: The user's password policy
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Client and server negotiate a cipher suite during the handshake.
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc8446
+  - https://www.rfc-editor.org/rfc/rfc5246
+  - https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0002
+  difficulty: easy
+  type: single
+  question: In the TLS 1.2 suite TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, what does ECDHE indicate?
+  choices:
+  - id: A
+    text: The bulk encryption algorithm used to protect application data during the session
+    explanation: Incorrect. That is AES_256_GCM.
+  - id: B
+    text: The hash used for the PRF
+    explanation: Incorrect. That is SHA384.
+  - id: C
+    text: The certificate signature algorithm
+    explanation: Incorrect. That is RSA here.
+  - id: D
+    text: The key exchange algorithm
+    explanation: Correct. ECDHE is ephemeral elliptic-curve Diffie-Hellman.
+  answer:
+  - D
+  explanation: The suite name lists key exchange, authentication, cipher and hash.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0003
+  difficulty: easy
+  type: single
+  question: In TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384, which part is the symmetric cipher?
+  choices:
+  - id: A
+    text: ECDHE
+    explanation: Incorrect. That is key exchange.
+  - id: B
+    text: RSA
+    explanation: Incorrect. That is authentication.
+  - id: C
+    text: AES_256_GCM
+    explanation: Correct. AES-256 in GCM mode encrypts the data.
+  - id: D
+    text: SHA384
+    explanation: Incorrect. That is the hash.
+  answer:
+  - C
+  explanation: GCM is an AEAD mode providing encryption and integrity.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0004
+  difficulty: easy
+  type: single
+  question: Which TLS 1.3 cipher suite format is correct?
+  choices:
+  - id: A
+    text: TLS_RSA_WITH_RC4_128_MD5
+    explanation: Incorrect. That is an obsolete TLS 1.0-era suite.
+  - id: B
+    text: TLS_AES_128_GCM_SHA256
+    explanation: Correct. TLS 1.3 suites name only the AEAD cipher and hash.
+  - id: C
+    text: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+    explanation: Incorrect. That is a TLS 1.2-style suite.
+  - id: D
+    text: SSL_DES_CBC_SHA
+    explanation: Incorrect. That is an SSL-era suite.
+  answer:
+  - B
+  explanation: In TLS 1.3, key exchange and signature algorithms are negotiated separately.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0005
+  difficulty: easy
+  type: single
+  question: Which component of a cipher suite provides perfect forward secrecy?
+  choices:
+  - id: A
+    text: Static RSA key transport
+    explanation: Incorrect. RSA key transport lacks forward secrecy.
+  - id: B
+    text: An ephemeral key exchange such as ECDHE or DHE
+    explanation: Correct. New keys per session protect past traffic.
+  - id: C
+    text: The MD5 hash
+    explanation: Incorrect. Hashes do not provide forward secrecy.
+  - id: D
+    text: The CBC mode
+    explanation: Incorrect. Cipher modes do not provide it.
+  answer:
+  - B
+  explanation: TLS 1.3 requires ephemeral key exchange.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0006
+  difficulty: easy
+  type: single
+  question: Who chooses the cipher suite in a TLS handshake?
+  choices:
+  - id: A
+    text: The server selects from the list the client offers
+    explanation: Correct. The ClientHello lists options; the ServerHello picks one.
+  - id: B
+    text: The client alone, without the server seeing any options or being able to refuse any of them
+    explanation: Incorrect. The server selects.
+  - id: C
+    text: The certificate authority
+    explanation: Incorrect. CAs are not involved.
+  - id: D
+    text: The DNS server
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Server configuration determines preference order.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. Which statement is correct?
+  exhibit: |
+    Client Hello cipher suites: TLS_AES_256_GCM_SHA384, TLS_CHACHA20_POLY1305_SHA256, TLS_AES_128_GCM_SHA256
+    Server Hello: version TLS 1.3, cipher TLS_AES_128_GCM_SHA256, key_share x25519
+  choices:
+  - id: A
+    text: The server chose ChaCha20-Poly1305 because it appeared second in the client's list of offered suites
+    explanation: Incorrect. The ServerHello shows AES-128-GCM.
+  - id: B
+    text: The session uses RSA key transport
+    explanation: Incorrect. TLS 1.3 uses ephemeral (EC)DHE.
+  - id: C
+    text: The session is not encrypted
+    explanation: Incorrect. AEAD encryption is in use.
+  - id: D
+    text: The server chose AES-128-GCM with SHA-256 and X25519 key exchange
+    explanation: Correct. The ServerHello shows the cipher and key share group.
+  answer:
+  - D
+  explanation: Analysts read negotiated parameters from the ServerHello.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0008
+  difficulty: medium
+  type: multiple
+  question: Which cipher suite components should a security assessment flag as weak? (Choose two.)
+  choices:
+  - id: A
+    text: RC4
+    explanation: Correct. RC4 has known biases and is prohibited in TLS.
+  - id: B
+    text: AES-256-GCM
+    explanation: Incorrect. Strong.
+  - id: C
+    text: 3DES (DES-CBC3)
+    explanation: Correct. 3DES has a 64-bit block size, vulnerable to Sweet32.
+  - id: D
+    text: ChaCha20-Poly1305
+    explanation: Incorrect. Strong.
+  - id: E
+    text: ECDHE
+    explanation: Incorrect. Strong key exchange.
+  answer:
+  - A
+  - C
+  explanation: Removing weak suites reduces downgrade and decryption risks.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc7465
+  - https://www.rfc-editor.org/rfc/rfc8446
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0009
+  difficulty: medium
+  type: single
+  question: Why is a suite using "NULL" encryption a concern?
+  choices:
+  - id: A
+    text: It uses the strongest encryption available and slows down performance significantly
+    explanation: Incorrect. It uses no encryption.
+  - id: B
+    text: It disables certificates entirely
+    explanation: Incorrect. Certificates may still be used.
+  - id: C
+    text: Data is authenticated but sent unencrypted
+    explanation: Correct. NULL cipher provides no confidentiality.
+  - id: D
+    text: It only works on IPv6
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Servers should never negotiate NULL ciphers.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0010
+  difficulty: medium
+  type: single
+  question: What does the "GCM" in a cipher suite indicate?
+  choices:
+  - id: A
+    text: A hashing algorithm used only to sign certificates issued by public certificate authorities
+    explanation: Incorrect. GCM is a cipher mode.
+  - id: B
+    text: A key exchange method
+    explanation: Incorrect. Not key exchange.
+  - id: C
+    text: An authenticated encryption mode providing confidentiality and integrity
+    explanation: Correct. GCM is an AEAD mode.
+  - id: D
+    text: A compression method
+    explanation: Incorrect. Not compression.
+  answer:
+  - C
+  explanation: AEAD modes such as GCM and ChaCha20-Poly1305 are required in TLS 1.3.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0011
+  difficulty: medium
+  type: single
+  question: Why does TLS 1.3 have far fewer cipher suites than TLS 1.2?
+  choices:
+  - id: A
+    text: TLS 1.3 does not encrypt data, so only a few suites are needed for authentication alone
+    explanation: Incorrect. It encrypts data.
+  - id: B
+    text: It removed weak options and separated key exchange and signatures
+    explanation: Correct. Simplification improves security.
+  - id: C
+    text: TLS 1.3 only supports RSA key exchange
+    explanation: Incorrect. It removed RSA key transport.
+  - id: D
+    text: TLS 1.3 is limited to one hash algorithm
+    explanation: Incorrect. It supports SHA-256 and SHA-384.
+  answer:
+  - B
+  explanation: TLS 1.3 defines five suites in RFC 8446.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0012
+  difficulty: medium
+  type: single
+  question: Which tool command lists the cipher suites a server supports?
+  choices:
+  - id: A
+    text: nmap --script ssl-enum-ciphers -p 443 host
+    explanation: Correct. The NSE script enumerates supported ciphers.
+  - id: B
+    text: ping -c 4 host to check whether ICMP replies come back from the server
+    explanation: Incorrect. Ping tests reachability.
+  - id: C
+    text: traceroute host
+    explanation: Incorrect. Shows the path.
+  - id: D
+    text: nslookup host
+    explanation: Incorrect. Resolves names.
+  answer:
+  - A
+  explanation: Run such scans only against authorized systems.
+  references:
+  - https://nmap.org/nsedoc/scripts/ssl-enum-ciphers.html
+  - https://www.rfc-editor.org/rfc/rfc8446
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0013
+  difficulty: medium
+  type: single
+  question: In TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256, what does ECDSA indicate?
+  choices:
+  - id: A
+    text: The bulk data is encrypted with elliptic-curve cryptography instead of a symmetric cipher
+    explanation: Incorrect. AES encrypts data.
+  - id: B
+    text: The client uses a password
+    explanation: Incorrect. Not part of the suite.
+  - id: C
+    text: The session is compressed
+    explanation: Incorrect. Not part of the suite.
+  - id: D
+    text: The server authenticates with an ECDSA certificate
+    explanation: Correct. ECDSA is the signature algorithm.
+  answer:
+  - D
+  explanation: The certificate key type must match the suite's authentication algorithm.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0014
+  difficulty: medium
+  type: single
+  question: What risk do export-grade cipher suites pose?
+  choices:
+  - id: A
+    text: They require hardware tokens that most clients do not have installed, which breaks access
+    explanation: Incorrect. Not the risk.
+  - id: B
+    text: They only work on mobile phones
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: They hide the server name
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Short keys that attackers can force and break
+    explanation: Correct. Downgrade attacks like FREAK and Logjam abused them.
+  answer:
+  - D
+  explanation: Export suites must be disabled on every server and client that still offers them.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0015
+  difficulty: medium
+  type: single
+  question: Why does a monitoring analyst care about the negotiated cipher suite?
+  choices:
+  - id: A
+    text: It reveals the plaintext content of the session when the suite is known to the analyst
+    explanation: Incorrect. It does not reveal content.
+  - id: B
+    text: It shows the user's password
+    explanation: Incorrect. It does not.
+  - id: C
+    text: Weak or unusual suites may indicate outdated software or malware
+    explanation: Correct. Cipher choices help identify clients and risk.
+  - id: D
+    text: It identifies the physical location of the server
+    explanation: Incorrect. It does not.
+  answer:
+  - C
+  explanation: Cipher lists are part of JA3/JA4 fingerprints.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit from a TLS scan. Which issue should be reported?
+  exhibit: |
+    TLSv1.2:
+      TLS_RSA_WITH_AES_128_CBC_SHA (rsa 2048) - A
+      TLS_RSA_WITH_3DES_EDE_CBC_SHA (rsa 2048) - C
+      TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (secp256r1) - A
+    warnings: 64-bit block cipher 3DES vulnerable to SWEET32 attack
+  choices:
+  - id: A
+    text: The server is fully secure because it offers at least one strong ECDHE suite to every client
+    explanation: Incorrect. Weak suites remain negotiable.
+  - id: B
+    text: 3DES should be disabled, and static RSA suites lack forward secrecy
+    explanation: Correct. The scan flags 3DES; RSA key transport has no PFS.
+  - id: C
+    text: The server only supports TLS 1.3
+    explanation: Incorrect. The output is TLS 1.2.
+  - id: D
+    text: The certificate is expired
+    explanation: Incorrect. No expiry information shown.
+  answer:
+  - B
+  explanation: Prefer ECDHE with AEAD and remove legacy suites.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two statements about cipher suites and TLS inspection are correct? (Choose two.)
+  choices:
+  - id: A
+    text: Inspection forces the same suite on both sides
+    explanation: Incorrect. Not necessarily.
+  - id: B
+    text: The inspection device negotiates separate suites with client and server
+    explanation: Correct. There are two TLS sessions.
+  - id: C
+    text: Inspection disables encryption on the internet side
+    explanation: Incorrect. It re-encrypts.
+  - id: D
+    text: A weak suite on the server side can be hidden from the client's view
+    explanation: Correct. The client sees only the proxy's choice.
+  - id: E
+    text: Cipher suites cannot be logged by proxies
+    explanation: Incorrect. Many proxies log them.
+  answer:
+  - B
+  - D
+  explanation: Proxies should enforce strong suites on both legs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0018
+  difficulty: hard
+  type: single
+  question: A JA3 hash computed from a ClientHello appears only on two hosts and lists an unusual order of old cipher suites.
+    What is the most likely meaning?
+  choices:
+  - id: A
+    text: A non-standard TLS client, possibly malware
+    explanation: Correct. Unusual cipher lists fingerprint unusual software.
+  - id: B
+    text: The hosts are using the latest browser version, which always offers the oldest suites first for compatibility
+    explanation: Incorrect. Modern browsers prefer strong suites.
+  - id: C
+    text: The server is misconfigured
+    explanation: Incorrect. JA3 describes the client.
+  - id: D
+    text: The traffic is not TLS
+    explanation: Incorrect. JA3 is computed from TLS.
+  answer:
+  - A
+  explanation: Cipher suite lists contribute heavily to client fingerprints.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0019
+  difficulty: hard
+  type: single
+  question: Why can't an analyst decrypt a captured TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 session even with the server's RSA
+    private key?
+  choices:
+  - id: A
+    text: ECDHE session keys are ephemeral and not derived from the RSA key
+    explanation: Correct. RSA only signs in this suite.
+  - id: B
+    text: AES-256 is unbreakable only when the RSA key is 4096 bits, which this server does not use
+    explanation: Incorrect. Key size is not the reason.
+  - id: C
+    text: GCM mode deletes the session data after transmission
+    explanation: Incorrect. It does not.
+  - id: D
+    text: The capture lacks IP headers
+    explanation: Incorrect. Not the reason.
+  answer:
+  - A
+  explanation: Decryption requires session secrets, for example from key logging.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0020
+  difficulty: hard
+  type: single
+  question: A compliance scan shows a server negotiating TLS_RSA_WITH_RC4_128_SHA with an old client. What does this mean?
+  choices:
+  - id: A
+    text: RC4 is required for compatibility by RFC 8446 and must stay enabled on every server
+    explanation: Incorrect. RFC 8446 does not require RC4.
+  - id: B
+    text: The session uses forward secrecy
+    explanation: Incorrect. RSA key transport has none.
+  - id: C
+    text: The connection uses TLS 1.3
+    explanation: Incorrect. RC4 is not a TLS 1.3 suite.
+  - id: D
+    text: The server still allows RC4, which RFC 7465 prohibits
+    explanation: Correct. Old suites remain enabled.
+  answer:
+  - D
+  explanation: Remove obsolete suites even if some old clients fail.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc7465
+  - https://www.rfc-editor.org/rfc/rfc5246
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about cipher suite negotiation and downgrade protection in TLS 1.3 is correct?
+  choices:
+  - id: A
+    text: TLS 1.3 has no downgrade protection, so attackers can always force SSL 3.0 on any client
+    explanation: Incorrect. It has protection.
+  - id: B
+    text: Cipher suites are negotiated after application data is sent
+    explanation: Incorrect. They are negotiated first.
+  - id: C
+    text: The server places a special value in ServerHello.random when negotiating older versions
+    explanation: Correct. Clients detect downgrades by checking it.
+  - id: D
+    text: Downgrade protection depends only on the certificate
+    explanation: Incorrect. It depends on handshake values.
+  answer:
+  - C
+  explanation: Disabling old protocol versions removes downgrade targets entirely.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.a-q0022
+  difficulty: medium
+  type: single
+  question: In the TLS 1.2 suite TLS_DHE_RSA_WITH_AES_128_CBC_SHA256, which element provides message integrity?
+  choices:
+  - id: A
+    text: DHE, which signs every record with the server's long-term private key during the session
+    explanation: Incorrect. DHE is key exchange.
+  - id: B
+    text: HMAC with SHA-256
+    explanation: Correct. In CBC suites the hash names the HMAC used for integrity.
+  - id: C
+    text: RSA, which encrypts every record
+    explanation: Incorrect. RSA authenticates the server.
+  - id: D
+    text: AES-128 alone
+    explanation: Incorrect. CBC mode alone does not provide integrity.
+  answer:
+  - B
+  explanation: AEAD suites combine encryption and integrity; CBC suites need a separate MAC.
+  references: *id001
+  source: original
