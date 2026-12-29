@@ -1,0 +1,557 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.1.c
+questions:
+- id: ccnacbr-200-201-v1.2-4.1.c-q0001
+  difficulty: easy
+  type: single
+  question: What does network application control (application visibility and control) add to a traditional port-based firewall policy?
+  choices:
+  - id: A
+    text: Faster routing of packets by replacing longest-prefix match with application names
+    explanation: Incorrect. Application control is a policy feature and does not replace routing lookups.
+  - id: B
+    text: Encryption of all application traffic between branch sites and headquarters
+    explanation: Incorrect. Encryption is provided by VPNs, not by application control.
+  - id: C
+    text: Policy decisions based on the identified application, not only the port
+    explanation: Correct. AVC identifies applications from traffic patterns and payload, so rules can say 'block BitTorrent' regardless of port.
+  - id: D
+    text: Automatic patching of vulnerable applications installed on internal endpoints
+    explanation: Incorrect. Patch management is an endpoint process.
+  answer:
+  - C
+  explanation: Ports are only a hint. Application control uses signatures, heuristics and protocol decoding to name the application.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0002
+  difficulty: easy
+  type: single
+  question: Which log field is characteristic of an application-control event?
+  choices:
+  - id: A
+    text: sid=2019401
+    explanation: Incorrect. Signature IDs belong to IDS/IPS rules.
+  - id: B
+    text: sha256=e3b0c442...
+    explanation: Incorrect. File hashes belong to antivirus or file analysis events.
+  - id: C
+    text: xlate=192.0.2.50/52101
+    explanation: Incorrect. Translation entries come from NAT logging.
+  - id: D
+    text: app=Dropbox
+    explanation: Correct. An application name field is the defining output of application identification.
+  answer:
+  - D
+  explanation: Application control events name the application (and often its category and risk) plus the action applied.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0003
+  difficulty: easy
+  type: single
+  question: A company wants to allow a web-based CRM but block personal file-sharing websites, although both use TCP 443. Which feature makes this possible?
+  choices:
+  - id: A
+    text: Application control that identifies each specific web application
+    explanation: Correct. Both share TCP 443, so the decision must come from identifying the application itself.
+  - id: B
+    text: A standard ACL that permits TCP 443 and denies TCP 80 for all user subnets
+    explanation: Incorrect. Both applications use 443; a port ACL cannot tell them apart.
+  - id: C
+    text: Static NAT for the CRM server
+    explanation: Incorrect. NAT changes addresses; it does not distinguish applications.
+  - id: D
+    text: Port security on the access switches
+    explanation: Incorrect. Port security limits MAC addresses on switch ports.
+  answer:
+  - A
+  explanation: Modern applications share ports 80/443, so policies must be written per application.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0004
+  difficulty: easy
+  type: single
+  question: Which method can an application-control engine use to identify an encrypted TLS application without decrypting it?
+  choices:
+  - id: A
+    text: Reading the HTTP Host header inside the encrypted application data
+    explanation: Incorrect. The HTTP Host header is encrypted inside TLS.
+  - id: B
+    text: Inspecting the SNI in the TLS ClientHello and the server certificate
+    explanation: Correct. The SNI and certificate names are visible in TLS 1.2 and partly in 1.3 (SNI unless ECH is used).
+  - id: C
+    text: Checking the MAC address of the remote web server across the Internet
+    explanation: Incorrect. Remote MAC addresses are not visible across routed paths.
+  - id: D
+    text: Comparing the IP TTL against a list of application TTL values
+    explanation: Incorrect. TTL depends on OS and hop count, not on the application.
+  answer:
+  - B
+  explanation: Without decryption, engines rely on SNI, certificate fields, JA3/JA4-style fingerprints, IP reputation and traffic behaviour.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0005
+  difficulty: easy
+  type: single
+  question: What is a common reason that an application-control log shows the application as 'unknown' or 'SSL' for a flow?
+  choices:
+  - id: A
+    text: The flow was blocked by the firewall before the application-control engine could inspect any of its packets
+    explanation: Incorrect. Blocked flows are usually logged with the blocking rule, not as an unknown application.
+  - id: B
+    text: The source IP address is in an RFC 1918 range
+    explanation: Incorrect. Private source addresses are normal and do not prevent classification.
+  - id: C
+    text: The engine could not classify encrypted traffic from the available metadata
+    explanation: Correct. Without enough clear-text clues, traffic is classified generically or as unknown.
+  - id: D
+    text: The application uses TCP rather than UDP
+    explanation: Incorrect. Most applications use TCP and are identified normally.
+  answer:
+  - C
+  explanation: 'Unknown classifications deserve attention: they may be custom C2, tunnels or new applications that need a custom detector.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0006
+  difficulty: easy
+  type: single
+  question: Application control often needs several packets of a flow before it can name the application. What is this behaviour called in many products?
+  choices:
+  - id: A
+    text: Asymmetric routing of the flow
+    explanation: Incorrect. Asymmetric routing is about traffic paths, not identification delay.
+  - id: B
+    text: IP fragment reassembly at the edge
+    explanation: Incorrect. Reassembly rebuilds IP fragments; it is not the delay before identification.
+  - id: C
+    text: TCP session hijacking by the engine
+    explanation: Incorrect. Session hijacking is an attack technique, not an inspection behaviour.
+  - id: D
+    text: Deferred application identification
+    explanation: Correct. Engines inspect the first data packets; until the app is known, the flow is evaluated provisionally.
+  answer:
+  - D
+  explanation: Because identification is not instant, logs may show the first packets allowed before a block decision on later packets.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What can the analyst conclude?
+  exhibit: |
+    2026-12-04T08:42:10Z ngfw01 action=block rule=BLOCK-REMOTE-ADMIN-TOOLS app="TeamViewer" category="Remote Access"
+      risk=high src=10.40.2.18:52331 dst=198.51.100.40:443 user=CORP\asmith bytes_out=820 bytes_in=0
+  choices:
+  - id: A
+    text: A user on 10.40.2.18 used a remote access tool that the policy blocks, and it was detected on port 443
+    explanation: Correct. The app field shows TeamViewer and the action is block, despite the common port.
+  - id: B
+    text: The firewall blocked all HTTPS traffic from 10.40.2.18
+    explanation: Incorrect. Only the flow identified as TeamViewer matched the block rule.
+  - id: C
+    text: An external attacker took over 10.40.2.18 through TeamViewer
+    explanation: Incorrect. The log shows an outbound attempt that was blocked; it does not prove a takeover.
+  - id: D
+    text: The destination 198.51.100.40 is a web server hosting the corporate CRM application
+    explanation: Incorrect. The app classification is TeamViewer, not the CRM.
+  answer:
+  - A
+  explanation: Unapproved remote access tools are a policy and security concern (shadow IT, attacker persistence). Follow up with the user and endpoint.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two pieces of information do application-control logs typically add compared with a basic stateful firewall log? (Choose two.)
+  choices:
+  - id: A
+    text: The identified application and its category
+    explanation: Correct. These are the core outputs of application identification.
+  - id: B
+    text: The source and destination IP addresses
+    explanation: Incorrect. Basic firewall logs already include addresses.
+  - id: C
+    text: A risk or productivity rating assigned to the application
+    explanation: Correct. Many products score applications by risk to support policy.
+  - id: D
+    text: The ingress interface
+    explanation: Incorrect. Basic firewall logs already include interfaces or zones.
+  - id: E
+    text: The TCP source port
+    explanation: Incorrect. Basic firewall logs already include ports.
+  answer:
+  - A
+  - C
+  explanation: Basic logs give the 5-tuple and action. Application control adds app, category, risk, and often user and URL.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0009
+  difficulty: medium
+  type: single
+  question: An application-control dashboard shows 'DNS' as the application on UDP 53 for a host, but the volume is 400 MB per hour and the queried names are long random subdomains of one domain. What does this suggest?
+  choices:
+  - id: A
+    text: Normal operation for a workstation that browses many websites during the working day
+    explanation: Incorrect. Ordinary browsing produces small DNS volumes and readable names.
+  - id: B
+    text: Possible DNS tunnelling, using DNS as a covert channel
+    explanation: Correct. Huge volume and long random labels under one domain indicate data encoded in queries.
+  - id: C
+    text: A misidentification, because DNS can only run on TCP 53
+    explanation: Incorrect. DNS uses UDP 53 by default and TCP 53 for large responses and transfers.
+  - id: D
+    text: A zone transfer from the corporate primary DNS server
+    explanation: Incorrect. Zone transfers use TCP and happen between servers.
+  answer:
+  - B
+  explanation: Correctly identifying the protocol is not enough; volume and content anomalies within an allowed application must still be analysed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0010
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Why was the second flow blocked although both flows go to the same IP address on TCP 443?
+  exhibit: |
+    action=allow rule=ALLOW-COLLAB app="Microsoft-Teams" src=10.40.5.7:51100 dst=203.0.113.150:443 proto=tcp
+    action=block rule=BLOCK-FILESHARE app="Personal-Cloud-Storage" src=10.40.5.7:51104 dst=203.0.113.150:443 proto=tcp
+  choices:
+  - id: A
+    text: The second flow came from a different VLAN, which the firewall always blocks by default
+    explanation: Incorrect. Both flows come from the same source host.
+  - id: B
+    text: The destination server ran out of connections and rejected the second flow
+    explanation: Incorrect. A server rejection would not appear as a firewall block with an app rule.
+  - id: C
+    text: The engine identified the second flow as a different application that the policy blocks
+    explanation: 'Correct. Same destination and port, but app classification differs: one is permitted, one is blocked.'
+  - id: D
+    text: The second flow used UDP instead of TCP
+    explanation: Incorrect. Both flows are shown as TCP to 443.
+  answer:
+  - C
+  explanation: Shared hosting and CDNs place many applications behind one IP. Application-level identification (via SNI, certificate, behaviour) allows per-application decisions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0011
+  difficulty: medium
+  type: single
+  question: A security team wants to detect hosts running protocols on non-standard ports, for example SSH on TCP 8443. Which application-control capability supports this?
+  choices:
+  - id: A
+    text: Strict port-to-application mapping that labels TCP 8443 as HTTPS-alternate
+    explanation: Incorrect. A strict mapping would mislabel the flow as HTTPS and miss SSH.
+  - id: B
+    text: Limiting each user to a fixed number of sessions
+    explanation: Incorrect. Session limits do not identify protocols.
+  - id: C
+    text: Enabling only Layer 2 MAC filtering on the firewall interfaces
+    explanation: Incorrect. MAC filtering has nothing to do with protocol identification.
+  - id: D
+    text: Port-independent protocol identification
+    explanation: Correct. The engine identifies SSH from its banner and handshake regardless of the port.
+  answer:
+  - D
+  explanation: Port-independent identification exposes tunnelling, evasion and misconfigured services.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0012
+  difficulty: medium
+  type: single
+  question: Why can application control complement, but not replace, an IPS?
+  choices:
+  - id: A
+    text: Identifying an allowed application does not detect exploit payloads hidden within it
+    explanation: Correct. AVC answers 'which application'; IPS answers 'is this traffic an attack'.
+  - id: B
+    text: Application control works only on UDP traffic
+    explanation: Incorrect. Application control works on TCP and UDP.
+  - id: C
+    text: An IPS cannot inspect any of the traffic that application control has already allowed
+    explanation: Incorrect. An IPS can inspect allowed traffic; that is its main purpose.
+  - id: D
+    text: Application control always decrypts traffic, which makes an IPS unnecessary
+    explanation: Incorrect. Decryption is a separate feature and does not detect exploits by itself.
+  answer:
+  - A
+  explanation: 'Layered NGFW policy: identify application -> allow or block -> inspect allowed traffic for threats and files.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0013
+  difficulty: medium
+  type: single
+  question: An analyst sees application-control logs for 'Tor' from a single internal host every evening. Which risk is most relevant?
+  choices:
+  - id: A
+    text: Excessive DNS queries that will exhaust the internal resolver's cache memory over time
+    explanation: Incorrect. Tor does not depend on bulk DNS queries.
+  - id: B
+    text: Anonymised traffic that can bypass monitoring and may hide data exfiltration or C2
+    explanation: Correct. Tor hides destinations and content, which can conceal malicious activity and policy violations.
+  - id: C
+    text: Duplicate IP address conflicts on the local subnet
+    explanation: Incorrect. Tor does not cause address conflicts.
+  - id: D
+    text: Faster browsing that saturates the Internet link
+    explanation: Incorrect. Tor is usually slower, not faster, than direct browsing.
+  answer:
+  - B
+  explanation: Anonymiser and proxy-avoidance categories are commonly blocked and alerted because they defeat visibility.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0014
+  difficulty: medium
+  type: single
+  question: What does an application-control rule with the action 'monitor' or 'allow and log' achieve?
+  choices:
+  - id: A
+    text: It throttles the application's bandwidth to 10% of the link
+    explanation: Incorrect. Bandwidth shaping is a separate QoS action.
+  - id: B
+    text: It sends every packet of the application to the cloud sandbox for detonation and scoring
+    explanation: Incorrect. Sandboxing is a file analysis feature, not a log action.
+  - id: C
+    text: It records the application's use without blocking it, so usage can be measured first
+    explanation: Correct. Monitor-only policies build visibility before enforcement decisions.
+  - id: D
+    text: It removes the application from all future logs to reduce noise
+    explanation: Incorrect. Monitor increases visibility; it does not hide events.
+  answer:
+  - C
+  explanation: 'Typical rollout: monitor to learn usage, then allow, block or limit by application and user group.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0015
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What is the most likely explanation for the high 'bytes_out' value?
+  exhibit: |
+    action=allow app="Personal-Cloud-Storage" category="File Sharing" user=CORP\mlee src=10.40.7.21 dst=198.51.100.90:443
+    duration=00:22:40 bytes_out=3221225472 bytes_in=10485760
+  choices:
+  - id: A
+    text: A Windows update download to the workstation from the vendor's content network
+    explanation: Incorrect. A download would show a large bytes_in, not bytes_out, and a different application.
+  - id: B
+    text: A video call, which always sends more data than it receives
+    explanation: Incorrect. The application is cloud storage, not conferencing.
+  - id: C
+    text: Packet loss forcing the client to retransmit 3 GB of data
+    explanation: Incorrect. Retransmissions do not usually multiply into gigabytes of logged upload.
+  - id: D
+    text: A large upload to a personal cloud storage service, which should be checked against data-handling policy
+    explanation: Correct. Upload direction, a storage category and large volume point to possible data leakage.
+  answer:
+  - D
+  explanation: Direction fields (bytes_out/bytes_in) plus application category quickly reveal upload-heavy sessions worth investigating.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0016
+  difficulty: medium
+  type: single
+  question: Which characteristic distinguishes network application control from URL filtering?
+  choices:
+  - id: A
+    text: It identifies applications by protocol behaviour, while URL filtering classifies requested web addresses
+    explanation: Correct. URL filtering uses URL and domain categories; application control uses traffic signatures for any protocol.
+  - id: B
+    text: URL filtering works only on non-web protocols such as SMTP, FTP and SSH sessions
+    explanation: Incorrect. URL filtering applies to web traffic (HTTP/HTTPS).
+  - id: C
+    text: Application control can only be deployed on endpoints, never on network devices
+    explanation: Incorrect. Application control is commonly deployed on network firewalls.
+  - id: D
+    text: URL filtering identifies the application, while application control identifies the user
+    explanation: Incorrect. User identification is a separate integration.
+  answer:
+  - A
+  explanation: A request to a single site may involve URL category 'social media' and applications such as 'Facebook-Chat' and 'Facebook-Video'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. The policy blocks 'BitTorrent', yet traffic continues. What is the most likely reason?
+  exhibit: |
+    Policy:
+     10 permit src=10.99.0.0/16 dst=any app=any        log
+     20 block  src=any          dst=any app=BitTorrent log
+    Log:
+     action=allow rule=10 app="BitTorrent" src=10.99.4.12:6881 dst=203.0.113.77:51413
+  choices:
+  - id: A
+    text: The application-control engine cannot identify BitTorrent on any port
+    explanation: Incorrect. Engines commonly identify BitTorrent; the log names it correctly.
+  - id: B
+    text: 'The rule order allows the traffic first: rule 10 permits all traffic from the lab subnet before rule 20 is evaluated'
+    explanation: Correct. First match wins; a broad permit above the block makes the block unreachable for that subnet.
+  - id: C
+    text: BitTorrent only uses UDP, which application control cannot inspect
+    explanation: Incorrect. BitTorrent uses TCP and UDP, and both can be inspected.
+  - id: D
+    text: The block rule needs a NAT statement before it takes effect
+    explanation: Incorrect. NAT has no effect on whether an application rule matches.
+  answer:
+  - B
+  explanation: When enforcement fails, read the policy in order and compare the 'rule' field in logs with the intended rule.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0018
+  difficulty: hard
+  type: single
+  question: An organisation enables TLS 1.3 with Encrypted Client Hello (ECH) on many websites. How does this affect network application control without TLS decryption?
+  choices:
+  - id: A
+    text: It has no effect, because TLS 1.3 still sends the HTTP Host header in clear text
+    explanation: Incorrect. HTTP headers are always inside encrypted application data in TLS.
+  - id: B
+    text: Application control becomes more accurate because ECH adds an application name field
+    explanation: Incorrect. ECH adds no application name; it hides information.
+  - id: C
+    text: The real SNI is hidden, so the engine has fewer clear-text clues to classify with
+    explanation: Correct. ECH encrypts the inner ClientHello including the real server name, reducing metadata visibility.
+  - id: D
+    text: All TLS 1.3 traffic is automatically blocked by every application-control engine
+    explanation: Incorrect. Engines do not block TLS 1.3 by default.
+  answer:
+  - C
+  explanation: As encryption hides metadata, visibility shifts to decryption at proxies, endpoint telemetry, DNS logs and IP reputation.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two log observations would best justify writing a custom application detector? (Choose two.)
+  choices:
+  - id: A
+    text: A well-known SaaS application correctly identified by the engine
+    explanation: Incorrect. Correct identification already exists; no custom detector is needed.
+  - id: B
+    text: A large volume of flows classified as 'unknown TCP' to one internal service
+    explanation: Correct. Unclassified business traffic cannot be governed by application rules until it is identified.
+  - id: C
+    text: Normal DNS queries to the corporate resolver
+    explanation: Incorrect. DNS is identified by default.
+  - id: D
+    text: A proprietary in-house protocol on a fixed port that the vendor database does not recognise
+    explanation: Correct. Custom detectors let the engine name in-house applications for policy and reporting.
+  - id: E
+    text: HTTPS browsing classified by URL category
+    explanation: Incorrect. URL categorisation is already working.
+  answer:
+  - B
+  - D
+  explanation: Unknown traffic is a blind spot. Custom detectors (port, pattern, or host-based) reduce it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0020
+  difficulty: hard
+  type: single
+  question: A user claims that a blocked 'Remote Access' event was a false positive because they were only using the corporate VPN. The log shows the destination as the corporate VPN concentrator, and the app is 'OpenVPN' while the company uses an IPsec VPN. What should the analyst conclude?
+  choices:
+  - id: A
+    text: It is a false positive, because any traffic to the corporate VPN address is safe and approved
+    explanation: Incorrect. Destination alone is not enough; the protocol differs from the approved service.
+  - id: B
+    text: Application control cannot distinguish OpenVPN from IPsec, so the log is meaningless
+    explanation: Incorrect. OpenVPN (TLS-based) and IPsec (ESP/IKE) have very different signatures and are reliably distinguished.
+  - id: C
+    text: The concentrator must have converted IPsec to OpenVPN in transit
+    explanation: Incorrect. Concentrators do not convert protocols in the client's outbound traffic.
+  - id: D
+    text: The traffic did not match the approved VPN; an unapproved OpenVPN client to that address needs investigation
+    explanation: Correct. The protocol identified differs from the approved IPsec VPN, so the user's explanation does not fit.
+  answer:
+  - D
+  explanation: 'Verify claims against the evidence: identified application, destination, port and user. Mismatches deserve follow-up.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0021
+  difficulty: hard
+  type: single
+  question: Why might an application-control engine log the first packets of a session under a generic 'TCP' rule and the rest under the specific application rule?
+  choices:
+  - id: A
+    text: The application is only identified after enough payload is seen, so early packets match a provisional rule
+    explanation: Correct. Identification needs data; the session is re-evaluated once the application is known.
+  - id: B
+    text: The client changes its destination port halfway through every session
+    explanation: Incorrect. Ports do not change within a TCP session.
+  - id: C
+    text: The firewall restarts inspection after each TCP retransmission
+    explanation: Incorrect. Retransmissions do not reset classification.
+  - id: D
+    text: The first packets are always encrypted and the rest are clear text
+    explanation: Incorrect. Encryption usually starts early and continues, not the other way round.
+  answer:
+  - A
+  explanation: 'Policy design must consider pre-identification packets: some products hold or allow them before the app decision.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.c-q0022
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A host shows the same application-control pattern every night at 02:00. Which interpretation is best supported?
+  exhibit: |
+    02:00:04 action=allow rule=ALLOW-WEB app="SSH" src=10.40.9.30:50122 dst=203.0.113.210:443 bytes_out=734003200 bytes_in=2097152
+    02:00:03 (previous night) action=allow rule=ALLOW-WEB app="SSH" src=10.40.9.30:49871 dst=203.0.113.210:443 bytes_out=701497344
+  choices:
+  - id: A
+    text: A normal HTTPS browsing session by a user who works night shifts and uploads documents to a corporate portal
+    explanation: Incorrect. The engine identified SSH, not HTTPS, and a fixed nightly time suggests automation rather than a person.
+  - id: B
+    text: Automated tunnelling of SSH over an allowed web port that should be traced to the host's scheduled task or process
+    explanation: Correct. SSH identified on TCP 443 at a fixed time with a large upload points to an automated covert transfer.
+  - id: C
+    text: A false positive, because SSH can never run on port 443
+    explanation: Incorrect. Any service can listen on any port; that is why port-independent identification exists.
+  - id: D
+    text: A backup job to the corporate backup server using its normal protocol
+    explanation: Incorrect. The destination is an external address, and the approved backup path would be documented.
+  answer:
+  - B
+  explanation: Port-independent identification revealed SSH on 443. Combine with time pattern and volume, then pivot to the endpoint (scheduled tasks, cron, process tree).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  source: original
