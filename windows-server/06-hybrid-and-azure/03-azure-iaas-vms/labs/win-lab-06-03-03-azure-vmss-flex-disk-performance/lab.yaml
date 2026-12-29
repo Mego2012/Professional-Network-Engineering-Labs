@@ -1,0 +1,39 @@
+id: win-lab-06-03-03-azure-vmss-flex-disk-performance
+title: "Azure Capacity and Storage Operations: Zone-Spread VMSS Flexible, Autoscale, NAT Gateway and Disk Performance"
+track: windows-server
+module: 06-hybrid-and-azure/03-azure-iaas-vms
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 3.2.a Manage storage for Windows Server VMs in Azure (confirm on learn.microsoft.com)"
+  - "Modern AZ-802 3.2.b Manage capacity, including resizing and VM scale sets"
+  - "Modern AZ-802 3.2.c Manage availability sets and zones"
+objectives:
+  - "az-802:3.2.a"
+  - "az-802:3.2.b"
+  - "az-802:3.2.c"
+scope: modern
+platforms: [physical]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Azure subscription you own, region with three availability zones; at least 8 free vCPUs of the BSv2 family quota"
+  - "PowerShell 7.2+ with Az and the Bicep CLI; Azure CLI 2.60+ for the autoscale script (Cloud Shell works)"
+  - "Cost drivers: 3-5 Standard_B2s_v2 Windows VMs while running, NAT gateway + Standard public IP per hour and per GB, Premium SSD after conversion"
+  - "Not CML-Free compatible: cloud-only lab"
+summary: >-
+  A VM Scale Set in Flexible orchestration spreads Windows instances over three zones behind a NAT gateway and scales
+  on CPU; vm-db01's data disks are converted to Premium SSD, re-cached, given a performance tier and striped with
+  Storage Spaces. Four injected faults cover outbound access, autoscale limits, online SKU change and pooling.
+nodes:
+  - {name: AZURE, type: cloud, image: "Azure region with zones 1-3", role: "rg-lab-0603-03"}
+  - {name: NAT-LAB, type: router, image: "Azure NAT gateway (Standard)", role: "Explicit outbound for both subnets"}
+  - {name: VNET-LAB, type: switch, image: "Azure virtual network", role: "snet-web 10.20.2.0/24, snet-data 10.20.3.0/24"}
+  - {name: vmss-web, type: vm, image: "VMSS Flexible, Windows Server 2025, Standard_B2s_v2", role: "2-4 instances in zones 1-3", config: scripts/main.bicep}
+  - {name: vm-db01, type: vm, image: "Windows Server 2025 Datacenter (Marketplace)", role: "10.20.3.10, two data disks", config: scripts/main.bicep}
+  - {name: ADMIN, type: workstation, image: "PowerShell 7 + Az, Azure CLI", role: "Learner workstation"}
+links:
+  - {a: "vmss-web:nic-web", b: "VNET-LAB:snet-web", subnet: "10.20.2.0/24"}
+  - {a: "vm-db01:nic", b: "VNET-LAB:snet-data", subnet: "10.20.3.0/24"}
+  - {a: "VNET-LAB:snet-web", b: "NAT-LAB:inside", note: "Subnet association"}
+  - {a: "NAT-LAB:outside", b: "AZURE:internet", note: "pip-nat-lab"}
