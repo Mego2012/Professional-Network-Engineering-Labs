@@ -1,0 +1,10 @@
+## /etc/audit/rules.d/60-drill.rules on FS1 - load with: sudo augenrules --load
+## Writes, renames and deletes on the share (ransomware leaves many of these in seconds)
+-w /srv/labshare/finance -p wa -k share_write
+## Any read of HR data (insider threat): who opened which file, when
+-w /srv/labshare/hr -p r -k hr_read
+## Execution of tools commonly abused for encryption, archiving and exfiltration
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/openssl -k crypto_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/tar -k archive_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/nc.openbsd -k net_tool
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/curl -k net_tool

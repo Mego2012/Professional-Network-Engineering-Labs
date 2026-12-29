@@ -1,0 +1,39 @@
+id: ccst-lab-01-08-threat-simulation-drill
+title: "Threat simulation drill: harmless ransomware, botnet beacon, IoT exposure and insider exfiltration - detect, recover, profile the attacker"
+track: security
+module: 01-essential-security-principles
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 1.1 Define essential security principles (threat, exploit, risk, attack vectors, CIA, attacker types and reasons)"
+  - "CCST Cybersecurity 100-160: 1.2 Explain common threats and vulnerabilities (malware, ransomware, botnets, IoT vulnerabilities, insider threats, APT)"
+objectives:
+  - "ccst-cybersecurity-100-160:1.1"
+  - "ccst-cybersecurity-100-160:1.2"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V or VMware Workstation; GNS3 2.2 optional; about 9 GB RAM for five VMs"
+  - "Ubuntu Server 24.04 LTS (free) for FW1, FS1, IOT1 and C2SIM (nftables, tshark, auditd, rsync, mosquitto, netcat-openbsd)"
+  - "Kali Linux or Ubuntu Desktop 24.04 (free) for ANALYST with tshark, mosquitto-clients and Python 3.10+"
+  - "A second virtual disk (2 GB) on FS1 used as the offline backup"
+summary: >-
+  Four harmless simulation scripts play ransomware, a botnet C2 beacon, an exposed IoT camera (anonymous MQTT) and an
+  insider who exfiltrates HR data. The analyst detects each with auditd, tshark and a beacon-timing script, restores
+  from an offline backup, contains at the firewall, hardens the broker and writes a kill-chain report with attacker
+  profile and CIA impact. Simulator and detector were executed on synthetic data; VM steps are static-review.
+nodes:
+  - {name: FW1, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables, tshark)", role: "Router and capture point"}
+  - {name: FS1, type: server, image: "Ubuntu Server 24.04 LTS (auditd)", role: "File server / victim 10.10.10.30", config: configs/auditd-drill.rules}
+  - {name: IOT1, type: server, image: "Ubuntu Server 24.04 LTS (mosquitto)", role: "Simulated IP camera 10.10.10.40", config: configs/mosquitto-hardened.conf}
+  - {name: ANALYST, type: workstation, image: "Kali Linux / Ubuntu Desktop 24.04", role: "Analyst 10.10.10.50", config: scripts/beacon_detect.py}
+  - {name: C2SIM, type: server, image: "Ubuntu Server 24.04 LTS", role: "Simulated attacker server 198.51.100.50"}
+  - {name: LAN-SW, type: switch, image: "VirtualBox internal network / GNS3 Ethernet switch", role: "Flat LAN 10.10.10.0/24"}
+links:
+  - {a: "FW1:eth0", b: "LAN-SW:port1", subnet: "10.10.10.0/24"}
+  - {a: "FS1:eth0", b: "LAN-SW:port2", subnet: "10.10.10.0/24"}
+  - {a: "IOT1:eth0", b: "LAN-SW:port3", subnet: "10.10.10.0/24"}
+  - {a: "ANALYST:eth0", b: "LAN-SW:port4", subnet: "10.10.10.0/24"}
+  - {a: "FW1:eth1", b: "C2SIM:eth0", subnet: "198.51.100.0/24", note: "Simulated Internet (RFC 5737)"}
