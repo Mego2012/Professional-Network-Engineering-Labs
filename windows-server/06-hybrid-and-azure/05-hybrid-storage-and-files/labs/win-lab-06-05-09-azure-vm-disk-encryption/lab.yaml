@@ -1,0 +1,38 @@
+id: win-lab-06-05-09-azure-vm-disk-encryption
+title: "Azure VM Disk Encryption - Encryption at Host versus Azure Disk Encryption, with Key Vault and Migration Tickets"
+track: windows-server
+module: 06-hybrid-and-azure/05-hybrid-storage-and-files
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802 7.2.g Troubleshoot disk encryption issues"
+  - "Modern AZ-802 5.3.k Manage and recover encrypted volumes - Azure VM case (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:7.2.g"
+  - "az-802:5.3.k"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Azure subscription you own; cost drivers: one Standard_D2s_v5 Windows VM (deallocate between sessions), managed disks, Key Vault operations"
+  - "Az PowerShell 12.x+ (Az.Compute, Az.KeyVault) on an admin workstation or Azure Cloud Shell"
+  - "Any local hypervisor VM or physical PC as the admin workstation (Hyper-V, VirtualBox or VMware Workstation)"
+summary: >-
+  Deploy a Windows Server 2025 Azure VM, encrypt it with Azure Disk Encryption and fix the Key Vault ticket, read the
+  BitLocker state inside the guest and the escrowed secret in Key Vault, then migrate the VM to encryption at host
+  (feature registration, size capability, deallocation) and solve two migration tickets.
+nodes:
+  - name: ADMIN01
+    type: workstation
+    image: "Windows 11 or Windows Server 2025 admin workstation with Az PowerShell"
+    role: "Runs the Az commands, 10.0.100.50"
+    config: scripts/Get-LabVmEncryptionReport.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "rg-lab-06-05-09: vm-enc01 (10.5.100.20), kv-lab-enc<suffix>"
+links:
+  - {a: "ADMIN01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "LAB-SW:uplink", b: "AZURE:nat0", note: "HTTPS 443 to Azure Resource Manager"}
