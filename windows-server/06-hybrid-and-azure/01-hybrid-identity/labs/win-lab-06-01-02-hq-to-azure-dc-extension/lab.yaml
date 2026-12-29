@@ -1,0 +1,64 @@
+id: win-lab-06-01-02-hq-to-azure-dc-extension
+title: Extend an On-Premises Forest into Azure - Peering, Azure Site, Key Vault Promotion, FSMO Placement and Time
+track: windows-server
+module: 06-hybrid-and-azure/01-hybrid-identity
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "AZ-802: Deploy and manage domain controllers in Azure; manage and troubleshoot FSMO roles; configure and manage AD DS sites (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:1.1.b"
+  - "az-802:1.1.e"
+  - "az-802:1.2.b"
+scope: modern
+platforms: [hyper-v, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Azure subscription you own; about USD 2-4 for a 4-hour session (three Standard_B2s VMs, Key Vault operations, peering traffic), then delete the resource group"
+  - "Az PowerShell modules Az.Accounts, Az.Resources, Az.Network, Az.Compute, Az.KeyVault (PowerShell 7.4+) or Azure Cloud Shell"
+  - "Windows Server 2025 Datacenter Azure Edition marketplace image"
+  - "Lab 06-01-01 completed (same build rules); its Install-LabAzureForest.ps1 is reused for DC01"
+  - "Optional real hybrid variant: on-premises Hyper-V/VirtualBox DC plus a site-to-site VPN (VPN gateway has an hourly charge - see module 06-04)"
+  - "Not CML-Free compatible: Cisco CML ships no Windows images"
+summary: >-
+  Simulate the on-premises datacenter with a peered VNet that holds DC01 (all FSMO roles), model Azure as AD site
+  Azure-WEU with a subnet and site link, promote AZ-DC1 unattended with secrets read from Key Vault through a
+  managed identity, build the domain time hierarchy, move the PDC emulator to Azure for an HQ maintenance window and
+  back, and close a domain-join ticket caused by VNet DNS order.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Datacenter Azure Edition (Azure VM Standard_B2s) - simulated HQ"
+    os: "Windows Server 2025"
+    role: "Forest root DC/DNS/GC, all FSMO roles, site HQ - 10.0.100.10"
+  - name: AZ-DC1
+    type: server
+    image: "Windows Server 2025 Datacenter Azure Edition (Azure VM Standard_B2s)"
+    os: "Windows Server 2025"
+    role: "Additional DC/DNS/GC in site Azure-WEU - 10.50.1.4, data disk F: caching None"
+    config: scripts/Install-LabAzureDcFromKeyVault.ps1
+  - name: AZ-APP1
+    type: server
+    image: "Windows Server 2025 Datacenter Azure Edition (Azure VM Standard_B2s)"
+    os: "Windows Server 2025"
+    role: "Member server in site Azure-WEU - 10.50.2.4"
+  - name: HQ-VNET
+    type: switch
+    image: "Azure virtual network vnet-hq-sim 10.0.0.0/16 (vswitch equivalent)"
+    role: "snet-hq 10.0.100.0/24 - stands in for the on-premises LAN"
+  - name: AZ-VNET
+    type: switch
+    image: "Azure virtual network vnet-corp-azure 10.50.0.0/16 (vswitch equivalent)"
+    role: "snet-identity 10.50.1.0/24, snet-apps 10.50.2.0/24"
+  - name: AZURE
+    type: cloud
+    image: "Azure control plane - Resource Manager, Key Vault kv-lab-azdc-<suffix>, managed identities"
+    role: "Deployment (scripts/Deploy-LabHybridSim.ps1) and secret store"
+    config: scripts/Deploy-LabHybridSim.ps1
+links:
+  - {a: "DC01:Ethernet", b: "HQ-VNET:port1", subnet: "10.0.100.0/24"}
+  - {a: "AZ-DC1:Ethernet", b: "AZ-VNET:port1", subnet: "10.50.1.0/24"}
+  - {a: "AZ-APP1:Ethernet", b: "AZ-VNET:port2", subnet: "10.50.2.0/24"}
+  - {a: "HQ-VNET:port2", b: "AZ-VNET:port3", note: "VNet peering - stands in for VPN/ExpressRoute"}
+  - {a: "AZURE:port0", b: "AZ-VNET:port4", note: "Control plane / IMDS - not a data-plane cable"}
