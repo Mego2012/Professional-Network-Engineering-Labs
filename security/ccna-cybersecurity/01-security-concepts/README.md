@@ -876,6 +876,19 @@ also `scapy` or `yara-python` from PyPI) and run on any Linux analyst VM.
 
 | Lab | Level | Objectives | Purpose |
 |---|---|---|---|
+| [01 CIA, Security Deployments, Risk Register and Defense in Depth on a Small Web Server](labs/ccnacbr-lab-01-01-cia-deployments-risk-baseline/README.md) | 1 Fundamentals | 1.1, 1.2.a–f, 1.4.a–d, 1.5 | Map deployed controls to CIA, agent vs agentless checks, first risk register |
+| [02 Access Control Models on Linux](labs/ccnacbr-lab-01-02-access-control-models-linux/README.md) | 1 Fundamentals | 1.1, 1.6.a–h | DAC, MAC (AppArmor), RBAC (sudo), time-based (pam_time), rule-based (nftables) and an ABAC decision point on Linux |
+| [03 CVSS v3.1 Scoring by Hand and by Script](labs/ccnacbr-lab-01-03-cvss-scoring-basics/README.md) | 1 Fundamentals | 1.4.a–d, 1.7.a–g | CVSS v3.1 base, temporal and environmental scoring with a verified calculator |
+| [04 SOC Terms Workbench](labs/ccnacbr-lab-01-04-soc-terms-workbench/README.md) | 1 Fundamentals | 1.3.a–i | SOC vocabulary hands-on: TI matching, hunting, sliding window, run book, malware and RE basics, threat model, DevSecOps |
+| [05 Five-Tuple Flows, Traffic Profiles and Detection Types on a Synthetic Office Capture](labs/ccnacbr-lab-01-05-five-tuple-traffic-profiles/README.md) | 1 Fundamentals | 1.3.g, 1.8, 1.9, 1.10, 1.11 | Flow table and traffic profiles from a synthetic office capture; 5-tuple isolation; visibility limits |
+| [06 SIEM, SOAR and Log Pipeline](labs/ccnacbr-lab-01-06-siem-soar-log-pipeline/README.md) | 2 Intermediate | 1.2.a, 1.2.b, 1.2.d, 1.3.b, 1.3.e, 1.3.g, 1.8, 1.9, 1.10, 1.11 | Wazuh rules (rule-based and frequency), Zeek and conntrack logs, SOAR integration and NAT 5-tuple correlation, 5 faults |
+| [07 Threat Model and DevSecOps Pipeline for a Containerised Cloud Service](labs/ccnacbr-lab-01-07-threat-model-devsecops-containers/README.md) | 2 Intermediate | 1.1, 1.2.e, 1.2.f, 1.3.h, 1.3.i, 1.4.a–d, 1.5, 1.7.a–g | STRIDE threat model, six-gate DevSecOps pipeline, container and cloud hardening, CVSS environmental scoring, 5 faults |
+| [08 Safe Malware Analysis and Reverse Engineering of a Benign Beacon](labs/ccnacbr-lab-01-08-safe-malware-analysis-yara/README.md) | 2 Intermediate | 1.2.c, 1.3.a, 1.3.c, 1.3.d, 1.3.f, 1.11 | Static, RE and dynamic analysis of a benign beacon; hash signature vs YARA vs behaviour; IOCs and actor, 5 faults |
+| [09 Enterprise AAA and Access Control Models](labs/ccnacbr-lab-01-09-enterprise-aaa-access-control/README.md) | 2 Intermediate | 1.6.a–h | FreeRADIUS roles, IOS CLI views, ABAC policy, rule- and time-based ACLs, accounting, 5 faults |
+| [10 Hypothesis-Driven Exfiltration Hunt Across NAT, Proxy, DNS, DHCP and Logon Evidence](labs/ccnacbr-lab-01-10-exfiltration-hunt/README.md) | 3 Advanced | 1.3.a, 1.3.b, 1.3.d, 1.3.g, 1.8, 1.9, 1.10, 1.11 | Hypothesis-driven hunt across PAT, proxy, DNS, DHCP and logons; DNS-tunnel and upload detection; 5 analysis faults |
+| [11 Risk Prioritisation with CVSS Temporal and Environmental Scores, Weighting, Treatment and Defense-in-Depth Gaps](labs/ccnacbr-lab-01-11-risk-prioritization-cvss-did/README.md) | 3 Advanced | 1.1, 1.4.a–d, 1.5, 1.7.a–g | Weighted risk ranking from CVSS temporal/environmental scores, treatment and ALE, DiD gaps, audit of a faulty register |
+| [12 Access Control Fault Hunt on a Finance File Server](labs/ccnacbr-lab-01-12-access-control-fault-hunt/README.md) | 3 Advanced | 1.1, 1.6.a–h | Nine access-control faults across all models on a file server; rule-based audit plus manual review; fix and prove |
+| [13 SOC Architecture and Automation Review](labs/ccnacbr-lab-01-13-soc-architecture-automation-review/README.md) | 3 Advanced | 1.2.a–f, 1.3.c, 1.3.e, 1.3.f, 1.3.h, 1.3.i | Deployment coverage vs detection use cases, SOAR run-book safety lint, SOAR threat model, target architecture |
 
 ### References
 
