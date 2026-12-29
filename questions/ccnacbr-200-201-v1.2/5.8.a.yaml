@@ -1,0 +1,573 @@
+certification: ccnacbr-200-201-v1.2
+topic: 5.8.a
+questions:
+- id: ccnacbr-200-201-v1.2-5.8.a-q0001
+  difficulty: easy
+  type: single
+  question: In server profiling, why are listening ports recorded?
+  choices:
+  - id: A
+    text: Because listening ports show how much disk space each service uses
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Because they reveal user passwords
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Because they determine the server's IP address
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Each listener is a service that can be attacked, so the list defines exposure
+    explanation: Correct. Attack surface.
+  answer:
+  - D
+  explanation: A baseline of listeners makes new services, including backdoors, visible.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0002
+  difficulty: easy
+  type: single
+  question: Which Linux command lists TCP and UDP listening sockets with the owning process?
+  choices:
+  - id: A
+    text: ss -tulpn
+    explanation: Correct. t=TCP, u=UDP, l=listening, p=process, n=numeric.
+  - id: B
+    text: ls -la /var
+    explanation: Incorrect. Lists files.
+  - id: C
+    text: free -m
+    explanation: Incorrect. Shows memory usage.
+  - id: D
+    text: uptime
+    explanation: Incorrect. Shows load and uptime.
+  answer:
+  - A
+  explanation: netstat -tulpn and lsof -i -P -n give similar results.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0003
+  difficulty: easy
+  type: single
+  question: Which PowerShell cmdlet lists TCP ports in the Listen state on Windows?
+  choices:
+  - id: A
+    text: Get-ChildItem C:\
+    explanation: Incorrect. Lists files.
+  - id: B
+    text: Get-Date
+    explanation: Incorrect. Shows the date.
+  - id: C
+    text: Get-NetTCPConnection -State Listen
+    explanation: Correct. Shows local address, port and owning process ID.
+  - id: D
+    text: Get-Service | Where-Object Status -eq Running
+    explanation: Incorrect. Shows help.
+  answer:
+  - C
+  explanation: Combine with Get-Process -Id to map ports to executables.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0004
+  difficulty: easy
+  type: single
+  question: A web server's baseline lists TCP 22 and 443. Which new listener most needs investigation?
+  choices:
+  - id: A
+    text: TCP 443 owned by nginx
+    explanation: Incorrect. Baseline.
+  - id: B
+    text: TCP 4444 owned by an unknown binary in /tmp
+    explanation: Correct. Unknown binary in a temp location on a common backdoor port.
+  - id: C
+    text: TCP 22 owned by sshd
+    explanation: Incorrect. Baseline.
+  - id: D
+    text: No change in the listener list since last week's snapshot
+    explanation: Incorrect. Nothing new.
+  answer:
+  - B
+  explanation: New listeners from unusual paths are strong compromise indicators.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0005
+  difficulty: easy
+  type: single
+  question: What does a service bound to 127.0.0.1 rather than 0.0.0.0 mean?
+  choices:
+  - id: A
+    text: It accepts connections from the entire Internet
+    explanation: Incorrect. That is 0.0.0.0 with no filtering.
+  - id: B
+    text: It is not running
+    explanation: Incorrect. It is running locally.
+  - id: C
+    text: It accepts connections only from the local host
+    explanation: Correct. Loopback binding limits exposure.
+  - id: D
+    text: It is using IPv6 only
+    explanation: Incorrect. 127.0.0.1 is IPv4 loopback.
+  answer:
+  - C
+  explanation: Binding address is part of the listening-port profile.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0006
+  difficulty: easy
+  type: single
+  question: Which Windows command shows listening ports and PIDs without PowerShell?
+  choices:
+  - id: A
+    text: netstat -ano | findstr LISTENING
+    explanation: Correct. Displays listeners and PIDs.
+  - id: B
+    text: ipconfig /flushdns
+    explanation: Incorrect. Clears DNS cache.
+  - id: C
+    text: tasklist /svc (lists services per process only)
+    explanation: Incorrect. Shows services per process, not ports.
+  - id: D
+    text: whoami
+    explanation: Incorrect. Shows current user.
+  answer:
+  - A
+  explanation: tasklist /svc can then map PIDs to services.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0007
+  difficulty: medium
+  type: single
+  question: Refer to the exhibit. Which listener is the most suspicious?
+  exhibit: |
+    $ ss -tulpn
+    Netid State  Local Address:Port   Process
+    tcp   LISTEN 0.0.0.0:22           users:(("sshd",pid=711))
+    tcp   LISTEN 0.0.0.0:443          users:(("nginx",pid=902))
+    tcp   LISTEN 127.0.0.1:5432       users:(("postgres",pid=880))
+    tcp   LISTEN 0.0.0.0:8888         users:(("python3",pid=4410))
+  choices:
+  - id: A
+    text: 0.0.0.0:22 sshd
+    explanation: Incorrect. Expected admin service.
+  - id: B
+    text: 0.0.0.0:8888 owned by python3
+    explanation: Correct. Not in a typical web baseline and exposed on all interfaces.
+  - id: C
+    text: 0.0.0.0:443 nginx
+    explanation: Incorrect. Expected web service.
+  - id: D
+    text: 127.0.0.1:5432 postgres
+    explanation: Incorrect. Local-only database, expected.
+  answer:
+  - B
+  explanation: Check /proc/4410/exe, the command line and who started it.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0008
+  difficulty: medium
+  type: single
+  question: Why compare listening ports from a host-based tool with an external port scan of the same server?
+  choices:
+  - id: A
+    text: Because host tools cannot see any listening ports at all on modern operating systems
+    explanation: Incorrect. They can.
+  - id: B
+    text: Because external scans list process names
+    explanation: Incorrect. They do not.
+  - id: C
+    text: Because the comparison patches the server
+    explanation: Incorrect. It does not.
+  - id: D
+    text: Differences reveal firewall filtering or a rootkit hiding listeners
+    explanation: Correct. Two views catch discrepancies.
+  answer:
+  - D
+  explanation: An externally reachable port that the host does not show is a red flag for hidden services.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO details should a listening-port baseline record for each port? (Choose two.)
+  choices:
+  - id: A
+    text: The process's current CPU percentage
+    explanation: Incorrect. Volatile, not a baseline attribute.
+  - id: B
+    text: The ephemeral client ports connected right now
+    explanation: Incorrect. Volatile and noisy.
+  - id: C
+    text: The server's room temperature
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: The owning process and executable path
+    explanation: Correct. Identifies the service.
+  - id: E
+    text: The bind address (all interfaces, loopback or specific IP)
+    explanation: Correct. Defines exposure.
+  answer:
+  - D
+  - E
+  explanation: Port, protocol, bind address, process and path form a stable baseline entry.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0010
+  difficulty: medium
+  type: single
+  question: Why should volatile values like PIDs be stripped before diffing listening-port snapshots?
+  choices:
+  - id: A
+    text: Because PIDs are secret and must not be stored in any security tool
+    explanation: Incorrect. Not secret.
+  - id: B
+    text: PIDs change on every restart and create false differences
+    explanation: Correct. Normalized output gives meaningful diffs.
+  - id: C
+    text: Because PIDs encrypt the output
+    explanation: Incorrect. Nonsense.
+  - id: D
+    text: Because PIDs are always identical
+    explanation: Incorrect. They change.
+  answer:
+  - B
+  explanation: Sort and normalize output so only real changes appear.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0011
+  difficulty: medium
+  type: single
+  question: A database server listens on TCP 1433 on all interfaces, but only the app tier should reach it. What is the best
+    hardening action based on the profile?
+  choices:
+  - id: A
+    text: Change the port to 1434 so attackers cannot find the service with a scanner
+    explanation: Incorrect. Obscurity is weak.
+  - id: B
+    text: Stop the database service
+    explanation: Incorrect. Breaks the application.
+  - id: C
+    text: Restrict access with host and network firewall rules to the app tier
+    explanation: Correct. Limits exposure while keeping the service.
+  - id: D
+    text: Do nothing
+    explanation: Incorrect. Exposure remains.
+  answer:
+  - C
+  explanation: Profiles guide least-exposure configuration.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0012
+  difficulty: medium
+  type: single
+  question: Which listener on a Windows file server would be expected?
+  choices:
+  - id: A
+    text: TCP 4444 owned by powershell.exe
+    explanation: Incorrect. Suspicious.
+  - id: B
+    text: TCP 1337 owned by an unknown executable in AppData
+    explanation: Incorrect. Suspicious.
+  - id: C
+    text: UDP 31337 owned by notepad.exe
+    explanation: Incorrect. Suspicious.
+  - id: D
+    text: TCP 445 owned by System
+    explanation: Correct. SMB service runs in the System process.
+  answer:
+  - D
+  explanation: Knowing which process normally owns well-known ports helps spot impostors.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0013
+  difficulty: medium
+  type: single
+  question: Why is a new listening port owned by a legitimate-looking process name still worth checking?
+  choices:
+  - id: A
+    text: Malware often masquerades as legitimate process names
+    explanation: Correct. Path, hash and parent must be checked.
+  - id: B
+    text: Because legitimate processes never open new ports after the system has finished booting
+    explanation: Incorrect. They can.
+  - id: C
+    text: Because process names are encrypted
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Because only Linux processes can listen
+    explanation: Incorrect. Not true.
+  answer:
+  - A
+  explanation: Verify executable path, signature and hash rather than trusting the name.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0014
+  difficulty: medium
+  type: single
+  question: Which source can show historical listening-port changes after the fact on Windows?
+  choices:
+  - id: A
+    text: The desktop wallpaper settings in the registry
+    explanation: Incorrect. Irrelevant.
+  - id: B
+    text: The printer queue
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: The recycle bin
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: EDR or Sysmon network events collected centrally
+    explanation: Correct. Telemetry keeps history.
+  answer:
+  - D
+  explanation: Point-in-time snapshots miss short-lived listeners; telemetry provides history.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0015
+  difficulty: medium
+  type: single
+  question: Which UDP listener is normally expected on a DNS server?
+  choices:
+  - id: A
+    text: UDP 69
+    explanation: Incorrect. TFTP.
+  - id: B
+    text: UDP 53
+    explanation: Correct. DNS service port.
+  - id: C
+    text: UDP 161
+    explanation: Incorrect. SNMP agent.
+  - id: D
+    text: UDP 514
+    explanation: Incorrect. Syslog receiver.
+  answer:
+  - B
+  explanation: Profiles should include UDP listeners; they are often forgotten.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0016
+  difficulty: medium
+  type: single
+  question: A server profile shows SNMP (UDP 161) listening with a default community. What should the analyst recommend?
+  choices:
+  - id: A
+    text: Disable SNMP if unused, or move to SNMPv3 restricted to management hosts
+    explanation: Correct. Reduces exposure and credential risk.
+  - id: B
+    text: Keep it, because SNMP is read-only and therefore harmless in every configuration
+    explanation: Incorrect. Write communities and data leakage exist.
+  - id: C
+    text: Change UDP 161 to TCP 161
+    explanation: Incorrect. Not a fix.
+  - id: D
+    text: Publish the community string
+    explanation: Incorrect. Harmful.
+  answer:
+  - A
+  explanation: Listening-port reviews find insecure services to fix.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0017
+  difficulty: hard
+  type: single
+  question: Refer to the exhibit. What should the analyst conclude?
+  exhibit: |
+    Internal scan of 10.10.20.15:  22/tcp open  443/tcp open  9001/tcp open
+    On host (ss -tlpn):           22 sshd     443 nginx
+  choices:
+  - id: A
+    text: The scanner is always wrong when it disagrees with the host, so port 9001 can be ignored
+    explanation: Incorrect. Discrepancy needs explanation.
+  - id: B
+    text: Port 9001 is the SSH alternate port
+    explanation: Incorrect. Not standard.
+  - id: C
+    text: Port 9001 is reachable but hidden on the host; suspect a rootkit or forwarding
+    explanation: Correct. Discrepancy is a strong indicator.
+  - id: D
+    text: The server has been patched
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Check for NAT or another host answering on that address, then perform memory analysis for hidden listeners.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO approaches detect a listener that only runs for a few minutes each night? (Choose two.)
+  choices:
+  - id: A
+    text: A weekly manual ss snapshot at noon
+    explanation: Incorrect. Misses short-lived listeners.
+  - id: B
+    text: Checking the server's uptime
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Continuous endpoint telemetry of socket creation events
+    explanation: Correct. Captures short-lived events.
+  - id: D
+    text: Reviewing the asset purchase date
+    explanation: Incorrect. Unrelated.
+  - id: E
+    text: Flow records showing inbound connections to that host and port at night
+    explanation: Correct. Network evidence of use.
+  answer:
+  - C
+  - E
+  explanation: Short-lived services evade snapshots; continuous telemetry and network data catch them.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0019
+  difficulty: hard
+  type: single
+  question: A container host shows many listeners owned by docker-proxy. How should the server profile handle this?
+  choices:
+  - id: A
+    text: Ignore all docker-proxy listeners because container traffic is always isolated
+    explanation: Incorrect. Published ports are exposed.
+  - id: B
+    text: Stop Docker
+    explanation: Incorrect. Breaks workloads.
+  - id: C
+    text: Treat every listener as malicious
+    explanation: Incorrect. Over-alerting.
+  - id: D
+    text: Map each published port to its container and image, and include that mapping in the profile
+    explanation: Correct. Ports must be attributed to workloads.
+  answer:
+  - D
+  explanation: Container platforms add a layer of indirection the profile must capture.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0020
+  difficulty: hard
+  type: single
+  question: An attacker binds a backdoor to the same port as a legitimate service using socket reuse. Which profiling data
+    reveals it?
+  choices:
+  - id: A
+    text: The port number alone, which will always change when a backdoor is installed
+    explanation: Incorrect. The port stays the same.
+  - id: B
+    text: The total bytes on the interface
+    explanation: Incorrect. Not specific.
+  - id: C
+    text: Two processes owning the same listening port, or an unexpected owner path
+    explanation: Correct. Ownership mismatch reveals hijacking.
+  - id: D
+    text: The server's hostname
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Record and compare the owning process, not only the port number.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0021
+  difficulty: hard
+  type: single
+  question: Why should IPv6 listeners be part of a server's listening-port profile?
+  choices:
+  - id: A
+    text: IPv6 listeners are impossible on servers configured with IPv4 addresses
+    explanation: Incorrect. Dual-stack is common.
+  - id: B
+    text: Services may listen on IPv6 where IPv4 is restricted, leaving unmonitored exposure
+    explanation: Correct. Dual-stack exposure must be checked.
+  - id: C
+    text: IPv6 traffic is always blocked by every firewall automatically
+    explanation: Incorrect. Not always.
+  - id: D
+    text: IPv6 is only used by phones
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: ss shows [::]:port for IPv6; filters must cover both families.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.a-q0022
+  difficulty: hard
+  type: single
+  question: A Windows server lists TCP 5985 listening, owned by System. When is this expected and when is it a concern?
+  choices:
+  - id: A
+    text: Expected if WinRM is approved; a concern if it appeared without change or is reachable from user subnets
+    explanation: Correct. Context decides.
+  - id: B
+    text: It is always malicious because the System process never listens on any network port on a Windows server
+    explanation: Incorrect. System owns many listeners.
+  - id: C
+    text: It is always safe because System owns it
+    explanation: Incorrect. Ownership does not guarantee approval.
+  - id: D
+    text: It means the server is a DNS server
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Compare with the approved baseline and the network access rules.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
