@@ -1,0 +1,574 @@
+certification: ccnacbr-200-201-v1.2
+topic: 5.7.c
+questions:
+- id: ccnacbr-200-201-v1.2-5.7.c-q0001
+  difficulty: easy
+  type: single
+  question: In network profiling, what does the 'ports used' element record?
+  choices:
+  - id: A
+    text: Which transport ports and protocols are normally in use, by which hosts and in which direction
+    explanation: Correct. Defines expected services and flows.
+  - id: B
+    text: The number of physical switch ports installed in each wiring closet
+    explanation: Incorrect. Physical inventory.
+  - id: C
+    text: The speed of each Ethernet interface
+    explanation: Incorrect. Link speed.
+  - id: D
+    text: The VLAN IDs configured on trunks
+    explanation: Incorrect. Layer 2 configuration.
+  answer:
+  - A
+  explanation: A port profile lists responder ports, clients per port and allowed outbound ports.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0002
+  difficulty: easy
+  type: single
+  question: Which well-known port is normally associated with DNS?
+  choices:
+  - id: A
+    text: '25'
+    explanation: Incorrect. SMTP.
+  - id: B
+    text: '123'
+    explanation: Incorrect. NTP.
+  - id: C
+    text: '389'
+    explanation: Incorrect. LDAP.
+  - id: D
+    text: '53'
+    explanation: Correct. DNS uses UDP and TCP port 53.
+  answer:
+  - D
+  explanation: Knowing standard ports helps spot unusual services and misuse.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0003
+  difficulty: easy
+  type: single
+  question: Which port is normally used by SMB file sharing on modern Windows networks?
+  choices:
+  - id: A
+    text: TCP 22
+    explanation: Incorrect. SSH.
+  - id: B
+    text: TCP 445
+    explanation: Correct. SMB over TCP.
+  - id: C
+    text: UDP 161
+    explanation: Incorrect. SNMP.
+  - id: D
+    text: TCP 3389
+    explanation: Incorrect. RDP.
+  answer:
+  - B
+  explanation: SMB traffic leaving the network to the Internet is a common red flag.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0004
+  difficulty: easy
+  type: single
+  question: Why is a new outbound port in a network profile a security concern?
+  choices:
+  - id: A
+    text: Because outbound ports never change in a healthy network and any change is proof of compromise
+    explanation: Incorrect. Changes can be legitimate.
+  - id: B
+    text: Because new ports slow down the network
+    explanation: Incorrect. Not inherently.
+  - id: C
+    text: It may indicate a new application, a misconfiguration or malware C2
+    explanation: Correct. Unexpected ports deserve investigation.
+  - id: D
+    text: Because ports determine IP addresses
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Profiles make new ports visible so they can be approved or investigated.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0005
+  difficulty: easy
+  type: single
+  question: Which port is the standard for HTTPS?
+  choices:
+  - id: A
+    text: TCP 80
+    explanation: Incorrect. Plain HTTP.
+  - id: B
+    text: TCP 8443 only
+    explanation: Incorrect. An alternative, not the standard.
+  - id: C
+    text: UDP 53
+    explanation: Incorrect. DNS.
+  - id: D
+    text: TCP 443
+    explanation: Correct. HTTP over TLS.
+  answer:
+  - D
+  explanation: HTTP/3 also uses UDP 443 (QUIC), which profiles should account for.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0006
+  difficulty: easy
+  type: single
+  question: Which Zeek conn.log field holds the responder's port number?
+  choices:
+  - id: A
+    text: id.orig_p
+    explanation: Incorrect. Originator (usually ephemeral) port.
+  - id: B
+    text: duration
+    explanation: Incorrect. Length of the connection.
+  - id: C
+    text: id.resp_p
+    explanation: Correct. Responder port.
+  - id: D
+    text: local_orig
+    explanation: Incorrect. Whether the originator is local.
+  answer:
+  - C
+  explanation: Profiling usually counts responder ports because originator ports are ephemeral.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0007
+  difficulty: medium
+  type: single
+  question: Refer to the exhibit. Which entry is most suspicious for a corporate workstation subnet?
+  exhibit: |
+    outbound connections from 10.10.5.0/24 to Internet, last 24h (by responder port)
+    port   proto  clients  connections  note
+    443    tcp    212      481,220
+    80     tcp    37       2,104
+    53     udp    1        12           10.10.5.66 -> 8.8.8.8
+    6667   tcp    1        3            10.10.5.88 -> 198.51.100.200
+  choices:
+  - id: A
+    text: TCP 6667 from 10.10.5.88
+    explanation: Correct. IRC port is unusual for workstations and associated with old botnet C2.
+  - id: B
+    text: TCP 443 from 212 clients
+    explanation: Incorrect. Normal web traffic.
+  - id: C
+    text: TCP 80 from 37 clients
+    explanation: Incorrect. Some plain HTTP is common.
+  - id: D
+    text: UDP 53 from 10.10.5.66 to a public resolver
+    explanation: Incorrect. Policy violation worth fixing, but the IRC connection is the stronger indicator.
+  answer:
+  - A
+  explanation: Rare ports with single clients deserve priority; direct DNS to public resolvers is a secondary policy issue.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0008
+  difficulty: medium
+  type: single
+  question: Why can attackers evade port-based profiles by using TCP 443?
+  choices:
+  - id: A
+    text: Because TCP 443 traffic is never logged by firewalls or flow exporters
+    explanation: Incorrect. It is logged.
+  - id: B
+    text: Most networks allow 443 outbound, so C2 blends in
+    explanation: Correct. Port alone does not prove the protocol.
+  - id: C
+    text: Because 443 is reserved for attackers
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Because 443 cannot carry TLS
+    explanation: Incorrect. It normally does.
+  answer:
+  - B
+  explanation: Profiles should include protocol identification, certificates and destinations, not only port numbers.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO observations indicate a standard protocol on a non-standard port? (Choose two.)
+  choices:
+  - id: A
+    text: DNS on UDP 53
+    explanation: Incorrect. Standard.
+  - id: B
+    text: Zeek identifies 'ssh' service on TCP 8443
+    explanation: Correct. Protocol detection differs from expected port.
+  - id: C
+    text: HTTP requests seen on TCP 53
+    explanation: Correct. HTTP on the DNS port is abnormal.
+  - id: D
+    text: HTTPS on TCP 443
+    explanation: Incorrect. Standard.
+  - id: E
+    text: SMTP on TCP 25 from the mail server
+    explanation: Incorrect. Standard.
+  answer:
+  - B
+  - C
+  explanation: Protocol-aware sensors reveal mismatches that port-only rules miss.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0010
+  difficulty: medium
+  type: single
+  question: A server that only hosts a web application starts accepting connections on TCP 4444. Which profiling element flags
+    this?
+  choices:
+  - id: A
+    text: 'Ports used: a new responder port on that host'
+    explanation: Correct. New listener versus profile.
+  - id: B
+    text: Total throughput, because 4444 always produces high volume
+    explanation: Incorrect. Not necessarily.
+  - id: C
+    text: Session duration only
+    explanation: Incorrect. The port is the primary deviation.
+  - id: D
+    text: Critical asset address space only
+    explanation: Incorrect. The address did not change.
+  answer:
+  - A
+  explanation: New listeners on servers can be backdoors (4444 is a common default for some tools).
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0011
+  difficulty: medium
+  type: single
+  question: Why should outbound SMB (TCP 445) to the Internet normally be blocked and alerted on?
+  choices:
+  - id: A
+    text: Because SMB only works inside a single VLAN and therefore cannot reach the Internet at all
+    explanation: Incorrect. It can be routed.
+  - id: B
+    text: Because SMB is encrypted
+    explanation: Incorrect. Encryption is not the issue.
+  - id: C
+    text: Because SMB uses UDP
+    explanation: Incorrect. Mostly TCP.
+  - id: D
+    text: It can leak credentials and is rarely legitimate for most organizations
+    explanation: Correct. Outbound SMB enables hash leakage and worm spread.
+  answer:
+  - D
+  explanation: Port profiles define allowed egress; unexpected protocols are blocked and alerted.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0012
+  difficulty: medium
+  type: single
+  question: Which port profile change is expected after deploying a new NTP server design?
+  choices:
+  - id: A
+    text: New TCP 3389 flows from the Internet to the NTP servers
+    explanation: Incorrect. Unexpected and dangerous.
+  - id: B
+    text: New UDP 123 flows from internal servers to the new NTP servers
+    explanation: Correct. Expected change after approved design.
+  - id: C
+    text: Removal of all DNS traffic
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: New TCP 23 flows to all switches
+    explanation: Incorrect. Telnet is insecure and unrelated.
+  answer:
+  - B
+  explanation: Update profiles with approved changes; unexpected flows still stand out.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0013
+  difficulty: medium
+  type: single
+  question: Why does counting distinct clients per port add value to a port profile?
+  choices:
+  - id: A
+    text: Because client counts determine the encryption strength of each protocol
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Because ports with more clients are always malicious
+    explanation: Incorrect. Not true.
+  - id: C
+    text: A rarely used port with one client is more suspicious than one used by hundreds
+    explanation: Correct. Prevalence gives context.
+  - id: D
+    text: Because client counts replace session duration
+    explanation: Incorrect. Different metrics.
+  answer:
+  - C
+  explanation: Rare-port and rare-destination analysis is a common hunting technique.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0014
+  difficulty: medium
+  type: single
+  question: An internal host connects to dozens of internal hosts on TCP 5985 and 5986. What does this suggest?
+  choices:
+  - id: A
+    text: Use of WinRM for remote management, possibly lateral movement
+    explanation: Correct. WinRM uses 5985 (HTTP) and 5986 (HTTPS).
+  - id: B
+    text: Normal DNS resolution from a workstation
+    explanation: Incorrect. DNS uses 53.
+  - id: C
+    text: A printer discovery broadcast
+    explanation: Incorrect. Not WinRM.
+  - id: D
+    text: Email delivery
+    explanation: Incorrect. SMTP uses 25/587.
+  answer:
+  - A
+  explanation: Admin protocols from unexpected sources are lateral movement indicators.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0015
+  difficulty: medium
+  type: single
+  question: Which statement about ephemeral (originator) ports in profiles is correct?
+  choices:
+  - id: A
+    text: They are fixed for each application and should be whitelisted individually on every host
+    explanation: Incorrect. They change per connection.
+  - id: B
+    text: They always indicate malware
+    explanation: Incorrect. Normal behaviour.
+  - id: C
+    text: They are below 1024
+    explanation: Incorrect. Usually high ports.
+  - id: D
+    text: They are random high ports and are usually excluded from port baselines
+    explanation: Correct. They add noise.
+  answer:
+  - D
+  explanation: Focus on responder ports; record ephemeral ranges for completeness.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0016
+  difficulty: medium
+  type: single
+  question: Which outbound port would be expected from a mail server but suspicious from a workstation?
+  choices:
+  - id: A
+    text: TCP 443
+    explanation: Incorrect. Common for both.
+  - id: B
+    text: TCP 25
+    explanation: Correct. Workstations should submit mail via the mail server, not send directly.
+  - id: C
+    text: UDP 53 to the internal resolver
+    explanation: Incorrect. Common for both.
+  - id: D
+    text: UDP 123 to the internal NTP server
+    explanation: Incorrect. Common for both.
+  answer:
+  - B
+  explanation: Direct SMTP from workstations can indicate spam bots.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0017
+  difficulty: hard
+  type: single
+  question: Refer to the exhibit. Which conclusion is best supported?
+  exhibit: |
+    host 10.10.20.15 (web-app02) listening ports
+    baseline (2026-12-01):  22/tcp sshd   443/tcp nginx
+    today   (2026-12-29):   22/tcp sshd   443/tcp nginx   8081/tcp python3   31337/udp ?
+  choices:
+  - id: A
+    text: Nothing changed, because ports 22 and 443 are still present exactly as in the baseline
+    explanation: Incorrect. New ports appeared.
+  - id: B
+    text: The server has been decommissioned
+    explanation: Incorrect. It is running.
+  - id: C
+    text: Two new listeners appeared; investigate the processes behind 8081/tcp and 31337/udp
+    explanation: Correct. New listeners are possible backdoors.
+  - id: D
+    text: Only throughput changed
+    explanation: Incorrect. Ports changed.
+  answer:
+  - C
+  explanation: Map each new port to a process and owner; unknown listeners need incident triage.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO controls make port profiles enforceable rather than only observational? (Choose two.)
+  choices:
+  - id: A
+    text: Allowing any outbound port for convenience
+    explanation: Incorrect. Not enforceable.
+  - id: B
+    text: Disabling flow logging
+    explanation: Incorrect. Removes visibility.
+  - id: C
+    text: Default-deny egress firewall rules with an approved port list
+    explanation: Correct. Unlisted ports are blocked.
+  - id: D
+    text: Forcing web traffic through a proxy
+    explanation: Correct. Direct 443 connections become visible exceptions.
+  - id: E
+    text: Using only one VLAN for all hosts
+    explanation: Incorrect. Reduces control.
+  answer:
+  - C
+  - D
+  explanation: Enforcement plus monitoring turns deviations into blocks and alerts.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0019
+  difficulty: hard
+  type: single
+  question: An analyst sees QUIC (UDP 443) traffic increase greatly after a browser update. Why does this matter for the port
+    profile and proxy controls?
+  choices:
+  - id: A
+    text: QUIC may bypass TCP-based proxy inspection, so policy must handle UDP 443
+    explanation: Correct. New protocol on a familiar port changes visibility.
+  - id: B
+    text: It does not matter because UDP 443 is identical to TCP 443 for every security control
+    explanation: Incorrect. Many controls inspect only TCP.
+  - id: C
+    text: QUIC traffic is always malicious
+    explanation: Incorrect. Mostly legitimate.
+  - id: D
+    text: QUIC uses port 80 only
+    explanation: Incorrect. Uses 443.
+  answer:
+  - A
+  explanation: Update profiles and decide whether to allow, inspect or block QUIC.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0020
+  difficulty: hard
+  type: single
+  question: Why might an attacker choose TCP 53 for exfiltration in an environment that allows DNS outbound from all hosts?
+  choices:
+  - id: A
+    text: Because TCP 53 traffic is encrypted by default and cannot be inspected by any security device
+    explanation: Incorrect. Not encrypted by default.
+  - id: B
+    text: Because firewalls cannot log port 53
+    explanation: Incorrect. They can.
+  - id: C
+    text: Because DNS is only used internally
+    explanation: Incorrect. It is used externally too.
+  - id: D
+    text: Weak egress filtering lets any traffic on 53 pass without protocol validation
+    explanation: Correct. Port-based allow rules are abused.
+  answer:
+  - D
+  explanation: Restrict DNS to internal resolvers and alert on direct external DNS.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0021
+  difficulty: hard
+  type: single
+  question: A port profile was built during a holiday week. What is the main risk?
+  choices:
+  - id: A
+    text: No risk, because port usage does not depend on business activity or time of year
+    explanation: Incorrect. It does.
+  - id: B
+    text: Holiday traffic is always more secure
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Business services missing that week will appear as anomalies later, while attacker activity could be baked in
+    explanation: Correct. Unrepresentative baselines mislead.
+  - id: D
+    text: Port profiles must be built in December
+    explanation: Incorrect. No such rule.
+  answer:
+  - C
+  explanation: Baselines should cover representative periods and be reviewed for malicious activity before adoption.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.c-q0022
+  difficulty: hard
+  type: single
+  question: Which approach best detects a backdoor that listens on a port only after receiving a special 'knock' sequence?
+  choices:
+  - id: A
+    text: Running a single external port scan once a month and trusting the result
+    explanation: Incorrect. The port is closed most of the time.
+  - id: B
+    text: Correlating flows to closed ports followed by a new connection, plus host-level process monitoring
+    explanation: Correct. Network sequence plus host evidence.
+  - id: C
+    text: Relying only on the listening-port baseline
+    explanation: Incorrect. The port is not usually open.
+  - id: D
+    text: Blocking ICMP
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Port knocking hides listeners; combine network sequence detection with host telemetry.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://attack.mitre.org/
+  source: original
