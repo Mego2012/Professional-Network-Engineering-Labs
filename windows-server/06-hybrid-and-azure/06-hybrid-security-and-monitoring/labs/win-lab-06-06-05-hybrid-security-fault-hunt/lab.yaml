@@ -1,0 +1,45 @@
+id: win-lab-06-06-05-hybrid-security-fault-hunt
+title: "Hybrid Security Fault Hunt - Password Protection Proxy and Agents, Tenant Setting, Arc Extension Policy, Wire Server Block and Defender Coverage"
+track: windows-server
+module: 06-hybrid-and-azure/06-hybrid-security-and-monitoring
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 6.1.h Defender for Servers; 6.2.b Entra Password Protection for AD DS"
+  - "Modern AZ-802 7.2.f troubleshoot VM and Azure Arc extension issues (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:6.1.h"
+  - "az-802:6.2.b"
+  - "az-802:7.2.f"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - "End state of lab 06-06-03 (Password Protection enforced on DC01 and DC02, Defender for Servers P1, SRV01 Arc-enabled, VM-AZ01)"
+  - "Azure subscription you own and Entra tenant (Global Administrator for the partner); cost drivers: Defender per server-hour, one B2s VM"
+  - "Windows Server 2025 evaluation (180-day, free) x4"
+summary: >-
+  Six injected faults across the hybrid security stack - proxy RPC blocked, a DC agent service disabled, on-premises
+  protection switched off in the tenant, Arc extensions disabled locally, the Azure wire server blocked inside a VM and
+  a VM excluded from Defender for Servers. Prove end-to-end protection again with measurable criteria and an answer key.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DC agent, 10.0.100.10"}
+  - {name: DC02, type: server, image: "Windows Server 2025 evaluation", role: "DC, DC agent, 10.0.100.11"}
+  - name: PROXY01
+    type: server
+    image: "Windows Server 2025 evaluation"
+    role: "Password Protection proxy (static RPC 50001), 10.0.100.25"
+    config: scripts/Invoke-LabHybridSecurityFault.ps1
+  - {name: SRV01, type: server, image: "Windows Server 2025 evaluation + Azure Connected Machine agent", role: "Arc-enabled server, 10.0.100.20"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "rg-lab-06-06-03: VM-AZ01 (10.6.1.4), Defender for Cloud, Entra tenant"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "PROXY01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "LAB-SW:uplink", b: "AZURE:nat0", note: "outbound HTTPS 443 only"}
