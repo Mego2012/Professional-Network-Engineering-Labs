@@ -1,0 +1,36 @@
+id: win-lab-05-05-06-dsrm-authoritative-recovery-incident
+title: "DSRM Authoritative Recovery Incident - Tombstones Without Recycle Bin, Back-Link LDF Import, Attribute Damage, Unknown DSRM Password and a Blocked Partner"
+track: windows-server
+module: 05-security-and-troubleshooting/05-backup-and-disaster-recovery
+difficulty: expert
+estimated_time_minutes: 210
+exam_mapping:
+  - "Modern AZ-802 7.3.b Recover AD database by using Directory Services Restore Mode; 7.3.a Restore objects from AD Recycle Bin"
+  - "Confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:7.3.a"
+  - "az-802:7.3.b"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Lab forest in which the AD Recycle Bin is NOT yet enabled (fresh forest or a checkpoint taken before enabling it)"
+  - "Windows Server 2025 evaluation (180-day, free) x2 - DC01 with a 30 GB backup disk (E:), DC02; Windows Server Backup on DC01"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  An incident with six injected problems: an OU deleted before the Recycle Bin existed, group memberships outside the
+  restored subtree, a department-wide attribute overwrite, an unknown DSRM password, a user deleted after the Recycle
+  Bin was enabled and a partner DC with inbound replication disabled. Recover with system state backup, DSRM, ntdsutil
+  authoritative restore, LDF import and Restore-ADObject, proven by six measurable criteria.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 evaluation + 30 GB backup disk"
+    role: "DC, PDC emulator, Windows Server Backup, 10.0.100.10"
+    config: scripts/Invoke-LabDsrmIncident.ps1
+  - {name: DC02, type: server, image: "Windows Server 2025 evaluation (Server Core)", role: "DC, 10.0.100.11"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
