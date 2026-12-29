@@ -1,0 +1,579 @@
+certification: ccnacbr-200-201-v1.2
+topic: 5.1.a
+questions:
+- id: ccnacbr-200-201-v1.2-5.1.a-q0001
+  difficulty: easy
+  type: single
+  question: What is the primary goal of asset management in a security operations context?
+  choices:
+  - id: A
+    text: Knowing what the organization owns, where it is and who is responsible for it
+    explanation: Correct. Security decisions about alerts, scope and patching all depend on an accurate inventory.
+  - id: B
+    text: Tracking the purchase price and depreciation of equipment for the finance department
+    explanation: Incorrect. Financial tracking is part of IT asset management but not the security purpose.
+  - id: C
+    text: Blocking unknown devices at the firewall so that only inventoried hosts can reach the Internet
+    explanation: Incorrect. That is an enforcement control that depends on the inventory; it is not the goal of asset management.
+  - id: D
+    text: Scanning every host for missing patches once per week
+    explanation: Incorrect. Patch scanning is vulnerability and patch management, which consumes the inventory.
+  answer:
+  - A
+  explanation: Asset management answers 'what do we own, where is it, who owns it and how critical is it'. Every other management
+    discipline and every SOC triage step uses that answer.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0002
+  difficulty: easy
+  type: single
+  question: Which repository is commonly used to record assets, their attributes and their relationships to other configuration
+    items?
+  choices:
+  - id: A
+    text: Security information and event management (SIEM)
+    explanation: Incorrect. A SIEM stores and correlates events; it may consume asset data but is not the asset record.
+  - id: B
+    text: Certificate revocation list (CRL)
+    explanation: Incorrect. A CRL lists revoked certificates, not assets.
+  - id: C
+    text: Dynamic Host Configuration Protocol (DHCP) lease table
+    explanation: Incorrect. DHCP leases are a discovery source, not an authoritative inventory.
+  - id: D
+    text: Configuration management database (CMDB)
+    explanation: Correct. A CMDB stores configuration items, owners, criticality and relationships.
+  answer:
+  - D
+  explanation: A CMDB (or a dedicated IT asset management system) is the authoritative record. Discovery sources such as DHCP,
+    ARP and agent inventories feed it.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0003
+  difficulty: easy
+  type: single
+  question: Why does a SOC analyst want the asset owner and criticality attached to an alert?
+  choices:
+  - id: A
+    text: To decide which signature generated the alert
+    explanation: Incorrect. The signature is part of the alert itself and is unrelated to the asset record.
+  - id: B
+    text: To calculate the CVSS base score of the vulnerability that was exploited
+    explanation: Incorrect. CVSS base scores are properties of the vulnerability, not of the asset.
+  - id: C
+    text: To set priority and know whom to contact
+    explanation: Correct. Owner and criticality drive severity and notification.
+  - id: D
+    text: To determine the encryption algorithm used on the session
+    explanation: Incorrect. Session encryption comes from traffic analysis, not the asset record.
+  answer:
+  - C
+  explanation: Enrichment with asset context turns an IP address into 'the payroll database owned by Finance, criticality
+    high', which changes priority and the escalation path.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0004
+  difficulty: easy
+  type: single
+  question: Which attribute is the most stable identifier for matching a physical workstation across inventory sources over
+    time?
+  choices:
+  - id: A
+    text: The IPv4 address assigned by DHCP
+    explanation: Incorrect. DHCP addresses change, so matching on IP creates phantom unknown and missing hosts.
+  - id: B
+    text: Hardware serial number or agent ID
+    explanation: Correct. Serial numbers and agent IDs do not change when the host moves or renews its lease.
+  - id: C
+    text: The name of the user currently logged on
+    explanation: Incorrect. Users change and share machines.
+  - id: D
+    text: The switch port the device was last seen on
+    explanation: Incorrect. Devices move between ports and locations.
+  answer:
+  - B
+  explanation: Asset identity must be stable. Using a volatile attribute such as an IP address as the key causes duplicate
+    and missing records in reconciliation.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0005
+  difficulty: easy
+  type: single
+  question: Which kind of asset is often forgotten in inventories even though it frequently holds protected data?
+  choices:
+  - id: A
+    text: Core routers in the data center
+    explanation: Incorrect. Network devices are usually well inventoried because they are managed centrally.
+  - id: B
+    text: Domain controllers
+    explanation: Incorrect. Domain controllers are among the best-known assets in any Windows environment.
+  - id: C
+    text: Printers and multifunction devices on the main office floor
+    explanation: Incorrect. Printers matter, but the question asks for the asset class that commonly holds protected data
+      and is overlooked.
+  - id: D
+    text: Data sets, such as database exports and file shares
+    explanation: Correct. Information assets need owners and classification just like hardware.
+  answer:
+  - D
+  explanation: Asset management covers information as well as devices and software. An export of PHI on a forgotten share
+    makes that share a critical asset.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0006
+  difficulty: easy
+  type: single
+  question: What is shadow IT?
+  choices:
+  - id: A
+    text: Systems or services used by staff without the knowledge or approval of IT
+    explanation: Correct. They are outside asset management and therefore outside monitoring and patching.
+  - id: B
+    text: Standby servers that are kept powered on in a secondary disaster recovery site
+    explanation: Incorrect. DR systems are approved and should be inventoried.
+  - id: C
+    text: Virtual machines that are powered off
+    explanation: Incorrect. Powered-off VMs are still known, inventoried assets.
+  - id: D
+    text: Honeypots deployed by the security team
+    explanation: Incorrect. Honeypots are deliberate, approved assets.
+  answer:
+  - A
+  explanation: 'Shadow IT (personal cloud storage, unapproved SaaS, rogue access points) is a visibility gap: the SOC cannot
+    protect or investigate what it does not know exists.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0007
+  difficulty: medium
+  type: single
+  question: A reconciliation report shows 40 'new unknown' hosts and 38 'missing' hosts every Monday, although almost nothing
+    changed. What is the most likely cause?
+  choices:
+  - id: A
+    text: The discovery scan was switched from ICMP echo probes to TCP SYN probes on port 443
+    explanation: Incorrect. Probe type affects detection rate, not a symmetric new/missing pattern.
+  - id: B
+    text: Matching on IP address while DHCP leases changed over the weekend
+    explanation: Correct. A volatile key makes the same host look missing at the old address and new at the new one.
+  - id: C
+    text: The CMDB is replicating to a second data center
+    explanation: Incorrect. Replication does not create matching pairs of new and missing records.
+  - id: D
+    text: Users are connecting through a VPN concentrator
+    explanation: Incorrect. VPN use does not explain an almost equal number of new and missing hosts.
+  answer:
+  - B
+  explanation: Nearly equal 'new' and 'missing' counts after lease renewal is the signature of a volatile matching key. Match
+    on MAC address, serial or agent ID instead.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0008
+  difficulty: medium
+  type: single
+  question: Which discovery source can reveal hosts that have no management agent installed?
+  choices:
+  - id: A
+    text: The endpoint protection console
+    explanation: Incorrect. It only knows endpoints where the agent is installed.
+  - id: B
+    text: The software license portal
+    explanation: Incorrect. License portals list purchased software, not unmanaged hosts.
+  - id: C
+    text: Passive network data such as ARP tables, DHCP logs and flow records
+    explanation: Correct. Any host that communicates leaves traces in network data whether or not it runs an agent.
+  - id: D
+    text: The MDM enrollment list
+    explanation: Incorrect. MDM only knows enrolled devices.
+  answer:
+  - C
+  explanation: Agent inventories are blind to unmanaged devices by definition. Comparing agent lists with network-derived
+    lists finds the gap.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0009
+  difficulty: medium
+  type: single
+  question: An asset record shows a server as 'retired' six months ago, but the SIEM still receives authentication events
+    from it. What should the analyst conclude first?
+  choices:
+  - id: A
+    text: The SIEM is replaying old events from its archive
+    explanation: Incorrect. Archive replay is possible but is not the first conclusion when live events arrive.
+  - id: B
+    text: The record is correct and the events can be ignored
+    explanation: Incorrect. Ignoring live activity from a supposedly retired host is unsafe.
+  - id: C
+    text: The host is still running outside normal management
+    explanation: Correct. Retired-but-alive systems are classic blind spots and must be investigated.
+  - id: D
+    text: Another server has legitimately taken over the retired host name and its DNS records
+    explanation: Incorrect. That would still require an asset record update; it cannot be assumed.
+  answer:
+  - C
+  explanation: A mismatch between inventory status and observed activity is itself a finding. Confirm the host exists, identify
+    its owner and either decommission it properly or return it to management.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0010
+  difficulty: medium
+  type: single
+  question: Which statement about asset criticality is most accurate?
+  choices:
+  - id: A
+    text: Criticality is fixed by the device type, so all servers are critical and all workstations are not
+    explanation: Incorrect. Device type alone does not determine business impact.
+  - id: B
+    text: Criticality depends on the business function and the data the asset holds, not only on its hardware type
+    explanation: Correct. A small file server holding a PHI export can be more critical than a large print server.
+  - id: C
+    text: Criticality is the CVSS base score of the most severe vulnerability on the asset
+    explanation: Incorrect. CVSS rates vulnerabilities, not business importance.
+  - id: D
+    text: Criticality only matters for assets that are reachable from the Internet
+    explanation: Incorrect. Internal assets can be critical, for example a database of customer records.
+  answer:
+  - B
+  explanation: Criticality comes from the impact of losing confidentiality, integrity or availability of the asset and its
+    data. It drives incident priority and patch order.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0011
+  difficulty: medium
+  type: single
+  question: During an incident, why does an accurate asset inventory shorten the time needed to scope the incident?
+  choices:
+  - id: A
+    text: Analysts can find every system sharing the host's software, owner or location
+    explanation: Correct. Inventory attributes let the team search for similar exposure across the estate.
+  - id: B
+    text: The inventory already contains the attacker's indicators of compromise and command-and-control domains
+    explanation: Incorrect. IOCs come from analysis and threat intelligence, not from the asset inventory.
+  - id: C
+    text: The inventory automatically isolates compromised hosts
+    explanation: Incorrect. Isolation is a containment action performed by EDR or network controls.
+  - id: D
+    text: The inventory replaces the need for log analysis
+    explanation: Incorrect. Logs are still needed to confirm what happened on each asset.
+  answer:
+  - A
+  explanation: Scoping asks 'what else is like this host or connected to it?'. Without inventory data that question becomes
+    a slow manual hunt.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0012
+  difficulty: medium
+  type: single
+  question: Which practice keeps cloud assets in the inventory when instances are created and destroyed many times a day?
+  choices:
+  - id: A
+    text: Running a monthly network ping sweep from the office LAN
+    explanation: Incorrect. A monthly sweep from the LAN misses short-lived and non-routed cloud resources.
+  - id: B
+    text: Asking each team to email a list of their instances every quarter
+    explanation: Incorrect. Manual lists are stale immediately for ephemeral resources.
+  - id: C
+    text: Recording the public IP address of each instance in a spreadsheet
+    explanation: Incorrect. Public IPs are reused and change when instances are recreated.
+  - id: D
+    text: Pulling inventory from the cloud provider API and tagging resources with owner and environment
+    explanation: Correct. API-based inventory follows the actual state of the cloud account.
+  answer:
+  - D
+  explanation: Ephemeral resources need automated, API-driven discovery and mandatory tags (owner, data class, environment)
+    so that alerts can be enriched.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0013
+  difficulty: medium
+  type: multiple
+  question: Which TWO data sources are useful for reconciling a hardware inventory against reality? (Choose two.)
+  choices:
+  - id: A
+    text: The organization's acceptable use policy
+    explanation: Incorrect. A policy defines rules; it contains no device data.
+  - id: B
+    text: The CVSS calculator
+    explanation: Incorrect. CVSS scores vulnerabilities and holds no device data.
+  - id: C
+    text: The incident response communication plan
+    explanation: Incorrect. Communication plans list contacts, not devices.
+  - id: D
+    text: DHCP server lease logs
+    explanation: Correct. Leases show which MAC addresses requested addresses and when.
+  - id: E
+    text: Switch MAC address tables or 802.1X authentication logs
+    explanation: Correct. These show which devices are physically connected to the network.
+  answer:
+  - D
+  - E
+  explanation: Network-derived sources (DHCP, ARP, switch tables, NAC/802.1X) show what is actually connected and can be compared
+    with the CMDB to find unknown and stale records.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0014
+  difficulty: medium
+  type: single
+  question: What is the main risk of an asset inventory that lists hosts but not the software installed on them?
+  choices:
+  - id: A
+    text: Hosts will stop receiving DHCP addresses because the lease database depends on software records
+    explanation: Incorrect. DHCP does not depend on the software inventory.
+  - id: B
+    text: The SIEM cannot receive syslog messages
+    explanation: Incorrect. Log collection does not need a software inventory.
+  - id: C
+    text: Affected systems cannot be found when an advisory is published
+    explanation: Correct. Software inventory is needed to map advisories to hosts.
+  - id: D
+    text: The firewall cannot enforce access lists
+    explanation: Incorrect. ACL enforcement does not depend on inventory.
+  answer:
+  - C
+  explanation: Hardware and software inventories are both needed. When an advisory names a product and version, only a software
+    inventory answers 'where do we run it?'.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0015
+  difficulty: medium
+  type: single
+  question: Which ownership model is most useful for incident response purposes?
+  choices:
+  - id: A
+    text: Every asset has a named business owner and a technical custodian who can be contacted
+    explanation: Correct. Responders need someone who can approve actions and someone who can perform them.
+  - id: B
+    text: The security team owns all assets so that it can act without consulting anyone
+    explanation: Incorrect. Security rarely owns business systems and still needs owner decisions.
+  - id: C
+    text: Ownership is recorded only for servers in the data center
+    explanation: Incorrect. Workstations, cloud services and data sets also need owners.
+  - id: D
+    text: Ownership is assigned to the vendor who sold the product
+    explanation: Incorrect. Vendors support products; they do not own the organization's risk.
+  answer:
+  - A
+  explanation: Named owners and custodians let responders get approval for disruptive actions and technical help quickly.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0016
+  difficulty: medium
+  type: single
+  question: An analyst sees an alert for 10.20.30.44 at 02:10 UTC. The CMDB lists 10.20.30.44 for a printer, but the DHCP
+    log shows the address was leased to MAC 00:50:56:aa:bb:01 at 01:55 UTC. What should the analyst do?
+  choices:
+  - id: A
+    text: Treat the alert as coming from the printer because the CMDB is authoritative
+    explanation: Incorrect. The CMDB address is stale; the lease shows a different device.
+  - id: B
+    text: Identify the asset by the MAC address that held the lease at the alert time
+    explanation: Correct. The lease at 02:10 identifies the real device.
+  - id: C
+    text: Close the alert because printers cannot generate malicious traffic
+    explanation: Incorrect. The device is not the printer, and printers can be compromised.
+  - id: D
+    text: Block the printer's MAC address on the switch
+    explanation: Incorrect. That targets the wrong device.
+  answer:
+  - B
+  explanation: Addresses map to devices only at a point in time. Use time-aware sources (DHCP, ARP, NAC) to resolve which
+    device held an address when the event occurred.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0017
+  difficulty: hard
+  type: single
+  question: Based on the exhibit, which host should be investigated first as an inventory gap?
+  exhibit: |
+    source       mac                ip            hostname     cmdb_status
+    dhcp+arp     00:1a:2b:3c:4d:01  10.10.5.21    fin-ws-021   active
+    dhcp+arp     00:1a:2b:3c:4d:02  10.10.5.22    fin-ws-022   active
+    arp only     3c:22:fb:10:00:9e  10.10.8.250   (none)       not found
+    cmdb only    00:1a:2b:3c:4d:07  -             fin-ws-027   active
+  choices:
+  - id: A
+    text: fin-ws-021
+    explanation: Incorrect. It is seen in all sources and matches the CMDB.
+  - id: B
+    text: fin-ws-022
+    explanation: Incorrect. It is seen in all sources and matches the CMDB.
+  - id: C
+    text: fin-ws-027
+    explanation: Incorrect. A CMDB-only record may be powered off or stale; it needs cleanup, but an unknown active device
+      is the higher risk.
+  - id: D
+    text: 3c:22:fb:10:00:9e at 10.10.8.250
+    explanation: 'Correct. It is active on the network, has no DHCP lease, no name and no CMDB record: an unmanaged host with
+      a static address.'
+  answer:
+  - D
+  explanation: 'An active device absent from the CMDB and DHCP is the highest-risk gap: nobody manages, patches or monitors
+    it. Stale records are lower risk housekeeping.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0018
+  difficulty: hard
+  type: single
+  question: A company wants a metric that shows how well asset management supports vulnerability management. Which metric
+    is the best fit?
+  choices:
+  - id: A
+    text: Total number of assets recorded in the CMDB
+    explanation: Incorrect. A count alone does not show coverage or accuracy.
+  - id: B
+    text: Average purchase age of servers in years
+    explanation: Incorrect. Hardware age is a lifecycle metric, not a coverage metric.
+  - id: C
+    text: Share of active assets that had an authenticated scan last cycle
+    explanation: Correct. It measures how much of the real estate the scanner actually covers.
+  - id: D
+    text: Number of vulnerability scanner licenses purchased compared with the number of administrators
+    explanation: Incorrect. Licenses bought do not show assets scanned.
+  answer:
+  - C
+  explanation: Coverage (scanned assets divided by active assets) ties the two disciplines together; a low value means unknown
+    risk.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0019
+  difficulty: hard
+  type: single
+  question: Two months after a merger, the SOC cannot enrich alerts from the acquired company's subnets. Which action fixes
+    the root cause rather than the symptom?
+  choices:
+  - id: A
+    text: Integrate the acquired company's discovery sources into the asset management process and assign owners to its assets
+    explanation: Correct. This creates sustainable asset records for the new environment.
+  - id: B
+    text: Create a SIEM rule that lowers the severity of all alerts from those subnets
+    explanation: Incorrect. That hides risk instead of fixing missing context.
+  - id: C
+    text: Ask analysts to look up each IP address manually in the acquired company's spreadsheets
+    explanation: Incorrect. Manual lookups treat the symptom and do not scale.
+  - id: D
+    text: Block the acquired subnets from reaching the corporate network until a full audit is done
+    explanation: Incorrect. Blocking may be needed temporarily but does not create the asset data.
+  answer:
+  - A
+  explanation: The root cause is missing asset data. Bringing the new environment into the asset process (discovery, ownership,
+    criticality) restores enrichment for all future alerts.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0020
+  difficulty: hard
+  type: multiple
+  question: Which TWO findings from an inventory audit should be treated as possible security incidents rather than only as
+    data-quality issues? (Choose two.)
+  choices:
+  - id: A
+    text: A laptop whose CMDB location field still lists the previous office
+    explanation: Incorrect. A wrong location is a data-quality issue.
+  - id: B
+    text: A switch whose recorded firmware version is one release behind the running version
+    explanation: Incorrect. The record is stale; the device is actually newer.
+  - id: C
+    text: A wireless access point found on a meeting room port that no team admits installing
+    explanation: Correct. A rogue AP may be a deliberate bridge into the network.
+  - id: D
+    text: A printer whose owner field is empty
+    explanation: Incorrect. A missing owner should be fixed but is not, by itself, suspicious activity.
+  - id: E
+    text: A server marked as decommissioned that is accepting SSH logins from an external address
+    explanation: Correct. Activity on a supposedly retired host that is reachable from outside needs investigation.
+  answer:
+  - C
+  - E
+  explanation: Unknown devices with network access and unexpected activity on retired assets can indicate compromise. Wrong
+    locations or blank fields are housekeeping.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0021
+  difficulty: hard
+  type: single
+  question: An organization records only devices in its inventory. A breach occurs through an unused SaaS account that still
+    had access to customer files. What asset management improvement addresses this?
+  choices:
+  - id: A
+    text: Increase the frequency of internal network discovery scans from weekly to daily on all subnets
+    explanation: Incorrect. SaaS accounts are not found by internal network scans.
+  - id: B
+    text: Replace the CMDB with a spreadsheet that is easier to update
+    explanation: Incorrect. The tool is not the problem; the scope is.
+  - id: C
+    text: Add the SaaS provider's IP ranges to the firewall deny list
+    explanation: Incorrect. Blocking the provider breaks legitimate use and ignores the governance gap.
+  - id: D
+    text: Bring SaaS services, data-access accounts and data sets into scope
+    explanation: Correct. Assets are not only devices; services and data stores need owners and review.
+  answer:
+  - D
+  explanation: Modern asset management covers SaaS subscriptions, identities with data access and data repositories, each
+    with an owner and a periodic review.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.1.a-q0022
+  difficulty: hard
+  type: single
+  question: Which approach gives the most reliable inventory of software actually running on Linux servers for vulnerability
+    mapping?
+  choices:
+  - id: A
+    text: Read service banners from an unauthenticated network scan
+    explanation: Incorrect. Banners are incomplete and often misreport versions on distributions that backport fixes.
+  - id: B
+    text: Authenticated collection of the package database (dpkg-query, rpm -qa)
+    explanation: Correct. The package manager reports exact installed versions, including backported fixes.
+  - id: C
+    text: Rely on the server build request form filled in when the server was created
+    explanation: Incorrect. Build forms are not updated as software changes.
+  - id: D
+    text: Search the proxy logs for software download URLs
+    explanation: Incorrect. Downloads do not prove installation or current version.
+  answer:
+  - B
+  explanation: Authenticated collection of the package database is the most accurate source; banners and paperwork drift from
+    reality.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
