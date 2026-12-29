@@ -1,0 +1,513 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.3.a
+questions:
+- id: ccnacbr-200-201-v1.2-2.3.a-q0001
+  difficulty: easy
+  type: single
+  question: How can an access control list (ACL) reduce data visibility for a security monitoring sensor?
+  choices:
+  - id: A
+    text: Dropped traffic never reaches sensors placed after the ACL
+    explanation: Correct. Sensors downstream of a deny ACL do not see blocked traffic.
+  - id: B
+    text: ACLs encrypt the packets they permit so sensors cannot decode the payload
+    explanation: Incorrect. ACLs do not encrypt.
+  - id: C
+    text: ACLs rewrite the source address of every packet to the router's address
+    explanation: Incorrect. That is NAT.
+  - id: D
+    text: ACLs delete logs stored on the SIEM
+    explanation: Incorrect. ACLs filter packets, not logs.
+  answer:
+  - A
+  explanation: Sensor placement relative to ACLs determines whether blocked attempts are visible.
+  references: &id001
+  - https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0002
+  difficulty: easy
+  type: single
+  question: Which keyword on a Cisco IOS ACL entry generates a syslog message when the entry matches?
+  choices:
+  - id: A
+    text: echo
+    explanation: Incorrect. echo is an ICMP type keyword.
+  - id: B
+    text: established
+    explanation: Incorrect. established matches TCP packets with ACK or RST set.
+  - id: C
+    text: remark
+    explanation: Incorrect. remark adds a comment only.
+  - id: D
+    text: log
+    explanation: Correct. The log keyword produces informational messages for matches.
+  answer:
+  - D
+  explanation: ACL logging restores some visibility of denied traffic, but it is rate-limited and CPU-intensive.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0003
+  difficulty: easy
+  type: single
+  question: What is the implicit last entry of every Cisco ACL?
+  choices:
+  - id: A
+    text: permit any
+    explanation: Incorrect. There is no implicit permit.
+  - id: B
+    text: deny any log
+    explanation: Incorrect. The implicit deny does not log.
+  - id: C
+    text: deny any
+    explanation: Correct. Unmatched traffic is denied implicitly.
+  - id: D
+    text: permit ip host any
+    explanation: Incorrect. Not a valid implicit entry.
+  answer:
+  - C
+  explanation: Because the implicit deny does not log, administrators add an explicit "deny ip any any log" for visibility.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0004
+  difficulty: easy
+  type: single
+  question: Which data does an ACL hit counter provide?
+  choices:
+  - id: A
+    text: The names of users whose traffic matched
+    explanation: Incorrect. ACLs do not know users.
+  - id: B
+    text: How many packets matched each ACL entry
+    explanation: Correct. show access-lists shows match counts per entry.
+  - id: C
+    text: The payload of matched packets
+    explanation: Incorrect. Counters do not keep payload.
+  - id: D
+    text: The application name of matched traffic
+    explanation: Incorrect. Standard ACLs do not classify applications.
+  answer:
+  - B
+  explanation: Hit counts give quick, coarse visibility into which rules are used.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0005
+  difficulty: easy
+  type: single
+  question: A standard IPv4 ACL filters on which field?
+  choices:
+  - id: A
+    text: Destination port only
+    explanation: Incorrect. Ports require extended ACLs.
+  - id: B
+    text: Source IP address only
+    explanation: Correct. Standard ACLs match source addresses.
+  - id: C
+    text: Source and destination MAC addresses
+    explanation: Incorrect. MAC ACLs are a different type.
+  - id: D
+    text: URL category
+    explanation: Incorrect. URL filtering is not an ACL function.
+  answer:
+  - B
+  explanation: Extended ACLs add destination, protocol and port matching.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0006
+  difficulty: easy
+  type: single
+  question: An analyst sees no traffic from a branch subnet in the data center IDS. Which ACL-related cause should be checked?
+  choices:
+  - id: A
+    text: An ACL upstream denies that traffic before the IDS
+    explanation: Correct. Blocked packets never reach the IDS.
+  - id: B
+    text: An ACL that only adds remarks to the configuration on the branch router
+    explanation: Incorrect. Remarks do not filter.
+  - id: C
+    text: The IDS has too many signatures enabled
+    explanation: Incorrect. Signature count does not hide traffic.
+  - id: D
+    text: The branch uses DHCP
+    explanation: Incorrect. DHCP does not filter traffic.
+  answer:
+  - A
+  explanation: Understanding filtering points is necessary to interpret missing data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What visibility does the ACL provide for denied telnet attempts?
+  exhibit: |
+    ip access-list extended OUTSIDE-IN
+     permit tcp any host 198.51.100.10 eq 443
+     deny   tcp any any eq 23 log
+     deny   ip any any
+  choices:
+  - id: A
+    text: All denied traffic is logged because one line contains the log keyword
+    explanation: Incorrect. log applies per entry.
+  - id: B
+    text: Telnet attempts are permitted and logged for later review
+    explanation: Incorrect. The entry denies telnet.
+  - id: C
+    text: No traffic is logged because ACL logging is not supported on extended ACLs
+    explanation: Incorrect. Extended ACLs support log.
+  - id: D
+    text: Telnet denials are logged; other denied traffic is dropped silently
+    explanation: Correct. Only the line with log generates syslog.
+  answer:
+  - D
+  explanation: Logging is per entry; the final deny without log hides other blocked traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0008
+  difficulty: medium
+  type: single
+  question: Why can heavy ACL logging reduce the reliability of security data on a router?
+  choices:
+  - id: A
+    text: The log keyword causes the router to permit traffic that it would otherwise deny
+    explanation: Incorrect. log does not change the action.
+  - id: B
+    text: ACL logs are encrypted and require a license to read
+    explanation: Incorrect. Logs are plain syslog.
+  - id: C
+    text: Logging is rate-limited and CPU-intensive, so messages can be dropped
+    explanation: Correct. High rates of log entries are suppressed or summarized.
+  - id: D
+    text: Logging erases the ACL hit counters every minute
+    explanation: Incorrect. Counters remain.
+  answer:
+  - C
+  explanation: ACL logs give sampled visibility; NetFlow or firewall logs are better for high volume.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0009
+  difficulty: medium
+  type: single
+  question: A data center ACL permits only TCP 443 to web servers. What is the effect on what an internal IDS behind the ACL
+    can observe?
+  choices:
+  - id: A
+    text: It sees every scan attempt because ACLs copy denied packets to the IDS automatically
+    explanation: Incorrect. ACLs do not copy denied packets.
+  - id: B
+    text: It sees nothing, because ACLs block traffic to IDS sensors
+    explanation: Incorrect. Permitted traffic still passes.
+  - id: C
+    text: It sees only permitted traffic, not blocked scans of other ports
+    explanation: Correct. Reconnaissance on blocked ports is hidden from the IDS.
+  - id: D
+    text: It sees decrypted HTTPS traffic because the ACL terminates TLS
+    explanation: Incorrect. ACLs do not terminate TLS.
+  answer:
+  - C
+  explanation: An IDS behind filtering sees allowed (possibly more relevant) traffic but misses blocked reconnaissance.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0010
+  difficulty: medium
+  type: single
+  question: Which configuration best preserves visibility of all denied traffic at the edge while keeping a default-deny policy?
+  choices:
+  - id: A
+    text: Removing all deny entries so the implicit deny handles the traffic
+    explanation: Incorrect. The implicit deny does not log.
+  - id: B
+    text: An explicit final "deny ip any any log" entry
+    explanation: Correct. The explicit entry replaces the silent implicit deny with a logged one.
+  - id: C
+    text: Adding "permit ip any any log" at the end
+    explanation: Incorrect. That changes policy to permit.
+  - id: D
+    text: Applying the ACL outbound instead of inbound
+    explanation: Incorrect. Direction does not add logging.
+  answer:
+  - B
+  explanation: Explicit deny-with-log entries are common for edge visibility, watching rate limits.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0011
+  difficulty: medium
+  type: single
+  question: Which statement about VLAN ACLs (VACLs) and visibility is correct?
+  choices:
+  - id: A
+    text: VACLs can filter traffic within a VLAN, hiding it from downstream monitoring
+    explanation: Correct. VACLs apply to bridged and routed traffic in a VLAN.
+  - id: B
+    text: VACLs only apply to traffic leaving the router toward the internet
+    explanation: Incorrect. VACLs apply within VLANs.
+  - id: C
+    text: VACLs encrypt intra-VLAN traffic
+    explanation: Incorrect. VACLs do not encrypt.
+  - id: D
+    text: VACLs automatically mirror denied traffic to SPAN ports on all switches
+    explanation: Incorrect. Mirroring is a separate configuration.
+  answer:
+  - A
+  explanation: Some platforms can also use VACLs with capture actions to forward traffic to monitoring ports.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0012
+  difficulty: medium
+  type: multiple
+  question: Which two effects can ACLs have on data visibility? (Choose two.)
+  choices:
+  - id: A
+    text: Blocked traffic is missing from downstream sensors and logs
+    explanation: Correct. Filtering removes packets from later points.
+  - id: B
+    text: ACLs add application names to NetFlow records
+    explanation: Incorrect. ACLs do not classify applications.
+  - id: C
+    text: Logged ACL entries create syslog records of matched traffic
+    explanation: Correct. The log keyword adds visibility.
+  - id: D
+    text: ACLs reveal encrypted payloads
+    explanation: Incorrect. ACLs do not decrypt.
+  - id: E
+    text: ACLs translate private addresses to public addresses
+    explanation: Incorrect. That is NAT.
+  answer:
+  - A
+  - C
+  explanation: ACLs both remove traffic from view and can generate their own records.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0013
+  difficulty: medium
+  type: single
+  question: What does the "established" keyword in an ACL entry match, and why can it be misleading for monitoring?
+  choices:
+  - id: A
+    text: Only fully established connections verified by a state table on the router
+    explanation: Incorrect. Routers with plain ACLs do not keep state.
+  - id: B
+    text: UDP sessions with replies
+    explanation: Incorrect. established applies to TCP only.
+  - id: C
+    text: Encrypted sessions that completed a TLS handshake
+    explanation: Incorrect. It knows nothing about TLS.
+  - id: D
+    text: TCP packets with ACK or RST set, which crafted packets can also carry
+    explanation: Correct. It does not track state, so ACK packets can pass.
+  answer:
+  - D
+  explanation: Unlike a stateful firewall, ACLs with established can be bypassed by ACK scans.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0014
+  difficulty: medium
+  type: single
+  question: An analyst compares NetFlow from a router interface with an IDS behind the router's inbound ACL. NetFlow shows
+    more flows than the IDS. Why?
+  choices:
+  - id: A
+    text: The IDS deduplicates flows and therefore always shows fewer conversations
+    explanation: Incorrect. Deduplication would not explain consistent differences.
+  - id: B
+    text: NetFlow creates fake flows for testing
+    explanation: Incorrect. NetFlow reports observed traffic.
+  - id: C
+    text: The IDS only records IPv6 traffic
+    explanation: Incorrect. IDS sensors inspect IPv4 too.
+  - id: D
+    text: NetFlow on the ingress interface records traffic before the ACL drops it
+    explanation: Correct. Ingress flow export can include packets later dropped.
+  answer:
+  - D
+  explanation: Measuring points before and after filters see different traffic; analysts must know the order of operations.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0015
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Why does the security team see no syslog for SSH attempts from the internet?
+  exhibit: |
+    ip access-list extended EDGE
+     deny   tcp any any eq 22
+     permit tcp any host 198.51.100.20 eq 22 log
+     deny   ip any any log
+  choices:
+  - id: A
+    text: SSH traffic is encrypted, so ACL logging cannot record it
+    explanation: Incorrect. Headers are visible to ACLs.
+  - id: B
+    text: The permit entry overrides the deny because it is more specific
+    explanation: Incorrect. ACLs do not use specificity; order matters.
+  - id: C
+    text: The first entry denies SSH silently before the logged entries
+    explanation: Correct. ACLs are processed top-down; the first match wins and it has no log.
+  - id: D
+    text: The deny ip any any log entry ignores TCP traffic
+    explanation: Incorrect. ip matches all IP protocols.
+  answer:
+  - C
+  explanation: ACL order affects both policy and visibility.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0016
+  difficulty: hard
+  type: single
+  question: An attacker inside a network sends traffic only on ports allowed through internal ACLs. What does this mean for
+    detection?
+  choices:
+  - id: A
+    text: The ACLs will generate deny logs because the traffic is malicious
+    explanation: Incorrect. ACLs do not judge intent.
+  - id: B
+    text: The traffic blends with allowed flows, so ACL logs miss it
+    explanation: Correct. Permitted traffic produces no deny records.
+  - id: C
+    text: The attacker's traffic will be encrypted by the ACL
+    explanation: Incorrect. ACLs do not encrypt.
+  - id: D
+    text: The attacker must use IPv6 to bypass ACL logging
+    explanation: Incorrect. Allowed IPv4 already bypasses deny logs.
+  answer:
+  - B
+  explanation: Detection of abuse of allowed paths needs behavioral data such as NetFlow, IDS and endpoint telemetry.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0017
+  difficulty: hard
+  type: single
+  question: Which design gives a sensor visibility of traffic that an edge ACL drops?
+  choices:
+  - id: A
+    text: Place a tap or SPAN source before the ACL, on the outside interface side
+    explanation: Correct. Monitoring before filtering sees all arriving traffic.
+  - id: B
+    text: Place the sensor on the inside VLAN after the router applies the ACL
+    explanation: Incorrect. Dropped traffic never reaches the inside.
+  - id: C
+    text: Increase the sensor's signature set
+    explanation: Incorrect. More signatures cannot see dropped packets.
+  - id: D
+    text: Configure the ACL with the remark keyword
+    explanation: Incorrect. Remarks do not affect visibility.
+  answer:
+  - A
+  explanation: Outside sensors see attack attempts; inside sensors see what got through. Both views are useful.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two statements about ACL logging messages on Cisco IOS are correct? (Choose two.)
+  choices:
+  - id: A
+    text: Each message contains the full packet payload
+    explanation: Incorrect. Payload is not logged.
+  - id: B
+    text: The first matching packet is logged immediately, then matches are summarized periodically
+    explanation: Correct. IOS logs the first match and then summary counts at intervals.
+  - id: C
+    text: Messages are only generated for permitted packets
+    explanation: Incorrect. Both permit and deny entries can log.
+  - id: D
+    text: The message includes the ACL name, action, protocol, addresses and packet count
+    explanation: Correct. Messages such as %SEC-6-IPACCESSLOGP contain these fields.
+  - id: E
+    text: Logging is enabled automatically on every entry
+    explanation: Incorrect. log must be configured per entry.
+  answer:
+  - B
+  - D
+  explanation: Summarized ACL logs can understate the exact number and timing of individual packets.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0019
+  difficulty: hard
+  type: single
+  question: A firewall team adds an ACL to block a malicious IP. Weeks later, an analyst sees no NetFlow or IDS data about
+    that IP and concludes the threat is gone. What is the flaw in this reasoning?
+  choices:
+  - id: A
+    text: Missing data may mean the ACL drops it before sensors, not that attempts stopped
+    explanation: Correct. Blocked traffic is invisible to downstream sensors.
+  - id: B
+    text: NetFlow never records blocked IP addresses on any interface
+    explanation: Incorrect. Ingress flow export can record them.
+  - id: C
+    text: IDS sensors cannot see malicious IP addresses
+    explanation: Incorrect. IDS sees addresses of traffic that reaches it.
+  - id: D
+    text: ACLs automatically delete matching flows from collectors
+    explanation: Incorrect. ACLs do not touch collectors.
+  answer:
+  - A
+  explanation: Absence of evidence after filtering must be read with knowledge of sensor placement; ACL hit counters or logs
+    show ongoing attempts.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0020
+  difficulty: hard
+  type: single
+  question: Which data source would best show whether a host inside the network is still trying to reach a blocked C2 address?
+  choices:
+  - id: A
+    text: The external C2 server's access logs
+    explanation: Incorrect. Those are not available to the defender.
+  - id: B
+    text: The switch's spanning-tree topology
+    explanation: Incorrect. STP is unrelated.
+  - id: C
+    text: The host's DHCP lease duration
+    explanation: Incorrect. Lease duration is unrelated.
+  - id: D
+    text: ACL hit counters or deny logs on the egress entry
+    explanation: Correct. Matches show continued attempts despite the block.
+  answer:
+  - D
+  explanation: Egress deny logging turns blocks into detection signals for infected hosts.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0021
+  difficulty: hard
+  type: single
+  question: What is the visibility impact of applying an ACL outbound on a router interface instead of inbound?
+  choices:
+  - id: A
+    text: Packets are encrypted before being filtered
+    explanation: Incorrect. ACLs do not encrypt.
+  - id: B
+    text: Outbound ACLs cannot log any matches
+    explanation: Incorrect. Outbound entries can log.
+  - id: C
+    text: Packets are routed before being dropped, so ingress telemetry sees them
+    explanation: Correct. Outbound filtering occurs after routing.
+  - id: D
+    text: Inbound and outbound ACLs always produce identical visibility
+    explanation: Incorrect. The point of filtering differs.
+  answer:
+  - C
+  explanation: Where filtering happens relative to telemetry affects which tools see the dropped packets.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.a-q0022
+  difficulty: medium
+  type: single
+  question: Which command shows per-entry match counts for ACLs on a Cisco IOS router?
+  choices:
+  - id: A
+    text: show ip interface brief
+    explanation: Incorrect. It shows interface status and addresses only.
+  - id: B
+    text: show access-lists
+    explanation: Correct. It lists each ACL entry with its match count.
+  - id: C
+    text: show logging history
+    explanation: Incorrect. It shows buffered syslog history, not counters per entry.
+  - id: D
+    text: show ip route
+    explanation: Incorrect. It shows the routing table.
+  answer:
+  - B
+  explanation: Hit counters give quick evidence of whether a rule is blocking or permitting traffic; clear access-list counters
+    resets them.
+  references: *id001
+  source: original
