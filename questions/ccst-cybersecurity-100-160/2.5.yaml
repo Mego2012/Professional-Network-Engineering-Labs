@@ -8,19 +8,19 @@ questions:
     the statements?
   choices:
   - id: A
-    text: It is dropped by the implicit deny at the end of the ACL
-    explanation: Correct. Cisco ACLs end with an implicit deny any.
-  - id: B
-    text: It is forwarded, because only explicitly denied traffic is ever dropped by a router ACL
-    explanation: Incorrect. Unmatched traffic hits the implicit deny.
-  - id: C
     text: It is sent to the CPU for logging and then forwarded
     explanation: Incorrect. There is no such default behavior.
-  - id: D
+  - id: B
     text: It is queued until an administrator approves it
     explanation: Incorrect. ACLs do not queue packets for approval.
+  - id: C
+    text: It is dropped by the implicit deny at the end of the ACL
+    explanation: Correct. Cisco ACLs end with an implicit deny any.
+  - id: D
+    text: It is forwarded, because only explicitly denied traffic is ever dropped by a router ACL
+    explanation: Incorrect. Unmatched traffic hits the implicit deny.
   answer:
-  - A
+  - C
   explanation: ACLs are processed top-down; the first match wins, and anything unmatched is denied. Many teams add an explicit
     "deny any log" to make drops visible.
   references:
@@ -34,19 +34,19 @@ questions:
     inside?
   choices:
   - id: A
-    text: Hub
-    explanation: Incorrect. A hub repeats frames and filters nothing.
-  - id: B
-    text: DNS server
-    explanation: Incorrect. DNS resolves names.
-  - id: C
     text: Stateful firewall
     explanation: Correct. It keeps a state table of active connections.
-  - id: D
+  - id: B
+    text: Hub
+    explanation: Incorrect. A hub repeats frames and filters nothing.
+  - id: C
     text: Stateless packet filter that checks each packet on its own against a static rule list
     explanation: Incorrect. Stateless filters need explicit rules for return traffic.
+  - id: D
+    text: DNS server
+    explanation: Incorrect. DNS resolves names.
   answer:
-  - C
+  - A
   explanation: Stateful inspection simplifies rules and blocks unsolicited inbound packets that do not belong to known sessions.
     Next-generation firewalls add application awareness and IPS.
   references:
@@ -58,19 +58,19 @@ questions:
   question: What does a VPN provide for a remote worker connecting over public Wi-Fi?
   choices:
   - id: A
-    text: An encrypted tunnel to the corporate network
-    explanation: Correct. Traffic in the tunnel is protected from eavesdropping.
-  - id: B
     text: Antivirus scanning of the laptop
     explanation: Incorrect. Endpoint protection is a separate control.
+  - id: B
+    text: An encrypted tunnel to the corporate network
+    explanation: Correct. Traffic in the tunnel is protected from eavesdropping.
   - id: C
-    text: A faster internet connection than the café's Wi-Fi can normally offer
-    explanation: Incorrect. VPNs usually add overhead.
-  - id: D
     text: A public IP address on the laptop's Wi-Fi adapter
     explanation: Incorrect. The VPN assigns an inner address, not a public one.
+  - id: D
+    text: A faster internet connection than the café's Wi-Fi can normally offer
+    explanation: Incorrect. VPNs usually add overhead.
   answer:
-  - A
+  - B
   explanation: Remote access VPNs (IPsec or TLS-based) authenticate the user and encrypt traffic to the VPN gateway. Combine
     with MFA and posture checks.
   references:
@@ -89,13 +89,13 @@ questions:
     text: Assign hostnames to IP addresses
     explanation: Incorrect. That is DNS.
   - id: C
-    text: Check identity and device posture before granting network access
-    explanation: Correct. Devices that fail checks can be blocked or quarantined.
-  - id: D
     text: Translate private addresses to public addresses at the edge of the network for internet access
     explanation: Incorrect. That is NAT.
+  - id: D
+    text: Check identity and device posture before granting network access
+    explanation: Correct. Devices that fail checks can be blocked or quarantined.
   answer:
-  - C
+  - D
   explanation: NAC (often 802.1X with a policy server such as Cisco ISE) checks who is connecting and whether the device meets
     requirements such as antivirus, patches and disk encryption.
   references:
@@ -108,17 +108,17 @@ questions:
     PC?
   choices:
   - id: A
-    text: Clientless SSL portal opened from a browser by each user
-    explanation: Incorrect. That is per-user access to web applications.
+    text: Remote access VPN
+    explanation: Incorrect. Remote access VPN needs a client on each device.
   - id: B
     text: Site-to-site VPN
     explanation: Correct. Gateways build the tunnel for all hosts behind them.
   - id: C
+    text: Clientless SSL portal opened from a browser by each user
+    explanation: Incorrect. That is per-user access to web applications.
+  - id: D
     text: Wireless guest network
     explanation: Incorrect. That is not a VPN.
-  - id: D
-    text: Remote access VPN
-    explanation: Incorrect. Remote access VPN needs a client on each device.
   answer:
   - B
   explanation: Site-to-site IPsec VPNs connect branches across the internet. Remote access VPNs connect individual users.
@@ -132,19 +132,19 @@ questions:
   question: Which firewall rule design principle should be the default policy?
   choices:
   - id: A
+    text: Deny all traffic that is not explicitly permitted
+    explanation: Correct. Default deny follows least privilege.
+  - id: B
     text: Permit all traffic and block known bad addresses as they are discovered over time
     explanation: Incorrect. Default allow leaves unknown threats open.
-  - id: B
-    text: Permit all outbound and inbound traffic during business hours
-    explanation: Incorrect. Time windows do not replace a deny policy.
   - id: C
     text: Allow everything from private IP ranges, including spoofed ones
     explanation: Incorrect. Source ranges can be spoofed.
   - id: D
-    text: Deny all traffic that is not explicitly permitted
-    explanation: Correct. Default deny follows least privilege.
+    text: Permit all outbound and inbound traffic during business hours
+    explanation: Incorrect. Time windows do not replace a deny policy.
   answer:
-  - D
+  - A
   explanation: NIST SP 800-41 recommends default-deny for inbound and filtering outbound traffic too, with rules documented
     and reviewed.
   references:
@@ -162,19 +162,19 @@ questions:
      30 permit ip 192.168.10.0 0.0.0.255 any
   choices:
   - id: A
+    text: HTTP to 203.0.113.50 is denied, because line 10 matches first
+    explanation: Correct. Line 20 is never reached for this traffic.
+  - id: B
     text: HTTP to 203.0.113.50 is permitted, because line 20 is more specific
     explanation: Incorrect. ACLs use first match, not most specific match.
-  - id: B
-    text: The ACL has no effect because extended ACLs cannot match ports
-    explanation: Incorrect. Extended ACLs match ports.
   - id: C
     text: All traffic from the LAN is denied by the implicit deny
     explanation: Incorrect. Line 30 permits other traffic.
   - id: D
-    text: HTTP to 203.0.113.50 is denied, because line 10 matches first
-    explanation: Correct. Line 20 is never reached for this traffic.
+    text: The ACL has no effect because extended ACLs cannot match ports
+    explanation: Incorrect. Extended ACLs match ports.
   answer:
-  - D
+  - A
   explanation: 'Order matters: put more specific entries before broader ones. Here line 20 must come before line 10.'
   references:
   - https://www.cisco.com/c/en/us/support/docs/security/ios-firewall/23602-confaccesslists.html
@@ -187,19 +187,19 @@ questions:
     usual placement guideline, where should the ACL go?
   choices:
   - id: A
-    text: As close as possible to the source of the traffic being filtered
-    explanation: Correct. Unwanted traffic is dropped before it crosses the network.
-  - id: B
     text: As close as possible to the destination, because extended ACLs match only destination addresses and ports
     explanation: Incorrect. Extended ACLs match source and destination.
+  - id: B
+    text: On every interface in both directions
+    explanation: Incorrect. This adds complexity without need.
   - id: C
     text: Only on the internet-facing interface
     explanation: Incorrect. Placement depends on what is being filtered.
   - id: D
-    text: On every interface in both directions
-    explanation: Incorrect. This adds complexity without need.
+    text: As close as possible to the source of the traffic being filtered
+    explanation: Correct. Unwanted traffic is dropped before it crosses the network.
   answer:
-  - A
+  - D
   explanation: Standard ACLs (source only) go near the destination to avoid blocking too much; extended ACLs go near the source
     to save bandwidth.
   references:
@@ -211,23 +211,23 @@ questions:
   question: Which TWO capabilities distinguish a next-generation firewall (NGFW) from a basic stateful firewall? Choose two.
   choices:
   - id: A
-    text: Stateful connection tracking
-    explanation: Incorrect. That is already the basic stateful feature.
-  - id: B
-    text: Integrated intrusion prevention
-    explanation: Correct. NGFWs inspect traffic for exploits.
-  - id: C
-    text: Static routing
-    explanation: Incorrect. Routing is not what distinguishes an NGFW.
-  - id: D
-    text: Application identification regardless of port
-    explanation: Correct. NGFWs recognize applications, not just ports.
-  - id: E
     text: NAT
     explanation: Incorrect. Basic firewalls and routers also perform NAT.
+  - id: B
+    text: Static routing
+    explanation: Incorrect. Routing is not what distinguishes an NGFW.
+  - id: C
+    text: Stateful connection tracking
+    explanation: Incorrect. That is already the basic stateful feature.
+  - id: D
+    text: Integrated intrusion prevention
+    explanation: Correct. NGFWs inspect traffic for exploits.
+  - id: E
+    text: Application identification regardless of port
+    explanation: Correct. NGFWs recognize applications, not just ports.
   answer:
-  - B
   - D
+  - E
   explanation: NGFWs add application control, IPS, URL filtering, user identity awareness and often TLS inspection and malware
     sandboxing.
   references:
@@ -245,13 +245,13 @@ questions:
     text: Two users share one VPN tunnel
     explanation: Incorrect. Each user has their own tunnel.
   - id: C
-    text: All traffic from the laptop, including internet browsing, always goes through the tunnel to headquarters first
-    explanation: Incorrect. That is full tunneling.
-  - id: D
     text: Only traffic for corporate networks uses the tunnel; other traffic goes straight to the internet
     explanation: Correct. Traffic is split by destination.
+  - id: D
+    text: All traffic from the laptop, including internet browsing, always goes through the tunnel to headquarters first
+    explanation: Incorrect. That is full tunneling.
   answer:
-  - D
+  - C
   explanation: Split tunneling saves bandwidth, but internet traffic bypasses corporate inspection. Full tunneling or cloud-delivered
     security can maintain visibility.
   references:
@@ -264,19 +264,19 @@ questions:
     policy typically do?
   choices:
   - id: A
-    text: Place it in a quarantine VLAN with access only to remediation servers
-    explanation: Correct. The device can update and then be checked again.
+    text: Grant full network access and send the user an email reminder to update later
+    explanation: Incorrect. Non-compliant devices should not get full access.
   - id: B
     text: Shut down the switch
     explanation: Incorrect. Shutting down the switch affects everyone.
   - id: C
-    text: Grant full network access and send the user an email reminder to update later
-    explanation: Incorrect. Non-compliant devices should not get full access.
-  - id: D
     text: Delete the user's account
     explanation: Incorrect. Posture failure is not an identity problem.
+  - id: D
+    text: Place it in a quarantine VLAN with access only to remediation servers
+    explanation: Correct. The device can update and then be checked again.
   answer:
-  - A
+  - D
   explanation: NAC enforces posture with VLAN assignment, downloadable ACLs or security group tags. Remediation networks let
     devices become compliant.
   references:
@@ -288,19 +288,19 @@ questions:
   question: Which IPsec protocol provides both encryption and integrity for packet payloads?
   choices:
   - id: A
-    text: AH (Authentication Header)
-    explanation: Incorrect. AH gives integrity and authentication but no encryption.
-  - id: B
-    text: GRE
-    explanation: Incorrect. GRE encapsulates traffic without security.
-  - id: C
     text: ESP (Encapsulating Security Payload)
     explanation: Correct. ESP encrypts and authenticates the payload.
-  - id: D
+  - id: B
+    text: AH (Authentication Header)
+    explanation: Incorrect. AH gives integrity and authentication but no encryption.
+  - id: C
     text: IKE only, without any data-plane protocol, because IKE itself carries user data
     explanation: Incorrect. IKE negotiates keys; it does not carry user traffic.
+  - id: D
+    text: GRE
+    explanation: Incorrect. GRE encapsulates traffic without security.
   answer:
-  - C
+  - A
   explanation: IPsec uses IKEv2 to negotiate security associations and ESP to protect data. AH is rarely used because it does
     not encrypt and conflicts with NAT.
   references:
@@ -315,19 +315,19 @@ questions:
     Dec 28 09:14:52 fw01 %ASA-4-106023: Deny tcp src outside:198.51.100.77/52311 dst dmz:172.16.20.10/3389 by access-group "OUTSIDE-IN" [0x0, 0x0]
   choices:
   - id: A
-    text: An outbound web request from the DMZ to the internet was allowed by the firewall and then logged
-    explanation: Incorrect. The log shows a deny from outside to the DMZ.
-  - id: B
-    text: An inbound RDP attempt from the internet to a DMZ server was blocked by the ACL
-    explanation: Correct. TCP 3389 is RDP, and the outside ACL denied it.
-  - id: C
     text: The DMZ server 172.16.20.10 attacked the internet
     explanation: Incorrect. The source is the outside address.
-  - id: D
+  - id: B
     text: A VPN tunnel was established to 198.51.100.77
     explanation: Incorrect. No VPN event is shown.
+  - id: C
+    text: An inbound RDP attempt from the internet to a DMZ server was blocked by the ACL
+    explanation: Correct. TCP 3389 is RDP, and the outside ACL denied it.
+  - id: D
+    text: An outbound web request from the DMZ to the internet was allowed by the firewall and then logged
+    explanation: Incorrect. The log shows a deny from outside to the DMZ.
   answer:
-  - B
+  - C
   explanation: Firewall logs record source, destination, port and rule. Repeated RDP denies from many sources are common scanning;
     confirm RDP is never exposed directly.
   references:
@@ -342,16 +342,16 @@ questions:
     text: It cannot use MFA
     explanation: Incorrect. MFA is independent of tunnel mode.
   - id: B
-    text: All internet traffic is backhauled, adding load and latency
-    explanation: Correct. The central gateway carries every flow.
-  - id: C
     text: It does not encrypt traffic to the corporate network
     explanation: Incorrect. Both modes encrypt tunneled traffic.
-  - id: D
+  - id: C
     text: Internet traffic bypasses the corporate security stack, so web threats are not inspected at all
     explanation: Incorrect. That describes split tunneling.
+  - id: D
+    text: All internet traffic is backhauled, adding load and latency
+    explanation: Correct. The central gateway carries every flow.
   answer:
-  - B
+  - D
   explanation: Full tunneling maximizes inspection at the cost of bandwidth. Many organizations use full tunnel with local
     exceptions for trusted high-volume services.
   references:
@@ -389,19 +389,19 @@ questions:
     proxy identities / traffic selectors". What is the likely cause?
   choices:
   - id: A
-    text: DNS is not configured on the routers
-    explanation: Incorrect. DNS is not needed for IPsec selectors.
-  - id: B
     text: The internet links are down
     explanation: Incorrect. The tunnel could not negotiate at all if the links were down.
+  - id: B
+    text: The protected subnets differ between the two peers
+    explanation: Correct. Traffic selectors must mirror each other for phase 2 to form.
   - id: C
     text: The pre-shared key is wrong on one side, which stops IKE phase 1 from completing
     explanation: Incorrect. Phase 1 already completed, so authentication succeeded.
   - id: D
-    text: The protected subnets differ between the two peers
-    explanation: Correct. Traffic selectors must mirror each other for phase 2 to form.
+    text: DNS is not configured on the routers
+    explanation: Incorrect. DNS is not needed for IPsec selectors.
   answer:
-  - D
+  - B
   explanation: IPsec phase 2 (child SA) negotiation needs matching local and remote networks, transform sets and lifetimes.
     Compare both peers' crypto ACLs or traffic selectors.
   references:
@@ -414,22 +414,22 @@ questions:
   question: Which TWO statements about stateless ACLs compared with stateful firewalls are correct? Choose two.
   choices:
   - id: A
-    text: A stateful firewall drops inbound packets that do not belong to a tracked session
-    explanation: Correct. Unsolicited packets fail the state check.
-  - id: B
-    text: Stateless ACLs keep a table of active TCP connections
-    explanation: Incorrect. That is what a stateful firewall does.
-  - id: C
     text: A stateless ACL can inspect HTTP content for malware
     explanation: Incorrect. ACLs see headers, not content.
+  - id: B
+    text: A stateless ACL needs explicit rules for return traffic
+    explanation: Correct. Without state, replies must be matched by their own rule.
+  - id: C
+    text: Stateless ACLs keep a table of active TCP connections
+    explanation: Incorrect. That is what a stateful firewall does.
   - id: D
     text: A stateful firewall needs separate rules for every return packet
     explanation: Incorrect. State tracking allows returns automatically.
   - id: E
-    text: A stateless ACL needs explicit rules for return traffic
-    explanation: Correct. Without state, replies must be matched by their own rule.
+    text: A stateful firewall drops inbound packets that do not belong to a tracked session
+    explanation: Correct. Unsolicited packets fail the state check.
   answer:
-  - A
+  - B
   - E
   explanation: Router ACLs are fast and simple; stateful firewalls give better protection for session-based traffic with fewer
     rules.
@@ -449,13 +449,13 @@ questions:
     text: Disable NAC on the whole switch so that all devices can connect the same way as the printers
     explanation: Incorrect. This removes protection for all devices.
   - id: C
-    text: MAC Authentication Bypass plus profiling, placing printers in a restricted VLAN or ACL
-    explanation: Correct. Printers are identified and limited to required access.
-  - id: D
     text: Give printers domain admin accounts for 802.1X
     explanation: Incorrect. Printers should never hold admin credentials.
+  - id: D
+    text: MAC Authentication Bypass plus profiling, placing printers in a restricted VLAN or ACL
+    explanation: Correct. Printers are identified and limited to required access.
   answer:
-  - C
+  - D
   explanation: MAB uses the MAC address as identity, which can be spoofed, so combine it with profiling and restrictive policy
     for those devices.
   references:
@@ -467,19 +467,19 @@ questions:
   question: An organization exposes RDP directly to the internet for remote staff. Which replacement best reduces risk?
   choices:
   - id: A
-    text: Blocking ICMP so that the server cannot be pinged
-    explanation: Incorrect. The RDP service would still be exposed.
-  - id: B
-    text: A VPN or gateway with MFA, with RDP reachable only from that path
-    explanation: Correct. RDP is no longer exposed to internet scanning.
-  - id: C
     text: Moving RDP to TCP port 33890 so that automated scanners on the internet cannot find it
     explanation: Incorrect. Port changes do not stop scanners for long.
+  - id: B
+    text: Blocking ICMP so that the server cannot be pinged
+    explanation: Incorrect. The RDP service would still be exposed.
+  - id: C
+    text: A VPN or gateway with MFA, with RDP reachable only from that path
+    explanation: Correct. RDP is no longer exposed to internet scanning.
   - id: D
     text: Allowing RDP from any source with a long password
     explanation: Incorrect. Exposure and brute force remain.
   answer:
-  - B
+  - C
   explanation: Directly exposed RDP is a common ransomware entry point. Put it behind a VPN, ZTNA or RD Gateway with MFA,
     and monitor for brute-force attempts.
   references:
@@ -498,19 +498,19 @@ questions:
     4  any             any              any        deny
   choices:
   - id: A
-    text: Rule 4 should be removed, because explicit deny rules at the end slow down the firewall
-    explanation: Incorrect. An explicit final deny is good practice for logging.
-  - id: B
-    text: Rule 2 must be an allow rule for SSH to work
-    explanation: Incorrect. The issue is rule 1 shadowing everything.
-  - id: C
-    text: Rule 1 allows everything, shadowing all later rules
-    explanation: Correct. No later rule is ever evaluated.
-  - id: D
     text: Rule 3 uses CIDR, which firewalls do not support
     explanation: Incorrect. CIDR is standard in firewall rules.
+  - id: B
+    text: Rule 1 allows everything, shadowing all later rules
+    explanation: Correct. No later rule is ever evaluated.
+  - id: C
+    text: Rule 4 should be removed, because explicit deny rules at the end slow down the firewall
+    explanation: Incorrect. An explicit final deny is good practice for logging.
+  - id: D
+    text: Rule 2 must be an allow rule for SSH to work
+    explanation: Incorrect. The issue is rule 1 shadowing everything.
   answer:
-  - C
+  - B
   explanation: Rule reviews look for shadowed, redundant and overly permissive rules. "any any any allow" should almost never
     exist.
   references:
@@ -518,26 +518,23 @@ questions:
   source: original
 - id: ccst-cybersecurity-100-160-2.5-q0021
   difficulty: medium
-  type: multiple
-  question: Which TWO components are required for an IPsec site-to-site VPN between two offices? Choose two.
+  type: single
+  question: Two offices are building an IPsec site-to-site VPN. Besides compatible IKE and IPsec policies, what else must
+    both gateways have?
   choices:
   - id: A
     text: A RADIUS server at each office
     explanation: Incorrect. RADIUS is optional; peer authentication can use PSKs or certificates.
   - id: B
-    text: Matching IKE and IPsec policies on both gateways
-    explanation: Correct. Both peers must agree on algorithms and lifetimes.
-  - id: C
-    text: A way to authenticate the peers, such as pre-shared keys or certificates
-    explanation: Correct. Peers must prove their identity.
-  - id: D
     text: An IDS at each office
     explanation: Incorrect. Monitoring is useful but not required for the VPN.
-  - id: E
+  - id: C
+    text: A peer authentication method, such as pre-shared keys or certificates
+    explanation: Correct. Peers must prove their identity during IKE.
+  - id: D
     text: Public IP addresses on every internal host
     explanation: Incorrect. Only the gateways need reachable addresses.
   answer:
-  - B
   - C
   explanation: IKEv2 negotiates parameters and authenticates peers; ESP protects the traffic. Prefer certificates or strong
     random PSKs.
@@ -557,11 +554,11 @@ questions:
     text: Removing rule descriptions
     explanation: Incorrect. Descriptions help reviewers.
   - id: C
-    text: Disabling the implicit deny
-    explanation: Incorrect. Disabling it would allow unknown traffic.
-  - id: D
     text: Using the widest possible source and destination ranges so that fewer rules are needed overall
     explanation: Incorrect. Broad rules weaken security.
+  - id: D
+    text: Disabling the implicit deny
+    explanation: Incorrect. Disabling it would allow unknown traffic.
   answer:
   - A
   explanation: Logging, clear names, documented business justification and periodic reviews keep firewall policy manageable.
