@@ -1,0 +1,24 @@
+# APP01 proposed by RFC-0533 draft: default-deny inbound and outbound with allow lists.
+# (contains deliberate gaps - compare with data/observed-flows.csv)
+table inet filter {
+    set mgmt_hosts { type ipv4_addr; elements = { 10.0.99.10 } }
+
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related accept
+        ct state invalid drop
+        iif "lo" accept
+        ip saddr 10.0.10.0/24 tcp dport 443 accept comment "users HTTPS"
+        ip saddr @mgmt_hosts tcp dport 22 accept comment "admin SSH"
+        counter log prefix "app01-in-drop " drop
+    }
+    chain output {
+        type filter hook output priority filter; policy drop;
+        ct state established,related accept
+        oif "lo" accept
+        ip daddr 10.0.100.90 tcp dport 5432 accept comment "billing DB"
+        ip daddr 10.0.100.53 udp dport 53 accept comment "DNS"
+        ip daddr 10.0.100.123 udp dport 123 accept comment "NTP"
+        counter log prefix "app01-out-drop " drop
+    }
+}

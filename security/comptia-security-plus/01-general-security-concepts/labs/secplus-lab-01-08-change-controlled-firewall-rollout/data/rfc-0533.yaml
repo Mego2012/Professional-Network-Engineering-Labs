@@ -1,0 +1,52 @@
+# RFC-0533 - host firewall (default deny) on APP01; corrected version
+id: RFC-0533
+title: Default-deny host firewall on APP01 (legacy billing)
+type: normal
+owner: Ravi Menon (systems engineer)
+stakeholders:
+  - Ravi Menon (implementer)
+  - Grace Liu (billing service owner)
+  - Finance month-end team (NFS export users)
+  - Monitoring team (Prometheus scrape)
+  - Security operations
+description: Replace the accept-all host policy on APP01 with default-deny allow lists derived from 7 days of flows.
+impact_analysis:
+  affected_services: [billing web UI, billing DB access, month-end NFS export, LDAP login, monitoring, syslog]
+  users_affected: 180
+  expected_downtime_min: 5
+  security_impact: Removes lateral-movement paths to and from APP01; quarantines 10.0.10.66 (IR-2027-004).
+risk: medium
+implementation_plan:
+  - Deploy tag rfc-0533 of the host-firewall repo to APP01
+  - Run apply_with_rollback.sh configs/app01-final.nft 180 and confirm from a second session
+  - Restart the legacy-billing application (it caches failed LDAP connections) and run the smoke tests
+  - Watch "app01-*-drop" log lines for 30 minutes
+test_results:
+  environment: staging (APP-STG01, clone of APP01)
+  result: pass
+  evidence: flow_gap.py 0 missing flows; month-end export test job ran; LDAP login and AJP callback tested
+backout_plan:
+  strategy: rollback
+  trigger: any smoke-test failure, unexpected app01-*-drop log for a listed dependency, or lost SSH access
+  steps:
+    - automatic restore by apply_with_rollback.sh if not confirmed within 180 s
+    - manual - nft -f /var/backups/nft-pre-<stamp>.nft and restart legacy-billing
+  tested: true
+schedule:
+  start: 2027-01-16T22:00
+  end: 2027-01-16T23:30
+cab:
+  approvals:
+    - {name: Grace Liu, role: service owner, decision: approve}
+    - {name: Priya Nair, role: security, decision: approve}
+technical:
+  restart: application
+  dependencies: [DNS 10.0.100.53, NTP 10.0.100.123, LDAP 10.0.100.11, PostgreSQL 10.0.100.90, NFS 10.0.100.95, syslog 10.0.100.60, Prometheus 10.0.100.80]
+  allow_list_changes: [10.0.10.0/24 tcp/443 in, 10.0.100.80 tcp/9100 in, 10.0.100.90 tcp/8009 in, 7 outbound destinations]
+  deny_list_changes: [10.0.10.66 (quarantine)]
+  legacy_systems: [legacy-billing (Java 8, AJP callback from DB host, LDAP simple bind with StartTLS)]
+  legacy_mitigation: AJP callback restricted to the DB host only; flagged for review 2027-06; app restart in plan
+documentation:
+  diagrams_updated: true
+  policies_procedures_updated: "Server firewall standard SEC-STD-04 rev 2; runbook RB-APP01 updated"
+  version_control_ref: "host-firewall!17 (tag rfc-0533)"

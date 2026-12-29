@@ -1,0 +1,31 @@
+# APP01 after RFC-0533 (final): default-deny with allow lists derived from 7 days of observed flows.
+table inet filter {
+    set mgmt_hosts { type ipv4_addr; elements = { 10.0.99.10 } }
+    set quarantine { type ipv4_addr; elements = { 10.0.10.66 } }
+
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related accept
+        ct state invalid drop
+        iif "lo" accept
+        ip saddr @quarantine counter drop comment "deny list: quarantined workstation (IR-2027-004)"
+        ip saddr 10.0.10.0/24 tcp dport 443 accept comment "users HTTPS"
+        ip saddr @mgmt_hosts tcp dport 22 accept comment "admin SSH"
+        ip saddr 10.0.100.80 tcp dport 9100 accept comment "monitoring scrape"
+        ip saddr 10.0.100.90 tcp dport 8009 accept comment "legacy-billing AJP callback (RFC-0533, review 2027-06)"
+        counter log prefix "app01-in-drop " drop
+    }
+    chain output {
+        type filter hook output priority filter; policy drop;
+        ct state established,related accept
+        oif "lo" accept
+        ip daddr 10.0.100.90 tcp dport 5432 accept comment "billing DB"
+        ip daddr 10.0.100.53 udp dport 53 accept comment "DNS"
+        ip daddr 10.0.100.53 tcp dport 53 accept comment "DNS (large answers)"
+        ip daddr 10.0.100.123 udp dport 123 accept comment "NTP"
+        ip daddr 10.0.100.11 tcp dport 389 accept comment "LDAP bind from legacy-billing (StartTLS)"
+        ip daddr 10.0.100.95 tcp dport 2049 accept comment "NFS month-end export"
+        ip daddr 10.0.100.60 tcp dport 514 accept comment "syslog to log server"
+        counter log prefix "app01-out-drop " drop
+    }
+}

@@ -1,0 +1,32 @@
+id: secplus-lab-01-08-change-controlled-firewall-rollout
+title: Change-Controlled Firewall Rollout - Dependencies, Allow/Deny Lists, Restarts, Legacy Apps and Automatic Backout
+track: security
+module: comptia-security-plus/01-general-security-concepts
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 1.2 Given a scenario, demonstrate the impact of change management processes on security"
+objectives:
+  - "comptia-security-plus-sy0-801:1.2.a"
+  - "comptia-security-plus-sy0-801:1.2.b"
+  - "comptia-security-plus-sy0-801:1.2.c"
+  - "comptia-security-plus-sy0-801:1.2.d"
+level: intermediate
+requirements:
+  - "Ubuntu Server 24.04 LTS VMs (free) with nftables and conntrack"
+  - "Git and Python 3.10+ with PyYAML on the admin workstation"
+  - "Lab 01-04 directory for change_check.py"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, physical]
+validation_status: static-review
+summary: >-
+  Move a legacy billing server from accept-all to default-deny nftables allow lists under change control: derive
+  dependencies from flow data, find five flows the draft would break, add a quarantine deny list, plan the legacy
+  application restart, lint the RFC, version the ruleset with diagram and runbook, and deploy with an automatic
+  commit-confirmed rollback.
+nodes:
+  - {name: APP01, type: server, image: "Ubuntu Server 24.04 LTS (nftables)", role: "Legacy billing host 10.0.100.70", config: configs/app01-final.nft}
+  - {name: APP-STG01, type: server, image: "Clone of APP01", role: "Staging copy"}
+  - {name: ADMIN01, type: workstation, image: "Any OS with Git and Python 3", role: "Admin 10.0.99.10", config: scripts/flow_gap.py}
+  - {name: DEPS01, type: server, image: "Small Linux VM with secondary addresses", role: "DB, DNS, NTP, LDAP, NFS, syslog, monitoring stand-ins"}
+links: []
