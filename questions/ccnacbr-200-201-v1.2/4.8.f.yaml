@@ -1,0 +1,578 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.8.f
+questions:
+- id: ccnacbr-200-201-v1.2-4.8.f-q0001
+  difficulty: easy
+  type: single
+  question: Which ICMP type and code values identify an echo request?
+  choices:
+  - id: A
+    text: Type 0, code 0, which is sent by the client that starts the ping
+    explanation: Incorrect. Type 0 is the echo reply.
+  - id: B
+    text: Type 3, code 3
+    explanation: Incorrect. Type 3 code 3 is port unreachable.
+  - id: C
+    text: Type 8, code 0
+    explanation: Correct. Echo request is type 8; echo reply is type 0.
+  - id: D
+    text: Type 11, code 0
+    explanation: Incorrect. Type 11 code 0 is TTL exceeded in transit.
+  answer:
+  - C
+  explanation: 'Key ICMP types: 0 echo reply, 3 destination unreachable, 5 redirect, 8 echo request, 11 time exceeded.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0002
+  difficulty: easy
+  type: single
+  question: What does ICMP type 11 (Time Exceeded) code 0 indicate?
+  choices:
+  - id: A
+    text: The destination host closed the TCP connection because the session exceeded its idle time
+    explanation: Incorrect. TCP idle timeouts do not generate ICMP.
+  - id: B
+    text: The packet was too large
+    explanation: Incorrect. That is type 3 code 4 (fragmentation needed).
+  - id: C
+    text: The port is closed
+    explanation: Incorrect. That is type 3 code 3.
+  - id: D
+    text: A router discarded the packet because its TTL reached zero
+    explanation: Correct. Traceroute uses these messages to discover each hop.
+  answer:
+  - D
+  explanation: Code 1 of type 11 means fragment reassembly time exceeded.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0003
+  difficulty: easy
+  type: single
+  question: Which ICMP message is returned when a UDP datagram reaches a closed port?
+  choices:
+  - id: A
+    text: Destination Unreachable, code 3 (port unreachable)
+    explanation: Correct. Type 3 code 3 tells the sender no application is listening.
+  - id: B
+    text: Echo reply, which tells the sender the datagram was delivered to the closed application
+    explanation: Incorrect. Echo replies answer echo requests.
+  - id: C
+    text: Redirect
+    explanation: Incorrect. Redirects suggest a better gateway.
+  - id: D
+    text: Time Exceeded
+    explanation: Incorrect. Time Exceeded relates to TTL or reassembly.
+  answer:
+  - A
+  explanation: UDP scanners rely on port unreachable messages.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0004
+  difficulty: easy
+  type: single
+  question: Does ICMP use port numbers?
+  choices:
+  - id: A
+    text: Yes; ICMP always uses UDP port 7, the echo port, for every message type it sends
+    explanation: Incorrect. ICMP does not run over UDP.
+  - id: B
+    text: No; it uses type and code fields instead
+    explanation: Correct. ICMP is carried directly in IP (protocol 1) and has no ports.
+  - id: C
+    text: Yes; ICMP uses TCP port 1
+    explanation: Incorrect. ICMP is protocol 1, not port 1.
+  - id: D
+    text: Only ICMPv6 uses ports
+    explanation: Incorrect. ICMPv6 also uses types and codes.
+  answer:
+  - B
+  explanation: Echo messages carry identifier and sequence fields, which tools use like ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0005
+  difficulty: easy
+  type: single
+  question: Which Wireshark display filter shows only ICMP echo replies?
+  choices:
+  - id: A
+    text: icmp.type == 8 && icmp.code == 3, matching every reply that a host sends after a ping
+    explanation: Incorrect. Type 8 is echo request, and code 3 is not used with type 8.
+  - id: B
+    text: icmp.type == 3
+    explanation: Incorrect. Type 3 is destination unreachable.
+  - id: C
+    text: icmp.type == 0
+    explanation: Correct. Type 0 is echo reply.
+  - id: D
+    text: icmp.code == 11
+    explanation: Incorrect. 11 is a type value (Time Exceeded), not a code here.
+  answer:
+  - C
+  explanation: Pair requests and replies by identifier and sequence number.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0006
+  difficulty: easy
+  type: single
+  question: Which ICMP message type tells a host to use a different gateway for a destination?
+  choices:
+  - id: A
+    text: Source Quench (type 4), which current routers send to move hosts to a faster gateway
+    explanation: Incorrect. Source Quench is deprecated and concerned congestion.
+  - id: B
+    text: Echo request (type 8)
+    explanation: Incorrect. Echo requests test reachability.
+  - id: C
+    text: Time Exceeded (type 11)
+    explanation: Incorrect. Time Exceeded relates to TTL.
+  - id: D
+    text: Redirect (type 5)
+    explanation: Correct. Routers send redirects when a better next hop exists on the same segment.
+  answer:
+  - D
+  explanation: Forged redirects can be used for man-in-the-middle attacks; many hosts ignore them.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What is this activity?
+  exhibit: |
+    10.108.9.9 -> 10.108.4.5  ICMP Echo (ping) request  id=0x0101 seq=5
+    10.108.9.9 -> 10.108.4.6  ICMP Echo (ping) request  id=0x0101 seq=6
+    10.108.9.9 -> 10.108.4.7  ICMP Echo (ping) request  id=0x0101 seq=7
+    10.108.4.7 -> 10.108.9.9  ICMP Echo (ping) reply    id=0x0101 seq=7
+    10.108.9.9 -> 10.108.4.8  ICMP Echo (ping) request  id=0x0101 seq=8
+  choices:
+  - id: A
+    text: A ping sweep that found 10.108.4.7 alive
+    explanation: Correct. Echo requests go to sequential hosts; only .7 replies.
+  - id: B
+    text: A traceroute towards 10.108.4.7 from 10.108.9.9 using increasing TTL values
+    explanation: Incorrect. No Time Exceeded messages are present, and destinations change.
+  - id: C
+    text: A Smurf attack
+    explanation: Incorrect. A Smurf attack sends echo requests to broadcast addresses with spoofed sources.
+  - id: D
+    text: A UDP port scan
+    explanation: Incorrect. The probes are ICMP echo requests.
+  answer:
+  - A
+  explanation: ICMP sweeps are a fast host-discovery method; many networks block or rate-limit them at the edge.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two ICMP observations can indicate ICMP tunnelling? (Choose two.)
+  choices:
+  - id: A
+    text: Echo payloads that are large and vary in content
+    explanation: Correct. Normal ping payloads are small and fixed-pattern.
+  - id: B
+    text: Occasional pings to the default gateway
+    explanation: Incorrect. Normal troubleshooting.
+  - id: C
+    text: A steady, high volume of echo traffic between one internal host and one external host
+    explanation: Correct. Constant echo exchanges suggest a data channel.
+  - id: D
+    text: Time Exceeded replies during traceroute
+    explanation: Incorrect. Normal traceroute behaviour.
+  - id: E
+    text: Port unreachable replies to a single UDP probe
+    explanation: Incorrect. Normal response to a closed port.
+  answer:
+  - A
+  - C
+  explanation: Inspect ICMP payload size and entropy; restrict outbound ICMP to what is needed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0009
+  difficulty: medium
+  type: single
+  question: What is significant about the payload of an ICMP Destination Unreachable message?
+  choices:
+  - id: A
+    text: It contains the full HTTP response that the destination server would have sent if it had been reachable
+    explanation: Incorrect. It only quotes the original packet's start.
+  - id: B
+    text: It contains the IP header and first bytes of the original packet that triggered it
+    explanation: Correct. This lets the sender match the error to the original flow.
+  - id: C
+    text: It contains the router's password
+    explanation: Incorrect. ICMP does not carry passwords.
+  - id: D
+    text: It is always empty
+    explanation: Incorrect. It quotes the offending packet.
+  answer:
+  - B
+  explanation: Analysts can read the quoted header to learn which flow caused the error.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0010
+  difficulty: medium
+  type: single
+  question: A Smurf attack uses which ICMP technique?
+  choices:
+  - id: A
+    text: Echo replies sent to random addresses from the attacker's real address in order to map the network
+    explanation: Incorrect. Smurf relies on spoofed requests to broadcast addresses.
+  - id: B
+    text: Time Exceeded messages
+    explanation: Incorrect. Smurf uses echo requests and replies.
+  - id: C
+    text: Echo requests to a directed broadcast address with the victim's spoofed source
+    explanation: Correct. Every host on the subnet replies to the victim, amplifying traffic.
+  - id: D
+    text: Redirect messages
+    explanation: Incorrect. Redirects are not used in Smurf attacks.
+  answer:
+  - C
+  explanation: Disabling directed broadcasts ('no ip directed-broadcast') stops Smurf amplification.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0011
+  difficulty: medium
+  type: single
+  question: Why does blocking all ICMP at a firewall cause problems?
+  choices:
+  - id: A
+    text: It disables TCP, because TCP depends on ICMP echo to keep sessions alive between hosts
+    explanation: Incorrect. TCP does not depend on ICMP echo.
+  - id: B
+    text: It disables DNS
+    explanation: Incorrect. DNS uses UDP/TCP 53.
+  - id: C
+    text: It disables encryption
+    explanation: Incorrect. Encryption is unrelated to ICMP.
+  - id: D
+    text: It breaks path MTU discovery and error reporting, causing stalled connections
+    explanation: Correct. Fragmentation Needed / Packet Too Big messages are essential for PMTUD.
+  answer:
+  - D
+  explanation: 'Filter ICMP selectively: allow needed error types, rate-limit echo.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0012
+  difficulty: medium
+  type: single
+  question: In an ICMP echo exchange, which fields allow a tool to match replies to requests?
+  choices:
+  - id: A
+    text: Identifier and sequence number
+    explanation: Correct. Ping copies these into replies so requests and replies can be paired.
+  - id: B
+    text: Source and destination port numbers in the ICMP header, which the reply swaps
+    explanation: Incorrect. ICMP has no ports.
+  - id: C
+    text: TTL and DSCP
+    explanation: Incorrect. These are IP fields that change independently.
+  - id: D
+    text: Checksum only
+    explanation: Incorrect. The checksum detects errors.
+  answer:
+  - A
+  explanation: Firewalls use identifier values to track ICMP pseudo-sessions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0013
+  difficulty: medium
+  type: single
+  question: What does ICMP type 3 code 4 (Fragmentation Needed and DF set) tell the sender?
+  choices:
+  - id: A
+    text: The destination port is closed and no application is listening for the traffic
+    explanation: Incorrect. That is code 3.
+  - id: B
+    text: The packet was too large for the next link and must be resent smaller
+    explanation: Correct. It includes the next-hop MTU so the sender can adjust.
+  - id: C
+    text: The TTL expired
+    explanation: Incorrect. That is type 11.
+  - id: D
+    text: The host is unreachable
+    explanation: Incorrect. That is code 1.
+  answer:
+  - B
+  explanation: Attackers sometimes forge this message to force tiny MTUs, so validate quoted headers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0014
+  difficulty: medium
+  type: single
+  question: A firewall log shows inbound ICMP echo requests from many external sources to a web server, each with 1,400-byte payloads, totalling 3 Gbps. What is this?
+  choices:
+  - id: A
+    text: Normal monitoring by an external uptime service that checks the web server every minute
+    explanation: Incorrect. Monitoring uses small, infrequent pings.
+  - id: B
+    text: A traceroute
+    explanation: Incorrect. Traceroute uses few packets with increasing TTL.
+  - id: C
+    text: An ICMP flood (ping flood) consuming bandwidth and server resources
+    explanation: Correct. High-rate, large echo requests aim to exhaust capacity.
+  - id: D
+    text: A UDP scan
+    explanation: Incorrect. The traffic is ICMP.
+  answer:
+  - C
+  explanation: Rate-limit ICMP and use upstream DDoS protection for volumetric floods.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0015
+  difficulty: medium
+  type: single
+  question: Which ICMPv6 message types are part of Neighbor Discovery?
+  choices:
+  - id: A
+    text: 0 and 8, the same echo types used by ICMP for IPv4 address resolution
+    explanation: Incorrect. ICMPv6 echo is 128/129, and IPv4 types are different.
+  - id: B
+    text: 1 to 4 only
+    explanation: Incorrect. Types 1-4 are ICMPv6 error messages.
+  - id: C
+    text: 200 and above
+    explanation: Incorrect. These are private experimentation types.
+  - id: D
+    text: 133 to 137 (RS, RA, NS, NA, Redirect)
+    explanation: Correct. Neighbor Discovery uses ICMPv6 types 133-137.
+  answer:
+  - D
+  explanation: ICMPv6 is essential to IPv6 operation and cannot simply be blocked.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0016
+  difficulty: medium
+  type: single
+  question: An analyst sees ICMP echo requests where the IP TTL in the replies is 64 from some hosts and 128 from others. What can this help with?
+  choices:
+  - id: A
+    text: Passive OS fingerprinting of the responding hosts
+    explanation: Correct. Initial TTLs differ by OS family (64 Linux/macOS, 128 Windows).
+  - id: B
+    text: Determining the encryption algorithm that each host uses for its TLS sessions
+    explanation: Incorrect. TTL is unrelated to encryption.
+  - id: C
+    text: Finding the hosts' MAC addresses across routers
+    explanation: Incorrect. MACs do not cross routers.
+  - id: D
+    text: Detecting DNS tunnelling
+    explanation: Incorrect. TTL values do not indicate DNS tunnelling.
+  answer:
+  - A
+  explanation: Recon tools use ICMP replies to guess OS types before targeting.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the most likely explanation?
+  exhibit: |
+    10.108.6.33 -> 203.0.113.70  ICMP Echo request  id=0x7a10 seq=1  len=1024
+        0000  50 4b 03 04 14 00 00 00 08 00 ...   PK..........
+    10.108.6.33 -> 203.0.113.70  ICMP Echo request  id=0x7a10 seq=2  len=1024
+        0000  66 69 6e 61 6e 63 65 5f 32 30 ...   finance_20...
+    ... 9,000 requests in 15 minutes, all len=1024
+  choices:
+  - id: A
+    text: A normal Windows ping, which always fills the payload with document text from the user's profile
+    explanation: Incorrect. Windows ping uses a fixed alphabet pattern.
+  - id: B
+    text: Data exfiltration through ICMP echo payloads
+    explanation: Correct. Large, varying payloads with readable file fragments sent repeatedly to one external host indicate a covert channel.
+  - id: C
+    text: A traceroute
+    explanation: Incorrect. Traceroute does not carry file data.
+  - id: D
+    text: A Smurf attack
+    explanation: Incorrect. There is no broadcast destination or spoofing.
+  answer:
+  - B
+  explanation: Inspect ICMP payloads; tunnelling tools hide data in echo requests and replies.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two ICMP-based techniques are commonly used for network reconnaissance? (Choose two.)
+  choices:
+  - id: A
+    text: ICMP echo replies used for DHCP address assignment
+    explanation: Incorrect. DHCP does not use ICMP.
+  - id: B
+    text: Echo request sweeps to discover live hosts
+    explanation: Correct. Replies reveal which addresses are in use.
+  - id: C
+    text: ICMP used to encrypt routing updates
+    explanation: Incorrect. ICMP does not encrypt anything.
+  - id: D
+    text: Traceroute using increasing TTL values to map routers
+    explanation: Correct. Time Exceeded replies reveal each hop.
+  - id: E
+    text: ICMP redirect messages used to synchronise time
+    explanation: Incorrect. Redirects concern routing, not time.
+  answer:
+  - B
+  - D
+  explanation: Timestamp and address mask requests are older reconnaissance types too.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0019
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A router receives these messages from a host on the LAN. What risk do they present?
+  exhibit: |
+    Src: 10.108.1.66 (not a router)  Dst: 10.108.1.25
+    ICMP Type: 5 (Redirect)  Code: 1 (Redirect for host)
+        Gateway address: 10.108.1.66
+        Original datagram: 10.108.1.25 -> 198.51.100.10 TCP 443
+  choices:
+  - id: A
+    text: Normal path MTU discovery messages that tell hosts the largest packet size on the path
+    explanation: Incorrect. These are redirects (type 5), not Fragmentation Needed.
+  - id: B
+    text: A ping flood
+    explanation: Incorrect. These are not echo messages.
+  - id: C
+    text: Forged ICMP redirects could steer hosts' traffic through the attacker
+    explanation: Correct. Redirects telling hosts to use 10.108.1.66 as gateway enable man-in-the-middle.
+  - id: D
+    text: A DNS amplification attack
+    explanation: Incorrect. No DNS traffic is involved.
+  answer:
+  - C
+  explanation: Disable acceptance of ICMP redirects on hosts and sending them on routers where not needed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0020
+  difficulty: hard
+  type: single
+  question: An attacker sends forged ICMP Destination Unreachable (port unreachable) messages that quote a legitimate TCP session between two hosts. What could be the goal?
+  choices:
+  - id: A
+    text: To speed up the session by asking the hosts to increase their window sizes
+    explanation: Incorrect. ICMP errors do not increase windows.
+  - id: B
+    text: To encrypt the session
+    explanation: Incorrect. ICMP cannot encrypt sessions.
+  - id: C
+    text: To translate the session to IPv6
+    explanation: Incorrect. ICMP does not translate protocols.
+  - id: D
+    text: To make one endpoint abort the session, causing a denial of service
+    explanation: Correct. Some stacks treat certain ICMP errors as fatal for the referenced connection.
+  answer:
+  - D
+  explanation: RFC 5927 discusses ICMP attacks against TCP; stacks validate quoted sequence numbers to resist them.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0021
+  difficulty: hard
+  type: single
+  question: A capture shows echo requests from 10.108.9.9 with payload 'abcdefghijklmnopqrstuvwabcdefghi' (32 bytes) and TTL 128. What does this suggest about the sender?
+  choices:
+  - id: A
+    text: It is likely a Windows host using the default ping utility
+    explanation: Correct. Windows ping sends 32 bytes of this alphabet pattern with initial TTL 128.
+  - id: B
+    text: It is a Linux host, because Linux ping always uses a 32-byte alphabet payload and TTL 128
+    explanation: Incorrect. Linux ping usually sends 56 bytes with timestamps and TTL 64.
+  - id: C
+    text: It is an ICMP tunnelling tool
+    explanation: Incorrect. The payload is the standard fixed pattern, not tunnelled data.
+  - id: D
+    text: It is a router performing traceroute
+    explanation: Incorrect. Traceroute packets use varying TTL.
+  answer:
+  - A
+  explanation: Knowing default payloads helps separate normal pings from tools and tunnels.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.f-q0022
+  difficulty: hard
+  type: single
+  question: Which statement about ICMP and firewall state is correct?
+  choices:
+  - id: A
+    text: ICMP cannot be tracked by any firewall, so all replies must be permitted by a static inbound rule
+    explanation: Incorrect. Modern firewalls track ICMP query-response pairs.
+  - id: B
+    text: Stateful firewalls can allow echo replies only if they match an outbound echo request's identifier
+    explanation: Correct. Firewalls track ICMP queries by type, identifier and addresses.
+  - id: C
+    text: ICMP error messages never need to pass a firewall
+    explanation: Incorrect. Some errors, like Fragmentation Needed, are essential.
+  - id: D
+    text: Firewalls track ICMP by TCP port numbers
+    explanation: Incorrect. ICMP has no ports.
+  answer:
+  - B
+  explanation: Error messages are related to existing flows via their quoted headers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4443
+  source: original
