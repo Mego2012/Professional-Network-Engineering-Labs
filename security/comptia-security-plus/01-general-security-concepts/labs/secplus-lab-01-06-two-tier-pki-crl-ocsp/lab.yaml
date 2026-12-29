@@ -1,0 +1,30 @@
+id: secplus-lab-01-06-two-tier-pki-crl-ocsp
+title: Two-Tier PKI Operations - Offline Root, Issuing CA, CRL, OCSP and Key Escrow for Encryption Keys
+track: security
+module: comptia-security-plus/01-general-security-concepts
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 1.3 Explain the importance of using appropriate cryptographic solutions"
+objectives:
+  - "comptia-security-plus-sy0-801:1.3.a"
+  - "comptia-security-plus-sy0-801:1.3.b"
+  - "comptia-security-plus-sy0-801:1.3.f"
+level: intermediate
+requirements:
+  - "Two Ubuntu Server 24.04 LTS VMs (free) with OpenSSL 3 (offline root and issuing CA)"
+  - "Optional third Ubuntu VM with nginx for OCSP stapling"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, physical]
+validation_status: static-review
+summary: >-
+  Build an offline root and a pathlen-constrained issuing CA with openssl ca, issue server, S/MIME and delegated
+  OCSP certificates with CDP/AIA, revoke a compromised certificate, publish CRLs, run an OCSP responder, escrow an
+  encryption key to two recovery agents with CMS, and troubleshoot expired CRLs, missing intermediates, a wrong
+  OCSP signer and a path length violation.
+nodes:
+  - {name: ROOTCA, type: vm, image: "Ubuntu Server 24.04 LTS (no network)", role: "Offline root CA"}
+  - {name: PKI01, type: server, image: "Ubuntu Server 24.04 LTS (OpenSSL 3)", role: "Issuing CA, CRL, OCSP 10.0.100.40", config: scripts/build_pki.sh}
+  - {name: WEB01, type: server, image: "Ubuntu Server 24.04 LTS (nginx)", role: "www.corp.example.com 10.0.100.41"}
+  - {name: CLIENT01, type: workstation, image: "Any Linux VM with OpenSSL", role: "Relying party 10.0.10.50"}
+links: []

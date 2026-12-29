@@ -1,0 +1,93 @@
+# OpenSSL CA configuration for Security+ lab 01-06 (two-tier PKI).
+# Usage: CA_DIR=<dir of the CA> openssl ca -config ca.cnf -name <root_ca|issuing_ca> ...
+# Lab-only: in production the root CA is offline and keys live in an HSM.
+CA_DIR = .
+
+[ ca ]
+default_ca = issuing_ca
+
+[ root_ca ]
+dir              = $ENV::CA_DIR
+database         = $dir/index.txt
+new_certs_dir    = $dir/newcerts
+certificate      = $dir/ca.crt
+private_key      = $dir/private/ca.key
+serial           = $dir/serial
+crlnumber        = $dir/crlnumber
+default_md       = sha256
+default_days     = 1825
+default_crl_days = 180
+policy           = policy_strict
+unique_subject   = no
+copy_extensions  = none
+
+[ issuing_ca ]
+dir              = $ENV::CA_DIR
+database         = $dir/index.txt
+new_certs_dir    = $dir/newcerts
+certificate      = $dir/ca.crt
+private_key      = $dir/private/ca.key
+serial           = $dir/serial
+crlnumber        = $dir/crlnumber
+default_md       = sha256
+default_days     = 397
+default_crl_days = 7
+policy           = policy_loose
+unique_subject   = no
+copy_extensions  = copy
+
+[ policy_strict ]
+countryName            = match
+organizationName       = match
+commonName             = supplied
+
+[ policy_loose ]
+countryName            = optional
+organizationName       = optional
+commonName             = supplied
+emailAddress           = optional
+
+[ req ]
+distinguished_name = req_dn
+prompt             = no
+
+[ req_dn ]
+C  = US
+O  = Corp Example Lab
+CN = placeholder
+
+[ v3_root ]
+basicConstraints       = critical, CA:true
+keyUsage               = critical, keyCertSign, cRLSign
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+
+[ v3_issuing ]
+basicConstraints       = critical, CA:true, pathlen:0
+keyUsage               = critical, keyCertSign, cRLSign
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+crlDistributionPoints  = URI:http://pki.corp.example.com/root.crl
+
+[ v3_server ]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+crlDistributionPoints  = URI:http://pki.corp.example.com/issuing.crl
+authorityInfoAccess    = OCSP;URI:http://ocsp.corp.example.com:8888, caIssuers;URI:http://pki.corp.example.com/issuing.crt
+
+[ v3_smime_enc ]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, keyEncipherment
+extendedKeyUsage       = emailProtection
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid,issuer
+authorityInfoAccess    = OCSP;URI:http://ocsp.corp.example.com:8888
+
+[ v3_ocsp ]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = critical, OCSPSigning
+noCheck                = ignored
