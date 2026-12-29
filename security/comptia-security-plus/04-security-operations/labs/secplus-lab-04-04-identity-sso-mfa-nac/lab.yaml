@@ -1,0 +1,54 @@
+id: secplus-lab-04-04-identity-sso-mfa-nac
+title: "Identity Basics: Accounts, SSO, MFA, Access Models and 802.1X"
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: beginner
+estimated_time_minutes: 210
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.m Network access control (802.1X, captive portal, posture)"
+  - "CompTIA Security+ SY0-801 — 4.5.a–4.5.f Provisioning, permissions, identity proofing, federation, SSO (SAML, LDAP, OAuth), account types"
+  - "CompTIA Security+ SY0-801 — 4.5.g–4.5.k MFA, access control models, access management, access review, password concepts"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.m"
+  - "comptia-security-plus-sy0-801:4.5.a"
+  - "comptia-security-plus-sy0-801:4.5.b"
+  - "comptia-security-plus-sy0-801:4.5.c"
+  - "comptia-security-plus-sy0-801:4.5.d"
+  - "comptia-security-plus-sy0-801:4.5.e"
+  - "comptia-security-plus-sy0-801:4.5.f"
+  - "comptia-security-plus-sy0-801:4.5.g"
+  - "comptia-security-plus-sy0-801:4.5.h"
+  - "comptia-security-plus-sy0-801:4.5.i"
+  - "comptia-security-plus-sy0-801:4.5.j"
+  - "comptia-security-plus-sy0-801:4.5.k"
+level: fundamentals
+requirements:
+  - "Keycloak 26 (free, open source; needs OpenJDK 21) on Ubuntu Server 24.04 as IDP01"
+  - "OpenLDAP (slapd) on Ubuntu Server 24.04 as LDAP01 (free)"
+  - "FreeRADIUS 3.2 and eapol_test (wpa_supplicant source build or the eapoltest package) on Ubuntu Server 24.04 (free)"
+  - "Cisco IOSvL2 15.2 (CML reference image, licence required) for 802.1X on a switch port - optional, eapol_test covers the RADIUS side"
+  - "An authenticator app (any RFC 6238 TOTP app) and Python 3.10+ with PyJWT and cryptography"
+scope: exam
+platforms: [gns3, cml, virtualbox]
+validation_status: static-review
+summary: >-
+  Build a Keycloak realm backed by OpenLDAP with a NIST-style password policy and mandatory TOTP, sign in to an OIDC
+  and a SAML application, validate ID tokens like a relying party, audit account types and run a first access review,
+  apply RBAC/DAC/time-based rules, and authenticate a client with 802.1X (PEAP) and MAB through FreeRADIUS.
+nodes:
+  - {name: IDP01, type: server, image: "Ubuntu Server 24.04 LTS + Keycloak 26", role: "Identity provider (OIDC, SAML)", config: scripts/keycloak-setup.sh}
+  - {name: LDAP01, type: server, image: "Ubuntu Server 24.04 LTS + OpenLDAP", role: "Directory (LDAP user federation)"}
+  - {name: RAD01, type: server, image: "Ubuntu Server 24.04 LTS + FreeRADIUS 3.2", role: "RADIUS for 802.1X/MAB", config: configs/final/freeradius-users}
+  - {name: ASW1, type: switch, image: "Cisco IOSvL2 15.2", role: "802.1X authenticator", config: configs/final/ASW1.cfg}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation or Ubuntu Desktop 24.04", role: "Supplicant and browser"}
+  - {name: PRN01, type: server, image: "Ubuntu Server 24.04 LTS (stands in for a printer)", role: "MAB test device"}
+  - {name: SERVERS-SW, type: switch, image: "Hypervisor internal network", role: "VLAN 110 SERVERS"}
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables)", role: "Inter-VLAN routing"}
+links:
+  - {a: "ASW1:GigabitEthernet0/0", b: "FW01:ens4", note: "trunk VLAN 10, 30, 99"}
+  - {a: "ASW1:GigabitEthernet0/1", b: "CL01:Ethernet0", subnet: "10.0.10.0/24"}
+  - {a: "ASW1:GigabitEthernet0/2", b: "PRN01:ens3", subnet: "10.0.30.0/24"}
+  - {a: "FW01:ens5", b: "SERVERS-SW:port1", subnet: "10.0.110.0/24"}
+  - {a: "IDP01:ens3", b: "SERVERS-SW:port2", subnet: "10.0.110.0/24"}
+  - {a: "LDAP01:ens3", b: "SERVERS-SW:port3", subnet: "10.0.110.0/24"}
+  - {a: "RAD01:ens3", b: "SERVERS-SW:port4", subnet: "10.0.110.0/24"}
