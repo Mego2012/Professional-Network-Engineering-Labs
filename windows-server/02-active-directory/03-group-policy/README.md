@@ -320,6 +320,7 @@ At the domain level (normally the Default Domain Policy). Account policies in OU
 | [win-lab-02-03-gpo-design-and-filtering](labs/win-lab-02-03-gpo-design-and-filtering/README.md) | 1 Fundamentals | Central store, enforced baseline, MS16-072-safe security filtering, WMI-filtered Windows 11 GPO, kiosk loopback, gpresult verification and GPO backup |
 | [win-lab-02-03-02-baseline-preferences-targeting](labs/win-lab-02-03-02-baseline-preferences-targeting/README.md) | 2 Intermediate | Import Microsoft security baselines with an exceptions GPO, then deliver drive maps, registry values and local admin membership with Group Policy Preferences and item-level targeting |
 | [win-lab-02-03-03-gpo-troubleshooting](labs/win-lab-02-03-03-gpo-troubleshooting/README.md) | 3 Advanced | Multi-fault GPO troubleshooting: GPC/GPT version mismatch from stopped DFSR SYSVOL replication, broken WMI filter, disabled GPO half, unintended loopback Replace and slow-link threshold |
+| [win-lab-02-03-04-gpp-items-actions-and-common-options](labs/win-lab-02-03-04-gpp-items-actions-and-common-options/README.md) | 1 Fundamentals | Six preference item types, the Create/Replace/Update/Delete actions observed across refreshes, Common-tab options and preference vs policy tattooing |
 
 Previous: [Module 02-02](../02-ous-users-and-groups/README.md) · Next: [Module 02-04 — FSMO and Replication](../04-fsmo-and-replication/README.md).
 
