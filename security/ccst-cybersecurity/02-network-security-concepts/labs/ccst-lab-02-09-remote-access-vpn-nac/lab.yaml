@@ -1,0 +1,36 @@
+id: ccst-lab-02-09-remote-access-vpn-nac
+title: "Remote-access VPN (WireGuard split vs full tunnel) and wired NAC with 802.1X, MAB, guest VLAN and CoA"
+track: security
+module: 02-network-security-concepts
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.5 Implement secure access technologies (VPN, NAC, firewall)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.5"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSvL2 15.2 (CML reference image, licensed) or IOL-L2 (CML-Free); 802.1X support on IOSvL2 is limited in some releases"
+  - "Ubuntu Server 24.04 LTS or Alpine Linux VMs (free) with wireguard-tools, nftables, dnsmasq, freeradius, freeradius-utils, wpasupplicant, nginx"
+  - "One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x (6 nodes; CML-Free allows 5)"
+summary: >-
+  Build a WireGuard remote-access gateway on a Linux firewall and compare split and full tunnels, restricting VPN
+  users to the intranet. Then turn open LAN ports into controlled access on an IOS switch: 802.1X with FreeRADIUS
+  for managed PCs, MAB for a printer, RADIUS-assigned VLANs, a guest/auth-fail VLAN, accounting and RADIUS CoA.
+  Four faults cover shared secrets, MAB identity format, WireGuard AllowedIPs and full-tunnel firewall rules.
+nodes:
+  - {name: GW1, type: firewall, image: "Ubuntu Server 24.04 (nftables, WireGuard)", role: "Router, firewall, VPN gateway", config: configs/nftables-gw1.conf}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", role: "802.1X authenticator", config: configs/final/SW1.cfg}
+  - {name: RAD1, type: server, image: "Ubuntu Server 24.04 LTS (FreeRADIUS 3.2)", role: "RADIUS and intranet", config: configs/radius-authorize-nac.conf}
+  - {name: PC1, type: workstation, image: "Ubuntu 24.04 / Alpine Linux", role: "802.1X supplicant", config: configs/wpa_supplicant-wired.conf}
+  - {name: PRN1, type: workstation, image: "Alpine Linux", role: "Printer without supplicant (MAB)"}
+  - {name: REMOTE1, type: workstation, image: "Ubuntu 24.04 (wireguard-tools)", role: "Home user", config: configs/wg0-remote1-split.conf}
+links:
+  - {a: "GW1:eth0", b: "SW1:GigabitEthernet0/0", note: "802.1Q trunk 10,30,40,99 native 999"}
+  - {a: "SW1:GigabitEthernet0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:GigabitEthernet0/2", b: "PRN1:eth0", subnet: "10.0.40.0/24"}
+  - {a: "SW1:GigabitEthernet0/3", b: "RAD1:eth0", subnet: "10.0.99.0/24"}
+  - {a: "GW1:eth1", b: "REMOTE1:eth0", subnet: "203.0.113.0/24"}
