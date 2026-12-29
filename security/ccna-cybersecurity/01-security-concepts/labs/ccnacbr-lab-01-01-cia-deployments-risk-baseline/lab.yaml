@@ -1,0 +1,47 @@
+id: ccnacbr-lab-01-01-cia-deployments-risk-baseline
+title: CIA, Security Deployments, Risk Register and Defense in Depth on a Small Web Server
+track: security
+module: ccna-cybersecurity/01-security-concepts
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.1 Describe the CIA triad"
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.2 Compare security deployments (1.2.a–f)"
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.4 Compare security concepts (risk, threat, vulnerability, exploit)"
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.5 Principles of the defense-in-depth strategy"
+objectives:
+  - "ccnacbr-200-201-v1.2:1.1"
+  - "ccnacbr-200-201-v1.2:1.2.a"
+  - "ccnacbr-200-201-v1.2:1.2.b"
+  - "ccnacbr-200-201-v1.2:1.2.c"
+  - "ccnacbr-200-201-v1.2:1.2.d"
+  - "ccnacbr-200-201-v1.2:1.2.e"
+  - "ccnacbr-200-201-v1.2:1.2.f"
+  - "ccnacbr-200-201-v1.2:1.4.a"
+  - "ccnacbr-200-201-v1.2:1.4.b"
+  - "ccnacbr-200-201-v1.2:1.4.c"
+  - "ccnacbr-200-201-v1.2:1.4.d"
+  - "ccnacbr-200-201-v1.2:1.5"
+level: fundamentals
+requirements:
+  - "Ubuntu Server 24.04 LTS ISO (free) for SRV-WEB01 and LOG01"
+  - "Packages from the Ubuntu archive: nginx, nftables, clamav, auditd, rsyslog, docker.io (free)"
+  - "One-time Internet access through a temporary NAT adapter for packages, ClamAV signatures, the nginx-unprivileged image and the EICAR test file"
+  - "Hypervisor: VirtualBox, VMware Workstation or Hyper-V (4 GB RAM total is enough)"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3]
+validation_status: static-review
+summary: >-
+  Classify ten incidents by CIA property, build a small web server with one control per deployment type
+  (host firewall, signature AV, auditd, app logs, agentless syslog, a hardened container), compare an
+  agent-style local view with an agentless SSH check, show the limit of signature AV with EICAR, write a
+  scored risk register with treatments, and map every control to a defense-in-depth layer.
+nodes:
+  - {name: SRV-WEB01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Web server with layered controls",
+     config: scripts/build-web01.sh}
+  - {name: LOG01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Log collector and analyst host (rsyslog, SSH checks)",
+     config: scripts/agentless-check.sh}
+  - {name: LAB-SW, type: switch, image: "Hypervisor internal network / GNS3 Ethernet switch", role: "Isolated lab segment"}
+links:
+  - {a: "SRV-WEB01:ens3", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "LOG01:ens3", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
