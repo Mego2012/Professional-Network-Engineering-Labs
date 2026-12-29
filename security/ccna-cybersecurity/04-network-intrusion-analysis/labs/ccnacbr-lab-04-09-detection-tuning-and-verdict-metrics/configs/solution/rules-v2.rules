@@ -1,0 +1,7 @@
+# Lab 04-09 - tuned rule set v2 (answer key). Each change is explained in README section 12.
+alert http any any -> $HOME_NET any (msg:"LAB WEB SQL injection pattern in URI"; flow:established,to_server; http.uri; pcre:"/'\s*(or|and)\s|union\s+select|\x3b\s*drop\s+table|sleep\(\d+\)/i"; classtype:web-application-attack; sid:9009001; rev:2;)
+alert dns $HOME_NET any -> any any (msg:"LAB TUNNEL DNS query with long base32 label"; dns.query; pcre:"/^[a-z2-7]{40,}\./i"; threshold:type limit, track by_src, count 1, seconds 600; classtype:policy-violation; sid:9009002; rev:2;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"LAB SSH brute force (many new sessions from one source)"; flow:to_server; flags:S,12; threshold:type threshold, track by_src, count 10, seconds 60; classtype:attempted-admin; sid:9009003; rev:2;)
+alert http any any -> $HOME_NET any (msg:"LAB MALWARE EICAR test file download"; flow:established,to_client; file.data; content:"EICAR-STANDARD-ANTIVIRUS-TEST-FILE"; classtype:trojan-activity; sid:9009004; rev:1;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB POLICY request to raw IP address (not allow-listed update server)"; flow:established,to_server; http.host; pcre:"/^[0-9.]+$/"; http.host; content:!"198.51.100.50"; classtype:policy-violation; sid:9009005; rev:2;)
+alert tcp $HOME_NET any -> $EXTERNAL_NET 443 (msg:"LAB APP-CONTROL SSH protocol on TCP 443"; flow:established,to_server; app-layer-protocol:ssh; threshold:type limit, track by_src, count 1, seconds 600; classtype:policy-violation; sid:9009006; rev:1;)

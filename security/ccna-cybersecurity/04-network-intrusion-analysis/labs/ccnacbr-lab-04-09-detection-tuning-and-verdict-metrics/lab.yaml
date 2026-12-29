@@ -1,0 +1,52 @@
+id: ccnacbr-lab-04-09-detection-tuning-and-verdict-metrics
+title: "Detection tuning and verdict metrics: score IDS, proxy, AV, NetFlow and firewall models against labelled traffic"
+track: security
+module: 04-network-intrusion-analysis
+level: advanced
+difficulty: expert
+estimated_time_minutes: 300
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 4.1 Map the provided events to source technologies"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.2 Compare impact and no impact for these items"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.3 Compare deep packet inspection with packet filtering and stateful firewall operation"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.4 Compare inline traffic interrogation and taps or traffic monitoring"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.5 Compare the characteristics of data obtained from taps or traffic monitoring and transactional data (NetFlow)"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.10 Interpret basic regular expressions"
+objectives:
+  - "ccnacbr-200-201-v1.2:4.1.a"
+  - "ccnacbr-200-201-v1.2:4.1.b"
+  - "ccnacbr-200-201-v1.2:4.1.c"
+  - "ccnacbr-200-201-v1.2:4.1.d"
+  - "ccnacbr-200-201-v1.2:4.1.e"
+  - "ccnacbr-200-201-v1.2:4.1.f"
+  - "ccnacbr-200-201-v1.2:4.2.a"
+  - "ccnacbr-200-201-v1.2:4.2.b"
+  - "ccnacbr-200-201-v1.2:4.2.c"
+  - "ccnacbr-200-201-v1.2:4.2.d"
+  - "ccnacbr-200-201-v1.2:4.2.e"
+  - "ccnacbr-200-201-v1.2:4.3"
+  - "ccnacbr-200-201-v1.2:4.4"
+  - "ccnacbr-200-201-v1.2:4.5"
+  - "ccnacbr-200-201-v1.2:4.10"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V, KVM or VMware Workstation"
+  - "Ubuntu 24.04 LTS (free) with suricata 7, softflowd, nfdump 1.7, jq (all free, apt)"
+  - "Python 3 with scapy 2.5+ (pip, free) to generate the labelled dataset"
+summary: >-
+  Generate 157 labelled sessions (86 malicious in eight categories, 3 authorised scanner tests, 68 normal) and
+  score every detection source against ground truth: an inherited noisy Suricata rule set, the tuned set, proxy URL
+  categories, endpoint AV and three NetFlow heuristics (beacon, volume, fan-out). Compute TP/FP/FN/TN/benign,
+  precision and per-category recall, decide which rules are safe to run inline in drop mode, and compare stateless,
+  stateful and application-aware firewall models on the same sessions.
+nodes:
+  - name: ANALYST1
+    type: workstation
+    image: "Ubuntu 24.04 LTS (suricata, softflowd, nfdump, jq, python3 + scapy)"
+    role: "Analysis VM (offline)"
+    config: scripts/gen_dataset.py
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet0409)", role: "Isolated segment (offline lab)"}
+links:
+  - {a: "ANALYST1:eth0", b: "LAB-NET:port1", subnet: "10.0.50.0/24"}
