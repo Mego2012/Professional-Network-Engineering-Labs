@@ -1,0 +1,33 @@
+# First draft of the change request as submitted by the network team (contains deliberate gaps)
+id: RFC-0412
+title: Allow branch office BR2 to reach the intranet reverse proxy
+type: normal
+owner: Network team
+stakeholders: [Network team]
+description: Add BR2 users 10.2.10.0/24 to the nginx allow list on PROXY01 and remove the old partner range.
+impact_analysis:
+  affected_services: [intranet, hr-legacy]
+  users_affected: 40
+risk: low
+implementation_plan:
+  - git pull on PROXY01
+  - edit /etc/nginx/conf.d/allowlist.conf
+  - systemctl restart nginx
+test_results:
+  environment: production
+  result: pass
+backout_plan:
+  steps: []
+schedule:
+  start: 2027-01-12T14:00
+  end: 2027-01-12T14:30
+cab:
+  approvals:
+    - {name: Network team, decision: approve}
+technical:
+  restart: service
+  allow_list_changes: [10.2.10.0/24, 0.0.0.0/0]
+  deny_list_changes: [198.51.100.0/24]
+  legacy_systems: [hr-legacy (Java 8, pinned TLS 1.2 client)]
+documentation:
+  diagrams_updated: false

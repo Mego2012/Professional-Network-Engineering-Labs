@@ -1,0 +1,59 @@
+# Corrected change request after peer review (passes change_check.py)
+id: RFC-0412
+title: Allow branch office BR2 to reach the intranet reverse proxy
+type: normal
+owner: Dana Lee (network engineer)
+stakeholders:
+  - Dana Lee (implementer)
+  - Omar Haddad (intranet service owner)
+  - HR business representative (hr-legacy users)
+  - Security operations (monitoring during the window)
+  - Service desk (user communication)
+description: >-
+  Add BR2 users 10.2.10.0/24 to the nginx allow list on PROXY01 and move the retired partner range
+  198.51.100.0/24 from the allow list to the deny list.
+impact_analysis:
+  affected_services: [intranet, hr-legacy]
+  users_affected: 40
+  expected_downtime_min: 0
+  security_impact: >-
+    Widens access by one /24 that is already authenticated by SSO; removes a third-party range that should
+    have been revoked at contract end (reduces attack surface).
+risk: medium
+implementation_plan:
+  - git switch -c rfc-0412 in the proxy-config repo; edit conf.d/allowlist.conf; open a merge request
+  - CI runs "nginx -t" in a container; peer review by a second engineer
+  - in the window, pull tag rfc-0412 on PROXY01, run "nginx -t", then "systemctl reload nginx" (graceful, no restart)
+  - smoke test from BR2-PC and from the partner test host; watch the error log for 15 minutes
+test_results:
+  environment: staging (PROXY-STG01)
+  result: pass
+  evidence: CI job 1187 nginx -t OK; curl from 10.2.10.50 -> 200, from 198.51.100.20 -> 403
+backout_plan:
+  strategy: rollback
+  trigger: any 5xx increase, HR app login failure, or smoke test failure within 15 minutes
+  steps:
+    - git checkout tag pre-rfc-0412 on PROXY01
+    - nginx -t && systemctl reload nginx
+    - confirm partner range and BR2 behave as before; inform service desk
+  tested: true
+schedule:
+  start: 2027-01-13T21:00
+  end: 2027-01-13T22:00
+cab:
+  meeting: 2027-01-11 weekly CAB
+  approvals:
+    - {name: Omar Haddad, role: service owner, decision: approve}
+    - {name: Priya Nair, role: security, decision: approve}
+technical:
+  restart: reload
+  dependencies: [DNS intranet.corp.example.com, SSO (Keycloak), hr-legacy backend 10.0.100.30]
+  allow_list_changes: [10.2.10.0/24]
+  deny_list_changes: [198.51.100.0/24]
+  legacy_systems: [hr-legacy (Java 8, pinned TLS 1.2 client)]
+  legacy_mitigation: >-
+    TLS settings unchanged; reload keeps existing connections; HR representative tests login during the window
+documentation:
+  diagrams_updated: true
+  policies_procedures_updated: "SOP-NET-07 'Reverse proxy access list' revision 4"
+  version_control_ref: "proxy-config!42 (tag rfc-0412)"

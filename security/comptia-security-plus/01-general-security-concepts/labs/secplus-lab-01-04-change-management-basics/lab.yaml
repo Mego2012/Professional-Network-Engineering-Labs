@@ -1,0 +1,30 @@
+id: secplus-lab-01-04-change-management-basics
+title: Change Management Basics - Change Request, CAB, Backout Plan and Version Control for an Allow List
+track: security
+module: comptia-security-plus/01-general-security-concepts
+difficulty: beginner
+estimated_time_minutes: 90
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 1.2 Given a scenario, demonstrate the impact of change management processes on security"
+objectives:
+  - "comptia-security-plus-sy0-801:1.2.a"
+  - "comptia-security-plus-sy0-801:1.2.b"
+  - "comptia-security-plus-sy0-801:1.2.c"
+  - "comptia-security-plus-sy0-801:1.2.d"
+level: fundamentals
+requirements:
+  - "Git 2.30+ and Python 3.10+ with PyYAML (free)"
+  - "Optional: Ubuntu Server 24.04 LTS VM with nginx (free) as PROXY01 and a small Linux test VM"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, physical]
+validation_status: static-review
+summary: >-
+  Review a flawed change request with a policy linter (owner, stakeholders, impact analysis, staging tests,
+  backout, window, freeze, CAB quorum, restart vs reload, dependencies, legacy systems, allow-list scope,
+  documentation), fix it, then deliver the nginx allow-list change through Git with branch, review, tag and a
+  revert-based backout.
+nodes:
+  - {name: ADMIN01, type: workstation, image: "Any OS with Git and Python 3", role: "Config repository 10.0.99.10", config: scripts/version_control_demo.sh}
+  - {name: PROXY01, type: server, image: "Ubuntu Server 24.04 LTS (nginx)", role: "Reverse proxy 10.0.100.10", config: configs/allowlist.conf.rfc-0412}
+  - {name: BR2-PC, type: workstation, image: "Small Linux VM", role: "Branch test client 10.2.10.50"}
+links: []
