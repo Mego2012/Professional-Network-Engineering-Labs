@@ -1,0 +1,42 @@
+id: win-lab-06-05-07-smb-over-quic-fault-hunt
+title: "SMB over QUIC Client Access Control and Fault Hunt - Client Certificates, Grant/Block Lists, Renewal and Transport Faults"
+track: windows-server
+module: 06-hybrid-and-azure/05-hybrid-storage-and-files
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 5.2.d Configure Server Message Block (SMB) over QUIC (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:5.2.d"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Starting state: completed win-lab-06-05-06-smb-over-quic-deployment (CA, mapping, edge, KDC proxy)"
+  - "Windows Server 2025 evaluation x3 and Windows 11 Enterprise 24H2 evaluation x2 (CL-REMOTE, CL-REMOTE2), all free"
+  - "Hypervisor: Hyper-V, VirtualBox or VMware Workstation"
+summary: >-
+  Turn on SMB over QUIC client access control: client certificates from a dedicated template, client certificate
+  mappings, Grant-SmbClientAccessToServer by SHA256 and by issuer, Block entries for a lost laptop. Then hunt five
+  injected faults (renewed server certificate not re-mapped, block-by-issuer, missing client mapping, QUIC disabled on the
+  server and on a client) using mappings, access lists and SMB client/server event logs.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS, CORP-CA, 10.0.100.10"}
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2025 evaluation"
+    role: "fs.corp.example.com, SMB over QUIC with client access control, 10.0.100.40"
+    config: scripts/Invoke-LabQuicFault.ps1
+  - {name: R-EDGE, type: router, image: "Windows Server 2025 evaluation with RRAS", role: "UDP/TCP 443 to 10.0.100.40 only"}
+  - {name: CL-REMOTE, type: workstation, image: "Windows 11 Enterprise 24H2 evaluation", role: "Field laptop 1, 198.51.100.50"}
+  - {name: CL-REMOTE2, type: workstation, image: "Windows 11 Enterprise 24H2 evaluation", role: "Field laptop 2 (reported lost), 198.51.100.51"}
+  - {name: LAN-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+  - {name: INET-SW, type: switch, image: "Hyper-V private virtual switch", role: "198.51.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAN-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAN-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "R-EDGE:LAN", b: "LAN-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R-EDGE:INET", b: "INET-SW:port1", subnet: "198.51.100.0/24"}
+  - {a: "CL-REMOTE:Ethernet", b: "INET-SW:port2", subnet: "198.51.100.0/24"}
+  - {a: "CL-REMOTE2:Ethernet", b: "INET-SW:port3", subnet: "198.51.100.0/24"}
