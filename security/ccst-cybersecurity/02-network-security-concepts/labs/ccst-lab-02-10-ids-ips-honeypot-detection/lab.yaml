@@ -1,0 +1,40 @@
+id: ccst-lab-02-10-ids-ips-honeypot-detection
+title: "Inline IPS with Suricata on NFQUEUE, an OpenCanary honeypot in the DMZ, eve.json triage and false-positive tuning"
+track: security
+module: 02-network-security-concepts
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 300
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.1 Describe TCP/IP protocol vulnerabilities (TCP, DNS, HTTP)"
+  - "CCST Cybersecurity 100-160: 2.3 Describe network infrastructure and technologies (IDS, IPS, honeypot, DMZ)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.1"
+  - "ccst-cybersecurity-100-160:2.3"
+scope: exam
+platforms: [gns3, eve-ng, cml, virtualbox]
+validation_status: static-review
+requirements:
+  - "Ubuntu Server 24.04 LTS (free) for FW1 with nftables and Suricata 7 (4 vCPU, 4 GB RAM recommended)"
+  - "Ubuntu Server 24.04 or Alpine Linux (free) for WEB1 (nginx) and HONEY1 (OpenCanary in a Python venv)"
+  - "Kali Linux (free) for ATK1 with hping3, nmap, curl and dnsutils; Ubuntu 24.04 for PC1"
+  - "One emulator or hypervisor: GNS3 2.2, EVE-NG Community, Cisco CML 2.x (6 nodes) or VirtualBox 7 internal networks"
+summary: >-
+  Put Suricata inline behind nftables (NFQUEUE with bypass), write local rules for a SYN flood, DNS-tunnelling-shaped
+  queries, SQL injection, path traversal, scanner user agents and executable downloads, deploy an OpenCanary honeypot
+  that may never initiate connections, triage eve.json with a summary script, tune a false positive with a
+  suppression, and troubleshoot five sensor faults (IDS vs IPS mode, HOME_NET, fail-closed queue, blocking false
+  positives, honeypot containment).
+nodes:
+  - {name: FW1, type: firewall, image: "Ubuntu Server 24.04 (nftables, Suricata 7)", role: "Firewall and inline IPS", config: configs/nftables-fw1-ips.conf}
+  - {name: WEB1, type: server, image: "Ubuntu Server 24.04 / Alpine (nginx)", role: "DMZ web server 172.16.50.10"}
+  - {name: HONEY1, type: server, image: "Ubuntu Server 24.04 (OpenCanary)", role: "Honeypot 172.16.50.20", config: configs/opencanary.conf}
+  - {name: PC1, type: workstation, image: "Ubuntu 24.04", role: "Inside user 10.0.10.21", config: scripts/attack-traffic.sh}
+  - {name: ATK1, type: workstation, image: "Kali Linux", role: "Outside attacker, DNS and update server", config: scripts/attack-traffic.sh}
+  - {name: SW-DMZ, type: switch, image: "Emulator Ethernet switch", role: "DMZ segment"}
+links:
+  - {a: "ATK1:eth0", b: "FW1:eth0", subnet: "203.0.113.0/24"}
+  - {a: "FW1:eth1", b: "SW-DMZ:e0", subnet: "172.16.50.0/24"}
+  - {a: "SW-DMZ:e1", b: "WEB1:eth0", subnet: "172.16.50.0/24"}
+  - {a: "SW-DMZ:e2", b: "HONEY1:eth0", subnet: "172.16.50.0/24"}
+  - {a: "FW1:eth2", b: "PC1:eth0", subnet: "10.0.10.0/24"}

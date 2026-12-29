@@ -1,0 +1,39 @@
+%YAML 1.1
+---
+# Merge into /etc/suricata/suricata.yaml on FW1 (Suricata 7). Start in IPS mode with:  suricata -c /etc/suricata/suricata.yaml -q 0
+vars:
+  address-groups:
+    HOME_NET: "[10.0.10.0/24,172.16.50.0/24]"
+    EXTERNAL_NET: "!$HOME_NET"
+    HTTP_SERVERS: "172.16.50.10"
+    DNS_SERVERS: "[203.0.113.53]"
+    HONEYPOT: "172.16.50.20"
+  port-groups:
+    HTTP_PORTS: "80"
+
+nfq:
+  mode: accept
+  # if Suricata cannot keep up, let packets through rather than stop the business (a risk decision - see README)
+  fail-open: yes
+
+default-rule-path: /etc/suricata/rules
+rule-files:
+  - suricata.rules
+  - local.rules
+
+threshold-file: /etc/suricata/threshold.config
+
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert:
+            tagged-packets: no
+        - dns
+        - http:
+            extended: yes
+        - flow
+        - drop:
+            alerts: yes
