@@ -1,0 +1,48 @@
+# Lab 01-13: current security architecture of the fictional company (as found). Edit a COPY for the target design.
+organisation: corp.example.com
+siem:
+  product: Wazuh 4.x (indexer + dashboard)
+  retention_days_hot: 30
+  retention_days_archive: 0
+  required_retention_days: 365   # policy: 90 days searchable, 365 days retrievable
+soar:
+  product: Shuffle (open source)
+  playbooks: [phishing-triage, ransomware-contain, malware-sandbox, ioc-block]
+asset_classes:
+  - {name: windows-workstations, count: 900, endpoint: edr-agent, logs_to_siem: true, criticality: medium}
+  - {name: linux-servers, count: 120, endpoint: legacy-av, logs_to_siem: true, criticality: high}
+  - {name: domain-controllers, count: 4, endpoint: edr-agent, logs_to_siem: true, criticality: crown-jewel}
+  - {name: payment-db, count: 2, endpoint: none, logs_to_siem: false, criticality: crown-jewel}
+  - {name: ot-hmi, count: 15, endpoint: agentless-scan, logs_to_siem: false, criticality: high}
+  - {name: network-devices, count: 60, endpoint: agentless-snmp-syslog, logs_to_siem: true, criticality: high}
+  - {name: kubernetes-nodes, count: 12, endpoint: edr-agent, logs_to_siem: true, criticality: high}
+  - {name: cloud-workloads, count: 40, endpoint: none, logs_to_siem: false, criticality: high}
+data_sources:   # what the SIEM actually receives
+  - edr
+  - windows-security-log
+  - linux-auth
+  - firewall
+  - zeek-edge          # Zeek on the internet edge only (north-south)
+  - network-syslog
+  - email-gateway
+  - proxy
+  - dns
+network_sensors:
+  north_south: zeek-edge
+  east_west: none
+cloud:
+  model: IaaS
+  cspm: true
+  control_plane_logs_to_siem: false
+  workload_protection: none
+containers:
+  image_scanning_in_ci: true
+  runtime_sensor: none
+  admission_policy: none
+malware_analysis:
+  sandbox: public-online-sandbox   # analysts upload samples to a public service
+  reverse_engineering: ad-hoc      # no trained staff, no isolated RE workstation
+detection_engineering:
+  rules_in_git: false
+  ci_tests_for_rules: false
+  threat_model_for_new_log_sources: false

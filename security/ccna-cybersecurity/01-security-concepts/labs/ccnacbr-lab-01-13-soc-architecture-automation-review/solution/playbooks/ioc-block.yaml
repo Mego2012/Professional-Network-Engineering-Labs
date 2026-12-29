@@ -1,0 +1,9 @@
+# SOAR run book (lab 01-13, corrected): block high-confidence indicators, never shared infrastructure
+name: ioc-block
+trigger: {source: ti-feed, event: new_indicator}
+steps:
+  - {id: filter, action: decide, rule: "type in [ipv4, domain] and tlp in [CLEAR, GREEN, AMBER]", min_confidence: 70}
+  - {id: allowlist, action: decide, rule: "not in allowlist (CDN, cloud, partner, own ranges)"}
+  - {id: block, action: block_ip, target: edge-firewall, expires_h: 72, rollback: unblock_ip}
+  - {id: log, action: create_ticket, queue: soc, timeout_s: 30}
+credentials: {firewall_api: "vault:soc/fw-api"}

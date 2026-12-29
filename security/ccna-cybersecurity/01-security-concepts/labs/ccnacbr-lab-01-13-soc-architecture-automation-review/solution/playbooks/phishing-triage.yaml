@@ -1,0 +1,11 @@
+# SOAR run book (lab 01-13): reported phishing e-mail triage
+name: phishing-triage
+trigger: {source: email-gateway, event: user_reported_phish}
+steps:
+  - {id: extract, action: extract_observables, input: message}
+  - {id: enrich, action: lookup_reputation, service: internal-ti, timeout_s: 30}
+  - {id: score, action: decide, rule: "malicious if reputation >= 70 or attachment verdict == malicious"}
+  - {id: approve, action: approval, approver_role: soc-l2, when: "score == malicious", timeout_s: 900}
+  - {id: purge, action: delete_email, scope: all-mailboxes-same-message-id, requires: approve, rollback: restore_from_quarantine}
+  - {id: notify, action: create_ticket, queue: soc, timeout_s: 30}
+credentials: {mail_api: "vault:soc/mail-api"}

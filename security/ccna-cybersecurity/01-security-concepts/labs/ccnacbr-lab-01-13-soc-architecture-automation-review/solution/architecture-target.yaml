@@ -1,0 +1,52 @@
+# Lab 01-13: reference target architecture (one possible answer).
+organisation: corp.example.com
+siem:
+  product: Wazuh 4.x (indexer + dashboard)
+  retention_days_hot: 90
+  retention_days_archive: 275   # snapshots to cheap object storage, restorable
+  required_retention_days: 365
+soar:
+  product: Shuffle (open source)
+  playbooks: [phishing-triage, ransomware-contain, malware-sandbox, ioc-block]
+asset_classes:
+  - {name: windows-workstations, count: 900, endpoint: edr-agent, logs_to_siem: true, criticality: medium}
+  - {name: linux-servers, count: 120, endpoint: edr-agent, logs_to_siem: true, criticality: high}
+  - {name: domain-controllers, count: 4, endpoint: edr-agent, logs_to_siem: true, criticality: crown-jewel}
+  - {name: payment-db, count: 2, endpoint: edr-agent, logs_to_siem: true, criticality: crown-jewel}
+  - {name: ot-hmi, count: 15, endpoint: agentless-passive-ot-monitoring, logs_to_siem: true, criticality: high}
+  - {name: network-devices, count: 60, endpoint: agentless-snmp-syslog, logs_to_siem: true, criticality: high}
+  - {name: kubernetes-nodes, count: 12, endpoint: edr-agent, logs_to_siem: true, criticality: high}
+  - {name: cloud-workloads, count: 40, endpoint: edr-agent, logs_to_siem: true, criticality: high}
+data_sources:
+  - edr
+  - windows-security-log
+  - linux-auth
+  - firewall
+  - zeek-edge
+  - zeek-east-west
+  - network-syslog
+  - email-gateway
+  - proxy
+  - dns
+  - cloud-control-plane
+  - container-runtime
+  - db-audit
+network_sensors:
+  north_south: zeek-edge
+  east_west: zeek-core-span
+cloud:
+  model: IaaS
+  cspm: true
+  control_plane_logs_to_siem: true
+  workload_protection: cwpp-agent
+containers:
+  image_scanning_in_ci: true
+  runtime_sensor: falco
+  admission_policy: kyverno
+malware_analysis:
+  sandbox: internal-isolated-sandbox
+  reverse_engineering: trained-l3-isolated-workstation
+detection_engineering:
+  rules_in_git: true
+  ci_tests_for_rules: true
+  threat_model_for_new_log_sources: true

@@ -1,0 +1,12 @@
+# SOAR run book (lab 01-13, corrected): contain suspected ransomware
+name: ransomware-contain
+trigger: {source: edr, event: ransomware_behaviour, min_severity: high}
+steps:
+  - {id: isolate-ws, action: isolate_host, scope: [windows-workstations], rollback: release_isolation}
+  - {id: approve, action: approval, approver_role: soc-l2-and-service-owner, timeout_s: 900}
+  - {id: isolate-srv, action: isolate_host, scope: [linux-servers, domain-controllers, payment-db], requires: approve,
+     rollback: release_isolation}
+  - {id: disable, action: disable_account, target: logged_on_user, requires: approve, rollback: enable_account}
+  - {id: snapshot, action: memory_capture, timeout_s: 600}
+  - {id: notify, action: page_on_call, team: soc-l2}
+credentials: {edr_api: "vault:soc/edr-api"}
