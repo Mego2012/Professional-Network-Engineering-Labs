@@ -1,0 +1,32 @@
+id: ccst-lab-02-02-addresses-cidr-nat-segmentation
+title: "Addresses and security: CIDR and VLSM, private vs public ranges, PAT and static NAT, dual-stack segmentation ACLs and MAC addresses"
+track: security
+module: 02-network-security-concepts
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.2 Explain how network addresses impact network security (IPv4/IPv6, MAC, segmentation, CIDR, NAT, public vs private)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.2"
+scope: exam
+platforms: [gns3, eve-ng, cml, packet-tracer]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference image, licensed; CML-Free substitutes IOL-XE) or Packet Tracer 8.x ISR routers (free, IPv4 tasks)"
+  - "Two Linux hosts: Ubuntu 24.04 or Alpine Linux (free; CML alpine node) with curl, netcat and python3"
+  - "Python 3.10+ (free) on any machine for scripts/cidr_practice.py"
+  - "One emulator: GNS3 2.2 (free), EVE-NG Community (free), Cisco CML 2.x (4 nodes fit CML-Free) or Packet Tracer"
+summary: >-
+  Size subnets with CIDR/VLSM using a practice script, prove private addresses are not routed by the simulated ISP,
+  configure PAT and a port-specific static NAT, filter spoofed private sources at the edge, segment users from servers
+  with matching IPv4 and IPv6 ACLs (and see the IPv6 bypass first), and change a MAC address to show it is not identity.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", role: "Edge router, NAT, ACLs", config: configs/final/R1.cfg}
+  - {name: ISP, type: isp, image: "IOSv 15.9", role: "Simulated provider and Internet host", config: configs/final/ISP.cfg}
+  - {name: PC1, type: workstation, image: "Ubuntu 24.04 / Alpine Linux", role: "User 10.10.10.21", config: configs/pc1-netplan.yaml}
+  - {name: SRV1, type: server, image: "Ubuntu Server 24.04 / Alpine Linux", role: "Web server 10.10.20.10"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "PC1:eth0", subnet: "10.10.10.0/24"}
+  - {a: "R1:GigabitEthernet0/2", b: "SRV1:eth0", subnet: "10.10.20.0/27"}
+  - {a: "R1:GigabitEthernet0/1", b: "ISP:GigabitEthernet0/0", subnet: "203.0.113.0/29"}
