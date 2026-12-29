@@ -1,0 +1,564 @@
+certification: ccst-cybersecurity-100-160
+topic: '2.3'
+questions:
+- id: ccst-cybersecurity-100-160-2.3-q0001
+  difficulty: easy
+  type: single
+  question: Where should a company place its public web server so that internet users can reach it while the internal LAN
+    stays protected?
+  choices:
+  - id: A
+    text: In the management VLAN with the switches and routers
+    explanation: Incorrect. Management networks should be the most restricted.
+  - id: B
+    text: Directly on the internet with no firewall in front of it at all
+    explanation: Incorrect. The server would be fully exposed.
+  - id: C
+    text: On the internal user VLAN beside the file servers, with a port forward on the edge router
+    explanation: Incorrect. A compromise would give direct access to internal systems.
+  - id: D
+    text: In a DMZ (screened subnet) between external and internal firewalls
+    explanation: Correct. The DMZ isolates public services from the internal network.
+  answer:
+  - D
+  explanation: A DMZ hosts internet-facing services. Rules allow internet-to-DMZ on required ports, tightly limit DMZ-to-internal
+    and block direct internet-to-internal.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0002
+  difficulty: easy
+  type: single
+  question: A manager asks whether the new sensor will "stop attacks or just tell us about them". Which statement correctly
+    separates an IDS from an IPS?
+  choices:
+  - id: A
+    text: An IPS sits inline and can block traffic; an IDS only detects and alerts
+    explanation: Correct. Inline placement allows an IPS to drop malicious packets.
+  - id: B
+    text: An IDS encrypts traffic; an IPS decrypts it for inspection by the security operations team
+    explanation: Incorrect. Neither is primarily an encryption device.
+  - id: C
+    text: An IPS needs no signatures, while an IDS uses only signatures
+    explanation: Incorrect. Both can use signatures and anomaly detection.
+  - id: D
+    text: An IDS works only on hosts; an IPS works only on networks
+    explanation: Incorrect. Both exist in host-based and network-based forms.
+  answer:
+  - A
+  explanation: IDS usually receives a copy of traffic (SPAN or TAP) and alerts. IPS is inline, so a failure or false positive
+    can affect traffic, which is why fail-open or fail-closed choices matter.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0003
+  difficulty: easy
+  type: single
+  question: What is a honeypot?
+  choices:
+  - id: A
+    text: A firewall rule that blocks known malicious domains
+    explanation: Incorrect. That is a blocklist.
+  - id: B
+    text: A proxy server that caches web pages to save internet bandwidth for the whole office
+    explanation: Incorrect. That is a caching proxy.
+  - id: C
+    text: A backup server kept offline for disaster recovery
+    explanation: Incorrect. Offline backups are a recovery control.
+  - id: D
+    text: A decoy system that attracts attackers so their activity can be observed
+    explanation: Correct. Any interaction with it is suspicious by definition.
+  answer:
+  - D
+  explanation: Honeypots generate high-fidelity alerts and threat intelligence. They must be isolated so an attacker cannot
+    use them to reach production systems.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0004
+  difficulty: easy
+  type: single
+  question: Which device receives web requests from internal users, forwards them to the internet and can filter URLs and
+    scan content?
+  choices:
+  - id: A
+    text: DHCP server
+    explanation: Incorrect. DHCP assigns addresses.
+  - id: B
+    text: Layer 2 switch
+    explanation: Incorrect. Switches forward frames and do not inspect URLs.
+  - id: C
+    text: Forward proxy server
+    explanation: Correct. Clients send requests to the proxy, which enforces policy.
+  - id: D
+    text: Reverse proxy in front of the company's own public web servers
+    explanation: Incorrect. A reverse proxy serves external clients reaching internal servers.
+  answer:
+  - C
+  explanation: Forward proxies give web filtering, logging and malware scanning for outbound traffic. Reverse proxies protect
+    and load-balance published services.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0005
+  difficulty: easy
+  type: single
+  question: In the cloud shared responsibility model for IaaS, who is responsible for patching the guest operating system
+    of a virtual machine?
+  choices:
+  - id: A
+    text: The internet service provider
+    explanation: Incorrect. ISPs have no role in VM patching.
+  - id: B
+    text: Nobody, because cloud VMs are patched by the hypervisor automatically
+    explanation: Incorrect. Hypervisors do not patch guest systems.
+  - id: C
+    text: The customer
+    explanation: Correct. In IaaS, the customer manages the OS and everything above it.
+  - id: D
+    text: The cloud provider, which also patches the applications installed on every customer VM
+    explanation: Incorrect. The provider handles the physical hosts and hypervisor, not the guest OS.
+  answer:
+  - C
+  explanation: 'Responsibility shifts by model: IaaS (customer manages OS, apps, data), PaaS (customer manages apps and data),
+    SaaS (customer manages data, identities and configuration).'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0006
+  difficulty: easy
+  type: single
+  question: What does a hypervisor do?
+  choices:
+  - id: A
+    text: It stores backups of virtual machine disks in the cloud
+    explanation: Incorrect. Backup software does that.
+  - id: B
+    text: It runs multiple virtual machines on one physical host and isolates them
+    explanation: Correct. The hypervisor allocates hardware resources to VMs.
+  - id: C
+    text: It assigns IP addresses to virtual machines
+    explanation: Incorrect. DHCP or the cloud platform assigns addresses.
+  - id: D
+    text: It filters packets between VLANs according to an access control list on the core router
+    explanation: Incorrect. That is a router or firewall function.
+  answer:
+  - B
+  explanation: Type 1 hypervisors run on bare metal; type 2 run on a host OS. A hypervisor compromise or VM escape would expose
+    all guests, so hosts must be patched and management interfaces isolated.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/125/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0007
+  difficulty: medium
+  type: single
+  question: A network IDS raises an alert for an exploit attempt, but the attack still reaches the server. Why did the IDS
+    not stop it?
+  choices:
+  - id: A
+    text: IDS sensors work only on wireless traffic
+    explanation: Incorrect. IDS sensors monitor wired networks too.
+  - id: B
+    text: The IDS signature database was encrypted and therefore could not be loaded at startup
+    explanation: Incorrect. That is not why an IDS cannot block.
+  - id: C
+    text: The IDS was configured as a reverse proxy
+    explanation: Incorrect. An IDS is not a proxy.
+  - id: D
+    text: An IDS monitors a copy of traffic and cannot drop packets inline
+    explanation: Correct. Detection systems alert; prevention requires inline placement.
+  answer:
+  - D
+  explanation: To block, deploy an IPS inline or integrate the IDS with a firewall for automated response, with careful tuning
+    to avoid blocking legitimate traffic.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0008
+  difficulty: medium
+  type: single
+  question: Which detection method can find a new attack that has no existing signature?
+  choices:
+  - id: A
+    text: Signature-based detection using the vendor's latest rule set, updated every hour
+    explanation: Incorrect. Signatures match only known patterns.
+  - id: B
+    text: Port-based firewall rules
+    explanation: Incorrect. Port rules allow or deny; they do not detect new attacks.
+  - id: C
+    text: Static NAT
+    explanation: Incorrect. NAT is address translation.
+  - id: D
+    text: Anomaly-based detection that compares traffic to a baseline
+    explanation: Correct. Deviations from normal behavior can reveal unknown attacks.
+  answer:
+  - D
+  explanation: Signature detection is precise for known threats; anomaly or behavior detection catches novel activity but
+    produces more false positives and needs a good baseline.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0009
+  difficulty: medium
+  type: single
+  question: An IPS blocks a legitimate business application because its traffic matches an attack signature. What is this
+    called?
+  choices:
+  - id: A
+    text: A false positive
+    explanation: Correct. Benign activity was flagged as malicious.
+  - id: B
+    text: A true negative that the IPS reported and then logged as a warning
+    explanation: Incorrect. A true negative is correctly ignored benign traffic.
+  - id: C
+    text: A true positive
+    explanation: Incorrect. A true positive is a correctly detected attack.
+  - id: D
+    text: A false negative
+    explanation: Incorrect. A false negative is a missed real attack.
+  answer:
+  - A
+  explanation: Tuning (exceptions, thresholds, updated signatures) reduces false positives. False negatives are more dangerous
+    because attacks pass unnoticed.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0010
+  difficulty: medium
+  type: multiple
+  question: Which TWO are benefits of a reverse proxy in front of internal web servers? Choose two.
+  choices:
+  - id: A
+    text: It filters outbound web browsing for employees
+    explanation: Incorrect. That is a forward proxy.
+  - id: B
+    text: It encrypts the servers' hard disks
+    explanation: Incorrect. Disk encryption is a host control.
+  - id: C
+    text: It hides the internal servers' addresses and structure from clients
+    explanation: Correct. Clients see only the proxy.
+  - id: D
+    text: It can terminate TLS and apply web application filtering before traffic reaches the servers
+    explanation: Correct. Inspection happens centrally.
+  - id: E
+    text: It replaces the need for patching the web servers
+    explanation: Incorrect. Servers still need patching.
+  answer:
+  - C
+  - D
+  explanation: Reverse proxies and WAFs are common in DMZ designs; they also provide load balancing and centralized certificate
+    management.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0011
+  difficulty: medium
+  type: single
+  question: A company moves its email to a SaaS provider. Which security task remains the company's responsibility?
+  choices:
+  - id: A
+    text: Replacing failed disks in the provider's storage arrays
+    explanation: Incorrect. Hardware maintenance is the provider's job.
+  - id: B
+    text: Patching the provider's mail server operating systems
+    explanation: Incorrect. The provider manages its infrastructure.
+  - id: C
+    text: Managing user accounts, MFA and data access settings
+    explanation: Correct. Identity and configuration stay with the customer in SaaS.
+  - id: D
+    text: Physical security of the provider's data centers
+    explanation: Incorrect. Physical security belongs to the provider.
+  answer:
+  - C
+  explanation: Most SaaS breaches stem from customer-side misconfiguration and compromised identities. Shared responsibility
+    documents describe the split for each service.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0012
+  difficulty: medium
+  type: single
+  question: Which risk is specific to virtualized environments?
+  choices:
+  - id: A
+    text: Phishing emails sent to administrators
+    explanation: Incorrect. Phishing is not specific to virtualization.
+  - id: B
+    text: VM escape, where code in a guest reaches the hypervisor or other guests
+    explanation: Correct. Isolation failures break the virtualization boundary.
+  - id: C
+    text: ARP spoofing, which works only on physical switches and never on virtual switches inside a hypervisor
+    explanation: Incorrect. Virtual switches can also be affected.
+  - id: D
+    text: Tailgating into the server room
+    explanation: Incorrect. That is a physical risk for any data center.
+  answer:
+  - B
+  explanation: Virtualization risks include VM escape, VM sprawl (unmanaged VMs), insecure snapshots and exposed hypervisor
+    management. Patch hosts and restrict management networks.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/125/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0013
+  difficulty: medium
+  type: single
+  question: 'Exhibit: an IDS alert. Which action is the most appropriate first step for an entry-level analyst?'
+  exhibit: |
+    [**] [1:2024217:3] ET EXPLOIT Possible SMB remote code execution attempt [**]
+    [Classification: Attempted Administrator Privilege Gain] [Priority: 1]
+    12/28-14:22:07.481 203.0.113.66:51834 -> 192.168.30.12:445
+    TCP TTL:113 TOS:0x0 ID:3329 IpLen:20 DgmLen:1500
+  choices:
+  - id: A
+    text: Ignore the alert because priority 1 alerts are usually informational
+    explanation: Incorrect. Priority 1 is the highest severity in this format.
+  - id: B
+    text: Verify whether the target is vulnerable and whether SMB from the internet should be reachable, then escalate
+    explanation: Correct. Context determines severity, and inbound SMB from the internet is itself a finding.
+  - id: C
+    text: Block 192.168.30.12 at the firewall so the attacker cannot reach the internet
+    explanation: Incorrect. The internal host is the target, not the source.
+  - id: D
+    text: Immediately reimage every server on the 192.168.30.0/24 subnet
+    explanation: Incorrect. Drastic action before validation is not appropriate.
+  answer:
+  - B
+  explanation: Triage combines the alert with asset and exposure context. Inbound TCP 445 from the internet should normally
+    be blocked at the perimeter.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0014
+  difficulty: medium
+  type: single
+  question: What is the purpose of a screened subnet design with two firewalls from different vendors?
+  choices:
+  - id: A
+    text: It allows the DMZ to use public IP addresses only
+    explanation: Incorrect. Addressing is independent of vendor choice.
+  - id: B
+    text: It doubles throughput by load-sharing all internet traffic evenly between both vendors' devices
+    explanation: Incorrect. The aim is security, not load sharing.
+  - id: C
+    text: A flaw in one firewall product does not expose the internal network
+    explanation: Correct. Different products are less likely to share a vulnerability.
+  - id: D
+    text: It removes the need for an IDS
+    explanation: Incorrect. Monitoring is still required.
+  answer:
+  - C
+  explanation: Vendor diversity applies defense in depth to the perimeter, at the cost of more management effort.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0015
+  difficulty: medium
+  type: single
+  question: Which deployment places a network sensor to receive copies of traffic without being inline?
+  choices:
+  - id: A
+    text: A SPAN port or network TAP
+    explanation: Correct. Both deliver a copy of traffic to the sensor.
+  - id: B
+    text: A NAT gateway
+    explanation: Incorrect. NAT translates addresses.
+  - id: C
+    text: An inline bridge between the firewall and the core switch, forwarding every packet itself
+    explanation: Incorrect. Inline placement is how an IPS is deployed.
+  - id: D
+    text: A reverse proxy
+    explanation: Incorrect. A proxy terminates and relays connections.
+  answer:
+  - A
+  explanation: Passive monitoring cannot disrupt traffic but cannot block it either. TAPs are more reliable than SPAN under
+    heavy load.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0016
+  difficulty: hard
+  type: single
+  question: A security architect proposes zero trust for remote and internal access. Which statement reflects zero trust principles?
+  choices:
+  - id: A
+    text: Firewalls are no longer needed
+    explanation: Incorrect. Enforcement points remain, often closer to resources.
+  - id: B
+    text: Users inside the corporate LAN are trusted automatically because the perimeter firewall protects them
+    explanation: Incorrect. Implicit trust by location is what zero trust removes.
+  - id: C
+    text: VPN access grants full network access once the user connects
+    explanation: Incorrect. Broad network access contradicts least privilege.
+  - id: D
+    text: Each request is authenticated and authorized by identity, device posture and context, wherever it comes from
+    explanation: Correct. Trust is never granted by network location alone.
+  answer:
+  - D
+  explanation: 'NIST SP 800-207 describes zero trust architecture: policy decision and enforcement points, continuous verification
+    and least-privilege, per-session access to resources.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/207/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0017
+  difficulty: hard
+  type: single
+  question: A honeypot in the DMZ records a login from an internal workstation 10.1.4.22 using a domain admin account. Why
+    is this especially significant?
+  choices:
+  - id: A
+    text: It means the honeypot failed and must be redesigned before it can generate any alert
+    explanation: Incorrect. Detecting this is the honeypot working as intended.
+  - id: B
+    text: No legitimate user should touch the honeypot, so it suggests an insider or compromised internal host
+    explanation: Correct. Interaction is a high-fidelity indicator of malicious activity.
+  - id: C
+    text: It shows that the DMZ firewall must be removed
+    explanation: Incorrect. The firewall did not cause the event.
+  - id: D
+    text: It is normal because domain admins test all servers, so no follow-up is needed
+    explanation: Incorrect. Honeypots are not part of normal administration.
+  answer:
+  - B
+  explanation: Honeypots and honeytokens provide low-noise detection of lateral movement and credential misuse. Investigate
+    the workstation and the use of the privileged account.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO statements about IPS deployment are correct? Choose two.
+  choices:
+  - id: A
+    text: An IPS never produces false positives
+    explanation: Incorrect. All detection systems can misclassify.
+  - id: B
+    text: An IPS removes the need for host patching
+    explanation: Incorrect. IPS is a compensating layer, not a replacement for patching.
+  - id: C
+    text: An IPS placed on a SPAN port can drop malicious packets
+    explanation: Incorrect. A SPAN copy cannot be blocked.
+  - id: D
+    text: A fail-closed IPS blocks all traffic if it fails, favoring security over availability
+    explanation: Correct. Fail-closed stops traffic on failure.
+  - id: E
+    text: An IPS cannot inspect TLS-encrypted payloads unless traffic is decrypted first
+    explanation: Correct. Encrypted content is opaque without decryption.
+  answer:
+  - D
+  - E
+  explanation: Choose fail-open or fail-closed by business need, plan TLS inspection with privacy and legal review, and tune
+    signatures to the environment.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0019
+  difficulty: hard
+  type: single
+  question: An organization needs employees to reach internal web applications from home without placing them on the full
+    internal network. Which approach best limits exposure?
+  choices:
+  - id: A
+    text: A full-tunnel VPN that places home users on the internal user VLAN with no further restrictions
+    explanation: Incorrect. This grants broad network access.
+  - id: B
+    text: An identity-aware access proxy (ZTNA) that publishes only specific applications to authenticated users
+    explanation: Correct. Users reach only the approved applications.
+  - id: C
+    text: Port-forwarding each application through the edge router to the internet
+    explanation: Incorrect. This exposes applications directly.
+  - id: D
+    text: Moving the applications into the DMZ without authentication
+    explanation: Incorrect. This exposes applications publicly.
+  answer:
+  - B
+  explanation: ZTNA and per-app access follow least privilege. Where VPNs are used, apply split policies, posture checks and
+    filtering of what remote users can reach.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/207/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0020
+  difficulty: hard
+  type: single
+  question: A team builds a test VM from a snapshot of a production server and connects it to the guest Wi-Fi network for
+    convenience. What is the main risk?
+  choices:
+  - id: A
+    text: The clone holds production data and credentials on a less protected network
+    explanation: Correct. Snapshots copy secrets, keys and data.
+  - id: B
+    text: The VM will run slower than the production server on the same type of hardware
+    explanation: Incorrect. Performance is not the security issue.
+  - id: C
+    text: Snapshots cannot be started on a different network
+    explanation: Incorrect. VMs can usually be reconnected anywhere.
+  - id: D
+    text: The guest Wi-Fi will assign it a public IP address
+    explanation: Incorrect. Guest networks normally use private addressing.
+  answer:
+  - A
+  explanation: VM sprawl and uncontrolled snapshots leak sensitive data. Treat snapshots and clones as sensitive assets, sanitize
+    test copies and keep them on controlled networks.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/125/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0021
+  difficulty: easy
+  type: single
+  question: Which cloud service model gives the customer a ready-to-use application, such as web-based email, without managing
+    servers?
+  choices:
+  - id: A
+    text: Infrastructure as a Service (IaaS) with customer-managed virtual machines and storage
+    explanation: Incorrect. IaaS leaves servers to the customer.
+  - id: B
+    text: Platform as a Service (PaaS)
+    explanation: Incorrect. PaaS provides a platform to deploy the customer's own code.
+  - id: C
+    text: Software as a Service (SaaS)
+    explanation: Correct. The provider runs the application end to end.
+  - id: D
+    text: On-premises hosting
+    explanation: Incorrect. The customer owns everything on premises.
+  answer:
+  - C
+  explanation: NIST SP 800-145 defines the SaaS, PaaS and IaaS service models and the public, private, community and hybrid
+    deployment models.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/145/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccst-cybersecurity-100-160-2.3-q0022
+  difficulty: hard
+  type: single
+  question: 'A small company has one firewall with three interfaces: outside, inside and DMZ. Which rule set is most appropriate?'
+  choices:
+  - id: A
+    text: Internet to DMZ on service ports only; DMZ to inside only to named hosts and ports; deny internet to inside
+    explanation: Correct. This enforces least privilege across all three zones.
+  - id: B
+    text: Deny all traffic to the DMZ so that it is fully safe
+    explanation: Incorrect. Public services would then be unreachable.
+  - id: C
+    text: Allow all from DMZ to inside so servers can reach anything they might need
+    explanation: Incorrect. A compromised DMZ host would reach the whole LAN.
+  - id: D
+    text: Allow all from internet to DMZ, since the DMZ is not trusted anyway
+    explanation: Incorrect. DMZ hosts still need protection beyond required services.
+  answer:
+  - A
+  explanation: A three-legged firewall implements a DMZ with one device. Default deny with explicit, minimal rules per zone
+    pair is the standard approach.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
