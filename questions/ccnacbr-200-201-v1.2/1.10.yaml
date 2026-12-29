@@ -1,0 +1,563 @@
+certification: ccnacbr-200-201-v1.2
+topic: '1.10'
+questions:
+- id: ccnacbr-200-201-v1.2-1.10-q0001
+  difficulty: easy
+  type: single
+  question: Which fields make up the 5-tuple used to identify a network flow?
+  choices:
+  - id: A
+    text: Hostname, domain, URL, user agent and cookie
+    explanation: Incorrect. Application-level fields.
+  - id: B
+    text: Source MAC, destination MAC, VLAN ID, user name and time stamp of the first packet in the session
+    explanation: Incorrect. Not the 5-tuple.
+  - id: C
+    text: Source IP, destination IP, source port, destination port and protocol
+    explanation: Correct. These five values identify a flow.
+  - id: D
+    text: TTL, checksum, flags, window size and length
+    explanation: Incorrect. Header details, not the 5-tuple.
+  answer:
+  - C
+  explanation: The 5-tuple uniquely identifies a conversation at a point in time and is the key for flow records and correlation.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0002
+  difficulty: easy
+  type: single
+  question: Why is the 5-tuple useful when investigating a compromised host?
+  choices:
+  - id: A
+    text: Because it encrypts log records so they cannot be changed by attackers who gain access to the SIEM
+    explanation: Incorrect. It does not encrypt.
+  - id: B
+    text: Because it replaces time stamps
+    explanation: Incorrect. Time is still needed.
+  - id: C
+    text: Because it identifies the user's password
+    explanation: Incorrect. It does not.
+  - id: D
+    text: It lets analysts filter and correlate logs from different devices for the same conversation
+    explanation: Correct. Common keys enable correlation.
+  answer:
+  - D
+  explanation: Firewall, IDS, proxy and flow logs all record 5-tuple fields, so analysts can pivot across sources.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0003
+  difficulty: easy
+  type: single
+  question: In a 5-tuple, what does the protocol field usually contain?
+  choices:
+  - id: A
+    text: The transport protocol, such as TCP (6), UDP (17) or ICMP (1)
+    explanation: Correct. The IP protocol number.
+  - id: B
+    text: The VLAN number
+    explanation: Incorrect. Not the protocol field.
+  - id: C
+    text: The application name, such as Microsoft Teams or Zoom, detected by deep packet inspection engines
+    explanation: Incorrect. That is application ID.
+  - id: D
+    text: The DSCP value
+    explanation: Incorrect. Not the protocol field.
+  answer:
+  - A
+  explanation: The protocol field is the IP protocol number; ports apply to TCP and UDP.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0004
+  difficulty: easy
+  type: single
+  question: A flow shows src 10.1.1.50:52344, dst 198.51.100.7:443, proto TCP. Which side is likely the client?
+  choices:
+  - id: A
+    text: Neither, because the 5-tuple cannot show direction
+    explanation: Incorrect. Ports and source/destination show direction.
+  - id: B
+    text: 10.1.1.50, because it uses an ephemeral source port to reach a well-known service port
+    explanation: Correct. Clients use high ephemeral ports.
+  - id: C
+    text: 198.51.100.7, because servers always initiate connections to internal clients on port 443
+    explanation: Incorrect. Servers listen on 443.
+  - id: D
+    text: Both are servers
+    explanation: Incorrect. Not likely.
+  answer:
+  - B
+  explanation: Well-known destination ports and ephemeral source ports usually reveal the client and service.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0005
+  difficulty: easy
+  type: single
+  question: Which log type summarises connections using 5-tuple fields with byte and packet counts?
+  choices:
+  - id: A
+    text: Printer job logs
+    explanation: Incorrect. Not flows.
+  - id: B
+    text: Antivirus definition update logs
+    explanation: Incorrect. Not flows.
+  - id: C
+    text: Windows Security event 4624 logon records, which show each TCP connection made by the host
+    explanation: Incorrect. 4624 records logons.
+  - id: D
+    text: Flow records such as NetFlow, IPFIX or Zeek conn.log
+    explanation: Correct. These summarise conversations.
+  answer:
+  - D
+  explanation: Flow logs are compact and ideal for scoping which hosts talked to which destinations.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0006
+  difficulty: easy
+  type: single
+  question: What extra field is essential alongside the 5-tuple to correlate events across devices?
+  choices:
+  - id: A
+    text: The administrator's name
+    explanation: Incorrect. Not needed for flow correlation.
+  - id: B
+    text: An accurate time stamp
+    explanation: Correct. Time aligns events from different sources.
+  - id: C
+    text: The device's serial number, which is printed on a sticker on the back of the chassis
+    explanation: Incorrect. Not useful for correlation.
+  - id: D
+    text: The color of the network cable
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - B
+  explanation: Ports are reused, so 5-tuples repeat over time. Time stamps with synchronised clocks make matches reliable.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0007
+  difficulty: medium
+  type: single
+  question: An IDS alert shows malicious traffic from 10.20.3.41:49812 to 203.0.113.99:8443/TCP at 14:02:11. How should the
+    analyst use the 5-tuple to find the compromised host's activity?
+  choices:
+  - id: A
+    text: Search firewall, proxy and flow logs for the same 5-tuple near 14:02:11 and then pivot on 10.20.3.41
+    explanation: Correct. Correlate the conversation, then expand on the host.
+  - id: B
+    text: Block port 49812 on all firewalls
+    explanation: Incorrect. Ephemeral ports change constantly.
+  - id: C
+    text: Ignore the source IP
+    explanation: Incorrect. The source identifies the suspect host.
+  - id: D
+    text: Search only for the destination port 8443 across all logs from the last year without any time range
+    explanation: Incorrect. Too broad.
+  answer:
+  - A
+  explanation: Matching the 5-tuple and time ties alerts from different sensors to one conversation and one host.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0008
+  difficulty: medium
+  type: single
+  question: A SOC sees these firewall log entries. Which host is most likely compromised?
+  exhibit: |
+    time      src              sport   dst              dport  proto  action
+    10:00:01  10.30.1.15       50211   203.0.113.66     4444   tcp    allow
+    10:05:01  10.30.1.15       50288   203.0.113.66     4444   tcp    allow
+    10:10:01  10.30.1.15       50312   203.0.113.66     4444   tcp    allow
+    10:03:44  10.30.1.22       61001   198.51.100.10    443    tcp    allow
+  choices:
+  - id: A
+    text: 10.30.1.22, because port 443 is the most common port used by malware and must always be blocked
+    explanation: Incorrect. One HTTPS connection is normal.
+  - id: B
+    text: 203.0.113.66 is an internal host
+    explanation: Incorrect. It is an external address.
+  - id: C
+    text: 10.30.1.15, which connects to the same external IP on TCP 4444 every five minutes
+    explanation: Correct. Regular beacons to an unusual port suggest C2.
+  - id: D
+    text: No host is suspicious
+    explanation: Incorrect. The regular 4444 connections are suspicious.
+  answer:
+  - C
+  explanation: Grouping logs by source IP, destination and port reveals periodic beaconing to a nonstandard port.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0009
+  difficulty: medium
+  type: single
+  question: Why can the 5-tuple be misleading when NAT is used?
+  choices:
+  - id: A
+    text: Because NAT changes the destination port of all web traffic to 80
+    explanation: Incorrect. Not generally.
+  - id: B
+    text: It is never misleading
+    explanation: Incorrect. NAT changes tuples.
+  - id: C
+    text: The source address and port seen outside are translated, so they do not match the internal host's values
+    explanation: Correct. NAT rewrites the tuple.
+  - id: D
+    text: Because NAT removes the protocol field from packets, making TCP and UDP indistinguishable to sensors
+    explanation: Incorrect. NAT does not remove the protocol.
+  answer:
+  - C
+  explanation: Analysts must use NAT translation logs to map outside tuples to inside tuples for attribution.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0010
+  difficulty: medium
+  type: multiple
+  question: Which TWO pieces of information help map an external 5-tuple back to an internal host behind PAT? (Choose two.)
+  choices:
+  - id: A
+    text: The color of the firewall
+    explanation: Incorrect. Irrelevant.
+  - id: B
+    text: The destination server's operating system version
+    explanation: Incorrect. Not needed for mapping.
+  - id: C
+    text: The translated source port shown in the external log
+    explanation: Correct. PAT distinguishes hosts by port.
+  - id: D
+    text: PAT translation logs with time stamps
+    explanation: Correct. These map outside ports to inside addresses.
+  - id: E
+    text: The SIEM license key
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - C
+  - D
+  explanation: With PAT, many hosts share one public IP; the translated port plus time identifies the internal host.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0011
+  difficulty: medium
+  type: single
+  question: A host's IP address is assigned by DHCP. Why must DHCP logs be checked when using the 5-tuple for attribution?
+  choices:
+  - id: A
+    text: Because DHCP logs list every TCP port that each host opened during the day
+    explanation: Incorrect. DHCP does not record ports.
+  - id: B
+    text: Because DHCP removes time stamps
+    explanation: Incorrect. It does not.
+  - id: C
+    text: Because DHCP encrypts the 5-tuple
+    explanation: Incorrect. It does not.
+  - id: D
+    text: The same IP address may belong to different hosts at different times
+    explanation: Correct. Leases change.
+  answer:
+  - D
+  explanation: Combining 5-tuple, time and DHCP lease records identifies the device (by MAC or hostname) that held the IP.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0012
+  difficulty: medium
+  type: single
+  question: Which tool output is a natural source of 5-tuple data from packet captures?
+  choices:
+  - id: A
+    text: A Windows Event Viewer export of Application log entries filtered by the source "Application Error"
+    explanation: Incorrect. Not network flows.
+  - id: B
+    text: A ping summary
+    explanation: Incorrect. Not tuple records.
+  - id: C
+    text: A list of installed programs
+    explanation: Incorrect. Not network data.
+  - id: D
+    text: Zeek conn.log entries with id.orig_h, id.orig_p, id.resp_h, id.resp_p and proto
+    explanation: Correct. Zeek records the tuple fields.
+  answer:
+  - D
+  explanation: Zeek conn.log provides originator and responder addresses and ports, protocol, bytes and duration.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0013
+  difficulty: medium
+  type: single
+  question: A SOC finds a suspicious 5-tuple in an IDS alert but no match in the firewall logs. What is a likely explanation?
+  choices:
+  - id: A
+    text: The IDS always invents traffic that never existed, so the alert must be closed as a false positive
+    explanation: Incorrect. IDS alerts reflect observed traffic.
+  - id: B
+    text: 5-tuples are random
+    explanation: Incorrect. They are not random.
+  - id: C
+    text: The firewall encrypts its logs
+    explanation: Incorrect. Encryption would not hide matches from authorised viewers.
+  - id: D
+    text: The traffic did not cross that firewall, or the firewall logs only denied traffic or sampled data
+    explanation: Correct. Coverage or logging settings explain gaps.
+  answer:
+  - D
+  explanation: Understanding sensor placement and logging configuration is essential when correlating by 5-tuple.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0014
+  difficulty: medium
+  type: single
+  question: Why does a 5-tuple alone not identify the user behind the activity?
+  choices:
+  - id: A
+    text: It contains network addresses and ports, not identity; user mapping needs authentication or proxy logs
+    explanation: Correct. Identity comes from other sources.
+  - id: B
+    text: Because users never generate network traffic
+    explanation: Incorrect. They do.
+  - id: C
+    text: Because the 5-tuple always includes the user name in the protocol field for TCP connections
+    explanation: Incorrect. It does not.
+  - id: D
+    text: Because ports are personal identifiers
+    explanation: Incorrect. They are not.
+  answer:
+  - A
+  explanation: Correlating 5-tuple data with VPN, 802.1X, AD logon or proxy logs links activity to users.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0015
+  difficulty: medium
+  type: single
+  question: Which search best scopes the impact of a confirmed C2 server 203.0.113.66 across the network?
+  choices:
+  - id: A
+    text: Search flow logs for any internal source connecting to destination 203.0.113.66 in the relevant time range
+    explanation: Correct. Pivot on the destination to find all affected hosts.
+  - id: B
+    text: Search for connections from 203.0.113.66 to the DNS server only during the first minute after the alert was raised
+    explanation: Incorrect. Too narrow.
+  - id: C
+    text: Search printer logs
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: Search only proxy logs for port 25
+    explanation: Incorrect. Wrong port and source.
+  answer:
+  - A
+  explanation: Pivoting on the destination IP across all internal sources finds other infected hosts.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0016
+  difficulty: hard
+  type: single
+  question: An analyst investigates repeated connections and sees this. What can be concluded?
+  exhibit: |
+    14:20:05  10.40.2.10:51011 -> 10.40.8.25:445 tcp  syn  rst
+    14:20:05  10.40.2.10:51012 -> 10.40.8.26:445 tcp  syn  rst
+    14:20:05  10.40.2.10:51013 -> 10.40.8.27:445 tcp  syn  syn-ack
+    14:20:06  10.40.2.10:51014 -> 10.40.8.28:445 tcp  syn  rst
+  choices:
+  - id: A
+    text: 10.40.8.27 is the attacker, because it was the only host to answer the SYN with a SYN-ACK
+    explanation: Incorrect. It is the responder.
+  - id: B
+    text: The traffic is a normal backup job using SMB to one server
+    explanation: Incorrect. Many destinations in one second are not a backup.
+  - id: C
+    text: 10.40.2.10 is scanning the subnet for SMB, and 10.40.8.27 has port 445 open
+    explanation: Correct. Sequential destinations on one port show a scan.
+  - id: D
+    text: The firewall blocked all connections
+    explanation: Incorrect. One completed a SYN-ACK.
+  answer:
+  - C
+  explanation: Grouping by source and destination port reveals scanning. The responding host is a potential next target.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about the 5-tuple approach are true? (Choose two.)
+  choices:
+  - id: A
+    text: Correlation across devices requires accounting for NAT and clock differences
+    explanation: Correct. Translation and time skew affect matching.
+  - id: B
+    text: The 5-tuple includes the application payload
+    explanation: Incorrect. It does not.
+  - id: C
+    text: A 5-tuple uniquely identifies a host forever
+    explanation: Incorrect. Addresses and ports change.
+  - id: D
+    text: Ephemeral source ports change per connection, so analysts often group by source IP, destination IP, destination
+      port and protocol
+    explanation: Correct. A 4-tuple grouping finds repeated behavior.
+  - id: E
+    text: 5-tuple analysis cannot be done with flow data
+    explanation: Incorrect. Flow data is built on it.
+  answer:
+  - A
+  - D
+  explanation: Effective 5-tuple analysis groups events sensibly and accounts for NAT, DHCP and time.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0018
+  difficulty: hard
+  type: single
+  question: During an incident, the external IDS logs show 198.51.100.20:40122 -> 203.0.113.80:443. The internal firewall
+    NAT log shows the entry below. Which host is responsible?
+  exhibit: |
+    14:31:07 nat: inside 10.10.7.91:40122 -> outside 198.51.100.20:40122 dst 203.0.113.80:443 tcp
+    14:31:07 nat: inside 10.10.4.25:51544 -> outside 198.51.100.20:51544 dst 203.0.113.80:443 tcp
+  choices:
+  - id: A
+    text: 203.0.113.80
+    explanation: Incorrect. That is the external destination.
+  - id: B
+    text: 10.10.7.91, matched by the translated source port 40122 at the same time
+    explanation: Correct. The PAT entry maps the external tuple to the inside host.
+  - id: C
+    text: 198.51.100.20, because it is the address in the IDS log
+    explanation: Incorrect. That is the shared public address.
+  - id: D
+    text: 10.10.4.25, because it is the first internal host listed in the NAT table at that time
+    explanation: Incorrect. Its port does not match.
+  answer:
+  - B
+  explanation: Matching the translated port and time stamp identifies the internal source behind PAT.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0019
+  difficulty: hard
+  type: single
+  question: A SIEM search groups firewall logs by source IP and destination IP for one hour. One internal host has connections
+    to 2,000 unique external IPs on TCP 23. What does this indicate?
+  choices:
+  - id: A
+    text: The host is likely infected and scanning the internet for Telnet, as IoT botnets do
+    explanation: Correct. Wide fan-out on Telnet suggests worm activity.
+  - id: B
+    text: Nothing, because TCP 23 is encrypted
+    explanation: Incorrect. Telnet is cleartext.
+  - id: C
+    text: The firewall is broken
+    explanation: Incorrect. Logs show allowed or denied traffic, not a fault.
+  - id: D
+    text: The host is running normal Windows Update, which uses Telnet to reach thousands of Microsoft servers
+    explanation: Incorrect. Windows Update does not use Telnet.
+  answer:
+  - A
+  explanation: Grouped 5-tuple data reveals fan-out patterns. Contain the host and check for infection.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0020
+  difficulty: hard
+  type: single
+  question: Which approach best handles IPv6 privacy addresses when using the 5-tuple to track a host over a day?
+  choices:
+  - id: A
+    text: Ignore IPv6 traffic completely in investigations
+    explanation: Incorrect. Attackers can use IPv6.
+  - id: B
+    text: Assume each IPv6 address is a different device and investigate them separately with no correlation
+    explanation: Incorrect. This loses the link between addresses.
+  - id: C
+    text: Correlate with NDP or switch tables, DHCPv6 logs or endpoint telemetry to map changing addresses to one device
+    explanation: Correct. Privacy addresses rotate.
+  - id: D
+    text: Convert IPv6 to IPv4 by removing the last bits
+    explanation: Incorrect. Not possible.
+  answer:
+  - C
+  explanation: Temporary IPv6 addresses change regularly. Neighbor tables, MAC addresses and endpoint data keep attribution
+    intact.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0021
+  difficulty: hard
+  type: single
+  question: After isolating a host identified by 5-tuple analysis, the analyst sees the same malicious tuple pattern from
+    a different internal IP. What is the most likely explanation?
+  choices:
+  - id: A
+    text: The pattern is a SIEM display error
+    explanation: Incorrect. Not the likely cause.
+  - id: B
+    text: Another host is infected, or the compromised device obtained a new IP; check DHCP and endpoint data
+    explanation: Correct. Pattern persistence suggests spread or re-addressing.
+  - id: C
+    text: 5-tuple analysis never works after containment
+    explanation: Incorrect. It still works.
+  - id: D
+    text: The isolation automatically moved the malware to the firewall, which now generates the traffic itself
+    explanation: Incorrect. Malware does not move that way.
+  answer:
+  - B
+  explanation: Continue pivoting on destination and behavior to find all affected devices, and confirm device identity with
+    DHCP and MAC data.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
+- id: ccnacbr-200-201-v1.2-1.10-q0022
+  difficulty: hard
+  type: single
+  question: A grouped set of proxy and firewall logs shows 40 workstations reaching 203.0.113.66:443, but only one, 10.30.1.15,
+    also reaches 203.0.113.66:4444 every five minutes. 203.0.113.66 hosts a popular CDN on 443. Which conclusion is most reasonable?
+  choices:
+  - id: A
+    text: None are compromised, because CDN addresses can never be used for malicious traffic on any port
+    explanation: Incorrect. The 4444 pattern is suspicious.
+  - id: B
+    text: 10.30.1.15 is the likely compromised host; the 443 traffic from others is probably normal CDN use
+    explanation: Correct. The unusual destination port isolates one host.
+  - id: C
+    text: All 40 workstations are compromised, because any host that contacts the same IP address as a suspicious host is
+      infected
+    explanation: Incorrect. Shared CDN addresses serve many legitimate users.
+  - id: D
+    text: The firewall itself is compromised
+    explanation: Incorrect. Nothing points to the firewall.
+  answer:
+  - B
+  explanation: Using the full tuple, including destination port, separates one suspicious conversation from legitimate traffic
+    to a shared address.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  source: original
