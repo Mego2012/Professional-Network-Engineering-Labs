@@ -1,0 +1,32 @@
+id: secplus-lab-02-05-indicators-of-malicious-activity
+title: "Indicators of malicious activity: malware, physical, network, social engineering, application and credential attacks in logs"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.5 Given a scenario, analyze indicators of malicious activity"
+objectives:
+  - "comptia-security-plus-sy0-801:2.5.a"
+  - "comptia-security-plus-sy0-801:2.5.b"
+  - "comptia-security-plus-sy0-801:2.5.c"
+  - "comptia-security-plus-sy0-801:2.5.d"
+  - "comptia-security-plus-sy0-801:2.5.e"
+  - "comptia-security-plus-sy0-801:2.5.f"
+  - "comptia-security-plus-sy0-801:2.5.g"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) with Python 3.10+ (standard library only)"
+  - "YARA 4.x (free, apt install yara)"
+summary: >-
+  Read six synthetic log sources (authentication, web access, endpoint, network, physical access and user reports),
+  recognise each Security+ 2.5 attack by its indicators by hand, confirm with a Python hunter, and find plaintext
+  strings in harmless samples with YARA.
+nodes:
+  - {name: ANALYST, type: workstation, image: "Ubuntu 24.04 + Python 3 + YARA 4", role: "SOC analyst 10.2.10.50", config: scripts/ioc_hunt.py}
+  - {name: SW1, type: switch, image: "Hypervisor internal network", role: "Lab segment"}
+links:
+  - {a: "ANALYST:eth0", b: "SW1:port1", subnet: "10.2.10.0/24"}
