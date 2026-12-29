@@ -1,0 +1,510 @@
+certification: ccnacbr-200-201-v1.2
+topic: 3.1.c
+questions:
+- id: ccnacbr-200-201-v1.2-3.1.c-q0001
+  difficulty: easy
+  type: single
+  question: What is a host-based firewall?
+  choices:
+  - id: A
+    text: Software on an individual host that filters traffic to and from that host
+    explanation: Correct. It enforces policy at the endpoint.
+  - id: B
+    text: A hardware appliance at the network perimeter that filters traffic for every host in the company
+    explanation: Incorrect. That is a network firewall.
+  - id: C
+    text: An antivirus scanner
+    explanation: Incorrect. Different function.
+  - id: D
+    text: A VPN concentrator
+    explanation: Incorrect. Different function.
+  answer:
+  - A
+  explanation: Examples include Windows Defender Firewall, iptables/nftables and firewalld.
+  references: &id001
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+  - https://www.netfilter.org/documentation/
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0002
+  difficulty: easy
+  type: single
+  question: Which security benefit does a host firewall provide that a perimeter firewall cannot?
+  choices:
+  - id: A
+    text: Inspecting all internet traffic for the entire organization from a single central location
+    explanation: Incorrect. That is the perimeter firewall.
+  - id: B
+    text: Routing packets between VLANs
+    explanation: Incorrect. That is routing.
+  - id: C
+    text: Assigning IP addresses
+    explanation: Incorrect. That is DHCP.
+  - id: D
+    text: Filtering traffic between hosts on the same subnet
+    explanation: Correct. East-west traffic never crosses the perimeter.
+  answer:
+  - D
+  explanation: Host firewalls limit lateral movement between peers on the same segment.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0003
+  difficulty: easy
+  type: single
+  question: Which Linux tool is commonly used to manage host firewall rules?
+  choices:
+  - id: A
+    text: netstat, which lists listening ports and active connections on the host
+    explanation: Incorrect. It does not set rules.
+  - id: B
+    text: crontab
+    explanation: Incorrect. Schedules jobs.
+  - id: C
+    text: nftables or iptables
+    explanation: Correct. They manage netfilter rules.
+  - id: D
+    text: chmod
+    explanation: Incorrect. Changes file permissions.
+  answer:
+  - C
+  explanation: firewalld and ufw are front ends to netfilter.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0004
+  difficulty: easy
+  type: single
+  question: What is the safest default inbound policy for a host firewall on a workstation?
+  choices:
+  - id: A
+    text: Allow all inbound traffic and block only ports that are known to be used by malware families
+    explanation: Incorrect. Default allow leaves services exposed.
+  - id: B
+    text: Deny inbound by default and allow only required services
+    explanation: Correct. Default deny reduces exposure.
+  - id: C
+    text: Disable the firewall when on the corporate network
+    explanation: Incorrect. Leaves lateral exposure.
+  - id: D
+    text: Allow inbound only from the internet
+    explanation: Incorrect. Backwards.
+  answer:
+  - B
+  explanation: Outbound rules can further limit malware communication.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0005
+  difficulty: easy
+  type: single
+  question: Which Windows firewall profile applies on an untrusted network such as a coffee shop?
+  choices:
+  - id: A
+    text: Domain
+    explanation: Incorrect. Applies when connected to the corporate domain.
+  - id: B
+    text: Public
+    explanation: Correct. The Public profile is the most restrictive.
+  - id: C
+    text: Private
+    explanation: Incorrect. Applies to trusted home networks.
+  - id: D
+    text: Enterprise
+    explanation: Incorrect. Not a Windows firewall profile.
+  answer:
+  - B
+  explanation: Profiles let policies change with network location.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0006
+  difficulty: easy
+  type: single
+  question: What can host firewall logs show an analyst?
+  choices:
+  - id: A
+    text: Allowed and dropped connections to and from the host
+    explanation: Correct. Logs record decisions per connection.
+  - id: B
+    text: The full content of every file the user downloaded through the browser
+    explanation: Incorrect. Not logged.
+  - id: C
+    text: The user's typed passwords
+    explanation: Incorrect. Not logged.
+  - id: D
+    text: The CPU temperature
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Windows can write pfirewall.log; Linux can log with nftables log rules.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (Windows Firewall log). What does it show?
+  exhibit: |
+    2026-12-01 10:02:11 DROP TCP 10.20.5.33 10.20.5.40 51022 445 RECEIVE
+    2026-12-01 10:02:11 DROP TCP 10.20.5.33 10.20.5.41 51023 445 RECEIVE
+    ... 200 similar entries on different hosts within 30 seconds (collected centrally)
+  choices:
+  - id: A
+    text: A normal file copy from 10.20.5.33 to the department file server that completed successfully
+    explanation: Incorrect. Many destinations and drops.
+  - id: B
+    text: An inbound internet attack on port 80
+    explanation: Incorrect. The traffic is internal on 445.
+  - id: C
+    text: A firewall log rotation error
+    explanation: Incorrect. The entries are consistent.
+  - id: D
+    text: Host 10.20.5.33 is scanning peers on SMB, and host firewalls are dropping it
+    explanation: Correct. Many dropped SMB attempts to peers indicate scanning.
+  answer:
+  - D
+  explanation: Central collection of host firewall logs reveals lateral scanning.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two benefits come from host firewall outbound rules? (Choose two.)
+  choices:
+  - id: A
+    text: Limiting which applications can open network connections
+    explanation: Correct. Application rules restrict egress.
+  - id: B
+    text: Encrypting all outbound traffic automatically
+    explanation: Incorrect. Firewalls do not encrypt.
+  - id: C
+    text: Blocking unexpected outbound protocols such as SMB to the internet
+    explanation: Correct. Egress filtering stops misuse.
+  - id: D
+    text: Detecting malware in files
+    explanation: Incorrect. That is antimalware.
+  - id: E
+    text: Replacing the need for patching
+    explanation: Incorrect. Patching is still needed.
+  answer:
+  - A
+  - C
+  explanation: Outbound control is harder to manage but valuable on servers.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0009
+  difficulty: medium
+  type: single
+  question: How can a host firewall use application-based rules?
+  choices:
+  - id: A
+    text: Blocking any application whose name is longer than eight characters to prevent malware
+    explanation: Incorrect. Not a real control.
+  - id: B
+    text: Scanning applications for vulnerabilities
+    explanation: Incorrect. That is a scanner.
+  - id: C
+    text: Allowing or blocking traffic for a specific executable
+    explanation: Correct. Rules tie network access to programs.
+  - id: D
+    text: Updating applications
+    explanation: Incorrect. That is patch management.
+  answer:
+  - C
+  explanation: Application rules are useful for limiting tools like PowerShell from reaching the internet.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0010
+  difficulty: medium
+  type: single
+  question: Why should host firewall configuration be managed centrally (for example, by Group Policy)?
+  choices:
+  - id: A
+    text: Central management encrypts firewall rules so attackers can never read them on any host
+    explanation: Incorrect. Not the purpose.
+  - id: B
+    text: It removes the need for logging
+    explanation: Incorrect. Logging is still needed.
+  - id: C
+    text: Consistent policy and users cannot weaken it
+    explanation: Correct. Central policies enforce standards.
+  - id: D
+    text: It speeds up the CPU
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Configuration drift and user changes create gaps.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0011
+  difficulty: medium
+  type: single
+  question: Which Linux command lists the current nftables ruleset?
+  choices:
+  - id: A
+    text: iptables -F, which flushes all rules and shows the empty ruleset afterwards
+    explanation: Incorrect. -F deletes rules.
+  - id: B
+    text: nft list ruleset
+    explanation: Correct. It prints all tables, chains and rules.
+  - id: C
+    text: ls /etc/firewall
+    explanation: Incorrect. Not a standard command for rules.
+  - id: D
+    text: systemctl status sshd
+    explanation: Incorrect. Shows SSH service status.
+  answer:
+  - B
+  explanation: Reviewing rules is part of host hardening and incident response.
+  references:
+  - https://wiki.nftables.org/wiki-nftables/index.php/Main_Page
+  - https://www.netfilter.org/documentation/
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0012
+  difficulty: medium
+  type: single
+  question: An attacker with administrator rights adds an inbound firewall rule allowing TCP 4444. What does this suggest?
+  choices:
+  - id: A
+    text: Opening a backdoor listener or remote access channel
+    explanation: Correct. New allow rules for unusual ports often support persistence.
+  - id: B
+    text: A normal Windows update that requires port 4444 for downloading cumulative patches from Microsoft
+    explanation: Incorrect. Updates do not need inbound 4444.
+  - id: C
+    text: A DNS change
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A printer installation
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Windows logs firewall rule changes (for example, event 4946/2004).
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0013
+  difficulty: medium
+  type: single
+  question: Which statement about host firewalls and predictive or rule-based detection is correct?
+  choices:
+  - id: A
+    text: Host firewalls use machine learning to quarantine infected files on disk automatically
+    explanation: Incorrect. That is antimalware.
+  - id: B
+    text: Host firewalls can only detect signatures in payloads
+    explanation: Incorrect. They mainly filter by rules.
+  - id: C
+    text: Host firewalls never log anything
+    explanation: Incorrect. They can log.
+  - id: D
+    text: Host firewalls enforce rules but can feed logs to analytics for anomaly detection
+    explanation: Correct. Enforcement plus analytics.
+  answer:
+  - D
+  explanation: Logs from many hosts reveal patterns no single host shows.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0014
+  difficulty: medium
+  type: single
+  question: Why might a host firewall block a legitimate monitoring agent?
+  choices:
+  - id: A
+    text: Monitoring agents always use encrypted traffic that host firewalls are designed to drop
+    explanation: Incorrect. Encryption is not the reason.
+  - id: B
+    text: Host firewalls block all outbound traffic
+    explanation: Incorrect. Not by default.
+  - id: C
+    text: The agent is malware
+    explanation: Incorrect. Not necessarily.
+  - id: D
+    text: No rule allows the agent's port or executable
+    explanation: Correct. Default deny blocks unlisted traffic.
+  answer:
+  - D
+  explanation: Deploy firewall rules together with agent installations.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0015
+  difficulty: medium
+  type: single
+  question: Which log entry type helps detect an attacker disabling a host firewall on Windows?
+  choices:
+  - id: A
+    text: DHCP lease renewal events written by the client when its address is renewed
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Printer job events
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Firewall service or profile state change events
+    explanation: Correct. Windows logs when the firewall is turned off.
+  - id: D
+    text: Time synchronization events
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: SIEM rules should alert when protection is disabled.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. What is the most likely explanation?
+  exhibit: |
+    Server 10.30.1.15 (web) host firewall:
+     ALLOW IN TCP 443 from any
+     ALLOW IN TCP 22 from 10.0.99.0/24 (admin jump hosts)
+     DROP all other inbound (log)
+    Log: ALLOW IN TCP 22 from 10.0.99.7 at 03:12; DROP IN TCP 22 from 10.30.1.16 at 03:14 (x40)
+  choices:
+  - id: A
+    text: The jump host 10.0.99.7 is attacking the server because it used SSH at 03:12 at night
+    explanation: Incorrect. Its access is allowed by policy; timing needs review but is expected.
+  - id: B
+    text: Another web server is trying SSH, possibly lateral movement
+    explanation: Correct. The policy blocks peer SSH; repeated attempts are suspicious.
+  - id: C
+    text: The web server has no firewall
+    explanation: Incorrect. It has one.
+  - id: D
+    text: The DROP entries are normal HTTPS traffic
+    explanation: Incorrect. They are SSH.
+  answer:
+  - B
+  explanation: Host firewall logs show attempted lateral movement between peers.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two actions most effectively use host firewalls to contain an infected host? (Choose two.)
+  choices:
+  - id: A
+    text: Disable the firewall to speed up incident response
+    explanation: Incorrect. Increases risk.
+  - id: B
+    text: Push an isolation policy allowing only management and EDR traffic
+    explanation: Correct. Isolation stops spread while keeping response access.
+  - id: C
+    text: Allow all inbound traffic to collect more evidence
+    explanation: Incorrect. Increases risk.
+  - id: D
+    text: Block outbound connections to identified C2 addresses on all hosts
+    explanation: Correct. Prevents other infections from calling out.
+  - id: E
+    text: Remove logging to save disk space
+    explanation: Incorrect. Loses evidence.
+  answer:
+  - B
+  - D
+  explanation: Many EDR "isolate host" features use the host firewall.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0018
+  difficulty: hard
+  type: single
+  question: Why are host firewalls important in a micro-segmentation strategy?
+  choices:
+  - id: A
+    text: They enforce per-workload rules regardless of network location
+    explanation: Correct. Policy follows the workload.
+  - id: B
+    text: They replace all network firewalls, making perimeter controls unnecessary in every environment
+    explanation: Incorrect. Layers remain useful.
+  - id: C
+    text: They only work on physical servers
+    explanation: Incorrect. They also work on VMs.
+  - id: D
+    text: They encrypt east-west traffic
+    explanation: Incorrect. Firewalls do not encrypt.
+  answer:
+  - A
+  explanation: Distributed host-level policy limits lateral movement.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0019
+  difficulty: hard
+  type: single
+  question: A Linux server's nftables ruleset suddenly contains a rule accepting all traffic from 198.51.100.66. Which data
+    best determines who added it?
+  choices:
+  - id: A
+    text: Command history and audit logs for nft or iptables use
+    explanation: Correct. auditd and shell history show who ran the commands.
+  - id: B
+    text: NetFlow records from the core router showing traffic from 198.51.100.66 to the server
+    explanation: Incorrect. Shows traffic, not who changed the rule.
+  - id: C
+    text: The server's DHCP lease
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: The DNS TTL
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Configuration changes should be audited and correlated with user sessions.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about host firewall visibility on encrypted traffic is correct?
+  choices:
+  - id: A
+    text: Host firewalls decrypt TLS to apply rules, which exposes all content to the firewall logs
+    explanation: Incorrect. Most do not decrypt.
+  - id: B
+    text: Host firewalls cannot filter encrypted traffic
+    explanation: Incorrect. They filter by headers and applications.
+  - id: C
+    text: Host firewalls only work with IPv6
+    explanation: Incorrect. They work with IPv4 too.
+  - id: D
+    text: Host firewalls filter by address, port and application, not encrypted content
+    explanation: Correct. They do not need to decrypt.
+  answer:
+  - D
+  explanation: Combine with endpoint telemetry for content-level detection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0021
+  difficulty: hard
+  type: single
+  question: Which risk arises when users have local administrator rights on laptops with host firewalls?
+  choices:
+  - id: A
+    text: Administrator rights automatically strengthen the firewall policy by adding extra deny rules
+    explanation: Incorrect. They do not.
+  - id: B
+    text: The firewall stops logging
+    explanation: Incorrect. Not necessarily.
+  - id: C
+    text: Users or malware running as them can change or disable rules
+    explanation: Correct. Admin rights allow policy changes.
+  - id: D
+    text: Group Policy stops applying permanently
+    explanation: Incorrect. Not necessarily.
+  answer:
+  - C
+  explanation: Least privilege protects security controls.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.c-q0022
+  difficulty: medium
+  type: single
+  question: Which Windows command shows the current state of each firewall profile?
+  choices:
+  - id: A
+    text: ipconfig /all, which also lists the firewall profiles and their rules for each adapter
+    explanation: Incorrect. It shows IP settings only.
+  - id: B
+    text: netsh advfirewall show allprofiles
+    explanation: Correct. It reports state and settings of the Domain, Private and Public profiles.
+  - id: C
+    text: tasklist /svc
+    explanation: Incorrect. Lists processes and services.
+  - id: D
+    text: nslookup
+    explanation: Incorrect. Resolves names.
+  answer:
+  - B
+  explanation: PowerShell Get-NetFirewallProfile provides similar information.
+  references: *id001
+  source: original
