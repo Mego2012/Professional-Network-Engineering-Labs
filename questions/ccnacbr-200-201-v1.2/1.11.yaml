@@ -1,0 +1,553 @@
+certification: ccnacbr-200-201-v1.2
+topic: '1.11'
+questions:
+- id: ccnacbr-200-201-v1.2-1.11-q0001
+  difficulty: easy
+  type: single
+  question: How does rule-based (signature-based) detection work?
+  choices:
+  - id: A
+    text: It blocks all traffic by default
+    explanation: Incorrect. That is a firewall policy, not detection.
+  - id: B
+    text: It learns what is normal for each user and alerts on any deviation from that learned behavior over time
+    explanation: Incorrect. That is behavioral detection.
+  - id: C
+    text: It encrypts logs
+    explanation: Incorrect. Not detection.
+  - id: D
+    text: It matches events or traffic against predefined patterns of known malicious activity
+    explanation: Correct. Known patterns trigger alerts.
+  answer:
+  - D
+  explanation: Rule-based detection uses signatures (byte patterns, IOCs, log conditions). It is precise for known threats
+    but blind to new ones.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0002
+  difficulty: easy
+  type: single
+  question: What is the main strength of rule-based detection?
+  choices:
+  - id: A
+    text: It requires no updates
+    explanation: Incorrect. Rules need updates.
+  - id: B
+    text: It detects every brand new zero-day attack without any prior knowledge of the attacker's techniques or tools
+    explanation: Incorrect. Signatures need prior knowledge.
+  - id: C
+    text: It needs no tuning
+    explanation: Incorrect. Rules need tuning.
+  - id: D
+    text: Low false positives for well-understood known threats, with clear explanations of why an alert fired
+    explanation: Correct. Precise and explainable.
+  answer:
+  - D
+  explanation: Analysts can see exactly which rule matched, which helps triage and response.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0003
+  difficulty: easy
+  type: single
+  question: What is the main weakness of signature-based detection?
+  choices:
+  - id: A
+    text: It cannot run on network sensors
+    explanation: Incorrect. IDS sensors run signatures.
+  - id: B
+    text: It produces alerts that cannot be explained, because nobody knows what pattern was used in the detection
+    explanation: Incorrect. Rules are explainable.
+  - id: C
+    text: It cannot detect new or modified attacks that do not match existing rules
+    explanation: Correct. Unknown threats are missed.
+  - id: D
+    text: It never detects known malware
+    explanation: Incorrect. It detects known malware well.
+  answer:
+  - C
+  explanation: Attackers change hashes, domains and payloads to evade signatures.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0004
+  difficulty: easy
+  type: single
+  question: What is behavioral (anomaly-based) detection?
+  choices:
+  - id: A
+    text: Detection that models normal behavior and alerts on significant deviations
+    explanation: Correct. Baselines define normal.
+  - id: B
+    text: Detection that blocks specific ports
+    explanation: Incorrect. That is filtering.
+  - id: C
+    text: Detection that only matches known malware hashes supplied by a vendor feed every hour
+    explanation: Incorrect. That is signature-based.
+  - id: D
+    text: Detection that requires users to report incidents
+    explanation: Incorrect. Not automated detection.
+  answer:
+  - A
+  explanation: Behavioral detection can find unknown threats but may generate more false positives, especially during learning.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0005
+  difficulty: easy
+  type: single
+  question: Which example is statistical detection?
+  choices:
+  - id: A
+    text: Logging all DNS queries
+    explanation: Incorrect. Collection, not detection logic.
+  - id: B
+    text: Alerting when a host's outbound bytes exceed three standard deviations above its 30-day mean
+    explanation: Correct. Statistical thresholds on a baseline.
+  - id: C
+    text: Alerting when a packet contains the byte string of a known exploit payload published by the vendor
+    explanation: Incorrect. Signature-based.
+  - id: D
+    text: Blocking an IP from a threat feed
+    explanation: Incorrect. IOC matching.
+  answer:
+  - B
+  explanation: Statistical methods use measures such as mean, standard deviation and percentiles to find outliers.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0006
+  difficulty: easy
+  type: single
+  question: Which detection type is more likely to catch a zero-day attack?
+  choices:
+  - id: A
+    text: IP blocklists
+    explanation: Incorrect. Require known infrastructure.
+  - id: B
+    text: Hash blocking
+    explanation: Incorrect. Hashes require known samples.
+  - id: C
+    text: Behavioral or anomaly-based detection
+    explanation: Correct. It does not need a known signature.
+  - id: D
+    text: Signature-based detection, because vendors publish signatures for zero-day attacks before they are used
+    explanation: Incorrect. Zero-days are unknown beforehand.
+  answer:
+  - C
+  explanation: Behavior-based methods can flag unusual activity caused by unknown exploits.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0007
+  difficulty: medium
+  type: single
+  question: A Suricata rule fires on a known exploit string. Which statement about this alert is true?
+  choices:
+  - id: A
+    text: It proves the target was compromised, because rules only fire when attacks succeed against vulnerable hosts
+    explanation: Incorrect. Rules fire on attempts.
+  - id: B
+    text: It is likely a true match for the known pattern, but success of the attack still needs to be verified
+    explanation: Correct. Signature matches show attempts.
+  - id: C
+    text: It means a zero-day was detected
+    explanation: Incorrect. The pattern is known.
+  - id: D
+    text: It is always a false positive
+    explanation: Incorrect. Not always.
+  answer:
+  - B
+  explanation: Signature alerts show the pattern was seen; analysts check responses and host evidence for success.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO are typical drawbacks of behavioral detection? (Choose two.)
+  choices:
+  - id: A
+    text: It cannot detect insider threats
+    explanation: Incorrect. It can detect unusual insider behavior.
+  - id: B
+    text: It is always cheaper and simpler than signatures
+    explanation: Incorrect. Often more complex.
+  - id: C
+    text: It can only detect known malware hashes
+    explanation: Incorrect. That is signature detection.
+  - id: D
+    text: Needs a learning period and good baselines
+    explanation: Correct. Baselines take time.
+  - id: E
+    text: Higher false positive rates when normal behavior changes
+    explanation: Correct. New legitimate activity looks anomalous.
+  answer:
+  - D
+  - E
+  explanation: Behavioral systems need tuning, context and quality data to be effective.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0009
+  difficulty: medium
+  type: single
+  question: An attacker uses valid stolen credentials and normal tools. Which detection approach is best suited?
+  choices:
+  - id: A
+    text: Antivirus signature updates
+    explanation: Incorrect. No malware may be involved.
+  - id: B
+    text: Behavioral analytics that spot unusual logon times, locations or access patterns for that user
+    explanation: Correct. Abuse of valid accounts looks like misuse, not malware.
+  - id: C
+    text: Port-based firewall rules
+    explanation: Incorrect. Normal ports are used.
+  - id: D
+    text: Signature matching of malware hashes on the user's workstation, because stolen credentials always come with malware
+      files
+    explanation: Incorrect. No malware may be present.
+  answer:
+  - B
+  explanation: User and entity behavior analytics (UEBA) detect credential misuse that leaves no signature.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0010
+  difficulty: medium
+  type: single
+  question: A SOC compares two alerts. Which one is behavioral?
+  exhibit: |
+    A1 rule=ET MALWARE Known loader C2 URI /gate.php?id=  match
+    A2 model=UEBA user=fkhan downloaded 4,800 files (baseline p99=120) at 02:14
+  choices:
+  - id: A
+    text: A2, which compares the user's activity with a learned baseline
+    explanation: Correct. Baseline deviation is behavioral.
+  - id: B
+    text: A1, because a URI pattern match is a behavior that the IDS learned from the network over several weeks
+    explanation: Incorrect. A1 is a signature match.
+  - id: C
+    text: Both are signature-based
+    explanation: Incorrect. A2 uses a baseline.
+  - id: D
+    text: Neither is a detection
+    explanation: Incorrect. Both are detections.
+  answer:
+  - A
+  explanation: Signature alerts reference specific patterns; behavioral alerts reference deviations from normal.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0011
+  difficulty: medium
+  type: single
+  question: Why do mature SOCs combine rule-based and behavioral detection?
+  choices:
+  - id: A
+    text: Because using both always removes every false positive and false negative from the SOC's alert queue permanently
+    explanation: Incorrect. No combination is perfect.
+  - id: B
+    text: Because regulators forbid using only one
+    explanation: Incorrect. Not the reason.
+  - id: C
+    text: Because rules and behavior cannot run on the same platform
+    explanation: Incorrect. They often run together.
+  - id: D
+    text: Rules catch known threats precisely, while behavioral methods find unknown or novel activity
+    explanation: Correct. The approaches complement each other.
+  answer:
+  - D
+  explanation: Layering detection types increases coverage and confidence.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0012
+  difficulty: medium
+  type: single
+  question: What is a false negative in detection?
+  choices:
+  - id: A
+    text: No activity and no alert
+    explanation: Incorrect. That is a true negative.
+  - id: B
+    text: A correctly detected attack
+    explanation: Incorrect. That is a true positive.
+  - id: C
+    text: An alert raised on benign activity that is not part of any attack against the organization
+    explanation: Incorrect. That is a false positive.
+  - id: D
+    text: A real attack that the detection system fails to alert on
+    explanation: Correct. Missed detection.
+  answer:
+  - D
+  explanation: Signature systems tend to have false negatives for new threats; behavioral systems tend to have more false
+    positives.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0013
+  difficulty: medium
+  type: single
+  question: A detection rule alerts whenever any user runs PowerShell. What is the likely problem?
+  choices:
+  - id: A
+    text: It is too broad and will create many false positives because administrators use PowerShell legitimately
+    explanation: Correct. Rules need specific conditions.
+  - id: B
+    text: It is behavioral
+    explanation: Incorrect. It is a simple rule.
+  - id: C
+    text: It cannot be implemented
+    explanation: Incorrect. It can.
+  - id: D
+    text: It is too narrow and will miss all PowerShell activity, including encoded commands launched by attackers
+    explanation: Incorrect. It matches all PowerShell.
+  answer:
+  - A
+  explanation: Effective rules target suspicious combinations, such as encoded commands launched by Office applications.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0014
+  difficulty: medium
+  type: single
+  question: Which detection method relies on known indicators like hashes, domains and IPs?
+  choices:
+  - id: A
+    text: Machine-learning clustering
+    explanation: Incorrect. Groups similar behavior.
+  - id: B
+    text: Statistical detection, which calculates averages of network traffic to find unknown hosts with strange behavior
+    explanation: Incorrect. That is statistical.
+  - id: C
+    text: Rule-based (IOC) detection
+    explanation: Correct. IOC matching is rule-based.
+  - id: D
+    text: Behavioral profiling
+    explanation: Incorrect. Uses baselines.
+  answer:
+  - C
+  explanation: IOC matching is simple and fast but limited to known indicators.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0015
+  difficulty: medium
+  type: single
+  question: A behavioral model flags a backup server for "unusual large outbound transfers" every night. What should be done?
+  choices:
+  - id: A
+    text: Delete the backups
+    explanation: Incorrect. Destroys data.
+  - id: B
+    text: Disable all behavioral detection across the organization, because one false positive proves the approach does not
+      work
+    explanation: Incorrect. Tuning is the fix.
+  - id: C
+    text: Add context or adjust the baseline for the backup job so that expected activity is not flagged
+    explanation: Correct. Tune for known legitimate patterns.
+  - id: D
+    text: Shut down the backup server
+    explanation: Incorrect. Breaks operations.
+  answer:
+  - C
+  explanation: Behavioral systems need feedback and exclusions for known legitimate behaviors.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0016
+  difficulty: hard
+  type: multiple
+  question: Which statements comparing detection methods are true? (Choose two.)
+  choices:
+  - id: A
+    text: Signature rules automatically detect unknown malware variants
+    explanation: Incorrect. Variants often evade them.
+  - id: B
+    text: Statistical detection depends on a meaningful baseline that reflects normal activity
+    explanation: Correct. Bad baselines give bad results.
+  - id: C
+    text: Behavioral detection never requires tuning
+    explanation: Incorrect. It requires tuning.
+  - id: D
+    text: Signature rules are easier to explain to auditors and responders
+    explanation: Correct. The matching logic is explicit.
+  - id: E
+    text: Statistical detection cannot use flow data
+    explanation: Incorrect. Flow data is a common input.
+  answer:
+  - B
+  - D
+  explanation: Each approach has trade-offs in explainability, coverage and false positive rates.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0017
+  difficulty: hard
+  type: single
+  question: An attacker slowly increases exfiltration volume over weeks so the behavioral baseline adapts. What is this called,
+    and how is it countered?
+  choices:
+  - id: A
+    text: Normal behavior that needs no response
+    explanation: Incorrect. The attack is malicious.
+  - id: B
+    text: A DHCP issue
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Signature evasion; countered only by adding more file hash rules to the antivirus product on each workstation
+    explanation: Incorrect. Hash rules do not address baseline drift.
+  - id: D
+    text: Baseline poisoning or drift; counter it with longer reference periods, peer comparison and fixed policy limits
+    explanation: Correct. Adaptive baselines can be manipulated.
+  answer:
+  - D
+  explanation: Attackers can train adaptive models. Combining baselines with peer groups and hard thresholds limits this risk.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0018
+  difficulty: hard
+  type: single
+  question: A SOC sees these detections for one host. Which statement best describes the value of combining them?
+  exhibit: |
+    09:12  sig: ET POLICY PowerShell download cradle in HTTP response   (rule-based)
+    09:13  ueba: host srv-app2 first-ever connection to 203.0.113.81   (behavioral)
+    09:20  stat: srv-app2 outbound bytes 18x above 30-day mean         (statistical)
+  choices:
+  - id: A
+    text: Together they show a likely attack chain with higher confidence than any single alert
+    explanation: Correct. Different methods corroborate each other.
+  - id: B
+    text: Statistical alerts replace the need for investigation
+    explanation: Incorrect. Investigation is still needed.
+  - id: C
+    text: Only the signature alert matters, because behavioral and statistical alerts are always false positives in practice
+    explanation: Incorrect. They add context.
+  - id: D
+    text: The alerts contradict each other and should be closed
+    explanation: Incorrect. They are consistent.
+  answer:
+  - A
+  explanation: Correlating rule-based, behavioral and statistical detections reduces false positives and increases confidence
+    in true attacks.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0019
+  difficulty: hard
+  type: single
+  question: Why might a statistical rule using a fixed z-score threshold perform poorly on traffic that is highly skewed?
+  choices:
+  - id: A
+    text: Because z-scores require signatures
+    explanation: Incorrect. They do not.
+  - id: B
+    text: Skewed data violates normal-distribution assumptions, so percentiles or robust statistics may work better
+    explanation: Correct. Distribution shape matters.
+  - id: C
+    text: Because z-scores can only be calculated for encrypted traffic, which makes them unusable for plain HTTP or DNS
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Because skewed data has no outliers
+    explanation: Incorrect. It often has many.
+  answer:
+  - B
+  explanation: Network metrics are often heavy-tailed. Median-based or percentile thresholds give more stable anomaly detection.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0020
+  difficulty: hard
+  type: single
+  question: A team must detect a known ransomware family quickly with minimal false positives, and also catch unknown ransomware.
+    Which combination is best?
+  choices:
+  - id: A
+    text: No detection, relying only on backups
+    explanation: Incorrect. Backups help recovery, not detection.
+  - id: B
+    text: Signatures and IOCs for the known family plus behavioral rules for mass file renaming and shadow copy deletion
+    explanation: Correct. Covers known and unknown variants.
+  - id: C
+    text: Only IP blocklists from last year's threat reports, updated once per year by the security team manually
+    explanation: Incorrect. Stale and limited.
+  - id: D
+    text: Only statistical alerts on CPU usage
+    explanation: Incorrect. Too generic.
+  answer:
+  - B
+  explanation: Signatures give fast, precise detection of known threats; behavior rules catch new variants by their actions.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0021
+  difficulty: hard
+  type: single
+  question: Which statement best describes the trade-off between precision and coverage in detection?
+  choices:
+  - id: A
+    text: Behavioral models never produce false positives
+    explanation: Incorrect. They often do.
+  - id: B
+    text: Coverage and precision are unrelated
+    explanation: Incorrect. They are related.
+  - id: C
+    text: Rules tuned for high precision miss variants, while broad behavioral models catch more but generate more noise
+    explanation: Correct. There is a balance between false positives and false negatives.
+  - id: D
+    text: High precision rules always also give complete coverage of all attack variants that exist now and in the future
+    explanation: Incorrect. Precision and coverage trade off.
+  answer:
+  - C
+  explanation: SOCs balance detection portfolios to manage alert fatigue while minimising missed attacks.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.11-q0022
+  difficulty: hard
+  type: single
+  question: Which metric would best show whether behavioral detection adds value beyond rules in a SOC?
+  choices:
+  - id: A
+    text: The number of confirmed incidents first detected by behavioral alerts that no rule caught
+    explanation: Correct. This measures unique contribution.
+  - id: B
+    text: The SIEM's disk usage
+    explanation: Incorrect. Not a measure of value.
+  - id: C
+    text: The total number of behavioral alerts generated per day, regardless of whether any were true positives
+    explanation: Incorrect. Volume is not value.
+  - id: D
+    text: The number of rules in the SIEM
+    explanation: Incorrect. Not a measure of behavioral value.
+  answer:
+  - A
+  explanation: Measuring unique true positives shows whether a detection method closes real gaps.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://docs.suricata.io/en/latest/rules/index.html
+  source: original
