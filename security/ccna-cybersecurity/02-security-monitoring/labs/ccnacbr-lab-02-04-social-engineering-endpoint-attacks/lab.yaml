@@ -1,0 +1,36 @@
+id: ccnacbr-lab-02-04-social-engineering-endpoint-attacks
+title: "Social engineering (manual and AI-assisted) and endpoint attacks: phishing triage, buffer overflow, C2 beaconing, malware and ransomware behaviour"
+track: security
+module: ccna-cybersecurity/02-security-monitoring
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 200
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 2.7 Describe social engineering attacks (manual and generative AI)"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.8 Describe endpoint-based attacks (buffer overflows, C2, malware, ransomware)"
+objectives:
+  - "ccnacbr-200-201-v1.2:2.7"
+  - "ccnacbr-200-201-v1.2:2.8"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 LTS (free) for LNX1 with gcc, ClamAV, auditd, Python 3"
+  - "Windows 11 Enterprise evaluation (free 90-day) for CL1 with Microsoft Defender Antivirus (built in)"
+  - "Ubuntu Server 24.04 (free) for C2LAB running nginx as a harmless stand-in for a command-and-control server"
+  - "EICAR anti-malware test file (from eicar.org); no real malware is used"
+summary: >-
+  Triage four synthetic emails (credential phishing, CEO-fraud BEC, a cloned-voice follow-up and a clean
+  newsletter) for social-engineering indicators; overflow a stack buffer in a tiny C program and watch stack
+  protection stop it; detect a benign timer-driven beacon among human browsing; trigger antivirus with EICAR;
+  and detect ransomware behaviour (mass rename, entropy jump, ransom note) produced by a simulator that only
+  touches its own dummy files.
+nodes:
+  - {name: LNX1, type: workstation, image: "Ubuntu 24.04 Desktop (gcc, ClamAV, auditd)", role: "Linux endpoint 10.20.10.31", config: scripts/ransim.py}
+  - {name: CL1, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Windows endpoint 10.20.10.21 (Defender)"}
+  - {name: C2LAB, type: server, image: "Ubuntu Server 24.04 (nginx)", role: "Lab-only beacon target 10.20.10.66", config: scripts/beacon_lab.py}
+  - {name: SW1, type: switch, image: "Hypervisor internal network / GNS3 Ethernet switch", role: "Isolated lab segment"}
+links:
+  - {a: "LNX1:eth0", b: "SW1:port1", subnet: "10.20.10.0/24"}
+  - {a: "CL1:Ethernet", b: "SW1:port2", subnet: "10.20.10.0/24"}
+  - {a: "C2LAB:eth0", b: "SW1:port3", subnet: "10.20.10.0/24"}
