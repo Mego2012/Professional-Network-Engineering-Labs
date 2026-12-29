@@ -1,0 +1,570 @@
+certification: ccnacbr-200-201-v1.2
+topic: 1.3.c
+questions:
+- id: ccnacbr-200-201-v1.2-1.3.c-q0001
+  difficulty: easy
+  type: single
+  question: What is static malware analysis?
+  choices:
+  - id: A
+    text: Examining a sample without running it, for example by hashing, reading strings and inspecting headers
+    explanation: Correct. Static analysis does not execute the code.
+  - id: B
+    text: Running the sample in a sandbox and recording the network connections and files it creates during execution
+    explanation: Incorrect. That is dynamic analysis.
+  - id: C
+    text: Interviewing the user who received the file
+    explanation: Incorrect. Interviews are part of incident handling, not static analysis.
+  - id: D
+    text: Restoring the infected host from backup
+    explanation: Incorrect. Restoration is recovery.
+  answer:
+  - A
+  explanation: Static analysis includes hashing, file type identification, strings, PE header and import inspection, and disassembly,
+    all without executing the sample.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0002
+  difficulty: easy
+  type: single
+  question: What is dynamic malware analysis?
+  choices:
+  - id: A
+    text: Running a sample in a controlled environment and observing its behavior
+    explanation: Correct. Dynamic analysis watches execution.
+  - id: B
+    text: Calculating the MD5 hash of a file
+    explanation: Incorrect. Hashing is static.
+  - id: C
+    text: Scanning a file with one antivirus engine
+    explanation: Incorrect. That is a signature check.
+  - id: D
+    text: Reading the source code of an open-source project to check its license terms and contributor history
+    explanation: Incorrect. That is code review, not malware analysis.
+  answer:
+  - A
+  explanation: Dynamic analysis uses sandboxes or isolated lab VMs to record processes, file and registry changes, and network
+    activity created by the sample.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0003
+  difficulty: easy
+  type: single
+  question: Why should malware be analysed in an isolated environment?
+  choices:
+  - id: A
+    text: Because malware samples only run on computers that are not connected to any monitor or keyboard
+    explanation: Incorrect. Malware does not require that.
+  - id: B
+    text: To stop the sample from spreading or contacting real infrastructure
+    explanation: Correct. Isolation contains the sample.
+  - id: C
+    text: Because isolation makes the malware run faster
+    explanation: Incorrect. Speed is not the goal.
+  - id: D
+    text: Because analysis tools need no network
+    explanation: Incorrect. The reason is containment.
+  answer:
+  - B
+  explanation: Analysis labs use isolated networks, snapshots and simulated services so that samples cannot harm production
+    systems or alert attackers.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0004
+  difficulty: easy
+  type: single
+  question: Which hash is best for uniquely identifying a malware sample in a report today?
+  choices:
+  - id: A
+    text: MD4
+    explanation: Incorrect. MD4 is broken.
+  - id: B
+    text: SHA-256
+    explanation: Correct. SHA-256 is the standard sample identifier with strong collision resistance.
+  - id: C
+    text: A file name
+    explanation: Incorrect. File names change easily.
+  - id: D
+    text: CRC-32, because it is short and quick to compute even on old hardware used in malware labs
+    explanation: Incorrect. CRC-32 is not collision-resistant.
+  answer:
+  - B
+  explanation: SHA-256 is the common identifier in TI and sandbox reports. MD5 and SHA-1 are still seen for lookups but are
+    not collision-resistant.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0005
+  difficulty: easy
+  type: single
+  question: What is a sandbox in malware analysis?
+  choices:
+  - id: A
+    text: A storage area on the file server where users place downloaded files for later approval by the help desk
+    explanation: Incorrect. That is a staging share.
+  - id: B
+    text: A firewall rule set
+    explanation: Incorrect. Rules are not sandboxes.
+  - id: C
+    text: An instrumented, isolated system that runs samples and reports their behavior
+    explanation: Correct. Sandboxes automate dynamic analysis.
+  - id: D
+    text: A backup tape
+    explanation: Incorrect. Tapes are storage media.
+  answer:
+  - C
+  explanation: Automated sandboxes detonate samples in VMs and report processes, file writes, registry changes, network IOCs
+    and screenshots.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0006
+  difficulty: easy
+  type: single
+  question: Which output of malware analysis is most directly useful for blocking and detection?
+  choices:
+  - id: A
+    text: Indicators of compromise such as hashes, domains and IP addresses
+    explanation: Correct. IOCs feed detection tools.
+  - id: B
+    text: The analyst's favourite tool
+    explanation: Incorrect. Tool choice is not an output.
+  - id: C
+    text: The color of the sandbox user interface
+    explanation: Incorrect. Interface details are irrelevant.
+  - id: D
+    text: The total time the analyst spent on the sample, rounded to the nearest hour for billing purposes
+    explanation: Incorrect. Time spent is not detection data.
+  answer:
+  - A
+  explanation: Analysis produces IOCs, behavior descriptions, YARA rules and remediation guidance for SOC and IR teams.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0007
+  difficulty: medium
+  type: single
+  question: A sample does nothing in the sandbox for 10 minutes, then the report ends. What might explain this?
+  choices:
+  - id: A
+    text: The malware uses long sleep timers or sandbox detection to avoid showing behavior
+    explanation: Correct. Evasive malware waits or checks its environment.
+  - id: B
+    text: The sandbox was turned off
+    explanation: Incorrect. The report shows it ran.
+  - id: C
+    text: The sample is definitely harmless because every malicious file acts within the first few seconds of execution
+    explanation: Incorrect. Evasion techniques delay activity.
+  - id: D
+    text: The file was a text document
+    explanation: Incorrect. The scenario does not say so.
+  answer:
+  - A
+  explanation: Evasive malware checks for VMs, debuggers, user activity or time. Analysts may extend run times, simulate user
+    input or use bare-metal analysis.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0008
+  difficulty: medium
+  type: single
+  question: Which static analysis finding suggests that a Windows executable is packed?
+  choices:
+  - id: A
+    text: A valid digital signature from a major operating system vendor with a recent time stamp
+    explanation: Incorrect. Signatures do not indicate packing.
+  - id: B
+    text: High entropy sections and very few imported functions
+    explanation: Correct. Packed files hide code and resolve imports at runtime.
+  - id: C
+    text: A very small number of strings with plain English words
+    explanation: Incorrect. This is weak evidence on its own.
+  - id: D
+    text: The file has a .exe extension
+    explanation: Incorrect. Extension says nothing about packing.
+  answer:
+  - B
+  explanation: Packers compress or encrypt code, producing high entropy and minimal imports such as LoadLibrary and GetProcAddress.
+    Unpacking may be needed before deeper analysis.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0009
+  difficulty: medium
+  type: single
+  question: What is the purpose of a YARA rule?
+  choices:
+  - id: A
+    text: To encrypt files so that malware cannot read them on a compromised endpoint
+    explanation: Incorrect. YARA does not encrypt.
+  - id: B
+    text: To rate vulnerabilities from 0 to 10
+    explanation: Incorrect. That is CVSS.
+  - id: C
+    text: To route packets between subnets
+    explanation: Incorrect. That is a router function.
+  - id: D
+    text: To describe patterns such as strings and byte sequences that identify malware families
+    explanation: Correct. YARA matches files or memory against rules.
+  answer:
+  - D
+  explanation: YARA rules combine strings, hex patterns and conditions. Analysts use them to classify samples and hunt for
+    related files across systems.
+  references:
+  - https://yara.readthedocs.io/en/stable/
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0010
+  difficulty: medium
+  type: multiple
+  question: Which TWO are dynamic analysis observations? (Choose two.)
+  choices:
+  - id: A
+    text: The sample's SHA-256 hash value
+    explanation: Incorrect. Hashing is static.
+  - id: B
+    text: The sample creates a Run registry key for persistence
+    explanation: Correct. Registry changes are observed during execution.
+  - id: C
+    text: The list of strings extracted from the file
+    explanation: Incorrect. Strings extraction is static.
+  - id: D
+    text: The sample's PE header shows a compile time stamp
+    explanation: Incorrect. Headers are read statically.
+  - id: E
+    text: The sample connects to a domain over HTTPS every 60 seconds
+    explanation: Correct. Network behavior appears during execution.
+  answer:
+  - B
+  - E
+  explanation: 'Dynamic analysis records runtime behavior: process trees, persistence mechanisms, file activity and network
+    traffic.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0011
+  difficulty: medium
+  type: single
+  question: A sandbox report includes the following. What type of malware behavior is shown?
+  exhibit: |
+    process: invoice.exe -> cmd.exe /c vssadmin delete shadows /all /quiet
+    files:   3,214 files renamed to *.crypt in C:\Users\
+    created: C:\Users\Public\README_RESTORE.txt
+  choices:
+  - id: A
+    text: A network worm only
+    explanation: Incorrect. No propagation is shown.
+  - id: B
+    text: A keylogger, because the process recorded keystrokes from every logged-in user on the machine
+    explanation: Incorrect. Nothing in the report shows keystroke capture.
+  - id: C
+    text: An adware toolbar
+    explanation: Incorrect. Adware does not encrypt files.
+  - id: D
+    text: Ransomware
+    explanation: Correct. Deleting shadow copies, encrypting files and leaving a note are ransomware behaviors.
+  answer:
+  - D
+  explanation: Shadow copy deletion prevents easy recovery, mass renaming shows encryption, and a ransom note is created.
+    This matches ransomware.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0012
+  difficulty: medium
+  type: single
+  question: Why might an analyst prefer to submit only a hash to a public scanning service instead of the file?
+  choices:
+  - id: A
+    text: Because uploading files is illegal everywhere
+    explanation: Incorrect. It is not illegal.
+  - id: B
+    text: Because public services reject every file that is larger than one kilobyte, including most real malware samples
+    explanation: Incorrect. Services accept large files.
+  - id: C
+    text: Uploading the file may expose sensitive data or alert the attacker that the sample was found
+    explanation: Correct. Public uploads can leak information.
+  - id: D
+    text: Because hashes are more accurate than files for behavior analysis
+    explanation: Incorrect. Hashes give no behavior.
+  answer:
+  - C
+  explanation: Public uploads may be shared with other users. Searching by hash first avoids exposing internal documents or
+    tipping off targeted attackers.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0013
+  difficulty: medium
+  type: single
+  question: Which statement correctly compares automated sandbox analysis and manual analysis?
+  choices:
+  - id: A
+    text: Sandboxes always detect every evasive sample
+    explanation: Incorrect. Evasive samples can defeat sandboxes.
+  - id: B
+    text: Manual analysis is always faster than sandbox analysis for large numbers of samples received by the SOC each day
+    explanation: Incorrect. Automation scales better.
+  - id: C
+    text: Manual analysis never uses tools
+    explanation: Incorrect. Analysts use many tools.
+  - id: D
+    text: Sandboxes give fast, scalable results, while manual analysis gives deeper understanding of complex or evasive samples
+    explanation: Correct. Each has a role.
+  answer:
+  - D
+  explanation: SOCs use sandboxes for triage and volume, then escalate interesting or evasive samples to analysts for manual
+    static and dynamic analysis.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0014
+  difficulty: medium
+  type: single
+  question: What is the safest way to transfer a malware sample between analysts?
+  choices:
+  - id: A
+    text: As a renamed .txt file attached to an ordinary email so that mail gateways do not block it
+    explanation: Incorrect. This bypasses controls and risks accidental execution.
+  - id: B
+    text: By pasting it into a chat message
+    explanation: Incorrect. Chat is not a safe sample transport.
+  - id: C
+    text: In a password-protected archive with a clearly marked name, using an agreed convention
+    explanation: Correct. The archive stops accidental execution and scanning deletion.
+  - id: D
+    text: By copying it to a shared office folder
+    explanation: Incorrect. Others may run it accidentally.
+  answer:
+  - C
+  explanation: Analysts commonly zip samples with a known password (such as "infected") and handle them only in analysis environments.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0015
+  difficulty: medium
+  type: single
+  question: Which analysis step helps identify what a sample is capable of, even if those capabilities did not run in the
+    sandbox?
+  choices:
+  - id: A
+    text: Counting how many times the analyst restarted the sandbox VM while waiting for results
+    explanation: Incorrect. Restart count is irrelevant.
+  - id: B
+    text: Looking at the icon
+    explanation: Incorrect. Icons can be forged.
+  - id: C
+    text: Reviewing imported functions and disassembled code
+    explanation: Correct. Code paths reveal unexecuted features.
+  - id: D
+    text: Checking the file's creation date in Explorer
+    explanation: Incorrect. Dates are easy to change and say nothing about capability.
+  answer:
+  - C
+  explanation: Static code analysis can reveal dormant capabilities (keylogging, data theft, wiping) that require triggers
+    not present in the sandbox run.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0016
+  difficulty: hard
+  type: single
+  question: A sample checks for the processes vmtoolsd.exe and vboxservice.exe and exits if it finds them. What is the best
+    way to analyse it?
+  choices:
+  - id: A
+    text: Mark the file as safe, because it closes itself before doing anything harmful in the sandbox environment
+    explanation: Incorrect. It may be harmful on real systems.
+  - id: B
+    text: Rename the file to .txt
+    explanation: Incorrect. Renaming does not change its behavior.
+  - id: C
+    text: Hide or remove virtualization artefacts, or run it on an instrumented bare-metal system
+    explanation: Correct. This defeats the environment check.
+  - id: D
+    text: Run it on a production workstation to see what happens
+    explanation: Incorrect. Never run samples in production.
+  answer:
+  - C
+  explanation: Anti-VM checks are common. Analysts harden sandboxes, patch out the checks in a debugger or use physical analysis
+    machines.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about malware analysis output are true? (Choose two.)
+  choices:
+  - id: A
+    text: Analysis reports should note the confidence of each finding and how it was observed
+    explanation: Correct. Clear sourcing supports decisions.
+  - id: B
+    text: Behavioral indicators, such as mutex names and persistence keys, help detect variants with different hashes
+    explanation: Correct. Behavior persists across rebuilds.
+  - id: C
+    text: Analysis results never need to be shared with the incident response team
+    explanation: Incorrect. IR uses analysis results.
+  - id: D
+    text: A single hash is enough to detect all future versions of a malware family
+    explanation: Incorrect. Hashes change with each build.
+  - id: E
+    text: Sandbox output is always complete, so manual analysis is never needed
+    explanation: Incorrect. Sandboxes can miss behavior.
+  answer:
+  - A
+  - B
+  explanation: Good analysis reports give IOCs, behaviors, capabilities, confidence and recommended detections, mapped to
+    ATT&CK where possible.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0018
+  difficulty: hard
+  type: single
+  question: An analyst finds that a sample resolves its C2 domain by generating names from the current date. What does this
+    mean for defenders?
+  choices:
+  - id: A
+    text: It proves the sample is legitimate software
+    explanation: Incorrect. Legitimate software rarely uses DGAs.
+  - id: B
+    text: It uses a domain generation algorithm; reversing the algorithm can predict future domains for blocking or sinkholing
+    explanation: Correct. DGA knowledge enables proactive blocking.
+  - id: C
+    text: Blocking the single domain seen in the sandbox will stop all future communication from every infected host
+    explanation: Incorrect. Other domains will be generated.
+  - id: D
+    text: The sample cannot contact C2 at all
+    explanation: Incorrect. DGAs are designed to contact C2.
+  answer:
+  - B
+  explanation: DGAs make static domain blocking weak. Analysts reverse them to predict domains, and detection teams look for
+    DNS patterns like many NXDOMAIN responses.
+  references:
+  - https://attack.mitre.org/techniques/T1568/002/
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0019
+  difficulty: hard
+  type: single
+  question: During dynamic analysis, an analyst uses a fake DNS and HTTP service in the isolated lab. What is the main benefit?
+  choices:
+  - id: A
+    text: It speeds up the sample so analysis completes in under one second regardless of any built-in sleep timers
+    explanation: Incorrect. Fake services do not change sleep timers.
+  - id: B
+    text: It cleans the malware from memory
+    explanation: Incorrect. Simulation does not clean malware.
+  - id: C
+    text: It removes the need to take snapshots
+    explanation: Incorrect. Snapshots are still needed.
+  - id: D
+    text: The sample believes it reached the internet and reveals its network behavior without contacting real C2
+    explanation: Correct. Simulated services capture C2 requests safely.
+  answer:
+  - D
+  explanation: Tools that emulate network services let analysts see domains, URLs and protocols used by the sample while keeping
+    it contained.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0020
+  difficulty: hard
+  type: single
+  question: A YARA rule written by an analyst matches thousands of benign files across the company. What is the most likely
+    problem?
+  choices:
+  - id: A
+    text: The company is fully compromised by the same malware on every host
+    explanation: Incorrect. Mass matches on benign files point to a bad rule.
+  - id: B
+    text: YARA rules can only match one file at a time
+    explanation: Incorrect. YARA can match many files.
+  - id: C
+    text: YARA cannot scan Windows executables, so the matches must all be data corruption on disk volumes
+    explanation: Incorrect. YARA scans executables.
+  - id: D
+    text: The rule uses strings or patterns that are too generic and common in legitimate software
+    explanation: Correct. Generic patterns cause false positives.
+  answer:
+  - D
+  explanation: Good YARA rules combine distinctive strings, structural checks and conditions. Rules should be tested against
+    benign file sets before deployment.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0021
+  difficulty: hard
+  type: single
+  question: Which memory analysis finding is a strong sign of code injection?
+  choices:
+  - id: A
+    text: A process started by explorer.exe
+    explanation: Incorrect. Many normal processes start this way.
+  - id: B
+    text: A memory region with execute and write permissions in a legitimate process, not backed by a file on disk
+    explanation: Correct. Unbacked RWX regions often hold injected code.
+  - id: C
+    text: A process with a long command line
+    explanation: Incorrect. Long command lines are common.
+  - id: D
+    text: A process using more than 100 MB of RAM during normal operation on a busy server during business hours
+    explanation: Incorrect. Memory use alone is not injection.
+  answer:
+  - B
+  explanation: Memory forensics tools look for unbacked executable regions, hollowed processes and suspicious threads. These
+    reveal fileless malware missed by disk scans.
+  references:
+  - https://attack.mitre.org/techniques/T1055/
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.c-q0022
+  difficulty: hard
+  type: single
+  question: Which approach best handles a suspected malicious document in a regulated company?
+  choices:
+  - id: A
+    text: Analyse it internally in an isolated sandbox or lab, and search public services by hash only unless sharing is approved
+    explanation: Correct. Keeps sensitive content private while still gaining intelligence.
+  - id: B
+    text: Open it on the analyst's laptop with macros enabled to see what happens
+    explanation: Incorrect. This risks infection.
+  - id: C
+    text: Upload it to every public scanning service available so that as many vendors as possible can see the document content
+    explanation: Incorrect. This may disclose regulated data.
+  - id: D
+    text: Delete it immediately and take no further action
+    explanation: Incorrect. This loses evidence and intelligence.
+  answer:
+  - A
+  explanation: Balance intelligence value against data protection. Internal analysis and hash lookups avoid leaking sensitive
+    content while still identifying known threats.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
