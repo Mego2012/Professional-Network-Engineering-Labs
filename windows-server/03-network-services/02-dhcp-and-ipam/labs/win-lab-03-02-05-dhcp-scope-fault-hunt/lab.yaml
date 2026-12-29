@@ -1,0 +1,44 @@
+id: win-lab-03-02-05-dhcp-scope-fault-hunt
+title: "DHCP Scope Fault Hunt: Exclusions and Conflicts, Option Precedence, Pool Exhaustion, Filters, Reservations and Policies"
+track: windows-server
+module: 03-network-services/02-dhcp-and-ipam
+difficulty: expert
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 4.2.c Create and manage DHCP scopes (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:4.2.c"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01, DHCP01 (authorized) and SRV-NAS01 (static address)"
+  - "Windows 11 Enterprise evaluation (90-day, free) for CL01 and CL02"
+  - "Hypervisor: Hyper-V, VMware Workstation, VirtualBox (free) or GNS3/CML with self-built Windows QEMU images"
+summary: >-
+  Scope USERS on DHCP01 is broken in six layered ways: missing exclusion with conflict detection off, a scope-level
+  router overriding the server option, a 30-day lease pool filled by stale leases, an allow-list filter, a reservation
+  with a mistyped MAC and a vendor-class policy that hands Windows clients the wrong DNS suffix. The learner restores
+  it using scope statistics, lease tables, option precedence and client evidence.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2022/2025", role: "DC and DNS corp.example.com, 10.0.100.10"}
+  - name: DHCP01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DHCP server 10.0.100.21"
+    config: scripts/New-DhcpScopeHuntBaseline.ps1
+  - {name: SRV-NAS01, type: server, image: "Windows Server 2022/2025", role: "Static device 10.0.100.105 (inside the excluded range)"}
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Admin workstation, reserved 10.0.100.120"
+    config: scripts/Get-LabDhcpClientReport.ps1
+  - {name: CL02, type: workstation, image: "Windows 11 Enterprise", role: "New user laptop"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DHCP01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-NAS01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "CL02:Ethernet", b: "LAB-SW:port5", subnet: "10.0.100.0/24"}

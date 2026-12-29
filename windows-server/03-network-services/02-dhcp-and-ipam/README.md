@@ -298,7 +298,9 @@ TFTP (69), DNS (53), Time (37), TACACS (49), NetBIOS name (137) and datagram (13
 |---|---|---|
 | [win-lab-03-02-dhcp-failover](labs/win-lab-03-02-dhcp-failover/README.md) | Fundamentals | Install and authorize two DHCP servers, first scope with reservation, load-balance failover, Cisco relay to both, secure DNS registration and GPO-provisioned IPAM |
 | [win-lab-03-02-02-dhcp-multiscope-policies-ipv6](labs/win-lab-03-02-02-dhcp-multiscope-policies-ipv6/README.md) | Intermediate | Multi-subnet design behind an IOSv relay: superscope for a secondary subnet, vendor-class and MAC-OUI policies with option 150, printer reservations, name protection and stateful DHCPv6 relay |
+| [win-lab-03-02-04-dhcp-hot-standby-failover-operations](labs/win-lab-03-02-04-dhcp-hot-standby-failover-operations/README.md) | Intermediate | Hot standby with reserve, MCLT and auto switchover; HA design comparison; configuration replication; four faults incl. a partner-down decision |
 | [win-lab-03-02-03-dhcp-failover-recovery-rogue](labs/win-lab-03-02-03-dhcp-failover-recovery-rogue/README.md) | Advanced | Failover state machine under failure (PARTNER-DOWN, MCLT, recovery), partner rebuild from export, reservation drift and time skew, rogue DHCP containment with IOSvL2 DHCP snooping |
+| [win-lab-03-02-05-dhcp-scope-fault-hunt](labs/win-lab-03-02-05-dhcp-scope-fault-hunt/README.md) | Advanced | Scope fault hunt: exclusions and conflicts, option precedence, pool exhaustion, filters, reservations and vendor-class policies |
 
 Related: [DNS Server](../01-dns-server/README.md), CCNA [IP services (DHCP/DNS/NAT/NTP)](../../../ccna/12-ip-services-dhcp-dns-nat-ntp/README.md).
 
