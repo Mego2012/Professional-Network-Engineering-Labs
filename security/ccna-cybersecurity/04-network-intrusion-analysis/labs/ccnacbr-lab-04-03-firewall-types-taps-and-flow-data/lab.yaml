@@ -1,0 +1,48 @@
+id: ccnacbr-lab-04-03-firewall-types-taps-and-flow-data
+title: "Packet filter vs stateful vs DPI, SPAN/TAP vs inline IPS, and full PCAP vs NetFlow from the same traffic"
+track: security
+module: 04-network-intrusion-analysis
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 4.1 Map the provided events to source technologies (firewall, application control, NetFlow)"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.3 Compare deep packet inspection with packet filtering and stateful firewall operation"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.4 Compare inline traffic interrogation and taps or traffic monitoring"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.5 Compare data from taps or traffic monitoring and transactional data (NetFlow)"
+objectives:
+  - "ccnacbr-200-201-v1.2:4.1.b"
+  - "ccnacbr-200-201-v1.2:4.1.c"
+  - "ccnacbr-200-201-v1.2:4.1.f"
+  - "ccnacbr-200-201-v1.2:4.3"
+  - "ccnacbr-200-201-v1.2:4.4"
+  - "ccnacbr-200-201-v1.2:4.5"
+scope: exam
+platforms: [gns3, eve-ng, virtualbox]
+validation_status: static-review
+requirements:
+  - "GNS3 2.2 / EVE-NG with QEMU, or VirtualBox 7.x internal networks (all free)"
+  - "Ubuntu Server 24.04 LTS (free) for FW1 (nftables, tc, softflowd, suricata) and SENSOR1 (suricata, nfdump, tshark)"
+  - "Ubuntu Desktop 24.04 or Alpine for PC1, Ubuntu Server + nginx for WEB1, Kali Linux or Ubuntu for OUT1 (free)"
+  - "Python 3 with scapy 2.5+ (pip, free) for the offline part"
+summary: >-
+  Offline, replay one synthetic edge capture through a stateless filter, a stateful firewall and a DPI engine and
+  through Suricata and softflowd/nfdump to see what each technology permits, detects and records. Live, build FW1 on
+  Linux with nftables, mirror traffic to a sensor with tc (software SPAN), then move Suricata inline with NFQUEUE and
+  observe fail-open and fail-closed behaviour.
+nodes:
+  - name: FW1
+    type: firewall
+    image: "Ubuntu Server 24.04 (nftables, tc, softflowd, suricata)"
+    role: "Linux router/firewall, SPAN source, inline IPS host"
+    config: configs/nftables-stateful.conf
+  - {name: SENSOR1, type: server, image: "Ubuntu Server 24.04 (suricata, nfdump, tshark)", role: "Passive IDS on the mirror port and NetFlow collector"}
+  - {name: PC1, type: workstation, image: "Ubuntu Desktop 24.04", role: "Inside user 10.0.10.21"}
+  - {name: WEB1, type: server, image: "Ubuntu Server 24.04 + nginx", role: "Published web server 10.0.50.10"}
+  - {name: OUT1, type: workstation, image: "Kali Linux 2024.x or Ubuntu", role: "Internet host and lab attacker 203.0.113.66", config: scripts/gen_edge_pcap.py}
+links:
+  - {a: "OUT1:eth0", b: "FW1:eth0", subnet: "203.0.113.0/24"}
+  - {a: "PC1:eth0", b: "FW1:eth1", subnet: "10.0.10.0/24"}
+  - {a: "WEB1:eth0", b: "FW1:eth2", subnet: "10.0.50.0/24"}
+  - {a: "SENSOR1:eth0", b: "FW1:eth3", subnet: "10.0.99.0/24", note: "management and NetFlow export"}
+  - {a: "SENSOR1:eth1", b: "FW1:eth4", note: "mirror (SPAN) destination, no IP address"}

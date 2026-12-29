@@ -1,0 +1,4 @@
+# Lab 04-03 Suricata rules for the DPI comparison (sid 9003xxx = lab range).
+alert http any any -> $HOME_NET 80 (msg:"LAB DPI path traversal in URI"; flow:established,to_server; http.uri; content:"../"; classtype:web-application-attack; sid:9003001; rev:1;)
+alert ssh $HOME_NET any -> $EXTERNAL_NET ![22] (msg:"LAB APP-CONTROL SSH on a non-SSH port"; flow:established,to_server; threshold:type limit, track by_src, count 1, seconds 3600; classtype:policy-violation; sid:9003002; rev:1;)
+# For IPS mode (suricata -q 0) change "alert" to "drop" on 9003001 and 9003002.
