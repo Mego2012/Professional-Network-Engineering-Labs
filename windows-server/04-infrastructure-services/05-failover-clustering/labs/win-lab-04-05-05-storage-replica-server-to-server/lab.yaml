@@ -1,0 +1,42 @@
+id: win-lab-04-05-05-storage-replica-server-to-server
+title: "Storage Replica Server-to-Server - Test-SRTopology, Synchronous Partnership, Planned Reversal and Teardown"
+track: windows-server
+module: 04-infrastructure-services/05-failover-clustering
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802 5.3.d Configure and manage Storage Replica (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): implement Storage Replica"
+objectives:
+  - "az-802:5.3.d"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 Datacenter evaluation (180-day, free) x3: DC01, SRV-SR01, SRV-SR02 (Standard also works with its single-partnership, 2 TB limits)"
+  - "Per replica server: one 20 GB data VHDX (D:) and one 10 GB log VHDX (L:), both GPT"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox with two virtual switches"
+summary: >-
+  Install Storage Replica, prepare identical GPT data and log volumes, measure with Test-SRTopology, create a
+  synchronous server-to-server partnership over a dedicated replication network, watch initial sync, reverse the direction
+  for a planned site move, and tear the partnership down cleanly.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 Datacenter evaluation", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-SR01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation + D: 20 GB, L: 10 GB"
+    role: "Source, 10.0.100.91, replication 10.0.140.91"
+    config: scripts/New-LabSRPartnership.ps1
+  - name: SRV-SR02
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation + D: 20 GB, L: 10 GB"
+    role: "Destination, 10.0.100.92, replication 10.0.140.92"
+  - {name: LAN-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+  - {name: REP-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.140.0/24 replication"}
+links:
+  - {a: "DC01:Ethernet", b: "LAN-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-SR01:LAN", b: "LAN-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-SR02:LAN", b: "LAN-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV-SR01:REP", b: "REP-SW:port1", subnet: "10.0.140.0/24"}
+  - {a: "SRV-SR02:REP", b: "REP-SW:port2", subnet: "10.0.140.0/24"}
