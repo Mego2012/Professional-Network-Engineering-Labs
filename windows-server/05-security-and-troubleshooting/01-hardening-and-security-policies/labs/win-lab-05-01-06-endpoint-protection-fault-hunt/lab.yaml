@@ -1,0 +1,37 @@
+id: win-lab-05-01-06-endpoint-protection-fault-hunt
+title: "Endpoint Protection Fault Hunt - App Control Policy Stack, SmartScreen Precedence, Mark of the Web and Credential Guard Prerequisites"
+track: windows-server
+module: 05-security-and-troubleshooting/01-hardening-and-security-policies
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 6.1.b Application Control for Windows; 6.1.c Credential Guard; 6.1.d Microsoft Defender SmartScreen"
+  - "Modern AZ-802 6.1.a exploit protection (context) - confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:6.1.b"
+  - "az-802:6.1.c"
+  - "az-802:6.1.d"
+scope: modern
+platforms: [hyper-v]
+validation_status: static-review
+level: advanced
+requirements:
+  - "End state of lab 05-01-05 (enforced base + supplemental policy, GPO 'SEC - Endpoint Protection')"
+  - "Credential Guard running on SRV01 (Generation 2 VM, Secure Boot, vTPM, ExposeVirtualizationExtensions on the Hyper-V host)"
+  - "Windows Server 2025 evaluation (180-day, free) x2; Hyper-V host access for one fault"
+summary: >-
+  Six injected faults across the endpoint protection stack of a server: a base policy that no longer accepts
+  supplemental policies, a rogue supplemental policy, a higher-precedence GPO that turns SmartScreen off, a task that
+  strips the Mark of the Web, Secure Boot disabled on the VM and a GPO that disables Credential Guard. Measurable
+  criteria and an answer key.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "AD DS, DNS, GPMC, 10.0.100.10"}
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 evaluation (Desktop Experience), Gen 2 VM with vTPM"
+    role: "Member server under test, 10.0.100.20"
+    config: scripts/Invoke-LabEndpointFault.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
