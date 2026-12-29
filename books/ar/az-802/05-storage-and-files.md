@@ -152,6 +152,7 @@ TcpTestSucceeded : True
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقرب وحدة: [وحدة 04-01: تخزين الملفات وصلاحياتها](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) لأساسيات المشاركات وSMB.
 - القسم [3.2.a](03-virtual-machines.md#topic-3.2.a) عن تخزين الـ VMs في Azure، والقسم [5.1.c](#topic-5.1.c) عن Azure File Sync.
+- Labs إضافية لهذا الموضوع: [WIN 06-05-01](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-01-azure-file-share-basics/README.md) (أساسي)، [WIN 06-05-03](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-03-identity-based-azure-files-migration/README.md) (متوسط)، [WIN 06-05-05](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-05-hybrid-file-services-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.1.b"></a>
 ### 5.1.b — إدارة صلاحيات مشاركات Azure Files (Manage permissions for Azure file shares)
@@ -297,6 +298,7 @@ Successfully processed 1 files; Failed processing 0 files
 - لفهم طبقتي المشاركة وACLs محلياً: [Lab 04-01: صلاحيات NTFS والمشاركة وABE وFSRM](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) — المستوى الأساسي.
 - [وحدة 04-01: تخزين الملفات وصلاحياتها](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) للشرح بالإنجليزية.
 - القسم [5.2.a](#topic-5.2.a) يشرح العلاقة بين صلاحيات المشاركة وNTFS على Windows Server.
+- Labs إضافية لهذا الموضوع: [WIN 06-05-01](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-01-azure-file-share-basics/README.md) (أساسي)، [WIN 06-05-03](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-03-identity-based-azure-files-migration/README.md) (متوسط)، [WIN 06-05-05](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-05-hybrid-file-services-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.1.c"></a>
 ### 5.1.c — إعداد Azure File Sync وإدارته (Configure and manage Azure File Sync)
@@ -437,6 +439,7 @@ Invoke-StorageSyncFileRecall -Path 'E:\Finance\Budget-2027'
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقرب وحدة: [وحدة 04-02: مساحات أسماء DFS ونسخها المتماثل](../../../windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md)، لأنها الحل المحلي الذي يحل File Sync محله.
 - الأقسام المرتبطة: [5.1.d](#topic-5.1.d) للمراقبة، و[5.1.e](#topic-5.1.e) للترحيل من DFS-R، و[2.2.a](02-hybrid-workloads.md#topic-2.2.a) عن إدارة الـ Servers الهجينة بـ Azure Arc.
+- Labs إضافية لهذا الموضوع: [WIN 06-05-02](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-02-azure-file-sync-deployment/README.md) (أساسي)، [WIN 06-05-04](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-04-dfsr-to-file-sync-migration/README.md) (متوسط)، [WIN 06-05-05](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-05-hybrid-file-services-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.1.d"></a>
 ### 5.1.d — مراقبة Azure File Sync (Monitor Azure File Sync)
@@ -577,6 +580,7 @@ Debug-StorageSyncServer -FileSyncErrorsReport
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.1.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقرب وحدة: [وحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) لقراءة السجلات وتصفيتها بـ PowerShell.
 - القسم [5.1.c](#topic-5.1.c) لإعداد المزامنة نفسها، والفصل السابع [المراقبة واستكشاف الأعطال](07-monitoring-troubleshooting.md) لـ Azure Monitor بشكل عام.
+- Labs إضافية لهذا الموضوع: [WIN 06-05-02](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-02-azure-file-sync-deployment/README.md) (أساسي)، [WIN 06-05-04](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-04-dfsr-to-file-sync-migration/README.md) (متوسط)، [WIN 06-05-05](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-05-hybrid-file-services-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.1.e"></a>
 ### 5.1.e — ترحيل DFS إلى Azure File Sync (Migrate Distributed File System (DFS) to Azure File Sync)
@@ -733,6 +737,7 @@ Get-DfsnFolderTarget -Path '\\corp.example.com\Files\Finance' | Select-Object Ta
 - [Lab 04-02-02: DFS متعدد المواقع وTopology Hub-and-Spoke والنسخ للقراءة فقط](../../../windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/labs/win-lab-04-02-02-multisite-dfs-hub-spoke-readonly/README.md) — المستوى المتوسط.
 - [Lab 04-02-03: Backlog في DFSR والتعافي](../../../windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/labs/win-lab-04-02-03-dfsr-backlog-recovery/README.md) — المستوى المتقدم.
 - [وحدة 04-02: مساحات أسماء DFS ونسخها المتماثل](../../../windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md)، والأقسام [5.2.c](#topic-5.2.c) و[5.1.c](#topic-5.1.c).
+- Labs إضافية لهذا الموضوع: [WIN 06-05-02](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-02-azure-file-sync-deployment/README.md) (أساسي)، [WIN 06-05-04](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-04-dfsr-to-file-sync-migration/README.md) (متوسط)، [WIN 06-05-05](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-05-hybrid-file-services-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.1.f"></a>
 ### 5.1.f — الترحيل من مشاركات الملفات إلى Azure Files (Migrate from file shares to Azure Files)
@@ -859,6 +864,7 @@ Remove-DfsnFolderTarget -Path '\\corp.example.com\Files\Projects' -TargetPath '\
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.1.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقرب Lab لفهم ACLs قبل نقلها: [Lab 04-01-03: البحث عن أسباب رفض الوصول في ACLs وطبقة المشاركة](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-03-access-denied-hunt-acl-smb-audit/README.md) — المستوى المتقدم.
 - [وحدة 04-01: تخزين الملفات وصلاحياتها](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md)، والأقسام [5.1.a](#topic-5.1.a) و[5.1.b](#topic-5.1.b) و[5.1.c](#topic-5.1.c).
+- Labs إضافية لهذا الموضوع: [WIN 06-05-01](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-01-azure-file-share-basics/README.md) (أساسي)، [WIN 06-05-03](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-03-identity-based-azure-files-migration/README.md) (متوسط)، [WIN 06-05-05](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-05-hybrid-file-services-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.2.a"></a>
 ### 5.2.a — إعداد الوصول إلى مشاركات Windows Server (Configure access to Windows Server file shares)
@@ -973,6 +979,7 @@ Finance *         NT AUTHORITY\Authenticated Users Allow        Full
 - [Lab 04-05: File Server Cluster بعقدتين مع Disk Witness وCAU](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-failover-cluster-fs/README.md) — المستوى الأساسي.
 - [Lab 04-01-03: البحث عن أسباب رفض الوصول: ACLs المحمية والملاك اليتامى وTraverse وطبقة المشاركة وتدقيق الوصول](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-03-access-denied-hunt-acl-smb-audit/README.md) — المستوى المتقدم.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md)، وانظر [1.3.a](01-ad-ds.md#topic-1.3.a) لأنواع المجموعات ونطاقاتها.
+- Labs إضافية لهذا الموضوع: [WIN 04-01-04](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-04-storage-spaces-dedup-and-share-access/README.md) (متوسط).
 
 <a id="topic-5.2.b"></a>
 ### 5.2.b — إعداد مدير موارد خادم الملفات (Configure File Server Resource Manager (FSRM))
@@ -1103,6 +1110,7 @@ Start-FsrmClassification -Confirm:$false
 - [Lab 04-01: صلاحيات NTFS والمشاركة وABE وFSRM والتخزين المرن](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) — المستوى الأساسي.
 - [Lab 04-01-02: الأقراص والوحدات وتصنيف FSRM وإدارة الملفات ونسخ الظل وتقوية SMB وSMB عبر QUIC](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-02-disks-fsrm-classification-smb-quic/README.md) — المستوى المتوسط.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md).
+- Labs إضافية لهذا الموضوع: [WIN 04-01-05](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-05-file-server-capacity-incident/README.md) (متقدم).
 
 <a id="topic-5.2.c"></a>
 ### 5.2.c — تنفيذ DFS وإعداده (Implement and configure DFS)
@@ -1389,6 +1397,7 @@ Start-Service -Name kpssvc
 - [Lab 04-01-02: الأقراص والوحدات وتصنيف FSRM ونسخ الظل وتقوية SMB وSMB عبر QUIC](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-02-disks-fsrm-classification-smb-quic/README.md) — المستوى المتوسط.
 - [Lab 05-03-02: شهادات الخدمات: HTTPS مع SANs وLDAPS وSMB عبر QUIC](../../../windows-server/05-security-and-troubleshooting/03-pki-and-certificates/labs/win-lab-05-03-02-service-certificates-ldaps-smb-quic/README.md) — المستوى المتوسط.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.2.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) و[وحدة 05-03: PKI والشهادات](../../../windows-server/05-security-and-troubleshooting/03-pki-and-certificates/README.md).
+- Labs إضافية لهذا الموضوع: [WIN 06-05-06](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-06-smb-over-quic-deployment/README.md) (أساسي)، [WIN 06-05-07](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-07-smb-over-quic-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.2.e"></a>
 ### 5.2.e — إعداد إعدادات SMB وإدارتها (Configure SMB settings and management)
@@ -1674,6 +1683,7 @@ DriveLetter FileSystem SizeGB
 - [Lab 04-03-02: أساسيات iSCSI: الهدف والبادئ والأقراص والوحدات](../../../windows-server/04-infrastructure-services/03-iscsi-storage/labs/win-lab-04-03-02-iscsi-target-basics/README.md) — المستوى الأساسي.
 - [Lab 04-01-02: الأقراص والوحدات وتصنيف FSRM ونسخ الظل وتقوية SMB](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-02-disks-fsrm-classification-smb-quic/README.md) — المستوى المتوسط.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.3.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md)، وانظر [3.1.j](03-virtual-machines.md#topic-3.1.j) لإدارة الأقراص الافتراضية في Hyper-V.
+- Labs إضافية لهذا الموضوع: [WIN 04-01-04](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-04-storage-spaces-dedup-and-share-access/README.md) (متوسط)، [WIN 04-01-05](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-05-file-server-capacity-incident/README.md) (متقدم).
 
 <a id="topic-5.3.b"></a>
 ### 5.3.b — إعداد Storage Spaces وإدارتها (Configure and manage Storage Spaces)
@@ -1811,6 +1821,7 @@ Remove-PhysicalDisk -StoragePoolFriendlyName 'Pool-Data' -PhysicalDisks $bad -Co
 
 - [Lab 04-01: صلاحيات NTFS والمشاركة وABE وFSRM والتخزين المرن (Storage Spaces)](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) — المستوى الأساسي.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.3.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md)، والقسم [5.3.c](#topic-5.3.c) لـ Storage Spaces Direct.
+- Labs إضافية لهذا الموضوع: [WIN 04-01-04](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-04-storage-spaces-dedup-and-share-access/README.md) (متوسط)، [WIN 04-01-05](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-05-file-server-capacity-incident/README.md) (متقدم).
 
 <a id="topic-5.3.c"></a>
 ### 5.3.c — تنفيذ Storage Spaces Direct وإدارتها (Implement and manage Storage Spaces Direct)
@@ -1967,6 +1978,7 @@ VMs01        Degraded          Warning
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.3.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقرب Lab: [Lab 04-05-02: أجهزة Hyper-V عالية الإتاحة على CSV مع Storage QoS](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-02-cluster-hyperv-csv/README.md) — المستوى المتوسط، لأساسيات الـ Cluster وCSV.
 - [وحدة 04-05: Failover Clustering](../../../windows-server/04-infrastructure-services/05-failover-clustering/README.md)، والأقسام [5.3.b](#topic-5.3.b) و[5.3.f](#topic-5.3.f) و[3.1.i](03-virtual-machines.md#topic-3.1.i).
+- Labs إضافية لهذا الموضوع: [WIN 04-05-04](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-04-s2d-smb-direct-and-storage-qos/README.md) (أساسي)، [WIN 04-05-06](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-06-s2d-and-replica-operations/README.md) (متوسط)، [WIN 04-05-07](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-07-hci-storage-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.3.d"></a>
 ### 5.3.d — إعداد Storage Replica وإدارتها (Configure and manage Storage Replica)
@@ -2110,6 +2122,7 @@ Set-SRPartnership -NewSourceComputerName SR-SRV02 -SourceRGName RG02 `
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.3.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقرب وحدة: [وحدة 04-05: Failover Clustering](../../../windows-server/04-infrastructure-services/05-failover-clustering/README.md) للـ Clusters الممتدة، و[وحدة 05-05: الـ Backup والتعافي من الكوارث](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
 - الأقسام المرتبطة: [5.2.c](#topic-5.2.c) للمقارنة مع DFS-R، و[3.1.n](03-virtual-machines.md#topic-3.1.n) عن Hyper-V Replica.
+- Labs إضافية لهذا الموضوع: [WIN 04-05-05](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-05-storage-replica-server-to-server/README.md) (أساسي)، [WIN 04-05-06](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-06-s2d-and-replica-operations/README.md) (متوسط)، [WIN 04-05-07](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-07-hci-storage-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.3.e"></a>
 ### 5.3.e — إعداد إزالة تكرار البيانات (Configure Data Deduplication)
@@ -2252,6 +2265,7 @@ E:     2.61 TB   1.83 TB                 912337             915004
 
 - [Lab 04-01: صلاحيات NTFS والمشاركة وABE وFSRM والتخزين المرن (يشمل Data Deduplication)](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-ntfs-fsrm-abe/README.md) — المستوى الأساسي.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.3.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md)، وانظر [5.1.c](#topic-5.1.c) لتعامل Azure File Sync مع إزالة التكرار.
+- Labs إضافية لهذا الموضوع: [WIN 04-01-04](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-04-storage-spaces-dedup-and-share-access/README.md) (متوسط)، [WIN 04-01-05](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-05-file-server-capacity-incident/README.md) (متقدم).
 
 <a id="topic-5.3.f"></a>
 ### 5.3.f — إعداد SMB Direct (SMB عبر RDMA) (Configure SMB direct (SMB over Remote Direct Memory Access [RDMA]))
@@ -2391,6 +2405,7 @@ Set-VMHost -VirtualMachineMigrationPerformanceOption SMB
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.3.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقرب Lab لمفاهيم الشبكات في Hyper-V: [Lab 04-04-03: تجميع SET وQoS في Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/labs/win-lab-04-04-03-hyperv-set-teaming-and-qos/README.md) — المستوى المتوسط.
 - [وحدة 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md)، والأقسام [3.1.l](03-virtual-machines.md#topic-3.1.l) و[5.3.c](#topic-5.3.c) و[5.2.e](#topic-5.2.e).
+- Labs إضافية لهذا الموضوع: [WIN 04-05-04](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-04-s2d-smb-direct-and-storage-qos/README.md) (أساسي)، [WIN 04-05-06](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-06-s2d-and-replica-operations/README.md) (متوسط)، [WIN 04-05-07](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-07-hci-storage-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.3.g"></a>
 ### 5.3.g — إعداد جودة خدمة التخزين (Configure Storage QoS)
@@ -2510,6 +2525,7 @@ VM-Web03      Ok               0         450             410
 
 - [Lab 04-05-02: أجهزة Hyper-V عالية الإتاحة على CSV مع Storage QoS](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-02-cluster-hyperv-csv/README.md) — المستوى المتوسط.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.3.g.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح بالإنجليزية في [وحدة 04-05: Failover Clustering](../../../windows-server/04-infrastructure-services/05-failover-clustering/README.md)، وانظر [3.1.i](03-virtual-machines.md#topic-3.1.i) و[5.3.c](#topic-5.3.c).
+- Labs إضافية لهذا الموضوع: [WIN 04-05-04](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-04-s2d-smb-direct-and-storage-qos/README.md) (أساسي)، [WIN 04-05-07](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-07-hci-storage-fault-hunt/README.md) (متقدم).
 
 <a id="topic-5.3.h"></a>
 ### 5.3.h — اختيار أنظمة الملفات وإعدادها، ومنها NTFS وReFS (Select and configure file systems, including NTFS and ReFS)
@@ -2651,6 +2667,7 @@ F:\         True     True
 - [Lab 04-03-02: أساسيات iSCSI: الهدف والبادئ والأقراص والوحدات](../../../windows-server/04-infrastructure-services/03-iscsi-storage/labs/win-lab-04-03-02-iscsi-target-basics/README.md) — المستوى الأساسي.
 - [Lab 04-05-02: أجهزة Hyper-V عالية الإتاحة على CSV](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-02-cluster-hyperv-csv/README.md) — المستوى المتوسط.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.3.h.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح بالإنجليزية في [وحدة 04-01](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md).
+- Labs إضافية لهذا الموضوع: [WIN 04-01-05](../../../windows-server/04-infrastructure-services/01-file-storage-and-permissions/labs/win-lab-04-01-05-file-server-capacity-incident/README.md) (متقدم).
 
 <a id="topic-5.3.i"></a>
 ### 5.3.i — إعداد iSCSI وإدارته (Configure and manage iSCSI)
@@ -2952,6 +2969,7 @@ manage-bde -status C:
 
 - [Lab 05-05-02: AD Snapshots واستعادة السمات ونسخ GPO الاحتياطية ومزامنة كلمة DSRM والـ Backup المحمي بـ BitLocker](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery/README.md) — المستوى المتوسط.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.3.j.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح بالإنجليزية في [وحدة 05-05: الـ Backup والتعافي من الكوارث](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md)، وانظر [1.4.a](01-ad-ds.md#topic-1.4.a) للـ Group Policy و[الفصل 6: تأمين البنية](06-security.md).
+- Labs إضافية لهذا الموضوع: [WIN 06-05-08](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-08-bitlocker-server-volumes/README.md) (أساسي)، [WIN 06-05-10](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-10-encrypted-volume-recovery-hunt/README.md) (متقدم).
 
 <a id="topic-5.3.k"></a>
 ### 5.3.k — إدارة الوحدات المشفرة واستردادها (Manage and recover encrypted volumes)
@@ -3103,3 +3121,4 @@ Remove-BitLockerKeyProtector -MountPoint 'E:' -KeyProtectorId $old.KeyProtectorI
 
 - [Lab 05-05-02: AD Snapshots ونسخ GPO الاحتياطية والـ Backup المحمي بـ BitLocker واستعادته](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery/README.md) — المستوى المتوسط.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/5.3.k.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الشرح بالإنجليزية في [وحدة 05-05](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md)، والقسم [5.3.j](#topic-5.3.j)، واستكشاف أعطال التشفير في [الفصل 7](07-monitoring-troubleshooting.md).
+- Labs إضافية لهذا الموضوع: [WIN 06-05-08](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-08-bitlocker-server-volumes/README.md) (أساسي)، [WIN 06-05-09](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-09-azure-vm-disk-encryption/README.md) (متوسط)، [WIN 06-05-10](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-10-encrypted-volume-recovery-hunt/README.md) (متقدم).

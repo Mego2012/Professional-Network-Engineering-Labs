@@ -143,6 +143,7 @@ flowchart LR
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-01: التثبيت والنشر](../../../windows-server/01-fundamentals/01-installation-and-deployment/README.md) للشرح بالإنجليزية.
 - القسم [2.1.b](#topic-2.1.b) يشرح الـ Hop الثانية وJEA بالتفصيل.
+- Labs إضافية لهذا الموضوع: [WIN 06-02-05](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-05-ssh-over-arc-and-rdp-hardening/README.md) (متوسط)، [WIN 06-02-07](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-07-arc-and-wac-management-fault-hunt/README.md) (متقدم).
 
 <a id="topic-2.1.b"></a>
 ### 2.1.b — الإدارة عن بعد بـ PowerShell مع القفزة الثانية وJEA (Configure remote management by using PowerShell, including double-hop and Just Enough Administration (JEA))
@@ -442,6 +443,7 @@ flowchart TD
 - [وحدة 01-02: إدارة PowerShell](../../../windows-server/01-fundamentals/02-powershell-administration/README.md) — أقرب وحدة، وفيها remoting فوق SSH.
 - [Lab 01-02: PowerShell Remoting ونقطة JEA](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-powershell-remoting-jea/README.md) — المستوى الأساسي، للمقارنة مع ناقل WinRM.
 - مفهوم SSH نفسه على أجهزة الشبكة: [كتاب CCNA — القسم 4.8](../ccna-200-301-v1.1/04-ip-services.md#topic-4.8).
+- Labs إضافية لهذا الموضوع: [WIN 06-02-02](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-02-openssh-and-remote-desktop-basics/README.md) (أساسي)، [WIN 06-02-05](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-05-ssh-over-arc-and-rdp-hardening/README.md) (متوسط)، [WIN 06-02-08](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-08-remote-access-fault-hunt/README.md) (متقدم).
 
 <a id="topic-2.1.d"></a>
 ### 2.1.d — إعداد الوصول بسطح المكتب البعيد وإدارته (Configure and manage remote desktop access)
@@ -570,6 +572,7 @@ flowchart LR
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.1.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-01: التثبيت والنشر](../../../windows-server/01-fundamentals/01-installation-and-deployment/README.md) للشرح بالإنجليزية.
 - [وحدة 05-01: التقوية وPolicies الأمان](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) لحقوق المستخدمين وCredential Guard.
+- Labs إضافية لهذا الموضوع: [WIN 06-02-02](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-02-openssh-and-remote-desktop-basics/README.md) (أساسي)، [WIN 06-02-05](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-05-ssh-over-arc-and-rdp-hardening/README.md) (متوسط)، [WIN 06-02-08](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-08-remote-access-fault-hunt/README.md) (متقدم).
 
 <a id="topic-2.2.a"></a>
 ### 2.2.a — تنفيذ خوادم Windows Server الممكّنة بـ Azure Arc (Implement Azure Arc–enabled Windows Server instances)
@@ -711,6 +714,7 @@ flowchart LR
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-01: التثبيت والنشر](../../../windows-server/01-fundamentals/01-installation-and-deployment/README.md) — أقرب وحدة، وفيها ملاحظة عن License Windows Server 2025 بالدفع حسب الاستخدام عبر Arc.
 - القسم [2.2.b](#topic-2.2.b) و[2.2.c](#topic-2.2.c) و[2.2.d](#topic-2.2.d) تبني على هذا القسم.
+- Labs إضافية لهذا الموضوع: [WIN 06-02-01](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-01-arc-onboarding-extensions-and-assessment/README.md) (أساسي)، [WIN 06-02-04](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-04-arc-at-scale-policy-and-patching/README.md) (متوسط)، [WIN 06-02-07](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-07-arc-and-wac-management-fault-hunt/README.md) (متقدم).
 
 <a id="topic-2.2.b"></a>
 ### 2.2.b — ضبط إعدادات الأجهزة باستخدام Azure Arc (Implement device configuration by using Azure Arc)
@@ -851,6 +855,7 @@ sequenceDiagram
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 01-02: إدارة PowerShell](../../../windows-server/01-fundamentals/02-powershell-administration/README.md) — أقرب وحدة، وفيها أجيال DSC وموقع Azure Machine Configuration منها.
 - [وحدة 02-03: Group Policy](../../../windows-server/02-active-directory/03-group-policy/README.md) للمقارنة مع أداة الإعداد المحلية.
+- Labs إضافية لهذا الموضوع: [WIN 06-02-01](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-01-arc-onboarding-extensions-and-assessment/README.md) (أساسي)، [WIN 06-02-04](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-04-arc-at-scale-policy-and-patching/README.md) (متوسط)، [WIN 06-02-07](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-07-arc-and-wac-management-fault-hunt/README.md) (متقدم).
 
 <a id="topic-2.2.c"></a>
 ### 2.2.c — نشر خدمات Azure بامتدادات الأجهزة الافتراضية على أجهزة خارج Azure (Deploy Azure services with virtual machine (VM) extensions on non–Azure machines)
@@ -981,6 +986,7 @@ flowchart TD
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.2.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) — أقرب وحدة لما يجمعه Agent المراقبة من سجلات.
 - القسم [2.2.a](#topic-2.2.a) لـ Agent Connected Machine، والقسم [2.2.e](#topic-2.2.e) للعامل الهجين.
+- Labs إضافية لهذا الموضوع: [WIN 06-02-01](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-01-arc-onboarding-extensions-and-assessment/README.md) (أساسي)، [WIN 06-02-04](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-04-arc-at-scale-policy-and-patching/README.md) (متوسط)، [WIN 06-02-06](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-06-hybrid-runbook-worker-operations/README.md) (متوسط)، [WIN 06-02-07](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-07-arc-and-wac-management-fault-hunt/README.md) (متقدم).
 
 <a id="topic-2.2.d"></a>
 ### 2.2.d — إدارة التحديثات باستخدام Azure Update Manager (Manage updates by using Azure Update Manager)
@@ -1111,6 +1117,7 @@ flowchart LR
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/2.2.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 04-06: الـ Backup وWSUS](../../../windows-server/04-infrastructure-services/06-backup-and-wsus/README.md) — أقرب وحدة، وتشرح WSUS الذي يحترمه Update Manager كمصدر للتحديثات.
 - القسم [2.2.a](#topic-2.2.a) لربط الـ Servers بـ Arc، والقسم [2.2.e](#topic-2.2.e) للكتيبات المستخدمة في الأحداث القبلية والبعدية.
+- Labs إضافية لهذا الموضوع: [WIN 06-02-01](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-01-arc-onboarding-extensions-and-assessment/README.md) (أساسي)، [WIN 06-02-04](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-04-arc-at-scale-policy-and-patching/README.md) (متوسط)، [WIN 06-02-06](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-06-hybrid-runbook-worker-operations/README.md) (متوسط)، [WIN 06-02-07](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-07-arc-and-wac-management-fault-hunt/README.md) (متقدم).
 
 <a id="topic-2.2.e"></a>
 ### 2.2.e — إنشاء كتيبات Azure Automation وتشغيلها (Create and run Azure Automation runbooks)
@@ -1255,3 +1262,4 @@ flowchart LR
 - [وحدة 01-02: إدارة PowerShell](../../../windows-server/01-fundamentals/02-powershell-administration/README.md) — أقرب وحدة، وفيها كتابة الـ Scripts الآمنة التي تُبنى عليها الكتيبات.
 - [Lab 01-02-02: وحدة جرد CIM والتقارير ومهمة مجدولة بـ gMSA](../../../windows-server/01-fundamentals/02-powershell-administration/labs/win-lab-01-02-02-cim-inventory-reporting/README.md) — المستوى المتوسط، وهو المكافئ المحلي للأتمتة المجدولة.
 - القسم [2.2.c](#topic-2.2.c) لامتداد العامل الهجين، والقسم [2.2.d](#topic-2.2.d) للأحداث القبلية والبعدية.
+- Labs إضافية لهذا الموضوع: [WIN 06-02-03](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-03-first-automation-runbook/README.md) (أساسي)، [WIN 06-02-06](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-06-hybrid-runbook-worker-operations/README.md) (متوسط)، [WIN 06-02-09](../../../windows-server/06-hybrid-and-azure/02-azure-arc-and-hybrid-management/labs/win-lab-06-02-09-runbook-failure-investigation/README.md) (متقدم).

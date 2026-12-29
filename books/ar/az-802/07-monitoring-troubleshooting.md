@@ -131,6 +131,7 @@ relog C:\PerfLogs\FS01-baseline.blg -f CSV -o C:\PerfLogs\FS01-baseline.csv
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [7.1.b مجموعات جامعي البيانات](#topic-7.1.b)، و[7.2.e استكشاف أعطال الأداء](#topic-7.2.e).
+- Labs إضافية لهذا الموضوع: [WIN 05-04-04](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-04-performance-baseline-and-wac-monitoring/README.md) (أساسي).
 
 <a id="topic-7.1.b"></a>
 ### 7.1.b — إنشاء مجموعات جامعي البيانات وضبطها (Create and configure data collector sets)
@@ -264,6 +265,7 @@ foreach ($s in 'FS02','FS03') {
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md).
 - أقسام مرتبطة: [7.1.a Performance Monitor](#topic-7.1.a)، و[7.1.g إنشاء التنبيهات](#topic-7.1.g)، و[7.2.e أعطال الأداء](#topic-7.2.e).
+- Labs إضافية لهذا الموضوع: [WIN 05-04-04](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-04-performance-baseline-and-wac-monitoring/README.md) (أساسي)، [WIN 05-04-06](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-06-monitoring-pipeline-fault-hunt/README.md) (متقدم).
 
 <a id="topic-7.1.c"></a>
 ### 7.1.c — مراقبة الخوادم وضبط التنبيهات باستخدام Windows Admin Center (Monitor servers and configure alerts by using Windows Admin Center)
@@ -383,6 +385,7 @@ Heartbeat
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). أقرب Lab هو [Lab 05-04-02: خط أساس PerfMon وتنبيهات DCS وSystem Insights](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
 - [الوحدة 01-02: الإدارة بـ PowerShell](../../../windows-server/01-fundamentals/02-powershell-administration/README.md)، و[الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md).
 - أقسام مرتبطة: [2.1.a نشر Windows Admin Center](02-hybrid-workloads.md#topic-2.1.a)، و[2.2.a Servers Azure Arc](02-hybrid-workloads.md#topic-2.2.a)، و[7.1.f قواعد جمع البيانات](#topic-7.1.f)، و[7.1.g التنبيهات](#topic-7.1.g).
+- Labs إضافية لهذا الموضوع: [WIN 05-04-04](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-04-performance-baseline-and-wac-monitoring/README.md) (أساسي)، [WIN 05-04-05](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-05-performance-troubleshooting-tickets/README.md) (متوسط)، [WIN 05-04-06](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-06-monitoring-pipeline-fault-hunt/README.md) (متقدم).
 
 <a id="topic-7.1.d"></a>
 ### 7.1.d — التحليل بميزة System Insights في Windows Server (Analyze by using the System Insights feature of Windows Server)
@@ -532,6 +535,7 @@ Get-WinEvent -LogName 'Microsoft-Windows-System-Insights/Admin' -MaxEvents 3 |
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.1.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md).
 - أقسام مرتبطة: [7.1.c المراقبة بـ WAC](#topic-7.1.c)، و[7.1.f قواعد جمع البيانات](#topic-7.1.f).
+- Labs إضافية لهذا الموضوع: [WIN 05-04-04](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-04-performance-baseline-and-wac-monitoring/README.md) (أساسي)، [WIN 05-04-06](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-06-monitoring-pipeline-fault-hunt/README.md) (متقدم).
 
 <a id="topic-7.1.e"></a>
 ### 7.1.e — إدارة سجلات الأحداث (Manage event logs)
@@ -833,6 +837,7 @@ Event
 
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.1.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). أقرب مادة هي [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) التي تشرح WEF بوصفه البديل المحلي، و[Lab 05-04-01: التدقيق المتقدم وWindows Event Forwarding](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-advanced-audit-and-wef/README.md) — المستوى الأساسي.
 - أقسام مرتبطة: [2.2.a Servers Azure Arc](02-hybrid-workloads.md#topic-2.2.a)، و[2.2.c امتدادات الأجهزة على Servers خارج Azure](02-hybrid-workloads.md#topic-2.2.c)، و[7.1.e سجلات الأحداث](#topic-7.1.e)، و[7.1.g التنبيهات](#topic-7.1.g)، و[7.1.h VM Insights](#topic-7.1.h).
+- Labs إضافية لهذا الموضوع: [WIN 06-06-02](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-02-ama-dcr-alerts-and-vm-insights/README.md) (أساسي)، [WIN 06-06-04](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-04-dcr-design-and-vm-insights-operations/README.md) (متوسط)، [WIN 06-06-06](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-06-azure-monitoring-fault-hunt/README.md) (متقدم).
 
 <a id="topic-7.1.g"></a>
 ### 7.1.g — إنشاء التنبيهات (Create alerts)
@@ -960,6 +965,7 @@ Perf
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.1.g.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-04: التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md).
 - أقسام مرتبطة: [2.2.e كتيبات Azure Automation](02-hybrid-workloads.md#topic-2.2.e)، و[7.1.c WAC والتنبيهات](#topic-7.1.c)، و[7.1.f قواعد جمع البيانات](#topic-7.1.f)، و[7.1.h VM Insights](#topic-7.1.h).
+- Labs إضافية لهذا الموضوع: [WIN 06-06-02](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-02-ama-dcr-alerts-and-vm-insights/README.md) (أساسي)، [WIN 06-06-06](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-06-azure-monitoring-fault-hunt/README.md) (متقدم).
 
 <a id="topic-7.1.h"></a>
 ### 7.1.h — مراقبة أداء أجهزة Azure الافتراضية باستخدام VM Insights (Monitor Azure Virtual Machines performance by using VM Insights)
@@ -1079,6 +1085,7 @@ az monitor data-collection rule association list --resource "$VMID" -o table
 
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.1.h.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). أقرب مادة هي [الوحدة 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md) لمفاهيم أداء الـ VMs، و[Lab 05-04-02: خط أساس PerfMon](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط — لمفاهيم العدادات نفسها.
 - أقسام مرتبطة: [3.2.b إدارة السعة وتغيير الحجم](03-virtual-machines.md#topic-3.2.b)، و[7.1.f قواعد جمع البيانات](#topic-7.1.f)، و[7.1.g التنبيهات](#topic-7.1.g)، و[7.2.e أعطال الأداء](#topic-7.2.e).
+- Labs إضافية لهذا الموضوع: [WIN 06-06-02](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-02-ama-dcr-alerts-and-vm-insights/README.md) (أساسي)، [WIN 06-06-04](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-04-dcr-design-and-vm-insights-operations/README.md) (متوسط)، [WIN 06-06-06](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-06-azure-monitoring-fault-hunt/README.md) (متقدم).
 
 <a id="topic-7.2.a"></a>
 ### 7.2.a — استكشاف أعطال الاتصال (Troubleshoot connectivity issues)
@@ -1227,6 +1234,7 @@ Get-NetConnectionProfile   # يجب أن يظهر DomainAuthenticated
 - [Lab 04-03-03: أعطال مسارات iSCSI](../../../windows-server/04-infrastructure-services/03-iscsi-storage/labs/win-lab-04-03-03-iscsi-path-troubleshooting/README.md)، و[Lab 04-05-03: أعطال الـ Cluster](../../../windows-server/04-infrastructure-services/05-failover-clustering/labs/win-lab-04-05-03-cluster-failure-recovery/README.md)، و[Lab 04-06-03: الاستعادة وإصلاح WSUS Client](../../../windows-server/04-infrastructure-services/06-backup-and-wsus/labs/win-lab-04-06-03-bmr-recovery-and-wsus-client-repair/README.md) — كلها المستوى المتقدم.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الوحدة: [03-04 Windows Firewall](../../../windows-server/03-network-services/04-windows-firewall/README.md).
 - أقسام مرتبطة: [4.2.b أعطال العنونة في البيئات الهجينة](04-networking.md#topic-4.2.b)، و[3.2.e شبكات أجهزة Azure](03-virtual-machines.md#topic-3.2.e)، و[7.2.b حل الأسماء](#topic-7.2.b).
+- Labs إضافية لهذا الموضوع: [WIN 02-04-04](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-04-dc-connectivity-time-and-replication-triage/README.md) (متوسط).
 
 <a id="topic-7.2.b"></a>
 ### 7.2.b — استكشاف أعطال حل الأسماء (Troubleshoot name resolution)
@@ -1650,6 +1658,7 @@ w32tm /monitor /domain:corp.example.com
 - [Lab 05-05-03: تمرين فقد DC والاستيلاء على FSMO وSYSVOL](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery/README.md) — المستوى المتقدم.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.2.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الوحدتان: [02-04 FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md)، و[05-02 المصادقة وKerberos](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md).
 - أقسام مرتبطة: [1.1.e أدوار FSMO](01-ad-ds.md#topic-1.1.e)، و[3.1.e خدمات التكامل](03-virtual-machines.md#topic-3.1.e)، و[7.3.f أعطال Kerberos](#topic-7.3.f).
+- Labs إضافية لهذا الموضوع: [WIN 02-04-04](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-04-dc-connectivity-time-and-replication-triage/README.md) (متوسط).
 
 <a id="topic-7.2.e"></a>
 ### 7.2.e — استكشاف أعطال الأداء (Troubleshoot performance issues)
@@ -1783,6 +1792,7 @@ $first = $s[0].CounterSamples.CookedValue; $last = $s[-1].CounterSamples.CookedV
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.2.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). Lab الأساس الأقرب [05-04-02: خط أساس PerfMon وDCS](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) — المستوى المتوسط.
 - الوحدتان: [05-04 التدقيق وسجلات الأحداث](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md)، و[04-04 Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md).
 - أقسام مرتبطة: [7.1.a Performance Monitor](#topic-7.1.a)، و[7.1.b مجموعات جامعي البيانات](#topic-7.1.b)، و[7.1.h VM Insights](#topic-7.1.h)، و[3.1.d ذاكرة الـ VM](03-virtual-machines.md#topic-3.1.d)، و[3.2.b السعة وتغيير الحجم](03-virtual-machines.md#topic-3.2.b).
+- Labs إضافية لهذا الموضوع: [WIN 05-04-04](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-04-performance-baseline-and-wac-monitoring/README.md) (أساسي)، [WIN 05-04-05](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-05-performance-troubleshooting-tickets/README.md) (متوسط).
 
 <a id="topic-7.2.f"></a>
 ### 7.2.f — استكشاف أعطال الأجهزة الافتراضية وامتدادات Azure Arc (Troubleshoot VM and Azure Arc extension issues)
@@ -1940,6 +1950,7 @@ Restart-Service WindowsAzureGuestAgent
 
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.2.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). أقرب مادة عملية هي [Lab 01-01-03: استعادة أعطال النشر (الهوية المستنسخة وثقة WinRM)](../../../windows-server/01-fundamentals/01-installation-and-deployment/labs/win-lab-01-01-03-deployment-fault-recovery/README.md) — المستوى المتقدم — لمنهجية تتبع الـ Agents والخدمات والشهادات، و[الوحدة 04-04: Hyper-V](../../../windows-server/04-infrastructure-services/04-hyper-v/README.md).
 - أقسام مرتبطة: [2.2.a Azure Arc-enabled Servers](02-hybrid-workloads.md#topic-2.2.a)، و[2.2.c الامتدادات على أجهزة خارج Azure](02-hybrid-workloads.md#topic-2.2.c)، و[7.1.f قواعد جمع البيانات](#topic-7.1.f)، و[7.2.c أعطال Windows Update](#topic-7.2.c).
+- Labs إضافية لهذا الموضوع: [WIN 06-06-02](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-02-ama-dcr-alerts-and-vm-insights/README.md) (أساسي)، [WIN 06-06-03](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-03-hybrid-security-rollout-tickets/README.md) (متوسط)، [WIN 06-06-05](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-05-hybrid-security-fault-hunt/README.md) (متقدم).
 
 <a id="topic-7.2.g"></a>
 ### 7.2.g — استكشاف أعطال تشفير الأقراص (Troubleshoot disk encryption issues)
@@ -2086,6 +2097,7 @@ az keyvault key show --id <key-url> --query attributes.enabled
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.2.g.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - الوحدة: [05-05 الـ Backup والتعافي من الكوارث](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
 - أقسام مرتبطة: الفصل 5 القسمان [5.3.j BitLocker و5.3.k الأحجام المشفرة](05-storage-and-files.md)، و[3.2.a تخزين أجهزة Azure](03-virtual-machines.md#topic-3.2.a).
+- Labs إضافية لهذا الموضوع: [WIN 06-05-08](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-08-bitlocker-server-volumes/README.md) (أساسي)، [WIN 06-05-09](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-09-azure-vm-disk-encryption/README.md) (متوسط)، [WIN 06-05-10](../../../windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/labs/win-lab-06-05-10-encrypted-volume-recovery-hunt/README.md) (متقدم).
 
 <a id="topic-7.2.h"></a>
 ### 7.2.h — استكشاف أعطال التخزين (Troubleshoot storage issues)
@@ -2235,6 +2247,7 @@ Repair-Volume -DriveLetter E -Scan
 - [Lab 04-02-03: تراكم DFSR والاستعادة](../../../windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/labs/win-lab-04-02-03-dfsr-backlog-recovery/README.md) — المستوى المتقدم.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.2.h.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الوحدة: [04-03 تخزين iSCSI](../../../windows-server/04-infrastructure-services/03-iscsi-storage/README.md).
 - أقسام مرتبطة: الفصل 5 [التخزين وخدمات الملفات (5.3.a الأقراص، 5.3.b وStorage Spaces، 5.3.i وiSCSI)](05-storage-and-files.md)، و[7.2.e أعطال الأداء](#topic-7.2.e).
+- Labs إضافية لهذا الموضوع: [WIN 05-04-04](../../../windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-04-performance-baseline-and-wac-monitoring/README.md) (أساسي).
 
 
 <a id="topic-7.3.a"></a>
@@ -2391,6 +2404,7 @@ Set-ADOrganizationalUnit 'OU=Finance,OU=Corp,DC=corp,DC=example,DC=com' -Protect
 - [Lab 05-05-01: Backup حالة النظام لـ AD وسلة المحذوفات والاستعادة الموثوقة في DSRM](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-ad-backup-and-restore/README.md) — المستوى الأساسي.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.3.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الوحدتان: [02-02 الـ OUs والمستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md)، و[05-05 الـ Backup والتعافي من الكوارث](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
 - أقسام مرتبطة: [1.3.a المستخدمون والمجموعات](01-ad-ds.md#topic-1.3.a)، و[6.2.h التفويض في AD](06-security.md#topic-6.2.h)، و[7.3.b الاستعادة في DSRM](#topic-7.3.b).
+- Labs إضافية لهذا الموضوع: [WIN 05-05-05](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-05-recycle-bin-and-gpo-restore-tickets/README.md) (متوسط)، [WIN 05-05-06](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-06-dsrm-authoritative-recovery-incident/README.md) (متقدم).
 
 <a id="topic-7.3.b"></a>
 ### 7.3.b — استعادة قاعدة بيانات AD بوضع استعادة خدمات الدليل (Recover AD database by using Directory Services Restore Mode)
@@ -2516,6 +2530,7 @@ repadmin /showobjmeta DC01 "OU=Sales,OU=Corp,DC=corp,DC=example,DC=com"
 - [Lab 05-05-02: AD Snapshots واستعادة السمات وBackup الـ GPO ومزامنة كلمة مرور DSRM](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-02-ad-snapshots-gpo-and-bitlocker-recovery/README.md) — المستوى المتوسط.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.3.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الوحدات: [05-05 الـ Backup والتعافي](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md)، و[04-06 Backup وWSUS](../../../windows-server/04-infrastructure-services/06-backup-and-wsus/README.md).
 - أقسام مرتبطة: [1.1.a نشر الـ Controllers](01-ad-ds.md#topic-1.1.a)، و[1.2.c الـ Replication](01-ad-ds.md#topic-1.2.c)، و[7.3.a سلة المحذوفات](#topic-7.3.a)، و[7.3.c استعادة SYSVOL](#topic-7.3.c).
+- Labs إضافية لهذا الموضوع: [WIN 05-05-06](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-06-dsrm-authoritative-recovery-incident/README.md) (متقدم).
 
 <a id="topic-7.3.c"></a>
 ### 7.3.c — استعادة SYSVOL (Recover SYSVOL)
@@ -2658,6 +2673,7 @@ SYSVOL       C:\Windows\SYSVOL\sysvol                            Logon server sh
 - [Lab 05-05-03: تمرين فقد DC والاستيلاء على FSMO وتنظيف البيانات الوصفية واستعادة SYSVOL والقناة الآمنة](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery/README.md) — المستوى المتقدم.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.3.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الوحدتان: [02-04 FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md)، و[05-05 الـ Backup والتعافي](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md).
 - أقسام مرتبطة: [1.2.c الـ Replication](01-ad-ds.md#topic-1.2.c)، و[1.4.a الـ Group Policy](01-ad-ds.md#topic-1.4.a)، و[5.2.c DFS](05-storage-and-files.md#topic-5.2.c)، و[7.3.b DSRM](#topic-7.3.b)، و[7.3.d أعطال النسخ](#topic-7.3.d).
+- Labs إضافية لهذا الموضوع: [WIN 05-05-04](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-04-sysvol-and-secure-channel-recovery/README.md) (أساسي)، [WIN 05-05-05](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-05-recycle-bin-and-gpo-restore-tickets/README.md) (متوسط).
 
 <a id="topic-7.3.d"></a>
 ### 7.3.d — استكشاف أعطال النسخ المتماثل في AD (Troubleshoot AD replication)
@@ -2799,6 +2815,7 @@ repadmin /replsummary
 - [Lab 05-05-03: تمرين فقد DC والاستيلاء على FSMO وSYSVOL والقناة الآمنة](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery/README.md) — المستوى المتقدم.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.3.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الوحدة: [02-04 FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md).
 - أقسام مرتبطة: [1.2.c الـ Replication](01-ad-ds.md#topic-1.2.c)، و[4.1.a تكامل DNS مع AD DS](04-networking.md#topic-4.1.a)، و[7.2.b أعطال حل الأسماء](#topic-7.2.b)، و[7.3.e أعطال AD المحلي](#topic-7.3.e).
+- Labs إضافية لهذا الموضوع: [WIN 02-04-04](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-04-dc-connectivity-time-and-replication-triage/README.md) (متوسط).
 
 <a id="topic-7.3.e"></a>
 ### 7.3.e — استكشاف أعطال AD المحلي (Troubleshoot on-premises AD)
@@ -2947,6 +2964,7 @@ repadmin /replsummary
 - [Lab 05-05-03: تمرين فقد DC](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-03-dc-loss-fsmo-and-sysvol-recovery/README.md) — المستوى المتقدم.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.3.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الوحدتان: [02-01 نشر AD DS](../../../windows-server/02-active-directory/01-adds-deployment/README.md)، و[02-04 FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md).
 - أقسام مرتبطة: [1.1.e أدوار FSMO](01-ad-ds.md#topic-1.1.e)، و[1.2.b المواقع](01-ad-ds.md#topic-1.2.b)، و[7.1.b مجموعات جامعي البيانات](#topic-7.1.b)، و[7.3.d أعطال النسخ](#topic-7.3.d).
+- Labs إضافية لهذا الموضوع: [WIN 02-04-04](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-04-dc-connectivity-time-and-replication-triage/README.md) (متوسط).
 
 <a id="topic-7.3.f"></a>
 ### 7.3.f — استكشاف أعطال Kerberos والمصادقة (Troubleshoot Kerberos and authentication issues)
@@ -3237,3 +3255,4 @@ klist -li 0x3e7 purge                             # تذاكر الحاسوب ا
 - [Lab 02-05-03: أعطال ثقة الـ Forests وكلمة مرور الثقة والقناة الآمنة](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-03-trust-troubleshooting/README.md) — المستوى المتقدم.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/7.3.g.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html). الوحدتان: [05-02 المصادقة وKerberos](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md)، و[02-05 الثقة وتكامل DNS](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/README.md).
 - أقسام مرتبطة: [1.2.a علاقات الثقة](01-ad-ds.md#topic-1.2.a)، و[6.1.g Windows LAPS](06-security.md#topic-6.1.g)، و[7.3.d أعطال النسخ](#topic-7.3.d)، و[7.3.f أعطال Kerberos](#topic-7.3.f).
+- Labs إضافية لهذا الموضوع: [WIN 05-05-04](../../../windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-04-sysvol-and-secure-channel-recovery/README.md) (أساسي)، [WIN 02-04-04](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-04-dc-connectivity-time-and-replication-triage/README.md) (متوسط).

@@ -121,6 +121,7 @@ Audit                        : OFF
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.1.b التحكم بالتطبيقات](#topic-6.1.b)، و[6.1.e أمان النظام بالـ Group Policy](#topic-6.1.e)، و[6.1.f خط أساس OSConfig](#topic-6.1.f).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-04](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-04-app-control-exploit-protection-smartscreen/README.md) (أساسي)، [WIN 05-01-05](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-05-app-control-enforcement-rollout/README.md) (متوسط).
 
 <a id="topic-6.1.b"></a>
 ### 6.1.b — إعداد التحكم بالتطبيقات في Windows وإدارته (Configure and manage Application Control for Windows)
@@ -245,6 +246,7 @@ Set-RuleOption -FilePath C:\AC\Base.xml -Option 3 -Delete
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md)، القسم 8 (Application control) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.1.a الحماية من الاستغلال](#topic-6.1.a)، و[6.1.f خط أساس OSConfig](#topic-6.1.f).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-04](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-04-app-control-exploit-protection-smartscreen/README.md) (أساسي)، [WIN 05-01-05](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-05-app-control-enforcement-rollout/README.md) (متوسط)، [WIN 05-01-06](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-06-endpoint-protection-fault-hunt/README.md) (متقدم).
 
 <a id="topic-6.1.c"></a>
 ### 6.1.c — إعداد Credential Guard وإدارته (Configure and manage Credential Guard)
@@ -368,6 +370,7 @@ Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md)، القسم 5 للشرح بالإنجليزية.
 - أقسام مرتبطة: [3.1.c الافتراضية المتداخلة](03-virtual-machines.md#topic-3.1.c)، و[6.2.c مجموعة Protected Users](#topic-6.2.c)، و[6.2.d تقوية الـ Domain Controllers](#topic-6.2.d).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-07](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-07-osconfig-baseline-and-credential-guard/README.md) (أساسي)، [WIN 05-01-06](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-06-endpoint-protection-fault-hunt/README.md) (متقدم).
 
 <a id="topic-6.1.d"></a>
 ### 6.1.d — إعداد Microsoft Defender SmartScreen (Configure Microsoft Defender SmartScreen)
@@ -495,6 +498,7 @@ ZoneId=3
 - لا يوجد في المستودع بعد Lab مخصص لـ SmartScreen؛ أقرب مادة هي [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) و[Lab 02-03-02: استيراد خط أساس أمني وتفضيلات النهج](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-02-baseline-preferences-targeting/README.md) — المستوى المتوسط، لتوزيع الإعدادات بالـ Group Policy.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقسام مرتبطة: [6.1.e أمان النظام بالـ Group Policy](#topic-6.1.e)، و[6.1.h Defender for Servers](#topic-6.1.h)، و[1.4.a تطبيق الـ Group Policy](01-ad-ds.md#topic-1.4.a).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-04](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-04-app-control-exploit-protection-smartscreen/README.md) (أساسي)، [WIN 05-01-05](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-05-app-control-enforcement-rollout/README.md) (متوسط)، [WIN 05-01-06](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-06-endpoint-protection-fault-hunt/README.md) (متقدم).
 
 <a id="topic-6.1.e"></a>
 ### 6.1.e — تطبيق أمان نظام التشغيل باستخدام نهج المجموعة (Implement operating system security by using Group Policies)
@@ -759,6 +763,7 @@ CredentialGuardConfiguration           NotCompliant  Hardware requirement not me
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [2.2.b ضبط الإعدادات بـ Azure Arc](02-hybrid-workloads.md#topic-2.2.b)، و[6.1.e أمان النظام بالـ Group Policy](#topic-6.1.e)، و[6.1.b التحكم بالتطبيقات](#topic-6.1.b).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-07](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-07-osconfig-baseline-and-credential-guard/README.md) (أساسي)، [WIN 05-01-08](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-08-osconfig-drift-and-laps-rollout/README.md) (متوسط).
 
 <a id="topic-6.1.g"></a>
 ### 6.1.g — تطبيق حل كلمات مرور المسؤول المحلي في Windows (Implement Windows Local Administrator Password Solution)
@@ -893,6 +898,7 @@ AuthorizedDecryptor : CORP\GG-Tier1-Helpdesk
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.g.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md)، القسم 3 للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.d أمان الحسابات على RODC](01-ad-ds.md#topic-1.1.d)، و[6.1.f OSConfig](#topic-6.1.f)، و[6.2.g المجموعات الإدارية المدمجة](#topic-6.2.g).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-08](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-08-osconfig-drift-and-laps-rollout/README.md) (متوسط)، [WIN 05-01-10](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-10-dc-hardening-audit-hunt/README.md) (متقدم).
 
 <a id="topic-6.1.h"></a>
 ### 6.1.h — إعداد Defender for Servers وإدارته (Configure and manage Defender for Servers)
@@ -1026,6 +1032,7 @@ Normal        True                      12/22/2026 06:10:44
 - لا يوجد في المستودع بعد Lab مخصص لـ Defender for Servers؛ أقرب مادة هي [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) و[Lab 05-01-03: انحراف خط الأساس وOSConfig](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-03-baseline-drift-and-exploit-protection/README.md) — المستوى المتقدم.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.1.h.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقسام مرتبطة: [2.2.a الـ Servers في Azure Arc](02-hybrid-workloads.md#topic-2.2.a)، و[2.2.c امتدادات الـ VMs](02-hybrid-workloads.md#topic-2.2.c)، و[2.2.d Azure Update Manager](02-hybrid-workloads.md#topic-2.2.d).
+- Labs إضافية لهذا الموضوع: [WIN 06-06-01](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-01-defender-for-servers-and-password-protection/README.md) (أساسي)، [WIN 06-06-03](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-03-hybrid-security-rollout-tickets/README.md) (متوسط)، [WIN 06-06-05](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-05-hybrid-security-fault-hunt/README.md) (متقدم).
 
 <a id="topic-6.1.i"></a>
 ### 6.1.i — إدارة جدار Windows الناري بما فيه قواعد أمان الاتصال (Manage Windows Firewall, including connection security rules)
@@ -1276,6 +1283,7 @@ MinPasswordLength MaxPasswordAge LockoutThreshold
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: الـ OUs والمستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.a مستخدمو AD DS ومجموعاته](01-ad-ds.md#topic-1.3.a)، و[6.2.b Entra Password Protection](#topic-6.2.b)، و[6.2.f خيارات أمان الحسابات](#topic-6.2.f).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-09](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-09-domain-controller-hardening/README.md) (أساسي).
 
 <a id="topic-6.2.b"></a>
 ### 6.2.b — تطبيق Microsoft Entra Password Protection لـ AD DS (Implement Microsoft Entra Password Protection for AD DS)
@@ -1404,6 +1412,7 @@ PasswordSetErrors               : 0
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-02: المصادقة وKerberos](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.2.a الـ Password Policies](#topic-6.2.a)، و[1.2.c الـ Replication](01-ad-ds.md#topic-1.2.c).
+- Labs إضافية لهذا الموضوع: [WIN 06-06-01](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-01-defender-for-servers-and-password-protection/README.md) (أساسي)، [WIN 06-06-03](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-03-hybrid-security-rollout-tickets/README.md) (متوسط)، [WIN 06-06-05](../../../windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/labs/win-lab-06-06-05-hybrid-security-fault-hunt/README.md) (متقدم).
 
 <a id="topic-6.2.c"></a>
 ### 6.2.c — إدارة المستخدمين المحميين (Manage protected users)
@@ -1532,6 +1541,7 @@ wevtutil sl Microsoft-Windows-Authentication/ProtectedUserFailures-DomainControl
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-02: المصادقة وKerberos](../../../windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) و[الوحدة 02-02: المستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.1.c Credential Guard](#topic-6.1.c)، و[6.2.e تقييد الوصول إلى الـ Domain Controllers](#topic-6.2.e)، و[6.2.i بروتوكولات المصادقة](#topic-6.2.i).
+- Labs إضافية لهذا الموضوع: [WIN 02-02-05](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-05-delegation-and-protected-users-rollout/README.md) (متوسط).
 
 <a id="topic-6.2.d"></a>
 ### 6.2.d — تقوية وحدات التحكم بالمجال (Harden domain controllers)
@@ -1667,6 +1677,7 @@ TimeCreated          Message
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) و[الوحدة 05-03: البنية التحتية للمفتاح العام والشهادات](../../../windows-server/05-security-and-troubleshooting/03-pki-and-certificates/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.a نشر الـ Domain Controllers](01-ad-ds.md#topic-1.1.a)، و[1.1.c RODC](01-ad-ds.md#topic-1.1.c)، و[6.2.e تقييد الوصول إلى الـ Domain Controllers](#topic-6.2.e).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-09](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-09-domain-controller-hardening/README.md) (أساسي)، [WIN 05-01-10](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-10-dc-hardening-audit-hunt/README.md) (متقدم).
 
 <a id="topic-6.2.e"></a>
 ### 6.2.e — تقييد الوصول إلى وحدات التحكم بالمجال (Restrict access to domain controllers)
@@ -1789,6 +1800,7 @@ CN=adm0-alice,OU=Tier0,OU=Admin,DC=corp,DC=example,DC=com
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md)، القسم 4 (نموذج الطبقات) للشرح بالإنجليزية.
 - أقسام مرتبطة: [6.2.d تقوية الـ Domain Controllers](#topic-6.2.d)، و[6.2.g المجموعات الإدارية المدمجة](#topic-6.2.g)، و[2.1.d الوصول بسطح المكتب البعيد](02-hybrid-workloads.md#topic-2.1.d).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-09](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-09-domain-controller-hardening/README.md) (أساسي)، [WIN 05-01-10](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-10-dc-hardening-audit-hunt/README.md) (متقدم).
 
 <a id="topic-6.2.f"></a>
 ### 6.2.f — إعداد خيارات الأمان لحسابات المستخدمين (Configure security options for user accounts)
@@ -1921,6 +1933,7 @@ j.doe          8/14/2026 09:12:40
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: الـ OUs والمستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.a مستخدمو AD DS ومجموعاته](01-ad-ds.md#topic-1.3.a)، و[1.3.c حسابات الخدمات](01-ad-ds.md#topic-1.3.c)، و[6.2.c Protected Users](#topic-6.2.c).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-09](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-09-domain-controller-hardening/README.md) (أساسي)، [WIN 05-01-10](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-10-dc-hardening-audit-hunt/README.md) (متقدم).
 
 <a id="topic-6.2.g"></a>
 ### 6.2.g — إعداد خيارات الأمان للمجموعات الإدارية المدمجة (Configure security options for built-in administrative groups)
@@ -2049,6 +2062,7 @@ DnsAdmins             1 adm1-dnsteam
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.g.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 05-01: التقوية وSecurity Policies](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) و[الوحدة 02-02: المستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.a مستخدمو AD DS ومجموعاته](01-ad-ds.md#topic-1.3.a)، و[6.2.e تقييد الوصول إلى الـ Domain Controllers](#topic-6.2.e)، و[6.2.h تفويض الإدارة](#topic-6.2.h).
+- Labs إضافية لهذا الموضوع: [WIN 05-01-09](../../../windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/labs/win-lab-05-01-09-domain-controller-hardening/README.md) (أساسي).
 
 <a id="topic-6.2.h"></a>
 ### 6.2.h — إدارة التفويض في AD (Manage AD delegation)
@@ -2176,6 +2190,7 @@ CORP\DL-Helpdesk-Sales-ResetPwd    WriteProperty         28630ebf-41d5-11d1-a9c1
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/6.2.h.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: الـ OUs والمستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.a مستخدمو AD DS ومجموعاته](01-ad-ds.md#topic-1.3.a)، و[2.1.b JEA](02-hybrid-workloads.md#topic-2.1.b)، و[6.2.g المجموعات الإدارية المدمجة](#topic-6.2.g).
+- Labs إضافية لهذا الموضوع: [WIN 02-02-05](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-05-delegation-and-protected-users-rollout/README.md) (متوسط).
 
 <a id="topic-6.2.i"></a>
 ### 6.2.i — إدارة بروتوكولات المصادقة وطرقها في AD DS (Manage authentication protocols and methods for AD DS)

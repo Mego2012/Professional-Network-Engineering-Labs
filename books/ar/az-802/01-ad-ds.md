@@ -296,6 +296,7 @@ IPv4Address     : 10.50.1.4
 - [Lab 02-04-02: تصميم Topology المواقع](../../../windows-server/02-active-directory/04-fsmo-and-replication/labs/win-lab-02-04-02-site-topology-design/README.md) — المستوى المتوسط، ويطبق فكرة الموقع البعيد ورابطه.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.1.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - أقسام مرتبطة: [1.1.a النشر المحلي](#topic-1.1.a)، و[1.2.b المواقع](#topic-1.2.b).
+- Labs إضافية لهذا الموضوع: [WIN 06-01-01](../../../windows-server/06-hybrid-and-azure/01-hybrid-identity/labs/win-lab-06-01-01-azure-dc-foundation/README.md) (أساسي)، [WIN 06-01-02](../../../windows-server/06-hybrid-and-azure/01-hybrid-identity/labs/win-lab-06-01-02-hq-to-azure-dc-extension/README.md) (متوسط)، [WIN 06-01-03](../../../windows-server/06-hybrid-and-azure/01-hybrid-identity/labs/win-lab-06-01-03-azure-rodc-and-site-fault-hunt/README.md) (متقدم).
 
 <a id="topic-1.1.c"></a>
 ### 1.1.c — نشر وحدات التحكم للقراءة فقط (Deploy Read-Only Domain Controllers (RODCs))
@@ -431,6 +432,7 @@ DC=corp,DC=example,DC=com
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.1.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-01: نشر خدمات Domain Active Directory](../../../windows-server/02-active-directory/01-adds-deployment/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.d أمان الحسابات على RODC](#topic-1.1.d)، و[1.2.b المواقع](#topic-1.2.b).
+- Labs إضافية لهذا الموضوع: [WIN 02-01-04](../../../windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-04-rodc-install-and-prp-basics/README.md) (أساسي)، [WIN 06-01-03](../../../windows-server/06-hybrid-and-azure/01-hybrid-identity/labs/win-lab-06-01-03-azure-rodc-and-site-fault-hunt/README.md) (متقدم).
 
 <a id="topic-1.1.d"></a>
 ### 1.1.d — إدارة أمان الحسابات على RODC (Manage account security on an RODC)
@@ -552,6 +554,7 @@ BR1-PC07$
 - بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.1.d.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-01: نشر خدمات Domain Active Directory](../../../windows-server/02-active-directory/01-adds-deployment/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.c نشر RODC](#topic-1.1.c)، و[الفصل 6: تأمين البنية](06-security.md) لحماية الحسابات المميزة.
+- Labs إضافية لهذا الموضوع: [WIN 02-01-04](../../../windows-server/02-active-directory/01-adds-deployment/labs/win-lab-02-01-04-rodc-install-and-prp-basics/README.md) (أساسي)، [WIN 06-01-03](../../../windows-server/06-hybrid-and-azure/01-hybrid-identity/labs/win-lab-06-01-03-azure-rodc-and-site-fault-hunt/README.md) (متقدم).
 
 <a id="topic-1.1.e"></a>
 ### 1.1.e — إدارة أدوار FSMO واستكشاف أعطالها (Manage and troubleshoot Flexible Single-Master Operations (FSMO) roles)
@@ -696,6 +699,7 @@ ntdsutil: quit
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.1.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-04: أدوار FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.1.a النشر المحلي](#topic-1.1.a)، و[1.2.c النسخ](#topic-1.2.c)، و[الفصل 7: استكشاف أعطال التوقيت والاستعادة](07-monitoring-troubleshooting.md).
+- Labs إضافية لهذا الموضوع: [WIN 06-01-02](../../../windows-server/06-hybrid-and-azure/01-hybrid-identity/labs/win-lab-06-01-02-hq-to-azure-dc-extension/README.md) (متوسط).
 
 <a id="topic-1.2.a"></a>
 ### 1.2.a — إعداد علاقات الثقة بين المجالات والغابات (Configure domain and forest trust relationships)
@@ -831,6 +835,7 @@ The command completed successfully.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.2.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-05: الثقات ودمج DNS](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.b إدارة المستخدمين والمجموعات عبر الـ Domains والـ Forests](#topic-1.3.b).
+- Labs إضافية لهذا الموضوع: [WIN 02-05-04](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-04-child-domain-trust-and-cross-domain-groups/README.md) (أساسي).
 
 <a id="topic-1.2.b"></a>
 ### 1.2.b — إعداد مواقع AD DS وإدارتها (Configure and manage AD DS sites)
@@ -947,6 +952,7 @@ The command completed successfully.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.2.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-04: أدوار FSMO والمواقع والنسخ](../../../windows-server/02-active-directory/04-fsmo-and-replication/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.2.c الـ Replication](#topic-1.2.c)، و[1.1.b الـ Domain Controllers في Azure](#topic-1.1.b).
+- Labs إضافية لهذا الموضوع: [WIN 06-01-02](../../../windows-server/06-hybrid-and-azure/01-hybrid-identity/labs/win-lab-06-01-02-hq-to-azure-dc-extension/README.md) (متوسط)، [WIN 06-01-03](../../../windows-server/06-hybrid-and-azure/01-hybrid-identity/labs/win-lab-06-01-03-azure-rodc-and-site-fault-hunt/README.md) (متقدم).
 
 <a id="topic-1.2.c"></a>
 ### 1.2.c — إعداد النسخ المتماثل في AD DS وإدارته (Configure and manage AD DS replication)
@@ -1215,6 +1221,7 @@ GG-Finance-Analysts
 - بنك الأسئلة: [23 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.3.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: OUs والمستخدمون والمجموعات وحسابات الخدمات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.b البيئات متعددة الـ Domains والـ Forests](#topic-1.3.b)، و[الفصل 6: تفويض AD وأمان الحسابات](06-security.md).
+- Labs إضافية لهذا الموضوع: [WIN 02-02-04](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-04-service-accounts-and-group-hygiene/README.md) (متقدم).
 
 <a id="topic-1.3.b"></a>
 ### 1.3.b — إدارة المستخدمين والمجموعات في البيئات متعددة المجالات أو الغابات (Manage users and groups in multi-domain or multi-forest environments)
@@ -1356,6 +1363,7 @@ S-1-5-21-1111111111-2222222222-3333333333-1108
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.3.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: OUs والمستخدمون والمجموعات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) و[الوحدة 02-05: الثقات ودمج DNS](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.2.a الثقة](#topic-1.2.a)، و[1.3.a المستخدمون والمجموعات](#topic-1.3.a).
+- Labs إضافية لهذا الموضوع: [WIN 02-05-04](../../../windows-server/02-active-directory/05-trusts-and-dns-integration/labs/win-lab-02-05-04-child-domain-trust-and-cross-domain-groups/README.md) (أساسي).
 
 <a id="topic-1.3.c"></a>
 ### 1.3.c — اختيار حسابات الخدمات وإدارتها (Select and manage service accounts)
@@ -1489,6 +1497,7 @@ PrincipalsAllowedToRetrieveManagedPassword : {CN=GG-gMSA-Web-Hosts,OU=Groups,OU=
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.3.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-02: OUs والمستخدمون والمجموعات وحسابات الخدمات](../../../windows-server/02-active-directory/02-ous-users-and-groups/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.3.a المستخدمون والمجموعات](#topic-1.3.a)، و[الفصل 6: بروتوكولات المصادقة وأمان الحسابات](06-security.md).
+- Labs إضافية لهذا الموضوع: [WIN 02-02-04](../../../windows-server/02-active-directory/02-ous-users-and-groups/labs/win-lab-02-02-04-service-accounts-and-group-hygiene/README.md) (متقدم).
 
 <a id="topic-1.4.a"></a>
 ### 1.4.a — تطبيق نهج المجموعة (Implement Group Policy)
@@ -1625,6 +1634,7 @@ C:\> gpresult /r /scope:computer
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.4.a.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-03: الـ Group Policy](../../../windows-server/02-active-directory/03-group-policy/README.md) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.4.b تفضيلات الـ Group Policy](#topic-1.4.b)، و[الفصل 6: أمان النظام بالـ Group Policy](06-security.md).
+- Labs إضافية لهذا الموضوع: [WIN 02-03-04](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-04-gpp-items-actions-and-common-options/README.md) (أساسي).
 
 <a id="topic-1.4.b"></a>
 ### 1.4.b — تطبيق تفضيلات نهج المجموعة (Implement Group Policy preferences)
@@ -1759,4 +1769,5 @@ OK           F:        \\fs01.corp.example.com\Finance     Microsoft Windows Net
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/1.4.b.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [الوحدة 02-03: الـ Group Policy](../../../windows-server/02-active-directory/03-group-policy/README.md) (قسم Policies vs Preferences) للشرح بالإنجليزية.
 - أقسام مرتبطة: [1.4.a تطبيق الـ Group Policy](#topic-1.4.a)، و[1.3.c حسابات الخدمات](#topic-1.3.c)، و[الفصل 6: Windows LAPS](06-security.md).
+- Labs إضافية لهذا الموضوع: [WIN 02-03-04](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-04-gpp-items-actions-and-common-options/README.md) (أساسي)، [WIN 02-03-05](../../../windows-server/02-active-directory/03-group-policy/labs/win-lab-02-03-05-gpp-troubleshooting-and-cpassword-audit/README.md) (متقدم).
 

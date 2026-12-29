@@ -588,6 +588,7 @@ flowchart LR
 - [وحدة 03-01: DNS Server](../../../windows-server/03-network-services/01-dns-server/README.md) — أقرب وحدة، وفيها المعيدات الشرطية وذكر Azure DNS Private Resolver.
 - [Lab 03-01: مناطق DNS والتوجيه الشرطي](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-dns-zones-dnssec/README.md) — المستوى الأساسي، لتطبيق المعيد الشرطي الذي يقوم عليه الحل الهجين.
 - القسم [4.1.c](#topic-4.1.c) لإعادة التوجيه، والقسم [4.2.b](#topic-4.2.b) لعناوين الشبكات الافتراضية.
+- Labs إضافية لهذا الموضوع: [WIN 06-04-01](../../../windows-server/06-hybrid-and-azure/04-hybrid-networking/labs/win-lab-06-04-01-hybrid-dns-private-resolver-basics/README.md) (أساسي)، [WIN 06-04-02](../../../windows-server/06-hybrid-and-azure/04-hybrid-networking/labs/win-lab-06-04-02-rras-s2s-vpn-hybrid-dns/README.md) (متوسط)، [WIN 06-04-03](../../../windows-server/06-hybrid-and-azure/04-hybrid-networking/labs/win-lab-06-04-03-hybrid-dns-ip-fault-hunt/README.md) (متقدم).
 
 <a id="topic-4.1.e"></a>
 ### 4.1.e — تنفيذ سياسات DNS (Implement DNS policies)
@@ -736,6 +737,7 @@ flowchart TD
 - [Lab 03-01-02: DNS المنقسم بالـ Policies وتفويض المنطقة الفرعية وأمان النقل](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-02-dns-split-brain-delegation/README.md) — المستوى المتوسط.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.1.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-01: DNS Server](../../../windows-server/03-network-services/01-dns-server/README.md) للشرح بالإنجليزية.
+- Labs إضافية لهذا الموضوع: [WIN 03-01-05](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-05-dns-policy-fault-hunt/README.md) (متقدم).
 
 <a id="topic-4.1.f"></a>
 ### 4.1.f — تنفيذ امتدادات أمان DNS (Implement DNS security extensions (DNSSEC))
@@ -877,6 +879,7 @@ sequenceDiagram
 - [Lab 03-01-03: البحث عن أعطال حل الأسماء — بما فيها DNSSEC](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-03-dns-resolution-failure-hunt/README.md) — المستوى المتقدم.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.1.f.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-01: DNS Server](../../../windows-server/03-network-services/01-dns-server/README.md) للشرح بالإنجليزية.
+- Labs إضافية لهذا الموضوع: [WIN 03-01-04](../../../windows-server/03-network-services/01-dns-server/labs/win-lab-03-01-04-dnssec-signing-validation-nrpt/README.md) (متوسط).
 
 <a id="topic-4.2.a"></a>
 ### 4.2.a — تنفيذ دور خادم DHCP وإعداده (Implement and configure the Dynamic Host Configuration Protocol (DHCP) server role)
@@ -1146,6 +1149,7 @@ flowchart TD
 - [وحدة 03-02: DHCP وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/README.md) — أقرب وحدة، وفيها جدول أعطال DHCP وIPAM لتتبع مساحات العناوين.
 - [Lab 03-02-03: استعادة حالة Failover واحتواء DHCP المارق](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-03-dhcp-failover-recovery-rogue/README.md) — المستوى المتقدم، للجزء المحلي من استكشاف الأعطال.
 - القسم [4.1.d](#topic-4.1.d) لإعداد DNS في الشبكات الافتراضية.
+- Labs إضافية لهذا الموضوع: [WIN 06-04-01](../../../windows-server/06-hybrid-and-azure/04-hybrid-networking/labs/win-lab-06-04-01-hybrid-dns-private-resolver-basics/README.md) (أساسي)، [WIN 06-04-02](../../../windows-server/06-hybrid-and-azure/04-hybrid-networking/labs/win-lab-06-04-02-rras-s2s-vpn-hybrid-dns/README.md) (متوسط)، [WIN 06-04-03](../../../windows-server/06-hybrid-and-azure/04-hybrid-networking/labs/win-lab-06-04-03-hybrid-dns-ip-fault-hunt/README.md) (متقدم).
 
 <a id="topic-4.2.c"></a>
 ### 4.2.c — إنشاء نطاقات DHCP وإدارتها (Create and manage DHCP scopes)
@@ -1266,6 +1270,7 @@ flowchart LR
 - [Lab 03-02-02: تصميم DHCP متعدد النطاقات بالـ Policies والنطاق الفائق والحجوزات وترحيل DHCPv6](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-02-dhcp-multiscope-policies-ipv6/README.md) — المستوى المتوسط.
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.2.c.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-02: DHCP وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/README.md) للشرح بالإنجليزية.
+- Labs إضافية لهذا الموضوع: [WIN 03-02-05](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-05-dhcp-scope-fault-hunt/README.md) (متقدم).
 
 <a id="topic-4.2.d"></a>
 ### 4.2.d — إنشاء حجوزات عناوين IP (Create IP reservations)
@@ -1529,3 +1534,4 @@ stateDiagram-v2
 - بنك الأسئلة: [22 سؤالاً تدريبياً أصلياً لهذا الموضوع](../../../questions/az-802/4.2.e.yaml)، وتظهر أيضاً في [محاكي الامتحانات](../../../exam/index.html).
 - [وحدة 03-02: DHCP وIPAM](../../../windows-server/03-network-services/02-dhcp-and-ipam/README.md) للشرح بالإنجليزية.
 - الـ Relay Agent بعنوانين من جهة الموجه: [كتاب CCNA — القسم 4.6](../ccna-200-301-v1.1/04-ip-services.md#topic-4.6).
+- Labs إضافية لهذا الموضوع: [WIN 03-02-04](../../../windows-server/03-network-services/02-dhcp-and-ipam/labs/win-lab-03-02-04-dhcp-hot-standby-failover-operations/README.md) (متوسط).
