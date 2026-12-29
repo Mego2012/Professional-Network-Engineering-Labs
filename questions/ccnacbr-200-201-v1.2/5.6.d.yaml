@@ -1,0 +1,551 @@
+certification: ccnacbr-200-201-v1.2
+topic: 5.6.d
+questions:
+- id: ccnacbr-200-201-v1.2-5.6.d-q0001
+  difficulty: easy
+  type: single
+  question: Which category of data is classed as volatile in SP 800-86?
+  choices:
+  - id: A
+    text: Data stored on an internal hard disk that is mounted by the operating system
+    explanation: Incorrect. Non-volatile.
+  - id: B
+    text: Data lost when the system is powered down, such as RAM contents
+    explanation: Correct. Volatile data does not survive power loss.
+  - id: C
+    text: Data on a backup tape
+    explanation: Incorrect. Non-volatile.
+  - id: D
+    text: Data in a printed report
+    explanation: Incorrect. Not digital storage.
+  answer:
+  - B
+  explanation: SP 800-86 distinguishes volatile (memory, network state, processes) from non-volatile (disks, removable media)
+    data.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0002
+  difficulty: easy
+  type: single
+  question: Which of these is an example of volatile data on a running Windows host?
+  choices:
+  - id: A
+    text: The list of currently logged-on users
+    explanation: Correct. Sessions end at logoff or shutdown.
+  - id: B
+    text: The NTFS master file table on disk
+    explanation: Incorrect. Stored on disk.
+  - id: C
+    text: The installed program list in the registry hive file
+    explanation: Incorrect. Stored on disk.
+  - id: D
+    text: The Windows event log files
+    explanation: Incorrect. Stored on disk.
+  answer:
+  - A
+  explanation: Logged-on users, connections, processes and clipboard contents are volatile.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0003
+  difficulty: easy
+  type: single
+  question: Why should responders run collection tools from trusted external media instead of the suspect's own binaries?
+  choices:
+  - id: A
+    text: Because the suspect's binaries are always slower than external tools
+    explanation: Incorrect. Speed is not the reason.
+  - id: B
+    text: Because the suspect's binaries are encrypted
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Because it is required to boot the system
+    explanation: Incorrect. Not related.
+  - id: D
+    text: Attackers may have replaced system tools with versions that hide activity
+    explanation: Correct. Rootkits can modify commands such as ps or netstat.
+  answer:
+  - D
+  explanation: Trusted, statically linked tools reduce reliance on a possibly compromised system.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0004
+  difficulty: easy
+  type: single
+  question: Which Linux command lists listening and established sockets with owning processes during volatile collection?
+  choices:
+  - id: A
+    text: df -h
+    explanation: Incorrect. Shows disk usage.
+  - id: B
+    text: uname -r
+    explanation: Incorrect. Shows kernel release.
+  - id: C
+    text: ss -tanp
+    explanation: Correct. Shows TCP sockets, numeric addresses and processes.
+  - id: D
+    text: chmod 600
+    explanation: Incorrect. Changes permissions.
+  answer:
+  - C
+  explanation: Network state such as connections and listeners is volatile and should be captured early.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0005
+  difficulty: easy
+  type: single
+  question: Which tool is used to acquire physical memory from a Windows system?
+  choices:
+  - id: A
+    text: Notepad
+    explanation: Incorrect. Text editor.
+  - id: B
+    text: WinPmem
+    explanation: Correct. A memory acquisition tool for Windows.
+  - id: C
+    text: Disk Cleanup
+    explanation: Incorrect. Deletes files.
+  - id: D
+    text: Paint
+    explanation: Incorrect. Image editor.
+  answer:
+  - B
+  explanation: Other examples include AVML and LiME for Linux; the capture is then analysed with frameworks such as Volatility.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0006
+  difficulty: easy
+  type: single
+  question: Which volatile item can reveal recently resolved hostnames on a Windows host?
+  choices:
+  - id: A
+    text: The DNS resolver cache
+    explanation: Correct. ipconfig /displaydns shows cached entries.
+  - id: B
+    text: The BIOS version string
+    explanation: Incorrect. Not related to DNS.
+  - id: C
+    text: The page file size setting
+    explanation: Incorrect. Configuration.
+  - id: D
+    text: The desktop wallpaper
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - A
+  explanation: DNS cache entries help identify C2 domains contacted recently.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0007
+  difficulty: medium
+  type: single
+  question: Why is volatile memory often the only place to find certain evidence?
+  choices:
+  - id: A
+    text: Because operating systems store all user files only in memory and never on disk
+    explanation: Incorrect. Files are stored on disk.
+  - id: B
+    text: Because memory is always encrypted
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Because disk images are not admissible
+    explanation: Incorrect. They are.
+  - id: D
+    text: Fileless malware, decrypted data and keys may never be written to disk
+    explanation: Correct. Memory-resident artefacts disappear at power-off.
+  answer:
+  - D
+  explanation: Memory analysis can find injected code, network artefacts and credentials that disk analysis misses.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO volatile data items are most useful to identify a backdoor communicating with an attacker? (Choose two.)
+  choices:
+  - id: A
+    text: The installed fonts list
+    explanation: Incorrect. Irrelevant.
+  - id: B
+    text: Active network connections with owning process IDs
+    explanation: Correct. Links traffic to a process.
+  - id: C
+    text: The screen resolution
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: Running processes with parent process and command line
+    explanation: Correct. Reveals suspicious process chains.
+  - id: E
+    text: The keyboard layout
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - B
+  - D
+  explanation: Combining connections and processes ties network activity to code.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0009
+  difficulty: medium
+  type: single
+  question: Refer to the exhibit. Which line deserves the closest attention?
+  exhibit: |
+    $ ss -tanp | grep ESTAB
+    ESTAB 0 0 10.10.20.15:22     10.10.99.4:51122    users:(("sshd",pid=1201))
+    ESTAB 0 0 10.10.20.15:5432   10.10.30.11:40210   users:(("postgres",pid=877))
+    ESTAB 0 0 10.10.20.15:49822  203.0.113.140:443   users:(("kworkerd",pid=3310))
+    ESTAB 0 0 10.10.20.15:41010  10.10.0.53:53       users:(("systemd-resolve",pid=612))
+  choices:
+  - id: A
+    text: sshd from the admin subnet
+    explanation: Incorrect. Expected admin access.
+  - id: B
+    text: postgres from the app tier
+    explanation: Incorrect. Expected database traffic.
+  - id: C
+    text: The 'kworkerd' process connected to 203.0.113.140:443
+    explanation: Correct. A user-space process mimicking a kernel thread name with an external TLS session is suspicious.
+  - id: D
+    text: systemd-resolve to the internal DNS server
+    explanation: Incorrect. Expected name resolution.
+  answer:
+  - C
+  explanation: Masquerading names plus external connections are classic indicators; collect memory and process details for
+    pid 3310.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0010
+  difficulty: medium
+  type: single
+  question: Which Windows command shows network connections together with owning process IDs?
+  choices:
+  - id: A
+    text: ipconfig /release
+    explanation: Incorrect. Releases DHCP lease; it changes state.
+  - id: B
+    text: netstat -ano
+    explanation: Correct. Lists connections, numeric addresses and PIDs.
+  - id: C
+    text: chkdsk /f
+    explanation: Incorrect. Repairs disk; changes data.
+  - id: D
+    text: 'format c:'
+    explanation: Incorrect. Destroys data.
+  answer:
+  - B
+  explanation: Get-NetTCPConnection in PowerShell provides similar information.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0011
+  difficulty: medium
+  type: single
+  question: Why should volatile collection be scripted in advance?
+  choices:
+  - id: A
+    text: Because scripts bypass the need to record what was collected in the case notes
+    explanation: Incorrect. Documentation is still required.
+  - id: B
+    text: Because scripts make data non-volatile
+    explanation: Incorrect. They do not.
+  - id: C
+    text: Because scripts run without changing memory
+    explanation: Incorrect. Any execution changes memory.
+  - id: D
+    text: Scripts make collection fast, consistent and documented
+    explanation: Correct. Repeatable procedures reduce mistakes and footprint.
+  answer:
+  - D
+  explanation: A tested live-response script is a preparation item.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0012
+  difficulty: medium
+  type: single
+  question: Which volatile item helps show which files a suspicious process is using?
+  choices:
+  - id: A
+    text: The system's hostname
+    explanation: Incorrect. Does not show file use.
+  - id: B
+    text: The motherboard serial number
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: The list of open files and handles
+    explanation: Correct. lsof on Linux, handle tools on Windows.
+  - id: D
+    text: The time zone and regional format settings
+    explanation: Incorrect. Context, not file use.
+  answer:
+  - C
+  explanation: Open files can reveal staging directories, log files written by malware or data being exfiltrated.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0013
+  difficulty: medium
+  type: single
+  question: Why should a responder avoid installing software on a suspect system before collecting volatile data?
+  choices:
+  - id: A
+    text: Installation overwrites memory and disk areas that may hold evidence
+    explanation: Correct. Footprint should be minimal.
+  - id: B
+    text: Because installation automatically notifies the attacker's command-and-control server by email
+    explanation: Incorrect. Not inherent.
+  - id: C
+    text: Because installers cannot run on compromised systems
+    explanation: Incorrect. They can.
+  - id: D
+    text: Because installation requires the Internet
+    explanation: Incorrect. Not always.
+  answer:
+  - A
+  explanation: Use portable tools from external media to minimize changes.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0014
+  difficulty: medium
+  type: single
+  question: Which Linux source lists kernel modules that may reveal a rootkit during volatile collection?
+  choices:
+  - id: A
+    text: /etc/hostname and /etc/hosts
+    explanation: Incorrect. Hostname only.
+  - id: B
+    text: lsmod or /proc/modules
+    explanation: Correct. Lists loaded modules (though rootkits may hide).
+  - id: C
+    text: /etc/motd
+    explanation: Incorrect. Login message.
+  - id: D
+    text: ~/.bash_logout
+    explanation: Incorrect. Logout script.
+  answer:
+  - B
+  explanation: Compare with memory analysis because rootkits can hide from live listings.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0015
+  difficulty: medium
+  type: single
+  question: What is the main limitation of live volatile data collection on a system with a kernel rootkit?
+  choices:
+  - id: A
+    text: The rootkit may hide processes, files and connections from live tools
+    explanation: Correct. Memory image analysis offline is more reliable.
+  - id: B
+    text: Live collection always crashes systems with a rootkit installed
+    explanation: Incorrect. Not always.
+  - id: C
+    text: Rootkits encrypt all memory
+    explanation: Incorrect. Not generally.
+  - id: D
+    text: Live tools show more than memory analysis
+    explanation: Incorrect. The opposite is often true.
+  answer:
+  - A
+  explanation: Offline memory analysis compares structures and can reveal hidden objects.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0016
+  difficulty: medium
+  type: single
+  question: Which volatile data source could show recently used commands by an attacker in an active Linux shell session?
+  choices:
+  - id: A
+    text: The /etc/passwd file and its shadow companion
+    explanation: Incorrect. Account list, not commands.
+  - id: B
+    text: The GRUB configuration
+    explanation: Incorrect. Boot configuration.
+  - id: C
+    text: The package database
+    explanation: Incorrect. Installed packages.
+  - id: D
+    text: The memory of the running shell process
+    explanation: Correct. History may not yet be written to disk.
+  answer:
+  - D
+  explanation: Bash writes history on exit; memory may hold the current session's commands.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0017
+  difficulty: hard
+  type: single
+  question: A responder must collect volatile data from a production database server that cannot be rebooted or slowed significantly.
+    Which approach is best?
+  choices:
+  - id: A
+    text: Pull the power cord to freeze the state, then image the disk
+    explanation: Incorrect. Loses volatile data and causes an outage.
+  - id: B
+    text: Skip collection because production systems are exempt from forensic procedures
+    explanation: Incorrect. Not true.
+  - id: C
+    text: A minimal scripted collection with trusted tools, then a memory capture at a low-impact moment
+    explanation: Correct. Balances evidence needs with availability.
+  - id: D
+    text: Install a full forensic suite on the server
+    explanation: Incorrect. Large footprint.
+  answer:
+  - C
+  explanation: Availability needs and evidence needs must be balanced and documented.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO practices make volatile data collection results defensible? (Choose two.)
+  choices:
+  - id: A
+    text: Running commands interactively without notes
+    explanation: Incorrect. No record.
+  - id: B
+    text: Recording each command, its start time and the tool's hash
+    explanation: Correct. Documents exactly what was done.
+  - id: C
+    text: Saving output on the suspect disk
+    explanation: Incorrect. Overwrites evidence.
+  - id: D
+    text: Rebooting between commands
+    explanation: Incorrect. Destroys state.
+  - id: E
+    text: Hashing the output files immediately after collection
+    explanation: Correct. Establishes integrity.
+  answer:
+  - B
+  - E
+  explanation: Documentation and integrity are essential for volatile evidence that cannot be re-collected.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0019
+  difficulty: hard
+  type: single
+  question: An analyst captures memory from a laptop with full-disk encryption that is currently unlocked. Why is the memory
+    image particularly valuable?
+  choices:
+  - id: A
+    text: Because full-disk encryption stores a plaintext copy of the disk in the page file
+    explanation: Incorrect. Not how FDE works.
+  - id: B
+    text: Because memory images remove the encryption permanently
+    explanation: Incorrect. They do not.
+  - id: C
+    text: It may contain the encryption keys needed to access the disk later
+    explanation: Correct. Keys reside in RAM while unlocked.
+  - id: D
+    text: Because encrypted laptops have no other evidence
+    explanation: Incorrect. Not true.
+  answer:
+  - C
+  explanation: Powering off an encrypted device can make the disk inaccessible; capture memory first.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about remote volatile data collection through an EDR platform is accurate?
+  choices:
+  - id: A
+    text: EDR collection is automatically forensically sound and needs no documentation or integrity checks
+    explanation: Incorrect. Documentation still needed.
+  - id: B
+    text: EDR cannot collect volatile data
+    explanation: Incorrect. Many EDRs can.
+  - id: C
+    text: Remote collection never changes the endpoint
+    explanation: Incorrect. It does change state.
+  - id: D
+    text: It speeds collection, but the agent's actions and data handling must be documented like any other tool
+    explanation: Correct. Remote tools still need forensic discipline.
+  answer:
+  - D
+  explanation: Record the tool, version, actions and output hashes.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0021
+  difficulty: hard
+  type: single
+  question: Refer to the exhibit. What is the main concern with this collection command?
+  exhibit: |
+    C:\> C:\Windows\System32\netstat.exe -ano > C:\Users\Public\netstat.txt
+  choices:
+  - id: A
+    text: netstat cannot display process IDs on Windows, so the output will be incomplete
+    explanation: Incorrect. The -o switch shows PIDs.
+  - id: B
+    text: It uses the suspect's own binary and writes output to the suspect's disk
+    explanation: Correct. Both risk unreliable results and overwritten evidence.
+  - id: C
+    text: The output file name is too short
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: netstat changes the routing table
+    explanation: Incorrect. It reads, not modifies.
+  answer:
+  - B
+  explanation: Run trusted tools from external media and write to external storage.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.d-q0022
+  difficulty: hard
+  type: single
+  question: Why might a responder capture ARP and routing tables early in a suspected man-in-the-middle incident?
+  choices:
+  - id: A
+    text: Malicious ARP or route entries are volatile and prove redirection
+    explanation: Correct. They change or expire quickly.
+  - id: B
+    text: Because ARP tables are stored permanently on disk and are easy to collect at any time
+    explanation: Incorrect. They are volatile.
+  - id: C
+    text: Because routing tables contain user passwords
+    explanation: Incorrect. They do not.
+  - id: D
+    text: Because it fixes the attack
+    explanation: Incorrect. Collection is not remediation.
+  answer:
+  - A
+  explanation: ARP cache entries time out in minutes; capture them before they change.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://www.rfc-editor.org/rfc/rfc3227
+  source: original
