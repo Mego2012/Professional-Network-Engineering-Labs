@@ -1,0 +1,51 @@
+id: ccnacbr-lab-04-02-event-sources-and-alert-verdicts
+title: "Event sources and alert verdicts: map IDS, firewall, app-control, proxy, AV and NetFlow events and classify them"
+track: security
+module: 04-network-intrusion-analysis
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 4.1 Map the provided events to source technologies"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.2 Compare impact and no impact for these items"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.9 Interpret common artifact elements from an event to identify an alert"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.10 Interpret basic regular expressions"
+objectives:
+  - "ccnacbr-200-201-v1.2:4.1.a"
+  - "ccnacbr-200-201-v1.2:4.1.b"
+  - "ccnacbr-200-201-v1.2:4.1.c"
+  - "ccnacbr-200-201-v1.2:4.1.d"
+  - "ccnacbr-200-201-v1.2:4.1.e"
+  - "ccnacbr-200-201-v1.2:4.1.f"
+  - "ccnacbr-200-201-v1.2:4.2.a"
+  - "ccnacbr-200-201-v1.2:4.2.b"
+  - "ccnacbr-200-201-v1.2:4.2.c"
+  - "ccnacbr-200-201-v1.2:4.2.d"
+  - "ccnacbr-200-201-v1.2:4.2.e"
+  - "ccnacbr-200-201-v1.2:4.9.a"
+  - "ccnacbr-200-201-v1.2:4.9.b"
+  - "ccnacbr-200-201-v1.2:4.9.c"
+  - "ccnacbr-200-201-v1.2:4.9.d"
+  - "ccnacbr-200-201-v1.2:4.9.e"
+  - "ccnacbr-200-201-v1.2:4.9.f"
+  - "ccnacbr-200-201-v1.2:4.10"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V, KVM or VMware Workstation"
+  - "Ubuntu Desktop or Server 24.04 LTS (free) with suricata 7, tshark 4.x, softflowd, nfdump 1.7, clamav, jq (all free, apt)"
+  - "Python 3 with scapy 2.5+ (pip, free) to generate the capture"
+summary: >-
+  Generate a labelled capture of one morning in a small company, run Suricata, softflowd/nfdump and ClamAV on it,
+  combine the results with firewall, proxy, endpoint-AV and Sysmon samples, map every event to its source technology,
+  extract its artefacts, and classify each one as true/false positive, true/false negative or benign with its impact.
+nodes:
+  - name: ANALYST1
+    type: workstation
+    image: "Ubuntu 24.04 LTS (suricata, tshark, softflowd, nfdump, clamav, jq, python3 + scapy)"
+    role: "Single analysis VM; no network access needed after package installation"
+    config: scripts/gen_events_pcap.py
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet)", role: "Isolated segment, unused in this offline lab"}
+links:
+  - {a: "ANALYST1:eth0", b: "LAB-NET:port1", subnet: "10.0.10.0/24"}

@@ -1,0 +1,18 @@
+# Context the SOC uses to decide verdicts (all values are lab fiction).
+assets:
+  - {ip: 172.16.50.10, name: WEB1, role: "DMZ web server www.corp.example.com (PHP)", owner: web-team}
+  - {ip: 10.0.99.50, name: VSCAN1, role: "Authorised vulnerability scanner", owner: security-team}
+  - {ip: 10.0.10.21, name: PC-21, user: ana}
+  - {ip: 10.0.10.23, name: PC-23, user: omar}
+  - {ip: 10.0.10.24, name: PC-24, user: li}
+  - {ip: 10.0.10.31, name: PC-31, user: sam}
+schedules:
+  - {what: "VSCAN1 weekly DMZ scan", when: "Tuesdays 09:00-09:30 UTC"}   # 2027-01-12 is a Tuesday
+changes:
+  - {id: CHG-1042, what: "Deploy CorpUpdate agent (adds HKLM Run value CorpUpdate) to PC-2x", window: "2027-01-12 09:00-12:00 UTC"}
+policy:
+  - "Outbound SSH from user VLANs is prohibited; administrators use the jump host"
+  - "Web catalogue URLs use the parameter view=select-items (normal application behaviour)"
+threat_intel:
+  - {indicator: 203.0.113.66, note: "Seen in sqlmap campaigns against PHP sites"}
+  - {indicator: cdn-update.example.org, note: "Registered 3 days ago; not a known vendor domain"}
