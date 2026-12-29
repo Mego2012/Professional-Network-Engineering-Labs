@@ -1,0 +1,574 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.7.c
+questions:
+- id: ccnacbr-200-201-v1.2-4.7.c-q0001
+  difficulty: easy
+  type: single
+  question: In a client-to-server TCP connection, what kind of source port does the client normally use?
+  choices:
+  - id: A
+    text: The same well-known port as the service, such as 80 for HTTP, so the server knows which application to answer
+    explanation: Incorrect. Servers listen on well-known ports; clients usually use ephemeral ones.
+  - id: B
+    text: An ephemeral (dynamic) port chosen by the operating system
+    explanation: Correct. Clients pick a temporary high port for each connection.
+  - id: C
+    text: Port 0
+    explanation: Incorrect. Port 0 is reserved and not used for normal connections.
+  - id: D
+    text: Always port 1024
+    explanation: Incorrect. The port is chosen from a range, not fixed.
+  answer:
+  - B
+  explanation: Server = well-known destination port. Client = ephemeral source port.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0002
+  difficulty: easy
+  type: single
+  question: Which range does IANA define as the dynamic/private (ephemeral) port range?
+  choices:
+  - id: A
+    text: 0-1023, the range that most operating systems use for temporary client connections
+    explanation: Incorrect. 0-1023 are system (well-known) ports.
+  - id: B
+    text: 1024-49151 only
+    explanation: Incorrect. These are registered (user) ports.
+  - id: C
+    text: 49152-65535
+    explanation: Correct. RFC 6335 assigns 49152-65535 as dynamic/private ports.
+  - id: D
+    text: 65536-70000
+    explanation: Incorrect. Port numbers are 16-bit and stop at 65535.
+  answer:
+  - C
+  explanation: Operating systems may use other ephemeral ranges (Linux often 32768-60999), but IANA's is 49152-65535.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0003
+  difficulty: easy
+  type: single
+  question: Which Wireshark display filter matches TCP packets whose source port is 51544?
+  choices:
+  - id: A
+    text: tcp.port == 51544 && tcp.dstport == 51544, which matches only the source side of the session
+    explanation: Incorrect. This matches packets where the destination port is 51544.
+  - id: B
+    text: udp.srcport == 51544
+    explanation: Incorrect. That is for UDP.
+  - id: C
+    text: ip.src == 51544
+    explanation: Incorrect. ip.src expects an address.
+  - id: D
+    text: tcp.srcport == 51544
+    explanation: Correct. tcp.srcport is the TCP source port field.
+  answer:
+  - D
+  explanation: tcp.port matches either direction; tcp.srcport and tcp.dstport match one direction.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0004
+  difficulty: easy
+  type: single
+  question: In a server's reply to a client, which port appears as the source port?
+  choices:
+  - id: A
+    text: The service's well-known port, such as 443
+    explanation: 'Correct. Replies reverse the ports: server port becomes the source.'
+  - id: B
+    text: The client's ephemeral port, because the reply must come from the same port number the client used
+    explanation: Incorrect. The client's ephemeral port is the destination in the reply.
+  - id: C
+    text: A new random port for every reply packet
+    explanation: Incorrect. Replies keep the same port pair for the session.
+  - id: D
+    text: Port 0
+    explanation: Incorrect. Port 0 is not used.
+  answer:
+  - A
+  explanation: Each direction swaps source and destination ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0005
+  difficulty: easy
+  type: single
+  question: Why is the source port of a TCP SYN useful when correlating a PCAP with a firewall log?
+  choices:
+  - id: A
+    text: It contains the username of the client, which the firewall writes into its connection logs
+    explanation: Incorrect. Ports carry no user identity.
+  - id: B
+    text: Together with addresses and destination port it uniquely identifies the connection
+    explanation: Correct. The 5-tuple, including the source port, distinguishes concurrent connections.
+  - id: C
+    text: It reveals the application payload
+    explanation: Incorrect. Ports do not contain payload.
+  - id: D
+    text: It shows the TTL of the packet
+    explanation: Incorrect. TTL is a separate IP field.
+  answer:
+  - B
+  explanation: Source ports differentiate multiple connections between the same two hosts.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0006
+  difficulty: easy
+  type: single
+  question: Which header carries the source port?
+  choices:
+  - id: A
+    text: The IPv4 header, immediately after the source address field and before the destination address
+    explanation: Incorrect. IPv4 carries addresses, not ports.
+  - id: B
+    text: The Ethernet trailer
+    explanation: Incorrect. The trailer contains the frame check sequence.
+  - id: C
+    text: The transport-layer header (TCP or UDP)
+    explanation: Correct. Ports are Layer 4 fields.
+  - id: D
+    text: The DNS question section
+    explanation: Incorrect. DNS question sections contain names and types.
+  answer:
+  - C
+  explanation: Protocols without ports (ICMP) use other fields, such as type, code and identifier.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What is unusual about the source ports of these connections?
+  exhibit: |
+    10.101.3.15:4444 -> 10.101.2.10:445  [SYN]
+    10.101.3.15:4444 -> 10.101.2.11:445  [SYN]
+    10.101.3.15:4444 -> 10.101.2.12:445  [SYN]
+    10.101.3.15:4444 -> 10.101.2.13:445  [SYN]
+  choices:
+  - id: A
+    text: Nothing; operating systems always reuse the same source port for every connection to different servers
+    explanation: Incorrect. Systems change source ports per connection.
+  - id: B
+    text: The source ports are encrypted
+    explanation: Incorrect. Ports are never encrypted in TCP headers.
+  - id: C
+    text: Source port 4444 is the HTTPS port
+    explanation: Incorrect. HTTPS uses 443.
+  - id: D
+    text: Every connection uses source port 4444, unusual for a normal client
+    explanation: Correct. Normal clients choose a new ephemeral port each time; a fixed, well-known tool port suggests crafted or tool-generated traffic.
+  answer:
+  - D
+  explanation: 'Fixed or low source ports in client traffic are worth noting: they can indicate scanners, custom tools or firewall-evasion attempts.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0008
+  difficulty: medium
+  type: single
+  question: An attacker sends packets with source port 53 to try to bypass a stateless filter. Why might this work?
+  choices:
+  - id: A
+    text: Some stateless ACLs permit traffic from source port 53 to allow DNS replies
+    explanation: Correct. Rules allowing 'any from port 53' let crafted packets in.
+  - id: B
+    text: Port 53 packets are always encrypted, so filters cannot inspect any part of them at all
+    explanation: Incorrect. DNS traffic is usually not encrypted, and ports are always visible.
+  - id: C
+    text: Port 53 is reserved for firewalls
+    explanation: Incorrect. Port 53 is DNS.
+  - id: D
+    text: Source port 53 disables the TCP checksum
+    explanation: Incorrect. Ports do not affect checksums in this way.
+  answer:
+  - A
+  explanation: Stateful inspection or strict reply rules prevent source-port-based bypasses (e.g. nmap --source-port).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two statements about source ports in UDP traffic are correct? (Choose two.)
+  choices:
+  - id: A
+    text: A UDP client usually uses an ephemeral source port
+    explanation: Correct. Like TCP clients, UDP clients normally pick a dynamic port.
+  - id: B
+    text: UDP has no source port field
+    explanation: Incorrect. UDP headers include a source port.
+  - id: C
+    text: Some protocols use fixed source ports, such as DHCP clients using UDP 68
+    explanation: Correct. DHCP clients send from 68 to server port 67.
+  - id: D
+    text: UDP source ports are always 53
+    explanation: Incorrect. Only DNS servers reply from 53.
+  - id: E
+    text: UDP source ports are encrypted by default
+    explanation: Incorrect. UDP headers are not encrypted.
+  answer:
+  - A
+  - C
+  explanation: Know protocol exceptions (DHCP 68/67, NTP often 123/123, some IKE 500/500).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0010
+  difficulty: medium
+  type: single
+  question: A PCAP shows DNS queries from a client always using source port 1053. Why is this a security concern?
+  choices:
+  - id: A
+    text: Port 1053 is blocked by every firewall in the world and causes all DNS queries to fail completely
+    explanation: Incorrect. There is no universal block on 1053.
+  - id: B
+    text: Predictable source ports make DNS cache poisoning easier
+    explanation: Correct. Source port randomisation adds entropy that makes forged replies hard to match.
+  - id: C
+    text: Fixed source ports encrypt DNS
+    explanation: Incorrect. Ports have nothing to do with encryption.
+  - id: D
+    text: DNS queries must use source port 53 by standard
+    explanation: Incorrect. Resolvers should randomise ports.
+  answer:
+  - B
+  explanation: Kaminsky-style poisoning showed why source port randomisation matters.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0011
+  difficulty: medium
+  type: single
+  question: A firewall log records a connection with source port 52011, and a PCAP shows two connections between the same hosts to port 443 at the same minute, with source ports 52011 and 52014. Which PCAP stream matches the firewall log?
+  choices:
+  - id: A
+    text: The stream using source port 52014, because firewalls always log the highest port number they see
+    explanation: Incorrect. Firewalls log the actual port used.
+  - id: B
+    text: Both, because source ports are ignored by firewalls
+    explanation: Incorrect. Firewalls track source ports in their connection tables.
+  - id: C
+    text: The stream using source port 52011
+    explanation: Correct. The source port distinguishes the two concurrent connections.
+  - id: D
+    text: Neither, because firewalls cannot log ports
+    explanation: Incorrect. Firewalls log ports routinely.
+  answer:
+  - C
+  explanation: Use tcp.srcport == 52011 to isolate the exact connection.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0012
+  difficulty: medium
+  type: single
+  question: What does a source port of 0 in captured TCP traffic usually indicate?
+  choices:
+  - id: A
+    text: A normal web browser connection that has not yet been assigned a port by the operating system
+    explanation: Incorrect. Browsers use ephemeral ports.
+  - id: B
+    text: A DHCP request
+    explanation: Incorrect. DHCP uses UDP 68.
+  - id: C
+    text: An encrypted packet
+    explanation: Incorrect. Port 0 has nothing to do with encryption.
+  - id: D
+    text: Crafted or malformed packets, since port 0 is reserved
+    explanation: Correct. Legitimate stacks do not send from port 0; it appears in scans or malformed traffic.
+  answer:
+  - D
+  explanation: Reserved or impossible field values are classic indicators of crafted packets.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0013
+  difficulty: medium
+  type: single
+  question: In a capture, a client opens 300 connections to a web server within a second, each with a new sequential source port. What does this pattern suggest?
+  choices:
+  - id: A
+    text: Automated, high-rate connection attempts such as a brute-force tool or application-layer flood
+    explanation: Correct. Hundreds of sequential connections per second are not typical of one human user.
+  - id: B
+    text: A single normal page load that a browser completes using exactly one TCP connection and one port
+    explanation: Incorrect. Browsers open a handful of connections, not hundreds.
+  - id: C
+    text: A routing loop
+    explanation: Incorrect. Loops repeat the same packets, not new connections.
+  - id: D
+    text: A DHCP renewal
+    explanation: Incorrect. DHCP uses UDP 67/68.
+  answer:
+  - A
+  explanation: Rate and source-port sequences help distinguish tools from humans.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0014
+  difficulty: medium
+  type: single
+  question: Which source port would you expect on packets sent by an SSH server back to a client?
+  choices:
+  - id: A
+    text: The client's ephemeral port, since the SSH server copies the client's source port into its replies
+    explanation: Incorrect. The client's port is the destination in replies.
+  - id: B
+    text: '22'
+    explanation: Correct. The server replies from its listening port, 22.
+  - id: C
+    text: '443'
+    explanation: Incorrect. 443 is HTTPS.
+  - id: D
+    text: '3389'
+    explanation: Incorrect. 3389 is RDP.
+  answer:
+  - B
+  explanation: Server responses carry the service port as their source.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0015
+  difficulty: medium
+  type: single
+  question: Why do analysts often ignore the specific ephemeral source port value when hunting, but still record it?
+  choices:
+  - id: A
+    text: Ephemeral ports always reveal the malware family, so recording them is the most important step in hunting
+    explanation: Incorrect. Ephemeral values are generally random.
+  - id: B
+    text: Source ports are required to decrypt TLS
+    explanation: Incorrect. Decryption depends on keys, not ports.
+  - id: C
+    text: Its value is random and rarely meaningful, but it is needed to pin down the exact connection
+    explanation: Correct. Ephemeral ports identify sessions but seldom indicate malice alone.
+  - id: D
+    text: Source ports identify the user
+    explanation: Incorrect. Ports do not identify users.
+  answer:
+  - C
+  explanation: Record full 5-tuples for correlation even when individual fields are not suspicious.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0016
+  difficulty: medium
+  type: single
+  question: A packet capture shows NTP traffic with source port 123 and destination port 123 between two servers. What is this?
+  choices:
+  - id: A
+    text: A spoofed attack, since every legitimate protocol must use an ephemeral source port in all cases
+    explanation: Incorrect. Several protocols use fixed source ports by design.
+  - id: B
+    text: SNMP traffic
+    explanation: Incorrect. SNMP uses 161/162.
+  - id: C
+    text: DNS traffic
+    explanation: Incorrect. DNS uses 53.
+  - id: D
+    text: Normal symmetric NTP between servers
+    explanation: Correct. NTP peers often use port 123 on both sides.
+  answer:
+  - D
+  explanation: Learn protocol-specific port conventions to avoid false suspicions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A stateless edge ACL permits 'udp any eq 53 any'. Which statement best explains the risk shown?
+  exhibit: |
+    203.0.113.66:53 -> 10.101.4.10:161  UDP  SNMP get-request community=public
+    203.0.113.66:53 -> 10.101.4.11:161  UDP  SNMP get-request community=public
+    203.0.113.66:53 -> 10.101.4.12:161  UDP  SNMP get-request community=public
+  choices:
+  - id: A
+    text: The attacker uses source port 53 so the ACL treats the scan as DNS replies
+    explanation: Correct. Packets with source port 53 match the permit rule regardless of being replies.
+  - id: B
+    text: The internal hosts are sending DNS queries to the attacker through the ACL on an allowed outbound path
+    explanation: Incorrect. The packets are inbound from the attacker.
+  - id: C
+    text: The ACL blocks all DNS traffic
+    explanation: Incorrect. The rule permits traffic from port 53.
+  - id: D
+    text: Port 53 traffic cannot reach port 161
+    explanation: Incorrect. Ports are independent; the ACL only checks the source port.
+  answer:
+  - A
+  explanation: Source-port trust rules are a weakness of stateless filters; stateful DNS inspection fixes it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two observations about source ports help detect PAT exhaustion on a firewall? (Choose two.)
+  choices:
+  - id: A
+    text: All connections use destination port 443
+    explanation: Incorrect. Destination ports do not cause PAT exhaustion.
+  - id: B
+    text: Translated source ports cycle rapidly through the whole available range on one public IP
+    explanation: Correct. High churn uses up available ports for that address.
+  - id: C
+    text: Source ports are below 1024
+    explanation: Incorrect. Low ports do not imply exhaustion.
+  - id: D
+    text: New connections fail while translation logs show no free ports
+    explanation: Correct. Port allocation failures confirm exhaustion.
+  - id: E
+    text: Every connection has a different destination IP
+    explanation: Incorrect. Destination diversity reduces collisions, not exhaustion.
+  answer:
+  - B
+  - D
+  explanation: Infected hosts making huge numbers of connections can exhaust PAT and cause outages.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0019
+  difficulty: hard
+  type: single
+  question: A PCAP shows an inbound TCP session where the external client's source port is 80 and the internal server's port is 3389. The SYN came from outside. What is the most likely intent?
+  choices:
+  - id: A
+    text: Normal web browsing from the internal server to an external website using RDP for display
+    explanation: Incorrect. The SYN came from outside to the server's RDP port.
+  - id: B
+    text: Evading port-based filters by using a trusted-looking source port to reach RDP
+    explanation: Correct. A source port of 80 can trick rules that allow 'replies from web servers'.
+  - id: C
+    text: A DNS zone transfer
+    explanation: Incorrect. DNS uses port 53.
+  - id: D
+    text: NTP synchronisation
+    explanation: Incorrect. NTP uses UDP 123.
+  answer:
+  - B
+  explanation: The initiator (SYN sender) and the destination port tell you the service being accessed, whatever the source port claims.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which statement about the client and server roles is correct?
+  exhibit: |
+    1  10.101.6.20:49833 -> 10.101.9.5:8443   [SYN]
+    2  10.101.9.5:8443   -> 10.101.6.20:49833 [SYN, ACK]
+    3  10.101.6.20:49833 -> 10.101.9.5:8443   [ACK]
+  choices:
+  - id: A
+    text: 10.101.9.5 is the client, because port 8443 is above 1024 and therefore must be the client's ephemeral port
+    explanation: Incorrect. Port 8443 is a common alternate HTTPS service port; the SYN direction shows roles.
+  - id: B
+    text: Both hosts are servers
+    explanation: Incorrect. Only one side listened and accepted the connection.
+  - id: C
+    text: 10.101.6.20 is the client and 10.101.9.5 is the server running on TCP 8443
+    explanation: Correct. The first SYN comes from 10.101.6.20 using an ephemeral port to 8443.
+  - id: D
+    text: Roles cannot be determined from a PCAP
+    explanation: Incorrect. SYN direction determines roles.
+  answer:
+  - C
+  explanation: Use the SYN (not port number size alone) to decide who is the client.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0021
+  difficulty: hard
+  type: single
+  question: An analyst finds that malware on a host binds outgoing connections to source port 31337 every time. How can this be used defensively?
+  choices:
+  - id: A
+    text: It cannot be used, because source ports are never logged by any firewall, flow exporter or capture tool
+    explanation: Incorrect. Ports are logged by firewalls, flows and PCAP.
+  - id: B
+    text: Block port 31337 as a destination on the DNS server
+    explanation: Incorrect. The indicator is a source port on outbound traffic.
+  - id: C
+    text: Change all clients' ephemeral range to include 31337
+    explanation: Incorrect. This would make legitimate traffic look like malware.
+  - id: D
+    text: 'As a network indicator: hunt for any traffic with source port 31337 from internal hosts'
+    explanation: Correct. A fixed, unusual source port is a simple, effective hunt pivot.
+  answer:
+  - D
+  explanation: Static tool artefacts, even in Layer 4 fields, are useful hunting indicators.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.c-q0022
+  difficulty: hard
+  type: single
+  question: A capture shows a TCP RST from 10.101.2.10:445 to 10.101.3.15:51234 in response to a SYN. What does the source port of the RST tell the analyst?
+  choices:
+  - id: A
+    text: The RST came from the target's port 445, which is closed or rejecting connections
+    explanation: Correct. The RST source port mirrors the port that was probed.
+  - id: B
+    text: Port 445 is open and accepting new SMB sessions from any client on the network
+    explanation: Incorrect. An open port responds with SYN-ACK, not RST.
+  - id: C
+    text: The client closed its own port
+    explanation: Incorrect. The RST comes from the server side.
+  - id: D
+    text: The packet is a DNS reply
+    explanation: Incorrect. Port 445 is SMB.
+  answer:
+  - A
+  explanation: SYN -> RST/ACK means closed; SYN -> SYN/ACK means open; no answer means filtered.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
