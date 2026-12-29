@@ -1,0 +1,575 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.8.j
+questions:
+- id: ccnacbr-200-201-v1.2-4.8.j-q0001
+  difficulty: easy
+  type: single
+  question: What is the purpose of ARP?
+  choices:
+  - id: A
+    text: Resolving a host name to an IPv4 address using the corporate name servers
+    explanation: Incorrect. That is DNS.
+  - id: B
+    text: Assigning IP addresses to hosts
+    explanation: Incorrect. That is DHCP.
+  - id: C
+    text: Resolving an IPv4 address to a MAC address on the local network
+    explanation: Correct. ARP finds the link-layer address for a next-hop IPv4 address.
+  - id: D
+    text: Routing packets between subnets
+    explanation: Incorrect. That is the router's job.
+  answer:
+  - C
+  explanation: ARP operates only within a broadcast domain; it does not cross routers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0002
+  difficulty: easy
+  type: single
+  question: Which destination MAC address does an ARP request normally use?
+  choices:
+  - id: A
+    text: The MAC address of the host being looked up, which the sender already knows from its cache
+    explanation: Incorrect. If it knew the MAC it would not need ARP.
+  - id: B
+    text: 01:00:5e:00:00:01
+    explanation: Incorrect. That is an IPv4 multicast MAC.
+  - id: C
+    text: 00:00:00:00:00:00
+    explanation: Incorrect. The target MAC field inside the ARP payload is zero, but the frame goes to broadcast.
+  - id: D
+    text: ff:ff:ff:ff:ff:ff (broadcast)
+    explanation: Correct. Requests are broadcast so every host on the segment receives them.
+  answer:
+  - D
+  explanation: Replies are normally unicast back to the requester.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0003
+  difficulty: easy
+  type: single
+  question: Which EtherType identifies ARP frames?
+  choices:
+  - id: A
+    text: '0x0806'
+    explanation: Correct. ARP uses EtherType 0x0806.
+  - id: B
+    text: 0x0800, the same as IPv4, because ARP is carried inside IPv4 packets
+    explanation: Incorrect. ARP is not carried inside IP.
+  - id: C
+    text: '0x86DD'
+    explanation: Incorrect. That is IPv6.
+  - id: D
+    text: '0x8100'
+    explanation: Incorrect. That is 802.1Q.
+  answer:
+  - A
+  explanation: ARP sits directly on Ethernet, not on IP.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0004
+  difficulty: easy
+  type: single
+  question: Which ARP opcode values indicate a request and a reply?
+  choices:
+  - id: A
+    text: 0 = request, 1 = reply, as used by all modern operating systems by default
+    explanation: Incorrect. Opcode 0 is reserved.
+  - id: B
+    text: 1 = request, 2 = reply
+    explanation: Correct. Opcode 1 asks 'who has', opcode 2 answers 'is at'.
+  - id: C
+    text: 8 = request, 0 = reply
+    explanation: Incorrect. Those are ICMP echo types.
+  - id: D
+    text: 3 = request, 4 = reply
+    explanation: Incorrect. 3 and 4 are RARP.
+  answer:
+  - B
+  explanation: 'Wireshark filter: arp.opcode == 2 shows replies.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0005
+  difficulty: easy
+  type: single
+  question: What is a gratuitous ARP?
+  choices:
+  - id: A
+    text: An ARP request that a router forwards to another subnet so that remote hosts can answer
+    explanation: Incorrect. Routers do not forward ARP.
+  - id: B
+    text: An encrypted ARP reply
+    explanation: Incorrect. ARP has no encryption.
+  - id: C
+    text: An unsolicited ARP announcing the sender's own IP-to-MAC mapping
+    explanation: Correct. Hosts send it at startup or failover to update caches.
+  - id: D
+    text: An ARP message carrying IPv6 addresses
+    explanation: Incorrect. IPv6 uses NDP.
+  answer:
+  - C
+  explanation: Legitimate in HSRP/VRRP failover; attackers abuse it for cache poisoning.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0006
+  difficulty: easy
+  type: single
+  question: Which Wireshark display filter shows only ARP traffic?
+  choices:
+  - id: A
+    text: eth.type == 0x0800 && arp, which shows ARP messages carried in IPv4
+    explanation: Incorrect. ARP is not carried in IPv4; this matches nothing useful.
+  - id: B
+    text: ip.proto == 6
+    explanation: Incorrect. That is TCP.
+  - id: C
+    text: icmp
+    explanation: Incorrect. That is ICMP.
+  - id: D
+    text: arp
+    explanation: Correct. The protocol name filters on ARP frames.
+  answer:
+  - D
+  explanation: Wireshark's expert info flags 'duplicate use of IP address detected'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What is happening?
+  exhibit: |
+    08:00:27:4e:66:a1 -> ff:ff:ff:ff:ff:ff  ARP  10.112.1.1 is at 08:00:27:4e:66:a1   (opcode 2, unsolicited)
+    08:00:27:4e:66:a1 -> 00:50:56:a1:22:10  ARP  10.112.1.1 is at 08:00:27:4e:66:a1
+    08:00:27:4e:66:a1 -> 00:1b:54:0c:9a:01  ARP  10.112.1.25 is at 08:00:27:4e:66:a1
+    (real gateway 10.112.1.1 MAC is 00:1b:54:0c:9a:01; 08:00:27:4e:66:a1 is workstation 10.112.1.66)
+  choices:
+  - id: A
+    text: 'ARP cache poisoning: 10.112.1.66 claims to be the default gateway'
+    explanation: Correct. Unsolicited replies say the gateway IP 10.112.1.1 is at the attacker's MAC.
+  - id: B
+    text: Normal gateway failover, during which the router announces its new MAC address to every host
+    explanation: Incorrect. The claiming MAC belongs to a workstation, not a router pair, and repeats constantly.
+  - id: C
+    text: A DHCP exchange
+    explanation: Incorrect. No DHCP messages are shown.
+  - id: D
+    text: A ping sweep
+    explanation: Incorrect. No ICMP is present.
+  answer:
+  - A
+  explanation: Poisoning puts the attacker in the middle; Dynamic ARP Inspection blocks it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two observations indicate ARP spoofing in a capture? (Choose two.)
+  choices:
+  - id: A
+    text: One MAC address claiming several IP addresses, including the gateway
+    explanation: Correct. A host answering for others suggests poisoning.
+  - id: B
+    text: A single ARP request for the gateway after boot
+    explanation: Incorrect. Normal behaviour.
+  - id: C
+    text: A stream of unsolicited ARP replies sent repeatedly
+    explanation: Correct. Attackers refresh poisoned caches continuously.
+  - id: D
+    text: ARP replies sent as unicast to the requester
+    explanation: Incorrect. Normal reply behaviour.
+  - id: E
+    text: ARP frames using EtherType 0x0806
+    explanation: Incorrect. Normal for all ARP.
+  answer:
+  - A
+  - C
+  explanation: Wireshark's 'duplicate use of IP detected' is a helpful expert message.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0009
+  difficulty: medium
+  type: single
+  question: Why does ARP have no built-in protection against spoofing?
+  choices:
+  - id: A
+    text: ARP replies are signed by the switch, but most hosts ignore the signature by default
+    explanation: Incorrect. ARP has no signatures.
+  - id: B
+    text: It has no authentication; hosts accept replies and update their caches
+    explanation: Correct. ARP trusts any reply, even unsolicited ones on many systems.
+  - id: C
+    text: ARP runs over TCP, which cannot verify sources
+    explanation: Incorrect. ARP runs directly on Ethernet.
+  - id: D
+    text: ARP is encrypted with a weak cipher
+    explanation: Incorrect. ARP is not encrypted.
+  answer:
+  - B
+  explanation: 'Controls are external: DAI with DHCP snooping, static entries, 802.1X, segmentation.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0010
+  difficulty: medium
+  type: single
+  question: What does the switch feature Dynamic ARP Inspection (DAI) do?
+  choices:
+  - id: A
+    text: Encrypts ARP replies between hosts and the default gateway using a shared key
+    explanation: Incorrect. DAI does not encrypt.
+  - id: B
+    text: Converts ARP to NDP
+    explanation: Incorrect. DAI does not convert protocols.
+  - id: C
+    text: Drops ARP packets whose IP-to-MAC binding does not match the DHCP snooping table
+    explanation: Correct. DAI validates ARP against trusted bindings on untrusted ports.
+  - id: D
+    text: Disables ARP entirely
+    explanation: Incorrect. Hosts still need ARP.
+  answer:
+  - C
+  explanation: DAI depends on DHCP snooping (or static ARP ACLs) to know valid bindings.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0011
+  difficulty: medium
+  type: single
+  question: A host sends ARP requests for every address from 10.112.5.1 to 10.112.5.254 in a few seconds. What is this?
+  choices:
+  - id: A
+    text: A DHCP server checking the lease database for conflicts before it assigns new addresses
+    explanation: Incorrect. DHCP servers may probe a single address, not sweep entire subnets this fast.
+  - id: B
+    text: A routing protocol update
+    explanation: Incorrect. Routing updates do not use ARP.
+  - id: C
+    text: A gratuitous ARP
+    explanation: Incorrect. Gratuitous ARP announces the sender's own address.
+  - id: D
+    text: An ARP scan to discover live hosts on the local subnet
+    explanation: Correct. ARP sweeps reveal hosts even when they block ICMP.
+  answer:
+  - D
+  explanation: ARP scanning is a local reconnaissance technique that local firewalls cannot block.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0012
+  difficulty: medium
+  type: single
+  question: What does Wireshark's message 'duplicate use of 10.112.1.1 detected' usually point to?
+  choices:
+  - id: A
+    text: Two different MAC addresses claiming the same IP address
+    explanation: Correct. This may be an address conflict or ARP spoofing.
+  - id: B
+    text: A host that has two IP addresses assigned to the same network interface card for load balancing
+    explanation: Incorrect. That is one MAC with two IPs, not this warning.
+  - id: C
+    text: A TCP retransmission
+    explanation: Incorrect. This is an ARP-level warning.
+  - id: D
+    text: An expired DHCP lease
+    explanation: Incorrect. Leases do not produce this message directly.
+  answer:
+  - A
+  explanation: Compare the MACs with the switch's MAC table and the known gateway MAC.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0013
+  difficulty: medium
+  type: single
+  question: What is the ARP probe defined in RFC 5227 used for?
+  choices:
+  - id: A
+    text: Asking the router to forward ARP requests to remote subnets on the client's behalf
+    explanation: Incorrect. ARP is never forwarded across routers.
+  - id: B
+    text: Detecting address conflicts before using an IPv4 address
+    explanation: Correct. A probe with sender IP 0.0.0.0 asks whether anyone already uses the address.
+  - id: C
+    text: Encrypting ARP caches
+    explanation: Incorrect. ARP has no encryption.
+  - id: D
+    text: Discovering IPv6 neighbours
+    explanation: Incorrect. IPv6 uses NDP.
+  answer:
+  - B
+  explanation: Sender IP 0.0.0.0 in an ARP request is normal for probes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0014
+  difficulty: medium
+  type: single
+  question: Why can ARP spoofing enable credential theft even on a switched network?
+  choices:
+  - id: A
+    text: Switches broadcast all unicast traffic to every port in normal operation
+    explanation: Incorrect. Switches forward unicast to known ports.
+  - id: B
+    text: ARP spoofing decrypts TLS automatically
+    explanation: Incorrect. TLS remains encrypted; clear-text protocols are exposed.
+  - id: C
+    text: Victims send traffic to the attacker's MAC, so the switch delivers it to the attacker
+    explanation: Correct. Switches forward by destination MAC; poisoned caches make the attacker the destination.
+  - id: D
+    text: ARP spoofing disables the switch's MAC table
+    explanation: Incorrect. That is MAC flooding.
+  answer:
+  - C
+  explanation: Combine with clear-text protocols or TLS downgrade for credential capture.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0015
+  difficulty: medium
+  type: single
+  question: In an ARP request frame, what is in the 'target MAC address' field inside the ARP payload?
+  choices:
+  - id: A
+    text: The broadcast address ff:ff:ff:ff:ff:ff, which is copied from the Ethernet header
+    explanation: Incorrect. The Ethernet destination is broadcast; the ARP target MAC is zero.
+  - id: B
+    text: The sender's MAC
+    explanation: Incorrect. That is the sender MAC field.
+  - id: C
+    text: The gateway's MAC
+    explanation: Incorrect. Only if the gateway is the target and already known, which defeats the purpose.
+  - id: D
+    text: All zeros, because the MAC is unknown
+    explanation: Correct. The sender fills it with 00:00:00:00:00:00.
+  answer:
+  - D
+  explanation: 'ARP payload fields: hardware type, protocol type, sizes, opcode, sender MAC/IP, target MAC/IP.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0016
+  difficulty: medium
+  type: single
+  question: After an ARP spoofing attack, which host-side check helps confirm poisoning?
+  choices:
+  - id: A
+    text: Comparing the gateway's MAC in the ARP cache with the known real gateway MAC
+    explanation: Correct. If the cache shows the attacker's MAC for the gateway IP, the cache is poisoned.
+  - id: B
+    text: Checking that the DNS server returns the correct A record for the corporate intranet site
+    explanation: Incorrect. DNS is separate from ARP caches.
+  - id: C
+    text: Running a TLS handshake
+    explanation: Incorrect. TLS does not show ARP state.
+  - id: D
+    text: Checking the TCP window size
+    explanation: Incorrect. Window size is unrelated.
+  answer:
+  - A
+  explanation: 'Commands: ''arp -a'' (Windows/Linux) or ''ip neigh'' (Linux).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A host's ARP table changes as shown within one minute. Which conclusion is best supported?
+  exhibit: |
+    09:00:00  10.112.1.1  00-1b-54-0c-9a-01  dynamic
+    09:00:20  10.112.1.1  08-00-27-4e-66-a1  dynamic
+    09:00:40  10.112.1.1  00-1b-54-0c-9a-01  dynamic
+    09:00:45  10.112.1.1  08-00-27-4e-66-a1  dynamic
+  choices:
+  - id: A
+    text: The gateway rebooted twice and changed its burned-in MAC address each time it started
+    explanation: Incorrect. Burned-in MACs do not change on reboot.
+  - id: B
+    text: Two devices are competing for the gateway IP, with 08:00:27:4e:66:a1 the likely attacker
+    explanation: Correct. The gateway's MAC flips to an unknown VirtualBox-OUI MAC, consistent with poisoning.
+  - id: C
+    text: DHCP assigned the gateway a new address
+    explanation: Incorrect. The IP stays the same; the MAC changes.
+  - id: D
+    text: The host's network card failed
+    explanation: Incorrect. A NIC failure would not alter specific entries this way.
+  answer:
+  - B
+  explanation: 08:00:27 is a VirtualBox OUI; an attacker VM on the LAN is a plausible source.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two controls together prevent ARP spoofing on access switches? (Choose two.)
+  choices:
+  - id: A
+    text: Disabling STP
+    explanation: Incorrect. STP prevents loops and is unrelated to ARP.
+  - id: B
+    text: DHCP snooping to build trusted IP-to-MAC bindings
+    explanation: Correct. Bindings provide the reference data.
+  - id: C
+    text: Enabling CDP on access ports
+    explanation: Incorrect. CDP discloses device information and does not stop spoofing.
+  - id: D
+    text: Dynamic ARP Inspection on untrusted ports
+    explanation: Correct. DAI drops ARP packets that contradict the bindings.
+  - id: E
+    text: Increasing the ARP cache timeout on hosts
+    explanation: Incorrect. Longer timeouts do not stop poisoning.
+  answer:
+  - B
+  - D
+  explanation: IP Source Guard adds protection against IP spoofing using the same bindings.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0019
+  difficulty: hard
+  type: single
+  question: 'A capture shows HSRP failover: the new active router sends gratuitous ARPs for the virtual IP 10.112.1.1 with virtual MAC 00:00:0c:07:ac:0a. How should the analyst interpret this?'
+  choices:
+  - id: A
+    text: ARP spoofing by an attacker, because any gratuitous ARP for the gateway is always malicious
+    explanation: Incorrect. Gratuitous ARP is normal during FHRP failover.
+  - id: B
+    text: A MAC flooding attack
+    explanation: Incorrect. Only one MAC is involved.
+  - id: C
+    text: Expected first-hop redundancy behaviour, not an attack
+    explanation: Correct. HSRP uses a well-known virtual MAC (0000.0c07.acXX) and gratuitous ARP on failover.
+  - id: D
+    text: A DHCP starvation attack
+    explanation: Incorrect. No DHCP traffic is involved.
+  answer:
+  - C
+  explanation: Know legitimate gratuitous ARP sources (FHRP, clustering, NIC teaming) to avoid false positives.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the attacker most likely trying to achieve?
+  exhibit: |
+    08:00:27:4e:66:a1 -> 00:50:56:a1:22:10 (10.112.1.25)  ARP reply: 10.112.1.1  is at 08:00:27:4e:66:a1
+    08:00:27:4e:66:a1 -> 00:1b:54:0c:9a:01 (10.112.1.1)   ARP reply: 10.112.1.25 is at 08:00:27:4e:66:a1
+    (repeated every 1 s)
+  choices:
+  - id: A
+    text: A denial of service against the switch by filling its CAM table with random MAC addresses
+    explanation: Incorrect. Only one attacker MAC appears.
+  - id: B
+    text: Obtaining a DHCP lease
+    explanation: Incorrect. DHCP is not involved.
+  - id: C
+    text: Discovering live hosts
+    explanation: Incorrect. These are targeted replies, not a sweep.
+  - id: D
+    text: A man-in-the-middle position between 10.112.1.25 and the gateway, poisoning both directions
+    explanation: Correct. Telling the host the gateway is at the attacker's MAC, and the gateway the host is at the attacker's MAC, intercepts both directions.
+  answer:
+  - D
+  explanation: Bidirectional poisoning plus IP forwarding on the attacker keeps traffic flowing while it is inspected.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0021
+  difficulty: hard
+  type: single
+  question: An analyst sees frequent ARP requests from a server asking for IP addresses in a range that does not exist on the local subnet. What is the most likely cause?
+  choices:
+  - id: A
+    text: A misconfigured subnet mask makes the server treat remote addresses as local
+    explanation: Correct. A too-large mask makes the host ARP for addresses it should send to the gateway.
+  - id: B
+    text: An attacker on the Internet is sending ARP requests to the server through the default gateway
+    explanation: Incorrect. ARP does not cross routers.
+  - id: C
+    text: The server is performing NDP
+    explanation: Incorrect. NDP is IPv6; these are ARP requests.
+  - id: D
+    text: The DNS server is down
+    explanation: Incorrect. DNS failures do not cause ARP for non-local addresses.
+  answer:
+  - A
+  explanation: Unexpected ARP targets can reveal configuration errors as well as scanning.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.j-q0022
+  difficulty: hard
+  type: single
+  question: Why is ARP spoofing limited to the local broadcast domain?
+  choices:
+  - id: A
+    text: ARP packets have a TTL of 1, which routers decrement to zero before forwarding to remote networks
+    explanation: Incorrect. ARP has no IP header or TTL.
+  - id: B
+    text: ARP frames are not routed, so the attacker must share the Layer 2 segment with victims
+    explanation: Correct. ARP operates within a VLAN or broadcast domain only.
+  - id: C
+    text: ARP spoofing only works against IPv6 hosts
+    explanation: Incorrect. ARP is IPv4.
+  - id: D
+    text: Routers encrypt ARP frames
+    explanation: Incorrect. Routers do not encrypt ARP.
+  answer:
+  - B
+  explanation: Segmentation (smaller VLANs, private VLANs) reduces the ARP attack surface.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://www.rfc-editor.org/rfc/rfc5227
+  source: original
