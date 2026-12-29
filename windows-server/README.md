@@ -72,6 +72,13 @@ current replacement (e.g. Always On VPN, Microsoft Entra Connect, Azure Update M
 | [Auditing and Event Logs](05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 70-742/70-740 | [Advanced Audit Policy, Lockout Investigation and Windows Event Forwarding](05-security-and-troubleshooting/04-auditing-and-event-logs/labs/win-lab-05-04-advanced-audit-and-wef/README.md) |
 | [Backup and Disaster Recovery](05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 70-742/70-740 | [AD System State Backup, Recycle Bin, Authoritative Restore in DSRM and DR Runbook](05-security-and-troubleshooting/05-backup-and-disaster-recovery/labs/win-lab-05-05-ad-backup-and-restore/README.md) |
 
+### 6. Hybrid and Azure
+
+| Module | Legacy MCSA | Labs |
+|---|---|---|
+| [Azure IaaS Virtual Machines](06-hybrid-and-azure/03-azure-iaas-vms/README.md) | — (AZ-802 3.2) | [Disks and Network Basics](06-hybrid-and-azure/03-azure-iaas-vms/labs/win-lab-06-03-01-azure-vm-disks-network-basics/README.md) · [Availability, Bastion and JIT](06-hybrid-and-azure/03-azure-iaas-vms/labs/win-lab-06-03-02-azure-availability-bastion-jit/README.md) · [VMSS Flex and Disk Performance](06-hybrid-and-azure/03-azure-iaas-vms/labs/win-lab-06-03-03-azure-vmss-flex-disk-performance/README.md) · [Network and Secure Access](06-hybrid-and-azure/03-azure-iaas-vms/labs/win-lab-06-03-04-azure-vm-network-secure-access/README.md) · [Recovery Fault Hunt](06-hybrid-and-azure/03-azure-iaas-vms/labs/win-lab-06-03-05-azure-vm-recovery-fault-hunt/README.md) |
+| [Hybrid Networking](06-hybrid-and-azure/04-hybrid-networking/README.md) | — (AZ-802 4.1.d, 4.2.b) | [Private Resolver Basics](06-hybrid-and-azure/04-hybrid-networking/labs/win-lab-06-04-01-hybrid-dns-private-resolver-basics/README.md) · [RRAS S2S VPN and Hybrid DNS](06-hybrid-and-azure/04-hybrid-networking/labs/win-lab-06-04-02-rras-s2s-vpn-hybrid-dns/README.md) · [Hybrid DNS/IP Fault Hunt](06-hybrid-and-azure/04-hybrid-networking/labs/win-lab-06-04-03-hybrid-dns-ip-fault-hunt/README.md) |
+
 ## PowerShell automation library
 
 [`scripts/`](scripts/README.md) contains reusable, tested tooling: AD user creation and
