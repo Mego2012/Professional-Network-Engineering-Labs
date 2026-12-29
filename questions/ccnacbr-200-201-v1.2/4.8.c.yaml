@@ -1,0 +1,589 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.8.c
+questions:
+- id: ccnacbr-200-201-v1.2-4.8.c-q0001
+  difficulty: easy
+  type: single
+  question: What is the length of the fixed IPv6 header?
+  choices:
+  - id: A
+    text: 20 bytes, the same as the minimum IPv4 header, to keep routers compatible with both versions
+    explanation: Incorrect. 20 bytes is the minimum IPv4 header.
+  - id: B
+    text: 60 bytes
+    explanation: Incorrect. 60 bytes is the IPv4 maximum.
+  - id: C
+    text: 8 bytes
+    explanation: Incorrect. 8 bytes is the UDP header length.
+  - id: D
+    text: 40 bytes
+    explanation: Correct. IPv6 uses a fixed 40-byte base header; options move into extension headers.
+  answer:
+  - D
+  explanation: The fixed size speeds up router processing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0002
+  difficulty: easy
+  type: single
+  question: Which IPv6 header field replaces the IPv4 TTL?
+  choices:
+  - id: A
+    text: Hop Limit
+    explanation: Correct. Hop Limit is decremented by each router, like TTL.
+  - id: B
+    text: Flow Label, which counts how many routers the packet has crossed on its way to the destination
+    explanation: Incorrect. Flow Label identifies flows for special handling.
+  - id: C
+    text: Traffic Class
+    explanation: Incorrect. Traffic Class is the QoS equivalent of DSCP/ECN.
+  - id: D
+    text: Payload Length
+    explanation: Incorrect. Payload Length gives the size after the base header.
+  answer:
+  - A
+  explanation: 'Initial hop limits mirror TTLs: commonly 64 or 128 depending on OS.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0003
+  difficulty: easy
+  type: single
+  question: In the exhibit, which field identifies the protocol that follows the IPv6 header?
+  exhibit: |
+    Internet Protocol Version 6, Src: 2001:db8:10:5::25, Dst: 2001:db8:99::80
+        0110 .... = Version: 6
+        .... 0000 0000 .... = Traffic Class: 0x00
+        .... 0000 0000 0000 0000 0000 = Flow Label: 0x00000
+        Payload Length: 40
+        Next Header: TCP (6)
+        Hop Limit: 64
+  choices:
+  - id: A
+    text: Flow Label, which is set to 0 to indicate that TCP is carried in the payload of the packet
+    explanation: Incorrect. Flow Label 0 means no flow labelling.
+  - id: B
+    text: Next Header, showing TCP (6)
+    explanation: Correct. Next Header plays the role of the IPv4 Protocol field and chains extension headers.
+  - id: C
+    text: Payload Length
+    explanation: Incorrect. Payload Length is a size, not a protocol identifier.
+  - id: D
+    text: Hop Limit
+    explanation: Incorrect. Hop Limit is a hop counter.
+  answer:
+  - B
+  explanation: Next Header values match IP protocol numbers (6 TCP, 17 UDP, 58 ICMPv6) or identify extension headers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0004
+  difficulty: easy
+  type: single
+  question: What is the size of an IPv6 address?
+  choices:
+  - id: A
+    text: 64 bits, which is the size of the interface identifier only
+    explanation: Incorrect. The interface ID is commonly 64 bits, but the full address is 128.
+  - id: B
+    text: 48 bits
+    explanation: Incorrect. 48 bits is a MAC address.
+  - id: C
+    text: 128 bits
+    explanation: Correct. IPv6 addresses are 128 bits, written as eight groups of four hex digits.
+  - id: D
+    text: 32 bits
+    explanation: Incorrect. 32 bits is an IPv4 address.
+  answer:
+  - C
+  explanation: 'Address formats: 2001:db8::/32 is reserved for documentation.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0005
+  difficulty: easy
+  type: single
+  question: Which protocol does IPv6 use instead of ARP to resolve link-layer addresses?
+  choices:
+  - id: A
+    text: DHCPv6, which returns the MAC address of every neighbour when asked by a host
+    explanation: Incorrect. DHCPv6 assigns addresses and options.
+  - id: B
+    text: ARPv6 broadcast over UDP
+    explanation: Incorrect. There is no ARPv6.
+  - id: C
+    text: DNS AAAA queries
+    explanation: Incorrect. AAAA records map names to IPv6 addresses, not MACs.
+  - id: D
+    text: Neighbor Discovery (ICMPv6 Neighbor Solicitation and Advertisement)
+    explanation: Correct. NDP uses ICMPv6 messages for address resolution.
+  answer:
+  - D
+  explanation: NDP spoofing is the IPv6 analogue of ARP spoofing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0006
+  difficulty: easy
+  type: single
+  question: Which address prefix identifies IPv6 link-local addresses?
+  choices:
+  - id: A
+    text: fe80::/10
+    explanation: Correct. Link-local addresses are valid only on the local link and are not routed.
+  - id: B
+    text: 2001:db8::/32, which every interface uses automatically for local communication
+    explanation: Incorrect. 2001:db8::/32 is for documentation examples.
+  - id: C
+    text: ff00::/8
+    explanation: Incorrect. ff00::/8 is multicast.
+  - id: D
+    text: ::1/128
+    explanation: Incorrect. ::1 is loopback.
+  answer:
+  - A
+  explanation: Every IPv6 interface has a link-local address used by NDP and routing protocols.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0007
+  difficulty: medium
+  type: single
+  question: Why do IPv6 extension headers matter to intrusion analysts?
+  choices:
+  - id: A
+    text: They contain the user's password for authenticating the IPv6 session with the router
+    explanation: Incorrect. Extension headers do not carry passwords.
+  - id: B
+    text: They can be chained to hide the upper-layer header from devices that do not parse the full chain
+    explanation: Correct. Long or unusual chains can evade filters that only look at the first Next Header.
+  - id: C
+    text: They are always encrypted, which prevents any inspection of the IPv6 packet by firewalls
+    explanation: Incorrect. Only ESP encrypts; most extension headers are clear.
+  - id: D
+    text: They replace the IPv6 source address
+    explanation: Incorrect. The source address remains in the base header.
+  answer:
+  - B
+  explanation: RFC 7112 requires the whole header chain in the first fragment; many devices drop unusual chains.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two IPv6 observations can indicate a rogue router on a LAN? (Choose two.)
+  choices:
+  - id: A
+    text: Router Advertisements from an unexpected link-local source
+    explanation: Correct. Unauthorised RAs can redirect hosts' default gateway.
+  - id: B
+    text: Neighbor Solicitations for the default gateway
+    explanation: Incorrect. Normal NDP behaviour.
+  - id: C
+    text: Hosts configuring addresses from an unexpected prefix via SLAAC
+    explanation: Correct. A rogue RA advertising a new prefix makes hosts autoconfigure from it.
+  - id: D
+    text: DNS AAAA queries to the internal resolver
+    explanation: Incorrect. Normal name resolution.
+  - id: E
+    text: Traffic with Hop Limit 64
+    explanation: Incorrect. A common default.
+  answer:
+  - A
+  - C
+  explanation: RA Guard on switches blocks Router Advertisements from host ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0009
+  difficulty: medium
+  type: single
+  question: A capture shows an IPv6 packet with Next Header = 44. What does this indicate?
+  choices:
+  - id: A
+    text: The payload is TCP on port 44, which is used by an unassigned application
+    explanation: Incorrect. Next Header values are protocol numbers, not ports.
+  - id: B
+    text: The packet is ICMPv6
+    explanation: Incorrect. ICMPv6 is 58.
+  - id: C
+    text: A Fragment extension header follows
+    explanation: Correct. Next Header 44 is the IPv6 Fragment header.
+  - id: D
+    text: The packet is UDP
+    explanation: Incorrect. UDP is 17.
+  answer:
+  - C
+  explanation: In IPv6 only the source fragments packets, using the Fragment header.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0010
+  difficulty: medium
+  type: single
+  question: What is a key difference in fragmentation between IPv4 and IPv6?
+  choices:
+  - id: A
+    text: IPv6 routers fragment every packet larger than 576 bytes using fields in the base header
+    explanation: Incorrect. IPv6 has no fragmentation fields in the base header.
+  - id: B
+    text: IPv6 does not support fragmentation at all under any circumstances
+    explanation: Incorrect. Source fragmentation is supported.
+  - id: C
+    text: IPv4 never fragments
+    explanation: Incorrect. IPv4 routers can fragment unless DF is set.
+  - id: D
+    text: IPv6 routers do not fragment; only the source does, using an extension header
+    explanation: Correct. Routers send ICMPv6 Packet Too Big instead.
+  answer:
+  - D
+  explanation: Blocking ICMPv6 Packet Too Big breaks IPv6 path MTU discovery.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0011
+  difficulty: medium
+  type: single
+  question: Which IPv6 multicast address is used to reach all routers on the local link?
+  choices:
+  - id: A
+    text: ff02::2
+    explanation: Correct. ff02::2 is the all-routers link-local multicast group.
+  - id: B
+    text: ff02::1, which only routers listen to so that hosts are not disturbed
+    explanation: Incorrect. ff02::1 is all-nodes.
+  - id: C
+    text: fe80::1
+    explanation: Incorrect. fe80::1 is a link-local unicast address.
+  - id: D
+    text: 2001:db8::2
+    explanation: Incorrect. This is a documentation unicast address.
+  answer:
+  - A
+  explanation: Router Solicitations go to ff02::2; Router Advertisements commonly go to ff02::1.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0012
+  difficulty: medium
+  type: single
+  question: In the exhibit, how large is the IPv6 payload and what does it contain?
+  exhibit: |
+    Internet Protocol Version 6, Src: 2001:db8:10:5::25, Dst: 2001:db8:99::80
+        0110 .... = Version: 6
+        .... 0000 0000 .... = Traffic Class: 0x00
+        .... 0000 0000 0000 0000 0000 = Flow Label: 0x00000
+        Payload Length: 40
+        Next Header: TCP (6)
+        Hop Limit: 64
+  choices:
+  - id: A
+    text: 80 bytes, because Payload Length includes the fixed 40-byte IPv6 header and the TCP header
+    explanation: Incorrect. Payload Length excludes the base header.
+  - id: B
+    text: 40 bytes of TCP (header and any data)
+    explanation: Correct. Payload Length 40 with Next Header TCP; likely a TCP header with options and no data.
+  - id: C
+    text: 40 bytes of UDP
+    explanation: Incorrect. Next Header is TCP.
+  - id: D
+    text: No payload, because Flow Label is zero
+    explanation: Incorrect. Flow Label does not affect payload.
+  answer:
+  - B
+  explanation: Unlike IPv4 Total Length, IPv6 Payload Length excludes the 40-byte base header.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0013
+  difficulty: medium
+  type: single
+  question: Why can IPv6 traffic be a blind spot on a network that has 'not deployed IPv6'?
+  choices:
+  - id: A
+    text: IPv6 packets are dropped by every switch unless the administrator enables a licence for the protocol
+    explanation: Incorrect. Switches forward IPv6 frames by default.
+  - id: B
+    text: IPv6 cannot carry TCP
+    explanation: Incorrect. IPv6 carries TCP and UDP.
+  - id: C
+    text: Hosts enable IPv6 by default and can communicate over link-local or tunnelled IPv6 that IPv4-only controls ignore
+    explanation: Correct. Unmonitored IPv6 creates paths around IPv4 security tools.
+  - id: D
+    text: IPv6 traffic is invisible to packet capture tools
+    explanation: Incorrect. Wireshark captures IPv6.
+  answer:
+  - C
+  explanation: Monitor or disable IPv6 deliberately; never assume it is absent.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0014
+  difficulty: medium
+  type: single
+  question: Which Wireshark display filter shows IPv6 packets from 2001:db8:10:5::25?
+  choices:
+  - id: A
+    text: ip.src == 2001:db8:10:5::25, because Wireshark uses the same field for both IP versions
+    explanation: Incorrect. ip.src is IPv4 only.
+  - id: B
+    text: eth.src == 2001:db8:10:5::25
+    explanation: Incorrect. eth.src is a MAC field.
+  - id: C
+    text: icmp.src == 2001:db8:10:5::25
+    explanation: Incorrect. There is no such field.
+  - id: D
+    text: ipv6.src == 2001:db8:10:5::25
+    explanation: Correct. ipv6.src is the IPv6 source address field.
+  answer:
+  - D
+  explanation: Remember to include IPv6 fields when hunting for a host that may use both stacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0015
+  difficulty: medium
+  type: single
+  question: A host's IPv6 address is 2001:db8:10:5:250:56ff:fea1:2210. What does the interface identifier reveal?
+  choices:
+  - id: A
+    text: It is EUI-64 derived from MAC 00:50:56:a1:22:10
+    explanation: Correct. ff:fe inserted in the middle and the flipped U/L bit show EUI-64 from a MAC address.
+  - id: B
+    text: It is a random privacy address that hides the host's MAC address from remote servers
+    explanation: Incorrect. The ff:fe pattern reveals an EUI-64 address, not a random one.
+  - id: C
+    text: It is a multicast address
+    explanation: Incorrect. Multicast addresses start with ff.
+  - id: D
+    text: It is a link-local address
+    explanation: Incorrect. Link-local starts with fe80.
+  answer:
+  - A
+  explanation: EUI-64 addresses can track devices across networks; privacy extensions avoid this.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the likely purpose of this traffic?
+  exhibit: |
+    Src: fe80::a00:27ff:fe4e:66a1 (unknown laptop)  Dst: ff02::1
+    ICMPv6 Type: Router Advertisement (134)
+        Cur hop limit: 64   Flags: 0x08 (Prf: High)
+        Router lifetime (s): 9000
+        ICMPv6 Option (Prefix information: 2001:db8:bad::/64)
+  choices:
+  - id: A
+    text: Normal DHCPv6 address assignment from the corporate DHCPv6 server to clients on the link
+    explanation: Incorrect. This is an ICMPv6 Router Advertisement, not DHCPv6.
+  - id: B
+    text: A rogue router advertising itself as default gateway to intercept traffic
+    explanation: Correct. An RA from an unknown host with high preference and a new prefix can hijack hosts' routing.
+  - id: C
+    text: A neighbour solicitation for the default gateway
+    explanation: Incorrect. Type 134 is a Router Advertisement.
+  - id: D
+    text: A ping sweep
+    explanation: Incorrect. No echo requests are present.
+  answer:
+  - B
+  explanation: 'IPv6 first-hop attacks: rogue RA, NDP spoofing, DHCPv6 spoofing. Mitigate with RA Guard and ND inspection.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two practices reduce the risk of IPv6 extension-header-based evasion at the perimeter? (Choose two.)
+  choices:
+  - id: A
+    text: Allowing all IPv6 traffic because it is more secure than IPv4
+    explanation: Incorrect. IPv6 is not inherently more secure.
+  - id: B
+    text: Dropping packets with unusual or excessively long extension header chains
+    explanation: Correct. Policies can limit or block uncommon headers.
+  - id: C
+    text: Blocking all ICMPv6 including Packet Too Big
+    explanation: Incorrect. This breaks IPv6 operation.
+  - id: D
+    text: Using devices that parse the full header chain before applying policy
+    explanation: Correct. Full parsing ensures the upper-layer header is inspected.
+  - id: E
+    text: Relying only on IPv4 ACLs
+    explanation: Incorrect. IPv4 ACLs do not filter IPv6.
+  answer:
+  - B
+  - D
+  explanation: Apply equivalent security policy to IPv6, including extension header handling.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0018
+  difficulty: hard
+  type: single
+  question: A capture shows IPv6 traffic encapsulated in UDP port 3544 from a workstation to an external server. What is it, and why is it a concern?
+  choices:
+  - id: A
+    text: DNS over UDP using a non-standard port chosen by the operating system for privacy
+    explanation: Incorrect. DNS uses port 53 (or 853 for DoT).
+  - id: B
+    text: SNMP traps
+    explanation: Incorrect. SNMP traps use UDP 162.
+  - id: C
+    text: Teredo tunnelling, which can bypass IPv4 NAT and firewall policy
+    explanation: Correct. Teredo carries IPv6 inside UDP 3544 and can expose hosts directly to the IPv6 Internet.
+  - id: D
+    text: A normal NTP query
+    explanation: Incorrect. NTP uses UDP 123.
+  answer:
+  - C
+  explanation: Disable or block transition technologies that are not explicitly managed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0019
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What does this pattern indicate?
+  exhibit: |
+    Src: fe80::a00:27ff:fe4e:66a1  MAC 08:00:27:4e:66:a1  Dst: ff02::1
+    ICMPv6 Type: Neighbor Advertisement (136)  Flags: Override
+        Target Address: 2001:db8:10:5::1   (the real gateway, normally MAC 00:1b:54:0c:9a:01)
+        Target link-layer address: 08:00:27:4e:66:a1
+    (repeated every 2 seconds)
+  choices:
+  - id: A
+    text: Normal duplicate address detection by a host that has just joined the network segment
+    explanation: Incorrect. DAD uses Neighbor Solicitations from the unspecified address.
+  - id: B
+    text: A Router Solicitation
+    explanation: Incorrect. Type 136 is a Neighbor Advertisement.
+  - id: C
+    text: DHCPv6 relay traffic
+    explanation: Incorrect. No DHCPv6 messages are present.
+  - id: D
+    text: Neighbor Advertisement spoofing to poison neighbour caches (an IPv6 man-in-the-middle)
+    explanation: Correct. Unsolicited NAs with the override flag claim the gateway's address for another MAC.
+  answer:
+  - D
+  explanation: ND inspection and source guard validate NDP bindings, much like DAI for ARP.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0020
+  difficulty: hard
+  type: single
+  question: Why is it harder for an attacker to perform a full sequential scan of an IPv6 /64 subnet than of an IPv4 /24, and what do attackers do instead?
+  choices:
+  - id: A
+    text: A /64 contains 2^64 addresses; attackers harvest addresses from DNS, NDP or predictable patterns instead
+    explanation: Correct. Brute-force sweeping is impractical, so attackers use smarter discovery.
+  - id: B
+    text: IPv6 hosts never reply to probes, so scanning is impossible by design in every implementation
+    explanation: Incorrect. IPv6 hosts can reply; the problem is address space size.
+  - id: C
+    text: IPv6 forbids ICMP
+    explanation: Incorrect. ICMPv6 is essential to IPv6.
+  - id: D
+    text: A /64 has only 254 addresses
+    explanation: Incorrect. A /64 has 2^64 addresses.
+  answer:
+  - A
+  explanation: Monitor multicast probes (ff02::1), DNS enumeration and NDP traffic for IPv6 reconnaissance.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0021
+  difficulty: hard
+  type: single
+  question: An IPv6 packet's Hop Limit is 255 when received from a link-local source in a Neighbor Advertisement. Why does NDP require this value?
+  choices:
+  - id: A
+    text: It indicates the packet was encrypted with IPsec and therefore must be trusted by the receiver
+    explanation: Incorrect. Hop Limit has nothing to do with encryption.
+  - id: B
+    text: It proves the packet was not forwarded by a router, so it came from the local link
+    explanation: Correct. RFC 4861 requires Hop Limit 255 for NDP messages so off-link senders cannot spoof them.
+  - id: C
+    text: It means the packet has crossed 255 routers
+    explanation: Incorrect. Hop Limit decreases with each hop.
+  - id: D
+    text: It is a random value with no meaning
+    explanation: Incorrect. The value is mandated for security.
+  answer:
+  - B
+  explanation: Receivers discard NDP messages with Hop Limit below 255, blocking remote NDP spoofing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.c-q0022
+  difficulty: medium
+  type: single
+  question: Which ICMPv6 message must not be blocked at a firewall if IPv6 path MTU discovery is to work?
+  choices:
+  - id: A
+    text: Echo Request (type 128), because path MTU discovery relies on hosts pinging each router on the path
+    explanation: Incorrect. PMTUD does not depend on echo requests.
+  - id: B
+    text: Router Solicitation (type 133)
+    explanation: Incorrect. RS is link-local and unrelated to PMTUD across routers.
+  - id: C
+    text: Packet Too Big (type 2)
+    explanation: Correct. Routers send Packet Too Big instead of fragmenting; blocking it causes black-holed connections.
+  - id: D
+    text: Multicast Listener Report (type 131)
+    explanation: Incorrect. MLD manages multicast group membership.
+  answer:
+  - C
+  explanation: RFC 4890 gives filtering recommendations for ICMPv6; Packet Too Big must be allowed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc8200
+  - https://www.rfc-editor.org/rfc/rfc4861
+  source: original
