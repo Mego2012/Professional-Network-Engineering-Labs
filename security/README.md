@@ -72,6 +72,7 @@ and security fundamentals) are useful before CCST domain 2, and required before 
 | Certification | Track overview | Modules |
 |---|---|---|
 | CCST Cybersecurity 100-160 | [ccst-cybersecurity/README.md](ccst-cybersecurity/README.md) | 01–05 (one per official domain) |
+| CCNA Cybersecurity 200-201 CCNACBR v1.2 | [ccna-cybersecurity/README.md](ccna-cybersecurity/README.md) | 01–05 (one per official domain) |
 
 Back to the [academy home](../README.md) · Related: [CCNA 14 — Network Security Fundamentals](../ccna/14-network-security-fundamentals/README.md) ·
 [Kaspersky Security Center](../kaspersky/README.md)
