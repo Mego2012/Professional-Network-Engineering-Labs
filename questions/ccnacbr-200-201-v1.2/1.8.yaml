@@ -1,0 +1,565 @@
+certification: ccnacbr-200-201-v1.2
+topic: '1.8'
+questions:
+- id: ccnacbr-200-201-v1.2-1.8-q0001
+  difficulty: easy
+  type: single
+  question: Why does widespread TLS encryption create a network visibility challenge for detection?
+  choices:
+  - id: A
+    text: Because encrypted traffic cannot be routed across the internet and therefore never reaches the network sensors at
+      all
+    explanation: Incorrect. Encrypted traffic is routed normally.
+  - id: B
+    text: Network sensors cannot inspect payload content without decryption
+    explanation: Correct. Encryption hides content from inspection.
+  - id: C
+    text: Because TLS traffic is always malicious
+    explanation: Incorrect. Most TLS traffic is legitimate.
+  - id: D
+    text: Because TLS removes IP addresses from packets
+    explanation: Incorrect. IP headers remain visible.
+  answer:
+  - B
+  explanation: Without decryption, network tools see metadata (addresses, ports, SNI, certificates, sizes, timing) but not
+    the content.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0002
+  difficulty: easy
+  type: single
+  question: Which type of traffic is often invisible to a perimeter IDS?
+  choices:
+  - id: A
+    text: Outbound DNS queries to an external resolver
+    explanation: Incorrect. Those cross the perimeter.
+  - id: B
+    text: Inbound connections from the internet to the public web server through the edge firewall on port 443
+    explanation: Incorrect. Those cross the perimeter.
+  - id: C
+    text: East-west traffic between hosts on the same internal segment
+    explanation: Correct. It never crosses the perimeter.
+  - id: D
+    text: Email arriving from the internet
+    explanation: Incorrect. That crosses the perimeter.
+  answer:
+  - C
+  explanation: Internal sensors, flow data from switches and host telemetry are needed to see east-west movement.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0003
+  difficulty: easy
+  type: single
+  question: What is a host-level visibility challenge for a SOC?
+  choices:
+  - id: A
+    text: Hosts always send every event they generate to the SIEM by default without any configuration
+    explanation: Incorrect. Logging must be configured.
+  - id: B
+    text: Endpoints without agents or with logging disabled provide little or no telemetry
+    explanation: Correct. Missing host data creates blind spots.
+  - id: C
+    text: Hosts cannot generate logs
+    explanation: Incorrect. They can.
+  - id: D
+    text: Host logs never contain user names
+    explanation: Incorrect. They often do.
+  answer:
+  - B
+  explanation: Unmanaged devices, disabled audit policies and short local retention limit host visibility.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0004
+  difficulty: easy
+  type: single
+  question: Which cloud visibility challenge is common?
+  choices:
+  - id: A
+    text: Cloud services have no IP addresses
+    explanation: Incorrect. They do.
+  - id: B
+    text: Cloud workloads cannot be monitored
+    explanation: Incorrect. They can.
+  - id: C
+    text: Some logs, such as data-access logs, are not enabled by default and must be turned on
+    explanation: Correct. Default logging may be limited.
+  - id: D
+    text: Cloud providers never offer any logs of management or data activity to their customers under any plan
+    explanation: Incorrect. Providers offer many logs.
+  answer:
+  - C
+  explanation: Organizations must enable and export control-plane, data-plane and flow logs to their SIEM.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0005
+  difficulty: easy
+  type: single
+  question: What is NAT's main effect on visibility?
+  choices:
+  - id: A
+    text: Many internal hosts appear as one public address, hiding which host made a connection
+    explanation: Correct. NAT obscures internal sources.
+  - id: B
+    text: NAT encrypts traffic so that no device on the path can read any of the headers of the packets
+    explanation: Incorrect. NAT does not encrypt.
+  - id: C
+    text: NAT increases the number of public addresses
+    explanation: Incorrect. It conserves them.
+  - id: D
+    text: NAT removes port numbers
+    explanation: Incorrect. PAT changes ports but does not remove them.
+  answer:
+  - A
+  explanation: Correlating NAT translation logs with flow data is needed to map external events back to internal hosts.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0006
+  difficulty: easy
+  type: single
+  question: Why can short log retention limit detection?
+  choices:
+  - id: A
+    text: Attacks discovered late cannot be investigated if the relevant logs were already deleted
+    explanation: Correct. Retention defines how far back analysts can look.
+  - id: B
+    text: Because logs older than a week are always inaccurate
+    explanation: Incorrect. Age does not reduce accuracy.
+  - id: C
+    text: Because short retention makes logs more detailed and harder to search in the SIEM
+    explanation: Incorrect. Retention does not change detail.
+  - id: D
+    text: Because retention controls encryption
+    explanation: Incorrect. It does not.
+  answer:
+  - A
+  explanation: Dwell times can be long, so retention should match investigation needs and regulations.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0007
+  difficulty: medium
+  type: single
+  question: A company uses TLS 1.3 everywhere and refuses decryption. Which data can still help detect malicious connections
+    on the network?
+  choices:
+  - id: A
+    text: File contents downloaded over HTTPS
+    explanation: Incorrect. Encrypted.
+  - id: B
+    text: Usernames typed into web forms
+    explanation: Incorrect. Encrypted.
+  - id: C
+    text: Destination reputation, SNI, certificate details, JA3/JA4-style fingerprints, timing and byte counts
+    explanation: Correct. Metadata remains visible.
+  - id: D
+    text: Full HTTP request bodies and response content, which TLS 1.3 sends in clear after the handshake for performance
+    explanation: Incorrect. TLS 1.3 encrypts application data.
+  answer:
+  - C
+  explanation: Encrypted traffic analysis relies on metadata. Endpoint telemetry adds process context.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO are network visibility challenges? (Choose two.)
+  choices:
+  - id: A
+    text: Encrypted tunnels such as VPNs and TOR that hide inner traffic
+    explanation: Correct. Tunnels conceal content and destinations.
+  - id: B
+    text: A complete, accurate network diagram
+    explanation: Incorrect. That helps.
+  - id: C
+    text: Hosts that forward all logs to the SIEM over TLS
+    explanation: Incorrect. That improves visibility.
+  - id: D
+    text: Synchronised NTP time on all devices
+    explanation: Incorrect. That helps.
+  - id: E
+    text: Asymmetric routing that sends each direction of a flow through different sensors
+    explanation: Correct. Sensors see only half the conversation.
+  answer:
+  - A
+  - E
+  explanation: Tunnels, encryption, asymmetric routing, NAT and high-speed links all complicate network visibility.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0009
+  difficulty: medium
+  type: single
+  question: An analyst investigating a cloud VM finds no network evidence for the incident window. Which cause is most likely?
+  choices:
+  - id: A
+    text: Cloud providers delete all network evidence every hour by design to protect customer privacy
+    explanation: Incorrect. Logs are kept when enabled.
+  - id: B
+    text: Cloud networks do not use IP
+    explanation: Incorrect. They do.
+  - id: C
+    text: VPC or VNet flow logs were not enabled for that subnet
+    explanation: Correct. Flow logs must be enabled.
+  - id: D
+    text: The VM has no network interface
+    explanation: Incorrect. It must have one to communicate.
+  answer:
+  - C
+  explanation: Cloud visibility depends on configuration; enable flow logs and export them before incidents occur.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0010
+  difficulty: medium
+  type: single
+  question: Why do container environments complicate host visibility?
+  choices:
+  - id: A
+    text: Containers have permanent static IP addresses
+    explanation: Incorrect. They usually change.
+  - id: B
+    text: Containers cannot be monitored by any tool
+    explanation: Incorrect. Node and runtime tools exist.
+  - id: C
+    text: Containers never write logs because they do not include an operating system kernel of their own
+    explanation: Incorrect. They write logs to stdout or files.
+  - id: D
+    text: Containers are short-lived and share hosts, so logs and IP addresses change quickly and disappear
+    explanation: Correct. Ephemeral workloads lose evidence.
+  answer:
+  - D
+  explanation: Central log shipping, orchestrator audit logs and runtime sensors address container visibility.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0011
+  difficulty: medium
+  type: single
+  question: A SOC sees this flow record from a NAT device. What does it show about visibility?
+  exhibit: |
+    inside 10.10.4.25:51544  -> outside 198.51.100.20:51544 (translated)  -> 203.0.113.80:443
+    inside 10.10.7.91:40122  -> outside 198.51.100.20:40122 (translated)  -> 203.0.113.80:443
+  choices:
+  - id: A
+    text: The traffic is encrypted end to end, which hides the internal addresses from the NAT device
+    explanation: Incorrect. The NAT device sees inside addresses.
+  - id: B
+    text: The NAT device dropped the traffic
+    explanation: Incorrect. Translations are shown.
+  - id: C
+    text: Each internal host uses its own public address, so external logs identify them directly
+    explanation: Incorrect. They share 198.51.100.20.
+  - id: D
+    text: External logs would show only 198.51.100.20, so NAT logs are needed to identify the internal host
+    explanation: Correct. Several hosts share the public address.
+  answer:
+  - D
+  explanation: Keeping NAT/PAT translation logs with time stamps is essential for attributing external events to internal
+    hosts.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0012
+  difficulty: medium
+  type: single
+  question: Which host data source gives the most detail on process activity on Windows?
+  choices:
+  - id: A
+    text: The Windows System event log default settings, which record every process with its full command line by default
+    explanation: Incorrect. Command-line auditing is not default.
+  - id: B
+    text: DHCP logs
+    explanation: Incorrect. These do not show processes.
+  - id: C
+    text: Sysmon or EDR telemetry with process creation, command lines and network connections
+    explanation: Correct. Detailed endpoint events.
+  - id: D
+    text: Router syslog
+    explanation: Incorrect. Network device logs do not show processes.
+  answer:
+  - C
+  explanation: Default Windows logging is limited; enabling process creation auditing with command lines, Sysmon or EDR improves
+    host visibility.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0013
+  difficulty: medium
+  type: single
+  question: What visibility issue does DNS over HTTPS (DoH) create?
+  choices:
+  - id: A
+    text: DoH only works on internal networks
+    explanation: Incorrect. It is commonly used on the internet.
+  - id: B
+    text: DoH makes DNS queries visible in clear text to every router on the network path
+    explanation: Incorrect. DoH encrypts queries.
+  - id: C
+    text: DoH stops all name resolution
+    explanation: Incorrect. It resolves names.
+  - id: D
+    text: DNS queries travel inside HTTPS and bypass traditional DNS logging and filtering
+    explanation: Correct. Queries are hidden in web traffic.
+  answer:
+  - D
+  explanation: Organizations can force use of internal resolvers, block known DoH endpoints or use endpoint controls to keep
+    DNS visibility.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8484
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0014
+  difficulty: medium
+  type: single
+  question: Why do SaaS applications create visibility challenges?
+  choices:
+  - id: A
+    text: Because SaaS apps run on the company's own servers
+    explanation: Incorrect. They run in the provider's environment.
+  - id: B
+    text: Because SaaS cannot log user activity
+    explanation: Incorrect. Most can.
+  - id: C
+    text: Because SaaS traffic is never encrypted, which produces too much readable data for the SIEM to process
+    explanation: Incorrect. SaaS traffic is encrypted.
+  - id: D
+    text: Activity happens in the provider's platform and is visible only through the provider's logs and APIs
+    explanation: Correct. The SOC depends on provider telemetry.
+  answer:
+  - D
+  explanation: CASB, SaaS audit log integrations and identity provider logs provide SaaS visibility.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0015
+  difficulty: medium
+  type: single
+  question: Which practice most improves visibility consistency across network, host and cloud sources?
+  choices:
+  - id: A
+    text: Disabling logs to save cost
+    explanation: Incorrect. Reduces visibility.
+  - id: B
+    text: Time synchronisation and normalisation of logs into a common schema in the SIEM
+    explanation: Correct. Consistent time and fields enable correlation.
+  - id: C
+    text: Using only one data source
+    explanation: Incorrect. Creates blind spots.
+  - id: D
+    text: Storing each source in a separate tool with its own time zone and formats so teams can keep their own habits
+    explanation: Incorrect. That hinders correlation.
+  answer:
+  - B
+  explanation: Correlation depends on consistent time stamps, entity identifiers (user, host, IP) and normalised fields.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0016
+  difficulty: hard
+  type: single
+  question: An attacker uses a legitimate cloud storage service for exfiltration over HTTPS. Which combination best restores
+    visibility?
+  choices:
+  - id: A
+    text: Blocking the internet entirely
+    explanation: Incorrect. Not practical.
+  - id: B
+    text: Perimeter IPS content signatures alone, because they decode the uploaded files inside TLS sessions automatically
+    explanation: Incorrect. Without decryption they cannot.
+  - id: C
+    text: NetFlow only, which shows file names
+    explanation: Incorrect. Flow records do not include file names.
+  - id: D
+    text: Endpoint telemetry for process context, proxy or CASB logs for cloud app activity, and DLP
+    explanation: Correct. Multiple layers reveal who uploaded what.
+  answer:
+  - D
+  explanation: Trusted services hide malicious use in normal traffic. Combining host, application and data controls gives
+    the context needed.
+  references:
+  - https://attack.mitre.org/techniques/T1567/002/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about data visibility are true? (Choose two.)
+  choices:
+  - id: A
+    text: Host telemetry is unnecessary if the network is fully monitored
+    explanation: Incorrect. Host data adds process context.
+  - id: B
+    text: Encryption improves confidentiality but reduces what network monitoring can inspect
+    explanation: Correct. There is a trade-off.
+  - id: C
+    text: Cloud and SaaS visibility depends heavily on provider logs and their configuration
+    explanation: Correct. Customers rely on provider telemetry.
+  - id: D
+    text: More data always means better detection, regardless of quality
+    explanation: Incorrect. Noise can hide signals.
+  - id: E
+    text: NAT improves the ability to identify internal hosts from external logs
+    explanation: Incorrect. NAT hides them.
+  answer:
+  - B
+  - C
+  explanation: Visibility design balances privacy, cost and detection needs across layers.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0018
+  difficulty: hard
+  type: single
+  question: A SOC deploys an IDS on a 100 Gbps link and finds it drops packets during peak times. What is the visibility impact
+    and fix?
+  choices:
+  - id: A
+    text: Replace the IDS with a printer
+    explanation: Incorrect. Not a solution.
+  - id: B
+    text: Missed packets cause missed detections; use packet brokers, load balancing, filtering or flow data for coverage
+    explanation: Correct. Capacity limits visibility.
+  - id: C
+    text: The IDS will decrypt more traffic when overloaded
+    explanation: Incorrect. Overload does not decrypt.
+  - id: D
+    text: No impact, because IDS sensors can always reconstruct dropped packets from other packets later
+    explanation: Incorrect. Dropped packets are lost.
+  answer:
+  - B
+  explanation: 'High-speed links require scalable designs: network packet brokers, sensor clusters, targeted capture and flow
+    analytics.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0019
+  difficulty: hard
+  type: single
+  question: An organization moves workloads to a public cloud and removes its data center IDS. Which visibility gap is most
+    important to address?
+  choices:
+  - id: A
+    text: The cloud provider automatically monitors all customer workloads for intrusions and sends every alert to the customer
+      SOC
+    explanation: Incorrect. Monitoring is shared responsibility.
+  - id: B
+    text: Lack of network inspection in the cloud, addressed with flow logs, cloud-native traffic mirroring or virtual sensors
+    explanation: Correct. Cloud networks need their own monitoring.
+  - id: C
+    text: The need to buy more physical switches
+    explanation: Incorrect. Not relevant.
+  - id: D
+    text: None, because cloud workloads cannot be attacked over the network
+    explanation: Incorrect. They can.
+  answer:
+  - B
+  explanation: Shared responsibility means customers must enable and integrate cloud monitoring capabilities.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0020
+  difficulty: hard
+  type: single
+  question: During an investigation, host logs show a process connecting to 203.0.113.9, but network logs show no such connection.
+    Which explanation should be checked?
+  choices:
+  - id: A
+    text: The traffic used a path not covered by network sensors, such as a direct internet link, VPN split tunnel or IPv6
+    explanation: Correct. Unmonitored paths create gaps.
+  - id: B
+    text: The process was a printer driver
+    explanation: Incorrect. Not an explanation.
+  - id: C
+    text: Host logs always invent connections that never happened, so the event can be ignored safely
+    explanation: Incorrect. Host logs are usually reliable.
+  - id: D
+    text: Network sensors cannot log TCP
+    explanation: Incorrect. They can.
+  answer:
+  - A
+  explanation: Comparing host and network data reveals unmonitored egress paths, which should be closed or monitored.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0021
+  difficulty: hard
+  type: single
+  question: A SOC sees the following data inventory. Which gap is most significant for detecting lateral movement?
+  exhibit: |
+    source                     status
+    perimeter firewall logs    collected
+    proxy logs                 collected
+    domain controller logs     collected (4624, 4625 only)
+    endpoint EDR               35% of hosts
+    internal NetFlow           not collected
+  choices:
+  - id: A
+    text: Low EDR coverage plus no internal NetFlow leaves most host-to-host activity unseen
+    explanation: Correct. East-west visibility is missing.
+  - id: B
+    text: Domain controller logs cover every host-to-host connection
+    explanation: Incorrect. They show authentication, not all traffic.
+  - id: C
+    text: Perimeter logs are the only source needed for lateral movement
+    explanation: Incorrect. Lateral movement stays inside.
+  - id: D
+    text: Proxy logs are collected, so lateral movement is fully visible through the proxy for every internal connection
+    explanation: Incorrect. Internal traffic does not use the proxy.
+  answer:
+  - A
+  explanation: Lateral movement detection needs internal network data and broad endpoint coverage, along with richer authentication
+    logging.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.8-q0022
+  difficulty: hard
+  type: single
+  question: Which approach best handles privacy concerns while keeping detection visibility for encrypted web traffic?
+  choices:
+  - id: A
+    text: Selective TLS inspection that excludes categories such as health and banking, with clear policy and legal review
+    explanation: Correct. Balances privacy and security.
+  - id: B
+    text: Decrypting and storing all employee traffic indefinitely without notifying anyone or reviewing legal requirements
+    explanation: Incorrect. Raises legal and privacy issues.
+  - id: C
+    text: Never collecting any metadata at all
+    explanation: Incorrect. Loses visibility.
+  - id: D
+    text: Publishing decrypted traffic for transparency
+    explanation: Incorrect. Violates privacy.
+  answer:
+  - A
+  explanation: Visibility programs must follow law and policy; exemptions and data minimisation reduce privacy impact.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  source: original
