@@ -163,7 +163,7 @@ icacls Z:\Payroll
 Solve each ticket before the next is injected. Ticket texts:
 
 1. *"Since this morning nobody can open F: at all — error 'Access is denied' before any folder shows."*
-2. *"Auditor fin.audit1 says he can open Payroll. He should not even see it."*
+2. *"Auditor fin.audit1 reports being able to open Payroll, which they should not even see."*
 3. *"fin.user1 can read Budget but saving gives 'You need permission'."*
 4. *"New laptop: mapping F: fails with 'The user name or password is incorrect'. Old laptops work."* (use CL01 after `klist purge`)
 

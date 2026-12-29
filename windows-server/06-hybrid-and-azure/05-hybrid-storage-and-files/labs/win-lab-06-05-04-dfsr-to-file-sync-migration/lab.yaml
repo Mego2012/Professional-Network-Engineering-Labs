@@ -1,0 +1,49 @@
+id: win-lab-06-05-04-dfsr-to-file-sync-migration
+title: "DFS-R to Azure File Sync Migration - Hub Upload, Membership Retirement, Namespace Continuity, Alerts and Sync Tickets"
+track: windows-server
+module: 06-hybrid-and-azure/05-hybrid-storage-and-files
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 5.1.c Configure and manage Azure File Sync; 5.1.d Monitor Azure File Sync"
+  - "Modern AZ-802 5.1.e Migrate Distributed File System (DFS) to Azure File Sync (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:5.1.c"
+  - "az-802:5.1.d"
+  - "az-802:5.1.e"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Azure subscription you own; cost drivers: Standard_LRS storage account, ~1 GiB of data, sync transactions, second registered server"
+  - "Azure File Sync agent (free) and Az PowerShell 12.x+ with Az.StorageSync and Az.Monitor"
+  - "Windows Server 2025 evaluation x3 (DC01, SRV-FS01 hub, SRV-BR01 branch) with DFS Namespaces and DFS Replication roles"
+  - "Starting state: a two-member DFS-R folder behind \\\\corp.example.com\\files\\Projects (lab win-lab-04-02-dfs-namespace-replication or task 1)"
+  - "Hypervisor: Hyper-V, VirtualBox or VMware Workstation; outbound HTTPS 443"
+summary: >-
+  Replace DFS Replication between SRV-FS01 and SRV-BR01 with Azure File Sync while the DFS namespace keeps serving
+  users: pre-flight backlog check, hub upload without tiering, disable branch membership, branch endpoint with
+  namespace-first download and tiering, retire the replication group, add metric alerts, then close four sync tickets.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS, domain namespace \\\\corp.example.com\\files, 10.0.100.10"}
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2025 evaluation + 20 GB data VHDX"
+    role: "HQ hub, DFS-R member, first server endpoint D:\\Projects, 10.0.100.40"
+    config: scripts/Test-LabDfsrMigrationStage.ps1
+  - {name: SRV-BR01, type: server, image: "Windows Server 2025 evaluation + 20 GB data VHDX", role: "Branch, DFS-R member then server endpoint, 10.1.100.40"}
+  - {name: R-WAN, type: router, image: "Windows Server 2025 evaluation with RRAS (LAN routing)", role: "Routes 10.0.100.0/24 and 10.1.100.0/24"}
+  - {name: HQ-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - {name: BR-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.1.100.0/24"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "rg-lab-06-05-04: stlabdfsr<suffix>/projects, sss-lab-06-05-04"
+links:
+  - {a: "DC01:Ethernet", b: "HQ-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "HQ-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "R-WAN:HQ", b: "HQ-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "R-WAN:BR", b: "BR-SW:port1", subnet: "10.1.100.0/24"}
+  - {a: "SRV-BR01:Ethernet", b: "BR-SW:port2", subnet: "10.1.100.0/24"}
+  - {a: "HQ-SW:uplink", b: "AZURE:nat0", note: "outbound HTTPS 443 (branch reaches it via R-WAN)"}
