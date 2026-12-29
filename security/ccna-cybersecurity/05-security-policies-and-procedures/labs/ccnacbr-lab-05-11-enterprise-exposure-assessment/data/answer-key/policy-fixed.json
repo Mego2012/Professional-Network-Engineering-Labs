@@ -1,0 +1,63 @@
+{
+ "_note": "Corrected policy (answer key): the over-broad critical zone is removed.",
+ "critical_zones": {
+  "regulated": "172.20.30.0/24",
+  "research": "172.20.41.0/24"
+ },
+ "zones": {
+  "users": "172.20.10.0/24",
+  "servers": "172.20.20.0/24",
+  "regulated": "172.20.30.0/24",
+  "research": "172.20.41.0/24",
+  "mgmt": "172.20.99.0/24"
+ },
+ "allowed_to_critical": [
+  {
+   "src_zone": "servers",
+   "dst_port": 5432,
+   "note": "EHR application tier"
+  },
+  {
+   "src_zone": "servers",
+   "dst_port": 22,
+   "note": "backup over SSH"
+  },
+  {
+   "src_zone": "mgmt",
+   "dst_port": 22,
+   "note": "administrators"
+  },
+  {
+   "src_zone": "mgmt",
+   "dst_port": 3389,
+   "note": "administrators"
+  },
+  {
+   "src_zone": "research",
+   "dst_port": 445,
+   "note": "research users to file02"
+  }
+ ],
+ "allowed_external": [
+  "203.0.113.50:443 payment processor",
+  "203.0.113.200:443 contracted off-site backup"
+ ],
+ "data_class_floor": {
+  "PHI": "critical",
+  "PSI": "critical",
+  "PII": "high",
+  "IP": "high"
+ },
+ "patch_sla_days": {
+  "critical": 14,
+  "high": 30,
+  "medium": 60,
+  "low": 90
+ },
+ "max_session_hours": 8,
+ "approved_ports_outbound": [
+  53,
+  443,
+  123
+ ]
+}
