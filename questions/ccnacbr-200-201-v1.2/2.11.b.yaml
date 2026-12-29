@@ -1,0 +1,510 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.11.b
+questions:
+- id: ccnacbr-200-201-v1.2-2.11.b-q0001
+  difficulty: easy
+  type: single
+  question: What is an X.509 certificate?
+  choices:
+  - id: A
+    text: A standard format binding a public key to an identity, signed by an issuer
+    explanation: Correct. X.509 is the certificate format used by TLS.
+  - id: B
+    text: A symmetric key used to encrypt bulk data during a TLS session between a client and server
+    explanation: Incorrect. Session keys are separate.
+  - id: C
+    text: A firewall configuration file
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A password hash
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: RFC 5280 profiles X.509 v3 certificates for the internet.
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0002
+  difficulty: easy
+  type: single
+  question: Which X.509 field identifies the entity the certificate was issued to?
+  choices:
+  - id: A
+    text: Issuer
+    explanation: Incorrect. The issuer is the CA.
+  - id: B
+    text: Serial number
+    explanation: Incorrect. It identifies the certificate.
+  - id: C
+    text: Signature algorithm
+    explanation: Incorrect. It names the signing algorithm.
+  - id: D
+    text: Subject
+    explanation: Correct. The subject names the certificate holder.
+  answer:
+  - D
+  explanation: For TLS servers, names are checked against the Subject Alternative Name.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0003
+  difficulty: easy
+  type: single
+  question: Which field shows who signed the certificate?
+  choices:
+  - id: A
+    text: Subject
+    explanation: Incorrect. The subject is the holder.
+  - id: B
+    text: Validity
+    explanation: Incorrect. Dates of validity.
+  - id: C
+    text: Issuer
+    explanation: Correct. The issuer is the signing CA.
+  - id: D
+    text: Subject Public Key Info
+    explanation: Incorrect. The holder's public key.
+  answer:
+  - C
+  explanation: Subject equal to issuer indicates a self-signed certificate.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0004
+  difficulty: easy
+  type: single
+  question: Which X.509 fields define when a certificate is valid?
+  choices:
+  - id: A
+    text: Key Usage and Extended Key Usage
+    explanation: Incorrect. They define allowed uses.
+  - id: B
+    text: Not Before and Not After
+    explanation: Correct. The validity period.
+  - id: C
+    text: Serial Number and Version
+    explanation: Incorrect. They identify the certificate format and instance.
+  - id: D
+    text: Subject and Issuer
+    explanation: Incorrect. They define names.
+  answer:
+  - B
+  explanation: Expired certificates cause trust failures.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0005
+  difficulty: easy
+  type: single
+  question: Which extension lists the DNS names a TLS server certificate is valid for?
+  choices:
+  - id: A
+    text: Basic Constraints
+    explanation: Incorrect. It shows whether the certificate is a CA.
+  - id: B
+    text: Subject Alternative Name (SAN)
+    explanation: Correct. Browsers match host names against SAN.
+  - id: C
+    text: CRL Distribution Points
+    explanation: Incorrect. It shows where to check revocation.
+  - id: D
+    text: Authority Key Identifier
+    explanation: Incorrect. It identifies the issuer's key.
+  answer:
+  - B
+  explanation: Modern clients rely on SAN rather than the subject CN.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0006
+  difficulty: easy
+  type: single
+  question: Which extension indicates whether a certificate can act as a CA?
+  choices:
+  - id: A
+    text: Basic Constraints (CA:TRUE/FALSE)
+    explanation: Correct. It marks CA certificates.
+  - id: B
+    text: Subject Alternative Name
+    explanation: Incorrect. It lists names.
+  - id: C
+    text: Extended Key Usage with serverAuth
+    explanation: Incorrect. It allows server authentication.
+  - id: D
+    text: Certificate Policies
+    explanation: Incorrect. It references policies.
+  answer:
+  - A
+  explanation: Leaf certificates must have CA:FALSE so they cannot be used to issue other certificates.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What is the issue with this certificate for https://portal.corp.example.com?
+  exhibit: |
+    Subject: CN=www.corp.example.com
+    SAN: DNS:www.corp.example.com, DNS:corp.example.com
+    Issuer: CN=Corp Issuing CA 01
+    Validity: 2026-01-10 to 2027-01-10
+  choices:
+  - id: A
+    text: The certificate has expired and must be renewed today before users can reach the portal again
+    explanation: Incorrect. It is valid until 2027.
+  - id: B
+    text: The certificate is self-signed
+    explanation: Incorrect. The issuer is a CA.
+  - id: C
+    text: The certificate uses the wrong IP address
+    explanation: Incorrect. No IP is involved.
+  - id: D
+    text: 'Name mismatch: portal.corp.example.com is not in the SAN'
+    explanation: Correct. The client will reject the host name.
+  answer:
+  - D
+  explanation: Adding the name to SAN or using an appropriate wildcard fixes it.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two fields together uniquely identify a certificate for revocation? (Choose two.)
+  choices:
+  - id: A
+    text: Issuer
+    explanation: Correct. Revocation is per issuer.
+  - id: B
+    text: Subject common name
+    explanation: Incorrect. Names can repeat.
+  - id: C
+    text: Serial number
+    explanation: Correct. Serial numbers are unique per issuer.
+  - id: D
+    text: Validity period
+    explanation: Incorrect. Dates are not unique.
+  - id: E
+    text: Public key exponent
+    explanation: Incorrect. Not an identifier.
+  answer:
+  - A
+  - C
+  explanation: CRLs list revoked serial numbers for a given issuer.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0009
+  difficulty: medium
+  type: single
+  question: What does the Extended Key Usage value "serverAuth" mean?
+  choices:
+  - id: A
+    text: The certificate may sign other certificates as an intermediate certificate authority in the chain
+    explanation: Incorrect. That needs CA:TRUE and keyCertSign.
+  - id: B
+    text: The certificate may encrypt e-mail
+    explanation: Incorrect. That is emailProtection.
+  - id: C
+    text: The certificate may be used to authenticate TLS servers
+    explanation: Correct. EKU restricts purposes.
+  - id: D
+    text: The certificate may sign code
+    explanation: Incorrect. That is codeSigning.
+  answer:
+  - C
+  explanation: Clients reject certificates whose EKU does not fit the use.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0010
+  difficulty: medium
+  type: single
+  question: Which openssl command displays the fields of a certificate file?
+  choices:
+  - id: A
+    text: openssl genrsa -out key.pem 2048
+    explanation: Incorrect. That generates a key.
+  - id: B
+    text: openssl rand -hex 16
+    explanation: Incorrect. That generates random bytes.
+  - id: C
+    text: openssl x509 -in cert.pem -text -noout
+    explanation: Correct. It prints the decoded certificate.
+  - id: D
+    text: openssl speed rsa
+    explanation: Incorrect. That benchmarks RSA.
+  answer:
+  - C
+  explanation: Analysts check subject, issuer, SAN, validity and extensions.
+  references:
+  - https://docs.openssl.org/master/man1/openssl-x509/
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0011
+  difficulty: medium
+  type: single
+  question: What is a certificate chain?
+  choices:
+  - id: A
+    text: A list of all certificates ever issued by one CA, ordered by serial number from oldest to newest
+    explanation: Incorrect. That is not a chain.
+  - id: B
+    text: A sequence from the leaf through intermediates to a trusted root
+    explanation: Correct. Each certificate is signed by the next.
+  - id: C
+    text: A group of servers sharing one key
+    explanation: Incorrect. Not a chain.
+  - id: D
+    text: A backup of private keys
+    explanation: Incorrect. Not a chain.
+  answer:
+  - B
+  explanation: Servers must send intermediates so clients can build the chain.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0012
+  difficulty: medium
+  type: single
+  question: Why is a wildcard certificate (*.corp.example.com) a security consideration?
+  choices:
+  - id: A
+    text: One key compromise affects every matching subdomain
+    explanation: Correct. Broad scope increases impact.
+  - id: B
+    text: Wildcards cannot be used with HTTPS on any modern browser, so they always fail validation
+    explanation: Incorrect. They are supported.
+  - id: C
+    text: Wildcards are always self-signed
+    explanation: Incorrect. CAs issue them.
+  - id: D
+    text: Wildcards protect all domains on the internet
+    explanation: Incorrect. Only matching subdomains.
+  answer:
+  - A
+  explanation: Limit wildcard use and protect their keys carefully.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0013
+  difficulty: medium
+  type: single
+  question: Which X.509 field contains the holder's public key?
+  choices:
+  - id: A
+    text: Signature Value, which is calculated by the issuer over the certificate body
+    explanation: Incorrect. That is the CA's signature.
+  - id: B
+    text: Issuer Unique ID
+    explanation: Incorrect. Rarely used identifier.
+  - id: C
+    text: Key Usage
+    explanation: Incorrect. It restricts use.
+  - id: D
+    text: Subject Public Key Info
+    explanation: Correct. It holds the algorithm and public key.
+  answer:
+  - D
+  explanation: The matching private key stays with the subject.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0014
+  difficulty: medium
+  type: single
+  question: A user's browser reports "certificate not yet valid". What is the most likely cause?
+  choices:
+  - id: A
+    text: The certificate's Subject Alternative Name lists too many host names for the browser to process
+    explanation: Incorrect. Not this error.
+  - id: B
+    text: The server uses TLS 1.3
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: The private key is too long
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: The client's clock is set before the Not Before date
+    explanation: Correct. Time mismatch triggers this error.
+  answer:
+  - D
+  explanation: Time synchronization matters for certificate validation.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0015
+  difficulty: medium
+  type: single
+  question: Which X.509 field indicates the algorithm the CA used to sign the certificate?
+  choices:
+  - id: A
+    text: Subject Public Key Algorithm, which always matches the CA's signing algorithm in every certificate
+    explanation: Incorrect. They can differ.
+  - id: B
+    text: Serial Number
+    explanation: Incorrect. Identifier only.
+  - id: C
+    text: Signature Algorithm (for example, sha256WithRSAEncryption)
+    explanation: Correct. It names the signing algorithm.
+  - id: D
+    text: Version
+    explanation: Incorrect. Format version.
+  answer:
+  - C
+  explanation: Certificates signed with SHA-1 or MD5 are no longer trusted.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. What does it indicate?
+  exhibit: |
+    Subject: CN=login-microsoftonline-example.com
+    Issuer: CN=R11, O=Let's Encrypt
+    SAN: DNS:login-microsoftonline-example.com
+    Validity: 2026-12-01 to 2027-03-01   (domain registered 2026-11-30)
+  choices:
+  - id: A
+    text: An official Microsoft certificate issued for its global sign-in service and trusted worldwide
+    explanation: Incorrect. The domain is not Microsoft's.
+  - id: B
+    text: A domain-validated certificate on a new look-alike domain, likely phishing
+    explanation: Correct. Brand impersonation with a fresh domain is suspicious.
+  - id: C
+    text: A self-signed certificate
+    explanation: Incorrect. It is CA-issued.
+  - id: D
+    text: An expired certificate
+    explanation: Incorrect. It is valid.
+  answer:
+  - B
+  explanation: Valid HTTPS does not imply legitimacy; CT monitoring catches such names.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two certificate characteristics in network metadata are common for malware C2 servers? (Choose two.)
+  choices:
+  - id: A
+    text: Issued by a well-known public CA for the organization's own domain
+    explanation: Incorrect. That is normal.
+  - id: B
+    text: Self-signed with generic subjects like CN=localhost
+    explanation: Correct. Attackers often skip public CAs.
+  - id: C
+    text: Valid SAN entries matching popular SaaS domains signed by public CAs
+    explanation: Incorrect. That is normal.
+  - id: D
+    text: Very long validity periods such as 10 years
+    explanation: Correct. Public CAs no longer issue these for TLS.
+  - id: E
+    text: Short validity from an automated CA for an established site
+    explanation: Incorrect. That is normal.
+  answer:
+  - B
+  - D
+  explanation: Certificate anomalies are strong hunting leads.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0018
+  difficulty: hard
+  type: single
+  question: A certificate chain presented by a server contains an intermediate whose Basic Constraints is missing CA:TRUE.
+    What happens?
+  choices:
+  - id: A
+    text: Clients reject the chain, since a non-CA cannot sign certificates
+    explanation: Correct. Path validation enforces Basic Constraints.
+  - id: B
+    text: Clients accept it because the root certificate is trusted and intermediates are never checked at all
+    explanation: Incorrect. Intermediates are checked.
+  - id: C
+    text: The leaf certificate becomes a root
+    explanation: Incorrect. It does not.
+  - id: D
+    text: The browser downgrades to HTTP
+    explanation: Incorrect. It does not.
+  answer:
+  - A
+  explanation: RFC 5280 path validation checks every certificate in the chain.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0019
+  difficulty: hard
+  type: single
+  question: Why might an analyst compare a certificate's SHA-256 fingerprint rather than its subject name?
+  choices:
+  - id: A
+    text: Names can be copied by attackers, but a fingerprint identifies one certificate
+    explanation: Correct. Fingerprints are unique to the encoded certificate.
+  - id: B
+    text: The subject name is encrypted in all TLS versions and cannot be read by monitoring tools
+    explanation: Incorrect. It is visible in TLS 1.2.
+  - id: C
+    text: Fingerprints include the private key
+    explanation: Incorrect. They do not.
+  - id: D
+    text: Subject names are always empty
+    explanation: Incorrect. They usually are not.
+  answer:
+  - A
+  explanation: Fingerprints are used in IOC lists and pinning.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about TLS 1.3 and X.509 visibility on the network is correct?
+  choices:
+  - id: A
+    text: TLS 1.3 removed X.509 certificates entirely and uses passwords instead
+    explanation: Incorrect. It still uses certificates.
+  - id: B
+    text: Certificates are sent twice in TLS 1.3 for redundancy
+    explanation: Incorrect. They are sent once.
+  - id: C
+    text: TLS 1.3 certificates have no issuer
+    explanation: Incorrect. They have issuers.
+  - id: D
+    text: Certificates are sent encrypted, so passive sensors cannot read X.509 fields
+    explanation: Correct. The Certificate message is encrypted.
+  answer:
+  - D
+  explanation: Sensors may fetch certificates actively or rely on SNI.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0021
+  difficulty: medium
+  type: single
+  question: Which Key Usage value must a CA certificate have to sign other certificates?
+  choices:
+  - id: A
+    text: digitalSignature only, which is also used by ordinary TLS server certificates for handshakes
+    explanation: Incorrect. Not sufficient for issuing.
+  - id: B
+    text: keyEncipherment
+    explanation: Incorrect. Used for RSA key transport.
+  - id: C
+    text: keyCertSign
+    explanation: Correct. It permits signing certificates.
+  - id: D
+    text: dataEncipherment
+    explanation: Incorrect. Rarely used for data encryption.
+  answer:
+  - C
+  explanation: Key Usage and Basic Constraints together control CA capability.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.b-q0022
+  difficulty: medium
+  type: single
+  question: What does the X.509 version field usually contain for certificates used on the internet today?
+  choices:
+  - id: A
+    text: Version 1, because extensions such as SAN were removed in recent standards for simplicity
+    explanation: Incorrect. v3 is current.
+  - id: B
+    text: Version 3, which supports extensions
+    explanation: Correct. v3 adds extensions such as SAN and Basic Constraints.
+  - id: C
+    text: Version 10
+    explanation: Incorrect. No such version.
+  - id: D
+    text: Version 0, meaning unsigned
+    explanation: Incorrect. Not meaningful.
+  answer:
+  - B
+  explanation: RFC 5280 profiles X.509 v3 certificates and CRLs for internet use.
+  references: *id001
+  source: original
