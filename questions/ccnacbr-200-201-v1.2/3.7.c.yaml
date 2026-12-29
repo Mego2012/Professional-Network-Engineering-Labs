@@ -1,0 +1,513 @@
+certification: ccnacbr-200-201-v1.2
+topic: 3.7.c
+questions:
+- id: ccnacbr-200-201-v1.2-3.7.c-q0001
+  difficulty: easy
+  type: single
+  question: What does the "system" or "host activity" section of a sandbox report describe?
+  choices:
+  - id: A
+    text: Changes the sample made to the OS, such as files, registry, processes and services
+    explanation: Correct. It documents host behavior during detonation.
+  - id: B
+    text: The analyst's workstation hardware and the version of the browser used to open the report
+    explanation: Incorrect. Not relevant.
+  - id: C
+    text: Only the network traffic of the sample
+    explanation: Incorrect. Network is a separate section.
+  - id: D
+    text: The sample's price on criminal forums
+    explanation: Incorrect. Not in reports.
+  answer:
+  - A
+  explanation: Host changes reveal persistence and payload behavior.
+  references: &id001
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0002
+  difficulty: easy
+  type: single
+  question: Which sandbox finding suggests persistence?
+  choices:
+  - id: A
+    text: The sample reading the system time once at startup to check the current date
+    explanation: Incorrect. Common and not persistence.
+  - id: B
+    text: The sample loading kernel32.dll
+    explanation: Incorrect. Normal for Windows programs.
+  - id: C
+    text: The sample's window title
+    explanation: Incorrect. Not persistence.
+  - id: D
+    text: A new Run key or scheduled task pointing to the sample
+    explanation: Correct. These start the malware again after reboot.
+  answer:
+  - D
+  explanation: Persistence entries are high-value host IOCs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0003
+  difficulty: easy
+  type: single
+  question: What does a process tree in a sandbox report show?
+  choices:
+  - id: A
+    text: The physical layout of the processor cores on the sandbox host machine
+    explanation: Incorrect. Not relevant.
+  - id: B
+    text: A list of network routes
+    explanation: Incorrect. Not process data.
+  - id: C
+    text: Parent-child relationships among processes started during detonation
+    explanation: Correct. It shows execution flow.
+  - id: D
+    text: The order of DNS servers
+    explanation: Incorrect. Not process data.
+  answer:
+  - C
+  explanation: Unusual parents (Office launching PowerShell) signal malicious chains.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0004
+  difficulty: easy
+  type: single
+  question: Which networking information do sandbox reports typically include?
+  choices:
+  - id: A
+    text: The organization's full firewall rule base and VLAN design as configured on production devices
+    explanation: Incorrect. Not included.
+  - id: B
+    text: DNS queries, IPs, ports, protocols and HTTP requests made by the sample
+    explanation: Correct. Network indicators support blocking and hunting.
+  - id: C
+    text: The ISP contract
+    explanation: Incorrect. Not included.
+  - id: D
+    text: The analyst's VPN password
+    explanation: Incorrect. Not included.
+  answer:
+  - B
+  explanation: A PCAP is often attached for deeper analysis.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0005
+  difficulty: easy
+  type: single
+  question: Why do sandbox reports list "events" such as API calls or Windows events?
+  choices:
+  - id: A
+    text: They show the meetings scheduled in the sandbox calendar application during the run
+    explanation: Incorrect. Not relevant.
+  - id: B
+    text: They show detailed behavior like injection, encryption or keylogging attempts
+    explanation: Correct. API activity reveals capabilities.
+  - id: C
+    text: They replace the need for hashes
+    explanation: Incorrect. Hashes are still needed.
+  - id: D
+    text: They show only benign actions
+    explanation: Incorrect. They show all observed actions.
+  answer:
+  - B
+  explanation: Behavior signatures in reports map events to techniques.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0006
+  difficulty: easy
+  type: single
+  question: What does a sandbox score or verdict represent?
+  choices:
+  - id: A
+    text: An automated assessment of maliciousness based on observed behaviors
+    explanation: Correct. It summarizes many signatures.
+  - id: B
+    text: A guarantee that the sample is harmless when the score is below the maximum value
+    explanation: Incorrect. Scores are not guarantees.
+  - id: C
+    text: The size of the sample
+    explanation: Incorrect. Not a score.
+  - id: D
+    text: The number of analysts who reviewed it
+    explanation: Incorrect. Not a score.
+  answer:
+  - A
+  explanation: Analysts review the evidence behind the score.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (sandbox system section). What is the sample doing?
+  exhibit: |
+    Process: invoice.exe -> vssadmin.exe delete shadows /all /quiet
+    Process: invoice.exe -> bcdedit /set {default} recoveryenabled No
+    Files: 1,820 files modified; new extension .crypt; README_RESTORE.txt created in each folder
+  choices:
+  - id: A
+    text: A disk cleanup tool that removes old restore points and compresses files to save space on the system
+    explanation: Incorrect. The ransom notes and extension contradict that.
+  - id: B
+    text: A keylogger that records user input to a file
+    explanation: Incorrect. No such behavior.
+  - id: C
+    text: A benign installer
+    explanation: Incorrect. Behavior is destructive.
+  - id: D
+    text: 'Ransomware: disabling recovery, then encrypting files with ransom notes'
+    explanation: Correct. Shadow deletion, recovery disabling and mass renaming fit ransomware.
+  answer:
+  - D
+  explanation: The system section clearly shows impact behaviors.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0008
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (sandbox network section). Which statement is correct?
+  exhibit: |
+    DNS: a8f3k2.example.top -> NXDOMAIN; q91zz0.example.top -> NXDOMAIN; m2p0x7.example.top -> 203.0.113.33
+    TCP: 203.0.113.33:443 TLS, SNI=m2p0x7.example.top, every 30 s
+  choices:
+  - id: A
+    text: The sample is updating Windows through official update servers that use random host names
+    explanation: Incorrect. Not Microsoft infrastructure.
+  - id: B
+    text: The sample failed to connect anywhere
+    explanation: Incorrect. It connected to 203.0.113.33.
+  - id: C
+    text: The sample uses a DGA and beacons to the domain that resolved
+    explanation: Correct. Random names with NXDOMAIN then periodic TLS indicate DGA C2.
+  - id: D
+    text: The traffic is DNS tunneling of files
+    explanation: Incorrect. The pattern is DGA plus HTTPS C2.
+  answer:
+  - C
+  explanation: DGA detection relies on NXDOMAIN rates and name entropy.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two sandbox findings indicate process injection? (Choose two.)
+  choices:
+  - id: A
+    text: Calls such as VirtualAllocEx and WriteProcessMemory into another process
+    explanation: Correct. Classic injection APIs.
+  - id: B
+    text: The sample reading its own configuration file
+    explanation: Incorrect. Normal.
+  - id: C
+    text: A remote thread created in explorer.exe by the sample
+    explanation: Correct. CreateRemoteThread into a host process.
+  - id: D
+    text: The sample displaying an error dialog
+    explanation: Incorrect. Not injection.
+  - id: E
+    text: The sample checking the keyboard layout
+    explanation: Incorrect. Often an evasion check, not injection.
+  answer:
+  - A
+  - C
+  explanation: Injection hides malicious code inside trusted processes.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0010
+  difficulty: medium
+  type: single
+  question: A sandbox report shows the sample checks for VirtualBox drivers and then exits. What does this suggest?
+  choices:
+  - id: A
+    text: The sample is benign because it exited quickly without changing anything on the system
+    explanation: Incorrect. Evasion is suspicious.
+  - id: B
+    text: The sandbox crashed
+    explanation: Incorrect. The sample exited by itself.
+  - id: C
+    text: Anti-analysis checks for virtualization; the report may understate behavior
+    explanation: Correct. The sample avoided running its payload.
+  - id: D
+    text: The sample needs VirtualBox to run normally
+    explanation: Incorrect. It is avoiding it.
+  answer:
+  - C
+  explanation: Use hardened sandboxes or manual analysis for evasive samples.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0011
+  difficulty: medium
+  type: single
+  question: Which networking indicator in a sandbox report suggests data exfiltration?
+  choices:
+  - id: A
+    text: A single DNS query for the sandbox's own host name at the start of the run
+    explanation: Incorrect. Normal.
+  - id: B
+    text: A large HTTP POST to an external host after reading many user documents
+    explanation: Correct. File access followed by upload indicates exfiltration.
+  - id: C
+    text: An NTP request to a public time server
+    explanation: Incorrect. Common.
+  - id: D
+    text: A connectivity check to a search engine
+    explanation: Incorrect. Common.
+  answer:
+  - B
+  explanation: Correlate file and network events for intent.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0012
+  difficulty: medium
+  type: single
+  question: Which system-level event in a sandbox report suggests credential theft?
+  choices:
+  - id: A
+    text: The sample opening a handle to lsass.exe or reading browser credential files
+    explanation: Correct. Both target stored credentials.
+  - id: B
+    text: The sample changing the desktop wallpaper to a ransom image after encryption finished
+    explanation: Incorrect. That is ransomware impact.
+  - id: C
+    text: The sample creating a temporary file in %TEMP%
+    explanation: Incorrect. Common behavior.
+  - id: D
+    text: The sample querying the OS version
+    explanation: Incorrect. Common discovery.
+  answer:
+  - A
+  explanation: Credential access behaviors map to ATT&CK TA0006.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0013
+  difficulty: medium
+  type: single
+  question: Why do sandbox reports map behaviors to MITRE ATT&CK techniques?
+  choices:
+  - id: A
+    text: ATT&CK mapping is required to compute the file's SHA-256 hash in the report header
+    explanation: Incorrect. Hashes are independent.
+  - id: B
+    text: It proves who wrote the malware
+    explanation: Incorrect. It does not.
+  - id: C
+    text: It replaces the need to read the report
+    explanation: Incorrect. Context still matters.
+  - id: D
+    text: It gives a standard way to describe capabilities and compare with detections
+    explanation: Correct. Mapping supports coverage analysis.
+  answer:
+  - D
+  explanation: Analysts can check whether their tools detect the mapped techniques.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0014
+  difficulty: medium
+  type: single
+  question: A sandbox shows the sample writes a file to C:\Users\Public\svchost.exe and creates a service named "WinDefendSvc".
+    How should this be interpreted?
+  choices:
+  - id: A
+    text: Normal Windows Defender installation behavior performed by the operating system during setup
+    explanation: Incorrect. Defender does not install from Public folders.
+  - id: B
+    text: A failed attempt with no effect
+    explanation: Incorrect. The report shows creation.
+  - id: C
+    text: A printer driver installation
+    explanation: Incorrect. Not related.
+  - id: D
+    text: Masquerading persistence using names that imitate legitimate components
+    explanation: Correct. Fake names hide persistence.
+  answer:
+  - D
+  explanation: Path and name checks reveal masquerading.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0015
+  difficulty: medium
+  type: single
+  question: Which networking detail in a sandbox report helps write a network detection rule?
+  choices:
+  - id: A
+    text: The sandbox's internal default gateway address assigned by the analysis platform
+    explanation: Incorrect. Not attacker-related.
+  - id: B
+    text: The time zone of the sandbox
+    explanation: Incorrect. Not useful.
+  - id: C
+    text: A unique User-Agent string or URI pattern used by the sample
+    explanation: Correct. Stable network artifacts can be matched.
+  - id: D
+    text: The sandbox's MAC address
+    explanation: Incorrect. Not attacker-related.
+  answer:
+  - C
+  explanation: Network artifacts make IDS and proxy signatures.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which overall interpretation fits best?
+  exhibit: |
+    System: winword.exe -> powershell.exe -enc ...; creates %APPDATA%\upd\upd.dll; schtasks /create /tn "OfficeUpd" /sc minute /mo 30
+    Events: rundll32.exe upd.dll,Start; CreateRemoteThread into explorer.exe
+    Network: explorer.exe -> 198.51.100.12:8443 TLS every 300 s; POST 2 MB after reading %USERPROFILE%\Documents
+  choices:
+  - id: A
+    text: A legitimate Office update mechanism that checks for updates every 30 minutes from Microsoft's servers
+    explanation: Incorrect. The destination and behavior are not Microsoft's.
+  - id: B
+    text: Macro delivery, a DLL with scheduled-task persistence, injection and exfiltration
+    explanation: Correct. All sections combine into a full attack chain.
+  - id: C
+    text: A benign document with a broken macro
+    explanation: Incorrect. The macro executed a full chain.
+  - id: D
+    text: Only a phishing attempt with no execution
+    explanation: Incorrect. Execution is shown.
+  answer:
+  - B
+  explanation: Interpreting system, event and network sections together reveals the attack story.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two actions should follow a sandbox report showing persistence and C2 for a sample found on one endpoint?
+    (Choose two.)
+  choices:
+  - id: A
+    text: Delete the sandbox report because the endpoint is already known
+    explanation: Incorrect. Loses intelligence.
+  - id: B
+    text: Hunt for the persistence artifacts and C2 indicators across all endpoints
+    explanation: Correct. Finds other infections.
+  - id: C
+    text: Wait for the antivirus to update signatures before doing anything
+    explanation: Incorrect. Delays response.
+  - id: D
+    text: Isolate the affected endpoint and remove the persistence after collecting evidence
+    explanation: Correct. Containment and eradication.
+  - id: E
+    text: Reboot the endpoint repeatedly
+    explanation: Incorrect. Persistence survives reboot.
+  answer:
+  - B
+  - D
+  explanation: Report artifacts become hunting and response inputs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0018
+  difficulty: hard
+  type: single
+  question: A sandbox report shows no network activity, but the sample's strings include several hard-coded domains. What
+    should the analyst conclude?
+  choices:
+  - id: A
+    text: The sample may need a trigger or detected the sandbox; domains are still IOCs
+    explanation: Correct. Static artifacts complement dynamic results.
+  - id: B
+    text: The domains are irrelevant because the sample never contacted them during the analysis run
+    explanation: Incorrect. They may be used in other conditions.
+  - id: C
+    text: The sample is definitely benign
+    explanation: Incorrect. Not implied.
+  - id: D
+    text: The sandbox network was disconnected, so the report is invalid
+    explanation: Incorrect. Still partially useful.
+  answer:
+  - A
+  explanation: Combine static and dynamic analysis findings.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0019
+  difficulty: hard
+  type: single
+  question: Why might sandbox network results differ from what happens on a real victim network?
+  choices:
+  - id: A
+    text: The sandbox may simulate the internet, use other egress, or lack the victim's environment
+    explanation: Correct. Environment differences change behavior.
+  - id: B
+    text: Malware always behaves identically everywhere regardless of the environment, users or network
+    explanation: Incorrect. Malware often checks its environment.
+  - id: C
+    text: Sandboxes always block DNS
+    explanation: Incorrect. Not necessarily.
+  - id: D
+    text: Victim networks never allow outbound traffic
+    explanation: Incorrect. They usually do.
+  answer:
+  - A
+  explanation: Validate sandbox indicators against real telemetry.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0020
+  difficulty: hard
+  type: single
+  question: Which sandbox event indicates the sample tried to disable security tools?
+  choices:
+  - id: A
+    text: The sample reading the Windows build number from the registry at startup to choose its code path
+    explanation: Incorrect. Discovery, not impairment.
+  - id: B
+    text: The sample sleeping for 10 seconds
+    explanation: Incorrect. Possible evasion, not impairment.
+  - id: C
+    text: The sample opening a document
+    explanation: Incorrect. Not impairment.
+  - id: D
+    text: Commands that stop Defender services or add exclusions with Set-MpPreference
+    explanation: Correct. Defense impairment targets security tools.
+  answer:
+  - D
+  explanation: Defense impairment maps to ATT&CK T1562.
+  references:
+  - https://attack.mitre.org/techniques/T1562/001/
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about using sandbox "systems, events and networking" findings as evidence is correct?
+  choices:
+  - id: A
+    text: Sandbox results are best evidence of what happened on the victim's endpoint during the real incident
+    explanation: Incorrect. They come from a different system.
+  - id: B
+    text: Sandbox reports cannot be used in investigations
+    explanation: Incorrect. They are useful.
+  - id: C
+    text: They are analysis results; host and network logs confirm what happened
+    explanation: Correct. Sandbox findings guide but do not replace victim evidence.
+  - id: D
+    text: Sandbox results never contain errors
+    explanation: Incorrect. They can.
+  answer:
+  - C
+  explanation: Corroborate sandbox findings with telemetry from affected systems.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.c-q0022
+  difficulty: hard
+  type: single
+  question: Which pair of sandbox findings most strongly indicates a remote access trojan (RAT)?
+  choices:
+  - id: A
+    text: A single DNS lookup for a popular news site followed by the sample exiting without any changes
+    explanation: Incorrect. Not RAT behavior.
+  - id: B
+    text: Persistent outbound C2 plus keylogging, screen capture and command execution
+    explanation: Correct. These capabilities define RAT behavior.
+  - id: C
+    text: Mass file encryption with ransom notes
+    explanation: Incorrect. Ransomware.
+  - id: D
+    text: High CPU usage from cryptocurrency mining only
+    explanation: Incorrect. Cryptominer.
+  answer:
+  - B
+  explanation: Capability profiles help classify malware families.
+  references: *id001
+  source: original
