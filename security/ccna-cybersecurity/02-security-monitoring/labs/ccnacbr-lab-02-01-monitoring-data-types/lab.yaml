@@ -1,0 +1,54 @@
+id: ccnacbr-lab-02-01-monitoring-data-types
+title: "Security monitoring data types: tcpdump, NetFlow, stateful firewall, NGFW/AVC, web and email filtering"
+track: security
+module: ccna-cybersecurity/02-security-monitoring
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 2.2 Identify the types of data provided by these technologies (a-g)"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.4 Describe the uses of these data types in security monitoring (a-f)"
+objectives:
+  - "ccnacbr-200-201-v1.2:2.2.a"
+  - "ccnacbr-200-201-v1.2:2.2.b"
+  - "ccnacbr-200-201-v1.2:2.2.c"
+  - "ccnacbr-200-201-v1.2:2.2.d"
+  - "ccnacbr-200-201-v1.2:2.2.e"
+  - "ccnacbr-200-201-v1.2:2.2.f"
+  - "ccnacbr-200-201-v1.2:2.2.g"
+  - "ccnacbr-200-201-v1.2:2.4.a"
+  - "ccnacbr-200-201-v1.2:2.4.b"
+  - "ccnacbr-200-201-v1.2:2.4.c"
+  - "ccnacbr-200-201-v1.2:2.4.d"
+  - "ccnacbr-200-201-v1.2:2.4.e"
+  - "ccnacbr-200-201-v1.2:2.4.f"
+scope: exam
+platforms: [gns3, cml, eve-ng, virtualbox]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 (CML reference platform image or your own licensed image) - Flexible NetFlow and zone-based firewall"
+  - "Cisco IOSvL2 15.2 for SW1 (CML reference image); SPAN support varies by IOSvL2 release, a physical Catalyst is the reference"
+  - "Ubuntu Server 24.04 LTS (free) for SENSOR with tcpdump, tshark, nfdump, rsyslog, python3-scapy"
+  - "Ubuntu 24.04 or Alpine containers (free) for CL1, CL2, SRV1 (nginx, unbound, postfix) and INET (nginx, nmap)"
+summary: >-
+  Build a small monitored network: R1 exports Flexible NetFlow and zone-based firewall audit-trail syslog to a
+  sensor, SW1 mirrors two VLANs to the sensor with SPAN. Capture with tcpdump, then view the same activity as
+  full packet capture, session, transaction, statistical, metadata and alert data, and compare it with
+  representative NGFW/AVC, web-filter and email-gateway records.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Edge router: Flexible NetFlow exporter and zone-based firewall"}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", config: configs/final/SW1.cfg, role: "Access switch, local SPAN of VLAN 10 and 100"}
+  - {name: SENSOR, type: server, image: "Ubuntu Server 24.04 (tcpdump, tshark, nfdump, rsyslog)",
+     role: "10.20.99.50 collector; eth1 SPAN destination", config: scripts/pcap_views.py}
+  - {name: CL1, type: workstation, image: "Ubuntu 24.04 / Alpine container", role: "10.20.10.21 user jo"}
+  - {name: CL2, type: workstation, image: "Ubuntu 24.04 / Alpine container", role: "10.20.10.22 user alex"}
+  - {name: SRV1, type: server, image: "Ubuntu Server 24.04 (nginx, unbound, postfix)", role: "10.20.100.10 web, .53 DNS, .25 mail"}
+  - {name: INET, type: server, image: "Ubuntu Server 24.04 (nginx, nmap)", role: "Simulated Internet 203.0.113.80 and scanner 198.51.100.77"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "INET:eth0", subnet: "203.0.113.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "SW1:GigabitEthernet0/0", subnet: "802.1Q trunk VLAN 10,99,100"}
+  - {a: "SW1:GigabitEthernet0/1", b: "CL1:eth0", subnet: "10.20.10.0/24"}
+  - {a: "SW1:GigabitEthernet0/2", b: "CL2:eth0", subnet: "10.20.10.0/24"}
+  - {a: "SW1:GigabitEthernet1/0", b: "SRV1:eth0", subnet: "10.20.100.0/24"}
+  - {a: "SW1:GigabitEthernet1/1", b: "SENSOR:eth0", subnet: "10.20.99.0/24"}
+  - {a: "SW1:GigabitEthernet1/2", b: "SENSOR:eth1", note: "SPAN destination, no IP"}
