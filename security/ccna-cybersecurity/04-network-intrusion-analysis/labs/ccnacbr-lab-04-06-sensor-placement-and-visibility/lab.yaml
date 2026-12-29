@@ -1,0 +1,57 @@
+id: ccnacbr-lab-04-06-sensor-placement-and-visibility
+title: "Sensor placement and visibility: tagged SPAN vs edge TAP, NAT, tunnels, SPAN loss and Flexible NetFlow"
+track: security
+module: 04-network-intrusion-analysis
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 4.1 Map the provided events to source technologies (IDS, firewall, application control, NetFlow)"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.3 Compare deep packet inspection with packet filtering and stateful firewall operation"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.4 Compare inline traffic interrogation and taps or traffic monitoring"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.5 Compare data from taps or traffic monitoring and transactional data (NetFlow)"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.8 Interpret the fields in protocol headers (Ethernet/802.1Q, IPv4, IPv6)"
+objectives:
+  - "ccnacbr-200-201-v1.2:4.1.a"
+  - "ccnacbr-200-201-v1.2:4.1.b"
+  - "ccnacbr-200-201-v1.2:4.1.c"
+  - "ccnacbr-200-201-v1.2:4.1.f"
+  - "ccnacbr-200-201-v1.2:4.3"
+  - "ccnacbr-200-201-v1.2:4.4"
+  - "ccnacbr-200-201-v1.2:4.5"
+  - "ccnacbr-200-201-v1.2:4.8.a"
+  - "ccnacbr-200-201-v1.2:4.8.b"
+  - "ccnacbr-200-201-v1.2:4.8.c"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "GNS3 2.2 / EVE-NG / CML 2.x (7 nodes: more than CML-Free allows; use GNS3/EVE-NG or a paid CML licence)"
+  - "Cisco IOSv 15.9 (R1) and IOSvL2 15.2 (SW1) - CML reference platform images (licensed with CML) or your own"
+  - "Ubuntu Server 24.04 LTS (free) for SENSOR1 (suricata 7, nfdump, tshark), MGMT1 and DEV66; Ubuntu or Alpine for PC1"
+  - "Python 3 with scapy 2.5+ (pip, free) for the offline captures"
+summary: >-
+  Compare what two sensor positions record for the same traffic: a SPAN of two VLANs on SW1 (802.1Q tags, private
+  addresses, duplicated routed packets) and a TAP outside R1 (after PAT and static NAT). Detect GRE and 6in4 tunnels
+  by header, an attack inside the tunnel by DPI, see what NetFlow keeps of tunnels and NAT, measure the effect of an
+  oversubscribed SPAN, and configure SPAN and Flexible NetFlow on Cisco IOS.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", role: "Edge router: PAT/static NAT, stateless ACL, Flexible NetFlow", config: configs/final/R1.cfg}
+  - {name: SW1, type: multilayer-switch, image: "IOSvL2 15.2", role: "L3 access switch, SPAN source", config: configs/final/SW1.cfg}
+  - {name: SENSOR1, type: server, image: "Ubuntu Server 24.04 (suricata, nfdump, tshark)", role: "SPAN sensor + NetFlow collector 10.0.99.10"}
+  - {name: PC1, type: workstation, image: "Ubuntu 24.04 or Alpine", role: "User 10.0.10.21"}
+  - name: DEV66
+    type: server
+    image: "Ubuntu Server 24.04"
+    role: "Lab host that builds GRE/6in4 tunnels, 10.0.10.66 and .67"
+    config: scripts/gen_visibility.py
+  - {name: MGMT1, type: server, image: "Ubuntu Server 24.04 (openssh-server)", role: "Management jump server 10.0.99.2"}
+  - {name: OUT1, type: server, image: "Ubuntu Server 24.04", role: "Internet emulation 192.0.2.254 + 198.51.100.80/.81, 203.0.113.5/.6 on lo"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "OUT1:eth0", subnet: "192.0.2.0/24", note: "TAP point: capture on this link"}
+  - {a: "R1:GigabitEthernet0/1", b: "SW1:GigabitEthernet0/0", subnet: "10.255.0.0/30"}
+  - {a: "PC1:eth0", b: "SW1:GigabitEthernet0/1", subnet: "10.0.10.0/24"}
+  - {a: "DEV66:eth0", b: "SW1:GigabitEthernet0/2", subnet: "10.0.10.0/24"}
+  - {a: "MGMT1:eth0", b: "SW1:GigabitEthernet0/3", subnet: "10.0.99.0/24"}
+  - {a: "SENSOR1:eth1", b: "SW1:GigabitEthernet1/0", note: "SPAN destination"}
+  - {a: "SENSOR1:eth0", b: "SW1:GigabitEthernet1/1", subnet: "10.0.99.0/24"}

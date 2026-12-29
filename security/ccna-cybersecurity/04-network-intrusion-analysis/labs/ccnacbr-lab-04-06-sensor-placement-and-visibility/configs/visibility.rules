@@ -1,0 +1,5 @@
+# Lab 04-06 Suricata rules (sid 9006xxx = lab range)
+alert ip $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB POLICY GRE tunnel leaving the user VLAN"; ip_proto:47; threshold:type limit, track by_src, count 1, seconds 600; classtype:policy-violation; sid:9006001; rev:1;)
+alert ip $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB POLICY IPv6-in-IPv4 (6in4) tunnel leaving the user VLAN"; ip_proto:41; threshold:type limit, track by_src, count 1, seconds 600; classtype:policy-violation; sid:9006002; rev:1;)
+alert http any any -> any any (msg:"LAB WEB command parameter with OS command"; flow:established,to_server; http.uri; pcre:"/[?&]cmd=(whoami|id|uname|net(\s|%20)user)/i"; classtype:web-application-attack; sid:9006003; rev:1;)
+alert tcp 10.0.10.0/24 any -> 10.0.99.0/24 22 (msg:"LAB POLICY user VLAN to management VLAN SSH"; flow:to_server; flags:S,12; classtype:policy-violation; sid:9006004; rev:1;)
