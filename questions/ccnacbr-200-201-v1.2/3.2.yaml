@@ -1,0 +1,512 @@
+certification: ccnacbr-200-201-v1.2
+topic: '3.2'
+questions:
+- id: ccnacbr-200-201-v1.2-3.2-q0001
+  difficulty: easy
+  type: single
+  question: What is a process in an operating system?
+  choices:
+  - id: A
+    text: A running instance of a program with its own memory space
+    explanation: Correct. Processes execute code with allocated resources.
+  - id: B
+    text: A file stored on disk that contains executable code waiting to be run by a user later
+    explanation: Incorrect. That is a program file.
+  - id: C
+    text: A network connection
+    explanation: Incorrect. Not a process.
+  - id: D
+    text: A user account
+    explanation: Incorrect. Not a process.
+  answer:
+  - A
+  explanation: Analysts inspect processes, their parents and command lines.
+  references: &id001
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/processes-and-threads
+  - https://man7.org/linux/man-pages/man5/proc.5.html
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0002
+  difficulty: easy
+  type: single
+  question: What is a thread?
+  choices:
+  - id: A
+    text: An independent program with its own separate memory space from all other running programs
+    explanation: Incorrect. That is a process.
+  - id: B
+    text: A registry key
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: A log file
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A unit of execution within a process that shares its memory
+    explanation: Correct. Threads run code inside a process.
+  answer:
+  - D
+  explanation: Malware may inject threads into legitimate processes.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0003
+  difficulty: easy
+  type: single
+  question: What is the Windows registry?
+  choices:
+  - id: A
+    text: A log of all files that were downloaded by users from the internet during the last month
+    explanation: Incorrect. Not the registry.
+  - id: B
+    text: A list of running processes
+    explanation: Incorrect. That is the process list.
+  - id: C
+    text: A hierarchical database of system and application configuration
+    explanation: Correct. The registry stores settings.
+  - id: D
+    text: A backup of the hard drive
+    explanation: Incorrect. Not the registry.
+  answer:
+  - C
+  explanation: Registry keys are common persistence and evidence locations.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0004
+  difficulty: easy
+  type: single
+  question: Which Linux directory holds most system configuration files?
+  choices:
+  - id: A
+    text: /bin
+    explanation: Incorrect. Essential binaries.
+  - id: B
+    text: /etc
+    explanation: Correct. /etc contains configuration files.
+  - id: C
+    text: /home
+    explanation: Incorrect. User home directories.
+  - id: D
+    text: /var/log
+    explanation: Incorrect. Log files.
+  answer:
+  - B
+  explanation: Changes in /etc are common investigation targets.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0005
+  difficulty: easy
+  type: single
+  question: Which Linux directory usually contains system log files?
+  choices:
+  - id: A
+    text: /etc
+    explanation: Incorrect. Configuration.
+  - id: B
+    text: /var/log
+    explanation: Correct. Logs such as auth.log, syslog and secure live here.
+  - id: C
+    text: /usr/bin
+    explanation: Incorrect. User binaries.
+  - id: D
+    text: /dev
+    explanation: Incorrect. Device files.
+  answer:
+  - B
+  explanation: journald also stores logs, viewable with journalctl.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0006
+  difficulty: easy
+  type: single
+  question: Which Windows hive stores machine-wide software and system settings?
+  choices:
+  - id: A
+    text: HKEY_LOCAL_MACHINE (HKLM)
+    explanation: Correct. HKLM holds system-wide configuration.
+  - id: B
+    text: HKEY_CURRENT_USER, which stores the settings of every user on the system at the same time
+    explanation: Incorrect. HKCU is the current user only.
+  - id: C
+    text: HKEY_CLASSES_ROOT only
+    explanation: Incorrect. It is a merged view of file associations.
+  - id: D
+    text: HKEY_CURRENT_CONFIG only
+    explanation: Incorrect. It holds the current hardware profile.
+  answer:
+  - A
+  explanation: HKCU stores per-user settings; both hives matter for persistence hunting.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (Windows process tree). Which observation is most suspicious?
+  exhibit: |
+    services.exe (PID 680)
+      svchost.exe -k netsvcs (PID 1120)
+    explorer.exe (PID 4400)
+      outlook.exe (PID 5120)
+        winword.exe (PID 6012)
+          cmd.exe /c powershell -enc JAB... (PID 6320)
+  choices:
+  - id: A
+    text: svchost.exe running under services.exe with the -k netsvcs parameter on a normal system
+    explanation: Incorrect. That is normal.
+  - id: B
+    text: explorer.exe as the parent of outlook.exe
+    explanation: Incorrect. Normal user launch.
+  - id: C
+    text: outlook.exe opening winword.exe
+    explanation: Incorrect. Opening an attachment is plausible.
+  - id: D
+    text: Word spawning cmd.exe and encoded PowerShell
+    explanation: Correct. Office applications rarely launch shells.
+  answer:
+  - D
+  explanation: Parent-child relationships are key to spotting malicious execution.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two Linux locations are commonly abused for persistence? (Choose two.)
+  choices:
+  - id: A
+    text: /etc/cron.d and user crontabs
+    explanation: Correct. Scheduled jobs run code repeatedly.
+  - id: B
+    text: /proc/cpuinfo
+    explanation: Incorrect. Generated by the kernel.
+  - id: C
+    text: systemd unit files in /etc/systemd/system
+    explanation: Correct. Services start at boot.
+  - id: D
+    text: /dev/null
+    explanation: Incorrect. Device file.
+  - id: E
+    text: /usr/share/doc
+    explanation: Incorrect. Documentation.
+  answer:
+  - A
+  - C
+  explanation: Persistence hunting reviews cron, systemd, rc files and shell profiles.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0009
+  difficulty: medium
+  type: single
+  question: What is the role of the kernel in an operating system?
+  choices:
+  - id: A
+    text: Displaying the graphical desktop and icons to users when they log in to the workstation
+    explanation: Incorrect. That is the shell or desktop environment.
+  - id: B
+    text: Providing a web browser
+    explanation: Incorrect. Applications do that.
+  - id: C
+    text: Managing hardware, memory, processes and system calls
+    explanation: Correct. The kernel is the core of the OS.
+  - id: D
+    text: Storing user documents
+    explanation: Incorrect. File systems do that.
+  answer:
+  - C
+  explanation: Kernel-mode malware (rootkits) has full control over the system.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0010
+  difficulty: medium
+  type: single
+  question: Which Windows process is responsible for enforcing the security policy and storing credentials in memory?
+  choices:
+  - id: A
+    text: explorer.exe, which handles the desktop and also performs all password verification for users
+    explanation: Incorrect. Explorer is the shell.
+  - id: B
+    text: spoolsv.exe
+    explanation: Incorrect. Print spooler.
+  - id: C
+    text: lsass.exe
+    explanation: Correct. The Local Security Authority Subsystem Service handles authentication.
+  - id: D
+    text: winlogon.exe alone
+    explanation: Incorrect. It handles logon UI but LSASS validates credentials.
+  answer:
+  - C
+  explanation: LSASS memory access is a key credential theft indicator.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0011
+  difficulty: medium
+  type: single
+  question: Which command lists running processes with full command lines on Linux?
+  choices:
+  - id: A
+    text: ls -la /var/log, which lists the log files that record which processes ran on the system
+    explanation: Incorrect. That lists files.
+  - id: B
+    text: ps auxww
+    explanation: Correct. It shows all processes with untruncated commands.
+  - id: C
+    text: df -h
+    explanation: Incorrect. Disk usage.
+  - id: D
+    text: uname -a
+    explanation: Incorrect. Kernel information.
+  answer:
+  - B
+  explanation: Comparing process lists with known baselines reveals anomalies.
+  references:
+  - https://man7.org/linux/man-pages/man1/ps.1.html
+  - https://man7.org/linux/man-pages/man5/proc.5.html
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0012
+  difficulty: medium
+  type: single
+  question: Which Windows component lets a program run in the background without a user logged in?
+  choices:
+  - id: A
+    text: A Windows service managed by the Service Control Manager
+    explanation: Correct. Services start at boot.
+  - id: B
+    text: A desktop shortcut placed in the user's Startup folder that launches after logon
+    explanation: Incorrect. Requires a logon.
+  - id: C
+    text: A browser extension
+    explanation: Incorrect. Runs in the browser.
+  - id: D
+    text: A screensaver
+    explanation: Incorrect. Runs in the user session.
+  answer:
+  - A
+  explanation: New services (event 7045) are a common persistence indicator.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0013
+  difficulty: medium
+  type: single
+  question: What is the /proc file system on Linux?
+  choices:
+  - id: A
+    text: A directory on disk that stores the compiled binaries of every installed program permanently
+    explanation: Incorrect. Binaries are elsewhere.
+  - id: B
+    text: A backup partition
+    explanation: Incorrect. Not /proc.
+  - id: C
+    text: A network share
+    explanation: Incorrect. Not /proc.
+  - id: D
+    text: A virtual file system exposing kernel and process information
+    explanation: Correct. /proc reflects live system state.
+  answer:
+  - D
+  explanation: /proc/<pid>/cmdline and /proc/<pid>/exe help investigate processes.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0014
+  difficulty: medium
+  type: single
+  question: What are environment variables, and why do analysts check them?
+  choices:
+  - id: A
+    text: Hardware sensors that report temperature and fan speed of the system to the operating system
+    explanation: Incorrect. Not environment variables.
+  - id: B
+    text: Firewall rules
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: User passwords stored in clear text
+    explanation: Incorrect. Not their purpose.
+  - id: D
+    text: Named values that affect process behavior and can be abused for hijacking
+    explanation: Correct. PATH or LD_PRELOAD changes can redirect execution.
+  answer:
+  - D
+  explanation: LD_PRELOAD and PATH manipulation are known techniques.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0015
+  difficulty: medium
+  type: single
+  question: Which Windows feature stores volume snapshots that ransomware often deletes?
+  choices:
+  - id: A
+    text: Windows Event Forwarding, which forwards copies of files to a collector server
+    explanation: Incorrect. It forwards events.
+  - id: B
+    text: BitLocker
+    explanation: Incorrect. Disk encryption.
+  - id: C
+    text: Volume Shadow Copy Service (VSS)
+    explanation: Correct. Shadow copies allow file recovery.
+  - id: D
+    text: Windows Update
+    explanation: Incorrect. Patching.
+  answer:
+  - C
+  explanation: Commands like vssadmin delete shadows are strong ransomware indicators.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit (Linux). What is the most likely explanation?
+  exhibit: |
+    $ ls -l /proc/2231/exe
+    lrwxrwxrwx 1 www-data www-data 0 Dec  2 03:10 /proc/2231/exe -> /tmp/.x/kworkerd (deleted)
+    $ cat /proc/2231/cmdline
+    [kworker/0:2]
+  choices:
+  - id: A
+    text: A normal kernel worker thread that the kernel moved to /tmp during memory compaction at night
+    explanation: Incorrect. Kernel threads do not have user executables.
+  - id: B
+    text: A malicious process from /tmp, deleted on disk, masquerades as a kernel thread
+    explanation: Correct. Real kernel threads have no exe link; this one points to a deleted /tmp file.
+  - id: C
+    text: A web server worker process restarted after an update
+    explanation: Incorrect. The name and path are deceptive.
+  - id: D
+    text: A cron job that completed successfully
+    explanation: Incorrect. It is still running.
+  answer:
+  - B
+  explanation: Deleted executables and fake names are common Linux malware traits; copy /proc/<pid>/exe for analysis.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two Windows artifacts can show that a program was executed, even if it was deleted? (Choose two.)
+  choices:
+  - id: A
+    text: The desktop wallpaper setting
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Prefetch files
+    explanation: Correct. Prefetch records execution of programs.
+  - id: C
+    text: The printer driver list
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Amcache or ShimCache entries
+    explanation: Correct. These record program presence and execution traces.
+  - id: E
+    text: The DNS server address
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  - D
+  explanation: Execution artifacts support timelines after attackers clean up.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0018
+  difficulty: hard
+  type: single
+  question: Why is svchost.exe running from C:\Users\Public\ suspicious?
+  choices:
+  - id: A
+    text: The legitimate svchost.exe runs from System32 under services.exe
+    explanation: Correct. Wrong path indicates masquerading.
+  - id: B
+    text: svchost.exe is never a legitimate Windows process and should always be removed from systems
+    explanation: Incorrect. It is legitimate in System32.
+  - id: C
+    text: svchost.exe must always run under explorer.exe
+    explanation: Incorrect. Its parent is services.exe.
+  - id: D
+    text: Public folders cannot contain executables
+    explanation: Incorrect. They can.
+  answer:
+  - A
+  explanation: Checking path and parent is a quick masquerading test.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0019
+  difficulty: hard
+  type: single
+  question: An analyst sees a Linux user with UID 0 named "backup" in /etc/passwd. Why is this significant?
+  choices:
+  - id: A
+    text: UID 0 has root privileges, so this account is a hidden superuser
+    explanation: Correct. Any account with UID 0 is root.
+  - id: B
+    text: UID 0 is reserved for the backup service and has no special privileges on the system
+    explanation: Incorrect. UID 0 is root.
+  - id: C
+    text: UID 0 accounts cannot log in
+    explanation: Incorrect. They can.
+  - id: D
+    text: UID 0 is the nobody account
+    explanation: Incorrect. nobody uses a high UID.
+  answer:
+  - A
+  explanation: Extra UID 0 accounts are a classic backdoor.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0020
+  difficulty: hard
+  type: single
+  question: Which Windows component converts system calls from user-mode applications into kernel operations, and why does
+    malware hook it?
+  choices:
+  - id: A
+    text: The Print Spooler service, which handles all file operations for every process on the system
+    explanation: Incorrect. It handles printing.
+  - id: B
+    text: The Windows Firewall service
+    explanation: Incorrect. It filters traffic.
+  - id: C
+    text: The registry editor (regedit.exe)
+    explanation: Incorrect. It is a user tool.
+  - id: D
+    text: The native API layer (ntdll.dll); hooking it hides activity from tools
+    explanation: Correct. User-mode hooks intercept calls.
+  answer:
+  - D
+  explanation: EDR tools also hook this layer, and attackers try to bypass it with direct system calls.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about memory as an operating system component in investigations is correct?
+  choices:
+  - id: A
+    text: Memory contents are written permanently to the hard disk at each shutdown, so they can be read later at any time
+    explanation: Incorrect. Only partly via pagefile or hibernation.
+  - id: B
+    text: Memory analysis is impossible on Windows
+    explanation: Incorrect. Tools exist.
+  - id: C
+    text: Volatile memory holds processes, connections and keys lost at shutdown
+    explanation: Correct. Memory must be captured before powering off.
+  - id: D
+    text: Memory only contains the operating system kernel
+    explanation: Incorrect. It contains user processes too.
+  answer:
+  - C
+  explanation: Order of volatility puts memory capture early in collection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.2-q0022
+  difficulty: medium
+  type: single
+  question: Which Linux file contains password hashes that should be readable only by root?
+  choices:
+  - id: A
+    text: /etc/passwd, which stores the hashes in readable form for every user on the system today
+    explanation: Incorrect. Modern systems store only an x in that field.
+  - id: B
+    text: /etc/shadow
+    explanation: Correct. Hashes are stored here with restricted permissions.
+  - id: C
+    text: /etc/hosts
+    explanation: Incorrect. Static name resolution.
+  - id: D
+    text: /etc/fstab
+    explanation: Incorrect. File system mounts.
+  answer:
+  - B
+  explanation: World-readable /etc/shadow is a serious misconfiguration.
+  references: *id001
+  source: original
