@@ -1,0 +1,592 @@
+certification: ccnacbr-200-201-v1.2
+topic: '4.6'
+questions:
+- id: ccnacbr-200-201-v1.2-4.6-q0001
+  difficulty: easy
+  type: single
+  question: Which Wireshark menu option extracts files transferred over HTTP from a capture?
+  choices:
+  - id: A
+    text: Statistics > Protocol Hierarchy, then right-click the HTTP protocol and choose Save Payload
+    explanation: Incorrect. Protocol Hierarchy shows protocol shares; it does not export files.
+  - id: B
+    text: Edit > Preferences > Name Resolution
+    explanation: Incorrect. This controls address and port name resolution.
+  - id: C
+    text: File > Export Objects > HTTP
+    explanation: Correct. Export Objects lists files found in supported protocols and saves them.
+  - id: D
+    text: Capture > Options
+    explanation: Incorrect. This starts a new capture with chosen settings.
+  answer:
+  - C
+  explanation: Export Objects supports HTTP, SMB, TFTP, IMF (email), DICOM and more, depending on the Wireshark version.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0002
+  difficulty: easy
+  type: single
+  question: What does 'Follow TCP Stream' do in Wireshark?
+  choices:
+  - id: A
+    text: Sends a new TCP connection to the server to download the same content again for comparison
+    explanation: Incorrect. Wireshark does not generate traffic for this.
+  - id: B
+    text: Decrypts TLS traffic without keys
+    explanation: Incorrect. Decryption requires key material.
+  - id: C
+    text: Converts the capture into NetFlow records
+    explanation: Incorrect. It does not create flow records.
+  - id: D
+    text: Reassembles and shows the payload of one TCP conversation in order
+    explanation: Correct. It applies a stream filter and shows client and server data as a continuous conversation.
+  answer:
+  - D
+  explanation: Follow Stream shows client data and server data in different colours, with options to save as raw bytes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0003
+  difficulty: easy
+  type: single
+  question: Which display filter shows only the packets of TCP stream number 5?
+  choices:
+  - id: A
+    text: tcp.stream eq 5
+    explanation: Correct. tcp.stream is the stream index Wireshark assigns to each TCP conversation.
+  - id: B
+    text: tcp.port == 5
+    explanation: Incorrect. That matches packets using port 5.
+  - id: C
+    text: frame.number == 5
+    explanation: Incorrect. That matches the fifth frame only.
+  - id: D
+    text: ip.ttl == 5
+    explanation: Incorrect. That matches packets with TTL 5.
+  answer:
+  - A
+  explanation: Following a stream automatically applies 'tcp.stream eq N'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0004
+  difficulty: easy
+  type: single
+  question: When saving a stream with Follow TCP Stream to rebuild a binary file, which 'Show data as' option preserves the bytes exactly?
+  choices:
+  - id: A
+    text: ASCII
+    explanation: Incorrect. ASCII view replaces non-printable bytes with dots, corrupting binaries.
+  - id: B
+    text: Raw
+    explanation: Correct. Raw saves the exact byte values; ASCII or other views can alter non-printable bytes.
+  - id: C
+    text: C Arrays
+    explanation: Incorrect. C Arrays outputs source-code formatted text.
+  - id: D
+    text: YAML
+    explanation: Incorrect. YAML is a text representation, not the original bytes.
+  answer:
+  - B
+  explanation: Choose Raw and the correct direction (usually server-to-client for a download).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0005
+  difficulty: easy
+  type: single
+  question: Why is it necessary to handle files extracted from a PCAP carefully?
+  choices:
+  - id: A
+    text: Extracted files always delete the original capture when opened in any application on the analysis host
+    explanation: Incorrect. Files do not affect the PCAP.
+  - id: B
+    text: Wireshark encrypts them with a random password
+    explanation: Incorrect. Exported objects are saved as-is.
+  - id: C
+    text: They may be live malware that can infect the analysis system
+    explanation: Correct. Extracted executables, documents and scripts can be malicious.
+  - id: D
+    text: They are always empty
+    explanation: Incorrect. Exported objects contain the transferred data.
+  answer:
+  - C
+  explanation: Work in an isolated analysis VM, compute hashes, and avoid opening suspicious files directly.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0006
+  difficulty: easy
+  type: single
+  question: After extracting a file from a PCAP, what is a safe first step to identify it?
+  choices:
+  - id: A
+    text: Double-click the file on the analyst workstation to see what kind of program it is
+    explanation: Incorrect. Running unknown files is dangerous.
+  - id: B
+    text: Email it to colleagues
+    explanation: Incorrect. Spreading suspect files increases risk.
+  - id: C
+    text: Rename it to .txt and open it in a word processor
+    explanation: Incorrect. Renaming does not make a file safe to open in office software.
+  - id: D
+    text: Compute its SHA-256 hash and check it against threat intelligence
+    explanation: Correct. Hash lookups identify known samples without executing the file.
+  answer:
+  - D
+  explanation: Hash, identify file type (magic bytes), then analyse statically or in a sandbox.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Which file should the analyst investigate first?
+  exhibit: |
+    File > Export Objects > HTTP
+    Packet  Hostname            Content Type                Size      Filename
+       112  www.example.com     image/png                   14 kB     logo.png
+       340  cdn.example.net     text/css                    22 kB     site.css
+       891  198.51.100.45       application/x-msdownload    311 kB    update.exe
+      1022  api.example.org     application/json            1 kB      weather
+  choices:
+  - id: A
+    text: The executable delivered from a raw IP address
+    explanation: Correct. An application/x-msdownload file from an IP-literal host is the most suspicious object.
+  - id: B
+    text: The PNG logo from the corporate website that every visitor's browser downloads on the front page
+    explanation: Incorrect. This is a normal web asset.
+  - id: C
+    text: The CSS file from the CDN
+    explanation: Incorrect. Stylesheets from a known CDN are routine.
+  - id: D
+    text: The JSON reply from the weather API
+    explanation: Incorrect. This is a small, expected API response.
+  answer:
+  - A
+  explanation: Sort Export Objects by content type, size and host to spot executables, archives and scripts.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0008
+  difficulty: medium
+  type: single
+  question: An analyst follows a TCP stream for an HTTP download and saves the server-to-client data as Raw. The saved file does not open as the expected ZIP archive. What is the most likely reason?
+  choices:
+  - id: A
+    text: ZIP files cannot travel over TCP and are always converted to text by web servers before sending
+    explanation: Incorrect. ZIP files are commonly transferred over HTTP.
+  - id: B
+    text: The saved data still includes the HTTP response headers before the file body
+    explanation: Correct. Raw stream data contains the headers; they must be removed (or use Export Objects) to obtain the file.
+  - id: C
+    text: Wireshark compresses saved data a second time
+    explanation: Incorrect. Wireshark saves bytes as captured.
+  - id: D
+    text: The client-to-server direction contains the file
+    explanation: Incorrect. In a download, the file comes from the server.
+  answer:
+  - B
+  explanation: Strip headers up to the blank line (CRLF CRLF), or let Export Objects do the work. Also watch for chunked or gzip encoding.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two conditions prevent Wireshark from extracting a complete file from a TCP stream? (Choose two.)
+  choices:
+  - id: A
+    text: Packets of the transfer are missing from the capture
+    explanation: Correct. Gaps in sequence numbers leave holes in the reassembled file.
+  - id: B
+    text: The capture was saved in pcapng format
+    explanation: Incorrect. pcapng is fully supported.
+  - id: C
+    text: The transfer was encrypted with TLS and no keys are available
+    explanation: Correct. Encrypted payload cannot be exported as the original file.
+  - id: D
+    text: The file was transferred over port 80
+    explanation: Incorrect. Port 80 HTTP is the easiest case for export.
+  - id: E
+    text: The capture contains name resolution information
+    explanation: Incorrect. Name resolution does not affect extraction.
+  answer:
+  - A
+  - C
+  explanation: Complete capture and access to clear-text (or keys) are prerequisites for file carving.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0010
+  difficulty: medium
+  type: single
+  question: A file is transferred via FTP. Where does the file content appear in the capture?
+  choices:
+  - id: A
+    text: Inside the TCP 21 control connection as base64 text following the RETR command from the client
+    explanation: Incorrect. The control channel carries commands and replies only.
+  - id: B
+    text: In UDP packets on port 20
+    explanation: Incorrect. FTP uses TCP for data.
+  - id: C
+    text: In a separate data connection, not in the control connection on TCP 21
+    explanation: Correct. FTP sends commands on port 21 and data on a separate TCP connection (active or passive).
+  - id: D
+    text: In ICMP echo payloads
+    explanation: Incorrect. FTP does not use ICMP for data.
+  answer:
+  - C
+  explanation: Find the PASV/PORT reply to learn the data port, then follow that TCP stream (or use Export Objects > FTP-DATA where available).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0011
+  difficulty: medium
+  type: single
+  question: 'What does the ''Content-Encoding: gzip'' header mean for file extraction from an HTTP stream?'
+  choices:
+  - id: A
+    text: The file is encrypted with a key that only the server holds and cannot be recovered
+    explanation: Incorrect. gzip is compression, not encryption.
+  - id: B
+    text: The body is a gzip archive that the user explicitly requested
+    explanation: Incorrect. Content-Encoding describes transfer compression, not the resource type.
+  - id: C
+    text: The transfer used HTTP/3
+    explanation: Incorrect. Compression is independent of HTTP version.
+  - id: D
+    text: The body is compressed and must be decompressed to obtain the original file
+    explanation: Correct. Wireshark's HTTP dissector can decompress it, but raw stream data stays compressed.
+  answer:
+  - D
+  explanation: Check Transfer-Encoding (chunked) and Content-Encoding (gzip, br) before rebuilding files manually.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0012
+  difficulty: medium
+  type: single
+  question: Which tshark command exports HTTP objects from a capture into a folder without using the GUI?
+  choices:
+  - id: A
+    text: tshark -r capture.pcap --export-objects http,./out
+    explanation: Correct. --export-objects <protocol>,<dir> writes all objects for that protocol.
+  - id: B
+    text: tshark -r capture.pcap -T fields -e http.file_data -w ./out
+    explanation: Incorrect. This prints a field and writes a capture, not object files.
+  - id: C
+    text: tshark -i eth0 -c 100
+    explanation: Incorrect. This captures 100 live packets.
+  - id: D
+    text: tshark -r capture.pcap -z io,phs
+    explanation: Incorrect. This prints protocol hierarchy statistics.
+  answer:
+  - A
+  explanation: Command-line export helps automate extraction for many captures.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0013
+  difficulty: medium
+  type: single
+  question: An analyst extracts a file named 'invoice.pdf' from an HTTP stream. The first bytes are '4D 5A 90 00'. What does this indicate?
+  choices:
+  - id: A
+    text: It is a valid PDF document, because every PDF starts with the bytes 4D 5A according to the standard
+    explanation: Incorrect. PDFs start with %PDF.
+  - id: B
+    text: It is a Windows executable disguised with a PDF name
+    explanation: Correct. 'MZ' (4D 5A) is the header of Windows PE executables; PDFs start with '%PDF' (25 50 44 46).
+  - id: C
+    text: It is a ZIP archive
+    explanation: Incorrect. ZIP files start with 'PK' (50 4B).
+  - id: D
+    text: It is a PNG image
+    explanation: Incorrect. PNG files start with 89 50 4E 47.
+  answer:
+  - B
+  explanation: Trust magic bytes, not file names or Content-Type headers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0014
+  difficulty: medium
+  type: single
+  question: Which Wireshark feature identifies the stream that contains a specific string, such as 'password', across all packets?
+  choices:
+  - id: A
+    text: Statistics > Endpoints, sorted by the number of packets that each endpoint sent
+    explanation: Incorrect. Endpoint statistics do not search content.
+  - id: B
+    text: View > Time Display Format
+    explanation: Incorrect. This changes time display.
+  - id: C
+    text: Edit > Find Packet with a string search in packet bytes
+    explanation: Correct. Find Packet can search the bytes, details or list for a string.
+  - id: D
+    text: Capture > Capture Filters
+    explanation: Incorrect. Capture filters affect live capture, not searching existing data.
+  answer:
+  - C
+  explanation: Display filter 'frame contains "password"' is another way to locate content.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0015
+  difficulty: medium
+  type: single
+  question: Which Export Objects protocol is used to extract files transferred over Windows file shares?
+  choices:
+  - id: A
+    text: DHCP, because file shares are mapped during address assignment and the files are carried in DHCP options
+    explanation: Incorrect. DHCP does not carry files.
+  - id: B
+    text: ARP
+    explanation: Incorrect. ARP resolves addresses.
+  - id: C
+    text: NTP
+    explanation: Incorrect. NTP synchronises time.
+  - id: D
+    text: SMB
+    explanation: Correct. Export Objects > SMB lists files read or written over SMB.
+  answer:
+  - D
+  explanation: SMB file transfer is common in lateral movement; Export Objects > SMB helps recover tools copied between hosts.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0016
+  difficulty: medium
+  type: single
+  question: What is the purpose of computing a hash of a file extracted from a PCAP and recording it in the case notes?
+  choices:
+  - id: A
+    text: It identifies the file and proves it has not changed during the investigation
+    explanation: Correct. Hashes support identification, threat-intel lookups and chain of custody.
+  - id: B
+    text: It compresses the file for storage so that the original can be deleted after the case is closed
+    explanation: Incorrect. Hashes cannot reproduce the file.
+  - id: C
+    text: It decrypts the file
+    explanation: Incorrect. Hashing does not decrypt.
+  - id: D
+    text: It removes malware from the file
+    explanation: Incorrect. Hashing does not change the file.
+  answer:
+  - A
+  explanation: Record the hash, the source packet or stream number, the time and the tool used.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. An analyst follows the stream and wants to rebuild the downloaded file manually. Which bytes form the file?
+  exhibit: |
+    GET /dl/tool.bin HTTP/1.1
+    Host: files.example.net
+
+    HTTP/1.1 200 OK
+    Content-Type: application/octet-stream
+    Transfer-Encoding: chunked
+
+    1000
+    <4096 bytes of data>
+    0a3c
+    <2620 bytes of data>
+    0
+  choices:
+  - id: A
+    text: Everything in the server-to-client direction, including the status line and all header lines
+    explanation: Incorrect. Headers are not part of the file.
+  - id: B
+    text: The bytes after the blank line ending the response headers, de-chunked
+    explanation: Correct. Chunked bodies contain size lines (hex) between data parts; they must be removed.
+  - id: C
+    text: Only the client's GET request
+    explanation: Incorrect. The request contains no file data.
+  - id: D
+    text: Only the first chunk of 0x1000 bytes
+    explanation: Incorrect. The file spans all chunks until the zero-length chunk.
+  answer:
+  - B
+  explanation: Chunked transfer encoding interleaves hex size lines with data; Export Objects handles this automatically.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0018
+  difficulty: hard
+  type: single
+  question: An analyst has a PCAP of a TLS session and the client's key log file (SSLKEYLOGFILE output) from a lab browser. How can they extract a file downloaded over HTTPS?
+  choices:
+  - id: A
+    text: Follow the TCP stream as Raw, because TLS data is already in clear text inside every TCP segment
+    explanation: Incorrect. Without decryption, the TCP stream contains only encrypted records.
+  - id: B
+    text: Use Statistics > Conversations to decrypt the session
+    explanation: Incorrect. Conversations statistics do not decrypt.
+  - id: C
+    text: Load the key log under the TLS protocol preferences, then use Export Objects > HTTP
+    explanation: Correct. With session keys Wireshark decrypts TLS, and the HTTP objects become exportable.
+  - id: D
+    text: Convert the PCAP into NetFlow and read the file from the flow records
+    explanation: Incorrect. Flows contain no payload.
+  answer:
+  - C
+  explanation: Key logging (in lab or authorised environments) or server private keys for RSA key exchange enable TLS decryption.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two items are needed to confirm that a file extracted from a PCAP matches the file found on a compromised host? (Choose two.)
+  choices:
+  - id: A
+    text: The TCP window size of the transfer
+    explanation: Incorrect. Window size is unrelated to file identity.
+  - id: B
+    text: The hash of the extracted file
+    explanation: Correct. The network-side hash is one half of the comparison.
+  - id: C
+    text: The MAC address of the default gateway
+    explanation: Incorrect. Gateway MAC addresses do not identify files.
+  - id: D
+    text: The hash of the file on the host
+    explanation: Correct. Matching hashes prove identical content.
+  - id: E
+    text: The capture file's format version
+    explanation: Incorrect. Format version does not identify content.
+  answer:
+  - B
+  - D
+  explanation: Equal SHA-256 values link network delivery to the host artefact.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A malicious file was uploaded via HTTP POST as multipart/form-data. What must the analyst do to recover it from the reassembled body?
+  exhibit: |
+    POST /upload.php HTTP/1.1
+    Host: 10.98.2.30
+    Content-Type: multipart/form-data; boundary=----LabBoundary7MA4
+
+    ------LabBoundary7MA4
+    Content-Disposition: form-data; name="file"; filename="shell.php"
+    Content-Type: application/x-php
+
+    <?php /* lab web shell sample */ ?>
+    ------LabBoundary7MA4--
+  choices:
+  - id: A
+    text: Save the entire POST body, because multipart data never contains anything other than the file
+    explanation: Incorrect. Boundaries and part headers are present.
+  - id: B
+    text: Decode the whole body from base64
+    explanation: Incorrect. Multipart form uploads are usually binary, not base64.
+  - id: C
+    text: Use Export Objects > DHCP
+    explanation: Incorrect. DHCP does not carry HTTP uploads.
+  - id: D
+    text: Take the bytes between the part's headers and the next boundary line
+    explanation: Correct. Multipart bodies wrap each part in boundary lines and part headers that are not file content.
+  answer:
+  - D
+  explanation: Wireshark's MIME multipart dissector shows parts separately; modern versions can export uploaded parts too.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0021
+  difficulty: hard
+  type: single
+  question: An analyst finds that Export Objects > HTTP lists a 2 MB file, but the exported file is only 1.2 MB and fails integrity checks. Capture statistics show 'TCP previous segment not captured' warnings in the stream. What should the analyst conclude and do?
+  choices:
+  - id: A
+    text: The capture lost packets, so the file is incomplete; obtain a complete capture or the file from another source
+    explanation: Correct. Missing segments cannot be reconstructed from the PCAP.
+  - id: B
+    text: The file is compressed and 1.2 MB is the correct size for the original uncompressed file
+    explanation: Incorrect. Compression would make the transfer smaller, not the result smaller than advertised.
+  - id: C
+    text: Wireshark always truncates exports above 1 MB
+    explanation: Incorrect. There is no such limit.
+  - id: D
+    text: The server sent the wrong file
+    explanation: Incorrect. The warnings point to capture loss, not server behaviour.
+  answer:
+  - A
+  explanation: Capture completeness determines what can be recovered; check drop counters and capture points.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.6-q0022
+  difficulty: hard
+  type: single
+  question: An analyst must extract an email attachment from SMTP traffic in a PCAP. Which approach is correct?
+  choices:
+  - id: A
+    text: Use Export Objects > SMTP, which saves attachments already decoded as binary files for every version
+    explanation: Incorrect. Wireshark exports the IMF message; the attachment still needs MIME decoding.
+  - id: B
+    text: Export the message with Export Objects > IMF, then decode the base64 MIME part
+    explanation: Correct. SMTP carries the message as IMF text, and attachments are usually base64-encoded MIME parts.
+  - id: C
+    text: Follow the UDP stream, because SMTP uses UDP 25
+    explanation: Incorrect. SMTP uses TCP 25 (or 587/465).
+  - id: D
+    text: Use Statistics > Endpoints
+    explanation: Incorrect. Endpoint statistics do not export messages.
+  answer:
+  - B
+  explanation: 'Email attachments: IMF export -> MIME parsing -> base64 decode -> hash and analyse.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChAdvFollowStreamSection.html
+  source: original
