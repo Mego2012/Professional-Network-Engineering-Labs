@@ -1,0 +1,548 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.9.e
+questions:
+- id: ccnacbr-200-201-v1.2-4.9.e-q0001
+  difficulty: easy
+  type: single
+  question: How long is a SHA-256 hash value when written in hexadecimal?
+  choices:
+  - id: A
+    text: 32 hexadecimal characters, the same length as an MD5 hash, because both use 128-bit blocks
+    explanation: Incorrect. 32 hex characters is MD5 (128 bits).
+  - id: B
+    text: 40 hexadecimal characters
+    explanation: Incorrect. 40 hex characters is SHA-1.
+  - id: C
+    text: 128 hexadecimal characters
+    explanation: Incorrect. 128 hex characters is SHA-512.
+  - id: D
+    text: 64 hexadecimal characters
+    explanation: Correct. SHA-256 produces 256 bits = 32 bytes = 64 hex characters.
+  answer:
+  - D
+  explanation: 'Length identifies the algorithm: 32 MD5, 40 SHA-1, 64 SHA-256, 128 SHA-512.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0002
+  difficulty: easy
+  type: single
+  question: Why are file hashes useful artefacts in alerts?
+  choices:
+  - id: A
+    text: They identify a file's exact content, regardless of name or location
+    explanation: Correct. Any identical file produces the same hash.
+  - id: B
+    text: They contain the IP address of the server the file was downloaded from originally
+    explanation: Incorrect. Hashes encode no origin.
+  - id: C
+    text: They allow analysts to rebuild the file from the hash
+    explanation: Incorrect. Hashes are one-way.
+  - id: D
+    text: They encrypt the file so that it cannot run
+    explanation: Incorrect. Hashing does not change or encrypt files.
+  answer:
+  - A
+  explanation: Hashes are perfect for exact matching and scoping, but trivial changes defeat them.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0003
+  difficulty: easy
+  type: single
+  question: A hash in an alert has 40 hexadecimal characters. Which algorithm most likely produced it?
+  choices:
+  - id: A
+    text: SHA-256, which uses 40 characters when the file is smaller than one megabyte
+    explanation: Incorrect. SHA-256 is always 64 hex characters.
+  - id: B
+    text: SHA-1
+    explanation: Correct. SHA-1 produces 160-bit (40 hex) digests.
+  - id: C
+    text: MD5
+    explanation: Incorrect. MD5 is 32 hex characters.
+  - id: D
+    text: SHA-512
+    explanation: Incorrect. SHA-512 is 128 hex characters.
+  answer:
+  - B
+  explanation: Prefer SHA-256 for indicators; MD5 and SHA-1 have known collision weaknesses.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0004
+  difficulty: easy
+  type: single
+  question: What happens to a file's SHA-256 hash if one byte of the file changes?
+  choices:
+  - id: A
+    text: Only the last character of the hash changes, which shows exactly which byte was modified
+    explanation: Incorrect. Changes spread across the whole digest.
+  - id: B
+    text: The hash stays the same
+    explanation: Incorrect. Any change produces a different hash.
+  - id: C
+    text: The hash changes completely
+    explanation: Correct. Cryptographic hashes show the avalanche effect.
+  - id: D
+    text: The hash becomes shorter
+    explanation: Incorrect. Output length is fixed.
+  answer:
+  - C
+  explanation: This makes exact-hash indicators brittle against recompiled or repacked malware.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0005
+  difficulty: easy
+  type: single
+  question: Which action is safe for checking whether a file seen in an alert is known malware?
+  choices:
+  - id: A
+    text: Running the file on the analyst's workstation to see if anything bad happens to the system
+    explanation: Incorrect. Execution risks infection.
+  - id: B
+    text: Emailing the file to colleagues
+    explanation: Incorrect. This spreads potentially malicious content.
+  - id: C
+    text: Renaming the file to .txt and opening it in Word
+    explanation: Incorrect. Opening unknown content is risky.
+  - id: D
+    text: Looking up its hash in threat intelligence
+    explanation: Correct. A hash lookup reveals known verdicts without sharing the file.
+  answer:
+  - D
+  explanation: Hash lookups also avoid leaking sensitive documents to public services.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0006
+  difficulty: easy
+  type: single
+  question: Why is MD5 no longer recommended for security-sensitive integrity checks?
+  choices:
+  - id: A
+    text: Practical collisions can be created, so two different files can share a hash
+    explanation: Correct. Collision attacks undermine MD5 for integrity guarantees.
+  - id: B
+    text: MD5 produces hashes that are too long to store in a SIEM database
+    explanation: Incorrect. MD5 is short (128 bits).
+  - id: C
+    text: MD5 encrypts files
+    explanation: Incorrect. MD5 is a hash, not encryption.
+  - id: D
+    text: MD5 cannot hash executables
+    explanation: Incorrect. MD5 can hash any data.
+  answer:
+  - A
+  explanation: Many tools still report MD5 for compatibility, but SHA-256 is preferred.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What can the analyst conclude?
+  exhibit: |
+    WS-HR-03   C:\Users\aliu\Downloads\Payslip_Dec.exe        SHA256=3c7a91e0b4d2f6a8c1e9b7d5f3a1c8e6b4d2f0a9c7e5b3d1f9a7c5e3b1d9f7a5
+    WS-FIN-12  C:\Users\kpatel\AppData\Local\Temp\upd.exe   SHA256=3c7a91e0b4d2f6a8c1e9b7d5f3a1c8e6b4d2f0a9c7e5b3d1f9a7c5e3b1d9f7a5
+    SRV-FS-01  D:\Shares\Public\tools\scan.exe             SHA256=3c7a91e0b4d2f6a8c1e9b7d5f3a1c8e6b4d2f0a9c7e5b3d1f9a7c5e3b1d9f7a5
+  choices:
+  - id: A
+    text: Three different malware families are present, because the file names and paths are all different
+    explanation: Incorrect. Hashes match, so it is one file.
+  - id: B
+    text: The same file is present on three hosts under different names
+    explanation: Correct. Identical SHA-256 values mean identical content.
+  - id: C
+    text: The files are harmless because they have different names
+    explanation: Incorrect. Names do not determine safety.
+  - id: D
+    text: The hashes must be wrong because the names differ
+    explanation: Incorrect. Names do not affect hashes.
+  answer:
+  - B
+  explanation: Pivot on hashes, not names, when scoping incidents.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two limitations apply to using file hashes as indicators of compromise? (Choose two.)
+  choices:
+  - id: A
+    text: Attackers can change a single byte to produce a new hash
+    explanation: Correct. Repacking or padding defeats exact matching.
+  - id: B
+    text: Hashes are too large to store
+    explanation: Incorrect. Hashes are small.
+  - id: C
+    text: Hashes do not detect fileless techniques that never write a file
+    explanation: Correct. No file means no file hash to match.
+  - id: D
+    text: Hashes identify only the file name
+    explanation: Incorrect. Hashes identify content, not names.
+  - id: E
+    text: Hashes cannot be shared between organisations
+    explanation: Incorrect. Hashes are widely shared.
+  answer:
+  - A
+  - C
+  explanation: 'Hashes sit at the bottom of the ''pyramid of pain'': easy for defenders, also easy for attackers to change.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0009
+  difficulty: medium
+  type: single
+  question: What is a fuzzy hash (such as ssdeep) used for?
+  choices:
+  - id: A
+    text: Encrypting files with a password derived from their content before uploading to a sandbox
+    explanation: Incorrect. Fuzzy hashing does not encrypt.
+  - id: B
+    text: Producing a hash that never changes even if the file is completely replaced
+    explanation: Incorrect. Different content gives different fuzzy hashes.
+  - id: C
+    text: Finding files that are similar, not identical, such as malware variants
+    explanation: Correct. Fuzzy hashes give similarity scores for related files.
+  - id: D
+    text: Replacing SHA-256 for digital signatures
+    explanation: Incorrect. Fuzzy hashes are not cryptographic.
+  answer:
+  - C
+  explanation: Similarity hashing (ssdeep, TLSH) helps cluster variants that defeat exact hashes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0010
+  difficulty: medium
+  type: single
+  question: An alert shows a SHA-256 for a file that matches a hash on an allow-list of signed Microsoft binaries, but the file runs from C:\Users\Public. What should the analyst consider?
+  choices:
+  - id: A
+    text: The hash must be wrong, because Microsoft binaries never have matching hashes outside System32
+    explanation: Incorrect. Copies keep the same hash anywhere.
+  - id: B
+    text: The file is ransomware
+    explanation: Incorrect. A known-good hash shows it is the real binary.
+  - id: C
+    text: The allow-list should be deleted
+    explanation: Incorrect. The allow-list is correct about the file's identity.
+  - id: D
+    text: A legitimate binary copied to an unusual location, possibly for abuse (a LOLBin)
+    explanation: Correct. The binary is genuine, but its location and use may be malicious.
+  answer:
+  - D
+  explanation: Known-good hashes tell you what the file is, not whether its use is legitimate.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0011
+  difficulty: medium
+  type: single
+  question: Which hash type identifies a Windows executable based on its import table, helping cluster malware that shares build characteristics?
+  choices:
+  - id: A
+    text: Imphash
+    explanation: Correct. Imphash hashes the imported functions list of a PE file.
+  - id: B
+    text: SHA-512 of the file name, which groups samples built by the same compiler on the same day
+    explanation: Incorrect. Hashing names does not cluster builds.
+  - id: C
+    text: CRC-32 of the IP header
+    explanation: Incorrect. That is unrelated to file structure.
+  - id: D
+    text: NTLM hash
+    explanation: Incorrect. NTLM hashes relate to passwords.
+  answer:
+  - A
+  explanation: Imphash and similar structural hashes help pivot beyond exact file hashes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0012
+  difficulty: medium
+  type: single
+  question: What should an analyst record about a hash when documenting an incident?
+  choices:
+  - id: A
+    text: Only the first eight characters of the hash so that the report stays short and easy to read
+    explanation: Incorrect. Truncated hashes cause collisions and errors.
+  - id: B
+    text: The algorithm, value, file name, path, host and time observed
+    explanation: Correct. Full context makes the indicator useful for others.
+  - id: C
+    text: Only the file name
+    explanation: Incorrect. Names are not reliable identifiers.
+  - id: D
+    text: Nothing, since hashes change every time a file is opened
+    explanation: Incorrect. Opening a file does not change its hash.
+  answer:
+  - B
+  explanation: Share indicators in standard formats (e.g. STIX) with full context.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0013
+  difficulty: medium
+  type: single
+  question: An analyst computes the SHA-256 of a file extracted from a PCAP and finds it matches the hash of a file quarantined by antivirus on a host. What does this establish?
+  choices:
+  - id: A
+    text: The antivirus engine produced a false positive for a file that was never on the network
+    explanation: Incorrect. The hashes show the file was delivered.
+  - id: B
+    text: The file was modified in transit
+    explanation: Incorrect. Matching hashes show it was not modified.
+  - id: C
+    text: The quarantined file is the same file delivered over the network
+    explanation: Correct. Matching hashes link network delivery to the endpoint artefact.
+  - id: D
+    text: The host was not infected
+    explanation: Incorrect. A match shows delivery; execution needs other evidence.
+  answer:
+  - C
+  explanation: Hash correlation ties together sources across the kill chain.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0014
+  difficulty: medium
+  type: single
+  question: A threat-intelligence report lists an MD5 hash as an IOC. Your EDR only stores SHA-256. What is the best approach?
+  choices:
+  - id: A
+    text: Convert the MD5 to SHA-256 using a mathematical formula built into most SIEM platforms
+    explanation: Incorrect. Hashes cannot be converted between algorithms.
+  - id: B
+    text: Ignore the IOC
+    explanation: Incorrect. It may still be obtainable in a usable form.
+  - id: C
+    text: Hash the MD5 string with SHA-256
+    explanation: Incorrect. That produces a hash of the string, not of the file.
+  - id: D
+    text: Obtain the SHA-256 for the same sample from the intel source or a sample repository
+    explanation: Correct. Algorithms cannot be converted; you need the other hash of the same file.
+  answer:
+  - D
+  explanation: Good intel sharing includes multiple hash types per sample.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0015
+  difficulty: medium
+  type: single
+  question: Why might two copies of the same malware campaign document have different hashes?
+  choices:
+  - id: A
+    text: Each copy is customised (e.g. victim name or embedded token), changing the content
+    explanation: Correct. Per-target changes produce unique hashes.
+  - id: B
+    text: Hash algorithms produce random output each time they are run on the same file
+    explanation: Incorrect. Hashes are deterministic.
+  - id: C
+    text: Email servers always change file hashes
+    explanation: Incorrect. Attachments are delivered unchanged unless modified by security tools.
+  - id: D
+    text: Hashes depend on the file's timestamp
+    explanation: Incorrect. Timestamps are metadata, not content (unless embedded).
+  answer:
+  - A
+  explanation: Campaign-level detection should use content patterns, sender data and behaviour, not only hashes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which statement is most accurate?
+  exhibit: |
+    sample_a.exe  SHA256=8e1f...c204  imphash=f34d5f2d4577ed6d9ceec516c1f5a744  ssdeep similarity to sample_b: 92
+    sample_b.exe  SHA256=17ac...9be1  imphash=f34d5f2d4577ed6d9ceec516c1f5a744
+    (SHA-256 values truncated for display)
+  choices:
+  - id: A
+    text: The binaries are unrelated because their SHA-256 values are completely different from each other
+    explanation: Incorrect. Structural similarity shows a relationship despite different SHA-256.
+  - id: B
+    text: The binaries are related builds; exact hashes differ but fuzzy and import hashes link them
+    explanation: Correct. Different SHA-256 with matching imphash and high ssdeep similarity suggest variants of one family.
+  - id: C
+    text: The binaries are identical
+    explanation: Incorrect. Different SHA-256 values prove different content.
+  - id: D
+    text: The hashes are invalid
+    explanation: Incorrect. The formats are valid.
+  answer:
+  - B
+  explanation: Use multiple hash types to track evolving malware.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two hash-related observations would make an analyst suspect that a known-good hash allow-list is being abused? (Choose two.)
+  choices:
+  - id: A
+    text: An allow-listed binary runs from System32 during a normal update
+    explanation: Incorrect. Normal behaviour.
+  - id: B
+    text: An allow-listed binary is launched with unusual command-line arguments to download content
+    explanation: Correct. Trusted binaries used for malicious actions bypass hash-based controls.
+  - id: C
+    text: A new hash appears for a vendor update that was announced
+    explanation: Incorrect. Expected change.
+  - id: D
+    text: An allow-listed binary runs from a user-writable folder instead of its normal system path
+    explanation: Correct. Copies in odd locations suggest misuse.
+  - id: E
+    text: A hash matches the vendor's published value
+    explanation: Incorrect. Expected verification.
+  answer:
+  - B
+  - D
+  explanation: Combine hash identity with path, parent and command-line context.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0018
+  difficulty: hard
+  type: single
+  question: An attacker appends random bytes to the end of an executable each time it is downloaded. The file still runs. What does this mean for detection?
+  choices:
+  - id: A
+    text: The file will be corrupted and never run, so no detection is needed for these samples
+    explanation: Incorrect. Appended overlay data often does not affect execution.
+  - id: B
+    text: The hash will stay the same because hashes ignore appended data
+    explanation: Incorrect. All bytes affect the hash.
+  - id: C
+    text: Each download has a unique hash, defeating hash blocklists; behaviour or fuzzy hashing is needed
+    explanation: Correct. Overlay padding changes the hash without breaking execution.
+  - id: D
+    text: Antivirus will be unable to scan the file
+    explanation: Incorrect. Scanning still works; exact hashes fail.
+  answer:
+  - C
+  explanation: Server-side polymorphism is designed to defeat exact hash matching.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0019
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A file's published vendor hash and the downloaded file's hash differ. What should the analyst conclude?
+  exhibit: |
+    Vendor download page (HTTPS):  agent-5.2.1.msi  SHA256=a4b1...77e0
+    Downloaded via mirror (HTTP):  agent-5.2.1.msi  SHA256=f09c...3d12
+    (values truncated for display)
+  choices:
+  - id: A
+    text: The vendor always publishes incorrect hashes, so differences can be safely ignored by users
+    explanation: Incorrect. Mismatches should never be ignored.
+  - id: B
+    text: The two hash algorithms are different, so mismatch is expected
+    explanation: Incorrect. Both values are SHA-256.
+  - id: C
+    text: The file was compressed by the browser
+    explanation: Incorrect. Downloads are saved as delivered.
+  - id: D
+    text: The downloaded file is not the vendor's file and may have been tampered with or replaced
+    explanation: Correct. A mismatch means different content than the vendor published.
+  answer:
+  - D
+  explanation: Verify downloads against hashes obtained over a trusted channel; investigate mismatches as possible supply-chain compromise.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0020
+  difficulty: hard
+  type: single
+  question: Why are hashes of documents shared with public multi-scanner services sometimes considered sensitive?
+  choices:
+  - id: A
+    text: Attackers can search for their own sample's hash to learn they have been detected
+    explanation: Correct. Querying or uploading can tip off adversaries monitoring these services.
+  - id: B
+    text: Hashes reveal the full content of the document to anyone who receives the hash value
+    explanation: Incorrect. Hashes cannot be reversed to content.
+  - id: C
+    text: Hashes contain the user's password
+    explanation: Incorrect. Hashes of files contain no passwords.
+  - id: D
+    text: Hashes are illegal to share
+    explanation: Incorrect. Sharing hashes is common practice.
+  answer:
+  - A
+  explanation: Upload files only when policy allows; hash lookups are lower risk but can still reveal interest.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.e-q0021
+  difficulty: hard
+  type: single
+  question: Which statement best describes how hashes should be used in an alert triage workflow?
+  choices:
+  - id: A
+    text: As the only evidence needed, because an unknown hash always means a file is safe to run
+    explanation: Incorrect. Unknown hashes may be new malware.
+  - id: B
+    text: As precise identifiers for lookup and scoping, combined with behaviour and context for verdicts
+    explanation: Correct. Hashes answer 'what file', while behaviour answers 'what did it do'.
+  - id: C
+    text: They should be avoided because they are too unreliable to identify files
+    explanation: Incorrect. Hashes identify content reliably.
+  - id: D
+    text: Only MD5 should be used because it is fastest
+    explanation: Incorrect. SHA-256 is preferred.
+  answer:
+  - B
+  explanation: No hit in threat intel does not mean benign; consider prevalence, signer and behaviour.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://www.rfc-editor.org/rfc/rfc6151
+  source: original
