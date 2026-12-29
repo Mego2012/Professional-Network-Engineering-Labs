@@ -1,0 +1,50 @@
+id: win-lab-06-02-09-runbook-failure-investigation
+title: Runbook Failure Investigation - Identity RBAC, Missing Assets, Unpublished Fixes, Parameter Binding, Disabled Schedules and Offline Workers
+track: windows-server
+module: 06-hybrid-and-azure/02-azure-arc-and-hybrid-management
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "AZ-802: Create and run Azure Automation runbooks"
+objectives:
+  - "az-802:2.2.e"
+scope: modern
+platforms: [hyper-v, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Labs 06-02-03 and 06-02-06 completed: aa-lab-ops with system-assigned identity and hybrid worker group hwg-lab on SRV-ARC01"
+  - "Azure subscription you own; Automation job minutes for about 30 short jobs - small cost"
+  - "Az PowerShell (Az.Accounts, Az.Resources, Az.Automation) on the admin PC; a partner runs the injection script"
+  - "Hyper-V or VirtualBox with SRV-ARC01 (Windows Server 2025 evaluation) for the hybrid part"
+  - "Not CML-Free compatible: no network devices or Windows images in CML"
+summary: >-
+  A nightly report runbook that runs in the cloud sandbox and on a hybrid worker starts failing in six different ways
+  after a handover. Using job history, streams, exceptions, assets, schedules, role assignments and worker state, the
+  learner separates authorization, asset, publishing, parameter, scheduling and worker faults, fixes them and analyses
+  a fair-share job history without re-running a 3-hour job.
+nodes:
+  - name: SRV-ARC01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation, Arc-enabled hybrid worker (hwg-lab)"
+    os: "Windows Server 2025"
+    role: "Hybrid Runbook Worker - 10.0.100.31"
+  - name: ADMIN-PC
+    type: workstation
+    image: "Your PC or Windows 11 evaluation VM with PowerShell 7 and Az"
+    os: "Windows 11"
+    role: "Partner injection and learner investigation scripts - 10.0.100.60"
+    config: scripts/Get-LabAutomationJobReport.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VirtualBox NAT Network"
+    role: "10.0.100.0/24, NAT gateway 10.0.100.1"
+  - name: AZURE
+    type: cloud
+    image: "Azure - aa-lab-ops in rg-lab-automation, rg-lab-automation resources"
+    role: "Automation jobs, schedules, assets"
+    config: scripts/New-LabRunbookFaultBaseline.ps1
+links:
+  - {a: "SRV-ARC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "ADMIN-PC:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "AZURE:port0", b: "LAB-SW:port3", note: "NAT uplink - outbound 443 only"}
