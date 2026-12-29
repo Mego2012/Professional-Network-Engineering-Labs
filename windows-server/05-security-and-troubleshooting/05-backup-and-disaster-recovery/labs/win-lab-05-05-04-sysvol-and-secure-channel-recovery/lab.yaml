@@ -1,0 +1,37 @@
+id: win-lab-05-05-04-sysvol-and-secure-channel-recovery
+title: "SYSVOL and Secure Channel Recovery Basics - GPO Backup and Restore, DFSR Non-Authoritative Resync, Dirty Shutdown Recovery and Trust Repair"
+track: windows-server
+module: 05-security-and-troubleshooting/05-backup-and-disaster-recovery
+difficulty: beginner
+estimated_time_minutes: 140
+exam_mapping:
+  - "Modern AZ-802 7.3.c Recover SYSVOL; 7.3.g Troubleshoot secure channel and computer account trust issues"
+  - "Confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:7.3.c"
+  - "az-802:7.3.g"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) x2 - DC01 (PDC emulator), DC02; SYSVOL replicated by DFSR"
+  - "Windows 11 Enterprise evaluation (free) as CL01, domain member, with a checkpoint taken before the lab"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Guided recovery basics: back up and restore a GPO, resynchronise one DC's SYSVOL non-authoritatively with the
+  msDFSR-Enabled procedure, resume DFSR after a dirty shutdown, and repair a client's secure channel after a checkpoint
+  restore - each with the event IDs that prove success.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 evaluation"
+    role: "DC, PDC emulator, 10.0.100.10"
+    config: scripts/Invoke-LabSysvolResync.ps1
+  - {name: DC02, type: server, image: "Windows Server 2025 evaluation (Server Core)", role: "DC, 10.0.100.11"}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Domain member, 10.0.100.50"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
