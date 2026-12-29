@@ -1,0 +1,35 @@
+id: secplus-lab-02-01-threat-intel-cvss-basics
+title: "Threat intelligence and vulnerability scoring basics: feed triage, actor profiles and CVSS v3.1"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 90
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.1 Explain characteristics of threats and vulnerabilities"
+  - "CompTIA Security+ SY0-801: 2.2 Describe common threat actors and motivations"
+  - "CompTIA Security+ SY0-801: 2.3.a Advanced persistent threat (APT)"
+objectives:
+  - "comptia-security-plus-sy0-801:2.1.a"
+  - "comptia-security-plus-sy0-801:2.1.b"
+  - "comptia-security-plus-sy0-801:2.2.a"
+  - "comptia-security-plus-sy0-801:2.2.b"
+  - "comptia-security-plus-sy0-801:2.2.c"
+  - "comptia-security-plus-sy0-801:2.3.a"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Ubuntu Desktop or Server 24.04 (free) with Python 3.10+ (scripts use the standard library only)"
+  - "Optional: MISP or OpenCTI community edition (free, Docker) to import the synthetic feed"
+summary: >-
+  Profile four fictional threat actors from a synthetic STIX 2.1-style feed, apply the indicator life cycle
+  (validity windows, private-address false positives), compute CVSS v3.1 base scores with a small calculator
+  and turn severity into a priority list using exploitation and exposure.
+nodes:
+  - {name: ANALYST, type: workstation, image: "Ubuntu 24.04 + Python 3", role: "Analyst workstation 10.2.10.50", config: scripts/cvss31.py}
+  - {name: TIP, type: server, image: "Ubuntu 24.04 + Docker (MISP/OpenCTI, optional)", role: "Threat intelligence platform 10.2.100.40"}
+  - {name: SW1, type: switch, image: "Hypervisor internal network / GNS3 Ethernet switch", role: "Lab segment"}
+links:
+  - {a: "ANALYST:eth0", b: "SW1:port1", subnet: "10.2.10.0/24"}
+  - {a: "TIP:eth0", b: "SW1:port2", subnet: "10.2.100.0/24"}
