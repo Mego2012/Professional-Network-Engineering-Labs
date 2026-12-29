@@ -9,7 +9,7 @@
 | Estimated time | 180 minutes |
 | Platforms | GNS3, CML, EVE-NG |
 | Requirements | IOSv 15.9 (×3), Linux containers/VMs (free), Wireshark, Python 3 + scapy — see lab.yaml |
-| Exam mapping | CCNA Cybersecurity 200-201 v1.2 — 2.3.a–h |
+| Exam mapping | CCNA Cybersecurity 200-201 v1.2 — 2.3.a–h, 2.9 (introduction) |
 | Validation status | Static review — `visibility_lab.py` was run here and its output is quoted in section 10; IOS configurations were not loaded on an emulator |
 
 ## 1. Objective
@@ -20,6 +20,7 @@
 - Compare **GRE encapsulation** (inner packet readable) with **GRE + IPsec** (only ESP and the SPI readable), and **TLS** (handshake metadata readable, data not).
 - Follow a request through a **load balancer**: source NAT on the back-end side, client address preserved only in `X-Forwarded-For`.
 - Recognise **P2P** and **Tor-like** traffic from session shape and metadata when payload is not useful.
+- See the same technologies from the attacker's side: **evasion** by tunnelling, encryption and proxies, and **obfuscation** by encoding (2.9).
 
 ## 2. Scenario
 
@@ -130,7 +131,25 @@ session when its content is encrypted (destination on a published relay list, OR
 cells, random-looking server name)? What would you lose if the user ran Tor over port 443 through a bridge with
 an obfuscating transport?
 
-**Task 7 — Visibility matrix.** For each technology write: what is hidden, from which capture point, and what
+**Task 7 — The attacker's view: evasion and obfuscation (2.9).** Every technology above is also an evasion tool. Fill the
+table below from your captures, then try one obfuscation by hand:
+
+| Evasion technique | Which capture in this lab shows it | What the defender loses | One detection that still works |
+|---|---|---|---|
+| Tunnelling (attacker hides a protocol inside another) | D before IPsec (GRE) | Inner protocol at sensors that do not decapsulate | Decapsulating sensor; unexpected tunnel endpoints in flow data |
+| Encryption (C2 or exfiltration inside TLS/ESP) | D after IPsec, TLS to WEB-EXT | Payload signatures | Metadata: SNI, certificate, rhythm, volume |
+| Proxies / anonymisers (Tor, open proxies, the LB effect) | C (LB) and the Tor-like session | True source or destination | Proxy/LB logs, relay lists, policy that forces the approved proxy |
+| Encoding (obfuscation) | — (by hand) | String matches on the raw command | Decode before matching; flag long base64 arguments |
+
+```bash
+printf 'cat /etc/passwd' | base64             # Y2F0IC9ldGMvcGFzc3dk
+printf 'Y2F0IC9ldGMvcGFzc3dk' | base64 -d     # back to the original
+printf 'cat /etc/passwd' | od -An -tx1        # the same command as hex bytes
+```
+
+A rule that looks for `/etc/passwd` misses the base64 and hex forms. Lab 02-09 hunts all of these techniques in one capture.
+
+**Task 8 — Visibility matrix.** For each technology write: what is hidden, from which capture point, and what
 compensating data source restores it (see section 12).
 
 ## 9. Verification
@@ -142,6 +161,7 @@ compensating data source restores it (see section 12).
 | GRE vs IPsec | Capture D before (inner HTTP readable) and after (ESP only); `show crypto ipsec sa` counters increase | 2.3.c, 2.3.e, 2.3.g |
 | LB hides the client | Capture C source = LB1; nginx log `xff=` shows CL1 only with `option forwardfor` | 2.3.h |
 | P2P / Tor recognised | `compare` output and your reasoning | 2.3.d, 2.3.f |
+| Evasion table | Four rows filled with a capture reference and a detection; encoded command decoded | 2.9 |
 
 ## 10. Expected Output
 
