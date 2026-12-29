@@ -17,12 +17,14 @@
 - Explain the 5-minute clock-skew tolerance and how the AD time hierarchy prevents it.
 - Use the Protected Users group and authentication policies to harden privileged accounts.
 - Rotate the `krbtgt` password safely and know when a double rotation is needed.
+- Troubleshoot the **secure channel** and computer account trust: password rotation, restored VMs, duplicate names, and repair without rejoining (AZ-802 7.3.g).
 
 ## Exam Mapping
 
 | Track | Exam | Objective area | Coverage |
 |---|---|---|---|
 | **Modern** | AZ-802 | Secure AD DS (privileged accounts, Protected Users, delegation); troubleshoot AD DS authentication and time | Full module |
+| **Modern** | AZ-802 7.3.g | Troubleshoot secure channel and computer account trust issues | Section 10; labs 02-04-04 and 05-05-04 |
 | **Legacy** | 70-742 | Manage service authentication (gMSA, SPNs, Kerberos delegation); configure account policies | SPNs, delegation, policies |
 | **Legacy** | 70-740 | Install and configure servers in a domain (time sync, domain join) | Time hierarchy |
 
@@ -179,6 +181,37 @@ account keeps the current and the previous password, so:
 | 0x1F | KRB_AP_ERR_BAD_INTEGRITY | Integrity check failed (often stale password on service) |
 | 0x3C | KRB_ERR_GENERIC | Often token too large (`MaxTokenSize`), too many groups |
 
+### 10. Secure channel and computer account trust (7.3.g)
+
+Every domain member has a **computer account** with a password that the member changes itself (default every
+**30 days**, *Domain member: Maximum machine account password age*). The **Netlogon secure channel** to a DC is
+authenticated with that password; Kerberos service tickets for the computer are encrypted with keys derived from it.
+
+| Cause of a broken trust | Typical trigger | Evidence |
+|---|---|---|
+| Password mismatch | VM restored from an old checkpoint/backup after the member already rotated its password | Netlogon **3210** / **5722** on DC or member; *"The trust relationship between this workstation and the primary domain failed"* |
+| Account reset or deleted | Helpdesk *Reset Account* in ADUC, account deleted/recreated | 5722 on DC; `Get-ADComputer` missing or new SID |
+| Duplicate computer name | Second machine joined with the same name | Original machine loses trust; 3210 |
+| DC unreachable / DNS wrong | Member uses public or wrong DNS, firewall | `nltest /dsgetdc` fails; 5719 on member |
+| Replication delay | Password changed on one DC, member authenticates against another | 3210 against the remote DC only; `repadmin /showobjmeta` on the computer object |
+| Time skew | Wrong time source | 4771/0x25, W32Time events |
+
+Diagnose and repair:
+
+```powershell
+Test-ComputerSecureChannel -Verbose                  # True/False from the member
+nltest /sc_query:corp.example.com                    # which DC, status
+nltest /sc_verify:corp.example.com                   # verify and rediscover
+Test-ComputerSecureChannel -Repair -Credential (Get-Credential CORP\adm.alex)
+Reset-ComputerMachinePassword -Server DC01 -Credential (Get-Credential)
+netdom resetpwd /server:DC01 /userd:CORP\adm.alex /passwordd:*      # from the member; prompts for the password
+```
+
+Repair resets the account password from the member side and keeps group memberships, SID and GPO filtering — a
+rejoin creates work (new SID if the account is deleted, lost memberships). A **domain controller's** own account is
+a special case: follow the documented `netdom resetpwd` procedure (stop and disable the KDC service on that DC, reset
+against another healthy DC, restart) instead of the member-side cmdlets.
+
 ## Configuration Reference
 
 ```powershell
@@ -317,6 +350,14 @@ Duplicate or misplaced SPNs (`setspn -X -F`, `setspn -Q`): the KDC encrypted the
 
 </details>
 
+**Q10.** A Hyper-V VM was restored from a 6-week-old checkpoint and now shows *"The trust relationship ... failed"*. Why, and what is the least disruptive fix?
+
+<details><summary>Answer</summary>
+
+The member changed its computer account password (30-day default) after the checkpoint; the restored VM presents the old password. Log on locally and run `Test-ComputerSecureChannel -Repair -Credential ...` (or `Reset-ComputerMachinePassword`) — no rejoin, SID and group memberships stay.
+
+</details>
+
 ## Labs
 
 | Lab | Level | Purpose | Time |
@@ -353,3 +394,7 @@ RBCD الذي يُضبط على الخادم الخلفي وهو الخيار ا
 
 مجموعة Protected Users تمنع NTLM وRC4 والتفويض والتخزين المؤقت لبيانات الاعتماد للحسابات الحساسة،
 ويجب تدوير كلمة مرور krbtgt دورياً، ومرتين متتاليتين مع فاصل زمني بعد أي اختراق لإبطال تذاكر Golden Ticket.
+
+**القناة الآمنة (Secure channel):** لكل جهاز عضو في المجال حساب كمبيوتر وكلمة مرور يغيّرها الجهاز تلقائياً كل 30 يوماً. عند
+استعادة جهاز افتراضي من نقطة قديمة أو إعادة ضبط الحساب أو تكرار اسم الجهاز تنكسر الثقة (الأحداث 3210 و5722). نفحصها بالأمر
+`Test-ComputerSecureChannel` ونصلحها بالخيار `-Repair` أو `Reset-ComputerMachinePassword` دون إعادة الانضمام للمجال.

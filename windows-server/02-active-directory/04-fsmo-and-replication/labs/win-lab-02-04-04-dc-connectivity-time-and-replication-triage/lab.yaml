@@ -1,0 +1,46 @@
+id: win-lab-02-04-04-dc-connectivity-time-and-replication-triage
+title: "Branch AD Triage - DC Locator and DNS, Time Hierarchy, RPC Replication, SYSVOL Not Shared and a Broken Secure Channel"
+track: windows-server
+module: 02-active-directory/04-fsmo-and-replication
+difficulty: intermediate
+estimated_time_minutes: 160
+exam_mapping:
+  - "Modern AZ-802 7.2.a connectivity; 7.2.d Time service; 7.3.d AD replication; 7.3.e on-premises AD"
+  - "Modern AZ-802 7.3.g secure channel and computer account trust (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:7.2.a"
+  - "az-802:7.2.d"
+  - "az-802:7.3.d"
+  - "az-802:7.3.e"
+  - "az-802:7.3.g"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "End state of win-lab-02-04-sites-fsmo-replication (sites HQ and BR1, DC01, DC02, BR1-DC01, RTR01)"
+  - "Windows 11 Enterprise evaluation (free) as BR1-CL01 joined to the domain in site BR1"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox with two isolated segments"
+summary: >-
+  Five branch tickets worked with a fixed triage order - network and DNS, DC locator, time, replication, SYSVOL and
+  Netlogon, secure channel - using nltest, w32tm, repadmin, dcdiag and Test-ComputerSecureChannel, each closed with a
+  measurable check.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "HQ DC, PDC emulator, 10.0.100.10"}
+  - {name: DC02, type: server, image: "Windows Server 2025 evaluation (Server Core)", role: "HQ DC, 10.0.100.11"}
+  - name: BR1-DC01
+    type: server
+    image: "Windows Server 2025 evaluation (Server Core)"
+    role: "Branch DC/DNS/GC, 10.1.100.10"
+    config: scripts/Invoke-LabBranchTicket.ps1
+  - {name: BR1-CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Branch client, 10.1.100.50"}
+  - {name: RTR01, type: server, image: "Windows Server 2025 Server Core with RRAS - two NICs", role: "Router 10.0.100.1 / 10.1.100.1"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private vSwitch (HQ segment)", role: "10.0.100.0/24"}
+  - {name: BR1-SW, type: switch, image: "Hyper-V private vSwitch (BR1 segment)", role: "10.1.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:HQ", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:BR1", b: "BR1-SW:port1", subnet: "10.1.100.0/24"}
+  - {a: "BR1-DC01:Ethernet", b: "BR1-SW:port2", subnet: "10.1.100.0/24"}
+  - {a: "BR1-CL01:Ethernet", b: "BR1-SW:port3", subnet: "10.1.100.0/24"}
