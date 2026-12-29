@@ -1,0 +1,7 @@
+data_item,state,where,threat,control_in_this_lab,evidence
+customer_db_export.csv,at rest,WEB1 /srv/exports (LUKS volume),stolen disk or VM image,LUKS2 (AES-XTS) volume /dev/sdb,cryptsetup luksDump shows LUKS2 + aes-xts-plain64
+customer_db_export.csv,at rest,backup copy sent to partner,lost USB or mis-sent file,GPG public-key encryption to partner key,gpg --list-packets shows pubkey enc packet
+customer_db_export.csv,in transit,WS1 -> WEB1 HTTPS download,sniffing or man in the middle,TLS 1.3 with certificate from issuing CA,openssl s_client shows Verify return code 0 and TLSv1.3
+admin login,in transit,WS1 -> WEB1 SSH,sniffing,SSH (encrypted transport),ssh -v shows kex and cipher
+private key web1.key,at rest,WEB1 /etc/ssl/lab/private,theft or read by other users,mode 600 root only + LUKS on disk,stat shows -rw------- root
+session data,in use,nginx/application memory,memory scraping malware or memory dump,patching + least privilege + (optional) confidential computing; encryption cannot fully protect data being processed,discussion only

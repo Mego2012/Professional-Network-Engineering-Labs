@@ -1,0 +1,44 @@
+# OpenSSL configuration for the OFFLINE root CA (CA-ROOT). Paths are relative to the CA directory.
+[ ca ]
+default_ca = root_ca
+
+[ root_ca ]
+dir               = .
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+new_certs_dir     = $dir/newcerts
+certificate       = $dir/root-ca.crt
+private_key       = $dir/private/root-ca.key
+default_md        = sha256
+default_days      = 1825
+default_crl_days  = 180
+policy            = policy_strict
+copy_extensions   = none
+unique_subject    = no
+
+[ policy_strict ]
+countryName             = optional
+organizationName        = match
+commonName              = supplied
+
+[ req ]
+distinguished_name = dn
+prompt             = no
+[ dn ]
+O  = Lab Example
+CN = Lab Example Root CA
+
+# Extensions for the self-signed root certificate
+[ v3_root ]
+basicConstraints       = critical, CA:true
+keyUsage               = critical, keyCertSign, cRLSign
+subjectKeyIdentifier   = hash
+
+# Extensions the root puts into the issuing (intermediate) CA certificate
+[ v3_issuing_ca ]
+basicConstraints       = critical, CA:true, pathlen:0
+keyUsage               = critical, keyCertSign, cRLSign
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+crlDistributionPoints  = URI:http://pki.lab.example.com/root-ca.crl

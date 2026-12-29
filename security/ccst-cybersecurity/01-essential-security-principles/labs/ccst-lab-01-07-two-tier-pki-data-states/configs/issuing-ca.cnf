@@ -1,0 +1,39 @@
+# OpenSSL configuration for the ONLINE issuing CA (CA-ISSUE). Paths are relative to the CA directory.
+[ ca ]
+default_ca = issuing_ca
+
+[ issuing_ca ]
+dir               = .
+database          = $dir/index.txt
+serial            = $dir/serial
+crlnumber         = $dir/crlnumber
+new_certs_dir     = $dir/newcerts
+certificate       = $dir/issuing-ca.crt
+private_key       = $dir/private/issuing-ca.key
+default_md        = sha256
+default_days      = 397
+default_crl_days  = 7
+policy            = policy_server
+# copy the SAN from the request; the CA operator still reviews it before signing
+copy_extensions   = copy
+unique_subject    = no
+
+[ policy_server ]
+organizationName = optional
+commonName       = supplied
+
+[ req ]
+distinguished_name = dn
+prompt             = no
+[ dn ]
+O  = Lab Example
+CN = Lab Example Issuing CA 1
+
+# Extensions for TLS server certificates
+[ v3_server ]
+basicConstraints       = critical, CA:false
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+crlDistributionPoints  = URI:http://pki.lab.example.com/issuing-ca-1.crl

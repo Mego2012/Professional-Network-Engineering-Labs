@@ -1,0 +1,33 @@
+id: ccst-lab-01-07-two-tier-pki-data-states
+title: "Two-tier PKI (offline root, issuing CA, CRL) and encryption for data in transit, at rest and in use"
+track: security
+module: 01-essential-security-principles
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 1.4 Explain encryption methods and applications (certificates, PKI, states of data, protocols that use encryption)"
+objectives:
+  - "ccst-cybersecurity-100-160:1.4"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V or VMware Workstation; GNS3 2.2 optional"
+  - "Ubuntu Server 24.04 LTS (free) for CA-ROOT, CA-ISSUE and WEB1 (openssl 3.x, nginx, cryptsetup); WEB1 needs a second 2 GB virtual disk"
+  - "Ubuntu Desktop 24.04 or Kali Linux (free) for WS1 with openssl, gnupg, curl and tshark"
+summary: >-
+  Build an offline root CA and an online issuing CA with OpenSSL, issue a TLS server certificate with SAN, revoke a
+  second certificate and publish CRLs, deploy the chain on nginx with TLS 1.2/1.3 only, encrypt a data volume with
+  LUKS2 and a partner copy with GPG, and document which control protects data in transit, at rest and in use.
+  The PKI script was executed with OpenSSL 3.0.13; the VM steps are static-review.
+nodes:
+  - {name: CA-ROOT, type: server, image: "Ubuntu Server 24.04 LTS (no network adapter)", role: "Offline root CA", config: configs/root-ca.cnf}
+  - {name: CA-ISSUE, type: server, image: "Ubuntu Server 24.04 LTS", role: "Issuing CA and CRL publisher 10.10.20.11", config: scripts/build-two-tier-pki.sh}
+  - {name: WEB1, type: server, image: "Ubuntu Server 24.04 LTS (nginx, cryptsetup)", role: "TLS web server 10.10.20.10", config: configs/nginx-web1-tls.conf}
+  - {name: WS1, type: workstation, image: "Ubuntu Desktop 24.04 / Kali Linux", role: "Client 10.10.20.21"}
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet)", role: "Isolated segment 10.10.20.0/24"}
+links:
+  - {a: "CA-ISSUE:eth0", b: "LAB-NET:port1", subnet: "10.10.20.0/24"}
+  - {a: "WEB1:eth0", b: "LAB-NET:port2", subnet: "10.10.20.0/24"}
+  - {a: "WS1:eth0", b: "LAB-NET:port3", subnet: "10.10.20.0/24"}
