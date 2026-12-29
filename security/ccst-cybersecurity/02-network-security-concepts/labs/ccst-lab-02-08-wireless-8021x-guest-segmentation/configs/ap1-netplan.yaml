@@ -1,0 +1,22 @@
+# /etc/netplan/60-ap1.yaml on AP1 - wired management/uplink plus the bridges the WLANs attach to.
+# eth0 = wired LAN to RAD1 and the upstream router (management VLAN 99 untagged in this small lab).
+network:
+  version: 2
+  ethernets:
+    eth0:
+      addresses: [10.0.99.5/24]
+      routes:
+        - {to: default, via: 10.0.99.1}
+  bridges:
+    brvlan10:
+      interfaces: []
+      addresses: [10.0.10.1/24]
+      parameters: {stp: false}
+    brvlan20:
+      interfaces: []
+      addresses: [10.0.20.1/24]
+      parameters: {stp: false}
+    br-guest:
+      interfaces: []
+      addresses: [10.0.30.1/24]
+      parameters: {stp: false}

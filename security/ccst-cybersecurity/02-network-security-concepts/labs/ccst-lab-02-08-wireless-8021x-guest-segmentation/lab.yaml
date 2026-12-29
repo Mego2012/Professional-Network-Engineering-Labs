@@ -1,0 +1,38 @@
+id: ccst-lab-02-08-wireless-8021x-guest-segmentation
+title: "Enterprise Wi-Fi: WPA2/WPA3-Enterprise with FreeRADIUS PEAP, RADIUS-assigned VLANs and an isolated WPA3-SAE guest SSID"
+track: security
+module: 02-network-security-concepts
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.4 Set up a secure wireless SoHo network (encryption standards and protocols, SSID)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.4"
+scope: exam
+platforms: [physical, virtualbox, packet-tracer]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 PC or laptop with a USB Wi-Fi adapter that supports AP mode and two BSSIDs (hostapd, dnsmasq, nftables - free)"
+  - "Ubuntu Server 24.04 LTS VM (free) for RAD1 with FreeRADIUS 3.2"
+  - "Two or three Wi-Fi clients you own (Windows 11 / Ubuntu laptop, phone) supporting WPA2/WPA3-Enterprise and WPA3-SAE"
+  - "Optional: Packet Tracer 8.x (free, NetAcad) for a WPA2-Enterprise variant without dynamic VLANs"
+summary: >-
+  Replace a shared passphrase with per-user 802.1X: hostapd on a Linux access point authenticates staff and
+  contractors through FreeRADIUS (PEAP-MSCHAPv2), RADIUS tunnel attributes place them in VLAN 10 or 20, nftables on
+  the AP enforces a policy between segments, and a WPA3-SAE guest SSID with PMF and client isolation reaches the
+  Internet only. Faults cover shared secrets, missing VLAN attributes, certificate time and clients that do not
+  validate the server certificate.
+nodes:
+  - {name: AP1, type: access-point, image: "Ubuntu 24.04 + USB Wi-Fi (hostapd)", role: "Authenticator and router", config: configs/hostapd-corp.conf}
+  - {name: RAD1, type: server, image: "Ubuntu Server 24.04 LTS (FreeRADIUS 3.2)", role: "RADIUS server 10.0.99.10", config: configs/authorize-wifi.conf}
+  - {name: CL1, type: workstation, image: "Windows 11 / Ubuntu laptop", role: "Staff client", config: configs/wpa_supplicant-peap.conf}
+  - {name: CL2, type: workstation, image: "Laptop or phone", role: "Contractor client"}
+  - {name: CL3, type: workstation, image: "Phone", role: "Guest client"}
+  - {name: LAN-SW, type: switch, image: "Unmanaged switch / VirtualBox bridged adapter", role: "Wired LAN 10.0.99.0/24"}
+links:
+  - {a: "AP1:eth0", b: "LAN-SW:port1", subnet: "10.0.99.0/24"}
+  - {a: "RAD1:eth0", b: "LAN-SW:port2", subnet: "10.0.99.0/24"}
+  - {a: "CL1:wlan0", b: "AP1:wlan0", subnet: "10.0.10.0/24", note: "CORP-WIFI, VLAN 10"}
+  - {a: "CL2:wlan0", b: "AP1:wlan0", subnet: "10.0.20.0/24", note: "CORP-WIFI, VLAN 20"}
+  - {a: "CL3:wlan0", b: "AP1:wlan0_1", subnet: "10.0.30.0/24", note: "CORP-GUEST"}
