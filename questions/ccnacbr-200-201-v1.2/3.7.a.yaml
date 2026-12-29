@@ -1,0 +1,513 @@
+certification: ccnacbr-200-201-v1.2
+topic: 3.7.a
+questions:
+- id: ccnacbr-200-201-v1.2-3.7.a-q0001
+  difficulty: easy
+  type: single
+  question: Why does a sandbox report include file hashes such as MD5, SHA-1 and SHA-256?
+  choices:
+  - id: A
+    text: To uniquely identify the analyzed sample for searching and sharing
+    explanation: Correct. Hashes let analysts find the same file elsewhere.
+  - id: B
+    text: To show how the file behaves when it runs inside the detonation chamber during analysis
+    explanation: Incorrect. Behavior is in other report sections.
+  - id: C
+    text: To decrypt the sample
+    explanation: Incorrect. Hashes do not decrypt.
+  - id: D
+    text: To compress the sample
+    explanation: Incorrect. Hashes do not compress.
+  answer:
+  - A
+  explanation: SHA-256 is the preferred identifier because MD5 and SHA-1 have known collisions.
+  references: &id001
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/projects/hash-functions
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0002
+  difficulty: easy
+  type: single
+  question: Which hash algorithm is preferred today for identifying malware samples?
+  choices:
+  - id: A
+    text: MD5
+    explanation: Incorrect. Collisions are practical.
+  - id: B
+    text: CRC32
+    explanation: Incorrect. A checksum, not a cryptographic hash.
+  - id: C
+    text: SHA-1
+    explanation: Incorrect. Collisions have been demonstrated.
+  - id: D
+    text: SHA-256
+    explanation: Correct. It is collision-resistant and widely used.
+  answer:
+  - D
+  explanation: Reports often list several hashes for compatibility with older tools.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0003
+  difficulty: easy
+  type: single
+  question: What happens to a file's SHA-256 hash if a single byte changes?
+  choices:
+  - id: A
+    text: It stays the same because hashes only depend on the file name and size of the sample
+    explanation: Incorrect. Hashes depend on content.
+  - id: B
+    text: Only the last character changes
+    explanation: Incorrect. The whole value changes.
+  - id: C
+    text: It changes completely
+    explanation: Correct. Hash functions have an avalanche effect.
+  - id: D
+    text: It becomes shorter
+    explanation: Incorrect. Length is fixed.
+  answer:
+  - C
+  explanation: Small modifications defeat exact-hash detection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0004
+  difficulty: easy
+  type: single
+  question: How long is a SHA-256 hash in hexadecimal characters?
+  choices:
+  - id: A
+    text: '32'
+    explanation: Incorrect. That is MD5 (128 bits).
+  - id: B
+    text: '64'
+    explanation: Correct. 256 bits = 64 hex characters.
+  - id: C
+    text: '40'
+    explanation: Incorrect. That is SHA-1 (160 bits).
+  - id: D
+    text: '128'
+    explanation: Incorrect. That is SHA-512.
+  answer:
+  - B
+  explanation: Recognizing hash lengths helps identify which algorithm a report used.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0005
+  difficulty: easy
+  type: single
+  question: What can an analyst do with a hash from a sandbox report?
+  choices:
+  - id: A
+    text: Recreate the original malware source code exactly from the hash value alone
+    explanation: Incorrect. Hashes are one-way.
+  - id: B
+    text: Search EDR, SIEM and threat intelligence for the same file
+    explanation: Correct. Hash pivots scope infections.
+  - id: C
+    text: Unlock encrypted files
+    explanation: Incorrect. Not possible.
+  - id: D
+    text: Find the attacker's address
+    explanation: Incorrect. Not possible.
+  answer:
+  - B
+  explanation: Hash pivoting is one of the fastest scoping methods.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0006
+  difficulty: easy
+  type: single
+  question: Which hash in a report is 32 hexadecimal characters long?
+  choices:
+  - id: A
+    text: MD5
+    explanation: Correct. MD5 produces 128-bit values.
+  - id: B
+    text: SHA-256
+    explanation: Incorrect. 64 characters.
+  - id: C
+    text: SHA-1
+    explanation: Incorrect. 40 characters.
+  - id: D
+    text: SHA-512
+    explanation: Incorrect. 128 characters.
+  answer:
+  - A
+  explanation: MD5 is still common in legacy tools but weak for security.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (sandbox report). Which statement is correct?
+  exhibit: |
+    File: invoice_8812.xlsm   Size: 48,640 bytes
+    MD5: 5f4dcc3b5aa765d61d8327deb882cf99
+    SHA256: 3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b
+    Dropped: C:\Users\Public\svc.exe  SHA256: c0535e4be2b79ffd93291305436bf889314e4a3faec05ecffcbb7df31ad9e51a
+    Verdict: Malicious (score 92/100)
+  choices:
+  - id: A
+    text: Only the MD5 of the document is needed because MD5 uniquely identifies every file without collisions
+    explanation: Incorrect. MD5 has collisions, and the dropped file matters.
+  - id: B
+    text: The dropped file has the same hash as the document
+    explanation: Incorrect. The hashes differ.
+  - id: C
+    text: The verdict proves no other hosts are affected
+    explanation: Incorrect. Scoping is still needed.
+  - id: D
+    text: 'Two hashes matter: the document and the dropped svc.exe'
+    explanation: Correct. Search for both to find delivery and payload.
+  answer:
+  - D
+  explanation: Dropped-file hashes extend the IOC set beyond the delivery document.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two hash-related findings in a sandbox report are useful IOCs? (Choose two.)
+  choices:
+  - id: A
+    text: SHA-256 of the original sample
+    explanation: Correct. Identifies the delivered file.
+  - id: B
+    text: The hash of the sandbox virtual machine image
+    explanation: Incorrect. Not related to the attack.
+  - id: C
+    text: SHA-256 values of files dropped or downloaded during detonation
+    explanation: Correct. Identify payloads.
+  - id: D
+    text: The hash of the analyst's report PDF
+    explanation: Incorrect. Not an attack artifact.
+  - id: E
+    text: The hash of a Windows system DLL loaded normally
+    explanation: Incorrect. Benign.
+  answer:
+  - A
+  - C
+  explanation: Payload hashes catch later stages even if the dropper differs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0009
+  difficulty: medium
+  type: single
+  question: Why might a sandbox report show a "fuzzy hash" such as ssdeep?
+  choices:
+  - id: A
+    text: To replace SHA-256 as the exact unique identifier for legal evidence in every case
+    explanation: Incorrect. Fuzzy hashes are not exact.
+  - id: B
+    text: To encrypt the sample for storage
+    explanation: Incorrect. Not encryption.
+  - id: C
+    text: To find similar files even if bytes differ slightly
+    explanation: Correct. Fuzzy hashes measure similarity.
+  - id: D
+    text: To show the sample's network traffic
+    explanation: Incorrect. Not network data.
+  answer:
+  - C
+  explanation: Similarity hashing helps cluster malware families.
+  references:
+  - https://ssdeep-project.github.io/ssdeep/index.html
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0010
+  difficulty: medium
+  type: single
+  question: What does an imphash in a Windows malware report represent?
+  choices:
+  - id: A
+    text: A hash of the full file used to detect any single-byte change in the executable
+    explanation: Incorrect. That is a cryptographic file hash.
+  - id: B
+    text: A password hash
+    explanation: Incorrect. Not related.
+  - id: C
+    text: A hash of the import table, useful for linking related samples
+    explanation: Correct. Samples built from the same code often share import tables.
+  - id: D
+    text: The hash of a certificate
+    explanation: Incorrect. Not related.
+  answer:
+  - C
+  explanation: Imphash clustering finds variants that differ in other bytes.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0011
+  difficulty: medium
+  type: single
+  question: A threat intelligence lookup of a sandbox SHA-256 returns "not found". What does this mean?
+  choices:
+  - id: A
+    text: The file is definitely benign because all malware is already known to every intelligence source
+    explanation: Incorrect. New malware is common.
+  - id: B
+    text: The file is unknown to that source, not necessarily benign
+    explanation: Correct. Unknown samples may be new or targeted.
+  - id: C
+    text: The hash is invalid
+    explanation: Incorrect. Unknown is different from invalid.
+  - id: D
+    text: The sandbox failed
+    explanation: Incorrect. Not implied.
+  answer:
+  - B
+  explanation: Rely on behavior when reputation is absent.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0012
+  difficulty: medium
+  type: single
+  question: Why should analysts avoid sharing full malware samples publicly but may share hashes?
+  choices:
+  - id: A
+    text: Hashes identify the file without distributing it
+    explanation: Correct. Hashes are safe to share.
+  - id: B
+    text: Hashes contain the full malware code compressed into 64 characters for easy distribution
+    explanation: Incorrect. They are one-way digests.
+  - id: C
+    text: Sharing hashes is illegal
+    explanation: Incorrect. It is common practice.
+  - id: D
+    text: Samples are always harmless
+    explanation: Incorrect. They are dangerous.
+  answer:
+  - A
+  explanation: Uploading samples to public services can also alert attackers.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0013
+  difficulty: medium
+  type: single
+  question: A sandbox lists the same SHA-256 for two files with different names. What does this mean?
+  choices:
+  - id: A
+    text: They are completely different programs that only happen to share a size
+    explanation: Incorrect. Same SHA-256 means same content.
+  - id: B
+    text: The sandbox is broken
+    explanation: Incorrect. Not implied.
+  - id: C
+    text: One of the files is encrypted
+    explanation: Incorrect. Not implied.
+  - id: D
+    text: They are the same content under different names
+    explanation: Correct. Identical hashes indicate identical content.
+  answer:
+  - D
+  explanation: Renaming does not change a hash, so hash searches find renamed copies.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0014
+  difficulty: medium
+  type: single
+  question: Which item in a report helps detect variants that change their hash every download?
+  choices:
+  - id: A
+    text: The MD5 of one variant, which will match all future variants of the same malware family exactly
+    explanation: Incorrect. Each variant differs.
+  - id: B
+    text: The file size only
+    explanation: Incorrect. Size varies.
+  - id: C
+    text: The file name only
+    explanation: Incorrect. Names vary.
+  - id: D
+    text: Behavioral indicators and family classification
+    explanation: Correct. Behavior stays similar across variants.
+  answer:
+  - D
+  explanation: Polymorphic malware defeats exact-hash detection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0015
+  difficulty: medium
+  type: single
+  question: Which command calculates a SHA-256 hash on Windows?
+  choices:
+  - id: A
+    text: ipconfig /flushdns, which hashes the DNS cache entries for verification
+    explanation: Incorrect. It clears the DNS cache.
+  - id: B
+    text: netstat -ano
+    explanation: Incorrect. Shows connections.
+  - id: C
+    text: certutil -hashfile file.exe SHA256 or Get-FileHash
+    explanation: Correct. Both compute file hashes.
+  - id: D
+    text: tasklist
+    explanation: Incorrect. Shows processes.
+  answer:
+  - C
+  explanation: Analysts verify that a file on a host matches a report hash.
+  references:
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which conclusion is best supported?
+  exhibit: |
+    Sandbox: sample A SHA256 1111...aa  imphash 9f0e...12  ssdeep 768:Hk...:Hk...
+    Sandbox: sample B SHA256 2222...bb  imphash 9f0e...12  ssdeep 768:Hk...:Hl... (similarity 96)
+    Both connect to different C2 domains
+  choices:
+  - id: A
+    text: A and B are unrelated because their SHA-256 values and C2 domains are both different
+    explanation: Incorrect. Similarity hashes show a relationship.
+  - id: B
+    text: A and B are likely variants of one family with different C2 settings
+    explanation: Correct. Shared imphash and high fuzzy similarity indicate a shared codebase.
+  - id: C
+    text: A and B are identical files
+    explanation: Incorrect. SHA-256 values differ.
+  - id: D
+    text: The sandbox merged the reports by mistake
+    explanation: Incorrect. No evidence.
+  answer:
+  - B
+  explanation: Combine exact and similarity hashes for clustering.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two actions are appropriate after a sandbox confirms a malicious SHA-256? (Choose two.)
+  choices:
+  - id: A
+    text: Delete the sandbox report to avoid confusion
+    explanation: Incorrect. Loses evidence.
+  - id: B
+    text: Search all endpoints for the hash and block it in EDR
+    explanation: Correct. Scope and prevent execution.
+  - id: C
+    text: Rename the file on infected hosts
+    explanation: Incorrect. Renaming does not neutralize it.
+  - id: D
+    text: Look up the hash in threat intelligence for related indicators
+    explanation: Correct. Pivot to related infrastructure.
+  - id: E
+    text: Publish the sample on social media
+    explanation: Incorrect. Risky and unnecessary.
+  answer:
+  - B
+  - D
+  explanation: Hashes drive both detection and intelligence enrichment.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0018
+  difficulty: hard
+  type: single
+  question: Why might an MD5 match between a sandbox sample and a file on a host be insufficient for high-confidence decisions?
+  choices:
+  - id: A
+    text: MD5 collisions can be crafted, so SHA-256 should confirm
+    explanation: Correct. A stronger hash reduces doubt.
+  - id: B
+    text: MD5 values change every time a file is copied from one folder to another on the same disk
+    explanation: Incorrect. Copying does not change hashes.
+  - id: C
+    text: MD5 cannot be computed on Windows
+    explanation: Incorrect. It can.
+  - id: D
+    text: MD5 values are always unique
+    explanation: Incorrect. Collisions exist.
+  answer:
+  - A
+  explanation: Use SHA-256 for evidence and blocking decisions.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0019
+  difficulty: hard
+  type: single
+  question: A sandbox report shows the sample downloads a second-stage payload, but the payload hash differs on each run.
+    What does this suggest?
+  choices:
+  - id: A
+    text: The server delivers polymorphic payloads, so behavior and C2 IOCs matter more
+    explanation: Correct. Changing hashes defeat exact matching.
+  - id: B
+    text: The sandbox is unreliable and the report should be discarded entirely because hashes should never differ
+    explanation: Incorrect. Server-side polymorphism is common.
+  - id: C
+    text: The payload is benign
+    explanation: Incorrect. Not implied.
+  - id: D
+    text: The sample is not malware
+    explanation: Incorrect. Not implied.
+  answer:
+  - A
+  explanation: Focus on infrastructure and behavior for detection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about hashes of files modified by the sandbox during detonation is correct?
+  choices:
+  - id: A
+    text: Detonation never changes any file, so all hashes before and after must always be identical
+    explanation: Incorrect. Malware modifies files.
+  - id: B
+    text: Hashes are not used in sandbox reports
+    explanation: Incorrect. They are central.
+  - id: C
+    text: Hashes are only computed for network traffic
+    explanation: Incorrect. They are computed for files.
+  - id: D
+    text: Files changed at runtime have new hashes, so the report should show which hash was observed when
+    explanation: Correct. Time context avoids confusion.
+  answer:
+  - D
+  explanation: Distinguish original, dropped and modified file hashes in reports.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0021
+  difficulty: hard
+  type: single
+  question: Which hash would a sandbox report use to identify a malicious document's embedded macro separately from the document?
+  choices:
+  - id: A
+    text: The SHA-256 of the whole document, which is identical to the hash of every object inside the document
+    explanation: Incorrect. Objects have their own hashes.
+  - id: B
+    text: The hash of the e-mail server
+    explanation: Incorrect. Not relevant.
+  - id: C
+    text: A hash of the extracted macro stream or object
+    explanation: Correct. Embedded objects can be hashed separately.
+  - id: D
+    text: The hash of the user's password
+    explanation: Incorrect. Not relevant.
+  answer:
+  - C
+  explanation: Component hashes help detect reuse of the same macro in different lures.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.7.a-q0022
+  difficulty: medium
+  type: single
+  question: A file on a host has the same name as a malicious sample in a sandbox report but a different SHA-256. What should
+    the analyst conclude?
+  choices:
+  - id: A
+    text: It is the same malware because file names are unique identifiers across all systems in the organization
+    explanation: Incorrect. Names are not unique.
+  - id: B
+    text: It is a different file; analyze it rather than assume
+    explanation: Correct. Names are not identifiers; hashes show the content differs.
+  - id: C
+    text: The host's hashing tool must be broken
+    explanation: Incorrect. Not implied.
+  - id: D
+    text: The sandbox report is fake
+    explanation: Incorrect. Not implied.
+  answer:
+  - B
+  explanation: Use hashes, not names, to match files between reports and hosts.
+  references: *id001
+  source: original
