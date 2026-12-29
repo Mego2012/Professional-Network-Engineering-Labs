@@ -1,0 +1,508 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.4.e
+questions:
+- id: ccnacbr-200-201-v1.2-2.4.e-q0001
+  difficulty: easy
+  type: single
+  question: What is metadata in the context of security monitoring?
+  choices:
+  - id: A
+    text: Data that describes other data, such as who, when, where and how much
+    explanation: Correct. Metadata describes communications or files without their full content.
+  - id: B
+    text: The complete content of an e-mail including all attachments and the message body
+    explanation: Incorrect. That is content, not metadata.
+  - id: C
+    text: Only the passwords in a log file
+    explanation: Incorrect. Passwords are content.
+  - id: D
+    text: The encrypted payload of a TLS session
+    explanation: Incorrect. Payload is content.
+  answer:
+  - A
+  explanation: Examples include addresses, timestamps, sizes, file names and certificate fields.
+  references: &id001
+  - https://docs.zeek.org/en/master/logs/index.html
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0002
+  difficulty: easy
+  type: single
+  question: Which is an example of network metadata?
+  choices:
+  - id: A
+    text: The body text of an HTTP response
+    explanation: Incorrect. That is content.
+  - id: B
+    text: The pixels of an image file
+    explanation: Incorrect. That is content.
+  - id: C
+    text: The contents of a database table
+    explanation: Incorrect. That is content.
+  - id: D
+    text: Source and destination IP with timestamps
+    explanation: Correct. These describe a communication.
+  answer:
+  - D
+  explanation: Network metadata remains visible even when payload is encrypted.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0003
+  difficulty: easy
+  type: single
+  question: Which is an example of file metadata useful to an analyst?
+  choices:
+  - id: A
+    text: The full text of a document
+    explanation: Incorrect. That is content.
+  - id: B
+    text: The audio in a recording
+    explanation: Incorrect. That is content.
+  - id: C
+    text: File creation time, size and hash
+    explanation: Correct. These describe the file.
+  - id: D
+    text: The executable code inside a binary
+    explanation: Incorrect. That is content.
+  answer:
+  - C
+  explanation: File metadata supports timelines and malware identification.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0004
+  difficulty: easy
+  type: single
+  question: Why is metadata valuable when traffic is encrypted?
+  choices:
+  - id: A
+    text: Encryption converts all content into metadata that analysts can read freely
+    explanation: Incorrect. It does not.
+  - id: B
+    text: Metadata such as endpoints, sizes and timing stays visible
+    explanation: Correct. Encryption hides content, not most metadata.
+  - id: C
+    text: Metadata contains the decryption keys
+    explanation: Incorrect. Keys are not metadata.
+  - id: D
+    text: Metadata is never encrypted under any protocol
+    explanation: Incorrect. Some metadata (TLS 1.3 certificates) can be encrypted.
+  answer:
+  - B
+  explanation: Encrypted traffic analysis relies on metadata.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0005
+  difficulty: easy
+  type: single
+  question: Which e-mail element is metadata rather than content?
+  choices:
+  - id: A
+    text: The message body text written by the sender to the recipients
+    explanation: Incorrect. That is content.
+  - id: B
+    text: The Received headers and timestamps
+    explanation: Correct. Headers describe routing and timing.
+  - id: C
+    text: The attached PDF document's text
+    explanation: Incorrect. That is content.
+  - id: D
+    text: The embedded image
+    explanation: Incorrect. That is content.
+  answer:
+  - B
+  explanation: E-mail metadata helps trace phishing origins.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0006
+  difficulty: easy
+  type: single
+  question: Which Zeek log contains certificate metadata such as subject and issuer?
+  choices:
+  - id: A
+    text: x509.log
+    explanation: Correct. Zeek records certificate details in x509.log.
+  - id: B
+    text: conn.log
+    explanation: Incorrect. conn.log has session data.
+  - id: C
+    text: dhcp.log
+    explanation: Incorrect. dhcp.log has DHCP data.
+  - id: D
+    text: ntp.log
+    explanation: Incorrect. ntp.log has NTP data.
+  answer:
+  - A
+  explanation: Certificate metadata helps find self-signed or suspicious certificates.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. Which statement is supported by metadata alone?
+  exhibit: |
+    ts=2026-11-20T02:14:07Z src=10.2.8.14 dst=203.0.113.19:443
+    tls.version=1.2 tls.sni=cdn-update.example.net cert.issuer="CN=cdn-update.example.net" cert.self_signed=true
+    bytes_out=48,201,887 bytes_in=21,004 duration=00:21:40
+  choices:
+  - id: A
+    text: The uploaded data was a ZIP archive named finance_q3.zip containing customer records
+    explanation: Incorrect. The file name is encrypted content.
+  - id: B
+    text: The user typed a password into a login form on the site
+    explanation: Incorrect. Content is not visible.
+  - id: C
+    text: The session was blocked
+    explanation: Incorrect. No block action is shown.
+  - id: D
+    text: A self-signed TLS session at 02:14 that uploaded about 48 MB
+    explanation: Correct. These facts all come from metadata.
+  answer:
+  - D
+  explanation: Metadata gives strong leads even without content.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two metadata elements of a TLS session can help detect malware without decryption? (Choose two.)
+  choices:
+  - id: A
+    text: JA3/JA4 client fingerprint
+    explanation: Correct. Fingerprints identify client software.
+  - id: B
+    text: HTTP POST body content
+    explanation: Incorrect. That is encrypted content.
+  - id: C
+    text: Certificate issuer and validity period (TLS 1.2)
+    explanation: Correct. Unusual certificates are suspicious.
+  - id: D
+    text: The cookies sent by the client
+    explanation: Incorrect. Encrypted.
+  - id: E
+    text: The URL path
+    explanation: Incorrect. Encrypted.
+  answer:
+  - A
+  - C
+  explanation: TLS metadata enables detection of unusual clients and servers.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0009
+  difficulty: medium
+  type: single
+  question: What privacy consideration applies to metadata?
+  choices:
+  - id: A
+    text: It contains no personal information because it never includes any user content at all
+    explanation: Incorrect. Metadata can identify people and habits.
+  - id: B
+    text: It is always anonymous
+    explanation: Incorrect. It often identifies users.
+  - id: C
+    text: It can reveal sensitive behavior even without content
+    explanation: Correct. Patterns of communication can be sensitive.
+  - id: D
+    text: It may be shared publicly without restriction
+    explanation: Incorrect. It requires protection.
+  answer:
+  - C
+  explanation: Retention and access policies apply to metadata as well.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0010
+  difficulty: medium
+  type: single
+  question: Which metadata in a Windows file can help determine when malware arrived on a host?
+  choices:
+  - id: A
+    text: The color scheme of the file's icon as displayed in Windows Explorer
+    explanation: Incorrect. Not useful.
+  - id: B
+    text: The file's language setting
+    explanation: Incorrect. Rarely relevant.
+  - id: C
+    text: File system timestamps such as creation time
+    explanation: Correct. Timestamps help build a timeline.
+  - id: D
+    text: The file name length
+    explanation: Incorrect. Not indicative of time.
+  answer:
+  - C
+  explanation: Timestamps can be altered (timestomping), so corroboration is needed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0011
+  difficulty: medium
+  type: single
+  question: Which DNS metadata can indicate a newly created malicious domain?
+  choices:
+  - id: A
+    text: The number of characters in the IPv4 address returned in the answer
+    explanation: Incorrect. Not meaningful.
+  - id: B
+    text: The domain's registration date (from WHOIS/RDAP)
+    explanation: Correct. Recent registration is a risk signal.
+  - id: C
+    text: The DNS server's uptime
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: The TTL of root servers
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Domain age is a common enrichment field.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0012
+  difficulty: medium
+  type: single
+  question: How does metadata help in an insider threat investigation?
+  choices:
+  - id: A
+    text: It shows who accessed which systems and when, and how much data moved
+    explanation: Correct. Access patterns and volumes are metadata.
+  - id: B
+    text: It reveals the employee's thoughts and motives directly from the log data
+    explanation: Incorrect. Logs do not show motives.
+  - id: C
+    text: It replaces HR interviews
+    explanation: Incorrect. Interviews are still needed.
+  - id: D
+    text: It always proves intent
+    explanation: Incorrect. Intent needs other evidence.
+  answer:
+  - A
+  explanation: Metadata provides behavioral evidence for further investigation.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0013
+  difficulty: medium
+  type: single
+  question: Which item is metadata of an executable file collected by a sandbox?
+  choices:
+  - id: A
+    text: The full disassembly of every function, which is the content of the binary itself
+    explanation: Incorrect. That is analysis of content.
+  - id: B
+    text: The user's desktop wallpaper
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: The printer queue
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Compile timestamp and imported functions
+    explanation: Correct. These describe the binary.
+  answer:
+  - D
+  explanation: PE header metadata helps classify malware.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0014
+  difficulty: medium
+  type: single
+  question: Why might an attacker manipulate metadata?
+  choices:
+  - id: A
+    text: To make the malware run faster on the victim's processor
+    explanation: Incorrect. Metadata does not affect speed.
+  - id: B
+    text: To compress files
+    explanation: Incorrect. That is not metadata manipulation.
+  - id: C
+    text: To fix bugs in their code
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: To mislead analysts, for example by faking timestamps
+    explanation: Correct. Altered metadata hides activity.
+  answer:
+  - D
+  explanation: Anti-forensics often targets timestamps and log fields.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0015
+  difficulty: medium
+  type: single
+  question: Which metadata field from proxy logs is useful for identifying automated traffic?
+  choices:
+  - id: A
+    text: The color of the website's logo that was returned in the response
+    explanation: Incorrect. Not metadata of interest.
+  - id: B
+    text: The language of the web page
+    explanation: Incorrect. Rarely useful.
+  - id: C
+    text: Request timing and frequency
+    explanation: Correct. Regular intervals suggest automation.
+  - id: D
+    text: The font used
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Timing metadata exposes beacons and scripted clients even when the URLs look harmless.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit (file metadata from an investigation). What is suspicious?
+  exhibit: |
+    C:\Windows\System32\svch0st.exe
+    Size: 184,320  SHA256: 3b7f...c1  Signed: No
+    Created: 2019-03-19 (matches other System32 files)  $FN Created: 2026-11-21 03:12
+  choices:
+  - id: A
+    text: Nothing, because the creation date matches the dates of other legitimate system files in the folder
+    explanation: Incorrect. The $FN timestamp contradicts it.
+  - id: B
+    text: An unsigned look-alike file whose real creation time is recent
+    explanation: Correct. $FN shows 2026 while $SI was set to 2019, indicating timestomping.
+  - id: C
+    text: The file is too small to be malware
+    explanation: Incorrect. Size does not decide.
+  - id: D
+    text: The SHA-256 proves the file is Microsoft software
+    explanation: Incorrect. An unsigned look-alike hash proves nothing about origin.
+  answer:
+  - B
+  explanation: Comparing NTFS $STANDARD_INFORMATION and $FILE_NAME timestamps reveals metadata tampering.
+  references:
+  - https://learn.microsoft.com/en-us/windows/win32/fileio/master-file-table
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two statements about metadata and content are correct? (Choose two.)
+  choices:
+  - id: A
+    text: Metadata always includes full content
+    explanation: Incorrect. By definition it does not.
+  - id: B
+    text: Metadata is far smaller than content and suits long retention
+    explanation: Correct. Metadata is compact.
+  - id: C
+    text: Content is always smaller than metadata
+    explanation: Incorrect. Usually the reverse.
+  - id: D
+    text: Metadata can reveal communication patterns even when content is encrypted
+    explanation: Correct. Patterns remain visible.
+  - id: E
+    text: Metadata cannot be used as evidence
+    explanation: Incorrect. It is commonly used as evidence.
+  answer:
+  - B
+  - D
+  explanation: Metadata and content complement each other.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0018
+  difficulty: hard
+  type: single
+  question: Why might TLS 1.3 reduce the metadata available to network sensors compared with TLS 1.2?
+  choices:
+  - id: A
+    text: The server certificate is encrypted in TLS 1.3
+    explanation: Correct. Certificate metadata moves inside the encrypted handshake.
+  - id: B
+    text: TLS 1.3 removes the IP header from every packet sent between client and server
+    explanation: Incorrect. IP headers remain.
+  - id: C
+    text: TLS 1.3 disables timestamps
+    explanation: Incorrect. Packets still have capture timestamps.
+  - id: D
+    text: TLS 1.3 hides the destination port
+    explanation: Incorrect. Ports remain visible.
+  answer:
+  - A
+  explanation: Sensors adapt by relying on SNI, fingerprints and active certificate retrieval.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0019
+  difficulty: hard
+  type: single
+  question: An analyst finds a document's metadata lists Author "jdoe" and a last-saved time after jdoe's account was disabled.
+    What does this suggest?
+  choices:
+  - id: A
+    text: Someone else edited it later or metadata was manipulated
+    explanation: Correct. The metadata conflicts with account status.
+  - id: B
+    text: The document is definitely safe because the author name matches a known employee
+    explanation: Incorrect. The conflict needs explanation.
+  - id: C
+    text: jdoe's account was never disabled
+    explanation: Incorrect. Account logs show otherwise.
+  - id: D
+    text: The time zone on the server is wrong
+    explanation: Incorrect. Possible, but not the only or most likely explanation.
+  answer:
+  - A
+  explanation: Metadata inconsistencies are investigative leads, not proof.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0020
+  difficulty: hard
+  type: single
+  question: Which data source gives the richest metadata about DNS activity across the enterprise?
+  choices:
+  - id: A
+    text: NetFlow records showing only UDP 53 byte counts between hosts and the resolver
+    explanation: Incorrect. They lack query names.
+  - id: B
+    text: Firewall hit counters
+    explanation: Incorrect. They lack query detail.
+  - id: C
+    text: Switch logs
+    explanation: Incorrect. They lack DNS detail.
+  - id: D
+    text: Resolver query logs with client, query, type, answer and time
+    explanation: Correct. These capture DNS metadata.
+  answer:
+  - D
+  explanation: Query logs are compact yet detailed metadata.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about metadata in cloud environments is correct?
+  choices:
+  - id: A
+    text: Cloud providers never record any metadata about customer actions on their resources
+    explanation: Incorrect. They provide audit logs.
+  - id: B
+    text: Cloud metadata always includes the customer's encryption keys
+    explanation: Incorrect. Keys are not logged.
+  - id: C
+    text: Control-plane logs record who did what to which resource and when
+    explanation: Correct. Cloud audit logs are rich metadata.
+  - id: D
+    text: Cloud metadata is only available after an incident occurs
+    explanation: Incorrect. It is recorded continuously if enabled.
+  answer:
+  - C
+  explanation: Cloud audit trails such as activity logs are key investigative metadata.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.e-q0022
+  difficulty: medium
+  type: single
+  question: Which DHCP log fields are metadata that help attribute network activity to a device?
+  choices:
+  - id: A
+    text: The contents of the files the device downloaded after it received its address
+    explanation: Incorrect. That is content seen elsewhere.
+  - id: B
+    text: Leased IP, client MAC address, host name and lease time
+    explanation: Correct. These describe which device held an address and when.
+  - id: C
+    text: The router's routing table
+    explanation: Incorrect. Not DHCP metadata.
+  - id: D
+    text: The device's screen resolution
+    explanation: Incorrect. Not in DHCP logs.
+  answer:
+  - B
+  explanation: DHCP metadata links IP-based events to physical devices.
+  references: *id001
+  source: original
