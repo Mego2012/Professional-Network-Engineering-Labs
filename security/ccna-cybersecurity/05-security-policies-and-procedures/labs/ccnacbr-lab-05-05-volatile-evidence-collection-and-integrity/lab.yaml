@@ -1,0 +1,35 @@
+id: ccnacbr-lab-05-05-volatile-evidence-collection-and-integrity
+title: NIST SP 800-86 Live Response - Order of Collection, Volatile Data, Integrity and Preservation
+track: security
+module: ccna-cybersecurity/05-security-policies-and-procedures
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.6 NIST SP 800-86 concepts (evidence collection order, data integrity, data preservation, volatile data collection)"
+objectives:
+  - "ccnacbr-200-201-v1.2:5.6.a"
+  - "ccnacbr-200-201-v1.2:5.6.b"
+  - "ccnacbr-200-201-v1.2:5.6.c"
+  - "ccnacbr-200-201-v1.2:5.6.d"
+level: fundamentals
+requirements:
+  - "Ubuntu Server 24.04 LTS VM (free) as the live system, with a second small virtual disk for imaging"
+  - "Analyst VM with Python 3.10+ (standard library only)"
+  - "Optional: AVML memory acquisition tool (free, MIT licence, github.com/microsoft/avml)"
+  - "Virtual USB stick or NFS share used as the external evidence volume"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3, cml]
+validation_status: static-review
+summary: >-
+  Collect volatile data from a live Linux server in a documented order of volatility onto an external volume,
+  timestamp and hash every artefact, preserve the set read-only, image a small disk with hash verification,
+  and prove with a verifier that tampering, unlisted files and out-of-order collection are detected.
+nodes:
+  - {name: WEB01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Live system under investigation",
+     config: scripts/collect_volatile.sh}
+  - {name: SOC01, type: workstation, image: "Ubuntu 24.04 LTS desktop", role: "Analyst / evidence verifier",
+     config: scripts/verify_manifest.py}
+  - {name: LAB-NET, type: switch, image: "Hypervisor internal network", role: "Isolated lab segment"}
+links:
+  - {a: "WEB01:ens3", b: "LAB-NET:port1", subnet: "172.20.99.0/24"}
+  - {a: "SOC01:ens3", b: "LAB-NET:port2", subnet: "172.20.99.0/24"}
