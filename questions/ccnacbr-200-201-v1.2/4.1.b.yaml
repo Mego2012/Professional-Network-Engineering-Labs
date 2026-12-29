@@ -1,0 +1,581 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.1.b
+questions:
+- id: ccnacbr-200-201-v1.2-4.1.b-q0001
+  difficulty: easy
+  type: single
+  question: Which information is typical of a firewall connection log entry?
+  choices:
+  - id: A
+    text: The full HTTP request body, cookies and the server's HTML response for every session
+    explanation: Incorrect. Firewalls without DPI features do not record application bodies.
+  - id: B
+    text: Action (permit/deny), interfaces or zones, 5-tuple and the matching rule name
+    explanation: Correct. Firewalls log policy decisions about connections, so they record rule, action, zones and the 5-tuple.
+  - id: C
+    text: A signature message and classtype describing the exploit attempt
+    explanation: Incorrect. Signature messages and classtypes come from IDS/IPS engines.
+  - id: D
+    text: The file hash, file path and process that wrote the file to disk
+    explanation: Incorrect. File and process context comes from endpoint tools such as antivirus or EDR.
+  answer:
+  - B
+  explanation: 'A firewall log answers: who tried to talk to whom, on which port, through which interfaces, and did policy allow it.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0002
+  difficulty: easy
+  type: single
+  question: A log line reads 'Deny tcp src outside:198.51.100.7/41522 dst inside:10.1.1.5/3389 by access-group "OUT_IN"'. Which technology generated it?
+  choices:
+  - id: A
+    text: A web proxy rejecting a URL category
+    explanation: Incorrect. Proxy logs show URLs and categories, not interface access groups.
+  - id: B
+    text: A NetFlow exporter reporting an expired flow
+    explanation: Incorrect. NetFlow records do not contain permit/deny decisions or ACL names.
+  - id: C
+    text: A firewall applying an interface access policy
+    explanation: Correct. 'Deny ... by access-group' is the language of firewall ACL enforcement.
+  - id: D
+    text: An antivirus engine blocking a remote desktop executable on the host
+    explanation: Incorrect. Antivirus logs name files and threats, not interface ACLs.
+  answer:
+  - C
+  explanation: Keywords such as access-group, policy ID, zone and action deny/permit identify firewall events.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0003
+  difficulty: easy
+  type: single
+  question: What does the 'teardown' type of firewall message usually provide that the 'built' message does not?
+  choices:
+  - id: A
+    text: The source and destination IP addresses of the connection
+    explanation: Incorrect. Both built and teardown messages contain the addresses.
+  - id: B
+    text: The interface on which the first packet arrived at the firewall
+    explanation: Incorrect. The ingress interface is already shown when the connection is built.
+  - id: C
+    text: The NAT translation that was created when the connection started
+    explanation: Incorrect. NAT details are shown when the translation or connection is built.
+  - id: D
+    text: Duration and byte count of the connection after it closed
+    explanation: Correct. Teardown messages summarise the finished connection, including duration, bytes and the reason it ended.
+  answer:
+  - D
+  explanation: Built = connection created (start). Teardown = connection removed, with duration, bytes and a reason such as TCP FINs or idle timeout.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0004
+  difficulty: easy
+  type: single
+  question: Why does a stateful firewall not need a separate rule to allow return traffic from a web server to an inside client?
+  choices:
+  - id: A
+    text: It records the outbound connection in a state table and automatically allows matching replies
+    explanation: Correct. State tracking permits packets that belong to an existing, allowed connection.
+  - id: B
+    text: Return traffic always uses port 80, which firewalls permit implicitly in every configuration
+    explanation: Incorrect. Replies go to the client's ephemeral port, and no port is permitted implicitly.
+  - id: C
+    text: Web servers mark their replies with a special TCP flag that every firewall is designed to trust
+    explanation: Incorrect. No such trust flag exists; the firewall matches the state table.
+  - id: D
+    text: The firewall forwards all inbound traffic unless an IDS signature blocks it
+    explanation: Incorrect. Stateful firewalls deny unsolicited inbound traffic by default.
+  answer:
+  - A
+  explanation: The connection table (5-tuple plus TCP state) is the core of stateful filtering.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0005
+  difficulty: easy
+  type: single
+  question: In firewall logs, what does an 'implicit deny' entry indicate?
+  choices:
+  - id: A
+    text: An administrator manually blocked the host with a shun command after an earlier incident was reported
+    explanation: Incorrect. Manual blocks appear as explicit rules or shun entries.
+  - id: B
+    text: No explicit rule matched, so the default rule at the end of the policy dropped the traffic
+    explanation: Correct. Policies end with a default deny that catches everything not explicitly permitted.
+  - id: C
+    text: The traffic matched an IDS signature with the action set to deny
+    explanation: Incorrect. IDS signatures do not produce implicit-deny firewall entries.
+  - id: D
+    text: The firewall ran out of memory and dropped new connections
+    explanation: Incorrect. Resource drops are logged with their own messages.
+  answer:
+  - B
+  explanation: Implicit (default) deny is the last line of every policy. Many denies from one source on one rule help reveal scans.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0006
+  difficulty: easy
+  type: single
+  question: Which firewall log field is most useful to tell whether a connection entered from the Internet or from the internal network?
+  choices:
+  - id: A
+    text: The TCP window size of the first packet
+    explanation: Incorrect. Window size is a TCP attribute unrelated to direction through the firewall.
+  - id: B
+    text: The log severity level
+    explanation: Incorrect. Severity is a message property, not a direction indicator.
+  - id: C
+    text: The ingress interface or source zone
+    explanation: Correct. Interfaces and zones show the direction relative to the firewall.
+  - id: D
+    text: The firewall's hostname
+    explanation: Incorrect. The hostname identifies the device, not the traffic direction.
+  answer:
+  - C
+  explanation: Zones and interfaces (outside, inside, dmz) give direction; addresses alone can mislead when NAT is involved.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What happened?
+  exhibit: |
+    %ASA-6-305011: Built dynamic TCP translation from inside:10.10.20.15/52101 to outside:192.0.2.50/52101
+    %ASA-6-302013: Built outbound TCP connection 88211 for outside:203.0.113.44/443 (203.0.113.44/443) to inside:10.10.20.15/52101 (192.0.2.50/52101)
+    %ASA-6-302014: Teardown TCP connection 88211 for outside:203.0.113.44/443 to inside:10.10.20.15/52101 duration 0:04:12 bytes 2514330 TCP FINs
+  choices:
+  - id: A
+    text: An outside host attacked the inside web server and the firewall denied it
+    explanation: Incorrect. There is no deny; the connection was built from inside to outside.
+  - id: B
+    text: The firewall dropped the connection because the translation table was full
+    explanation: Incorrect. The teardown reason is TCP FINs, a normal close.
+  - id: C
+    text: A VPN tunnel was negotiated between 10.10.20.15 and 203.0.113.44
+    explanation: Incorrect. There are no IKE or IPsec messages; this is an HTTPS connection.
+  - id: D
+    text: An inside host opened an HTTPS connection outward through PAT, which closed normally after 2.5 MB
+    explanation: Correct. Built outbound, a dynamic translation to 192.0.2.50, then teardown by TCP FINs with bytes counted.
+  answer:
+  - D
+  explanation: Read built -> xlate -> teardown in order. 'TCP FINs' shows a graceful close; reasons such as 'SYN Timeout' or 'TCP Reset-O' tell a different story.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0008
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What is the most likely explanation?
+  exhibit: |
+    10:15:01 deny tcp outside 203.0.113.200:61001 -> dmz 172.16.10.5:21   rule=default-deny
+    10:15:01 deny tcp outside 203.0.113.200:61001 -> dmz 172.16.10.5:22   rule=default-deny
+    10:15:01 deny tcp outside 203.0.113.200:61001 -> dmz 172.16.10.5:23   rule=default-deny
+    10:15:02 deny tcp outside 203.0.113.200:61001 -> dmz 172.16.10.5:25   rule=default-deny
+    10:15:02 deny tcp outside 203.0.113.200:61001 -> dmz 172.16.10.5:445  rule=default-deny
+    10:15:02 deny tcp outside 203.0.113.200:61001 -> dmz 172.16.10.5:3389 rule=default-deny
+  choices:
+  - id: A
+    text: An external host scanned the DMZ server for several common service ports
+    explanation: Correct. One source, one destination, many different destination ports in seconds, all denied.
+  - id: B
+    text: A DMZ server tried to contact several external hosts on the Internet and was blocked by policy
+    explanation: Incorrect. The source is outside and the destination is in the DMZ.
+  - id: C
+    text: Normal web browsing to the DMZ web server
+    explanation: Incorrect. Normal browsing would reach 80 or 443 and be permitted, not denied across many ports.
+  - id: D
+    text: A routing loop is causing the same packet to be logged repeatedly
+    explanation: Incorrect. Each line has a different destination port, so these are distinct packets.
+  answer:
+  - A
+  explanation: 'Vertical scan pattern: same source and target, changing destination port. Firewall denies are an early, cheap reconnaissance indicator.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0009
+  difficulty: medium
+  type: single
+  question: An analyst sees a firewall teardown with the reason 'SYN Timeout' for many connections from one inside host to random external addresses on TCP 445. What does this suggest?
+  choices:
+  - id: A
+    text: The host completed SMB file transfers successfully to many external servers
+    explanation: Incorrect. Completed transfers would end with FINs and byte counts, not SYN timeouts.
+  - id: B
+    text: The host is sending SYNs that are never answered, consistent with worm-like scanning
+    explanation: Correct. A SYN timeout means no SYN-ACK came back; many random targets on 445 point to propagation attempts.
+  - id: C
+    text: The firewall itself is slow and dropping legitimate SMB connections from the inside host
+    explanation: Incorrect. Many random external targets on 445 is not a normal SMB pattern.
+  - id: D
+    text: The external servers are sending resets to block the connection
+    explanation: Incorrect. Resets would show a reset reason, not a SYN timeout.
+  answer:
+  - B
+  explanation: 'Teardown reasons carry meaning: SYN Timeout (no answer), TCP Reset-I/O (reset from inside/outside), TCP FINs (normal), idle timeout (stale).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0010
+  difficulty: medium
+  type: multiple
+  question: Which two fields in a firewall log help an analyst identify the real internal host when the destination server only saw the public address? (Choose two.)
+  choices:
+  - id: A
+    text: The NAT translation entry mapping the private address and port to the public address and port
+    explanation: Correct. The xlate entry links 10.x.x.x:port to the public address:port the server saw.
+  - id: B
+    text: The firewall's software version string
+    explanation: Incorrect. The version does not identify any host.
+  - id: C
+    text: The timestamp, so the translation can be matched to the server-side log
+    explanation: Correct. PAT reuses addresses; time plus public port is needed to find the right mapping.
+  - id: D
+    text: The severity level of the message
+    explanation: Incorrect. Severity does not identify the inside host.
+  - id: E
+    text: The TCP checksum of the first packet
+    explanation: Incorrect. Checksums are not logged for attribution and change after NAT anyway.
+  answer:
+  - A
+  - C
+  explanation: With PAT many hosts share one address. Attribution needs public IP + public port + accurate time, matched against translation logs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0011
+  difficulty: medium
+  type: single
+  question: A zone-based firewall log shows 'action=drop reason=policy zone_pair=GUEST-to-SERVERS'. What does this tell the analyst?
+  choices:
+  - id: A
+    text: A guest user's device was infected and quarantined by the antivirus
+    explanation: Incorrect. There is no file, threat name or quarantine action.
+  - id: B
+    text: The servers initiated a connection toward the guest network
+    explanation: 'Incorrect. The zone pair is written source-to-destination: GUEST to SERVERS.'
+  - id: C
+    text: Traffic from the guest zone to the server zone was dropped by the configured policy for that zone pair
+    explanation: Correct. Zone-pair policies govern traffic between two zones; this traffic matched a drop.
+  - id: D
+    text: The firewall dropped traffic because the server zone interface was down
+    explanation: Incorrect. A down interface would show a routing or interface reason, not a policy drop.
+  answer:
+  - C
+  explanation: Zone-pair naming conveys direction; policy drops show segmentation working as designed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0012
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What is the most likely reason for the deny?
+  exhibit: |
+    %ASA-6-106015: Deny TCP (no connection) from 203.0.113.80/443 to 10.10.20.31/50112 flags ACK on interface outside
+  choices:
+  - id: A
+    text: The ACL explicitly blocks all traffic from 203.0.113.80
+    explanation: Incorrect. An ACL deny would name the access-group; this is a state check.
+  - id: B
+    text: The packet was too large and needed fragmentation
+    explanation: Incorrect. Size problems are logged with fragmentation or MTU messages.
+  - id: C
+    text: IPS signature 9000417 matched the packet
+    explanation: Incorrect. No signature ID is present; this is a firewall state message.
+  - id: D
+    text: The packet arrived without a matching connection in the state table, so it was treated as an unsolicited packet
+    explanation: Correct. 'Deny TCP (no connection)' with ACK set means the firewall has no state for it.
+  answer:
+  - D
+  explanation: 'Common causes: asymmetric routing (replies take another path), state timed out, or ACK scans probing the firewall.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0013
+  difficulty: medium
+  type: single
+  question: Why might a firewall log show a permitted connection to TCP 443 for traffic that is actually SSH?
+  choices:
+  - id: A
+    text: A port-based rule permits by port number only and does not verify which application uses the port
+    explanation: Correct. Non-DPI rules trust the port; tunnelling other protocols over 443 evades them.
+  - id: B
+    text: TCP 443 is reserved by the server operating system for SSH whenever the HTTPS service is disabled on the host
+    explanation: Incorrect. Port 443 is assigned to HTTPS; no automatic reassignment exists.
+  - id: C
+    text: Firewalls convert SSH sessions to HTTPS automatically for inspection
+    explanation: Incorrect. Firewalls do not convert protocols.
+  - id: D
+    text: SSH always uses port 443 when it crosses a NAT boundary
+    explanation: Incorrect. SSH defaults to 22; NAT does not change the protocol's port.
+  answer:
+  - A
+  explanation: Port does not equal application. Application identification (DPI/NGFW) is needed to catch protocols on non-standard ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0014
+  difficulty: medium
+  type: single
+  question: An NGFW log entry contains 'app=bittorrent user=CORP\jdoe action=block rule=P2P-DENY'. Which capability beyond a basic stateful firewall does this show?
+  choices:
+  - id: A
+    text: Only NAT and routing, which every basic firewall already performs
+    explanation: Incorrect. Basic NAT and routing would not name an application or user.
+  - id: B
+    text: Application identification and user identity integration
+    explanation: Correct. The firewall recognised the application from traffic and mapped the address to a directory user.
+  - id: C
+    text: NetFlow export to an external collector
+    explanation: Incorrect. The log is a policy decision, not a flow export.
+  - id: D
+    text: Host-based antivirus scanning of the downloaded files
+    explanation: Incorrect. There is no file or malware name; this is network application control.
+  answer:
+  - B
+  explanation: NGFW logs add app, user, URL category and threat fields to the classic 5-tuple and action.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0015
+  difficulty: medium
+  type: single
+  question: A firewall shows thousands of 'Built inbound UDP connection' entries per second from many sources to an internal DNS server on UDP 53, each with very few bytes. Which interpretation fits best?
+  choices:
+  - id: A
+    text: A normal zone transfer from a secondary DNS server
+    explanation: Incorrect. Zone transfers use TCP 53 between a few known servers.
+  - id: B
+    text: A routine DHCP lease renewal storm from internal clients
+    explanation: Incorrect. DHCP uses UDP 67/68, not 53, and comes from inside.
+  - id: C
+    text: A possible UDP flood or DNS query flood against the server
+    explanation: Correct. High-rate, many-source, low-byte UDP connections to one service fits a volumetric attack.
+  - id: D
+    text: A misconfigured NTP client polling the server
+    explanation: Incorrect. NTP uses UDP 123.
+  answer:
+  - C
+  explanation: Firewall connection rates and byte counts help spot floods; compare against normal query rates and check connection table usage.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0016
+  difficulty: medium
+  type: single
+  question: What does a firewall message stating 'Deny inbound UDP from 10.1.1.20/53 to 203.0.113.5/1033 due to DNS Response' usually mean?
+  choices:
+  - id: A
+    text: The DNS server is denying all queries from the outside network because of a firewall ACL
+    explanation: Incorrect. The message is about a response, not a query being denied.
+  - id: B
+    text: The DNS response is larger than 512 bytes and must use TCP
+    explanation: Incorrect. Size limits are handled by DNS inspection settings and logged differently.
+  - id: C
+    text: The internal host is not allowed to use port 1033
+    explanation: Incorrect. Port 1033 is the client port in the response; the problem is the missing query.
+  - id: D
+    text: The firewall received a DNS reply that had no matching DNS query in its state table
+    explanation: Correct. DNS inspection drops replies without a pending request, which blocks spoofed or late responses.
+  answer:
+  - D
+  explanation: Application inspection on firewalls tracks requests and replies per protocol (DNS, FTP, SIP) beyond simple port matching.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. An internal workstation shows these firewall entries every 60 seconds for two days. What is the best next step?
+  exhibit: |
+    09:00:03 Teardown TCP 10.20.30.44:50021 -> 203.0.113.80:443 duration 0:00:01 bytes 1342 TCP FINs
+    09:01:03 Teardown TCP 10.20.30.44:50022 -> 203.0.113.80:443 duration 0:00:01 bytes 1342 TCP FINs
+    09:02:03 Teardown TCP 10.20.30.44:50023 -> 203.0.113.80:443 duration 0:00:01 bytes 1340 TCP FINs
+    09:03:04 Teardown TCP 10.20.30.44:50024 -> 203.0.113.80:443 duration 0:00:01 bytes 1342 TCP FINs
+  choices:
+  - id: A
+    text: Treat it as possible C2 beaconing and investigate the host's process that opens these connections
+    explanation: Correct. Fixed interval, constant size, one external destination over days is a classic beacon pattern.
+  - id: B
+    text: Ignore it, because all connections were permitted by policy and closed normally
+    explanation: Incorrect. Being allowed by policy does not make traffic benign; attackers use allowed ports.
+  - id: C
+    text: Block outbound TCP 443 for the whole organisation immediately so that the activity stops on every host
+    explanation: Incorrect. This is disproportionate and would break business traffic before any confirmation.
+  - id: D
+    text: Increase the firewall's idle timeout so that fewer teardown messages are generated
+    explanation: Incorrect. Changing timeouts hides evidence rather than investigating it.
+  answer:
+  - A
+  explanation: Regular timing, near-identical byte counts and a rare destination are strong beacon indicators. Confirm with endpoint telemetry (process, parent, signature) and proxy/DNS logs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0018
+  difficulty: hard
+  type: single
+  question: A web server log shows an attack from 192.0.2.50 at 14:22:07. The firewall performs PAT for many users behind 192.0.2.50. Which evidence is needed to find the responsible internal host?
+  choices:
+  - id: A
+    text: Only the public IP address, because every user behind PAT has a unique public address
+    explanation: Incorrect. PAT shares one public address among many users, so the IP alone is not unique.
+  - id: B
+    text: The server-side source port plus a firewall translation log with synchronised time
+    explanation: Correct. Only the public port at that moment maps uniquely to one inside address and port.
+  - id: C
+    text: The MAC address of 192.0.2.50 as seen by the web server
+    explanation: Incorrect. MAC addresses are not carried across routed hops.
+  - id: D
+    text: The TTL of the attacking packet, because each inside host uses a different TTL
+    explanation: Incorrect. TTL depends on OS and hops; it cannot reliably identify a single host.
+  answer:
+  - B
+  explanation: NAT attribution = public IP + public port + timestamp (with NTP-synchronised clocks) joined to translation or connection logs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0019
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which statement is correct?
+  exhibit: |
+    %ASA-6-302014: Teardown TCP connection 551200 for outside:198.51.100.200/22 to inside:10.50.1.9/50999 duration 0:04:01 bytes 1993115840 TCP Reset-I
+  choices:
+  - id: A
+    text: The external host downloaded data from the firewall itself
+    explanation: Incorrect. The connection was between the inside host and the external host; the firewall forwarded it.
+  - id: B
+    text: The connection failed because the teardown reason was a reset from the inside
+    explanation: Incorrect. Reset-I shows how it ended, not that no data moved; bytes were transferred.
+  - id: C
+    text: 10.50.1.9 sent data to an external host, and the large outbound byte count with a short duration should be checked for possible exfiltration
+    explanation: Correct. 1.9 GB from inside to outside in four minutes to a rare destination warrants an exfiltration check.
+  - id: D
+    text: The byte count proves the inside host received a 1.9 GB software update
+    explanation: Incorrect. The firewall byte count alone does not show direction or content; correlate with flow or proxy data.
+  answer:
+  - C
+  explanation: Firewall bytes are totals for both directions. Use flow records (bytes per direction), proxy logs and DLP to confirm whether data left the network.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0020
+  difficulty: hard
+  type: multiple
+  question: Which two firewall observations together most strongly suggest asymmetric routing rather than an attack? (Choose two.)
+  choices:
+  - id: A
+    text: Thousands of SYN packets from random spoofed sources to one server
+    explanation: Incorrect. That is a SYN flood pattern, not asymmetric routing.
+  - id: B
+    text: Many 'Deny TCP (no connection)' entries with SYN-ACK or ACK flags for replies to inside clients
+    explanation: Correct. Replies arriving without the SYN having passed this firewall point to a different outbound path.
+  - id: C
+    text: A single external source trying many destination ports on one server
+    explanation: Incorrect. That is a port scan, not a routing problem.
+  - id: D
+    text: The same inside clients' outbound SYNs appear on a different firewall in the same site
+    explanation: Correct. The forward path uses another device, so this firewall never builds state.
+  - id: E
+    text: A signature alert for an exploit payload
+    explanation: Incorrect. Exploit signatures relate to content, not routing symmetry.
+  answer:
+  - B
+  - D
+  explanation: Stateful devices need both directions of a flow. When paths diverge, legitimate replies look unsolicited and are dropped.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0021
+  difficulty: hard
+  type: single
+  question: A firewall rule permits TCP 21 to an FTP server, but active-mode data transfers fail while the control session works. What is the most likely firewall-side cause?
+  choices:
+  - id: A
+    text: TCP 21 must be blocked so that FTP falls back to its data port
+    explanation: Incorrect. Blocking the control port breaks FTP completely.
+  - id: B
+    text: FTP uses UDP for data, and UDP is always blocked by default
+    explanation: Incorrect. FTP data uses TCP, either from port 20 (active) or a negotiated port (passive).
+  - id: C
+    text: The firewall must translate FTP to SFTP before forwarding
+    explanation: Incorrect. Firewalls do not convert FTP to SFTP.
+  - id: D
+    text: FTP application inspection is disabled, so the dynamically negotiated data connection is not opened
+    explanation: Correct. Without inspection, the firewall cannot read the PORT command and create the pinhole for the data channel.
+  answer:
+  - D
+  explanation: Protocols with secondary channels (FTP, SIP, some RPC) need application inspection so the firewall can read negotiated ports from the control session.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.b-q0022
+  difficulty: hard
+  type: single
+  question: An analyst correlates an IDS alert and a firewall log for the same 5-tuple. The IDS alert time is 10:00:05 but the firewall entry is at 09:59:12. Both describe one connection. What is the most likely issue to fix before further correlation?
+  choices:
+  - id: A
+    text: Clock skew between devices; both should synchronise to a common NTP source
+    explanation: Correct. A ~53 second difference for the same connection points to unsynchronised clocks.
+  - id: B
+    text: The firewall processes packets before they are sent, so earlier times are expected
+    explanation: Incorrect. Packets reach devices in a path within milliseconds, not nearly a minute apart.
+  - id: C
+    text: The IDS signature was updated, changing the alert time
+    explanation: Incorrect. Signature updates do not shift timestamps.
+  - id: D
+    text: The connection must have been retried many times by the client
+    explanation: Incorrect. Retries would show multiple entries, and the 5-tuple source port would usually change.
+  answer:
+  - A
+  explanation: Correlation across sources depends on consistent time (NTP, time zones, UTC logging). Fix the time base before building timelines.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/b_syslog.html
+  source: original
