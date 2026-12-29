@@ -1,0 +1,551 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.8.d
+questions:
+- id: ccnacbr-200-201-v1.2-4.8.d-q0001
+  difficulty: easy
+  type: single
+  question: In a packet capture of a normal TCP connection setup, in which order do the handshake segments appear?
+  choices:
+  - id: A
+    text: SYN, SYN-ACK, ACK
+    explanation: Correct. The client sends SYN, the server answers SYN-ACK, and the client confirms with ACK.
+  - id: B
+    text: SYN, ACK, FIN, which opens the session, confirms it and then releases the half-open state
+    explanation: Incorrect. FIN closes connections.
+  - id: C
+    text: ACK, SYN, SYN-ACK
+    explanation: Incorrect. The handshake starts with SYN.
+  - id: D
+    text: SYN, RST, ACK
+    explanation: Incorrect. RST aborts connections.
+  answer:
+  - A
+  explanation: Completed handshakes prove two-way communication between the endpoints.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0002
+  difficulty: easy
+  type: single
+  question: Which TCP flag immediately aborts a connection?
+  choices:
+  - id: A
+    text: PSH, which tells the receiver to drop the session and release its buffers immediately
+    explanation: Incorrect. PSH asks for prompt delivery of buffered data to the application.
+  - id: B
+    text: RST
+    explanation: Correct. Reset tears down the connection without the normal FIN exchange.
+  - id: C
+    text: URG
+    explanation: Incorrect. URG marks urgent data.
+  - id: D
+    text: ECE
+    explanation: Incorrect. ECE is used for explicit congestion notification.
+  answer:
+  - B
+  explanation: RST responses to SYNs indicate closed ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0003
+  difficulty: easy
+  type: single
+  question: What is the size of the TCP header without options?
+  choices:
+  - id: A
+    text: 8 bytes, the same as UDP, because both transport protocols share the same header format
+    explanation: Incorrect. UDP's header is 8 bytes; TCP's is larger.
+  - id: B
+    text: 40 bytes
+    explanation: Incorrect. 40 bytes is the IPv6 base header.
+  - id: C
+    text: 20 bytes
+    explanation: Correct. Data offset 5 (32-bit words) = 20 bytes.
+  - id: D
+    text: 60 bytes
+    explanation: Incorrect. 60 bytes is the maximum TCP header with options.
+  answer:
+  - C
+  explanation: Data offset (header length) ranges from 5 to 15 words.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0004
+  difficulty: easy
+  type: single
+  question: Which TCP header field allows the receiver to put segments back in the correct order?
+  choices:
+  - id: A
+    text: Window size, which tells the receiver the position of each segment in the byte stream
+    explanation: Incorrect. Window size advertises receive buffer space.
+  - id: B
+    text: Urgent pointer
+    explanation: Incorrect. The urgent pointer marks urgent data.
+  - id: C
+    text: Checksum
+    explanation: Incorrect. The checksum detects errors.
+  - id: D
+    text: Sequence number
+    explanation: Correct. Sequence numbers count bytes so segments can be reordered and gaps detected.
+  answer:
+  - D
+  explanation: Wireshark shows relative sequence numbers starting from 0 for readability.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0005
+  difficulty: easy
+  type: single
+  question: What does the TCP window size field advertise?
+  choices:
+  - id: A
+    text: How many bytes the sender of the segment can currently receive
+    explanation: 'Correct. It is flow control: the receiver''s available buffer.'
+  - id: B
+    text: The maximum number of hops the segment can take before it is discarded by a router on the path
+    explanation: Incorrect. Hop limits are IP TTL/Hop Limit.
+  - id: C
+    text: The total length of the session
+    explanation: Incorrect. Session length is not a TCP field.
+  - id: D
+    text: The number of retransmissions allowed
+    explanation: Incorrect. Retransmission limits are not advertised.
+  answer:
+  - A
+  explanation: A window of zero means the receiver is temporarily full.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0006
+  difficulty: easy
+  type: single
+  question: Which flag combination normally closes a TCP connection gracefully?
+  choices:
+  - id: A
+    text: SYN and RST, which together tell both endpoints that the conversation has ended without errors
+    explanation: Incorrect. SYN opens connections; RST aborts them.
+  - id: B
+    text: FIN and ACK exchanges in both directions
+    explanation: Correct. Each side sends FIN and acknowledges the other's FIN.
+  - id: C
+    text: URG and PSH
+    explanation: Incorrect. These relate to data delivery.
+  - id: D
+    text: A single SYN
+    explanation: Incorrect. SYN starts connections.
+  answer:
+  - B
+  explanation: Abrupt RST closes during data transfer may indicate errors, IPS resets or application crashes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What is the state of port 8080 on the server?
+  exhibit: |
+    10.106.9.9:51000  -> 10.106.2.40:8080  [SYN]      Seq=0
+    10.106.2.40:8080  -> 10.106.9.9:51000  [SYN, ACK] Seq=0 Ack=1
+    10.106.9.9:51000  -> 10.106.2.40:8080  [RST]      Seq=1
+  choices:
+  - id: A
+    text: 'Closed: the client sent an RST at the end of the exchange, which only happens for closed ports'
+    explanation: Incorrect. The client's RST simply aborts a half-open scan after learning the port is open.
+  - id: B
+    text: 'Filtered: no reply was received'
+    explanation: Incorrect. A SYN-ACK was received.
+  - id: C
+    text: 'Open: the server answered with SYN-ACK'
+    explanation: Correct. A SYN-ACK reply means a service is listening.
+  - id: D
+    text: 'Unknown: TCP flags do not reveal port state'
+    explanation: Incorrect. Flags in the reply show port state.
+  answer:
+  - C
+  explanation: This SYN, SYN-ACK, RST pattern is a SYN (half-open) scan.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two TCP flag combinations are invalid in normal traffic and are used by scanners to fingerprint hosts? (Choose two.)
+  choices:
+  - id: A
+    text: FIN, PSH and URG set together with no ACK (Xmas scan)
+    explanation: Correct. Normal stacks never send this combination.
+  - id: B
+    text: SYN only
+    explanation: Incorrect. A SYN alone is the normal connection request.
+  - id: C
+    text: No flags set at all (NULL scan)
+    explanation: Correct. A TCP segment with no flags is not valid in normal operation.
+  - id: D
+    text: SYN and ACK
+    explanation: Incorrect. SYN-ACK is the normal handshake reply.
+  - id: E
+    text: ACK only
+    explanation: Incorrect. ACK alone is normal in established sessions.
+  answer:
+  - A
+  - C
+  explanation: Crafted flag combinations probe how stacks and firewalls react.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0009
+  difficulty: medium
+  type: single
+  question: A capture shows a client sending SYNs to a server port and receiving no reply at all. What is the most likely port state from the scanner's point of view?
+  choices:
+  - id: A
+    text: Open, since an open port never replies to a SYN until the application sends some data first
+    explanation: Incorrect. Open ports reply with SYN-ACK.
+  - id: B
+    text: Closed
+    explanation: Incorrect. Closed ports usually reply with RST.
+  - id: C
+    text: Established
+    explanation: Incorrect. No connection was established.
+  - id: D
+    text: Filtered, because a firewall is silently dropping the probes
+    explanation: Correct. Silent drops prevent both SYN-ACK and RST replies.
+  answer:
+  - D
+  explanation: No reply = filtered (or host down); RST = closed; SYN-ACK = open.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0010
+  difficulty: medium
+  type: single
+  question: What does the 'TCP Retransmission' label in Wireshark indicate?
+  choices:
+  - id: A
+    text: A segment with a sequence number already sent, sent again because no ACK arrived
+    explanation: Correct. Retransmissions indicate loss, delay or one-way visibility.
+  - id: B
+    text: A new connection that the client opens after the previous connection was closed by a FIN exchange
+    explanation: Incorrect. A new connection would use a new SYN.
+  - id: C
+    text: An encrypted segment
+    explanation: Incorrect. Encryption is unrelated.
+  - id: D
+    text: A malicious packet injected by an attacker
+    explanation: Incorrect. Retransmissions are usually benign network effects.
+  answer:
+  - A
+  explanation: Many retransmissions can also mean the capture sees only one direction (asymmetric capture).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0011
+  difficulty: medium
+  type: single
+  question: In a SYN flood, what condition does the attacker try to create on the server?
+  choices:
+  - id: A
+    text: Thousands of fully established sessions transferring large files to exhaust the server's bandwidth
+    explanation: Incorrect. That is a different (volumetric or connection) attack.
+  - id: B
+    text: Many half-open connections consuming the backlog so legitimate clients cannot connect
+    explanation: Correct. The server waits for final ACKs that never come.
+  - id: C
+    text: A corrupted routing table
+    explanation: Incorrect. SYN floods do not affect routing tables.
+  - id: D
+    text: Expired TLS certificates
+    explanation: Incorrect. Certificates are unrelated.
+  answer:
+  - B
+  explanation: SYN cookies let servers avoid storing state for half-open connections.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0012
+  difficulty: medium
+  type: single
+  question: Which TCP option, seen in a SYN, tells the other side the largest segment the sender can receive?
+  choices:
+  - id: A
+    text: Window Scale, which tells the receiver how many bytes each segment may contain at most
+    explanation: Incorrect. Window Scale multiplies the window value.
+  - id: B
+    text: Selective ACK permitted
+    explanation: Incorrect. SACK permits selective acknowledgements.
+  - id: C
+    text: Maximum Segment Size (MSS)
+    explanation: Correct. MSS is advertised in SYN and SYN-ACK.
+  - id: D
+    text: Timestamp
+    explanation: Incorrect. Timestamps help measure RTT and protect against wrapped sequences.
+  answer:
+  - C
+  explanation: The order and values of SYN options are also used in passive OS fingerprinting.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0013
+  difficulty: medium
+  type: single
+  question: A capture shows an ACK packet sent to a host with no prior handshake, and the host replies with RST. What scan technique is this, and what does it reveal?
+  choices:
+  - id: A
+    text: A SYN scan, which reveals whether the port is open by the presence of an RST from the target
+    explanation: Incorrect. SYN scans use SYN probes.
+  - id: B
+    text: A UDP scan
+    explanation: Incorrect. The probe is TCP.
+  - id: C
+    text: A ping sweep
+    explanation: Incorrect. Ping uses ICMP.
+  - id: D
+    text: An ACK scan used to map whether a firewall filters the port
+    explanation: Correct. RST replies mean the probe reached the host (unfiltered); no reply suggests filtering.
+  answer:
+  - D
+  explanation: ACK scans map firewall rules rather than open ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0014
+  difficulty: medium
+  type: single
+  question: Which Wireshark display filter shows only initial SYN packets?
+  choices:
+  - id: A
+    text: tcp.flags.syn == 1 && tcp.flags.ack == 0
+    explanation: Correct. This excludes SYN-ACKs, leaving connection attempts.
+  - id: B
+    text: tcp.flags.syn == 1 && tcp.flags.ack == 1, which matches the first packet sent by each client
+    explanation: Incorrect. That matches SYN-ACK replies.
+  - id: C
+    text: tcp.flags.reset == 1
+    explanation: Incorrect. That matches resets.
+  - id: D
+    text: tcp.len > 0
+    explanation: Incorrect. That matches segments carrying data.
+  answer:
+  - A
+  explanation: Counting SYNs per source or destination quickly reveals scans and floods.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0015
+  difficulty: medium
+  type: single
+  question: A session shows the server's TCP window shrinking to zero and the client sending repeated window probes. What is happening?
+  choices:
+  - id: A
+    text: An attacker is resetting the connection by sending forged acknowledgements to both sides
+    explanation: Incorrect. Zero window is flow control, not a reset.
+  - id: B
+    text: The receiving application is not reading data fast enough, so the buffer is full
+    explanation: Correct. A zero window pauses the sender until space is available.
+  - id: C
+    text: The connection is being encrypted
+    explanation: Incorrect. Encryption does not change the window.
+  - id: D
+    text: The client is performing a port scan
+    explanation: Incorrect. Window probes belong to an established session.
+  answer:
+  - B
+  explanation: Zero windows can also be abused in slow-read denial-of-service attacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0016
+  difficulty: medium
+  type: single
+  question: What is the purpose of the TCP checksum?
+  choices:
+  - id: A
+    text: Preventing attackers from modifying segments, because the checksum is signed with a secret key
+    explanation: Incorrect. The checksum is not cryptographic.
+  - id: B
+    text: Identifying the application
+    explanation: Incorrect. Ports identify applications.
+  - id: C
+    text: Detecting errors in the TCP header, payload and a pseudo-header of IP fields
+    explanation: Correct. It provides integrity against accidental corruption, not tampering.
+  - id: D
+    text: Encrypting the payload
+    explanation: Incorrect. TCP does not encrypt.
+  answer:
+  - C
+  explanation: '''Checksum incorrect'' warnings in captures are often caused by checksum offloading on the capturing host.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the most likely explanation?
+  exhibit: |
+    10.106.3.10:443   -> 10.106.7.21:50420  [ACK]       Seq=48211 Ack=9022  Win=65280  TTL=64
+    10.106.7.21:50420 -> 10.106.3.10:443    [ACK]       Seq=9022  Ack=48211 Win=64240  TTL=128
+    10.106.3.10:443   -> 10.106.7.21:50420  [RST]       Seq=48300           TTL=59
+  choices:
+  - id: A
+    text: A normal graceful close initiated by the server after the transfer of the requested web page completed
+    explanation: Incorrect. A graceful close uses FIN, not RST, and the TTL change is suspicious.
+  - id: B
+    text: A SYN flood
+    explanation: Incorrect. This is a single established session.
+  - id: C
+    text: A retransmission storm
+    explanation: Incorrect. Only one RST appears.
+  - id: D
+    text: A connection was hijacked or reset by injected RSTs whose sequence number fell inside the receive window
+    explanation: Correct. A RST with an in-window sequence number from a different TTL suggests injection.
+  answer:
+  - D
+  explanation: In-window RST injection is used for censorship and session disruption; RFC 5961 adds challenge ACKs to resist it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two TCP observations in a capture suggest that the capture point sees only one direction of the traffic? (Choose two.)
+  choices:
+  - id: A
+    text: A complete three-way handshake
+    explanation: Incorrect. That shows both directions.
+  - id: B
+    text: Many 'ACKed unseen segment' warnings
+    explanation: Correct. Acknowledgements for data never seen mean the other direction is missing.
+  - id: C
+    text: FIN exchanges in both directions
+    explanation: Incorrect. That shows both directions.
+  - id: D
+    text: A SYN followed by data without any SYN-ACK visible, while the session clearly continues
+    explanation: Correct. The SYN-ACK traveled a path not visible to the capture.
+  - id: E
+    text: Consistent ACK numbers that match the data seen
+    explanation: Incorrect. That shows both directions.
+  answer:
+  - B
+  - D
+  explanation: Asymmetric routing or one-way SPAN breaks reassembly and detection.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0019
+  difficulty: hard
+  type: single
+  question: A capture shows one client opening thousands of connections that complete the handshake and then send a few bytes of an HTTP header every 10 seconds without finishing the request. What attack is this?
+  choices:
+  - id: A
+    text: A slow HTTP (Slowloris-style) attack exhausting server connections
+    explanation: Correct. Completed handshakes with deliberately slow, incomplete requests tie up server worker slots.
+  - id: B
+    text: A SYN flood, since the attacker is sending SYN packets slowly to avoid detection by the IDS
+    explanation: Incorrect. Handshakes complete, so it is not a SYN flood.
+  - id: C
+    text: A UDP reflection attack
+    explanation: Incorrect. The traffic is TCP.
+  - id: D
+    text: A normal keep-alive
+    explanation: Incorrect. Keep-alives do not send partial headers repeatedly.
+  answer:
+  - A
+  explanation: Low-and-slow attacks use little bandwidth; mitigate with request timeouts and connection limits.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What does the sequence of segments indicate?
+  exhibit: |
+    10.106.9.9:51800 -> 10.106.2.40:80  [PSH, ACK] Seq=1  Len=16  "GET /safe.html H"
+    10.106.9.9:51800 -> 10.106.2.40:80  [PSH, ACK] Seq=1  Len=8   "GET /etc"
+    10.106.9.9:51800 -> 10.106.2.40:80  [PSH, ACK] Seq=17 Len=10  "TTP/1.1\r\n\r\n"
+  choices:
+  - id: A
+    text: A normal retransmission with identical content because the first segment was lost in transit
+    explanation: Incorrect. The content differs, so it is not a simple retransmission.
+  - id: B
+    text: Overlapping TCP segments with different content, a technique to confuse IDS reassembly
+    explanation: Correct. The second segment rewrites bytes 1-8 with different data.
+  - id: C
+    text: A graceful close
+    explanation: Incorrect. No FIN is present.
+  - id: D
+    text: A port scan
+    explanation: Incorrect. The segments carry data within one session.
+  answer:
+  - B
+  explanation: IDS and target may choose different data for overlaps; normalisation picks one policy matching the target OS.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0021
+  difficulty: hard
+  type: single
+  question: Why are predictable TCP initial sequence numbers (ISNs) a security problem?
+  choices:
+  - id: A
+    text: Predictable ISNs cause every connection to be encrypted with the same key, exposing the data
+    explanation: Incorrect. ISNs are unrelated to encryption.
+  - id: B
+    text: Predictable ISNs make TCP use UDP instead
+    explanation: Incorrect. TCP does not switch to UDP.
+  - id: C
+    text: Attackers can guess them to spoof or hijack connections without seeing the traffic
+    explanation: Correct. Blind spoofing needs a correct sequence number; randomised ISNs make guessing impractical.
+  - id: D
+    text: Predictable ISNs disable the three-way handshake
+    explanation: Incorrect. The handshake still occurs.
+  answer:
+  - C
+  explanation: RFC 6528 defines ISN generation to defend against sequence number attacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.d-q0022
+  difficulty: hard
+  type: single
+  question: A server receives thousands of SYNs per second from many external addresses and answers each with a SYN-ACK. None of the handshakes complete, and the owners of those addresses complain about unsolicited SYN-ACKs from the server. What is the most likely scenario?
+  choices:
+  - id: A
+    text: The server is infected and is scanning the Internet with SYN-ACK packets to find open ports on other hosts
+    explanation: Incorrect. The server is only replying to SYNs it receives.
+  - id: B
+    text: A routing loop
+    explanation: Incorrect. Loops do not produce handshake replies to many addresses.
+  - id: C
+    text: Normal web traffic
+    explanation: Incorrect. Normal clients complete the handshake.
+  - id: D
+    text: 'A SYN flood with spoofed sources: the server is the target and the address owners receive backscatter'
+    explanation: Correct. The forged source addresses belong to third parties, who receive the server's replies.
+  answer:
+  - D
+  explanation: Spoofed SYN floods hit the target with half-open connections and spray SYN-ACK backscatter at innocent third parties.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc9293
+  source: original
