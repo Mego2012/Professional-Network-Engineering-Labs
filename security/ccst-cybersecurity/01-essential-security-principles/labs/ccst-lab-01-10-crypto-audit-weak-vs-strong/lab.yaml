@@ -1,0 +1,33 @@
+id: ccst-lab-01-10-crypto-audit-weak-vs-strong
+title: "Cryptography audit: weak vs strong TLS and SSH algorithms, password-hash cost with hashcat, cleartext protocol detection and remediation report"
+track: security
+module: 01-essential-security-principles
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 1.4 Explain encryption methods and applications (strong vs weak algorithms, hashing, protocols that use encryption)"
+  - "CCST Cybersecurity 100-160: 1.1 Define essential security principles (vulnerabilities, risks, hardening)"
+objectives:
+  - "ccst-cybersecurity-100-160:1.4"
+  - "ccst-cybersecurity-100-160:1.1"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V or VMware Workstation; GNS3 2.2 optional"
+  - "Ubuntu Server 24.04 LTS (free) for TARGET1 with nginx and openssh-server"
+  - "Kali Linux (free) for AUDITOR with nmap, testssl.sh, hashcat (CPU via pocl-opencl-icd), tshark and Python 3.10+"
+  - "Optional: the Lab 01-07 issuing CA to sign the remediated certificate"
+summary: >-
+  Audit a deliberately weak server (TLS 1.0/1.1, RSA key exchange, CBC-SHA1 suites, RSA-1024/SHA-1 certificate,
+  cleartext admin port, legacy SSH algorithms) with nmap, testssl.sh and an openssl-only probe; compare fast and
+  slow password-storage schemes with hashcat and a timing script; remediate and re-scan with a findings register.
+  tls-probe.sh and hash_cost_compare.py were executed locally; VM steps are static-review.
+nodes:
+  - {name: TARGET1, type: server, image: "Ubuntu Server 24.04 LTS (nginx, openssh-server)", role: "Legacy server", config: configs/nginx-modern.conf}
+  - {name: AUDITOR, type: workstation, image: "Kali Linux", role: "Auditor 10.10.20.21", config: scripts/tls-probe.sh}
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet)", role: "Isolated segment 10.10.20.0/24"}
+links:
+  - {a: "TARGET1:eth0", b: "LAB-NET:port1", subnet: "10.10.20.0/24"}
+  - {a: "AUDITOR:eth0", b: "LAB-NET:port2", subnet: "10.10.20.0/24"}

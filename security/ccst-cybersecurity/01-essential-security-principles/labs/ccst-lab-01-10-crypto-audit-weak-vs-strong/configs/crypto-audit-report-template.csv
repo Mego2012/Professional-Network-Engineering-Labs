@@ -1,0 +1,7 @@
+finding_id,asset,service_port,observed,why_weak,risk,recommended,evidence_before,evidence_after,status
+C-01,TARGET1,443/tcp,TLS 1.0 and 1.1 accepted,deprecated protocol versions (RFC 8996),medium,TLS 1.2 and 1.3 only,tls-probe.sh / nmap ssl-enum-ciphers,,open
+C-02,TARGET1,443/tcp,RSA key exchange accepted,no forward secrecy: a stolen server key decrypts recorded sessions,medium,ECDHE only,,,open
+C-03,TARGET1,443/tcp,RSA 1024 certificate signed with SHA-1,key too short and collision-prone signature hash,high,ECDSA P-256 or RSA 3072 with SHA-256 from internal CA,,,open
+C-04,TARGET1,8080/tcp,HTTP admin portal,credentials in cleartext,high,remove or move behind HTTPS,,,open
+C-05,TARGET1,22/tcp,SSH accepts CBC ciphers and hmac-sha1 and ssh-rsa (SHA-1) host keys,legacy algorithms,low,modern KEX/ciphers/MACs only,ssh -Q / nmap ssh2-enum-algos,,open
+C-06,APP-DB,n/a,passwords stored as unsalted MD5,fast unsalted hash: GPU cracking and shared-password exposure,high,salted slow KDF (yescrypt / bcrypt / scrypt / PBKDF2 with high iteration count),hash_cost_compare.py + hashcat,,open
