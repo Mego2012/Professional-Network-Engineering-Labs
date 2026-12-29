@@ -1,0 +1,41 @@
+id: win-lab-05-01-09-domain-controller-hardening
+title: "Domain Controller Hardening - Password Policy and PSOs, DC Logon Restrictions, LDAP Signing, Built-in Groups and Risky Account Options"
+track: windows-server
+module: 05-security-and-troubleshooting/01-hardening-and-security-policies
+difficulty: beginner
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 6.2.a password policies; 6.2.d harden domain controllers; 6.2.e restrict access to domain controllers"
+  - "Modern AZ-802 6.2.f security options for user accounts; 6.2.g security options for built-in administrative groups"
+objectives:
+  - "az-802:6.2.a"
+  - "az-802:6.2.d"
+  - "az-802:6.2.e"
+  - "az-802:6.2.f"
+  - "az-802:6.2.g"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) x2 - DC01, DC02 (Server Core recommended)"
+  - "Windows 11 Enterprise evaluation (free) as PAW01 with RSAT"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Produce a hardening report for the domain controllers (account options, built-in groups, password policy, LDAP
+  signing, logon rights, services) and then fix it: domain password policy plus fine-grained policies for admins and
+  service accounts, DC logon restricted to Tier 0, LDAP signing audit then require, Print Spooler off, empty operator
+  groups and no risky userAccountControl flags.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 evaluation (Server Core)"
+    role: "DC, DNS, PDC emulator, 10.0.100.10"
+    config: scripts/Get-LabDcHardeningReport.ps1
+  - {name: DC02, type: server, image: "Windows Server 2025 evaluation (Server Core)", role: "DC, DNS, 10.0.100.11"}
+  - {name: PAW01, type: workstation, image: "Windows 11 Enterprise evaluation + RSAT", role: "Tier 0 admin workstation, 10.0.100.51"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "PAW01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
