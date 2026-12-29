@@ -1,0 +1,594 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.1.e
+questions:
+- id: ccnacbr-200-201-v1.2-4.1.e-q0001
+  difficulty: easy
+  type: single
+  question: Which fields are characteristic of an antivirus event?
+  choices:
+  - id: A
+    text: Threat name, file path, hash, action taken and host
+    explanation: Correct. Antivirus events describe a file on an endpoint and what the engine did about it.
+  - id: B
+    text: Signature ID, classtype and the source and destination ports of a matched packet on the wire
+    explanation: Incorrect. Those fields come from network IDS/IPS alerts.
+  - id: C
+    text: URL, HTTP method, status code and bytes
+    explanation: Incorrect. Those are proxy log fields.
+  - id: D
+    text: Input interface, NAT translation and teardown reason
+    explanation: Incorrect. Those are firewall log fields.
+  answer:
+  - A
+  explanation: 'Antivirus is endpoint-centric: it reports files and processes on one host.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0002
+  difficulty: easy
+  type: single
+  question: In the exhibit, what did the antivirus engine do with the file?
+  exhibit: |
+    2026-12-05 13:02:44  host=WS-FIN-07 (10.70.1.37)  user=CORP\kpatel
+      engine=8.21.4 defs=2026.12.05.02
+      threat="Trojan.GenericKD.Lab" type=trojan
+      file="C:\Users\kpatel\AppData\Local\Temp\inv_scan.exe"
+      sha256=4f1c0a9e7d3b2a6c5e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d
+      detection=on-access  action=quarantined  result=success
+      parent_process="C:\Program Files\Mail\mailclient.exe"
+  choices:
+  - id: A
+    text: It only logged the detection and left the file in its original place
+    explanation: Incorrect. Log-only would show action=detected or allowed.
+  - id: B
+    text: It moved the file into quarantine, and the action succeeded
+    explanation: Correct. action=quarantined with result=success means the file was isolated.
+  - id: C
+    text: It deleted the parent mail client
+    explanation: Incorrect. The action applies to the detected file, not to the parent process.
+  - id: D
+    text: It uploaded the file to the attacker's server for analysis
+    explanation: Incorrect. AV engines do not send files to attackers; cloud lookups go to the vendor.
+  answer:
+  - B
+  explanation: 'Always check the action and its result: ''quarantine failed'' or ''detected only'' leave the threat active.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0003
+  difficulty: easy
+  type: single
+  question: What does 'detection=on-access' in an antivirus event mean?
+  choices:
+  - id: A
+    text: The file was found during a weekly scheduled full scan of the disk outside working hours
+    explanation: Incorrect. That is an on-demand or scheduled scan.
+  - id: B
+    text: A network sensor detected the file in transit
+    explanation: Incorrect. This is an endpoint event, not a network detection.
+  - id: C
+    text: The file was scanned when it was opened, written or executed
+    explanation: Correct. On-access (real-time) scanning intercepts file operations as they happen.
+  - id: D
+    text: An analyst submitted the file manually
+    explanation: Incorrect. Manual submission would be logged as an on-demand or custom scan.
+  answer:
+  - C
+  explanation: On-access detections are close in time to the file arriving; scheduled-scan detections may be days later.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0004
+  difficulty: easy
+  type: single
+  question: Which detection technique can catch a new malware variant with no exact signature, by looking at suspicious code structure or behaviour?
+  choices:
+  - id: A
+    text: Exact hash matching against a list of known bad files
+    explanation: Incorrect. Hash matching only catches files already known; any change produces a new hash.
+  - id: B
+    text: Whitelisting by file name
+    explanation: Incorrect. File names are trivially changed and do not identify behaviour.
+  - id: C
+    text: NetFlow analysis
+    explanation: Incorrect. NetFlow is a network technology and does not inspect files.
+  - id: D
+    text: Heuristic or behavioural detection
+    explanation: Correct. Heuristics look for suspicious characteristics or actions rather than an exact pattern.
+  answer:
+  - D
+  explanation: Signatures = known threats, few false positives. Heuristics/behaviour/ML = unknown variants, more false positives.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0005
+  difficulty: easy
+  type: single
+  question: Why is the file hash in an antivirus event useful to an analyst?
+  choices:
+  - id: A
+    text: It identifies the exact file so it can be searched in other hosts and threat intelligence
+    explanation: Correct. A hash is a unique fingerprint of the file content, ideal for scoping and lookups.
+  - id: B
+    text: It shows the IP address the file was downloaded from
+    explanation: Incorrect. Hashes say nothing about origin addresses.
+  - id: C
+    text: It contains the encryption key that ransomware used to lock the user's files
+    explanation: Incorrect. A hash is a digest of the file, not a key.
+  - id: D
+    text: It lets the analyst rebuild the file from the hash value alone
+    explanation: Incorrect. Hash functions are one-way; files cannot be rebuilt from hashes.
+  answer:
+  - A
+  explanation: 'Pivot on the SHA-256: search EDR across all endpoints, proxy and email logs, and threat-intel platforms.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0006
+  difficulty: easy
+  type: single
+  question: Which antivirus action leaves a detected file on disk but prevents it from running, so it can be restored if the detection was wrong?
+  choices:
+  - id: A
+    text: Delete
+    explanation: Incorrect. Delete removes the file, so it cannot be restored from the AV console.
+  - id: B
+    text: Quarantine
+    explanation: Correct. Quarantine moves and neutralises the file while keeping it restorable.
+  - id: C
+    text: Allow
+    explanation: Incorrect. Allow lets the file run normally.
+  - id: D
+    text: Report only
+    explanation: Incorrect. Report-only does not prevent execution.
+  answer:
+  - B
+  explanation: 'Quarantine is the safest default: it removes the risk and keeps evidence.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0007
+  difficulty: medium
+  type: single
+  question: In the exhibit, which field best helps explain how the file arrived on the host?
+  exhibit: |
+    2026-12-05 13:02:44  host=WS-FIN-07 (10.70.1.37)  user=CORP\kpatel
+      engine=8.21.4 defs=2026.12.05.02
+      threat="Trojan.GenericKD.Lab" type=trojan
+      file="C:\Users\kpatel\AppData\Local\Temp\inv_scan.exe"
+      sha256=4f1c0a9e7d3b2a6c5e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d
+      detection=on-access  action=quarantined  result=success
+      parent_process="C:\Program Files\Mail\mailclient.exe"
+  choices:
+  - id: A
+    text: defs, showing which signature definitions version was loaded
+    explanation: Incorrect. The definitions version explains detection capability, not delivery.
+  - id: B
+    text: engine, showing the scan engine version
+    explanation: Incorrect. The engine version is unrelated to delivery.
+  - id: C
+    text: parent_process, showing the mail client wrote or launched the file
+    explanation: Correct. The parent process points to an email attachment as the likely delivery vector.
+  - id: D
+    text: result=success
+    explanation: Incorrect. The result describes the remediation outcome.
+  answer:
+  - C
+  explanation: 'Delivery vector questions: which process created the file, from which URL or email, at what time. Then search mail logs for the same attachment.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0008
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What should the analyst do next, given that the file was quarantined successfully?
+  exhibit: |
+    2026-12-05 13:02:44  host=WS-FIN-07 (10.70.1.37)  user=CORP\kpatel
+      engine=8.21.4 defs=2026.12.05.02
+      threat="Trojan.GenericKD.Lab" type=trojan
+      file="C:\Users\kpatel\AppData\Local\Temp\inv_scan.exe"
+      sha256=4f1c0a9e7d3b2a6c5e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d
+      detection=on-access  action=quarantined  result=success
+      parent_process="C:\Program Files\Mail\mailclient.exe"
+  choices:
+  - id: A
+    text: Close the case immediately, because a successful quarantine proves there was no impact on any host
+    explanation: Incorrect. Quarantine at one point in time does not prove the file never ran here or elsewhere.
+  - id: B
+    text: Reimage every workstation in the finance department
+    explanation: Incorrect. Mass reimaging without scoping evidence is disproportionate.
+  - id: C
+    text: Disable the antivirus engine to restore the file for the user
+    explanation: Incorrect. Restoring a likely malicious file is unsafe without analysis.
+  - id: D
+    text: Search mail and endpoint logs for the same hash and sender to find other recipients
+    explanation: Correct. One quarantined copy may be part of a wider campaign; scoping finds other affected users.
+  answer:
+  - D
+  explanation: Detect -> contain -> scope. Use the hash, file name, sender and URL to find all exposures.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two details in an antivirus event help decide whether malware actually executed before it was detected? (Choose two.)
+  choices:
+  - id: A
+    text: Whether the detection happened on file write or on execution or memory scan
+    explanation: Correct. On-write detections usually precede execution; on-execute or memory detections imply it started.
+  - id: B
+    text: The vendor's threat family name
+    explanation: Incorrect. The family name does not tell whether this copy ran.
+  - id: C
+    text: Whether the process tree shows the file as a running parent of other processes
+    explanation: Correct. Child processes spawned by the file prove it ran.
+  - id: D
+    text: The definitions version
+    explanation: Incorrect. Definitions show what the engine could detect, not execution.
+  - id: E
+    text: The engine's licence expiry date
+    explanation: Incorrect. Licensing has no bearing on execution.
+  answer:
+  - A
+  - C
+  explanation: '''Detected on write and quarantined'' differs greatly from ''detected in memory after running for 3 hours''.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0010
+  difficulty: medium
+  type: single
+  question: An antivirus console shows 'action=cleaned' for a document detected as a macro virus. What does that action normally mean?
+  choices:
+  - id: A
+    text: The engine removed the malicious code and kept the repaired file
+    explanation: Correct. Cleaning (disinfection) strips the malicious part and keeps the rest of the file.
+  - id: B
+    text: The file was deleted and replaced by an empty file with the same name and timestamp
+    explanation: Incorrect. That is not how cleaning works.
+  - id: C
+    text: The file was sent to the user's manager for review
+    explanation: Incorrect. AV engines do not route files to managers.
+  - id: D
+    text: The engine blocked network access for the host
+    explanation: Incorrect. Network isolation is a different, EDR-type action.
+  answer:
+  - A
+  explanation: Cleaning suits infectors and macros; for standalone malware, delete or quarantine is used.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0011
+  difficulty: medium
+  type: single
+  question: An antivirus event shows 'action=quarantine result=failed reason=file in use'. What is the risk?
+  choices:
+  - id: A
+    text: There is no risk, because the detection itself neutralises the file
+    explanation: Incorrect. Detection alone does not neutralise anything.
+  - id: B
+    text: The malicious file is probably still on disk and may be running
+    explanation: Correct. A failed quarantine leaves the threat in place; the 'in use' reason hints that a process holds it open.
+  - id: C
+    text: The antivirus engine is infected and must be reinstalled
+    explanation: Incorrect. A locked file does not imply the engine is compromised.
+  - id: D
+    text: The file was moved to quarantine twice
+    explanation: Incorrect. The result was failure, not duplication.
+  answer:
+  - B
+  explanation: 'Failed remediations must be escalated: terminate the process, isolate the host, and remediate with EDR or offline tools.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0012
+  difficulty: medium
+  type: single
+  question: Why might an antivirus product report the same threat on a host every day at 09:00?
+  choices:
+  - id: A
+    text: The antivirus definitions are rolled back to an older version every morning by the console
+    explanation: Incorrect. Rollbacks are rare and would not recreate a file.
+  - id: B
+    text: The hash of the file changes every night
+    explanation: Incorrect. A changing hash would cause missed detections, not identical repeated ones.
+  - id: C
+    text: A persistence mechanism recreates the file, for example a scheduled task or run key
+    explanation: Correct. Repeated detection at the same time suggests something reinstalls the file on a schedule.
+  - id: D
+    text: Quarantine always expires after 24 hours
+    explanation: Incorrect. Quarantined items do not reappear on their own.
+  answer:
+  - C
+  explanation: 'Recurring detections mean the root cause is still present: find the persistence (tasks, services, run keys, WMI subscriptions).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0013
+  difficulty: medium
+  type: single
+  question: An analyst must map an event to its source. The event lists 'EICAR-Test-File (not a virus)' with a file path under the user's Downloads folder. Which source technology and conclusion fit?
+  choices:
+  - id: A
+    text: Network IPS blocking ransomware traffic at the edge
+    explanation: Incorrect. EICAR is not ransomware, and a file path implies an endpoint source.
+  - id: B
+    text: Proxy log showing a denied URL
+    explanation: Incorrect. There is no URL or status code.
+  - id: C
+    text: NetFlow record of a large data transfer
+    explanation: Incorrect. NetFlow has no file names or threat names.
+  - id: D
+    text: Endpoint antivirus detecting the harmless industry test file
+    explanation: Correct. EICAR is the standard test string that AV products detect by design.
+  answer:
+  - D
+  explanation: EICAR verifies that scanning works end to end; detections are expected and harmless.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0014
+  difficulty: medium
+  type: single
+  question: Which statement describes a limitation of signature-based antivirus?
+  choices:
+  - id: A
+    text: It misses new or modified malware until a matching signature is released
+    explanation: Correct. Signatures only cover known samples; packing or small changes may evade them.
+  - id: B
+    text: It cannot detect any malware that has been seen before
+    explanation: Incorrect. Known malware is exactly what signatures detect.
+  - id: C
+    text: It generates more false positives than any heuristic or behavioural method
+    explanation: Incorrect. Signatures are usually more precise than heuristics.
+  - id: D
+    text: It works only on network traffic, not on files
+    explanation: Incorrect. Signature AV scans files on endpoints.
+  answer:
+  - A
+  explanation: Layer signature AV with behavioural detection, EDR, application control and network monitoring.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0015
+  difficulty: medium
+  type: single
+  question: An antivirus event reports 'PUA.Adware.Toolbar' with action 'allowed (policy)'. How should this be interpreted?
+  choices:
+  - id: A
+    text: A confirmed ransomware infection that the engine ignored by mistake
+    explanation: Incorrect. PUA is a different category from ransomware.
+  - id: B
+    text: A potentially unwanted application was detected but allowed by policy setting
+    explanation: Correct. PUA policies are often set to report only; the software stays installed.
+  - id: C
+    text: A false positive that the engine fixed automatically
+    explanation: Incorrect. Allowed by policy is not a false-positive correction.
+  - id: D
+    text: A network IDS event about a toolbar download
+    explanation: Incorrect. The event comes from the endpoint AV engine.
+  answer:
+  - B
+  explanation: 'Policy affects actions: PUA, hacking tools and riskware may be detected but allowed, and should be reviewed.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0016
+  difficulty: medium
+  type: single
+  question: Which source would provide the clearest evidence of which user account was logged on when an antivirus detection occurred?
+  choices:
+  - id: A
+    text: A NetFlow record from the core switch
+    explanation: Incorrect. Flow records have no user identity.
+  - id: B
+    text: An IDS alert on the Internet edge
+    explanation: Incorrect. Edge alerts show addresses, not logged-on users.
+  - id: C
+    text: The antivirus event itself, if it records the user context of the file operation
+    explanation: Correct. Endpoint agents often record the user who owned the process that touched the file.
+  - id: D
+    text: The DHCP server's lease database
+    explanation: Incorrect. DHCP maps IPs to MACs and hostnames, not users.
+  answer:
+  - C
+  explanation: Endpoint sources are the main place to find user and process context.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit from three endpoints. What is the most accurate interpretation?
+  exhibit: |
+    13:02 WS-FIN-07 file=inv_scan.exe     sha256=4f1c...9c0d detection=on-access  action=quarantined
+    13:05 WS-FIN-11 file=invoice_dec.exe  sha256=4f1c...9c0d detection=on-access  action=quarantined
+    22:00 WS-HR-02  file=scan0412.exe     sha256=4f1c...9c0d detection=scheduled  action=quarantined
+  choices:
+  - id: A
+    text: Three unrelated threats, because the file names differ on each host
+    explanation: Incorrect. The identical SHA-256 shows it is the same file despite name changes.
+  - id: B
+    text: Only WS-FIN-07 needs attention, because it was the first detection of the day
+    explanation: Incorrect. All three hosts held the file; first detection is not the only concern.
+  - id: C
+    text: All hosts are clean because each detection ended in quarantine
+    explanation: Incorrect. Quarantine does not prove the file never ran, especially for the scheduled-scan case.
+  - id: D
+    text: One file spread to several hosts; WS-HR-02 shows only a scan detection, so its earlier exposure window is unknown
+    explanation: Correct. A scheduled-scan detection means the file sat undetected for an unknown time, which needs investigation.
+  answer:
+  - D
+  explanation: Pivot on the hash, not the file name. Compare detection type and time to estimate dwell time on each host.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0018
+  difficulty: hard
+  type: single
+  question: An attacker uses PowerShell to download and run code directly in memory without writing a file. Why might classic file-scanning antivirus miss this, and what helps detect it?
+  choices:
+  - id: A
+    text: No file is written to scan; script logging and memory or behaviour monitoring are needed
+    explanation: Correct. Fileless techniques avoid disk; script block logging, AMSI-style hooks and EDR behaviour rules help.
+  - id: B
+    text: PowerShell is a signed Microsoft binary, so antivirus can never inspect any of its activity at all
+    explanation: Incorrect. Modern products inspect script content and process behaviour, even for signed binaries.
+  - id: C
+    text: Memory is encrypted by the CPU, so nothing can be inspected
+    explanation: Incorrect. Memory scanning is a standard EDR capability.
+  - id: D
+    text: Fileless attacks only work on Linux, where antivirus is absent
+    explanation: Incorrect. Fileless techniques are common on Windows.
+  answer:
+  - A
+  explanation: Living-off-the-land and fileless attacks shift detection to behaviour, command lines and script content.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two observations suggest that an antivirus agent has been tampered with on a host? (Choose two.)
+  choices:
+  - id: A
+    text: The definitions were updated at the normal scheduled time
+    explanation: Incorrect. Normal updates indicate healthy operation.
+  - id: B
+    text: The agent stopped sending heartbeats while the host remained online in DHCP and proxy logs
+    explanation: Correct. The host is active but the agent is silent, a common sign that it was stopped or blocked.
+  - id: C
+    text: A routine detection of the EICAR test file by the security team
+    explanation: Incorrect. Testing with EICAR shows the agent working.
+  - id: D
+    text: Exclusions were added for the entire C:\Users folder shortly before an incident
+    explanation: Correct. Broad, recent exclusions are a known attacker technique to hide malware.
+  - id: E
+    text: The agent version matches the rest of the fleet
+    explanation: Incorrect. Version consistency is healthy.
+  answer:
+  - B
+  - D
+  explanation: 'Defence evasion: stopping services, adding exclusions, uninstalling agents. Monitor agent health and configuration changes centrally.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which statement best describes the situation?
+  exhibit: |
+    host=WS-ENG-14 threat="Backdoor.Lab.CobaltLike" detection=memory action=terminated result=success
+    process="C:\Windows\System32\rundll32.exe C:\ProgramData\upd.dll,Start"
+    parent="C:\Windows\System32\cmd.exe"  child_processes=["whoami.exe"]
+    first_seen_process_start=09:12:01  detection_time=09:41:55
+  choices:
+  - id: A
+    text: The file was blocked before execution, so there was no impact on the host and no further work
+    explanation: Incorrect. The detection was in memory and a child process exists, so execution occurred.
+  - id: B
+    text: Detection was in memory after execution, so assume compromise and examine the process
+    explanation: Correct. Detection type 'memory' plus a child process show the payload ran before the engine caught it.
+  - id: C
+    text: The antivirus event is a false positive because rundll32.exe is a Windows binary
+    explanation: Incorrect. rundll32.exe is legitimate, but attackers abuse it to load malicious DLLs.
+  - id: D
+    text: The network IPS produced this event
+    explanation: Incorrect. Process trees and memory detections come from the endpoint.
+  answer:
+  - B
+  explanation: Detected in memory = it ran. Check network connections, persistence and credential access during the execution window.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0021
+  difficulty: hard
+  type: single
+  question: A security team wants to know whether a quarantined sample is new or already known. Which approach preserves operational security while checking threat intelligence?
+  choices:
+  - id: A
+    text: Email the sample to the whole team so everyone can analyse it on their workstations
+    explanation: Incorrect. Spreading malware internally is dangerous.
+  - id: B
+    text: Upload the sample to every public scanning site immediately, including internal documents
+    explanation: Incorrect. Uploading may reveal internal data and alert the attacker.
+  - id: C
+    text: Look up the file hash in threat intelligence instead of uploading the file itself
+    explanation: Correct. A hash lookup reveals whether the sample is known without exposing file content.
+  - id: D
+    text: Restore the file on the user's machine and watch what it does
+    explanation: Incorrect. Running malware on a production host is unsafe.
+  answer:
+  - C
+  explanation: Hash-first lookups, then controlled sandbox analysis on isolated infrastructure if needed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.e-q0022
+  difficulty: hard
+  type: single
+  question: An analyst correlates a proxy log (200 OK download of 'setup.exe' at 10:00) with an antivirus event (on-access detection of the same file name at 10:00:02, action quarantined). Which additional check confirms the two events refer to the same file?
+  choices:
+  - id: A
+    text: Comparing the proxy's HTTP status with the antivirus engine version
+    explanation: Incorrect. These fields are unrelated.
+  - id: B
+    text: Comparing the antivirus severity with the proxy's elapsed time
+    explanation: Incorrect. Severity and elapsed time do not identify a file.
+  - id: C
+    text: Checking whether both events show port 443 as the destination port for the download
+    explanation: Incorrect. The AV event has no port field, and port does not identify a file.
+  - id: D
+    text: Comparing the SHA-256 of the quarantined file with the hash or size recorded for the download
+    explanation: Correct. Matching hash (or at least size plus name and time) ties the network delivery to the endpoint detection.
+  answer:
+  - D
+  explanation: 'Correlate on strong identifiers: hash, host, user and tight timestamps.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
