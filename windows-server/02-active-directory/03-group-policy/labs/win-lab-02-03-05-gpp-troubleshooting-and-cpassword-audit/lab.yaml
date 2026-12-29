@@ -1,0 +1,51 @@
+id: win-lab-02-03-05-gpp-troubleshooting-and-cpassword-audit
+title: Group Policy Preferences Troubleshooting - Tracing, Targeting, Stop-on-Error, Cross-GPO Precedence and a cpassword Audit
+track: windows-server
+module: 02-active-directory/03-group-policy
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "AZ-802: Manage Windows Server by using domain-based Group Policies - implement Group Policy preferences"
+  - "Legacy MCSA 70-742: Implement Group Policy preferences (retired 2021-01-31)"
+objectives:
+  - "az-802:1.4.b"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2025 evaluation (180 days) for DC01 and SRV01 with GPMC"
+  - "Windows 11 Enterprise evaluation (90 days) for CL01"
+  - "Lab 02-03-02 (drive maps with item-level targeting) or Lab 02-03-04 completed"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free); about 10 GB RAM"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  Enable preference tracing, then solve four preference faults that a partner injects in the GUI - an item-level
+  targeting filter evaluated in the wrong context, a failing first item with stop-on-error, two GPOs mapping the same
+  drive letter, and a Replace action destroying user data - and audit SYSVOL for legacy cpassword items (MS14-025)
+  and other risky preference patterns with a read-only scanner.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC from win-lab-02-01, GPMC"
+    os: "Windows Server 2025"
+    role: "DC/DNS/GC, SYSVOL scanned by Find-LabGppRisk.ps1 - 10.0.100.10"
+    config: scripts/Find-LabGppRisk.ps1
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 Server Core, CORP member, shares Finance, Sales, Public"
+    os: "Windows Server 2025"
+    role: "File server - 10.0.100.20"
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise 24H2/25H2 (evaluation), domain joined"
+    os: "Windows 11"
+    role: "Test client, preference trace files - 10.0.100.50"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VMware VMnet / VirtualBox NAT Network"
+    role: "10.0.100.0/24, gateway 10.0.100.1"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

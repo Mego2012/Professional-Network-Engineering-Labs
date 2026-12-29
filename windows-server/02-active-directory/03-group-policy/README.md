@@ -321,6 +321,7 @@ At the domain level (normally the Default Domain Policy). Account policies in OU
 | [win-lab-02-03-02-baseline-preferences-targeting](labs/win-lab-02-03-02-baseline-preferences-targeting/README.md) | 2 Intermediate | Import Microsoft security baselines with an exceptions GPO, then deliver drive maps, registry values and local admin membership with Group Policy Preferences and item-level targeting |
 | [win-lab-02-03-03-gpo-troubleshooting](labs/win-lab-02-03-03-gpo-troubleshooting/README.md) | 3 Advanced | Multi-fault GPO troubleshooting: GPC/GPT version mismatch from stopped DFSR SYSVOL replication, broken WMI filter, disabled GPO half, unintended loopback Replace and slow-link threshold |
 | [win-lab-02-03-04-gpp-items-actions-and-common-options](labs/win-lab-02-03-04-gpp-items-actions-and-common-options/README.md) | 1 Fundamentals | Six preference item types, the Create/Replace/Update/Delete actions observed across refreshes, Common-tab options and preference vs policy tattooing |
+| [win-lab-02-03-05-gpp-troubleshooting-and-cpassword-audit](labs/win-lab-02-03-05-gpp-troubleshooting-and-cpassword-audit/README.md) | 3 Advanced | Preference tracing and event 4098, wrong-context item-level targeting, stop-on-error, cross-GPO drive-letter precedence, Replace data loss and a SYSVOL cpassword (MS14-025) audit |
 
 Previous: [Module 02-02](../02-ous-users-and-groups/README.md) · Next: [Module 02-04 — FSMO and Replication](../04-fsmo-and-replication/README.md).
 
