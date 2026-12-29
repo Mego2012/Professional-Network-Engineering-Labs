@@ -1,0 +1,583 @@
+certification: ccst-cybersecurity-100-160
+topic: '2.1'
+questions:
+- id: ccst-cybersecurity-100-160-2.1-q0001
+  difficulty: easy
+  type: single
+  question: Why can an attacker on the same LAN easily send forged ARP replies?
+  choices:
+  - id: A
+    text: ARP has no authentication, and hosts accept unsolicited replies
+    explanation: Correct. Any host can claim any IP-to-MAC mapping.
+  - id: B
+    text: ARP runs over TCP, so sessions can be hijacked
+    explanation: Incorrect. ARP is a link-layer protocol, not carried over TCP.
+  - id: C
+    text: ARP only works across routers on the internet
+    explanation: Incorrect. ARP is limited to the local segment.
+  - id: D
+    text: ARP traffic is encrypted with a key that is shared by every host on the same broadcast domain
+    explanation: Incorrect. ARP is not encrypted at all.
+  answer:
+  - A
+  explanation: ARP (RFC 826) trusts whatever replies it receives. Dynamic ARP Inspection with DHCP snooping, static entries
+    for critical hosts and encryption of upper-layer traffic mitigate spoofing.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc826
+  - https://attack.mitre.org/techniques/T1557/002/
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0002
+  difficulty: easy
+  type: single
+  question: A rogue device on a network starts answering DHCP requests and hands out its own IP address as the default gateway.
+    What is this attack called?
+  choices:
+  - id: A
+    text: DHCP starvation
+    explanation: Incorrect. Starvation exhausts the address pool with fake requests.
+  - id: B
+    text: Rogue DHCP server (DHCP spoofing)
+    explanation: Correct. Clients accept the first offer, so traffic is routed through the attacker.
+  - id: C
+    text: DNS tunneling
+    explanation: Incorrect. DNS tunneling hides data in DNS queries.
+  - id: D
+    text: MAC flooding
+    explanation: Incorrect. MAC flooding fills a switch's CAM table.
+  answer:
+  - B
+  explanation: DHCP (RFC 2131) has no built-in authentication. DHCP snooping on switches trusts only ports leading to legitimate
+    servers.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc2131
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0003
+  difficulty: easy
+  type: single
+  question: Which TCP feature does a SYN flood abuse?
+  choices:
+  - id: A
+    text: The checksum field
+    explanation: Incorrect. Checksums detect errors; SYN floods do not need to corrupt them.
+  - id: B
+    text: The window scaling option
+    explanation: Incorrect. Window scaling affects throughput, not handshake state.
+  - id: C
+    text: The urgent pointer, used to deliver data out of band ahead of the rest of the byte stream
+    explanation: Incorrect. The urgent pointer is not involved.
+  - id: D
+    text: The three-way handshake, by leaving connections half-open
+    explanation: Correct. The server allocates state for each SYN and waits for the final ACK.
+  answer:
+  - D
+  explanation: SYN floods exhaust the backlog of half-open connections. SYN cookies let a server avoid storing state until
+    the handshake completes (RFC 4987).
+  references:
+  - https://www.rfc-editor.org/rfc/rfc4987
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0004
+  difficulty: easy
+  type: single
+  question: Which protocol sends usernames, passwords and page content in clear text unless TLS is added?
+  choices:
+  - id: A
+    text: SSH
+    explanation: Incorrect. SSH is encrypted by design.
+  - id: B
+    text: IPsec ESP
+    explanation: Incorrect. ESP encrypts packet payloads.
+  - id: C
+    text: HTTP
+    explanation: Correct. Plain HTTP has no encryption; HTTPS adds TLS.
+  - id: D
+    text: SFTP
+    explanation: Incorrect. SFTP runs inside SSH.
+  answer:
+  - C
+  explanation: Anyone on the path can read and modify plain HTTP. Use HTTPS everywhere and HSTS to prevent downgrades.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc9110
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0005
+  difficulty: easy
+  type: single
+  question: Why is UDP easier to use in reflection attacks than TCP?
+  choices:
+  - id: A
+    text: UDP is connectionless, so a spoofed source address is not checked by a handshake
+    explanation: Correct. The reply goes to the victim whose address was forged.
+  - id: B
+    text: UDP is encrypted, which hides the attacker
+    explanation: Incorrect. UDP has no encryption.
+  - id: C
+    text: UDP packets are always larger than TCP packets, so they carry more attack traffic per packet
+    explanation: Incorrect. Packet size depends on the application.
+  - id: D
+    text: UDP requires authentication, which attackers bypass
+    explanation: Incorrect. UDP has no authentication.
+  answer:
+  - A
+  explanation: Reflection attacks (DNS, NTP, memcached, SSDP) rely on UDP services that send large replies to spoofed sources.
+    Ingress filtering (BCP 38) reduces spoofing.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc768
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0006
+  difficulty: easy
+  type: single
+  question: Which ICMP message type does the ping utility send?
+  choices:
+  - id: A
+    text: Time Exceeded (type 11), which traceroute relies on to discover each router hop on the path
+    explanation: Incorrect. Time Exceeded is returned by routers, not sent by ping.
+  - id: B
+    text: Echo Request (type 8)
+    explanation: Correct. The target answers with Echo Reply (type 0).
+  - id: C
+    text: Destination Unreachable (type 3)
+    explanation: Incorrect. That is an error message.
+  - id: D
+    text: Redirect (type 5)
+    explanation: Incorrect. Redirects tell a host to use a better gateway.
+  answer:
+  - B
+  explanation: ICMP (RFC 792) supports diagnostics but can be abused for reconnaissance (ping sweeps), floods and covert tunnels.
+    Filter it thoughtfully rather than blocking all of it, since Path MTU Discovery needs some types.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0007
+  difficulty: medium
+  type: single
+  question: An attacker poisons a DNS resolver's cache so that www.example.com resolves to an attacker-controlled IP address.
+    Which technology lets resolvers detect forged DNS data?
+  choices:
+  - id: A
+    text: DHCP snooping configured on all access switches in the building
+    explanation: Incorrect. DHCP snooping protects DHCP, not DNS answers.
+  - id: B
+    text: ICMP rate limiting
+    explanation: Incorrect. Rate limiting does not verify DNS records.
+  - id: C
+    text: DNSSEC
+    explanation: Correct. Signed records let validating resolvers verify authenticity.
+  - id: D
+    text: NAT overload
+    explanation: Incorrect. NAT translates addresses; it does not validate DNS.
+  answer:
+  - C
+  explanation: DNSSEC (RFC 4033) adds origin authentication and integrity to DNS data. Encrypted transports such as DoT and
+    DoH protect privacy between client and resolver but do not prove that the zone data is authentic.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc4033
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0008
+  difficulty: medium
+  type: single
+  question: A switch's MAC address table is flooded with thousands of fake source MAC addresses until it starts forwarding
+    frames out of all ports. Which defense is most appropriate?
+  choices:
+  - id: A
+    text: Port security limiting the number of MAC addresses per port
+    explanation: Correct. Excess MAC addresses trigger a violation action.
+  - id: B
+    text: Enabling DNSSEC on the internal resolvers
+    explanation: Incorrect. DNS security does not affect switch tables.
+  - id: C
+    text: Disabling ICMP on the router
+    explanation: Incorrect. ICMP is unrelated to MAC table overflow.
+  - id: D
+    text: Changing the native VLAN on trunk ports to an unused VLAN number
+    explanation: Incorrect. That addresses VLAN hopping, not CAM overflow.
+  answer:
+  - A
+  explanation: MAC flooding (CAM table overflow) makes a switch behave like a hub so the attacker can capture traffic. Port
+    security and 802.1X reduce the risk.
+  references:
+  - https://attack.mitre.org/techniques/T1557/
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0009
+  difficulty: medium
+  type: single
+  question: An analyst sees a client sending thousands of DHCP Discover messages, each with a different random MAC address,
+    and legitimate clients then fail to get addresses. What is happening?
+  choices:
+  - id: A
+    text: TCP session hijacking of an established Telnet connection between two servers
+    explanation: Incorrect. Hijacking targets existing TCP sessions.
+  - id: B
+    text: DHCP starvation exhausting the address pool
+    explanation: Correct. Fake requests consume all leases.
+  - id: C
+    text: ARP spoofing of the default gateway
+    explanation: Incorrect. ARP spoofing does not consume DHCP leases.
+  - id: D
+    text: DNS amplification
+    explanation: Incorrect. Amplification floods a victim with DNS responses.
+  answer:
+  - B
+  explanation: Starvation is often a prelude to a rogue DHCP server. DHCP snooping with rate limiting and port security limit
+    it.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc2131
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0010
+  difficulty: medium
+  type: single
+  question: Why can an attacker who can observe a TCP connection inject data into it?
+  choices:
+  - id: A
+    text: TCP does not use port numbers
+    explanation: Incorrect. TCP uses source and destination ports.
+  - id: B
+    text: TCP uses broadcast addresses for every segment
+    explanation: Incorrect. TCP is unicast.
+  - id: C
+    text: TCP encrypts every segment with a key that both endpoints derive during the three-way handshake
+    explanation: Incorrect. TCP has no encryption.
+  - id: D
+    text: TCP trusts segments with correct addresses, ports and sequence numbers, without authenticating them
+    explanation: Correct. Sequence numbers alone do not prove origin.
+  answer:
+  - D
+  explanation: TCP session hijacking and RST injection exploit the lack of authentication in TCP itself. TLS, SSH or IPsec
+    add the integrity and authentication that TCP lacks.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc9293
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0011
+  difficulty: medium
+  type: multiple
+  question: Which TWO switch features mitigate DHCP-based and ARP-based attacks on an access layer? Choose two.
+  choices:
+  - id: A
+    text: Spanning Tree PortFast
+    explanation: Incorrect. PortFast speeds up port transitions; it is not a security filter.
+  - id: B
+    text: DHCP snooping
+    explanation: Correct. It allows DHCP server messages only on trusted ports and builds a binding table.
+  - id: C
+    text: Jumbo frames
+    explanation: Incorrect. Frame size is unrelated to these attacks.
+  - id: D
+    text: CDP
+    explanation: Incorrect. CDP discovers neighbors and can leak information; it does not mitigate these attacks.
+  - id: E
+    text: Dynamic ARP Inspection
+    explanation: Correct. DAI checks ARP packets against the DHCP snooping bindings.
+  answer:
+  - B
+  - E
+  explanation: 'DHCP snooping and DAI work together: snooping records legitimate IP-MAC-port bindings, and DAI drops ARP replies
+    that do not match them.'
+  references:
+  - https://www.rfc-editor.org/rfc/rfc2131
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0012
+  difficulty: medium
+  type: single
+  question: 'Exhibit: a capture filtered on DNS from one workstation. What does it most likely indicate?'
+  exhibit: |
+    10:02:11 192.168.10.25 -> 192.168.10.2 DNS A? aGVsbG8gd29ybGQ.c2.example.net
+    10:02:12 192.168.10.25 -> 192.168.10.2 DNS A? dGhpcyBpcyBkYXRh.c2.example.net
+    10:02:13 192.168.10.25 -> 192.168.10.2 DNS A? ZXhmaWwgcGFydDM.c2.example.net
+    10:02:14 192.168.10.25 -> 192.168.10.2 DNS A? cGFydDQgb2YgNQ.c2.example.net
+  choices:
+  - id: A
+    text: DNS tunneling, with data encoded in subdomain labels
+    explanation: Correct. Long encoded labels to one domain at a steady rate suggest exfiltration or C2.
+  - id: B
+    text: An ICMP ping sweep
+    explanation: Incorrect. The traffic is DNS, not ICMP.
+  - id: C
+    text: A DHCP lease renewal
+    explanation: Incorrect. DHCP does not use DNS queries.
+  - id: D
+    text: Normal recursive lookups for a content delivery network used by most web browsers
+    explanation: Incorrect. CDN lookups do not carry encoded data in every query.
+  answer:
+  - A
+  explanation: DNS is often allowed outbound, so attackers encode data in queries. Detect it with query length, entropy and
+    volume analytics, and force clients to use monitored resolvers.
+  references:
+  - https://attack.mitre.org/techniques/T1071/004/
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0013
+  difficulty: medium
+  type: single
+  question: A web form passes user input directly into a database query, and an attacker enters ' OR '1'='1 to log in without
+    a password. Which vulnerability is this?
+  choices:
+  - id: A
+    text: Directory traversal
+    explanation: Incorrect. Traversal reads files outside the web root with ../ sequences.
+  - id: B
+    text: Session fixation
+    explanation: Incorrect. Fixation forces a known session ID on a user.
+  - id: C
+    text: SQL injection
+    explanation: Correct. Untrusted input changes the structure of the SQL statement.
+  - id: D
+    text: Cross-site scripting that runs the attacker's JavaScript in another user's browser session
+    explanation: Incorrect. XSS injects scripts into pages, not SQL.
+  answer:
+  - C
+  explanation: Parameterized queries and input validation prevent SQL injection. It is one of the HTTP application-layer risks
+    listed in the OWASP Top 10 (Injection).
+  references:
+  - https://owasp.org/www-project-top-ten/
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0014
+  difficulty: medium
+  type: single
+  question: Which ICMP-based technique can an attacker use to map live hosts on a subnet?
+  choices:
+  - id: A
+    text: An ICMP redirect that changes routing tables on every router between the attacker and the subnet
+    explanation: Incorrect. Redirects affect host routing, not discovery.
+  - id: B
+    text: A ping sweep with Echo Requests to every address
+    explanation: Correct. Replies reveal which hosts are up.
+  - id: C
+    text: DNS zone transfer
+    explanation: Incorrect. Zone transfers are DNS, not ICMP.
+  - id: D
+    text: A DHCP Inform message
+    explanation: Incorrect. DHCP Inform requests configuration, not host discovery.
+  answer:
+  - B
+  explanation: Ping sweeps are simple reconnaissance. Perimeter filtering of inbound Echo Requests and IDS alerts on sweeps
+    reduce exposure; internal monitoring catches them on the LAN.
+  references:
+  - https://attack.mitre.org/techniques/T1018/
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0015
+  difficulty: medium
+  type: single
+  question: Which risk does an open DNS zone transfer (AXFR) to any requester create?
+  choices:
+  - id: A
+    text: It disables recursion for every internal client
+    explanation: Incorrect. Zone transfers do not change recursion settings.
+  - id: B
+    text: It floods the server with SYN packets
+    explanation: Incorrect. AXFR does not cause a SYN flood.
+  - id: C
+    text: It discloses every hostname and address in the zone to attackers
+    explanation: Correct. A full copy of the zone is valuable reconnaissance.
+  - id: D
+    text: It allows attackers to change records on the primary server
+    explanation: Incorrect. AXFR copies the zone; it does not modify it.
+  answer:
+  - C
+  explanation: Restrict zone transfers to authorized secondary servers, ideally authenticated with TSIG, and separate internal
+    and external DNS views.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5936
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0016
+  difficulty: hard
+  type: single
+  question: 'Exhibit: ARP table on a workstation. Which conclusion is most likely?'
+  exhibit: |
+    C:\> arp -a
+    Interface: 192.168.20.31 --- 0x6
+      Internet Address      Physical Address      Type
+      192.168.20.1          00-50-56-aa-10-01     dynamic
+      192.168.20.40         00-50-56-aa-10-01     dynamic
+      192.168.20.41         00-50-56-c0-22-17     dynamic
+  choices:
+  - id: A
+    text: Entries marked dynamic are always malicious and should be removed
+    explanation: Incorrect. Dynamic entries are normal ARP learning.
+  - id: B
+    text: The workstation's own IP address conflicts with the gateway
+    explanation: Incorrect. The workstation is .31, which is not listed twice.
+  - id: C
+    text: The switch is flooding frames because of a full MAC address table
+    explanation: Incorrect. The ARP table does not show CAM overflow.
+  - id: D
+    text: 192.168.20.40 is likely spoofing the gateway, since both share one MAC
+    explanation: Correct. Two IP addresses mapped to the same MAC suggest ARP poisoning.
+  answer:
+  - D
+  explanation: Duplicate MACs for different IPs can be legitimate (a router with secondary addresses) but, for the default
+    gateway, should be investigated. Compare with the router's known MAC and check DAI logs.
+  references:
+  - https://attack.mitre.org/techniques/T1557/002/
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0017
+  difficulty: hard
+  type: single
+  question: A firewall team blocks all ICMP at the perimeter. Afterward, some HTTPS sessions to remote sites hang when large
+    responses are sent. Why?
+  choices:
+  - id: A
+    text: TLS uses ICMP to exchange keys
+    explanation: Incorrect. TLS runs over TCP.
+  - id: B
+    text: DNS resolution depends on ICMP echo replies
+    explanation: Incorrect. DNS uses UDP/TCP 53.
+  - id: C
+    text: Blocking ICMP disables TCP retransmission timers on both endpoints of every connection
+    explanation: Incorrect. TCP retransmission does not depend on ICMP.
+  - id: D
+    text: Path MTU Discovery fails without ICMP "fragmentation needed" messages
+    explanation: Correct. Large packets with DF set are dropped silently.
+  answer:
+  - D
+  explanation: 'Block ICMP selectively: allow types needed for operation (for IPv4 type 3 code 4; for IPv6 Packet Too Big
+    and NDP) and rate-limit others.'
+  references:
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://www.rfc-editor.org/rfc/rfc4890
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO statements about HTTP security are correct? Choose two.
+  choices:
+  - id: A
+    text: The HTTP GET method is encrypted, while POST is not
+    explanation: Incorrect. Neither is encrypted without TLS.
+  - id: B
+    text: Cookies marked HttpOnly cannot be read by page JavaScript, reducing theft by XSS
+    explanation: Correct. HttpOnly hides cookies from scripts.
+  - id: C
+    text: HTTPS hides the destination IP address from network observers
+    explanation: Incorrect. IP headers remain visible.
+  - id: D
+    text: HSTS tells browsers to use only HTTPS for a site, preventing SSL-stripping downgrades
+    explanation: Correct. Strict-Transport-Security enforces HTTPS on later visits.
+  - id: E
+    text: HTTP basic authentication encrypts the password with AES
+    explanation: Incorrect. Basic auth only Base64-encodes credentials.
+  answer:
+  - B
+  - D
+  explanation: HTTP is stateless and clear text by default. Security relies on TLS, HSTS, secure cookie flags and input handling
+    on the server.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc6797
+  - https://www.rfc-editor.org/rfc/rfc6265
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0019
+  difficulty: hard
+  type: single
+  question: An attacker forges DNS responses to a resolver, guessing the 16-bit transaction ID. Which resolver behavior makes
+    this much harder?
+  choices:
+  - id: A
+    text: Using a fixed source port so that firewall rules can be written for DNS more easily
+    explanation: Incorrect. A fixed port leaves only the ID to guess.
+  - id: B
+    text: Randomizing the source port of each query
+    explanation: Correct. Port and ID together must be guessed.
+  - id: C
+    text: Allowing recursion for any internet client
+    explanation: Incorrect. Open recursion adds abuse risk.
+  - id: D
+    text: Increasing the TTL of every cached record
+    explanation: Incorrect. Long TTLs do not stop forged responses.
+  answer:
+  - B
+  explanation: Cache poisoning attacks became practical when resolvers used predictable ports. Source port randomization (RFC
+    5452) and DNSSEC validation protect resolvers.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5452
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0020
+  difficulty: hard
+  type: single
+  question: A host on the LAN sends TCP RST segments with spoofed addresses to end an established BGP session between two
+    routers. Which protection makes the routers ignore these forged segments?
+  choices:
+  - id: A
+    text: Disabling TCP window scaling
+    explanation: Incorrect. Window scaling changes how many sequence numbers are accepted, not authentication.
+  - id: B
+    text: Increasing the BGP hold timer to the maximum value supported by both routers
+    explanation: Incorrect. Timers do not affect RST validation.
+  - id: C
+    text: Placing the routers on a public IP range
+    explanation: Incorrect. Address type does not authenticate segments.
+  - id: D
+    text: TCP-AO or MD5 authentication on the session
+    explanation: Correct. Segments without a valid authentication option are discarded.
+  answer:
+  - D
+  explanation: TCP has no built-in authentication. The TCP Authentication Option (RFC 5925), or legacy MD5 signatures, protect
+    long-lived sessions such as BGP against injection.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5925
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0021
+  difficulty: hard
+  type: single
+  question: A security team finds that internal clients send DNS queries directly to external resolvers on UDP 53, bypassing
+    the corporate resolver. Why is this a security concern?
+  choices:
+  - id: A
+    text: Malicious lookups and tunneling avoid corporate DNS logging and filtering
+    explanation: Correct. Defenders lose visibility and protective DNS.
+  - id: B
+    text: It disables DHCP on those clients
+    explanation: Incorrect. DNS traffic does not affect DHCP.
+  - id: C
+    text: External resolvers always return poisoned answers
+    explanation: Incorrect. Many external resolvers are legitimate.
+  - id: D
+    text: UDP 53 traffic cannot pass through NAT
+    explanation: Incorrect. DNS works through NAT.
+  answer:
+  - A
+  explanation: 'Force DNS through monitored resolvers: block outbound 53 except from those resolvers, and handle DoH and DoT
+    according to policy.'
+  references:
+  - https://www.cisa.gov/resources-tools/services/protective-domain-name-system-dns-resolver
+  - https://attack.mitre.org/
+  source: original
+- id: ccst-cybersecurity-100-160-2.1-q0022
+  difficulty: medium
+  type: single
+  question: Which protocol weakness lets an attacker send an ICMP Redirect to change how a host routes traffic?
+  choices:
+  - id: A
+    text: Redirects require DHCP to be disabled
+    explanation: Incorrect. DHCP is unrelated.
+  - id: B
+    text: Redirects are sent only over TCP
+    explanation: Incorrect. ICMP is its own IP protocol.
+  - id: C
+    text: Hosts may accept redirects without verifying they came from the real gateway
+    explanation: Correct. Forged redirects can divert traffic.
+  - id: D
+    text: ICMP Redirect messages are encrypted with the default gateway's private key
+    explanation: Incorrect. ICMP is not encrypted or signed.
+  answer:
+  - C
+  explanation: Disable acceptance of ICMP redirects on hosts and sending of redirects on routers where not needed.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc792
+  - https://attack.mitre.org/
+  source: original
