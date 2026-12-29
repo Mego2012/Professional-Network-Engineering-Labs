@@ -1,0 +1,510 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.3.c
+questions:
+- id: ccnacbr-200-201-v1.2-2.3.c-q0001
+  difficulty: easy
+  type: single
+  question: How does tunneling affect security monitoring?
+  choices:
+  - id: A
+    text: Inner traffic is wrapped in an outer protocol, hiding it from tools that read only the outer headers
+    explanation: Correct. Sensors see the tunnel endpoints and outer protocol, not the inner conversation.
+  - id: B
+    text: It increases the number of visible application names in NetFlow records
+    explanation: Incorrect. Tunnels usually reduce visible detail.
+  - id: C
+    text: It removes the need for IP addresses in the outer header
+    explanation: Incorrect. Outer headers have addresses.
+  - id: D
+    text: It always blocks the traffic at the firewall
+    explanation: Incorrect. Tunnels are often allowed.
+  answer:
+  - A
+  explanation: Tunnels can be legitimate (VPN, GRE) or abused to bypass controls.
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc4301
+  - https://attack.mitre.org/techniques/T1572/
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0002
+  difficulty: easy
+  type: single
+  question: Which tunneling technology encrypts site-to-site traffic between two VPN gateways?
+  choices:
+  - id: A
+    text: GRE without IPsec
+    explanation: Incorrect. GRE encapsulates but does not encrypt.
+  - id: B
+    text: 802.1Q trunking
+    explanation: Incorrect. VLAN tagging does not tunnel across the internet.
+  - id: C
+    text: ARP proxy
+    explanation: Incorrect. Proxy ARP answers ARP requests.
+  - id: D
+    text: IPsec in tunnel mode
+    explanation: Correct. IPsec ESP tunnel mode encrypts the original packet.
+  answer:
+  - D
+  explanation: Encrypted tunnels hide both inner headers and payload.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0003
+  difficulty: easy
+  type: single
+  question: What does a sensor between two IPsec VPN gateways see?
+  choices:
+  - id: A
+    text: The inner source and destination hosts and their HTTP requests
+    explanation: Incorrect. These are encrypted.
+  - id: B
+    text: The usernames of everyone using the tunnel
+    explanation: Incorrect. Users are not visible in ESP.
+  - id: C
+    text: ESP packets between the gateway addresses
+    explanation: Correct. The inner traffic is encrypted inside ESP.
+  - id: D
+    text: Nothing, because IPsec traffic cannot be captured
+    explanation: Incorrect. Packets can be captured but not read.
+  answer:
+  - C
+  explanation: Monitoring should happen where traffic is decrypted, such as inside the gateways.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0004
+  difficulty: easy
+  type: single
+  question: Which IP protocol number identifies GRE?
+  choices:
+  - id: A
+    text: '50'
+    explanation: Incorrect. 50 is ESP.
+  - id: B
+    text: '47'
+    explanation: Correct. GRE uses IP protocol 47.
+  - id: C
+    text: '51'
+    explanation: Incorrect. 51 is AH.
+  - id: D
+    text: '17'
+    explanation: Incorrect. 17 is UDP.
+  answer:
+  - B
+  explanation: Recognizing tunnel protocol numbers helps analysts spot tunnels in flow data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0005
+  difficulty: easy
+  type: single
+  question: Which technique hides traffic by placing it inside DNS queries and responses?
+  choices:
+  - id: A
+    text: DNS round robin
+    explanation: Incorrect. That is load distribution.
+  - id: B
+    text: DNS tunneling
+    explanation: Correct. Data is encoded in DNS names and records.
+  - id: C
+    text: DNSSEC
+    explanation: Incorrect. DNSSEC signs DNS data.
+  - id: D
+    text: Split-horizon DNS
+    explanation: Incorrect. That serves different answers to different clients.
+  answer:
+  - B
+  explanation: DNS tunnels abuse a protocol that is almost always allowed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0006
+  difficulty: easy
+  type: single
+  question: Which tunnel type is commonly used by employees for legitimate remote access but can also hide malicious activity
+    from network sensors?
+  choices:
+  - id: A
+    text: SSL/TLS VPN
+    explanation: Correct. Remote access VPNs encrypt user traffic.
+  - id: B
+    text: VLAN
+    explanation: Incorrect. VLANs segment local networks.
+  - id: C
+    text: STP
+    explanation: Incorrect. STP prevents loops.
+  - id: D
+    text: HSRP
+    explanation: Incorrect. HSRP provides gateway redundancy.
+  answer:
+  - A
+  explanation: Legitimate tunnels still reduce visibility for devices outside the decryption point.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What is the most likely activity?
+  exhibit: |
+    10:00:01 10.5.5.9 -> 192.0.2.53 DNS A? aGVsbG8gd29ybGQgdGhpcyBpcyBkYXRh.t.example.org
+    10:00:01 10.5.5.9 -> 192.0.2.53 DNS A? c2VjcmV0IGRhdGEgY2h1bmsgMDAy.t.example.org
+    10:00:02 10.5.5.9 -> 192.0.2.53 DNS TXT? c3RhdHVzIGNoZWNr.t.example.org
+  choices:
+  - id: A
+    text: Normal web browsing to a content delivery network that uses random host names
+    explanation: Incorrect. CDN names are not encoded data under one tunnel domain.
+  - id: B
+    text: A DNS zone transfer from 192.0.2.53
+    explanation: Incorrect. Zone transfers use AXFR over TCP.
+  - id: C
+    text: A DHCP request for an IP address
+    explanation: Incorrect. DHCP does not use DNS queries.
+  - id: D
+    text: DNS tunneling with encoded data in subdomain labels
+    explanation: Correct. Long, base64-like labels under one domain indicate tunneling.
+  answer:
+  - D
+  explanation: Label length, entropy and query volume to one domain are key DNS tunnel indicators.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0008
+  difficulty: medium
+  type: single
+  question: How does SSH port forwarding affect a firewall's view of traffic?
+  choices:
+  - id: A
+    text: The firewall sees each forwarded protocol in cleartext on its normal port
+    explanation: Incorrect. Forwarded traffic is inside SSH.
+  - id: B
+    text: SSH forwarding disables the firewall's logging
+    explanation: Incorrect. Logging continues.
+  - id: C
+    text: Other protocols ride inside the encrypted SSH session
+    explanation: Correct. The firewall sees only SSH.
+  - id: D
+    text: The firewall sees the inner traffic as IPsec ESP packets
+    explanation: Incorrect. SSH is not ESP.
+  answer:
+  - C
+  explanation: SSH tunnels can bypass port-based policy; monitor unusual SSH destinations and volumes.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two indicators in NetFlow could suggest an unauthorized tunnel? (Choose two.)
+  choices:
+  - id: A
+    text: Long-lived connection with steady traffic to an unusual external host on 443
+    explanation: Correct. Persistent sessions can carry tunneled traffic.
+  - id: B
+    text: Short DNS queries to the corporate resolver
+    explanation: Incorrect. That is normal.
+  - id: C
+    text: Large volume of ICMP echo traffic with big packets to one host
+    explanation: Correct. ICMP tunnels use echo payloads.
+  - id: D
+    text: HTTP requests to the corporate intranet
+    explanation: Incorrect. That is normal.
+  - id: E
+    text: NTP packets to the internal time server
+    explanation: Incorrect. That is normal.
+  answer:
+  - A
+  - C
+  explanation: Tunnel detection relies on unusual duration, volume and protocol use.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0010
+  difficulty: medium
+  type: single
+  question: Why might a GRE tunnel between two routers hide traffic from an IDS placed on the transit link?
+  choices:
+  - id: A
+    text: GRE encrypts the inner packets with AES by default
+    explanation: Incorrect. GRE does not encrypt.
+  - id: B
+    text: GRE changes the inner packet's payload into random bytes
+    explanation: Incorrect. GRE carries the payload unchanged.
+  - id: C
+    text: The IDS may not decapsulate GRE, so it misses inner packets
+    explanation: Correct. Without decapsulation, inner traffic is not inspected.
+  - id: D
+    text: GRE traffic cannot cross routers
+    explanation: Incorrect. GRE is routed normally.
+  answer:
+  - C
+  explanation: Many sensors can decode GRE; configuration and capability matter.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0011
+  difficulty: medium
+  type: single
+  question: A remote user's laptop is on a full-tunnel VPN. Where can the organization best monitor that user's web traffic?
+  choices:
+  - id: A
+    text: On the user's home router, which the organization manages for every employee
+    explanation: Incorrect. Home routers are not usually managed.
+  - id: B
+    text: After the VPN concentrator, where traffic is decrypted
+    explanation: Correct. Traffic is visible once it leaves the tunnel.
+  - id: C
+    text: On the ISP link before the concentrator
+    explanation: Incorrect. Traffic there is encrypted.
+  - id: D
+    text: Nowhere, because VPN traffic cannot be monitored
+    explanation: Incorrect. It can be monitored after decryption.
+  answer:
+  - B
+  explanation: Full-tunnel VPN brings remote traffic back to central monitoring points.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0012
+  difficulty: medium
+  type: single
+  question: What is the security visibility risk of split tunneling?
+  choices:
+  - id: A
+    text: Internet traffic bypasses corporate monitoring and filtering
+    explanation: Correct. Only corporate traffic uses the tunnel.
+  - id: B
+    text: All corporate traffic is sent in cleartext over the internet
+    explanation: Incorrect. Corporate traffic still uses the tunnel.
+  - id: C
+    text: VPN authentication is disabled when split tunneling is on
+    explanation: Incorrect. Authentication still happens.
+  - id: D
+    text: The laptop cannot access the internet at all
+    explanation: Incorrect. Split tunneling allows direct internet.
+  answer:
+  - A
+  explanation: Endpoint and cloud security controls compensate for the missing central visibility.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0013
+  difficulty: medium
+  type: single
+  question: An analyst sees HTTP POST requests every second to one external server, each with a small encoded body, from a
+    server that has no reason to browse. What does this suggest?
+  choices:
+  - id: A
+    text: A normal software update download from the vendor's official update service
+    explanation: Incorrect. Updates are large GET downloads.
+  - id: B
+    text: A web crawler indexing the corporate site
+    explanation: Incorrect. Crawlers send GETs inbound.
+  - id: C
+    text: A DNS misconfiguration
+    explanation: Incorrect. The traffic is HTTP.
+  - id: D
+    text: HTTP tunneling of another protocol or C2 traffic
+    explanation: Correct. Regular POSTs with encoded data suggest tunneling.
+  answer:
+  - D
+  explanation: Tools exist that tunnel TCP over HTTP; context and periodicity reveal them.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0014
+  difficulty: medium
+  type: single
+  question: Which data source can reveal what is inside a corporate IPsec site-to-site tunnel?
+  choices:
+  - id: A
+    text: A packet capture on the internet link between the two sites
+    explanation: Incorrect. That shows only ESP.
+  - id: B
+    text: The ISP's NetFlow
+    explanation: Incorrect. The ISP sees only tunnel endpoints.
+  - id: C
+    text: The certificate revocation list
+    explanation: Incorrect. CRLs do not contain traffic.
+  - id: D
+    text: NetFlow or IDS on the gateway's inside interfaces
+    explanation: Correct. Inside interfaces carry decrypted traffic.
+  answer:
+  - D
+  explanation: Monitoring must be placed where tunnels terminate.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0015
+  difficulty: medium
+  type: single
+  question: Which protocol is often abused to tunnel traffic because it is usually allowed outbound and rarely inspected deeply?
+  choices:
+  - id: A
+    text: Telnet
+    explanation: Incorrect. Telnet is usually blocked.
+  - id: B
+    text: SNMPv1
+    explanation: Incorrect. SNMP outbound is usually blocked.
+  - id: C
+    text: DNS
+    explanation: Correct. DNS is almost always allowed and resolvers forward queries outward.
+  - id: D
+    text: NetBIOS
+    explanation: Incorrect. NetBIOS outbound is usually blocked.
+  answer:
+  - C
+  explanation: DNS security tools and query logging help detect tunneling.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. What explains the traffic pattern?
+  exhibit: |
+    Src 10.9.1.14 Dst 203.0.113.200 Proto ICMP Type 8 Pkts 92,000 Bytes 128 MB Duration 4h
+    Src 203.0.113.200 Dst 10.9.1.14 Proto ICMP Type 0 Pkts 91,800 Bytes 131 MB Duration 4h
+  choices:
+  - id: A
+    text: A network monitoring system pinging a server to check availability every minute
+    explanation: Incorrect. Monitoring pings are small and infrequent.
+  - id: B
+    text: An ICMP tunnel carrying data in echo payloads
+    explanation: Correct. Normal pings are small; 128 MB over 4 hours indicates data transfer.
+  - id: C
+    text: A traceroute to diagnose a routing problem
+    explanation: Incorrect. Traceroute uses few packets.
+  - id: D
+    text: An ARP storm on the local VLAN
+    explanation: Incorrect. ARP is not ICMP.
+  answer:
+  - B
+  explanation: Byte volume per packet and duration distinguish tunnels from diagnostics.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two controls improve visibility into tunnels leaving the network? (Choose two.)
+  choices:
+  - id: A
+    text: Allowing all outbound ICMP with any payload size
+    explanation: Incorrect. That enables ICMP tunnels.
+  - id: B
+    text: Forcing DNS through internal resolvers and blocking direct external DNS
+    explanation: Correct. Central DNS allows logging and tunnel detection.
+  - id: C
+    text: Disabling logging on the edge firewall
+    explanation: Incorrect. That reduces visibility.
+  - id: D
+    text: Restricting outbound protocols to required ones and inspecting allowed ones
+    explanation: Correct. Fewer allowed protocols means fewer tunnel paths.
+  - id: E
+    text: Permitting SSH to any external host
+    explanation: Incorrect. That enables SSH tunneling.
+  answer:
+  - B
+  - D
+  explanation: Egress control and centralized services reduce the places tunnels can hide.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0018
+  difficulty: hard
+  type: single
+  question: An IDS reports an "IPv6-in-IPv4 (protocol 41)" flow from a workstation to an internet host. Why is this a visibility
+    concern?
+  choices:
+  - id: A
+    text: IPv6 traffic inside IPv4 may bypass IPv4-only controls
+    explanation: Correct. Tunneled IPv6 can evade policies built for IPv4.
+  - id: B
+    text: Protocol 41 is always a sign of a successful exploit
+    explanation: Incorrect. It can be legitimate transition technology.
+  - id: C
+    text: Protocol 41 encrypts traffic with IPsec automatically
+    explanation: Incorrect. It encapsulates without encryption.
+  - id: D
+    text: IPv6 cannot carry TCP traffic
+    explanation: Incorrect. IPv6 carries TCP.
+  answer:
+  - A
+  explanation: Transition tunnels (6in4, Teredo) should be disabled or monitored where not needed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0019
+  difficulty: hard
+  type: single
+  question: Why do analysts treat a newly observed WireGuard or OpenVPN connection from a server as suspicious, even though
+    these are legitimate VPN protocols?
+  choices:
+  - id: A
+    text: An unapproved VPN can create a hidden channel around monitoring
+    explanation: Correct. Unsanctioned tunnels bypass inspection.
+  - id: B
+    text: WireGuard and OpenVPN always carry malware
+    explanation: Incorrect. The protocols themselves are legitimate.
+  - id: C
+    text: These protocols cannot be encrypted
+    explanation: Incorrect. Both encrypt traffic.
+  - id: D
+    text: Servers cannot run VPN software
+    explanation: Incorrect. They can.
+  answer:
+  - A
+  explanation: Baselines of approved tunnels make unapproved ones stand out.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0020
+  difficulty: hard
+  type: single
+  question: A sensor sees TLS on TCP 443 from a host to a cloud VM, and the TLS record sizes form a pattern typical of interactive
+    keystrokes. Which conclusion is best supported?
+  choices:
+  - id: A
+    text: The host is downloading a large file over HTTPS from a cloud storage service
+    explanation: Incorrect. Downloads show large records.
+  - id: B
+    text: The TLS certificate is invalid
+    explanation: Incorrect. Record sizes do not show certificate validity.
+  - id: C
+    text: The traffic is DNS over UDP
+    explanation: Incorrect. It is TCP/TLS.
+  - id: D
+    text: An interactive session, such as SSH or RDP, may be tunneled inside TLS
+    explanation: Correct. Small, timed records suggest interactive use.
+  answer:
+  - D
+  explanation: Traffic-analysis features (sizes, timing) give clues even when content is encrypted.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about encapsulation used by tunnels and monitoring tools is correct?
+  choices:
+  - id: A
+    text: Any tunnel makes inner traffic permanently unreadable to every tool, even without encryption
+    explanation: Incorrect. Unencrypted tunnels are readable with decoding.
+  - id: B
+    text: Tunnels remove the outer IP header after the first hop
+    explanation: Incorrect. Outer headers remain until decapsulation.
+  - id: C
+    text: Sensors that parse inner headers can recover inner addresses of unencrypted tunnels like GRE
+    explanation: Correct. Unencrypted encapsulation can be decoded.
+  - id: D
+    text: Only IPv6 traffic can be tunneled
+    explanation: Incorrect. IPv4 and other protocols can be tunneled.
+  answer:
+  - C
+  explanation: Encryption, not encapsulation, is what makes tunneled content unreadable.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.c-q0022
+  difficulty: hard
+  type: single
+  question: An analyst wants to detect DNS tunneling without decrypting anything. Which combination of resolver log features
+    is most useful?
+  choices:
+  - id: A
+    text: The TTL of A records returned for popular websites such as search engines and news portals
+    explanation: Incorrect. TTL values of popular sites do not reveal tunneling.
+  - id: B
+    text: Query length, label entropy and volume per registered domain
+    explanation: Correct. Tunnels create long, random-looking names in large numbers under one domain.
+  - id: C
+    text: The number of MX records per domain
+    explanation: Incorrect. MX counts are unrelated.
+  - id: D
+    text: The resolver's CPU temperature
+    explanation: Incorrect. Hardware metrics are unrelated.
+  answer:
+  - B
+  explanation: Statistical features of queries expose tunnels even when the payload is just encoded text.
+  references: *id001
+  source: original
