@@ -1,0 +1,53 @@
+id: ccnacbr-lab-04-05-multi-source-alert-triage
+title: "Multi-source alert triage: correlate IDS, proxy, firewall, AV, NetFlow and Sysmon in one UTC timeline"
+track: security
+module: 04-network-intrusion-analysis
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 4.1 Map the provided events to source technologies"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.2 Compare impact and no impact for these items"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.9 Interpret common artifact elements from an event to identify an alert"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.10 Interpret basic regular expressions"
+objectives:
+  - "ccnacbr-200-201-v1.2:4.1.a"
+  - "ccnacbr-200-201-v1.2:4.1.b"
+  - "ccnacbr-200-201-v1.2:4.1.c"
+  - "ccnacbr-200-201-v1.2:4.1.d"
+  - "ccnacbr-200-201-v1.2:4.1.e"
+  - "ccnacbr-200-201-v1.2:4.1.f"
+  - "ccnacbr-200-201-v1.2:4.2.a"
+  - "ccnacbr-200-201-v1.2:4.2.b"
+  - "ccnacbr-200-201-v1.2:4.2.c"
+  - "ccnacbr-200-201-v1.2:4.2.d"
+  - "ccnacbr-200-201-v1.2:4.2.e"
+  - "ccnacbr-200-201-v1.2:4.9.a"
+  - "ccnacbr-200-201-v1.2:4.9.b"
+  - "ccnacbr-200-201-v1.2:4.9.c"
+  - "ccnacbr-200-201-v1.2:4.9.d"
+  - "ccnacbr-200-201-v1.2:4.9.e"
+  - "ccnacbr-200-201-v1.2:4.9.f"
+  - "ccnacbr-200-201-v1.2:4.10"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V, KVM or VMware Workstation"
+  - "Ubuntu 24.04 LTS (free) with suricata 7, softflowd, nfdump 1.7, jq, python3 with PyYAML (all free, apt)"
+  - "Python 3 with scapy 2.5+ (pip, free) to generate the case"
+  - "Optional: Security Onion 2.4 or an Elastic/Wazuh stack (free tiers) to repeat the correlation in a real SIEM"
+summary: >-
+  Generate a user-VLAN capture and the matching proxy, nftables, endpoint-AV and Sysmon logs from one event model,
+  run Suricata and softflowd/nfdump, normalise all six sources with regex parsers into one UTC timeline, pivot by IP
+  and host across a proxy that hides users, classify thirteen alerts plus one silent exfiltration, and repair a
+  broken parser set (greedy regex, missing time-zone offset).
+nodes:
+  - name: SIEM1
+    type: workstation
+    image: "Ubuntu 24.04 LTS (suricata, softflowd, nfdump, jq, python3 + scapy + PyYAML)"
+    role: "Analysis VM acting as a minimal SIEM"
+    config: scripts/gen_case.py
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet)", role: "Isolated segment (offline lab)"}
+links:
+  - {a: "SIEM1:eth0", b: "LAB-NET:port1", subnet: "10.0.20.0/24"}
