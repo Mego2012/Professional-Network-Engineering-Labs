@@ -145,15 +145,16 @@ def score_csv(path: str) -> int:
     errors = 0
     with open(path, newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
-    print(f"{'id':<14} {'base':>5} {'temp':>5} {'env':>5}  severity(env)  vector")
+    width = max([14] + [len(r.get("id") or "") + 1 for r in rows])
+    print(f"{'id':<{width}} {'base':>5} {'temp':>5} {'env':>5}  severity(env)  vector")
     for row in rows:
         try:
             r = score(row["vector"])
         except (ValueError, KeyError) as exc:
             errors += 1
-            print(f"{row.get('id', '?'):<14} ERROR {exc}")
+            print(f"{row.get('id', '?'):<{width}} ERROR {exc}")
             continue
-        print(f"{row['id']:<14} {r['base']:>5.1f} {r['temporal']:>5.1f} {r['environmental']:>5.1f}  "
+        print(f"{row['id']:<{width}} {r['base']:>5.1f} {r['temporal']:>5.1f} {r['environmental']:>5.1f}  "
               f"{r['environmental_severity']:<13}  {row['vector']}")
     return 1 if errors else 0
 

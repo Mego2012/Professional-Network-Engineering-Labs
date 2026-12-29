@@ -1,0 +1,19 @@
+# Lab 01-07: hardened runtime settings. Run from the app directory:
+#   docker compose -f fixed/docker-compose.yml up -d --build
+services:
+  invoice-api:
+    build:
+      context: ..
+      dockerfile: fixed/Dockerfile
+    image: lab/invoice-api:fixed
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 100
+    mem_limit: 256m
