@@ -1,0 +1,510 @@
+certification: ccnacbr-200-201-v1.2
+topic: '2.5'
+questions:
+- id: ccnacbr-200-201-v1.2-2.5-q0001
+  difficulty: easy
+  type: single
+  question: What is the goal of a denial-of-service (DoS) attack?
+  choices:
+  - id: A
+    text: Making a service unavailable to legitimate users
+    explanation: Correct. DoS targets availability.
+  - id: B
+    text: Stealing credentials from users by tricking them into entering passwords on fake pages
+    explanation: Incorrect. That is phishing.
+  - id: C
+    text: Escalating privileges on a host
+    explanation: Incorrect. That is privilege escalation.
+  - id: D
+    text: Encrypting files for ransom
+    explanation: Incorrect. That is ransomware.
+  answer:
+  - A
+  explanation: DoS attacks exhaust bandwidth, connection tables, CPU or application resources.
+  references: &id001
+  - https://attack.mitre.org/techniques/T1498/
+  - https://attack.mitre.org/techniques/T1557/
+  - https://www.rfc-editor.org/rfc/rfc4987
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0002
+  difficulty: easy
+  type: single
+  question: What distinguishes a DDoS attack from a DoS attack?
+  choices:
+  - id: A
+    text: It always targets DNS servers rather than web servers
+    explanation: Incorrect. DDoS can target any service.
+  - id: B
+    text: It always uses encryption
+    explanation: Incorrect. Not required.
+  - id: C
+    text: It only lasts a few seconds
+    explanation: Incorrect. Durations vary.
+  - id: D
+    text: Traffic comes from many distributed sources, often a botnet
+    explanation: Correct. Distribution makes filtering by source hard.
+  answer:
+  - D
+  explanation: Many sources overwhelm targets and complicate blocking.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0003
+  difficulty: easy
+  type: single
+  question: What is a SYN flood?
+  choices:
+  - id: A
+    text: Sending large ICMP echo packets to crash the host's network stack
+    explanation: Incorrect. That describes ping-based attacks.
+  - id: B
+    text: Flooding a switch with fake MAC addresses
+    explanation: Incorrect. That is MAC flooding.
+  - id: C
+    text: Sending many TCP SYNs without completing handshakes to fill the connection table
+    explanation: Correct. Half-open connections exhaust server resources.
+  - id: D
+    text: Sending spoofed ARP replies
+    explanation: Incorrect. That is ARP spoofing.
+  answer:
+  - C
+  explanation: SYN cookies and rate limiting mitigate SYN floods.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0004
+  difficulty: easy
+  type: single
+  question: What is a man-in-the-middle (MITM) attack?
+  choices:
+  - id: A
+    text: An attacker floods a server with requests from thousands of compromised hosts at the same time
+    explanation: Incorrect. That is DDoS.
+  - id: B
+    text: An attacker secretly relays and may alter traffic between two parties
+    explanation: Correct. The attacker sits in the communication path.
+  - id: C
+    text: An attacker guesses passwords
+    explanation: Incorrect. That is brute force.
+  - id: D
+    text: An attacker scans ports
+    explanation: Incorrect. That is reconnaissance.
+  answer:
+  - B
+  explanation: MITM threatens confidentiality and integrity.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0005
+  difficulty: easy
+  type: single
+  question: Which attack sends forged ARP replies to associate the attacker's MAC with another host's IP?
+  choices:
+  - id: A
+    text: DNS amplification
+    explanation: Incorrect. That abuses open resolvers.
+  - id: B
+    text: ARP spoofing (ARP poisoning)
+    explanation: Correct. Poisoned ARP caches redirect traffic to the attacker.
+  - id: C
+    text: SYN flood
+    explanation: Incorrect. That targets TCP handshakes.
+  - id: D
+    text: Smurf attack
+    explanation: Incorrect. That uses broadcast ICMP.
+  answer:
+  - B
+  explanation: Dynamic ARP Inspection mitigates ARP spoofing.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0006
+  difficulty: easy
+  type: single
+  question: Which is a protocol-based attack?
+  choices:
+  - id: A
+    text: Abusing TCP flags or handshake behavior to disrupt a service
+    explanation: Correct. Protocol attacks exploit protocol design.
+  - id: B
+    text: Convincing a help desk employee to reset a password by pretending to be a manager
+    explanation: Incorrect. That is social engineering.
+  - id: C
+    text: Leaving a malicious USB drive in a parking lot
+    explanation: Incorrect. That is a physical/social attack.
+  - id: D
+    text: Shoulder surfing
+    explanation: Incorrect. That is physical observation.
+  answer:
+  - A
+  explanation: Protocol attacks include SYN floods, TCP reset injection and fragmentation abuse.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. Which attack is most likely?
+  exhibit: |
+    10:00:01 UDP 192.0.2.53:53 -> 10.70.0.10:41000 len 3,412 (ANY response)
+    10:00:01 UDP 198.51.100.53:53 -> 10.70.0.10:41001 len 3,398 (ANY response)
+    ... 120,000 similar responses per second from 9,000 resolvers; no queries sent by 10.70.0.10
+  choices:
+  - id: A
+    text: Normal DNS traffic caused by the host browsing many websites in parallel during the day
+    explanation: Incorrect. The host sent no queries.
+  - id: B
+    text: A DNS tunneling exfiltration from 10.70.0.10
+    explanation: Incorrect. Traffic is inbound and unsolicited.
+  - id: C
+    text: An ARP spoofing attack
+    explanation: Incorrect. ARP is not involved.
+  - id: D
+    text: A DNS amplification (reflection) DDoS against 10.70.0.10
+    explanation: Correct. Large unsolicited responses from many resolvers indicate reflection.
+  answer:
+  - D
+  explanation: Attackers spoof the victim's IP in small queries that produce large responses.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0008
+  difficulty: medium
+  type: single
+  question: Why is DNS or NTP commonly abused for amplification attacks?
+  choices:
+  - id: A
+    text: They use TCP, which guarantees that every response reaches the victim at full speed
+    explanation: Incorrect. They use UDP, which allows spoofing.
+  - id: B
+    text: They are encrypted protocols
+    explanation: Incorrect. They are not inherently encrypted.
+  - id: C
+    text: Small spoofed UDP requests produce much larger responses
+    explanation: Correct. UDP allows spoofing and the amplification factor multiplies traffic.
+  - id: D
+    text: They only run on the victim's network
+    explanation: Incorrect. Reflectors are third parties.
+  answer:
+  - C
+  explanation: BCP 38 ingress filtering prevents spoofing at the source.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two controls mitigate ARP-spoofing MITM attacks on a switched LAN? (Choose two.)
+  choices:
+  - id: A
+    text: Dynamic ARP Inspection with DHCP snooping
+    explanation: Correct. DAI validates ARP against the binding table.
+  - id: B
+    text: Disabling STP on all ports
+    explanation: Incorrect. That risks loops and does not stop ARP spoofing.
+  - id: C
+    text: Using encrypted protocols such as TLS and SSH
+    explanation: Correct. Encryption limits what an interceptor can read or change.
+  - id: D
+    text: Increasing the ARP cache timeout
+    explanation: Incorrect. That does not prevent poisoning.
+  - id: E
+    text: Enabling Telnet
+    explanation: Incorrect. That makes interception worse.
+  answer:
+  - A
+  - C
+  explanation: Layer 2 controls plus encryption reduce MITM impact.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0010
+  difficulty: medium
+  type: single
+  question: What is a TCP reset (RST) injection attack?
+  choices:
+  - id: A
+    text: Sending SYN packets to many ports to discover open services on the target host
+    explanation: Incorrect. That is scanning.
+  - id: B
+    text: Flooding the target with ICMP
+    explanation: Incorrect. That is ICMP flooding.
+  - id: C
+    text: Sending forged RSTs to tear down a legitimate connection
+    explanation: Correct. Spoofed RSTs with valid sequence numbers end sessions.
+  - id: D
+    text: Replaying captured credentials
+    explanation: Incorrect. That is replay.
+  answer:
+  - C
+  explanation: Protocol knowledge allows disruption without large volume.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0011
+  difficulty: medium
+  type: single
+  question: Which indicator in NetFlow suggests a volumetric DDoS?
+  choices:
+  - id: A
+    text: One internal host connecting to a single external IP every five minutes with small packets
+    explanation: Incorrect. That suggests beaconing.
+  - id: B
+    text: A sudden surge of traffic from many sources to one destination
+    explanation: Correct. Many-to-one high volume is typical.
+  - id: C
+    text: Few DNS queries per minute
+    explanation: Incorrect. That is normal.
+  - id: D
+    text: A long SSH session
+    explanation: Incorrect. That is not DDoS.
+  answer:
+  - B
+  explanation: Flow data supports DDoS detection and source analysis.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0012
+  difficulty: medium
+  type: single
+  question: What is the purpose of SYN cookies?
+  choices:
+  - id: A
+    text: To let servers handle SYN floods without keeping state for half-open connections
+    explanation: Correct. State is encoded in the sequence number.
+  - id: B
+    text: To store user session data in the browser for web applications that require logins
+    explanation: Incorrect. That is HTTP cookies.
+  - id: C
+    text: To encrypt TCP handshakes
+    explanation: Incorrect. SYN cookies do not encrypt.
+  - id: D
+    text: To block all SYN packets
+    explanation: Incorrect. They respond normally.
+  answer:
+  - A
+  explanation: RFC 4987 discusses SYN flood mitigations.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0013
+  difficulty: medium
+  type: single
+  question: Which attack exploits the trust between a client and a rogue DHCP server?
+  choices:
+  - id: A
+    text: A SYN flood against the legitimate DHCP server using spoofed MAC addresses from one host
+    explanation: Incorrect. That would be starvation, not MITM.
+  - id: B
+    text: A Smurf attack
+    explanation: Incorrect. That uses ICMP broadcast.
+  - id: C
+    text: A teardrop attack
+    explanation: Incorrect. That uses overlapping fragments.
+  - id: D
+    text: A rogue DHCP server handing out the attacker as default gateway
+    explanation: Correct. Clients send traffic through the attacker.
+  answer:
+  - D
+  explanation: DHCP snooping blocks rogue DHCP offers on untrusted ports.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0014
+  difficulty: medium
+  type: single
+  question: What is a Smurf attack?
+  choices:
+  - id: A
+    text: A malicious e-mail that contains a link to a fake bank login page for credential theft
+    explanation: Incorrect. That is phishing.
+  - id: B
+    text: A brute-force attack on SSH
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: A cross-site scripting attack
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Spoofed ICMP echo requests to a broadcast address so many hosts reply to the victim
+    explanation: Correct. Broadcast amplification floods the victim.
+  answer:
+  - D
+  explanation: Disabling directed broadcasts (default on modern routers) prevents Smurf attacks.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0015
+  difficulty: medium
+  type: single
+  question: How does an application-layer (layer 7) DDoS differ from a volumetric DDoS?
+  choices:
+  - id: A
+    text: It always sends more bits per second than a volumetric attack against the same target
+    explanation: Incorrect. It is often lower volume.
+  - id: B
+    text: It only targets routers
+    explanation: Incorrect. It targets applications.
+  - id: C
+    text: It uses valid-looking requests to exhaust server resources, often at low bandwidth
+    explanation: Correct. Expensive requests overload applications.
+  - id: D
+    text: It uses malformed IP headers
+    explanation: Incorrect. It uses well-formed requests.
+  answer:
+  - C
+  explanation: Layer 7 attacks are harder to distinguish from legitimate traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0016
+  difficulty: medium
+  type: single
+  question: Which TLS-related attack tries to force a connection to use a weaker protocol version?
+  choices:
+  - id: A
+    text: A SYN flood aimed at exhausting the server's TCP connection table
+    explanation: Incorrect. That is a DoS.
+  - id: B
+    text: A downgrade attack
+    explanation: Correct. The attacker manipulates negotiation to weaker settings.
+  - id: C
+    text: A Smurf attack
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: MAC flooding
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Modern TLS includes downgrade protection; disabling old versions helps.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0017
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit from a switch. What attack is occurring?
+  exhibit: |
+    show mac address-table count  ->  Dynamic Address Count: 131,072 (limit reached)
+    Gi1/0/14: 8,000 new MAC addresses per second, random OUIs
+    Users report traffic being flooded to all ports in VLAN 20
+  choices:
+  - id: A
+    text: MAC flooding to turn the switch into a hub for sniffing
+    explanation: Correct. A full CAM table makes the switch flood unicast frames.
+  - id: B
+    text: ARP spoofing of the default gateway by a host on a different VLAN in the network
+    explanation: Incorrect. The symptom is CAM exhaustion.
+  - id: C
+    text: A SYN flood against a web server
+    explanation: Incorrect. The issue is layer 2.
+  - id: D
+    text: DNS amplification
+    explanation: Incorrect. The issue is layer 2.
+  answer:
+  - A
+  explanation: Port security limiting MACs per port mitigates MAC flooding.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two characteristics help distinguish a DDoS attack from a flash crowd of legitimate users? (Choose two.)
+  choices:
+  - id: A
+    text: Traffic increasing after a marketing campaign launch
+    explanation: Incorrect. That suggests legitimate interest.
+  - id: B
+    text: Abnormal request patterns, such as identical user agents or URLs
+    explanation: Correct. Attack traffic is often uniform.
+  - id: C
+    text: Users completing purchases normally
+    explanation: Incorrect. That suggests real users.
+  - id: D
+    text: Sources from botnet-associated or spoofed addresses
+    explanation: Correct. Source reputation helps.
+  - id: E
+    text: Traffic following normal geographic distribution
+    explanation: Incorrect. That suggests real users.
+  answer:
+  - B
+  - D
+  explanation: Behavior and source analysis separate attacks from legitimate surges.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0019
+  difficulty: hard
+  type: single
+  question: An attacker on the same Wi-Fi network uses ARP poisoning and serves forged certificates. Users see browser warnings
+    and some click through. What is the main risk?
+  choices:
+  - id: A
+    text: The attacker can decrypt and alter traffic of users who accept the forged certificates
+    explanation: Correct. Accepting the certificate completes the MITM.
+  - id: B
+    text: No risk, because HTTPS always prevents MITM no matter what the user does with warnings
+    explanation: Incorrect. Users can bypass warnings.
+  - id: C
+    text: The attacker can only cause a DoS
+    explanation: Incorrect. MITM allows interception.
+  - id: D
+    text: The Wi-Fi network will automatically block the attacker
+    explanation: Incorrect. Not automatically.
+  answer:
+  - A
+  explanation: HSTS and user education reduce click-through risk.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0020
+  difficulty: hard
+  type: single
+  question: Which mitigation addresses IP spoofing used in reflection DDoS attacks at its source?
+  choices:
+  - id: A
+    text: Increasing the victim's bandwidth so that it can absorb all reflected traffic forever
+    explanation: Incorrect. That does not stop spoofing.
+  - id: B
+    text: Disabling TCP on the victim
+    explanation: Incorrect. Not practical and irrelevant.
+  - id: C
+    text: Enabling SNMP on routers
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Ingress filtering (BCP 38) so networks drop packets with forged sources
+    explanation: Correct. Networks drop packets with addresses that could not originate there.
+  answer:
+  - D
+  explanation: Spoofing prevention is a collective internet defense.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc2827
+  - https://attack.mitre.org/techniques/T1498/
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0021
+  difficulty: hard
+  type: single
+  question: Which attack modifies routing information to redirect traffic through an attacker-controlled network?
+  choices:
+  - id: A
+    text: ARP spoofing limited to one broadcast domain on the attacker's own subnet
+    explanation: Incorrect. ARP is local only.
+  - id: B
+    text: SYN flood
+    explanation: Incorrect. That is DoS.
+  - id: C
+    text: BGP hijacking (route hijack)
+    explanation: Correct. False announcements attract traffic.
+  - id: D
+    text: Brute force
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: RPKI route origin validation helps prevent BGP hijacks.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.5-q0022
+  difficulty: hard
+  type: single
+  question: A server shows thousands of connections in the SYN_RECV state from random sources, while bandwidth is low. Which
+    conclusion and mitigation fit best?
+  choices:
+  - id: A
+    text: A normal traffic peak; increase the web server's thread count and do nothing else
+    explanation: Incorrect. Half-open connections from random sources indicate attack.
+  - id: B
+    text: A SYN flood; enable SYN cookies or upstream SYN protection
+    explanation: Correct. Half-open state exhaustion matches a SYN flood.
+  - id: C
+    text: An ARP spoofing attack; enable DAI
+    explanation: Incorrect. The symptom is TCP state.
+  - id: D
+    text: A DNS amplification attack; disable DNS
+    explanation: Incorrect. The traffic is TCP SYN.
+  answer:
+  - B
+  explanation: State exhaustion attacks can succeed without high bandwidth.
+  references: *id001
+  source: original
