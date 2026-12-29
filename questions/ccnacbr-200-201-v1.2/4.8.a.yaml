@@ -1,0 +1,587 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.8.a
+questions:
+- id: ccnacbr-200-201-v1.2-4.8.a-q0001
+  difficulty: easy
+  type: single
+  question: Which field in an Ethernet II header identifies the protocol carried in the payload?
+  choices:
+  - id: A
+    text: Frame check sequence, which is placed at the start of the frame before the destination address
+    explanation: Incorrect. The FCS is a trailer used for error detection.
+  - id: B
+    text: EtherType
+    explanation: Correct. The 2-byte EtherType (e.g. 0x0800 IPv4, 0x86DD IPv6, 0x0806 ARP) names the next protocol.
+  - id: C
+    text: Preamble
+    explanation: Incorrect. The preamble synchronises receivers and carries no protocol information.
+  - id: D
+    text: Source MAC address
+    explanation: Incorrect. The source MAC identifies the sender.
+  answer:
+  - B
+  explanation: 'Ethernet II header: destination MAC (6), source MAC (6), EtherType (2).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0002
+  difficulty: easy
+  type: single
+  question: In the exhibit, which EtherType value is shown and what does it mean?
+  exhibit: |
+    Frame 14: 98 bytes on wire
+    Ethernet II, Src: 00:50:56:a1:22:10, Dst: 00:1b:54:0c:9a:01
+        Destination: 00:1b:54:0c:9a:01
+        Source: 00:50:56:a1:22:10
+        Type: IPv4 (0x0800)
+    Internet Protocol Version 4, Src: 10.104.2.15, Dst: 198.51.100.20
+  choices:
+  - id: A
+    text: 0x86DD, IPv6, because the frame is carrying traffic to an Internet address
+    explanation: Incorrect. 0x86DD would be shown for IPv6.
+  - id: B
+    text: 0x0806, ARP
+    explanation: Incorrect. ARP would show 0x0806.
+  - id: C
+    text: 0x0800, IPv4
+    explanation: Correct. 0x0800 indicates that the payload is an IPv4 packet.
+  - id: D
+    text: 0x8100, VLAN tag
+    explanation: Incorrect. A VLAN tag would show 0x8100 before the inner EtherType.
+  answer:
+  - C
+  explanation: 'Memorise common EtherTypes: 0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6, 0x8100 802.1Q, 0x88CC LLDP.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0003
+  difficulty: easy
+  type: single
+  question: How long is a MAC address?
+  choices:
+  - id: A
+    text: 32 bits (4 bytes), the same length as an IPv4 address so that ARP can map them one to one
+    explanation: Incorrect. IPv4 addresses are 32 bits; MACs are 48.
+  - id: B
+    text: 128 bits (16 bytes)
+    explanation: Incorrect. That is the IPv6 address length.
+  - id: C
+    text: 16 bits (2 bytes)
+    explanation: Incorrect. That is the EtherType length.
+  - id: D
+    text: 48 bits (6 bytes)
+    explanation: Correct. MAC addresses are 48 bits, usually written as six hexadecimal pairs.
+  answer:
+  - D
+  explanation: The first 24 bits form the OUI (vendor identifier).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0004
+  difficulty: easy
+  type: single
+  question: What is the destination MAC address of an Ethernet broadcast frame?
+  choices:
+  - id: A
+    text: ff:ff:ff:ff:ff:ff
+    explanation: Correct. All ones is the broadcast address delivered to all hosts in the Layer 2 domain.
+  - id: B
+    text: 00:00:00:00:00:00, which tells every switch to flood the frame out of all its ports
+    explanation: Incorrect. All zeros is not the broadcast address.
+  - id: C
+    text: 01:00:5e:00:00:01
+    explanation: Incorrect. This is an IPv4 multicast MAC.
+  - id: D
+    text: '33:33:00:00:00:01'
+    explanation: Incorrect. This is an IPv6 multicast MAC.
+  answer:
+  - A
+  explanation: ARP requests and DHCP discovers use the broadcast MAC.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0005
+  difficulty: easy
+  type: single
+  question: Which part of a MAC address identifies the network interface's manufacturer?
+  choices:
+  - id: A
+    text: The last three bytes, which encode the vendor's country of manufacture and model number
+    explanation: Incorrect. The last three bytes are vendor-assigned serial values.
+  - id: B
+    text: The first three bytes (OUI)
+    explanation: Correct. The Organizationally Unique Identifier is assigned to vendors by the IEEE.
+  - id: C
+    text: The EtherType
+    explanation: Incorrect. The EtherType identifies the next protocol.
+  - id: D
+    text: The FCS
+    explanation: Incorrect. The FCS is an error check.
+  answer:
+  - B
+  explanation: OUI lookups can reveal virtual machines (e.g. VMware 00:50:56) or unexpected device types.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0006
+  difficulty: easy
+  type: single
+  question: What is the purpose of the frame check sequence (FCS) at the end of an Ethernet frame?
+  choices:
+  - id: A
+    text: Encrypting the frame payload so that other hosts on the same switch cannot read it
+    explanation: Incorrect. Ethernet does not encrypt with the FCS.
+  - id: B
+    text: Identifying the VLAN
+    explanation: Incorrect. VLANs are identified by 802.1Q tags.
+  - id: C
+    text: Detecting transmission errors in the frame
+    explanation: Correct. The FCS is a CRC-32 value used to detect corrupted frames.
+  - id: D
+    text: Carrying the source IP address
+    explanation: Incorrect. IP addresses are in the IP header.
+  answer:
+  - C
+  explanation: Captures often omit the FCS because the NIC strips it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0007
+  difficulty: medium
+  type: single
+  question: In the exhibit, the source MAC begins with 00:50:56. What can the analyst infer?
+  exhibit: |
+    Frame 14: 98 bytes on wire
+    Ethernet II, Src: 00:50:56:a1:22:10, Dst: 00:1b:54:0c:9a:01
+        Destination: 00:1b:54:0c:9a:01
+        Source: 00:50:56:a1:22:10
+        Type: IPv4 (0x0800)
+    Internet Protocol Version 4, Src: 10.104.2.15, Dst: 198.51.100.20
+  choices:
+  - id: A
+    text: The sender is the default gateway, because gateway MAC addresses always start with 00:50:56
+    explanation: Incorrect. No OUI is reserved for gateways.
+  - id: B
+    text: The frame is a broadcast
+    explanation: Incorrect. The destination is unicast.
+  - id: C
+    text: The MAC address is spoofed
+    explanation: Incorrect. An OUI alone does not prove spoofing.
+  - id: D
+    text: The sender is probably a VMware virtual machine
+    explanation: Correct. 00:50:56 is a VMware OUI, so the host is likely virtual.
+  answer:
+  - D
+  explanation: OUIs give context, but MACs can be changed, so treat them as hints.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0008
+  difficulty: medium
+  type: single
+  question: A host in 10.104.2.0/24 sends a packet to 198.51.100.20 on the Internet. Whose MAC address appears as the destination in the frame on the local segment?
+  choices:
+  - id: A
+    text: The default gateway's MAC address
+    explanation: Correct. Off-subnet packets are framed to the router, which forwards them.
+  - id: B
+    text: The MAC address of 198.51.100.20, which the host learns by sending an ARP request across the Internet
+    explanation: Incorrect. ARP does not cross routers.
+  - id: C
+    text: The broadcast MAC address
+    explanation: Incorrect. Unicast IP traffic uses the gateway's unicast MAC.
+  - id: D
+    text: The host's own MAC address
+    explanation: Incorrect. The source, not the destination, is the host's MAC.
+  answer:
+  - A
+  explanation: Layer 2 addresses change at each hop; Layer 3 addresses stay end to end (without NAT).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two EtherType values indicate frames that are not IP packets? (Choose two.)
+  choices:
+  - id: A
+    text: '0x0806'
+    explanation: Correct. 0x0806 is ARP.
+  - id: B
+    text: '0x0800'
+    explanation: Incorrect. 0x0800 is IPv4.
+  - id: C
+    text: '0x88CC'
+    explanation: Correct. 0x88CC is LLDP.
+  - id: D
+    text: '0x86DD'
+    explanation: Incorrect. 0x86DD is IPv6.
+  - id: E
+    text: 0x0800 with an 802.1Q tag in front
+    explanation: Incorrect. The inner EtherType is still IPv4.
+  answer:
+  - A
+  - C
+  explanation: Non-IP Layer 2 protocols (ARP, LLDP, CDP, STP) often reveal topology and can be abused.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0010
+  difficulty: medium
+  type: single
+  question: What does an EtherType of 0x8100 indicate?
+  choices:
+  - id: A
+    text: A jumbo frame that is larger than 9,000 bytes and must be fragmented by the receiving host
+    explanation: Incorrect. 0x8100 does not indicate jumbo frames.
+  - id: B
+    text: An 802.1Q VLAN tag follows, then the real EtherType
+    explanation: Correct. 0x8100 is the Tag Protocol Identifier for 802.1Q.
+  - id: C
+    text: An ARP reply
+    explanation: Incorrect. ARP is 0x0806.
+  - id: D
+    text: An IPv6 packet
+    explanation: Incorrect. IPv6 is 0x86DD.
+  answer:
+  - B
+  explanation: 'The tag adds 4 bytes: TPID 0x8100 and a TCI with PCP, DEI and the 12-bit VLAN ID.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0011
+  difficulty: medium
+  type: single
+  question: A frame shows two 802.1Q tags (0x8100) stacked before the IP header, arriving from an access port. Which attack does this suggest?
+  choices:
+  - id: A
+    text: ARP spoofing, because two VLAN tags allow the attacker to claim two different IP addresses at once
+    explanation: Incorrect. Double tags relate to VLAN hopping, not ARP.
+  - id: B
+    text: A SYN flood
+    explanation: Incorrect. SYN floods are a TCP attack.
+  - id: C
+    text: VLAN hopping by double tagging
+    explanation: Correct. The outer tag is stripped by the first switch, and the inner tag sends the frame into another VLAN.
+  - id: D
+    text: DNS tunnelling
+    explanation: Incorrect. DNS tunnelling is an application-layer technique.
+  answer:
+  - C
+  explanation: Mitigate with a native VLAN not used by hosts and disabling DTP on access ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0012
+  difficulty: medium
+  type: single
+  question: Why can't an analyst use MAC addresses in a PCAP captured at a server to identify a remote attacker on the Internet?
+  choices:
+  - id: A
+    text: MAC addresses are encrypted by TCP before they leave the attacker's network
+    explanation: Incorrect. TCP does not encrypt Ethernet headers.
+  - id: B
+    text: Servers do not record MAC addresses
+    explanation: Incorrect. Captures include MACs; they are just local.
+  - id: C
+    text: Remote hosts do not have MAC addresses
+    explanation: Incorrect. They do, but only on their own segment.
+  - id: D
+    text: MAC addresses are rewritten at every routed hop
+    explanation: Correct. The source MAC at the server belongs to the last router, not the remote host.
+  answer:
+  - D
+  explanation: MACs are useful only within the same Layer 2 domain.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0013
+  difficulty: medium
+  type: single
+  question: What is the minimum Ethernet frame size (without preamble), and what happens to smaller payloads?
+  choices:
+  - id: A
+    text: 64 bytes; short frames are padded
+    explanation: Correct. Payloads below 46 bytes are padded to reach the minimum frame size.
+  - id: B
+    text: 1,518 bytes; smaller frames are discarded by every switch as runts
+    explanation: Incorrect. 1,518 is the classic maximum, not the minimum.
+  - id: C
+    text: 20 bytes; no padding is used
+    explanation: Incorrect. 20 bytes is the IPv4 header minimum.
+  - id: D
+    text: 9,000 bytes; jumbo frames are mandatory
+    explanation: Incorrect. Jumbo frames are optional.
+  answer:
+  - A
+  explanation: Frames shorter than 64 bytes on the wire are runts and usually indicate errors or collisions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0014
+  difficulty: medium
+  type: single
+  question: Which Wireshark display filter shows frames sent by MAC address 00:50:56:a1:22:10?
+  choices:
+  - id: A
+    text: ip.src == 00:50:56:a1:22:10, since Wireshark converts MAC addresses to IP addresses for filtering
+    explanation: Incorrect. ip.src expects an IP address.
+  - id: B
+    text: eth.src == 00:50:56:a1:22:10
+    explanation: Correct. eth.src matches the source MAC address.
+  - id: C
+    text: arp.opcode == 1
+    explanation: Incorrect. This matches ARP requests only.
+  - id: D
+    text: eth.type == 00:50:56:a1:22:10
+    explanation: Incorrect. eth.type is the EtherType value.
+  answer:
+  - B
+  explanation: eth.addr matches either source or destination MAC.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0015
+  difficulty: medium
+  type: single
+  question: A capture shows frames whose destination MAC is 01:00:5e:00:00:fb. What type of traffic is this?
+  choices:
+  - id: A
+    text: A unicast frame sent to a network card made by a vendor with OUI 01:00:5e
+    explanation: Incorrect. The least significant bit of the first byte (01) marks multicast.
+  - id: B
+    text: An Ethernet broadcast
+    explanation: Incorrect. Broadcast is ff:ff:ff:ff:ff:ff.
+  - id: C
+    text: IPv4 multicast (mapped from 224.0.0.251, mDNS)
+    explanation: Correct. 01:00:5e is the IPv4 multicast MAC prefix; the low 23 bits map from the group address.
+  - id: D
+    text: A VLAN tag
+    explanation: Incorrect. VLAN tags are identified by EtherType, not MAC.
+  answer:
+  - C
+  explanation: The I/G bit (least significant bit of the first byte) distinguishes group from individual addresses.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What does this sequence suggest?
+  exhibit: |
+    Switch port Gi1/0/12, 2 seconds of capture:
+    Src: 3a:91:0c:7e:11:02  Dst: ff:ff:ff:ff:ff:ff  Type: IPv4
+    Src: d2:44:85:1f:9b:6c  Dst: ff:ff:ff:ff:ff:ff  Type: IPv4
+    Src: 7e:0a:33:c8:52:e1  Dst: ff:ff:ff:ff:ff:ff  Type: IPv4
+    ... 41,880 frames with distinct random source MAC addresses
+  choices:
+  - id: A
+    text: Normal DHCP traffic from one host that has requested addresses for many virtual network interfaces
+    explanation: Incorrect. DHCP does not create thousands of source MACs per second.
+  - id: B
+    text: A DNS amplification attack
+    explanation: Incorrect. This is a Layer 2 pattern, not DNS.
+  - id: C
+    text: An STP topology change
+    explanation: Incorrect. STP uses BPDUs, not random-source frames.
+  - id: D
+    text: MAC flooding to overflow the switch's CAM table
+    explanation: Correct. Thousands of random source MACs from one port fill the table, forcing the switch to flood traffic.
+  answer:
+  - D
+  explanation: Port security limits MACs per port and blocks flooding attacks that enable sniffing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0017
+  difficulty: hard
+  type: single
+  question: An analyst notices that a single source MAC address appears with source IPs 10.104.3.20, 10.104.3.21 and 10.104.3.22 in frames on the same VLAN, none of which are routed. What could explain this?
+  choices:
+  - id: A
+    text: One device is using several IP addresses, possibly spoofing or acting as a man-in-the-middle
+    explanation: Correct. One local MAC claiming many local IPs can indicate spoofing or a multi-homed device.
+  - id: B
+    text: Normal behaviour of the default gateway forwarding packets from remote networks onto the VLAN
+    explanation: Incorrect. The scenario states the traffic is local, not routed.
+  - id: C
+    text: A broadcast storm
+    explanation: Incorrect. A storm involves broadcast destinations, not one MAC with many IPs.
+  - id: D
+    text: The switch rewrote the MAC addresses
+    explanation: Incorrect. Switches do not rewrite source MACs.
+  answer:
+  - A
+  explanation: Check for secondary addresses, virtualisation or ARP spoofing; compare with DHCP and ARP tables.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two Ethernet header observations suggest that a frame was crafted rather than produced by a normal host stack? (Choose two.)
+  choices:
+  - id: A
+    text: A unicast destination MAC belonging to the gateway
+    explanation: Incorrect. This is normal for off-subnet traffic.
+  - id: B
+    text: A source MAC that is a multicast or broadcast address
+    explanation: Correct. Group addresses are not valid as sources.
+  - id: C
+    text: An EtherType of 0x0800 followed by a valid IPv4 header
+    explanation: Incorrect. This is normal.
+  - id: D
+    text: An EtherType value that does not match the payload actually present
+    explanation: Correct. Mismatches indicate crafted or malformed frames.
+  - id: E
+    text: A VMware OUI on a virtual machine
+    explanation: Incorrect. This is normal for virtual machines.
+  answer:
+  - B
+  - D
+  explanation: Invalid field combinations are strong indicators of packet crafting.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0019
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the most likely explanation?
+  exhibit: |
+    Ethernet II, Src: 00:1b:54:0c:9a:01, Dst: 00:50:56:a1:30:07
+        Type: 802.1Q Virtual LAN (0x8100)
+    802.1Q Virtual LAN, PRI: 0, DEI: 0, ID: 30
+        Type: IPv4 (0x0800)
+    Internet Protocol Version 4, Src: 10.104.30.1, Dst: 10.104.30.57
+  choices:
+  - id: A
+    text: A double-tagged VLAN hopping attack against VLAN 30 from an access port on the switch
+    explanation: Incorrect. There is only one tag.
+  - id: B
+    text: An 802.1Q-tagged frame on a trunk; the VLAN ID is 30 and the inner protocol is IPv4
+    explanation: Correct. TPID 0x8100 introduces a tag with VLAN 30, then EtherType 0x0800.
+  - id: C
+    text: An ARP request in VLAN 30
+    explanation: Incorrect. The inner type is IPv4, not ARP.
+  - id: D
+    text: A frame with an invalid EtherType
+    explanation: Incorrect. 0x8100 is valid for 802.1Q.
+  answer:
+  - B
+  explanation: Captures on trunks or SPAN with tags preserved show VLAN IDs, which helps map hosts to segments.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0020
+  difficulty: hard
+  type: single
+  question: A packet capture on a host shows frames with destination MAC addresses of other hosts that should not be sent to this port. The host is on a normal access port with no SPAN or hub. Which condition most likely causes this?
+  choices:
+  - id: A
+    text: The host's IP address is in the 10.0.0.0/8 range
+    explanation: Incorrect. Addressing does not cause frame delivery.
+  - id: B
+    text: The frames use EtherType 0x0800
+    explanation: Incorrect. Every IPv4 frame uses this.
+  - id: C
+    text: The switch is flooding because its MAC table is full or does not yet know the destination
+    explanation: Correct. Unknown unicast flooding delivers frames to all ports in the VLAN.
+  - id: D
+    text: The NIC uses a VMware OUI
+    explanation: Incorrect. The OUI does not affect switching.
+  answer:
+  - C
+  explanation: Unexpected frames at a host can result from flooding (for example after a CAM overflow attack) or from monitoring configurations.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0021
+  difficulty: hard
+  type: single
+  question: An analyst sees a frame with EtherType 0x0800 but the bytes following the Ethernet header start with 0x60. What is wrong?
+  choices:
+  - id: A
+    text: Nothing; 0x60 is the normal first byte of every IPv4 header when options are present
+    explanation: Incorrect. IPv4 headers start with 0x4 (version 4), typically 0x45.
+  - id: B
+    text: The frame is an ARP reply
+    explanation: Incorrect. ARP uses EtherType 0x0806.
+  - id: C
+    text: The VLAN tag is missing
+    explanation: Incorrect. VLAN tags are optional.
+  - id: D
+    text: The payload starts with IP version 6, contradicting the IPv4 EtherType
+    explanation: Correct. 0x6 in the first nibble indicates IPv6; an IPv4 EtherType should be followed by 0x4.
+  answer:
+  - D
+  explanation: Header consistency checks catch malformed or evasive packets.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.a-q0022
+  difficulty: medium
+  type: single
+  question: A frame's source MAC address has the second-least-significant bit of the first byte set, for example 02:42:ac:11:00:05. What does this indicate?
+  choices:
+  - id: A
+    text: A locally administered address, assigned by software rather than burned in by a vendor
+    explanation: Correct. The U/L bit marks addresses set by an administrator, container runtime or randomisation feature.
+  - id: B
+    text: A multicast address that is being used illegally as the source of a frame from a host
+    explanation: Incorrect. Multicast is indicated by the least significant bit, not the second one.
+  - id: C
+    text: A broadcast frame
+    explanation: Incorrect. Broadcast is all ones in the destination.
+  - id: D
+    text: An IPv6 neighbour advertisement
+    explanation: Incorrect. MAC bits do not indicate the upper-layer protocol.
+  answer:
+  - A
+  explanation: Locally administered MACs are common for containers, VMs and privacy randomisation, so OUI lookups do not apply to them.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc7042
+  source: original
