@@ -1,0 +1,46 @@
+id: win-lab-06-03-02-azure-availability-bastion-jit
+title: "Azure VM Availability and Secure Access: Availability Set vs Zone, Bastion Developer and Just-in-Time RDP"
+track: windows-server
+module: 06-hybrid-and-azure/03-azure-iaas-vms
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802 3.2.c Manage availability sets and zones (confirm on learn.microsoft.com)"
+  - "Modern AZ-802 3.2.d Manage just-in-time (JIT) VM access and Azure Bastion"
+objectives:
+  - "az-802:3.2.c"
+  - "az-802:3.2.d"
+scope: modern
+platforms: [physical]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Azure subscription you own (ideally a dedicated lab subscription); Owner, or Contributor + Security Admin"
+  - "Defender for Servers Plan 2 for JIT (30-day trial on first enablement, then billed per server-hour; set back to Free at cleanup)"
+  - "Azure Bastion Developer SKU (free, limited regions); fallback Bastion Basic adds an hourly charge and a Standard public IP"
+  - "PowerShell 7.2+ with Az (Az.Compute, Az.Network, Az.Security) and the Bicep CLI; RDP client"
+  - "Cost drivers: three Standard_B2s_v2 Windows VMs while running, three Standard SSD OS disks, one Standard public IP"
+  - "Not CML-Free compatible: cloud-only lab"
+summary: >-
+  Two VMs in an aligned availability set and one zonal VM show fault/update domain and zone placement; Bastion
+  Developer gives browser RDP without public IPs; JIT on the zonal VM's NSG replaces a permanently open RDP port.
+nodes:
+  - {name: AZURE, type: cloud, image: "Azure region with availability zones", role: "rg-lab-0603-02"}
+  - {name: VNET-LAB, type: switch, image: "Azure virtual network", role: "vnet-lab 10.20.0.0/16, snet-servers 10.20.1.0/24"}
+  - {name: vm-app01, type: vm, image: "Windows Server 2025 Datacenter (Marketplace)", role: "avset-app, 10.20.1.11", config: scripts/main.bicep}
+  - {name: vm-app02, type: vm, image: "Windows Server 2025 Datacenter (Marketplace)", role: "avset-app, 10.20.1.12", config: scripts/main.bicep}
+  - name: vm-ws03
+    type: vm
+    image: "Windows Server 2025 Datacenter (Marketplace)"
+    role: "Zone 1, 10.20.1.13 + Standard public IP, NIC NSG with JIT"
+    config: scripts/main.bicep
+  - {name: BASTION, type: controller, image: "Azure Bastion Developer", role: "Browser RDP to private IPs"}
+  - {name: ADMIN, type: workstation, image: "PowerShell 7 + Az, browser, RDP client", role: "Learner workstation (public egress shown as 203.0.113.50)"}
+links:
+  - {a: "vm-app01:nic", b: "VNET-LAB:snet-servers", subnet: "10.20.1.0/24"}
+  - {a: "vm-app02:nic", b: "VNET-LAB:snet-servers", subnet: "10.20.1.0/24"}
+  - {a: "vm-ws03:nic", b: "VNET-LAB:snet-servers", subnet: "10.20.1.0/24"}
+  - {a: "BASTION:vnet", b: "VNET-LAB:shared", note: "Developer SKU attaches to the VNet without a dedicated subnet"}
+  - {a: "ADMIN:https", b: "BASTION:portal", note: "TLS 443 via the Azure portal"}
+  - {a: "ADMIN:rdp", b: "vm-ws03:public-ip", note: "RDP 3389 only during an approved JIT window"}
+  - {a: "VNET-LAB:uplink", b: "AZURE:region"}
