@@ -1,0 +1,17 @@
+# Lab 04-07 - the colleague's first draft of the rule set (three detection bugs; see README section 11)
+# --- TCP flag anomalies (4.8.d) - "flags" without a modifier is an exact match
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB SCAN TCP NULL scan (no flags)"; flags:0; threshold:type limit, track by_src, count 1, seconds 300; classtype:attempted-recon; sid:9007001; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB SCAN TCP FIN-based scan (FIN or Xmas)"; flags:F; flow:stateless; threshold:type limit, track by_src, count 1, seconds 300; classtype:attempted-recon; sid:9007002; rev:1;)
+# --- fragmentation (4.8.b) - decoder event raised by the defragmenter
+alert ip any any -> any any (msg:"LAB EVASION IPv4 overlapping fragments"; decode-event:ipv4.frag_overlap; classtype:protocol-command-decode; sid:9007004; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB WEB path traversal to /etc/passwd"; flow:established,to_server; http.uri; content:"/etc/passwd"; classtype:web-application-attack; sid:9007005; rev:1;)
+# --- ICMP tunnel (4.8.f) - echo requests far larger than ping defaults
+alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB TUNNEL oversized ICMP echo request payload"; itype:8; dsize:>256; threshold:type limit, track by_src, count 1, seconds 300; classtype:policy-violation; sid:9007006; rev:1;)
+# --- DNS tunnel (4.8.g) - a label of 40+ base32 characters
+alert dns $HOME_NET any -> any any (msg:"LAB TUNNEL DNS query with long base32 label"; dns.query; pcre:"/(^|\.)[A-Z2-7]{40,}\./"; threshold:type limit, track by_src, count 1, seconds 300; classtype:policy-violation; sid:9007007; rev:1;)
+# --- non-DNS traffic on UDP 53 (4.8.e)
+alert udp $HOME_NET any -> $EXTERNAL_NET 53 (msg:"LAB POLICY UDP 53 to external host that is not a resolver"; flow:to_server; threshold:type limit, track by_src, count 1, seconds 300; classtype:policy-violation; sid:9007008; rev:1;)
+# --- SMTP header impersonation (4.8.h) - our own domain in From: on mail arriving from outside
+alert smtp $EXTERNAL_NET any -> $HOME_NET 25 (msg:"LAB MAIL external message with internal From domain"; flow:established,to_server; content:"|0d 0a|From:"; content:"@corp.example.com>"; within:60; classtype:social-engineering; sid:9007009; rev:1;)
+# --- HTTP/2 (4.8.i) - same keyword covers HTTP/1.x and HTTP/2 in Suricata 7
+alert http2 any any -> $HOME_NET any (msg:"LAB WEB HTTP/2 cleartext prior-knowledge request"; flow:established,to_server; content:"PRI * HTTP/2.0"; depth:14; classtype:protocol-command-decode; sid:9007010; rev:1;)

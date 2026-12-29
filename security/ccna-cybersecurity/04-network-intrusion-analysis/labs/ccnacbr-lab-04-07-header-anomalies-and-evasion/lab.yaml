@@ -1,0 +1,53 @@
+id: ccnacbr-lab-04-07-header-anomalies-and-evasion
+title: "Header anomalies and evasion: ARP/RA spoofing, stealth scans, fragment overlap, tunnels, spoofed mail, SNI/DNS and h2c"
+track: security
+module: 04-network-intrusion-analysis
+level: advanced
+difficulty: expert
+estimated_time_minutes: 270
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 4.7 Identify key elements in an intrusion from a given PCAP file"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.8 Interpret the fields in protocol headers as related to intrusion analysis"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.10 Interpret basic regular expressions"
+objectives:
+  - "ccnacbr-200-201-v1.2:4.7.a"
+  - "ccnacbr-200-201-v1.2:4.7.b"
+  - "ccnacbr-200-201-v1.2:4.7.c"
+  - "ccnacbr-200-201-v1.2:4.7.d"
+  - "ccnacbr-200-201-v1.2:4.7.e"
+  - "ccnacbr-200-201-v1.2:4.7.f"
+  - "ccnacbr-200-201-v1.2:4.8.a"
+  - "ccnacbr-200-201-v1.2:4.8.b"
+  - "ccnacbr-200-201-v1.2:4.8.c"
+  - "ccnacbr-200-201-v1.2:4.8.d"
+  - "ccnacbr-200-201-v1.2:4.8.e"
+  - "ccnacbr-200-201-v1.2:4.8.f"
+  - "ccnacbr-200-201-v1.2:4.8.g"
+  - "ccnacbr-200-201-v1.2:4.8.h"
+  - "ccnacbr-200-201-v1.2:4.8.i"
+  - "ccnacbr-200-201-v1.2:4.8.j"
+  - "ccnacbr-200-201-v1.2:4.10"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V, KVM or VMware Workstation"
+  - "Ubuntu 24.04 LTS (free) with suricata 7, tshark 4.x, jq, tcpreplay (all free, apt)"
+  - "Python 3 with scapy 2.5+ (pip, free) to generate the capture and run the header checks"
+summary: >-
+  Analyse one synthetic capture with twelve header-level attacks and evasions: CAM flood, ARP cache poisoning, rogue
+  IPv6 RA, NULL/FIN/Xmas scans, a forged RST with the wrong TTL, overlapping IPv4 fragments, ICMP and DNS tunnels,
+  non-DNS data on UDP 53, an SMTP sender mismatch, SNI/Host values no DNS answer explains, and an h2c request.
+  Detect each with tshark fields, Suricata rules and two scripted header checks; repair a draft rule set and a
+  defragmentation policy that hides the fragment attack.
+nodes:
+  - name: ANALYST1
+    type: workstation
+    image: "Ubuntu 24.04 LTS (suricata, tshark, jq, python3 + scapy)"
+    role: "Analysis VM; optional live part replays the capture to SENSOR1"
+    config: scripts/gen_anomalies.py
+  - {name: SENSOR1, type: server, image: "Ubuntu 24.04 LTS (suricata on eth1, promiscuous)", role: "Optional live sensor for the replay"}
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet0407)", role: "Isolated replay segment"}
+links:
+  - {a: "ANALYST1:eth1", b: "LAB-NET:port1", note: "tcpreplay output, no IP"}
+  - {a: "SENSOR1:eth1", b: "LAB-NET:port2", note: "sniffing interface, no IP"}
