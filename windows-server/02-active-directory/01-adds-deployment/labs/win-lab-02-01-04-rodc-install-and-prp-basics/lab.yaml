@@ -1,0 +1,52 @@
+id: win-lab-02-01-04-rodc-install-and-prp-basics
+title: RODC Basics - Direct RODC Installation, Password Replication Policy Lists, Prepopulation and Compromise Response
+track: windows-server
+module: 02-active-directory/01-adds-deployment
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "AZ-802: Deploy Read-Only Domain Controllers (RODCs); manage account security on an RODC (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-742: Install and configure domain controllers - RODC (retired 2021-01-31)"
+objectives:
+  - "az-802:1.1.c"
+  - "az-802:1.1.d"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 evaluation (180 days, Microsoft Evaluation Center) for DC01 and RODC01; 2022 also works"
+  - "Windows 11 Enterprise evaluation (90 days) for CL01 (optional - a member server works too)"
+  - "Forest corp.example.com from win-lab-02-01-first-domain-controller (DC01 only is enough)"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free); about 10 GB RAM for three VMs"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  Install RODC01 directly (one-step, as Domain Admin) next to DC01, read the default allowed and denied PRP lists,
+  add an RODC-specific allow group, prepopulate a user and a computer, watch the revealed and authenticated lists
+  grow, and rehearse the response to a stolen RODC by resetting exactly the revealed accounts.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - forest root DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "Writable DC/DNS/GC, all FSMO roles - 10.0.100.10"
+    config: scripts/Get-LabRodcSecretReport.ps1
+  - name: RODC01
+    type: server
+    image: "Windows Server 2025 Server Core"
+    os: "Windows Server 2025"
+    role: "Read-only DC, read-only DNS, GC - 10.0.100.12"
+    config: scripts/Install-LabRodcDirect.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise 24H2/25H2 (evaluation), domain joined"
+    os: "Windows 11"
+    role: "Test client - 10.0.100.50"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VMware VMnet / VirtualBox NAT Network"
+    role: "10.0.100.0/24, gateway 10.0.100.1"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "RODC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

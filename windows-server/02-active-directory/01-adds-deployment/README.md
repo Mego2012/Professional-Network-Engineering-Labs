@@ -298,6 +298,7 @@ Microsoft Entra Connect Sync; the lighter alternative is Microsoft Entra Cloud S
 | [win-lab-02-01-first-domain-controller](labs/win-lab-02-01-first-domain-controller/README.md) | 1 Fundamentals | Build forest `corp.example.com` on DC01, add DC02 as a second GC/DNS DC, verify locator records and replication, and fix DNS/time faults |
 | [win-lab-02-01-02-branch-rodc-prp](labs/win-lab-02-01-02-branch-rodc-prp/README.md) | 2 Intermediate | Branch site BR2 with a staged RODC, password replication policy, delegated RODC administration, prepopulation and a WAN-failure logon test |
 | [win-lab-02-01-03-dc-failure-metadata-cleanup](labs/win-lab-02-01-03-dc-failure-metadata-cleanup/README.md) | 3 Advanced | Permanent DC failure: FSMO seizure, ntdsutil metadata and DNS cleanup, DC rebuild from IFM and the faults of an incomplete recovery |
+| [win-lab-02-01-04-rodc-install-and-prp-basics](labs/win-lab-02-01-04-rodc-install-and-prp-basics/README.md) | 1 Fundamentals | Direct RODC installation, default and RODC-specific PRP lists, prepopulation, revealed vs authenticated accounts, and a stolen-RODC reset drill |
 
 Previous: [Module 01-02](../../01-fundamentals/02-powershell-administration/README.md) · Next: [Module 02-02 — OUs, Users and Groups](../02-ous-users-and-groups/README.md).
 
