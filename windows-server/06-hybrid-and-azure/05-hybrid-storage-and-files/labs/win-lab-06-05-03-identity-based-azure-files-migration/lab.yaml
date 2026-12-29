@@ -1,0 +1,45 @@
+id: win-lab-06-05-03-identity-based-azure-files-migration
+title: "Identity-Based Azure Files and an ACL-Preserving Migration - AD DS Authentication, Share RBAC, Windows ACLs and Access Tickets"
+track: windows-server
+module: 06-hybrid-and-azure/05-hybrid-storage-and-files
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 5.1.a Create and manage Azure file shares; 5.1.b Manage permissions for Azure file shares"
+  - "Modern AZ-802 5.1.f Migrate from file shares to Azure Files (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:5.1.a"
+  - "az-802:5.1.b"
+  - "az-802:5.1.f"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Azure subscription you own; cost drivers: one Standard_LRS StorageV2 account with a few hundred MiB (cents per day)"
+  - "AzFilesHybrid PowerShell module (free, GitHub Azure-Samples) and Az PowerShell 12.x+"
+  - "Windows Server 2025 evaluation x2 (DC01, SRV-FS01) and Windows 11 Enterprise evaluation (CL01), all free"
+  - "Optional: Microsoft Entra Connect Sync for per-group share-level roles; the lab works with the default share-level permission"
+  - "Hypervisor: Hyper-V, VirtualBox or VMware Workstation; outbound TCP 445 and HTTPS 443"
+summary: >-
+  Join a storage account to corp.example.com with AzFilesHybrid, set the default share-level permission, migrate the
+  Finance share with Robocopy keeping NTFS ACLs, cut users over with a drive-map GPO, then solve four injected access
+  tickets (share-level permission, broken ACL migration, group membership, Kerberos ticket) against measurable criteria.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS corp.example.com, 10.0.100.10"}
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2025 evaluation"
+    role: "Old file server D:\\Finance, migration host, 10.0.100.40"
+    config: scripts/Invoke-LabAzFilesTicket.ps1
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Finance user client, 10.0.100.50"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "rg-lab-06-05-03: stlabid<suffix>, share finance, AD DS identity source"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "LAB-SW:uplink", b: "AZURE:nat0", note: "TCP 445 and HTTPS 443"}
