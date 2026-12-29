@@ -1,0 +1,40 @@
+id: ccst-lab-02-13-wireless-security-assessment
+title: "SoHo wireless security assessment of your own AP: audit script, WPA3-SAE hardening, guest/IoT VLANs and five faults"
+track: security
+module: 02-network-security-concepts
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.4 Set up a secure wireless SoHo network (MAC address filtering, encryption standards and protocols, SSID)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.4"
+scope: exam
+platforms: [physical, virtualbox]
+validation_status: static-review
+requirements:
+  - "Any workstation with Python 3.10+ for the audit part (standard library only, free) - the paper audit needs no Wi-Fi hardware"
+  - "For the build part: Ubuntu 24.04 PC/laptop with a USB Wi-Fi adapter that supports AP mode and three BSSIDs (hostapd, free)"
+  - "Ubuntu Server 24.04 VM or second PC as GW1 (nftables, dnsmasq - free) with two network interfaces, one of them able to carry 802.1Q tags"
+  - "Three Wi-Fi clients you own: one with WPA3-SAE support, one phone, and one WPA2-only legacy device"
+  - "Optional: the RAD1 FreeRADIUS VM from Lab 02-08 for the enterprise-SSID fault"
+summary: >-
+  Defensive audit and hardening of a SoHo network you own. A standard-library script audits a deliberately weak
+  hostapd.conf, a synthetic router settings export and a log excerpt (WPS, WEP/TKIP/WPA1, PMF off, open guest on the
+  staff LAN, hidden SSID and MAC filter treated as controls, default admin password, WAN admin, UPnP, DMZ host, old
+  firmware). The learner explains why SSID hiding and MAC filtering are not controls, rebuilds the AP as WPA3-SAE with
+  PMF required, an isolated guest VLAN and a documented WPA2 legacy IoT SSID behind an nftables gateway, re-audits to
+  zero findings above INFO and fixes five injected post-hardening faults.
+nodes:
+  - {name: AP1, type: access-point, image: "Ubuntu 24.04 + USB Wi-Fi (hostapd 2.10)", role: "Bridging AP, 3 SSIDs",
+     config: configs/hostapd-hardened.conf}
+  - {name: GW1, type: router, image: "Ubuntu Server 24.04 LTS (nftables, dnsmasq)", role: "Gateway, DHCP, zone policy", config: configs/gw1-nftables.conf}
+  - {name: CL1, type: workstation, image: "Windows 11 / Ubuntu laptop (WPA3-capable)", role: "Staff client"}
+  - {name: CL2, type: workstation, image: "Phone", role: "Guest client"}
+  - {name: CL3, type: workstation, image: "WPA2-only legacy device (old printer, smart plug, old tablet)", role: "Legacy IoT client"}
+  - {name: ANALYST, type: workstation, image: "Any OS with Python 3.10+", role: "Audit workstation", config: scripts/wifi_config_audit.py}
+links:
+  - {a: "AP1:eth0", b: "GW1:eth1", subnet: "802.1Q trunk VLAN 10/30/40"}
+  - {a: "CL1:wlan0", b: "AP1:wlan0", subnet: "192.168.10.0/24", note: "SHOP-STAFF, VLAN 10"}
+  - {a: "CL2:wlan0", b: "AP1:wlan0_1", subnet: "192.168.30.0/24", note: "SHOP-GUEST, VLAN 30"}
+  - {a: "CL3:wlan0", b: "AP1:wlan0_2", subnet: "192.168.40.0/24", note: "SHOP-IOT, VLAN 40"}

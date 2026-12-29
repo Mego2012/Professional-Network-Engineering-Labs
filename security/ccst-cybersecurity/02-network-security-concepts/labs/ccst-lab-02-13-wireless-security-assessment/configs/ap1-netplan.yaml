@@ -1,0 +1,28 @@
+# /etc/netplan/60-ap1.yaml on AP1 - 802.1Q trunk to GW1 and one bridge per SSID.
+# AP1 is a bridge only: it routes nothing. Its management address lives in the staff VLAN.
+network:
+  version: 2
+  ethernets:
+    eth0: {}
+  vlans:
+    eth0.10: {id: 10, link: eth0}
+    eth0.30: {id: 30, link: eth0}
+    eth0.40: {id: 40, link: eth0}
+  bridges:
+    br-staff:
+      interfaces: [eth0.10]
+      addresses: [192.168.10.5/24]
+      routes:
+        - {to: default, via: 192.168.10.1}
+      nameservers: {addresses: [192.168.10.1]}
+      parameters: {stp: false}
+    br-guest:
+      interfaces: [eth0.30]
+      dhcp4: false
+      link-local: []
+      parameters: {stp: false}
+    br-iot:
+      interfaces: [eth0.40]
+      dhcp4: false
+      link-local: []
+      parameters: {stp: false}

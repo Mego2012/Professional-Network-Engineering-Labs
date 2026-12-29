@@ -44,7 +44,7 @@ network security (14).
 | 2.1 TCP/IP protocol vulnerabilities | 02 | Lab 02-01 | Lab 02-06 | Lab 02-10 |
 | 2.2 Network addresses and security | 02 | Lab 02-02 | Lab 02-07 | Lab 02-11 |
 | 2.3 Network infrastructure and technologies | 02 | Lab 02-03 | Lab 02-07 | Lab 02-10 |
-| 2.4 Secure wireless SoHo network | 02 | Lab 02-04 | Lab 02-08 | Lab 02-13 (planned) |
+| 2.4 Secure wireless SoHo network | 02 | Lab 02-04 | Lab 02-08 | [Lab 02-13](02-network-security-concepts/labs/ccst-lab-02-13-wireless-security-assessment/README.md) |
 | 2.5 Secure access technologies | 02 | Lab 02-05 | Labs 02-07, 02-09 | Labs 02-11, 02-12 |
 
 ## Lab environment
