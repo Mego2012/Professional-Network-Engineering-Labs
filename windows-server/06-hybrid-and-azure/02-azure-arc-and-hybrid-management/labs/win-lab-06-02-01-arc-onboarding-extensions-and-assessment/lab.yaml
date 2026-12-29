@@ -1,0 +1,50 @@
+id: win-lab-06-02-01-arc-onboarding-extensions-and-assessment
+title: Azure Arc Onboarding - Connected Machine Agent, First Extension, Update Assessment and a Machine Configuration Audit
+track: windows-server
+module: 06-hybrid-and-azure/02-azure-arc-and-hybrid-management
+difficulty: beginner
+estimated_time_minutes: 150
+exam_mapping:
+  - "AZ-802: Implement Azure Arc-enabled Windows Server instances"
+  - "AZ-802: Implement device configuration by using Azure Arc; deploy Azure services with VM extensions on non-Azure machines"
+  - "AZ-802: Manage updates by using Azure Update Manager"
+objectives:
+  - "az-802:2.2.a"
+  - "az-802:2.2.b"
+  - "az-802:2.2.c"
+  - "az-802:2.2.d"
+scope: modern
+platforms: [hyper-v, virtualbox]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Azure subscription you own (free account or pay-as-you-go); the Arc resource is free"
+  - "Update Manager and Machine Configuration on Arc may be billed per server-day - small cost for one lab day"
+  - "Owner or User Access Administrator + Contributor on the subscription (to register providers and assign a policy)"
+  - "Az PowerShell (Az.Accounts, Az.Resources, Az.ConnectedMachine, Az.PolicyInsights) on the admin PC, or Azure Cloud Shell"
+  - "Hyper-V or VirtualBox with one Windows Server 2025 evaluation VM (180 days), 2 vCPU / 4 GB, outbound Internet over NAT"
+  - "Not an Azure VM: Arc is not supported on Azure VMs; not CML-Free compatible (no Windows images)"
+summary: >-
+  Connect a local Windows Server 2025 VM to Azure Arc with the interactive onboarding script, inspect the agent
+  services and azcmagent output, deploy a Custom Script extension from Azure, trigger an Azure Update Manager
+  assessment and assign a built-in Machine Configuration audit policy, then read the results in the portal and
+  with PowerShell.
+nodes:
+  - name: SRV-ARC01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation (local Hyper-V/VirtualBox VM, workgroup)"
+    os: "Windows Server 2025"
+    role: "Arc-enabled server - 10.0.100.31, outbound HTTPS through the lab NAT"
+    config: scripts/Install-LabArcAgent.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VirtualBox NAT Network"
+    role: "10.0.100.0/24, NAT gateway 10.0.100.1 to the Internet"
+  - name: AZURE
+    type: cloud
+    image: "Azure Resource Manager - learner subscription, resource group rg-lab-arc"
+    role: "Arc, Policy, Update Manager endpoints reached outbound on TCP 443"
+    config: scripts/Initialize-LabArcSubscription.ps1
+links:
+  - {a: "SRV-ARC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "AZURE:port0", b: "LAB-SW:port2", note: "NAT uplink to the Internet - outbound 443 only"}
