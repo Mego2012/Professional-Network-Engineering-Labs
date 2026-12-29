@@ -1,0 +1,555 @@
+certification: veeam-vmce-plus
+topic: '1.11'
+questions:
+- id: veeam-vmce-plus-1.11-q0001
+  difficulty: easy
+  type: single
+  question: Which VBR service manages malware detection and runs detection sessions?
+  choices:
+  - id: A
+    text: Veeam Mount Service
+    explanation: Incorrect. It mounts disks; it does not manage detection.
+  - id: B
+    text: Veeam Data Analyzer Service
+    explanation: Correct. It restarts daily at 12:00 AM and starts a new session.
+  - id: C
+    text: Veeam Cloud Connect Service
+    explanation: Incorrect. It serves service providers.
+  - id: D
+    text: Veeam Installer Service
+    explanation: Incorrect. It deploys components to managed servers.
+  answer:
+  - B
+  explanation: The Data Analyzer Service checks for updates to the list of suspicious files and indicators, sends daily reports
+    and starts scans when new data appears.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0002
+  difficulty: easy
+  type: single
+  question: Which malware status does VBR assign to a workload after inline entropy analysis or file system activity analysis
+    finds signs of malware?
+  choices:
+  - id: A
+    text: Quarantined
+    explanation: Incorrect. VBR does not use this status.
+  - id: B
+    text: Suspicious
+    explanation: Correct. These methods mark workloads as Suspicious.
+  - id: C
+    text: Infected
+    explanation: Incorrect. Infected is set by signature or rule-based scans.
+  - id: D
+    text: Deleted
+    explanation: Incorrect. VBR does not delete flagged backups.
+  answer:
+  - B
+  explanation: A signature-based scan can follow and either confirm the finding (Infected) or allow you to mark the point
+    as Clean.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0003
+  difficulty: easy
+  type: multiple
+  question: Which engines can Scan Backup use to check restore points? (Choose two.)
+  choices:
+  - id: A
+    text: SNMP trap analysis
+    explanation: Incorrect. SNMP is a notification channel.
+  - id: B
+    text: Windows Event Forwarding
+    explanation: Incorrect. This is not a scan engine.
+  - id: C
+    text: Veeam Threat Hunter
+    explanation: Correct. It is Veeam's signature-based engine.
+  - id: D
+    text: Veeam ONE Business View
+    explanation: Incorrect. It is a reporting feature.
+  - id: E
+    text: YARA rules
+    explanation: Correct. YARA is a rule-based engine.
+  answer:
+  - C
+  - E
+  explanation: Scan Backup can use Veeam Threat Hunter, third-party antivirus software or YARA.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0004
+  difficulty: easy
+  type: single
+  question: What is the main purpose of the Scan Backup feature?
+  choices:
+  - id: A
+    text: Compress backups for long-term storage
+    explanation: Incorrect. Compression is a job setting.
+  - id: B
+    text: Check that a VM boots in a lab
+    explanation: Incorrect. That is SureBackup.
+  - id: C
+    text: Find the last clean restore point
+    explanation: Correct. It can also search for sensitive data.
+  - id: D
+    text: Copy backups to a second site
+    explanation: Incorrect. That is backup copy.
+  answer:
+  - C
+  explanation: Scan Backup helps after an attack, including when the date of the attack is unknown.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0005
+  difficulty: easy
+  type: single
+  question: Where does VBR mount machine disks for a YARA or Threat Hunter scan?
+  choices:
+  - id: A
+    text: On the Veeam ONE server
+    explanation: Incorrect. Veeam ONE does not mount backups.
+  - id: B
+    text: On the production VM
+    explanation: Incorrect. Scans use backups, not production.
+  - id: C
+    text: On the Enterprise Manager server
+    explanation: Incorrect. EM is not used for scans.
+  - id: D
+    text: On the mount server
+    explanation: Correct. The Veeam Mount Service mounts the disks there.
+  answer:
+  - D
+  explanation: On Windows the path is C:\VeeamFLR\<machinename>; on Linux, /tmp/Veeam.Mount.FS/<UUID>.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0006
+  difficulty: easy
+  type: single
+  question: Besides email reports, which channel can VBR use for malware detection notifications?
+  choices:
+  - id: A
+    text: Desktop pop-ups on every client
+    explanation: Incorrect. No client pop-ups are sent.
+  - id: B
+    text: SNMP traps
+    explanation: Correct. They are an optional notification method.
+  - id: C
+    text: Fax to the security team
+    explanation: Incorrect. No fax option exists.
+  - id: D
+    text: SMS to the backup administrator
+    explanation: Incorrect. SMS is not a built-in channel.
+  answer:
+  - B
+  explanation: Immediate reports are consolidated if several events occur within 10 seconds.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0007
+  difficulty: medium
+  type: single
+  question: How does inline entropy analysis work during a backup job?
+  choices:
+  - id: A
+    text: It calls an external EDR API
+    explanation: Incorrect. That is the Incident API.
+  - id: B
+    text: It mounts the backup and runs antivirus
+    explanation: Incorrect. That is Scan Backup or Secure Restore.
+  - id: C
+    text: It reads Windows event logs inside the guest through the runtime process
+    explanation: Incorrect. It examines block data, not logs.
+  - id: D
+    text: It analyses data block metadata and saves a ransomware index
+    explanation: Correct. Indexes are compared between points.
+  answer:
+  - D
+  explanation: RIDX files per disk record encrypted data, file types, onion addresses and ransomware notes; the Data Analyzer
+    compares them with earlier points.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0008
+  difficulty: medium
+  type: single
+  question: In inline scan, which restore point is a new point compared with?
+  choices:
+  - id: A
+    text: The latest point from the previous week
+    explanation: Incorrect. The windows are 25 hours and 30 days.
+  - id: B
+    text: A clean reference image that the administrator uploads for each machine
+    explanation: Incorrect. No reference image is used.
+  - id: C
+    text: The first full backup ever created
+    explanation: Incorrect. Comparison uses recent points.
+  - id: D
+    text: The earliest point created in the last 25 hours
+    explanation: Correct. If none, the nearest point within 30 days.
+  answer:
+  - D
+  explanation: If no previous RIDX file exists, a full disk read creates one; the first RIDX is used as a baseline and not
+    analysed.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0009
+  difficulty: medium
+  type: single
+  question: Which pattern in indexing data does file system activity analysis treat as a sign of malware?
+  choices:
+  - id: A
+    text: CPU spikes on the host
+    explanation: Incorrect. That is a monitoring metric.
+  - id: B
+    text: Failed logons in Active Directory
+    explanation: Incorrect. Logon events are not indexing data.
+  - id: C
+    text: Changes to the VM hardware version
+    explanation: Incorrect. Hardware changes are not in the index.
+  - id: D
+    text: Many deleted files or extension changes
+    explanation: Correct. Mass deletes and renames are signs of attack.
+  answer:
+  - D
+  explanation: It also checks indicators of compromise and marks workloads as Suspicious, which can trigger a signature-based
+    scan.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0010
+  difficulty: medium
+  type: single
+  question: What does the option "Perform signature-based scan when malware event appears" do?
+  choices:
+  - id: A
+    text: Deletes Suspicious restore points
+    explanation: Incorrect. Points are never deleted.
+  - id: B
+    text: Sends a copy of the restore point to Veeam Support for analysis
+    explanation: Incorrect. Data is not uploaded.
+  - id: C
+    text: Disables the backup job
+    explanation: Incorrect. Jobs are not disabled.
+  - id: D
+    text: Starts a Scan Backup on Suspicious points automatically
+    explanation: Correct. Results confirm or clear the event.
+  answer:
+  - D
+  explanation: If malware is found, the point is marked Infected; if not, an Informative event is created and the point can
+    be marked Clean.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0011
+  difficulty: medium
+  type: single
+  question: What happens to later restore points of a workload marked Suspicious?
+  choices:
+  - id: A
+    text: They are marked Suspicious until the workload is marked clean
+    explanation: Correct. The status carries forward.
+  - id: B
+    text: They are moved to a separate quarantine repository until reviewed
+    explanation: Incorrect. There is no quarantine move.
+  - id: C
+    text: They are not created; the job stops
+    explanation: Incorrect. Backups continue.
+  - id: D
+    text: They are marked Clean
+    explanation: Incorrect. Status does not reset automatically.
+  answer:
+  - A
+  explanation: Backup copy and tape jobs that include the workload are also marked until an administrator changes the status.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0012
+  difficulty: medium
+  type: single
+  question: What does the Veeam Incident API allow?
+  choices:
+  - id: A
+    text: Security tools to report malware events to VBR
+    explanation: Correct. It can trigger a quick backup.
+  - id: B
+    text: Tenants to manage Cloud Connect
+    explanation: Incorrect. That is a different API.
+  - id: C
+    text: Users to open support cases
+    explanation: Incorrect. Support cases use the Veeam portal.
+  - id: D
+    text: VBR to push new antivirus signatures to protected endpoints
+    explanation: Incorrect. VBR does not update endpoints.
+  answer:
+  - A
+  explanation: Quick backup on external events is supported for vSphere and Hyper-V VMs and Veeam Agent for Windows and Linux.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0013
+  difficulty: medium
+  type: multiple
+  question: What are the Secure Restore outcomes when malware is found? (Choose two.)
+  choices:
+  - id: A
+    text: The machine is restored with restrictions
+    explanation: Correct. For example with network adapters disconnected.
+  - id: B
+    text: The infected files are emailed to the admin
+    explanation: Incorrect. Files are not emailed.
+  - id: C
+    text: The restore is aborted
+    explanation: Correct. One option is to stop the restore.
+  - id: D
+    text: The production VM is shut down
+    explanation: Incorrect. Production is not changed.
+  - id: E
+    text: The backup file is cleaned and restored
+    explanation: Incorrect. Backups are not modified.
+  answer:
+  - A
+  - C
+  explanation: VBR also creates a malware detection event and marks the objects as Infected.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0014
+  difficulty: medium
+  type: single
+  question: Which role has full access to malware detection functions in VBR?
+  choices:
+  - id: A
+    text: Tape Operator
+    explanation: Incorrect. It manages tape tasks.
+  - id: B
+    text: Backup Administrator
+    explanation: Correct. Other roles can only view events and statuses.
+  - id: C
+    text: Backup Viewer
+    explanation: Incorrect. It has read-only access.
+  - id: D
+    text: Restore Operator
+    explanation: Incorrect. It restores data only.
+  answer:
+  - B
+  explanation: Users with other roles can view malware detection events and Suspicious or Infected workloads.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0015
+  difficulty: medium
+  type: single
+  question: How many signature-based scan sessions can run at the same time per mount server?
+  choices:
+  - id: A
+    text: Unlimited
+    explanation: Incorrect. There is a stated limit.
+  - id: B
+    text: Ten
+    explanation: Incorrect. The limit is lower.
+  - id: C
+    text: Five
+    explanation: Correct. This limit applies to proactive scans.
+  - id: D
+    text: One
+    explanation: Incorrect. The limit is higher.
+  answer:
+  - C
+  explanation: For machine backups, the mount server must support the guest file system to scan properly.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0016
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. What is the best next step?
+  exhibit: |
+    Malware detection event  2026-12-18 02:14
+      Workload: FS02   Method: File system activity analysis
+      Detail: Bulk file renaming (.lck), ransom note README_RESTORE.txt
+      Status: Suspicious
+    Restore points: 12-18 (Suspicious), 12-17, 12-16, 12-15
+  choices:
+  - id: A
+    text: Scan earlier points to find the last clean one
+    explanation: Correct. Then restore from it.
+  - id: B
+    text: Mark FS02 as clean and restore the 12-18 point to the original location
+    explanation: Incorrect. That ignores the evidence.
+  - id: C
+    text: Restore 12-18 with network on
+    explanation: Incorrect. That could bring back malware.
+  - id: D
+    text: Delete all FS02 backups
+    explanation: Incorrect. Deleting removes the clean points too.
+  answer:
+  - A
+  explanation: Use Scan Backup in last-clean-point mode or Secure Restore to confirm a clean point before recovery.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0017
+  difficulty: hard
+  type: single
+  question: A restore point contains BitLocker-encrypted disks. What happens during a proactive signature-based scan?
+  choices:
+  - id: A
+    text: Disks cannot be mounted; the session ends with Warning
+    explanation: Correct. No event is created.
+  - id: B
+    text: VBR decrypts the disks with the job password
+    explanation: Incorrect. Job encryption differs from guest encryption.
+  - id: C
+    text: The point is marked Clean automatically
+    explanation: Incorrect. It is not marked clean.
+  - id: D
+    text: The point is marked Infected
+    explanation: Incorrect. No event is created.
+  answer:
+  - A
+  explanation: A KB article explains how to exclude machines with encrypted disks from the signature scan scope.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0018
+  difficulty: hard
+  type: single
+  question: A YARA rule carries the SuppressMalwareDetectionNotification tag. What happens when it matches during Scan Backup?
+  choices:
+  - id: A
+    text: Matches are deleted from the backup
+    explanation: Incorrect. Backups are not changed.
+  - id: B
+    text: The rule is ignored
+    explanation: Incorrect. The rule still runs.
+  - id: C
+    text: No event is created; the session ends with Warning
+    explanation: Correct. The tag suppresses events.
+  - id: D
+    text: The workload is marked Infected silently, without an event in the console
+    explanation: Incorrect. No event or Infected mark is created.
+  answer:
+  - C
+  explanation: Rules for sensitive data searches end with Failed (found) or Success (not found) without creating events.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0019
+  difficulty: hard
+  type: single
+  question: After a large planned data migration, many restore points are flagged Suspicious by inline scan. What should the
+    administrator do?
+  choices:
+  - id: A
+    text: Restore all VMs to the day before
+    explanation: Incorrect. No attack happened.
+  - id: B
+    text: Delete the flagged restore points
+    explanation: Incorrect. Clean data would be lost.
+  - id: C
+    text: Investigate, then mark the points as clean
+    explanation: Correct. A false positive can be cleared.
+  - id: D
+    text: Disable all malware detection methods permanently on the backup server
+    explanation: Incorrect. That removes protection.
+  answer:
+  - C
+  explanation: Legitimate mass changes such as enabling encryption at rest can look like ransomware. Exclusions can be set
+    for affected workloads.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0020
+  difficulty: hard
+  type: single
+  question: After upgrading to VBR 13.0.1 or later, which default scan engine is set?
+  choices:
+  - id: A
+    text: Veeam Threat Hunter replaces it as the default engine
+    explanation: Incorrect. That happens on new installs.
+  - id: B
+    text: No engine; scans are disabled
+    explanation: Incorrect. An engine is selected.
+  - id: C
+    text: Third-party antivirus stays default
+    explanation: Correct. Kept for backwards compatibility.
+  - id: D
+    text: YARA becomes the default
+    explanation: Incorrect. YARA is not the default engine.
+  answer:
+  - C
+  explanation: The Threat Hunter service is installed on mount servers after the upgrade; new installations default to Threat
+    Hunter.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about Scan Backup for file share backups is correct?
+  choices:
+  - id: A
+    text: Encrypted file share backups are decrypted
+    explanation: Incorrect. Encrypted backups are not supported.
+  - id: B
+    text: The backup must be from 13.1+ and not encrypted
+    explanation: Correct. Consistent, non-GFS backups only.
+  - id: C
+    text: GFS file share backups are scanned first
+    explanation: Incorrect. GFS backups are not supported.
+  - id: D
+    text: Any file share backup since v10 can be scanned
+    explanation: Incorrect. The backup must be from 13.1 or later.
+  answer:
+  - B
+  explanation: For file share and object storage backups, VBR publishes the backup as a file share instead of mounting disks.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
+- id: veeam-vmce-plus-1.11-q0022
+  difficulty: medium
+  type: single
+  question: When does the Data Analyzer Service send the daily malware report?
+  choices:
+  - id: A
+    text: Only when a Security Officer asks
+    explanation: Incorrect. It is automatic.
+  - id: B
+    text: When the session restarts at 12:00 AM
+    explanation: Correct. It covers the last 24 hours.
+  - id: C
+    text: At the end of every backup job
+    explanation: Incorrect. That would be per job, not daily.
+  - id: D
+    text: Only on the first day of each month, as a monthly summary
+    explanation: Incorrect. It is daily.
+  answer:
+  - B
+  explanation: A report is also sent when the service is restarted manually.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html
+  source: original
