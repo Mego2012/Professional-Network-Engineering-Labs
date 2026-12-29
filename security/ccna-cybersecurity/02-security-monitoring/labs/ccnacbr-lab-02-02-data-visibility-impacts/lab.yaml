@@ -1,0 +1,52 @@
+id: ccnacbr-lab-02-02-data-visibility-impacts
+title: "Data visibility: capture before and after ACLs, PAT, GRE, IPsec, TLS, a load balancer, P2P and Tor-like traffic"
+track: security
+module: ccna-cybersecurity/02-security-monitoring
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 2.3 Describe the impact of these technologies on data visibility (a-h)"
+objectives:
+  - "ccnacbr-200-201-v1.2:2.3.a"
+  - "ccnacbr-200-201-v1.2:2.3.b"
+  - "ccnacbr-200-201-v1.2:2.3.c"
+  - "ccnacbr-200-201-v1.2:2.3.d"
+  - "ccnacbr-200-201-v1.2:2.3.e"
+  - "ccnacbr-200-201-v1.2:2.3.f"
+  - "ccnacbr-200-201-v1.2:2.3.g"
+  - "ccnacbr-200-201-v1.2:2.3.h"
+scope: exam
+platforms: [gns3, cml, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1, R2 and ISP (CML reference platform image or your own licensed image) - NAT, GRE and IPsec"
+  - "GNS3 built-in Ethernet switch or CML unmanaged switch for SW1 (free)"
+  - "Ubuntu 24.04 or Alpine containers (free): CL1 and BR-PC (curl), LB1 (haproxy), WEB1/WEB2/WEB-EXT (nginx)"
+  - "Wireshark on the host for link captures (free); Python 3 + scapy for the synthetic captures"
+summary: >-
+  Capture the same conversation at several points of a small HQ/branch network and see what each technology
+  hides or changes: a logged inbound ACL, PAT and a static port mapping, a GRE tunnel before and after IPsec
+  protection, TLS, and an HAProxy load balancer with X-Forwarded-For; then read synthetic P2P and Tor-like
+  captures and list what a sensor can still tell.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "HQ edge: ACL, PAT, GRE over IPsec"}
+  - {name: R2, type: router, image: "IOSv 15.9", config: configs/final/R2.cfg, role: "Branch edge: GRE over IPsec"}
+  - {name: ISP, type: router, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Simulated Internet"}
+  - {name: SW1, type: switch, image: "GNS3 Ethernet switch / CML unmanaged switch", role: "HQ LAN 10.20.10.0/24"}
+  - {name: CL1, type: workstation, image: "Ubuntu 24.04 / Alpine container", role: "10.20.10.21 user"}
+  - {name: LB1, type: server, image: "Ubuntu 24.04 (haproxy)", role: "10.20.10.100 VIP", config: configs/haproxy-lb1.conf}
+  - {name: WEB1, type: server, image: "Ubuntu 24.04 (nginx)", role: "10.20.10.111:8080", config: configs/nginx-web-log.conf}
+  - {name: WEB2, type: server, image: "Ubuntu 24.04 (nginx)", role: "10.20.10.112:8080", config: configs/nginx-web-log.conf}
+  - {name: BR-PC, type: workstation, image: "Ubuntu 24.04 / Alpine container (nginx)", role: "10.21.10.21 branch host"}
+  - {name: WEB-EXT, type: server, image: "Ubuntu 24.04 (nginx with a self-signed TLS site)", role: "192.0.2.80 Internet web server"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "ISP:GigabitEthernet0/0", subnet: "203.0.113.0/24", note: "capture point B (outside)"}
+  - {a: "R2:GigabitEthernet0/0", b: "ISP:GigabitEthernet0/1", subnet: "198.51.100.0/24", note: "capture point D (transit)"}
+  - {a: "ISP:GigabitEthernet0/2", b: "WEB-EXT:eth0", subnet: "192.0.2.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "SW1:port1", subnet: "10.20.10.0/24"}
+  - {a: "CL1:eth0", b: "SW1:port2", subnet: "10.20.10.0/24", note: "capture point A (inside)"}
+  - {a: "LB1:eth0", b: "SW1:port3", subnet: "10.20.10.0/24"}
+  - {a: "WEB1:eth0", b: "SW1:port4", subnet: "10.20.10.0/24", note: "capture point C (back end)"}
+  - {a: "WEB2:eth0", b: "SW1:port5", subnet: "10.20.10.0/24"}
+  - {a: "R2:GigabitEthernet0/1", b: "BR-PC:eth0", subnet: "10.21.10.0/24"}
