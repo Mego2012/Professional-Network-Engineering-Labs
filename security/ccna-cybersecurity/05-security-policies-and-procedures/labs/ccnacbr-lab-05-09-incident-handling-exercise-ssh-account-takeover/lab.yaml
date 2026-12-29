@@ -1,0 +1,51 @@
+id: ccnacbr-lab-05-09-incident-handling-exercise-ssh-account-takeover
+title: Live Incident Handling Exercise - SSH Account Takeover Worked Through Every NIST SP 800-61 Phase
+track: security
+module: ccna-cybersecurity/05-security-policies-and-procedures
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.2, 5.3, 5.4 NIST SP 800-61 plan elements, incident handling and phase mapping"
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.5 Stakeholders per NIST IR category"
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.6 NIST SP 800-86 evidence order, integrity, preservation, volatile data"
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.10 Kill Chain and Diamond Model; 5.11 SOC metrics"
+objectives:
+  - "ccnacbr-200-201-v1.2:5.2"
+  - "ccnacbr-200-201-v1.2:5.3"
+  - "ccnacbr-200-201-v1.2:5.4.a"
+  - "ccnacbr-200-201-v1.2:5.4.b"
+  - "ccnacbr-200-201-v1.2:5.4.c"
+  - "ccnacbr-200-201-v1.2:5.4.d"
+  - "ccnacbr-200-201-v1.2:5.5.a"
+  - "ccnacbr-200-201-v1.2:5.5.b"
+  - "ccnacbr-200-201-v1.2:5.5.c"
+  - "ccnacbr-200-201-v1.2:5.5.d"
+  - "ccnacbr-200-201-v1.2:5.6.a"
+  - "ccnacbr-200-201-v1.2:5.6.b"
+  - "ccnacbr-200-201-v1.2:5.6.c"
+  - "ccnacbr-200-201-v1.2:5.6.d"
+  - "ccnacbr-200-201-v1.2:5.10"
+  - "ccnacbr-200-201-v1.2:5.11"
+level: intermediate
+requirements:
+  - "Two Ubuntu 24.04 LTS VMs (free): ATT01 with nmap, hydra, sshpass; SRV01 with OpenSSH and auditd"
+  - "Analyst VM or SRV01 shell with Python 3.10+ for scripts/case.py"
+  - "Optional: Wazuh 4.x all-in-one (free) as SIEM, with an agent on SRV01"
+  - "Temporary Internet access to install packages; the exercise itself runs on an isolated segment"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3, cml]
+validation_status: static-review
+summary: >-
+  A red-team script performs a lab-only SSH account takeover (scan, password guessing, SSH-key and cron persistence,
+  read and copy of dummy HR data); the blue team handles it through all four NIST SP 800-61 phases with a case
+  journal that enforces evidence order and hashing, stakeholder notification, Kill Chain/Diamond classification
+  and SOC metrics, then audits a recorded case with two process faults.
+nodes:
+  - {name: ATT01, type: workstation, image: "Ubuntu 24.04 LTS", role: "Lab adversary (red team)", config: scripts/run-scenario.sh}
+  - {name: SRV01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Target server", config: scripts/prepare-srv01.sh}
+  - {name: SOC01, type: workstation, image: "Ubuntu 24.04 LTS desktop", role: "Analyst with case journal", config: scripts/case.py}
+  - {name: LAB-NET, type: switch, image: "Hypervisor internal network", role: "Isolated lab segment"}
+links:
+  - {a: "ATT01:ens3", b: "LAB-NET:port1", subnet: "172.20.99.0/24"}
+  - {a: "SRV01:ens3", b: "LAB-NET:port2", subnet: "172.20.99.0/24"}
+  - {a: "SOC01:ens3", b: "LAB-NET:port3", subnet: "172.20.99.0/24"}
