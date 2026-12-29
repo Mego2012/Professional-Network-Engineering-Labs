@@ -338,16 +338,16 @@ questions:
     text: WEP requires a RADIUS server that most small offices lack
     explanation: Incorrect. WEP uses static keys without RADIUS.
   - id: B
-    text: WEP's RC4 and IV design can be cracked in minutes, so traffic and keys are exposed
-    explanation: Correct. WEP encryption is fundamentally broken.
-  - id: C
     text: WEP uses AES-256 keys that cause compatibility problems with modern clients
     explanation: Incorrect. WEP does not use AES.
+  - id: C
+    text: WEP's RC4 and IV design can be cracked in minutes, so traffic and keys are exposed
+    explanation: Correct. WEP encryption is fundamentally broken.
   - id: D
     text: WEP encrypts only the SSID and not the data frames
     explanation: Incorrect. WEP encrypts data frames, but weakly.
   answer:
-  - B
+  - C
   explanation: Weak protocols and algorithms include WEP, WPA-TKIP, SSL 3.0, TLS 1.0/1.1, DES, RC4, MD5 and SHA-1 for signatures.
     Use WPA3 or WPA2-AES, TLS 1.2/1.3 and AES.
   references:
@@ -428,16 +428,16 @@ questions:
     text: SHA-256 is too weak for this check, so the result does not matter
     explanation: Incorrect. SHA-256 is a strong hash function.
   - id: B
-    text: The hashes are close enough, so the file is safe to install
-    explanation: Incorrect. Hash digests either match exactly or they do not.
-  - id: C
-    text: The file must be decrypted with the vendor's public key before hashing
-    explanation: Incorrect. Installers are not encrypted; hashing is done on the file as downloaded.
-  - id: D
     text: The hashes differ, so the file is corrupted or altered and should not be installed
     explanation: Correct. Even a one-character difference means the content differs.
+  - id: C
+    text: The hashes are close enough, so the file is safe to install
+    explanation: Incorrect. Hash digests either match exactly or they do not.
+  - id: D
+    text: The file must be decrypted with the vendor's public key before hashing
+    explanation: Incorrect. Installers are not encrypted; hashing is done on the file as downloaded.
   answer:
-  - D
+  - B
   explanation: Integrity checks require an exact match. Download again from the official source and, where possible, also
     verify the vendor's code signature.
   references:
@@ -562,13 +562,13 @@ questions:
     text: TLS 1.3 between the load balancer and the virtual machine
     explanation: Incorrect. That protects data in transit only.
   - id: C
-    text: A trusted execution environment (confidential computing) with memory encryption
-    explanation: Correct. Hardware-isolated enclaves protect data in use.
-  - id: D
     text: Full-disk encryption on the virtual machine's storage volumes
     explanation: Incorrect. That protects data at rest only.
+  - id: D
+    text: A trusted execution environment (confidential computing) with memory encryption
+    explanation: Correct. Hardware-isolated enclaves protect data in use.
   answer:
-  - C
+  - D
   explanation: Data in use is the hardest state to protect. Trusted execution environments isolate and encrypt memory so even
     the host operator cannot read it.
   references:
@@ -580,46 +580,42 @@ questions:
   question: Which encryption type uses a pair of mathematically related keys?
   choices:
   - id: A
-    text: Asymmetric (public key) encryption
-    explanation: Correct. A public key and a private key form the pair.
-  - id: B
     text: Symmetric encryption with one shared secret that both parties already hold
     explanation: Incorrect. Symmetric encryption uses a single shared key.
-  - id: C
+  - id: B
     text: Steganography
     explanation: Incorrect. Steganography hides data inside other data.
+  - id: C
+    text: Asymmetric (public key) encryption
+    explanation: Correct. A public key and a private key form the pair.
   - id: D
     text: Hashing
     explanation: Incorrect. Hashing uses no key (HMAC uses one shared key).
   answer:
-  - A
+  - C
   explanation: Examples of asymmetric algorithms are RSA, ECDH and ECDSA. They solve key distribution and enable digital signatures.
   references:
   - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
   source: original
 - id: ccst-cybersecurity-100-160-1.4-q0024
   difficulty: medium
-  type: multiple
-  question: Which TWO items are part of a public key infrastructure (PKI)? Choose two.
+  type: single
+  question: A company is building an internal public key infrastructure (PKI). Which component signs and issues the certificates?
   choices:
   - id: A
-    text: A syslog collector
-    explanation: Incorrect. Logging is not a PKI component.
+    text: A certificate authority (CA)
+    explanation: Correct. The CA is the trust anchor that issues and signs certificates.
   - id: B
     text: A RADIUS accounting server
     explanation: Incorrect. RADIUS is an AAA protocol, not a PKI component.
   - id: C
-    text: A registration authority that verifies requester identity
-    explanation: Correct. The RA checks identity before the CA issues a certificate.
+    text: A syslog collector
+    explanation: Incorrect. Logging is not a PKI component.
   - id: D
     text: A DHCP server that hands out IP addresses
     explanation: Incorrect. DHCP is unrelated to PKI.
-  - id: E
-    text: A certificate authority that signs certificates
-    explanation: Correct. The CA is the trust anchor that issues certificates.
   answer:
-  - C
-  - E
+  - A
   explanation: A PKI includes CAs (root and issuing), RAs, certificate policies, repositories, and revocation services (CRL
     distribution points, OCSP responders).
   references:
@@ -636,14 +632,14 @@ questions:
     text: Encrypt client-side with keys the company alone controls
     explanation: Correct. The provider stores only ciphertext and never holds the keys.
   - id: B
-    text: Enable the provider's default server-side encryption with provider-managed keys
-    explanation: Incorrect. The provider can decrypt because it manages the keys.
-  - id: C
     text: Use HTTPS when uploading the files to the bucket from the office network
     explanation: Incorrect. HTTPS protects only the upload in transit.
-  - id: D
+  - id: C
     text: Store a SHA-256 hash next to each file in the bucket
     explanation: Incorrect. Hashes do not hide the content of the files.
+  - id: D
+    text: Enable the provider's default server-side encryption with provider-managed keys
+    explanation: Incorrect. The provider can decrypt because it manages the keys.
   answer:
   - A
   explanation: Who holds the key decides who can read the data. Client-side encryption or customer-held keys in an external
