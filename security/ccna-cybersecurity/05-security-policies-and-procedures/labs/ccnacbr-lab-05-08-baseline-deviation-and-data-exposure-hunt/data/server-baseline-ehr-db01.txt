@@ -1,0 +1,65 @@
+# server profile host=ehr-db01 collected_utc=2026-12-14T09:00:00Z kernel=5.14.0-503.lab.el9.x86_64
+# SYNTHETIC lab sample produced in the format of scripts/server_profile.sh (Rocky Linux 9 EHR database)
+
+### listening-ports (proto local-address:port process)
+tcp 0.0.0.0:22 users:(("sshd"))
+tcp 127.0.0.1:25 users:(("master"))
+tcp 172.20.30.15:5432 users:(("postgres"))
+tcp 172.20.30.15:9100 users:(("node_exporter"))
+udp 127.0.0.1:323 users:(("chronyd"))
+
+### logged-in-users (user tty from)
+dbadmin pts/0 (172.20.99.5)
+
+### service-accounts (uid<1000 or nologin shell, with a running process)
+chrony uid=994 shell=/sbin/nologin
+dbadmin uid=1001 shell=/bin/bash
+nodeexp uid=990 shell=/sbin/nologin
+postfix uid=89 shell=/sbin/nologin
+postgres uid=26 shell=/bin/bash
+root uid=0 shell=/bin/bash
+
+### interactive-accounts (login shell)
+dbadmin uid=1001 /bin/bash
+postgres uid=26 /bin/bash
+root uid=0 /bin/bash
+
+### running-processes (user command, deduplicated)
+chrony chronyd
+dbadmin bash
+dbadmin sshd
+nodeexp node_exporter
+postfix pickup
+postfix qmgr
+postgres postgres
+root auditd
+root crond
+root master
+root rsyslogd
+root sshd
+root systemd
+root systemd-journal
+
+### running-tasks: systemd services
+auditd.service
+chronyd.service
+crond.service
+node_exporter.service
+postfix.service
+postgresql-16.service
+rsyslog.service
+sshd.service
+
+### running-tasks: timers
+dnf-makecache.timer dnf-makecache.service
+logrotate.timer logrotate.service
+
+### running-tasks: cron
+postgres: 30 0 * * * /usr/local/bin/pg_dump_ehr.sh
+
+### applications (dpkg or rpm, name version)
+node_exporter 1.8.2-1.el9
+openssh-server 8.7p1-43.el9
+postgresql16-server 16.6-1PGDG.rhel9
+postfix 3.5.25-1.el9
+rsyslog 8.2310.0-4.el9

@@ -1,0 +1,39 @@
+id: ccnacbr-lab-05-08-baseline-deviation-and-data-exposure-hunt
+title: Baseline Deviation Hunt - Network and Server Profiles Expose an EHR Data Theft
+track: security
+module: ccna-cybersecurity/05-security-policies-and-procedures
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.7 Network profiling (throughput, session duration, ports used, critical asset address space)"
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.8 Server profiling (listening ports, users/service accounts, processes, tasks, applications)"
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.9 Identify protected data in a network (PII, PSI, PHI, intellectual property)"
+objectives:
+  - "ccnacbr-200-201-v1.2:5.7.a"
+  - "ccnacbr-200-201-v1.2:5.7.b"
+  - "ccnacbr-200-201-v1.2:5.7.c"
+  - "ccnacbr-200-201-v1.2:5.7.d"
+  - "ccnacbr-200-201-v1.2:5.8.a"
+  - "ccnacbr-200-201-v1.2:5.8.b"
+  - "ccnacbr-200-201-v1.2:5.8.c"
+  - "ccnacbr-200-201-v1.2:5.8.d"
+  - "ccnacbr-200-201-v1.2:5.8.e"
+  - "ccnacbr-200-201-v1.2:5.9.a"
+  - "ccnacbr-200-201-v1.2:5.9.b"
+  - "ccnacbr-200-201-v1.2:5.9.c"
+  - "ccnacbr-200-201-v1.2:5.9.d"
+level: intermediate
+requirements:
+  - "Analyst VM with Python 3.10+ (standard library only)"
+  - "Optional: Zeek 6.x or Security Onion 2.4 (free) to repeat the profiling on real lab traffic"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3, cml]
+validation_status: static-review
+summary: >-
+  Compare a day of synthetic Zeek conn.log with the lab 05-02 baseline and the EHR database server's profile with
+  its baseline, triage every deviation as benign or malicious, then classify the staged files (PHI, PSI/PCI, PII,
+  IP) to scope the data exposure; tune two false positives and two false negatives.
+nodes:
+  - {name: SOC01, type: workstation, image: "Ubuntu 24.04 LTS desktop", role: "Analyst running deviation.py, server_diff.py, data_discovery.py",
+     config: scripts/deviation.py}
+links: []
