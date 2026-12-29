@@ -1,0 +1,512 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.3.e
+questions:
+- id: ccnacbr-200-201-v1.2-2.3.e-q0001
+  difficulty: easy
+  type: single
+  question: What is the main impact of encryption on network security monitoring?
+  choices:
+  - id: A
+    text: Payload cannot be inspected; only metadata remains visible
+    explanation: Correct. Encrypted content hides payload from sensors.
+  - id: B
+    text: Packet headers such as IP addresses become invisible to every sensor
+    explanation: Incorrect. IP headers are not encrypted by TLS.
+  - id: C
+    text: Encrypted traffic cannot be routed across the internet
+    explanation: Incorrect. It is routed normally.
+  - id: D
+    text: Logs on endpoints are deleted automatically
+    explanation: Incorrect. Endpoint logs are unaffected.
+  answer:
+  - A
+  explanation: IDS signatures, DLP and content filters lose effectiveness without decryption.
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc8446
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0002
+  difficulty: easy
+  type: single
+  question: Which data remains visible to a sensor for a TLS 1.2 session without decryption?
+  choices:
+  - id: A
+    text: The HTTP URL path and cookies sent by the browser
+    explanation: Incorrect. These are encrypted.
+  - id: B
+    text: The content of files uploaded in the session
+    explanation: Incorrect. Content is encrypted.
+  - id: C
+    text: The user's password entered on the login form
+    explanation: Incorrect. Credentials are encrypted.
+  - id: D
+    text: IP addresses, ports and the server certificate
+    explanation: Correct. TLS 1.2 sends the certificate in the clear.
+  answer:
+  - D
+  explanation: TLS 1.3 encrypts the certificate as well, leaving mostly SNI and metadata.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0003
+  difficulty: easy
+  type: single
+  question: Which tool capability lets an organization inspect HTTPS traffic from managed endpoints?
+  choices:
+  - id: A
+    text: Increasing the MTU on the internet link to the maximum size
+    explanation: Incorrect. MTU does not decrypt.
+  - id: B
+    text: Enabling NetFlow on the edge router
+    explanation: Incorrect. NetFlow does not decrypt.
+  - id: C
+    text: TLS decryption (interception) using a trusted corporate CA
+    explanation: Correct. The device re-signs certificates so it can inspect traffic.
+  - id: D
+    text: Using IPv6 instead of IPv4
+    explanation: Incorrect. Address family does not decrypt.
+  answer:
+  - C
+  explanation: Endpoints must trust the inspection CA, and privacy policies should define exemptions.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0004
+  difficulty: easy
+  type: single
+  question: Why do attackers use encryption for C2 traffic?
+  choices:
+  - id: A
+    text: To make the malware run faster on infected hosts
+    explanation: Incorrect. Encryption adds overhead.
+  - id: B
+    text: To hide commands and data from network inspection
+    explanation: Correct. Encryption prevents content-based detection.
+  - id: C
+    text: Because encryption is required to use TCP
+    explanation: Incorrect. TCP works without encryption.
+  - id: D
+    text: To reduce the size of exfiltrated data
+    explanation: Incorrect. Encryption does not compress.
+  answer:
+  - B
+  explanation: Defenders rely on metadata, reputation and endpoint data to detect encrypted C2.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0005
+  difficulty: easy
+  type: single
+  question: Which protocol hides DNS queries from network sensors by encrypting them inside HTTPS?
+  choices:
+  - id: A
+    text: DNSSEC
+    explanation: Incorrect. DNSSEC signs records but does not encrypt queries.
+  - id: B
+    text: DNS over HTTPS (DoH)
+    explanation: Correct. DoH carries DNS inside HTTPS.
+  - id: C
+    text: LLMNR
+    explanation: Incorrect. LLMNR is local name resolution.
+  - id: D
+    text: Dynamic DNS
+    explanation: Incorrect. DDNS updates records.
+  answer:
+  - B
+  explanation: DoH bypasses DNS logging unless controlled by policy or endpoint settings.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0006
+  difficulty: easy
+  type: single
+  question: Which security tool loses most effectiveness when all web traffic is encrypted and not decrypted?
+  choices:
+  - id: A
+    text: A signature-based network IDS inspecting payloads
+    explanation: Correct. Payload signatures cannot match encrypted data.
+  - id: B
+    text: An endpoint EDR agent monitoring processes
+    explanation: Incorrect. EDR sees activity on the host.
+  - id: C
+    text: A SIEM collecting Windows event logs
+    explanation: Incorrect. Host logs are not encrypted in transit to the analyst view.
+  - id: D
+    text: A vulnerability scanner with credentials
+    explanation: Incorrect. Credentialed scans run on hosts.
+  answer:
+  - A
+  explanation: Encryption pushes detection toward endpoints and metadata analysis.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What can the analyst determine without decrypting the session?
+  exhibit: |
+    Client Hello: SNI=portal.example.net  ALPN=h2  TLS 1.3
+    Server Hello: cipher TLS_AES_128_GCM_SHA256
+    Application Data: 312 records, client->server 1.4 MB, server->client 88 KB
+  choices:
+  - id: A
+    text: The full URL paths requested and the HTTP response codes from the server
+    explanation: Incorrect. These are encrypted.
+  - id: B
+    text: The certificate chain, which TLS 1.3 sends in cleartext
+    explanation: Incorrect. TLS 1.3 encrypts the certificate.
+  - id: C
+    text: The usernames that logged in to the portal
+    explanation: Incorrect. Credentials are encrypted.
+  - id: D
+    text: Host name, protocol, cipher and that the client sent more than it got
+    explanation: Correct. These are visible in handshake and record metadata.
+  answer:
+  - D
+  explanation: Encrypted traffic analysis uses SNI, ALPN, cipher, sizes and timing.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two techniques help detect threats in encrypted traffic without decryption? (Choose two.)
+  choices:
+  - id: A
+    text: TLS fingerprinting, such as JA3/JA4 hashes of the ClientHello
+    explanation: Correct. Client fingerprints identify unusual TLS stacks.
+  - id: B
+    text: Reading the HTTP Host header
+    explanation: Incorrect. It is encrypted.
+  - id: C
+    text: Analysis of packet sizes, timing and flow behavior
+    explanation: Correct. Behavioral metadata reveals beacons and tunnels.
+  - id: D
+    text: Running payload signatures on application data
+    explanation: Incorrect. Payload is encrypted.
+  - id: E
+    text: Inspecting cookies
+    explanation: Incorrect. Cookies are encrypted.
+  answer:
+  - A
+  - C
+  explanation: Cisco Encrypted Traffic Analytics is one example of metadata-based detection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0009
+  difficulty: medium
+  type: single
+  question: Why might a company exclude banking and healthcare sites from TLS inspection?
+  choices:
+  - id: A
+    text: Those sites cannot be decrypted by any technology that exists today
+    explanation: Incorrect. They can be technically decrypted unless pinned.
+  - id: B
+    text: Decryption makes banking sites load faster for users
+    explanation: Incorrect. It does not speed them up.
+  - id: C
+    text: Privacy and legal concerns over decrypting sensitive personal data
+    explanation: Correct. Policies often exempt sensitive categories.
+  - id: D
+    text: Banking sites only use HTTP
+    explanation: Incorrect. They use HTTPS.
+  answer:
+  - C
+  explanation: Exemptions create intentional visibility gaps that must be documented.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0010
+  difficulty: medium
+  type: single
+  question: An application uses certificate pinning. What happens when a TLS inspection device intercepts it?
+  choices:
+  - id: A
+    text: The application accepts the inspection certificate and sends data in cleartext
+    explanation: Incorrect. Pinning prevents that.
+  - id: B
+    text: The inspection device can read the traffic as normal
+    explanation: Incorrect. The connection fails or must be bypassed.
+  - id: C
+    text: The application rejects the substituted certificate and fails
+    explanation: Correct. Pinning detects the inspection certificate.
+  - id: D
+    text: The application switches to UDP automatically
+    explanation: Incorrect. Pinning does not change transport.
+  answer:
+  - C
+  explanation: Pinned applications are usually added to decryption bypass lists, losing visibility.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0011
+  difficulty: medium
+  type: single
+  question: Which network data is still available when an attacker uses SSH to transfer files out of the network?
+  choices:
+  - id: A
+    text: The names of files transferred in the session and their full contents
+    explanation: Incorrect. These are encrypted.
+  - id: B
+    text: Endpoints, port, duration and byte counts
+    explanation: Correct. Flow metadata remains visible.
+  - id: C
+    text: The commands typed by the attacker
+    explanation: Incorrect. Commands are encrypted.
+  - id: D
+    text: The attacker's SSH private key
+    explanation: Incorrect. Private keys are not transmitted.
+  answer:
+  - B
+  explanation: Byte direction and volume can still flag exfiltration.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0012
+  difficulty: medium
+  type: single
+  question: Which statement about end-to-end encryption between two endpoints is correct?
+  choices:
+  - id: A
+    text: Only the endpoints can read the content, so host monitoring is needed
+    explanation: Correct. Intermediate devices see ciphertext.
+  - id: B
+    text: Network firewalls can always decrypt end-to-end traffic using their own certificate
+    explanation: Incorrect. End-to-end designs prevent this.
+  - id: C
+    text: It improves IDS signature detection
+    explanation: Incorrect. It reduces it.
+  - id: D
+    text: It removes IP headers from packets
+    explanation: Incorrect. Headers remain.
+  answer:
+  - A
+  explanation: Encryption moves the inspection point to the endpoints.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0013
+  difficulty: medium
+  type: single
+  question: An organization enables TLS 1.3 everywhere. What changes for its passive TLS monitoring tool that relied on server
+    certificates?
+  choices:
+  - id: A
+    text: Certificates are sent twice, making detection easier
+    explanation: Incorrect. They are sent once, encrypted.
+  - id: B
+    text: SNI is removed from all handshakes by default
+    explanation: Incorrect. SNI remains unless ECH is used.
+  - id: C
+    text: IP addresses become encrypted
+    explanation: Incorrect. IP headers are not encrypted.
+  - id: D
+    text: Server certificates are encrypted, so certificate-based detection fails passively
+    explanation: Correct. TLS 1.3 encrypts the Certificate message.
+  answer:
+  - D
+  explanation: Monitoring shifts to SNI, JA3/JA4 and active certificate collection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0014
+  difficulty: medium
+  type: single
+  question: Why does encryption make full packet capture less valuable for some investigations?
+  choices:
+  - id: A
+    text: Encrypted packets cannot be saved to pcap files by tcpdump
+    explanation: Incorrect. They can be saved.
+  - id: B
+    text: Encrypted packets are much smaller than cleartext packets
+    explanation: Incorrect. Sizes are similar.
+  - id: C
+    text: Encryption removes timestamps from packets
+    explanation: Incorrect. Timestamps remain.
+  - id: D
+    text: Stored packets cannot be decoded without keys
+    explanation: Correct. Captured ciphertext is unreadable without keys.
+  answer:
+  - D
+  explanation: Key logging or decryption at a proxy can restore value for authorized inspection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0015
+  difficulty: medium
+  type: single
+  question: Which control reduces visibility loss from DNS over HTTPS on corporate devices?
+  choices:
+  - id: A
+    text: Blocking all UDP port 53 traffic, including traffic to the corporate DNS servers
+    explanation: Incorrect. That breaks legitimate DNS.
+  - id: B
+    text: Enabling DNSSEC on public zones
+    explanation: Incorrect. DNSSEC does not affect DoH use.
+  - id: C
+    text: Configuring browsers to use only corporate resolvers via policy
+    explanation: Correct. Managed settings disable or redirect DoH.
+  - id: D
+    text: Increasing DNS TTL values
+    explanation: Incorrect. TTL does not affect DoH.
+  answer:
+  - C
+  explanation: Endpoint policy plus blocking known public DoH endpoints keeps DNS visible.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0016
+  difficulty: medium
+  type: single
+  question: A SIEM shows outbound connections encrypted with an uncommon JA3 fingerprint shared by only two hosts. Why is
+    this useful?
+  choices:
+  - id: A
+    text: It proves the hosts were infected with a specific named malware family
+    explanation: Incorrect. Fingerprints are clues, not proof.
+  - id: B
+    text: It may identify a non-browser TLS client, such as malware
+    explanation: Correct. Rare fingerprints indicate unusual software.
+  - id: C
+    text: It shows the decrypted content of the sessions
+    explanation: Incorrect. Fingerprints do not decrypt content.
+  - id: D
+    text: It means the TLS certificate expired
+    explanation: Incorrect. Client fingerprints are not certificate state.
+  answer:
+  - B
+  explanation: Fingerprints need corroboration because they can collide or be spoofed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0017
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which conclusion is best supported?
+  exhibit: |
+    Host 10.8.2.19 TLS sessions to 203.0.113.61:443
+     every 60s +/- 2s, client->server 1,212 bytes, server->client 410 bytes
+     certificate: self-signed, CN=localhost, valid 10 years
+     JA3: 72a589da586844d7f0818ce684948eea (seen on 1 host only)
+  choices:
+  - id: A
+    text: Likely encrypted C2 beaconing; investigate the host
+    explanation: Correct. Regular timing, fixed sizes, a self-signed cert and a rare JA3 are all suspicious.
+  - id: B
+    text: Normal browser activity to a content delivery network that uses its own certificates
+    explanation: Incorrect. CDNs use public certificates and browsers have common fingerprints.
+  - id: C
+    text: A TLS inspection device re-signing traffic
+    explanation: Incorrect. Inspection uses the corporate CA, not CN=localhost.
+  - id: D
+    text: A misconfigured NTP client
+    explanation: Incorrect. NTP is not TLS on 443.
+  answer:
+  - A
+  explanation: Metadata alone can strongly indicate C2 even without decryption.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two risks come with deploying TLS interception on an enterprise proxy? (Choose two.)
+  choices:
+  - id: A
+    text: Encrypted traffic becomes impossible to route
+    explanation: Incorrect. Routing is unaffected.
+  - id: B
+    text: The proxy becomes a high-value target holding decrypted traffic
+    explanation: Correct. Compromise of the proxy exposes sensitive data.
+  - id: C
+    text: All endpoint logs are disabled
+    explanation: Incorrect. Endpoint logs are unaffected.
+  - id: D
+    text: Weak validation by the proxy can hide bad server certificates from users
+    explanation: Correct. Users trust the proxy's re-signed certificate.
+  - id: E
+    text: Packet headers are removed
+    explanation: Incorrect. Headers remain.
+  answer:
+  - B
+  - D
+  explanation: Interception improves visibility but must be engineered and validated carefully.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0019
+  difficulty: hard
+  type: single
+  question: An analyst needs to decrypt a captured TLS 1.3 session from a lab client for an authorized test. Which approach
+    works?
+  choices:
+  - id: A
+    text: Log the session keys on the client (SSLKEYLOGFILE) and load them in Wireshark
+    explanation: Correct. Session secrets allow decryption of ECDHE sessions.
+  - id: B
+    text: Load the server's RSA private key into Wireshark to decrypt the ECDHE session
+    explanation: Incorrect. Forward secrecy prevents decryption with the server key alone.
+  - id: C
+    text: Brute force the AES-128 key with a laptop
+    explanation: Incorrect. That is computationally infeasible.
+  - id: D
+    text: Disable encryption on the network switch
+    explanation: Incorrect. Switches do not encrypt TLS.
+  answer:
+  - A
+  explanation: Forward secrecy means only per-session secrets decrypt TLS 1.3 traffic.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8446
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0020
+  difficulty: hard
+  type: single
+  question: With Encrypted Client Hello (ECH) deployed, which visibility does a passive sensor lose?
+  choices:
+  - id: A
+    text: The destination IP address of the TLS server
+    explanation: Incorrect. IP headers remain visible.
+  - id: B
+    text: The total number of bytes exchanged in the session
+    explanation: Incorrect. Sizes remain visible.
+  - id: C
+    text: The TCP port used for the connection
+    explanation: Incorrect. Ports remain visible.
+  - id: D
+    text: The real SNI, so the destination host name is hidden
+    explanation: Correct. ECH encrypts the inner ClientHello including SNI.
+  answer:
+  - D
+  explanation: ECH pushes host-name visibility toward DNS logs, endpoints or cooperating proxies.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0021
+  difficulty: hard
+  type: single
+  question: A DLP system on the network reports no sensitive data leaving, yet data appears on a public site. Which encryption-related
+    gap is the most likely explanation?
+  choices:
+  - id: A
+    text: DLP systems always detect data regardless of encryption, so the leak did not happen
+    explanation: Incorrect. DLP cannot inspect encrypted content without decryption.
+  - id: B
+    text: The public site decrypted the DLP logs
+    explanation: Incorrect. That is not possible.
+  - id: C
+    text: Data left through encrypted channels the DLP sensor could not inspect
+    explanation: Correct. Encrypted exits evade network DLP.
+  - id: D
+    text: The DLP sensor only works on IPv6 traffic
+    explanation: Incorrect. DLP works on IPv4.
+  answer:
+  - C
+  explanation: Endpoint DLP or inspection at decryption points closes encrypted gaps.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.e-q0022
+  difficulty: hard
+  type: single
+  question: Which statement best describes the effect of encryption at rest (for example, full-disk encryption) on host investigations?
+  choices:
+  - id: A
+    text: It prevents network sensors from seeing traffic generated by the host
+    explanation: Incorrect. Disk encryption does not affect network traffic.
+  - id: B
+    text: Without keys, a powered-off disk image is unreadable, so live capture or key escrow matters
+    explanation: Correct. Encrypted disks need keys or live acquisition.
+  - id: C
+    text: It removes all logs from the running operating system
+    explanation: Incorrect. The running OS reads logs normally.
+  - id: D
+    text: It makes RAM contents encrypted as well
+    explanation: Incorrect. RAM is generally not encrypted by FDE.
+  answer:
+  - B
+  explanation: Encryption affects both network and host visibility; planning for keys is part of incident readiness.
+  references: *id001
+  source: original
