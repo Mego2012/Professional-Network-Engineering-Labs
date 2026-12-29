@@ -1,0 +1,508 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.3.g
+questions:
+- id: ccnacbr-200-201-v1.2-2.3.g-q0001
+  difficulty: easy
+  type: single
+  question: What is encapsulation in networking?
+  choices:
+  - id: A
+    text: Wrapping data from one layer or protocol inside another protocol's header
+    explanation: Correct. Each layer or tunnel adds headers around the payload.
+  - id: B
+    text: Encrypting a packet so only the destination can read the payload
+    explanation: Incorrect. Encryption is separate from encapsulation.
+  - id: C
+    text: Removing headers to reduce packet size before transmission over the WAN
+    explanation: Incorrect. That is decapsulation or compression.
+  - id: D
+    text: Assigning a VLAN to a switch port
+    explanation: Incorrect. VLAN assignment is configuration.
+  answer:
+  - A
+  explanation: Encapsulation alone does not hide data, but tools must parse the outer layers to reach the inner packet.
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc7348
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0002
+  difficulty: easy
+  type: single
+  question: How can encapsulation reduce visibility for a security sensor?
+  choices:
+  - id: A
+    text: Encapsulation encrypts all packets automatically with strong ciphers
+    explanation: Incorrect. Encapsulation does not encrypt.
+  - id: B
+    text: Encapsulation deletes the inner source IP address
+    explanation: Incorrect. The inner header remains.
+  - id: C
+    text: Encapsulation prevents packets from being routed
+    explanation: Incorrect. Encapsulated packets are routed by the outer header.
+  - id: D
+    text: A sensor that cannot parse the outer header misses the inner traffic
+    explanation: Correct. Unsupported encapsulation hides inner packets from inspection.
+  answer:
+  - D
+  explanation: Sensors must support protocols such as GRE, VXLAN and MPLS to inspect inner traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0003
+  difficulty: easy
+  type: single
+  question: Which protocol encapsulates layer 2 frames in UDP for data center overlay networks?
+  choices:
+  - id: A
+    text: OSPF
+    explanation: Incorrect. OSPF is a routing protocol.
+  - id: B
+    text: ARP
+    explanation: Incorrect. ARP resolves addresses.
+  - id: C
+    text: VXLAN
+    explanation: Correct. VXLAN carries Ethernet frames inside UDP (port 4789).
+  - id: D
+    text: ICMP
+    explanation: Incorrect. ICMP carries control messages.
+  answer:
+  - C
+  explanation: Overlay networks hide tenant traffic inside the underlay's UDP packets.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0004
+  difficulty: easy
+  type: single
+  question: Which UDP port is assigned to VXLAN by IANA?
+  choices:
+  - id: A
+    text: '4500'
+    explanation: Incorrect. 4500 is IPsec NAT traversal.
+  - id: B
+    text: '4789'
+    explanation: Correct. RFC 7348 uses UDP 4789.
+  - id: C
+    text: '1812'
+    explanation: Incorrect. 1812 is RADIUS authentication.
+  - id: D
+    text: '5060'
+    explanation: Incorrect. 5060 is SIP.
+  answer:
+  - B
+  explanation: Recognizing the port helps sensors and analysts identify overlay traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0005
+  difficulty: easy
+  type: single
+  question: What does an 802.1Q tag add to an Ethernet frame?
+  choices:
+  - id: A
+    text: An IP address of the next-hop router
+    explanation: Incorrect. Tags carry VLAN data, not IP addresses.
+  - id: B
+    text: A VLAN identifier
+    explanation: Correct. The 802.1Q tag carries the VLAN ID and priority.
+  - id: C
+    text: A TCP checksum
+    explanation: Incorrect. TCP checksums are in the TCP header.
+  - id: D
+    text: A DNS name
+    explanation: Incorrect. DNS is not in Ethernet headers.
+  answer:
+  - B
+  explanation: Monitoring tools may need to handle tagged frames from trunk SPAN sources.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0006
+  difficulty: easy
+  type: single
+  question: Which IP protocol encapsulation is used by GRE?
+  choices:
+  - id: A
+    text: IP protocol 47
+    explanation: Correct. GRE is IP protocol 47.
+  - id: B
+    text: TCP port 47
+    explanation: Incorrect. GRE is not carried in TCP.
+  - id: C
+    text: UDP port 47
+    explanation: Incorrect. GRE is not carried in UDP.
+  - id: D
+    text: IP protocol 6
+    explanation: Incorrect. 6 is TCP.
+  answer:
+  - A
+  explanation: Flow and firewall logs label GRE by protocol number.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What does the sensor see?
+  exhibit: |
+    Outer: 10.255.0.11 -> 10.255.0.12 UDP 49152 -> 4789 VNI 5001
+    Inner: 172.16.10.5 -> 172.16.20.9 TCP 51022 -> 1433
+  choices:
+  - id: A
+    text: A DNS query from 10.255.0.11 to 10.255.0.12 that uses a random high port
+    explanation: Incorrect. Port 4789 is VXLAN, not DNS.
+  - id: B
+    text: An encrypted IPsec packet whose inner header cannot be read
+    explanation: Incorrect. The inner header is shown; VXLAN is not encrypted.
+  - id: C
+    text: A GRE packet with protocol 47
+    explanation: Incorrect. The outer protocol is UDP.
+  - id: D
+    text: A VXLAN packet carrying tenant SQL Server traffic
+    explanation: Correct. The outer header is VXLAN; the inner packet goes to TCP 1433.
+  answer:
+  - D
+  explanation: Sensors that parse VXLAN can expose inner tenant traffic; those that cannot see only VTEP-to-VTEP UDP.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0008
+  difficulty: medium
+  type: single
+  question: Why can NetFlow exported from an underlay router be misleading in a VXLAN fabric?
+  choices:
+  - id: A
+    text: It records the inner traffic only and ignores the outer VXLAN headers completely
+    explanation: Incorrect. Underlay routers see outer headers.
+  - id: B
+    text: It stops recording flows when VXLAN is in use
+    explanation: Incorrect. It records outer flows.
+  - id: C
+    text: It records VTEP-to-VTEP UDP flows, not the inner workloads
+    explanation: Correct. The underlay sees outer headers only.
+  - id: D
+    text: VXLAN encrypts flow records
+    explanation: Incorrect. VXLAN does not encrypt.
+  answer:
+  - C
+  explanation: Inner visibility needs telemetry at the VTEPs or overlay-aware exporters.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two encapsulations might a network sensor need to decode to see the inner IP packets? (Choose two.)
+  choices:
+  - id: A
+    text: GRE
+    explanation: Correct. GRE wraps IP packets.
+  - id: B
+    text: HTTP cookies
+    explanation: Incorrect. Cookies are application data.
+  - id: C
+    text: MPLS labels
+    explanation: Correct. MPLS adds labels before the IP header.
+  - id: D
+    text: DNS TTL
+    explanation: Incorrect. TTL is a DNS field.
+  - id: E
+    text: TCP window scaling
+    explanation: Incorrect. That is a TCP option.
+  answer:
+  - A
+  - C
+  explanation: Sensors must strip or parse these headers before applying IP-based rules.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0010
+  difficulty: medium
+  type: single
+  question: An attacker hides traffic using IPv6-in-IPv4 encapsulation (protocol 41). Why might IPv4 firewall rules miss it?
+  choices:
+  - id: A
+    text: IPv6 traffic is always encrypted inside IPv4 by the operating system
+    explanation: Incorrect. Encapsulation does not encrypt.
+  - id: B
+    text: Firewalls cannot see protocol numbers
+    explanation: Incorrect. They see protocol numbers.
+  - id: C
+    text: Rules match the outer IPv4 header, not the inner IPv6 addresses and ports
+    explanation: Correct. The inner packet is not evaluated.
+  - id: D
+    text: Protocol 41 is reserved and never used
+    explanation: Incorrect. It is used for 6in4.
+  answer:
+  - C
+  explanation: Blocking unneeded encapsulation protocols reduces evasion options.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0011
+  difficulty: medium
+  type: single
+  question: What is the visibility effect of ERSPAN, which carries mirrored traffic inside GRE?
+  choices:
+  - id: A
+    text: It encrypts mirrored traffic so the analyzer cannot read it without keys from the switch
+    explanation: Incorrect. ERSPAN is not encryption.
+  - id: B
+    text: Copies of remote traffic reach a central analyzer, which strips the GRE header
+    explanation: Correct. ERSPAN extends monitoring across routed networks.
+  - id: C
+    text: It blocks traffic on the source port
+    explanation: Incorrect. Mirroring does not block.
+  - id: D
+    text: It converts packets into NetFlow records
+    explanation: Incorrect. It forwards packets.
+  answer:
+  - B
+  explanation: Encapsulation can help monitoring as well as hinder it.
+  references:
+  - https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9300-series-switches/221074-configure-erspan-on-catalyst-9300.html
+  - https://www.rfc-editor.org/rfc/rfc2784
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0012
+  difficulty: medium
+  type: single
+  question: Why does inspecting traffic on a trunk SPAN source require the sensor to handle 802.1Q tags?
+  choices:
+  - id: A
+    text: Frames carry VLAN tags that shift header offsets
+    explanation: Correct. Tags shift header positions; parsers must account for them.
+  - id: B
+    text: Tagged frames are encrypted with the VLAN ID as the key
+    explanation: Incorrect. Tags do not encrypt.
+  - id: C
+    text: Tagged frames have no IP header at all
+    explanation: Incorrect. They carry IP normally after the tag.
+  - id: D
+    text: 802.1Q tags hide the destination MAC address
+    explanation: Incorrect. MACs remain visible.
+  answer:
+  - A
+  explanation: Most capture tools handle tags, but custom filters must account for them (for example, "vlan and host x").
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0013
+  difficulty: medium
+  type: single
+  question: How do multiple layers of encapsulation, such as VXLAN over IPsec, affect visibility?
+  choices:
+  - id: A
+    text: Sensors see the VXLAN header and inner packets because VXLAN is outside IPsec
+    explanation: Incorrect. In this design VXLAN is inside IPsec.
+  - id: B
+    text: Two encapsulations cancel each other out
+    explanation: Incorrect. Layers do not cancel.
+  - id: C
+    text: Only the inner TCP payload is encrypted
+    explanation: Incorrect. IPsec tunnel mode encrypts the whole inner packet.
+  - id: D
+    text: The outer IPsec layer hides everything, including the VXLAN header
+    explanation: Correct. Encryption hides all inner layers.
+  answer:
+  - D
+  explanation: Analysts must know the order of encapsulation to choose monitoring points.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0014
+  difficulty: medium
+  type: single
+  question: Which tool option lets tcpdump match hosts inside VLAN-tagged traffic?
+  choices:
+  - id: A
+    text: Using -n to disable name resolution, which also removes the VLAN tags from all frames
+    explanation: Incorrect. -n does not handle tags.
+  - id: B
+    text: Using -w to write to a file
+    explanation: Incorrect. Writing does not change filtering.
+  - id: C
+    text: Using -c 1 to capture one packet
+    explanation: Incorrect. Count does not change parsing.
+  - id: D
+    text: Using the "vlan" primitive before other filter terms
+    explanation: Correct. "vlan and host x" adjusts offsets for tagged frames.
+  answer:
+  - D
+  explanation: The vlan primitive shifts filter offsets past the 802.1Q tag.
+  references:
+  - https://www.tcpdump.org/manpages/pcap-filter.7.html
+  - https://www.rfc-editor.org/rfc/rfc7348
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0015
+  difficulty: medium
+  type: single
+  question: Which description of encapsulation versus encryption is correct?
+  choices:
+  - id: A
+    text: Encapsulation always includes encryption, and encryption always includes encapsulation
+    explanation: Incorrect. GRE wraps without encryption.
+  - id: B
+    text: Both terms mean exactly the same thing
+    explanation: Incorrect. They are different.
+  - id: C
+    text: Encapsulation wraps data; encryption makes data unreadable without a key
+    explanation: Correct. They are different functions that are often combined.
+  - id: D
+    text: Encryption only applies to layer 2 frames
+    explanation: Incorrect. Encryption applies at many layers.
+  answer:
+  - C
+  explanation: GRE is encapsulation only; IPsec ESP tunnel mode is both.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Why does the IDS miss an attack between two VMs?
+  exhibit: |
+    IDS sensor: SPAN of underlay uplinks, rules written for inner IPs 172.16.0.0/16
+    Capture on uplink: 10.255.0.21 -> 10.255.0.22 UDP 4789 (VXLAN), payload not decoded
+  choices:
+  - id: A
+    text: VXLAN encrypts the traffic between the two VTEPs with AES so the IDS cannot read it
+    explanation: Incorrect. VXLAN does not encrypt.
+  - id: B
+    text: The IDS does not decode VXLAN, so inner-IP rules never match
+    explanation: Correct. Without decapsulation, inner addresses are not evaluated.
+  - id: C
+    text: The IDS rules use RFC 1918 addresses, which IDS sensors cannot inspect
+    explanation: Incorrect. Sensors can inspect private addresses.
+  - id: D
+    text: The VMs are on the same host, so traffic never reaches the uplink
+    explanation: Incorrect. The capture shows the traffic on the uplink.
+  answer:
+  - B
+  explanation: Overlay-aware sensors or monitoring at the VTEP/virtual switch closes this gap.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0017
+  difficulty: hard
+  type: single
+  question: Two VMs on the same hypervisor host talk to each other over a virtual switch. What visibility issue arises?
+  choices:
+  - id: A
+    text: The traffic never leaves the host, so physical SPAN and taps miss it
+    explanation: Correct. East-west traffic stays inside the virtual switch.
+  - id: B
+    text: The hypervisor encapsulates the traffic in GRE and sends it to the core switch for inspection
+    explanation: Incorrect. Local traffic is switched internally.
+  - id: C
+    text: The traffic is dropped by the hypervisor
+    explanation: Incorrect. It is delivered normally.
+  - id: D
+    text: The traffic is visible only to the ISP
+    explanation: Incorrect. It does not leave the host.
+  answer:
+  - A
+  explanation: Virtual taps, distributed firewalls or host agents provide visibility for intra-host traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two actions improve monitoring in a network that uses GRE tunnels between sites? (Choose two.)
+  choices:
+  - id: A
+    text: Block GRE so the sites cannot communicate at all
+    explanation: Incorrect. That breaks connectivity.
+  - id: B
+    text: Use sensors that decapsulate GRE and apply rules to inner packets
+    explanation: Correct. Decoding exposes inner traffic.
+  - id: C
+    text: Encrypt GRE with IPsec to improve visibility
+    explanation: Incorrect. Encryption reduces visibility.
+  - id: D
+    text: Place monitoring at tunnel endpoints where traffic is native
+    explanation: Correct. Endpoints see unencapsulated traffic.
+  - id: E
+    text: Rely only on ISP flow data
+    explanation: Incorrect. ISPs see outer headers only.
+  answer:
+  - B
+  - D
+  explanation: Visibility comes from decoding encapsulation or monitoring where it is removed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0019
+  difficulty: hard
+  type: single
+  question: An analyst notices that a sensor reports far fewer TCP sessions than expected after the network team enabled MPLS
+    on the WAN links being monitored. What is the most likely cause?
+  choices:
+  - id: A
+    text: The sensor cannot parse the MPLS labels in front of the IP headers
+    explanation: Correct. Unparsed labels prevent IP/TCP decoding.
+  - id: B
+    text: MPLS encrypts all TCP sessions on the WAN links
+    explanation: Incorrect. MPLS does not encrypt.
+  - id: C
+    text: MPLS converts TCP sessions to UDP
+    explanation: Incorrect. MPLS does not change transport.
+  - id: D
+    text: MPLS reduces the number of TCP sessions by merging them
+    explanation: Incorrect. It does not merge sessions.
+  answer:
+  - A
+  explanation: Encapsulation changes after network upgrades can silently break monitoring.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0020
+  difficulty: hard
+  type: single
+  question: Why is QinQ (802.1ad) relevant to a sensor's capture filters?
+  choices:
+  - id: A
+    text: QinQ removes all VLAN tags from frames before they reach the SPAN destination port
+    explanation: Incorrect. QinQ adds tags.
+  - id: B
+    text: QinQ encrypts the inner VLAN ID
+    explanation: Incorrect. Tags are not encrypted.
+  - id: C
+    text: QinQ uses IP protocol 47
+    explanation: Incorrect. That is GRE.
+  - id: D
+    text: Frames carry two VLAN tags, so offsets must skip both
+    explanation: Correct. Filters must allow for stacked tags.
+  answer:
+  - D
+  explanation: Filters written for one tag can fail on double-tagged traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about encapsulation-based evasion is correct?
+  choices:
+  - id: A
+    text: Encapsulation-based evasion only works against firewalls that inspect encrypted traffic
+    explanation: Incorrect. It works against any parser that lacks support.
+  - id: B
+    text: Encapsulation-based evasion requires physical access to the switch
+    explanation: Incorrect. It can be done remotely by crafting packets.
+  - id: C
+    text: Rarely inspected encapsulations, such as nested tunnels, can slip past sensors
+    explanation: Correct. Evasion exploits parser gaps.
+  - id: D
+    text: Modern sensors decode every possible encapsulation automatically
+    explanation: Incorrect. Support varies.
+  answer:
+  - C
+  explanation: Normalizing traffic and blocking unneeded encapsulations reduce evasion.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.g-q0022
+  difficulty: medium
+  type: single
+  question: Which field in a VXLAN header identifies the tenant segment of the inner frame?
+  choices:
+  - id: A
+    text: The outer IP time-to-live value set by the sending VTEP for each packet
+    explanation: Incorrect. TTL limits hops in the underlay.
+  - id: B
+    text: The 24-bit VXLAN Network Identifier (VNI)
+    explanation: Correct. The VNI separates overlay segments, similar to a VLAN ID.
+  - id: C
+    text: The inner TCP sequence number
+    explanation: Incorrect. Sequence numbers belong to the inner session.
+  - id: D
+    text: The UDP checksum
+    explanation: Incorrect. The checksum protects the UDP datagram.
+  answer:
+  - B
+  explanation: Analysts use the VNI to map overlay traffic to tenants or segments.
+  references: *id001
+  source: original
