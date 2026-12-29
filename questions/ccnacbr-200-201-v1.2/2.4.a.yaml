@@ -1,0 +1,511 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.4.a
+questions:
+- id: ccnacbr-200-201-v1.2-2.4.a-q0001
+  difficulty: easy
+  type: single
+  question: What is the main use of full packet capture (FPC) in security monitoring?
+  choices:
+  - id: A
+    text: Reconstructing exactly what was sent, including payload
+    explanation: Correct. FPC records every byte for deep analysis.
+  - id: B
+    text: Summarizing conversations into counters for long-term trend reports
+    explanation: Incorrect. That is session or statistical data.
+  - id: C
+    text: Generating alerts from signatures without storing traffic
+    explanation: Incorrect. That is alert data.
+  - id: D
+    text: Recording user logins on servers
+    explanation: Incorrect. That is host log data.
+  answer:
+  - A
+  explanation: FPC is the most complete network data type and supports detailed forensics.
+  references: &id001
+  - https://www.tcpdump.org/manpages/tcpdump.1.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0002
+  difficulty: easy
+  type: single
+  question: What is the biggest operational drawback of full packet capture?
+  choices:
+  - id: A
+    text: It cannot capture any traffic that uses the TCP protocol
+    explanation: Incorrect. FPC captures all protocols.
+  - id: B
+    text: It only records packet headers
+    explanation: Incorrect. FPC records whole packets.
+  - id: C
+    text: It requires agents on every endpoint
+    explanation: Incorrect. FPC is captured on the network.
+  - id: D
+    text: Very large storage requirements, which limit retention
+    explanation: Correct. Storing every packet consumes a lot of disk.
+  answer:
+  - D
+  explanation: Organizations often keep FPC for days while keeping flow data for months.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0003
+  difficulty: easy
+  type: single
+  question: Which file format is commonly used to store full packet captures?
+  choices:
+  - id: A
+    text: CSV tables exported from a spreadsheet
+    explanation: Incorrect. CSV is a text table format.
+  - id: B
+    text: EVTX
+    explanation: Incorrect. EVTX is Windows event log format.
+  - id: C
+    text: pcap or pcapng
+    explanation: Correct. These are the standard capture formats.
+  - id: D
+    text: STIX
+    explanation: Incorrect. STIX is a threat intelligence format.
+  answer:
+  - C
+  explanation: Tools such as Wireshark, tcpdump and Zeek read pcap/pcapng.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0004
+  difficulty: easy
+  type: single
+  question: Which tool is commonly used to analyze full packet captures interactively with a GUI?
+  choices:
+  - id: A
+    text: Nmap
+    explanation: Incorrect. Nmap scans networks.
+  - id: B
+    text: Wireshark
+    explanation: Correct. Wireshark decodes and displays packets.
+  - id: C
+    text: Metasploit
+    explanation: Incorrect. Metasploit is an exploitation framework.
+  - id: D
+    text: Sysmon
+    explanation: Incorrect. Sysmon logs Windows host activity.
+  answer:
+  - B
+  explanation: Analysts use display filters, stream following and object export in Wireshark.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0005
+  difficulty: easy
+  type: single
+  question: Which question can only full packet capture answer among network data types?
+  choices:
+  - id: A
+    text: Which hosts talked to each other yesterday?
+    explanation: Incorrect. Session data answers this.
+  - id: B
+    text: What exact content was in the file transferred over cleartext HTTP?
+    explanation: Correct. Only FPC holds payload.
+  - id: C
+    text: How much traffic did the link carry per hour?
+    explanation: Incorrect. Statistical data answers this.
+  - id: D
+    text: Which signature fired on the IDS?
+    explanation: Incorrect. Alert data answers this.
+  answer:
+  - B
+  explanation: FPC is needed for content reconstruction.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0006
+  difficulty: easy
+  type: single
+  question: What is a common way to deploy full packet capture at the network perimeter?
+  choices:
+  - id: A
+    text: A sensor fed by a network TAP or SPAN port
+    explanation: Correct. TAPs and SPAN provide copies of traffic.
+  - id: B
+    text: An agent installed on every user's laptop
+    explanation: Incorrect. That is endpoint telemetry.
+  - id: C
+    text: A DHCP option that tells clients to send copies of traffic
+    explanation: Incorrect. There is no such option.
+  - id: D
+    text: A DNS record pointing traffic to the sensor
+    explanation: Incorrect. DNS does not copy traffic.
+  answer:
+  - A
+  explanation: Passive copies avoid affecting production traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0007
+  difficulty: medium
+  type: single
+  question: Which Wireshark feature reconstructs the conversation of a TCP session in order?
+  choices:
+  - id: A
+    text: Statistics > Endpoints
+    explanation: Incorrect. It lists hosts and counters.
+  - id: B
+    text: Capture > Interfaces
+    explanation: Incorrect. It selects capture interfaces.
+  - id: C
+    text: Edit > Preferences
+    explanation: Incorrect. It changes settings.
+  - id: D
+    text: Follow TCP Stream
+    explanation: Correct. It shows the reassembled data of one TCP stream.
+  answer:
+  - D
+  explanation: Stream reconstruction is a key reason to keep FPC.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0008
+  difficulty: medium
+  type: single
+  question: Which Wireshark display filter shows only HTTP POST requests?
+  choices:
+  - id: A
+    text: tcp port 80 and post
+    explanation: Incorrect. That mixes capture-filter syntax and invalid terms.
+  - id: B
+    text: http.request.post == true
+    explanation: Incorrect. There is no such field.
+  - id: C
+    text: http.request.method == "POST"
+    explanation: Correct. This filters HTTP requests by method.
+  - id: D
+    text: method=POST
+    explanation: Incorrect. That is not valid Wireshark syntax.
+  answer:
+  - C
+  explanation: Display filters use protocol field names.
+  references:
+  - https://www.wireshark.org/docs/dfref/h/http.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0009
+  difficulty: medium
+  type: single
+  question: How can FPC help confirm whether an IDS alert was a true positive?
+  choices:
+  - id: A
+    text: FPC automatically closes false-positive alerts in the SIEM without analyst involvement
+    explanation: Incorrect. FPC does not triage alerts by itself.
+  - id: B
+    text: FPC replaces the IDS signature with a better one
+    explanation: Incorrect. FPC does not write signatures.
+  - id: C
+    text: The analyst can review the packets around the alert to see whether the attack succeeded
+    explanation: Correct. Payload and responses show the outcome.
+  - id: D
+    text: FPC records the attacker's identity
+    explanation: Incorrect. Packets show addresses, not identity.
+  answer:
+  - C
+  explanation: Alert plus packet evidence enables accurate triage.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0010
+  difficulty: medium
+  type: multiple
+  question: Which two items can be extracted from an FPC of an unencrypted SMB file transfer? (Choose two.)
+  choices:
+  - id: A
+    text: The transferred file itself
+    explanation: Correct. Wireshark can export SMB objects.
+  - id: B
+    text: The user's Windows logon password in cleartext
+    explanation: Incorrect. SMB does not send passwords in cleartext by default.
+  - id: C
+    text: The file name and path requested
+    explanation: Correct. SMB requests include names.
+  - id: D
+    text: The BIOS version of the client
+    explanation: Incorrect. Not in SMB traffic.
+  - id: E
+    text: The antivirus engine version
+    explanation: Incorrect. Not in SMB traffic.
+  answer:
+  - A
+  - C
+  explanation: File carving from captures provides samples for malware analysis.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0011
+  difficulty: medium
+  type: single
+  question: What happens to FPC value when most traffic is TLS-encrypted and no keys are available?
+  choices:
+  - id: A
+    text: It increases because encrypted packets contain extra security labels
+    explanation: Incorrect. They do not.
+  - id: B
+    text: Payload is unreadable, leaving mostly metadata like handshakes and timing
+    explanation: Correct. Encrypted content cannot be decoded.
+  - id: C
+    text: FPC tools refuse to capture encrypted packets
+    explanation: Incorrect. They capture them.
+  - id: D
+    text: Encrypted packets cannot be timestamped
+    explanation: Incorrect. They have timestamps.
+  answer:
+  - B
+  explanation: Decryption at proxies or key logging restores some value.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0012
+  difficulty: medium
+  type: single
+  question: A team wants seven days of FPC at a 2 Gbps average link rate. Roughly how much storage is needed?
+  choices:
+  - id: A
+    text: About 150 TB
+    explanation: Correct. 2 Gb/s is 0.25 GB/s; times 604,800 s is about 151 TB.
+  - id: B
+    text: About 1.5 TB
+    explanation: Incorrect. That is 100 times too small.
+  - id: C
+    text: About 15 PB
+    explanation: Incorrect. That is 100 times too large.
+  - id: D
+    text: About 15 GB
+    explanation: Incorrect. That is far too small.
+  answer:
+  - A
+  explanation: Storage planning for FPC uses rate x time; filtering out bulk traffic reduces it.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0013
+  difficulty: medium
+  type: single
+  question: Which approach reduces FPC storage while keeping security value?
+  choices:
+  - id: A
+    text: Capture only the first packet of each conversation and discard the rest
+    explanation: Incorrect. That loses most content.
+  - id: B
+    text: Store packets as screenshots
+    explanation: Incorrect. That is impractical.
+  - id: C
+    text: Capture only on weekends
+    explanation: Incorrect. That leaves weekdays uncovered.
+  - id: D
+    text: Exclude known bulk traffic, such as backups, by filter
+    explanation: Correct. Filtering low-value traffic saves space.
+  answer:
+  - D
+  explanation: Selective capture balances retention and visibility.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0014
+  difficulty: medium
+  type: single
+  question: What privacy consideration applies specifically to FPC?
+  choices:
+  - id: A
+    text: It contains no personal data because packets only include IP addresses
+    explanation: Incorrect. Payload can contain personal data.
+  - id: B
+    text: It is public data that anyone may view
+    explanation: Incorrect. It is sensitive.
+  - id: C
+    text: It is automatically anonymized by tcpdump
+    explanation: Incorrect. tcpdump does not anonymize.
+  - id: D
+    text: It may contain personal data and credentials, so access must be restricted
+    explanation: Correct. Full content includes sensitive data.
+  answer:
+  - D
+  explanation: Legal and policy controls govern FPC access and retention.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0015
+  difficulty: medium
+  type: single
+  question: Why are accurate timestamps important in FPC?
+  choices:
+  - id: A
+    text: They are required to decrypt TLS sessions captured by the sensor
+    explanation: Incorrect. Time does not decrypt TLS.
+  - id: B
+    text: They determine the packet's checksum
+    explanation: Incorrect. Checksums do not use timestamps.
+  - id: C
+    text: They allow correlation with logs and alerts from other systems
+    explanation: Correct. Timelines depend on consistent time.
+  - id: D
+    text: They control the capture file size
+    explanation: Incorrect. Size depends on traffic.
+  answer:
+  - C
+  explanation: Sensors should use NTP or PTP time sources.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit from Wireshark Follow TCP Stream. What does it show?
+  exhibit: |
+    POST /upload.php HTTP/1.1
+    Host: 198.51.100.44
+    Content-Type: application/octet-stream
+    Content-Length: 48211202
+
+    PK..........(binary ZIP data)..customers_2026.csv......
+  choices:
+  - id: A
+    text: A normal software update downloaded from a vendor's content delivery network by the host
+    explanation: Incorrect. The request is an upload (POST) to an IP.
+  - id: B
+    text: A 48 MB ZIP containing customers_2026.csv sent by HTTP POST
+    explanation: Correct. The stream shows a ZIP with a CSV file name being posted.
+  - id: C
+    text: A DNS tunnel using HTTP headers
+    explanation: Incorrect. This is plain HTTP.
+  - id: D
+    text: An encrypted TLS session that Wireshark cannot read
+    explanation: Incorrect. The content is cleartext.
+  answer:
+  - B
+  explanation: FPC provides direct proof of what data left the network.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two situations make FPC the preferred data type over NetFlow? (Choose two.)
+  choices:
+  - id: A
+    text: Reporting top talkers for capacity planning over six months
+    explanation: Incorrect. Flow data is better.
+  - id: B
+    text: Extracting a malware sample delivered over HTTP
+    explanation: Correct. Only packets contain the file.
+  - id: C
+    text: Retaining a year of connection history cheaply
+    explanation: Incorrect. Flow data is cheaper.
+  - id: D
+    text: Determining the exact SQL injection payload in a web request
+    explanation: Correct. Payload is needed.
+  - id: E
+    text: Spotting fan-out scanning patterns across the enterprise
+    explanation: Incorrect. Flow data scales better.
+  answer:
+  - B
+  - D
+  explanation: Choose FPC for content questions and flow data for scale and history.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0018
+  difficulty: hard
+  type: single
+  question: An analyst has FPC from a SPAN port, but some TCP streams show "previous segment not captured" warnings throughout.
+    What is the most likely cause?
+  choices:
+  - id: A
+    text: The SPAN session or sensor dropped packets under load
+    explanation: Correct. Oversubscribed SPAN or slow sensors lose packets.
+  - id: B
+    text: The traffic was encrypted, which causes Wireshark to hide segments it cannot decode
+    explanation: Incorrect. Encryption does not cause missing segments.
+  - id: C
+    text: The hosts used IPv6
+    explanation: Incorrect. IPv6 does not cause this warning.
+  - id: D
+    text: Wireshark only shows every other packet
+    explanation: Incorrect. It shows all captured packets.
+  answer:
+  - A
+  explanation: TAPs and properly sized sensors reduce capture loss; analysts should note gaps as an evidence limitation.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0019
+  difficulty: hard
+  type: single
+  question: Why might FPC captured outside a TLS-terminating proxy be less useful than FPC captured on the proxy's inside
+    segment?
+  choices:
+  - id: A
+    text: Inside traffic may be decrypted and re-encrypted, so the inside segment may carry cleartext
+    explanation: Correct. Placement relative to decryption decides readability.
+  - id: B
+    text: Outside captures never include IP headers because the proxy removes them before forwarding
+    explanation: Incorrect. Headers remain.
+  - id: C
+    text: Inside segments never carry user traffic
+    explanation: Incorrect. They carry it.
+  - id: D
+    text: Captures outside the proxy are not legal
+    explanation: Incorrect. Legality depends on policy, not placement.
+  answer:
+  - A
+  explanation: Choosing capture points requires knowing where content is readable.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about FPC as evidence is most accurate?
+  choices:
+  - id: A
+    text: It can never be used as evidence because packets can be spoofed
+    explanation: Incorrect. Spoofing is possible, but FPC is still used as evidence.
+  - id: B
+    text: It is valid only if captured on the attacker's machine
+    explanation: Incorrect. Defender captures are valid.
+  - id: C
+    text: It is automatically signed by Wireshark
+    explanation: Incorrect. Wireshark does not sign captures.
+  - id: D
+    text: It is strong evidence when its integrity is preserved with hashes and chain of custody
+    explanation: Correct. Integrity controls support admissibility.
+  answer:
+  - D
+  explanation: Hashing pcap files at collection helps prove they were not altered.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0021
+  difficulty: hard
+  type: single
+  question: During an incident, an analyst needs to know whether an attacker's command-and-control used cleartext HTTP 30
+    days ago, but FPC retention is 5 days. Which data can still help?
+  choices:
+  - id: A
+    text: The current FPC buffer, because it automatically keeps attacker traffic longer than normal traffic
+    explanation: Incorrect. Buffers do not prioritize.
+  - id: B
+    text: The IDS signature file
+    explanation: Incorrect. Signatures do not record history.
+  - id: C
+    text: Session data (NetFlow) and proxy logs retained longer
+    explanation: Correct. Longer-retention metadata can show the connections.
+  - id: D
+    text: None, because only FPC has any history
+    explanation: Incorrect. Other data types have history.
+  answer:
+  - C
+  explanation: Layered data retention covers different time windows.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.a-q0022
+  difficulty: hard
+  type: single
+  question: Which Wireshark feature allows an analyst to save files transferred over HTTP from a capture?
+  choices:
+  - id: A
+    text: Statistics > Protocol Hierarchy, then right-clicking each protocol row
+    explanation: Incorrect. That shows protocol percentages.
+  - id: B
+    text: File > Export Objects > HTTP
+    explanation: Correct. It lists and saves HTTP objects.
+  - id: C
+    text: Analyze > Expert Information
+    explanation: Incorrect. It lists warnings and notes.
+  - id: D
+    text: View > Coloring Rules
+    explanation: Incorrect. It changes colors.
+  answer:
+  - B
+  explanation: Exported files can be hashed and submitted to a sandbox.
+  references:
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChIOExportSection.html
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  source: original
