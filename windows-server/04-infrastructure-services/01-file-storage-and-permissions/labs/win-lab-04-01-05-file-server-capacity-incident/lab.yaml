@@ -1,0 +1,39 @@
+id: win-lab-04-01-05-file-server-capacity-incident
+title: "File Server Capacity Incident - Failed Pool Disk, Dedup Chunk Store, FSRM Hard Quota, Wrong File System, Lost Mount Point and a Blocked Extension"
+track: windows-server
+module: 04-infrastructure-services/01-file-storage-and-permissions
+difficulty: expert
+estimated_time_minutes: 200
+exam_mapping:
+  - "Modern AZ-802 5.2.b FSRM; 5.3.a disks and volumes; 5.3.b Storage Spaces; 5.3.e Data Deduplication"
+  - "Modern AZ-802 5.3.h Select and configure file systems, including NTFS and ReFS (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:5.2.b"
+  - "az-802:5.3.a"
+  - "az-802:5.3.b"
+  - "az-802:5.3.e"
+  - "az-802:5.3.h"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) x2 (DC01, SRV-FS03)"
+  - "SRV-FS03 disks: 3 x 10 GB VHDX for a mirror pool (+1 spare), 1 x 20 GB VHDX for the VM library, 1 x 8 GB VHDX for logs"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Six injected capacity faults on one file server: a failed disk in a two-way mirror space, a dedup chunk store that
+  never released deleted data, an FSRM hard quota that blocks the nightly export, a VM library on NTFS 4 KB instead of
+  ReFS 64 KB, a removed mount point that made an application fill C:, and a partition that cannot be extended because
+  another partition follows it. Six measurable criteria and an answer key.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-FS03
+    type: server
+    image: "Windows Server 2025 evaluation + 6 VHDX"
+    role: "File server with Storage Spaces, dedup, FSRM, VM library, 10.0.100.42"
+    config: scripts/Invoke-LabCapacityFault.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS03:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
