@@ -36,16 +36,16 @@ questions:
     text: TKIP
     explanation: Incorrect. TKIP was an interim fix for WEP-era hardware and is deprecated.
   - id: B
-    text: AES-CCMP
-    explanation: Correct. CCMP with AES is the required and secure WPA2 cipher.
-  - id: C
     text: RC4 with a static 40-bit key, configured identically on every client device
     explanation: Incorrect. That is WEP-style encryption.
-  - id: D
+  - id: C
     text: DES
     explanation: Incorrect. DES is not used by Wi-Fi security protocols and is weak.
+  - id: D
+    text: AES-CCMP
+    explanation: Correct. CCMP with AES is the required and secure WPA2 cipher.
   answer:
-  - B
+  - D
   explanation: Mixed WPA/WPA2 with TKIP enabled can also limit speeds to legacy rates. Disable TKIP entirely.
   references:
   - https://www.wi-fi.org/discover-wi-fi/security
@@ -158,19 +158,19 @@ questions:
   question: Which statement about hiding the SSID (disabling broadcast) is accurate?
   choices:
   - id: A
-    text: It encrypts every frame, so WPA2 encryption is no longer needed on that network
-    explanation: Incorrect. Hiding the SSID provides no encryption.
-  - id: B
-    text: It upgrades the network from WPA2 to WPA3 automatically
-    explanation: Incorrect. Security mode is unrelated to SSID broadcast.
-  - id: C
-    text: It prevents all devices except approved ones from joining
-    explanation: Incorrect. Anyone who learns the name can try to join.
-  - id: D
     text: It only obscures the name; tools reveal it from probe and association frames
     explanation: Correct. The SSID still appears in client traffic.
+  - id: B
+    text: It encrypts every frame, so WPA2 encryption is no longer needed on that network
+    explanation: Incorrect. Hiding the SSID provides no encryption.
+  - id: C
+    text: It upgrades the network from WPA2 to WPA3 automatically
+    explanation: Incorrect. Security mode is unrelated to SSID broadcast.
+  - id: D
+    text: It prevents all devices except approved ones from joining
+    explanation: Incorrect. Anyone who learns the name can try to join.
   answer:
-  - D
+  - A
   explanation: SSID hiding can also cause clients to probe for the network everywhere, leaking its name. Rely on strong authentication
     and encryption.
   references:
@@ -190,13 +190,13 @@ questions:
     text: WEP with MAC filtering
     explanation: Incorrect. Both are weak.
   - id: C
-    text: WPA2/WPA3-Enterprise with 802.1X and a RADIUS server
-    explanation: Correct. Each user authenticates individually.
-  - id: D
     text: Open network with a hidden SSID
     explanation: Incorrect. There is no authentication or encryption.
+  - id: D
+    text: WPA2/WPA3-Enterprise with 802.1X and a RADIUS server
+    explanation: Correct. Each user authenticates individually.
   answer:
-  - C
+  - D
   explanation: Enterprise mode gives per-user credentials, easy revocation when staff leave and per-session keys.
   references:
   - https://www.rfc-editor.org/rfc/rfc3580
@@ -209,19 +209,19 @@ questions:
   question: Which attack is possible against WPA2-Personal if the attacker captures the four-way handshake?
   choices:
   - id: A
-    text: Offline dictionary attack on the passphrase
-    explanation: Correct. Captured handshake data can be tested against guesses offline.
-  - id: B
     text: Decrypting traffic from WPA2-Enterprise sessions on a different network nearby
     explanation: Incorrect. The handshake is specific to the PSK network.
-  - id: C
+  - id: B
     text: Changing the router's admin password over the air
     explanation: Incorrect. The handshake does not expose admin credentials.
-  - id: D
+  - id: C
     text: Recovering the router's firmware
     explanation: Incorrect. Firmware is not in the handshake.
+  - id: D
+    text: Offline dictionary attack on the passphrase
+    explanation: Correct. Captured handshake data can be tested against guesses offline.
   answer:
-  - A
+  - D
   explanation: Weak passphrases make WPA2-PSK vulnerable to offline cracking. WPA3-SAE prevents offline dictionary attacks;
     long random passphrases help with WPA2.
   references:
@@ -238,16 +238,16 @@ questions:
     text: It encrypts MAC addresses in all frames
     explanation: Incorrect. MAC headers are not encrypted.
   - id: B
-    text: It replaces the need for a passphrase because only listed devices can connect to the network
-    explanation: Incorrect. MAC filtering is not authentication.
-  - id: C
-    text: It prevents evil twin attacks
-    explanation: Incorrect. Clients can still be lured to a fake AP.
-  - id: D
     text: It adds a minor obstacle, but a spoofed allowed MAC bypasses it
     explanation: Correct. MAC addresses are sent in clear and can be copied.
+  - id: C
+    text: It replaces the need for a passphrase because only listed devices can connect to the network
+    explanation: Incorrect. MAC filtering is not authentication.
+  - id: D
+    text: It prevents evil twin attacks
+    explanation: Incorrect. Clients can still be lured to a fake AP.
   answer:
-  - D
+  - B
   explanation: MAC filtering adds administrative work with little security benefit. Strong encryption and authentication are
     what protect the network.
   references:
@@ -264,16 +264,16 @@ questions:
     text: Bluejacking
     explanation: Incorrect. Bluejacking sends unsolicited Bluetooth messages.
   - id: B
-    text: An evil twin access point
-    explanation: Correct. A rogue AP imitates a legitimate SSID to capture traffic or credentials.
-  - id: C
     text: WPS brute force
     explanation: Incorrect. WPS attacks target the real AP's PIN.
+  - id: C
+    text: An evil twin access point
+    explanation: Correct. A rogue AP imitates a legitimate SSID to capture traffic or credentials.
   - id: D
     text: A DHCP starvation attack launched from a wired port inside the office building
     explanation: Incorrect. Starvation attacks DHCP, not SSIDs.
   answer:
-  - B
+  - C
   explanation: Evil twins exploit clients that auto-join known names. Enterprise mode with server certificate validation,
     WPA3 and wireless intrusion detection help.
   references:
@@ -350,16 +350,16 @@ questions:
     text: The cipher is AES
     explanation: Incorrect. AES-CCMP is the correct WPA2 cipher.
   - id: B
-    text: SSID broadcast is enabled
-    explanation: Incorrect. Broadcasting the SSID is normal and not a weakness.
-  - id: C
-    text: Remote management is disabled
-    explanation: Incorrect. That is the secure setting.
-  - id: D
     text: WPS PIN is enabled
     explanation: Correct. The PIN can be brute-forced to reveal the passphrase.
+  - id: C
+    text: SSID broadcast is enabled
+    explanation: Incorrect. Broadcasting the SSID is normal and not a weakness.
+  - id: D
+    text: Remote management is disabled
+    explanation: Incorrect. That is the secure setting.
   answer:
-  - D
+  - B
   explanation: A strong passphrase is bypassed if WPS PIN remains active. Disable WPS.
   references:
   - https://www.wi-fi.org/discover-wi-fi/security
@@ -374,16 +374,16 @@ questions:
     text: Faster roaming between access points
     explanation: Incorrect. That is 802.11r.
   - id: B
-    text: Protection against forged deauthentication and disassociation frames
-    explanation: Correct. Spoofed deauth frames are rejected.
-  - id: C
     text: Automatic channel selection
     explanation: Incorrect. That is a radio management function.
+  - id: C
+    text: Protection against forged deauthentication and disassociation frames
+    explanation: Correct. Spoofed deauth frames are rejected.
   - id: D
     text: Encryption of the SSID in every beacon frame broadcast by the access point to nearby clients
     explanation: Incorrect. Beacons remain readable.
   answer:
-  - B
+  - C
   explanation: Without PMF, attackers can kick clients off the network to capture handshakes or force them onto an evil twin.
     WPA3 makes PMF mandatory.
   references:
@@ -402,13 +402,13 @@ questions:
     text: Transition mode disables encryption for all clients
     explanation: Incorrect. Both modes encrypt traffic.
   - id: C
-    text: Legacy clients still use WPA2-PSK, which allows offline guessing and downgrade attempts
-    explanation: Correct. Transition mode keeps the weaker method available.
-  - id: D
     text: Transition mode prevents firmware updates
     explanation: Incorrect. Firmware updates are unrelated.
+  - id: D
+    text: Legacy clients still use WPA2-PSK, which allows offline guessing and downgrade attempts
+    explanation: Correct. Transition mode keeps the weaker method available.
   answer:
-  - C
+  - D
   explanation: Transition mode eases migration but keeps the passphrase exposed to WPA2 attacks. Use a strong passphrase and
     plan to retire WPA2-only devices.
   references:
@@ -481,16 +481,16 @@ questions:
     text: Enable UPnP globally and put all devices on one flat network so that every service just works
     explanation: Incorrect. This exposes all devices to automatic port openings.
   - id: B
-    text: Give the camera the router's admin password
-    explanation: Incorrect. Devices should never hold router admin credentials.
-  - id: C
     text: Put the camera on a separate IoT or guest network and disable UPnP where it is not needed
     explanation: Correct. Isolation limits damage if the camera is compromised.
+  - id: C
+    text: Give the camera the router's admin password
+    explanation: Incorrect. Devices should never hold router admin credentials.
   - id: D
     text: Disable WPA2 so the camera connects more easily
     explanation: Incorrect. Removing encryption exposes all traffic.
   answer:
-  - C
+  - B
   explanation: Segment IoT devices, change default passwords, update firmware and prefer cloud-relay designs that do not need
     inbound port forwarding.
   references:
@@ -530,19 +530,19 @@ questions:
     beyond the premises?
   choices:
   - id: A
-    text: Central placement and lower transmit power to match the coverage area
-    explanation: Correct. Less signal leaks outside the walls.
-  - id: B
     text: Placing the AP next to a window facing the parking lot
     explanation: Incorrect. This leaks signal outside.
-  - id: C
+  - id: B
     text: Maximum transmit power and a high-gain directional antenna aimed toward the street outside
     explanation: Incorrect. This extends signal far beyond the premises.
+  - id: C
+    text: Central placement and lower transmit power to match the coverage area
+    explanation: Correct. Less signal leaks outside the walls.
   - id: D
     text: Using only the 2.4 GHz band at full power
     explanation: Incorrect. 2.4 GHz travels further, increasing exposure.
   answer:
-  - A
+  - C
   explanation: Signal containment is a defense-in-depth measure, not a substitute for encryption. Site surveys help match
     coverage to the premises.
   references:
@@ -551,27 +551,24 @@ questions:
   source: original
 - id: ccst-cybersecurity-100-160-2.4-q0022
   difficulty: medium
-  type: multiple
-  question: Which TWO weaknesses make WEP unsuitable for any network today? Choose two.
+  type: single
+  question: A warehouse still runs handheld scanners that support only WEP. Which design flaw lets attackers recover the WEP
+    key from captured traffic?
   choices:
   - id: A
-    text: Support only for 5 GHz radios
-    explanation: Incorrect. WEP is independent of frequency band.
+    text: Short, repeating initialization vectors used with RC4
+    explanation: Correct. IV reuse and RC4 key-schedule weaknesses let attackers derive the key.
   - id: B
     text: Requirement for a RADIUS server
     explanation: Incorrect. WEP uses static shared keys.
   - id: C
-    text: Short initialization vectors that repeat, enabling key recovery
-    explanation: Correct. IV reuse lets attackers derive the key.
+    text: Support only for 5 GHz radios
+    explanation: Incorrect. WEP is independent of frequency band.
   - id: D
-    text: Use of the RC4 stream cipher with a flawed key schedule
-    explanation: Correct. RC4 weaknesses are central to WEP attacks.
-  - id: E
     text: Mandatory use of AES-CCMP
     explanation: Incorrect. WEP does not use AES.
   answer:
-  - C
-  - D
+  - A
   explanation: WEP can be cracked in minutes with freely available tools. Devices that only support WEP should be replaced
     or isolated from sensitive networks.
   references:
