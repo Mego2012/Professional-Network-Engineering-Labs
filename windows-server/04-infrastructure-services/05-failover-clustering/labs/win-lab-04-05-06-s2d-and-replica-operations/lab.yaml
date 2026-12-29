@@ -1,0 +1,55 @@
+id: win-lab-04-05-06-s2d-and-replica-operations
+title: "S2D and Storage Replica Operations - Drive Replacement, Node Maintenance, Volume Growth, RDMA/DCB Review, Async Replica and Four Tickets"
+track: windows-server
+module: 04-infrastructure-services/05-failover-clustering
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 5.3.c Implement and manage Storage Spaces Direct; 5.3.d Configure and manage Storage Replica"
+  - "Modern AZ-802 5.3.f Configure SMB direct (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:5.3.c"
+  - "az-802:5.3.d"
+  - "az-802:5.3.f"
+scope: modern
+platforms: [hyper-v]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Starting state: CLU-S2D from win-lab-04-05-04 and the SRV-SR01/SRV-SR02 partnership from win-lab-04-05-05"
+  - "Windows Server 2025 Datacenter evaluation (180-day, free) x5 incl. DC01; Hyper-V host with nested virtualization, 48+ GB RAM"
+  - "Two spare 20 GB VHDX for drive replacement"
+summary: >-
+  Day-2 operations on the S2D cluster and the replica pair: retire and replace a failed drive, drain a node with storage
+  maintenance mode, grow a mirror volume, review and apply a RoCE-style DCB configuration, switch Storage Replica to
+  asynchronous with a larger log and run a test failover with Mount-SRDestination; then close four tickets against
+  measurable criteria.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 Datacenter evaluation", role: "DC, DNS, witness, 10.0.100.10"}
+  - name: SRV-S2D01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation (nested, 4 x 20 GB VHDX)"
+    role: "S2D node 1, 10.0.100.81 / 10.0.130.81 / 10.0.131.81"
+    config: scripts/Set-LabSmbDcbConfiguration.ps1
+  - name: SRV-S2D02
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation (nested, 4 x 20 GB VHDX)"
+    role: "S2D node 2, 10.0.100.82 / 10.0.130.82 / 10.0.131.82"
+  - {name: SRV-SR01, type: server, image: "Windows Server 2025 Datacenter evaluation", role: "SR source, 10.0.100.91 / 10.0.140.91"}
+  - {name: SRV-SR02, type: server, image: "Windows Server 2025 Datacenter evaluation", role: "SR destination, 10.0.100.92 / 10.0.140.92"}
+  - {name: MGMT-SW, type: switch, image: "Hyper-V internal virtual switch", role: "10.0.100.0/24"}
+  - {name: SMB1-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.130.0/24"}
+  - {name: SMB2-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.131.0/24"}
+  - {name: REP-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.140.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "MGMT-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-S2D01:Mgmt", b: "MGMT-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-S2D02:Mgmt", b: "MGMT-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV-SR01:LAN", b: "MGMT-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "SRV-SR02:LAN", b: "MGMT-SW:port5", subnet: "10.0.100.0/24"}
+  - {a: "SRV-S2D01:SMB1", b: "SMB1-SW:port1", subnet: "10.0.130.0/24"}
+  - {a: "SRV-S2D02:SMB1", b: "SMB1-SW:port2", subnet: "10.0.130.0/24"}
+  - {a: "SRV-S2D01:SMB2", b: "SMB2-SW:port1", subnet: "10.0.131.0/24"}
+  - {a: "SRV-S2D02:SMB2", b: "SMB2-SW:port2", subnet: "10.0.131.0/24"}
+  - {a: "SRV-SR01:REP", b: "REP-SW:port1", subnet: "10.0.140.0/24"}
+  - {a: "SRV-SR02:REP", b: "REP-SW:port2", subnet: "10.0.140.0/24"}
