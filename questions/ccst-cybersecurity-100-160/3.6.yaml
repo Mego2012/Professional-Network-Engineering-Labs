@@ -1,0 +1,575 @@
+certification: ccst-cybersecurity-100-160
+topic: '3.6'
+questions:
+- id: ccst-cybersecurity-100-160-3.6-q0001
+  difficulty: easy
+  type: single
+  question: A technician confirms that a laptop is infected with malware. What should be done first to prevent spread?
+  choices:
+  - id: A
+    text: Reinstall the operating system immediately, before anyone looks at what happened on the device
+    explanation: Incorrect. Reimaging first destroys evidence and may miss the cause.
+  - id: B
+    text: Isolate the laptop from the network
+    explanation: Correct. Disconnecting stops spread and C2 traffic while evidence is kept.
+  - id: C
+    text: Restart the laptop several times
+    explanation: Incorrect. Rebooting may destroy volatile evidence and does not contain it.
+  - id: D
+    text: Email the suspicious file to colleagues for a second opinion
+    explanation: Incorrect. That spreads the malware.
+  answer:
+  - B
+  explanation: Containment comes before eradication. EDR tools can isolate a host while keeping a management connection for
+    investigation.
+  references:
+  - https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0002
+  difficulty: easy
+  type: single
+  question: Which file can be used to safely test that antimalware detection is working?
+  choices:
+  - id: A
+    text: A copy of notepad.exe renamed to virus.exe
+    explanation: Incorrect. Renaming a clean file does not trigger detection.
+  - id: B
+    text: The EICAR test file
+    explanation: Correct. It is a harmless string that antimalware products detect by agreement.
+  - id: C
+    text: A real ransomware sample downloaded from a malware sharing site to see whether it is blocked
+    explanation: Incorrect. Live malware must never be used for routine tests.
+  - id: D
+    text: A ZIP file with a password
+    explanation: Incorrect. It tests nothing useful.
+  answer:
+  - B
+  explanation: The EICAR string lets teams verify detection, alerting and quarantine without risk.
+  references:
+  - https://www.eicar.org/download-anti-malware-testfile/
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0003
+  difficulty: easy
+  type: single
+  question: What does an antimalware product do when it quarantines a file?
+  choices:
+  - id: A
+    text: Uploads the file to every user's desktop so they can learn to recognize it
+    explanation: Incorrect. That would spread the file.
+  - id: B
+    text: Renames the file and leaves it executable in its original folder
+    explanation: Incorrect. Quarantine prevents execution.
+  - id: C
+    text: Moves it to a protected location where it cannot run
+    explanation: Correct. The file is isolated but can be restored if it is a false positive.
+  - id: D
+    text: Encrypts the user's documents
+    explanation: Incorrect. That is ransomware behavior.
+  answer:
+  - C
+  explanation: Quarantine keeps a copy for analysis and restoration. Review quarantined items before deleting them.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0004
+  difficulty: easy
+  type: single
+  question: What is the difference between a quick scan and a full scan?
+  choices:
+  - id: A
+    text: There is no difference
+    explanation: Incorrect. They differ in scope.
+  - id: B
+    text: A quick scan checks common malware locations; a full scan checks all files and drives
+    explanation: Correct. Full scans are thorough but take longer.
+  - id: C
+    text: A quick scan removes malware, while a full scan only reports it without taking any action on files
+    explanation: Incorrect. Both can detect and remediate.
+  - id: D
+    text: A full scan needs an internet connection; a quick scan does not
+    explanation: Incorrect. Both run locally with current signatures.
+  answer:
+  - B
+  explanation: Quick scans cover memory, startup locations and system folders. Full scans are used after an infection or on
+    a schedule.
+  references:
+  - https://learn.microsoft.com/en-us/defender-endpoint/schedule-antivirus-scans
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0005
+  difficulty: easy
+  type: single
+  question: Before scanning a suspected infected PC, what should the technician check about the antimalware product?
+  choices:
+  - id: A
+    text: That signatures and the engine are up to date
+    explanation: Correct. Old definitions miss recent malware.
+  - id: B
+    text: That the printer is connected
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: That the user's desktop wallpaper is approved
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: That the screen resolution is set to the highest value supported by the monitor
+    explanation: Incorrect. Display settings are irrelevant.
+  answer:
+  - A
+  explanation: If the endpoint is isolated, update definitions from a trusted offline package or management server.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0006
+  difficulty: easy
+  type: single
+  question: Why should users be educated after a malware incident is remediated?
+  choices:
+  - id: A
+    text: Because regulations prohibit technical controls
+    explanation: Incorrect. They do not.
+  - id: B
+    text: Because education removes any malware still on the computer
+    explanation: Incorrect. Training does not remove malware.
+  - id: C
+    text: To blame the user publicly
+    explanation: Incorrect. Blame does not improve security.
+  - id: D
+    text: To prevent re-infection by the same method, such as opening an attachment
+    explanation: Correct. User behavior is often the infection vector.
+  answer:
+  - D
+  explanation: Lessons learned feed awareness training and technical changes such as email filtering and macro blocking.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0007
+  difficulty: medium
+  type: single
+  question: 'Exhibit: a Microsoft Defender detection history entry. What should the technician conclude?'
+  exhibit: |
+    PS C:\> Get-MpThreatDetection | Select ThreatID, ActionSuccess, Resources, InitialDetectionTime
+    ThreatID             : 2147519003
+    ActionSuccess        : False
+    Resources            : {file:_C:\Users\jsmith\AppData\Roaming\upd\svchost.exe}
+    InitialDetectionTime : 12/28/2026 08:41:17
+  choices:
+  - id: A
+    text: svchost.exe in AppData is a normal Windows component
+    explanation: Incorrect. Real svchost.exe lives in System32.
+  - id: B
+    text: The threat was removed successfully and no further action is needed on this endpoint
+    explanation: Incorrect. The action did not succeed.
+  - id: C
+    text: Remediation failed, so the file may still be present
+    explanation: Correct. ActionSuccess False means the action did not complete.
+  - id: D
+    text: The detection is from last year and can be ignored
+    explanation: Incorrect. The time is recent.
+  answer:
+  - C
+  explanation: Investigate why remediation failed (file locked, process running, tamper attempts) and consider an offline
+    scan. A svchost.exe outside System32 is a classic masquerade.
+  references:
+  - https://learn.microsoft.com/en-us/powershell/module/defender/get-mpthreatdetection
+  - https://attack.mitre.org/techniques/T1036/005/
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0008
+  difficulty: medium
+  type: single
+  question: A malware scan repeatedly removes the same threat, but it comes back after every reboot. What is the most likely
+    reason?
+  choices:
+  - id: A
+    text: The antimalware product's license has expired, so the scan results are not saved after each reboot
+    explanation: Incorrect. Licensing does not cause re-creation.
+  - id: B
+    text: A persistence mechanism such as a scheduled task, service or Run key recreates it
+    explanation: Correct. The launcher is not removed.
+  - id: C
+    text: The keyboard is faulty
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: The monitor is set to sleep too early
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Check autostart locations (Run keys, scheduled tasks, services, WMI subscriptions, startup folders). Tools
+    such as Autoruns help find them.
+  references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns
+  - https://attack.mitre.org/tactics/TA0003/
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0009
+  difficulty: medium
+  type: single
+  question: Why might a technician run a Microsoft Defender Offline scan?
+  choices:
+  - id: A
+    text: To upload all files to the cloud
+    explanation: Incorrect. The offline scan runs locally.
+  - id: B
+    text: To update Windows
+    explanation: Incorrect. It does not install Windows updates.
+  - id: C
+    text: To scan faster than a quick scan, because offline scans skip files that the OS is currently using
+    explanation: Incorrect. Offline scans are thorough, not faster.
+  - id: D
+    text: To scan from a trusted environment where rootkits and active malware cannot interfere
+    explanation: Correct. The scan runs before the infected OS loads.
+  answer:
+  - D
+  explanation: Boot-time or offline scanning helps against malware that hides from or disables security tools on a running
+    system.
+  references:
+  - https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0010
+  difficulty: medium
+  type: multiple
+  question: Which TWO findings in a scan log should prompt escalation to the security team rather than simple cleanup? Choose
+    two.
+  choices:
+  - id: A
+    text: A tracking cookie in a browser profile
+    explanation: Incorrect. This is low risk and routine to remove.
+  - id: B
+    text: Ransomware detected on a file server
+    explanation: Correct. High-impact malware on shared infrastructure needs incident response.
+  - id: C
+    text: Credential-dumping tools found on a domain controller
+    explanation: Correct. This suggests an active intrusion with domain-wide impact.
+  - id: D
+    text: An expired trial toolbar flagged as potentially unwanted
+    explanation: Incorrect. That is a low-risk PUA.
+  - id: E
+    text: The EICAR test file in an IT staging folder
+    explanation: Incorrect. It is a harmless test file.
+  answer:
+  - B
+  - C
+  explanation: Escalation depends on malware type, asset criticality and signs of attacker activity. Severe detections trigger
+    the incident response plan.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0011
+  difficulty: medium
+  type: single
+  question: 'Exhibit: a Linux ClamAV scan summary. What does it show?'
+  exhibit: |
+    $ clamscan -r --infected /srv/share
+    /srv/share/finance/invoice_2026.pdf.exe: Win.Trojan.Agent-123456 FOUND
+    /srv/share/hr/eicar_test.com: Eicar-Signature FOUND
+    ----------- SCAN SUMMARY -----------
+    Scanned files: 18422
+    Infected files: 2
+  choices:
+  - id: A
+    text: A Windows Trojan with a double extension and an EICAR test file were found
+    explanation: Correct. One real detection and one harmless test file.
+  - id: B
+    text: No threats were found because the server is running Linux, which cannot be infected by Windows malware
+    explanation: Incorrect. Linux file servers can store and spread Windows malware.
+  - id: C
+    text: Only test files were found
+    explanation: Incorrect. The .pdf.exe file is a real detection.
+  - id: D
+    text: 18422 files are infected
+    explanation: Incorrect. Only 2 are infected; 18422 were scanned.
+  answer:
+  - A
+  explanation: Double extensions disguise executables. Quarantine the file, find who uploaded it and check Windows clients
+    that opened it.
+  references:
+  - https://docs.clamav.net/manual/Usage/Scanning.html
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0012
+  difficulty: medium
+  type: single
+  question: After removing malware from a Windows PC, which step helps confirm the remediation worked?
+  choices:
+  - id: A
+    text: Disable the antimalware product to see whether problems return
+    explanation: Incorrect. That removes protection.
+  - id: B
+    text: Rename the user account
+    explanation: Incorrect. Unrelated to verification.
+  - id: C
+    text: Run another full scan with updated signatures and watch for recurrence
+    explanation: Correct. A clean rescan and normal behavior confirm success.
+  - id: D
+    text: Delete all event logs so that the system starts fresh, without any records of the past incident
+    explanation: Incorrect. That destroys evidence.
+  answer:
+  - C
+  explanation: Verification includes rescanning, checking persistence locations and monitoring network traffic for C2 activity.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0013
+  difficulty: medium
+  type: single
+  question: When is reimaging (wiping and reinstalling) a system preferred over cleaning it?
+  choices:
+  - id: A
+    text: Whenever the user asks for a faster computer
+    explanation: Incorrect. Not a security criterion.
+  - id: B
+    text: When malware had admin or kernel-level control, such as a rootkit
+    explanation: Correct. Integrity cannot be trusted after deep compromise.
+  - id: C
+    text: Never, because cleaning is always sufficient
+    explanation: Incorrect. Some compromises cannot be cleaned reliably.
+  - id: D
+    text: When the antimalware product finds only a browser tracking cookie during a routine scheduled scan
+    explanation: Incorrect. Low-risk items can be removed normally.
+  answer:
+  - B
+  explanation: Reimaging from a known-good image, restoring data from clean backups and resetting credentials is often the
+    safest eradication path.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0014
+  difficulty: medium
+  type: single
+  question: Why might System Restore points be disabled or deleted during malware removal on Windows?
+  choices:
+  - id: A
+    text: Restore points can contain infected files that reinfect the system
+    explanation: Correct. Malware can hide in or return from restore points.
+  - id: B
+    text: Restore points slow down the antivirus engine by more than half
+    explanation: Incorrect. Performance is not the reason.
+  - id: C
+    text: System Restore automatically reinstalls Windows
+    explanation: Incorrect. It reverts system files and settings, not a full reinstall.
+  - id: D
+    text: Restore points store user passwords in clear text
+    explanation: Incorrect. They do not store passwords in clear text.
+  answer:
+  - A
+  explanation: 'A common remediation sequence is: identify, quarantine, disable restore, remediate, schedule scans, re-enable
+    restore and create a clean point, then educate the user.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0015
+  difficulty: hard
+  type: single
+  question: 'Exhibit: an EDR alert timeline. Which action is most appropriate?'
+  exhibit: |
+    08:02 winword.exe opened invoice.docm (from email)
+    08:02 winword.exe -> powershell.exe -enc JABjAGwAaQBlAG4AdAA...
+    08:03 powershell.exe -> connection 203.0.113.77:443
+    08:04 powershell.exe wrote C:\ProgramData\cache\up.dll
+    08:04 rundll32.exe C:\ProgramData\cache\up.dll,Start
+  choices:
+  - id: A
+    text: Delete invoice.docm only
+    explanation: Incorrect. Removing the document leaves the payload and persistence in place.
+  - id: B
+    text: Reboot and wait for another alert
+    explanation: Incorrect. Waiting allows the attack to progress.
+  - id: C
+    text: Close the alert, because Word and PowerShell are both legitimate Microsoft programs used every day
+    explanation: Incorrect. The parent-child chain and encoded command are malicious indicators.
+  - id: D
+    text: Isolate the host, collect evidence, and block 203.0.113.77 and the file hash
+    explanation: Correct. The chain shows execution, C2 and a dropped payload.
+  answer:
+  - D
+  explanation: Office spawning encoded PowerShell is a classic initial access pattern. Attack surface reduction rules that
+    block Office from creating child processes help prevent it.
+  references:
+  - https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0016
+  difficulty: hard
+  type: single
+  question: A scan flags an internal line-of-business tool as malicious, and the developer insists it is safe. What is the
+    best approach?
+  choices:
+  - id: A
+    text: Disable antimalware on all developer PCs
+    explanation: Incorrect. This removes protection.
+  - id: B
+    text: Ignore the developer and delete the tool everywhere without review
+    explanation: Incorrect. The tool may be legitimate.
+  - id: C
+    text: Validate the file (hash, signer, reputation, sandbox) and, if clean, add a narrow, documented exclusion
+    explanation: Correct. Exclusions should be specific and justified.
+  - id: D
+    text: Exclude the whole C:\ drive from scanning so the tool is never flagged again
+    explanation: Incorrect. Broad exclusions create blind spots.
+  answer:
+  - C
+  explanation: False positives happen. Signed binaries, hash-based exclusions and vendor submission for reanalysis keep protection
+    intact.
+  references:
+  - https://learn.microsoft.com/en-us/defender-endpoint/defender-endpoint-antivirus-exclusions
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO steps belong in eradication and recovery after a confirmed credential-stealing malware infection? Choose
+    two.
+  choices:
+  - id: A
+    text: Reconnect the host to the network before scanning it
+    explanation: Incorrect. Reconnection risks spread.
+  - id: B
+    text: Reset passwords and revoke sessions for accounts used on the infected host
+    explanation: Correct. Stolen credentials remain valid until changed.
+  - id: C
+    text: Keep the user's existing passwords to avoid inconvenience
+    explanation: Incorrect. Compromised credentials must be changed.
+  - id: D
+    text: Restore files from the most recent backup without checking whether it predates the infection
+    explanation: Incorrect. The backup may contain the malware.
+  - id: E
+    text: Restore the system from a known-good image or verified clean backup
+    explanation: Correct. This returns to a trusted state.
+  answer:
+  - B
+  - E
+  explanation: Eradication removes the threat and its access; recovery restores operations with monitoring for reinfection.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0018
+  difficulty: hard
+  type: single
+  question: 'A scan log shows "Threat blocked: Trojan:Win32/Example" on 25 workstations, all at 09:15, all from the same network
+    share path. What should the analyst do next?'
+  choices:
+  - id: A
+    text: Clean the 25 workstations one by one and close the incident
+    explanation: Incorrect. The source on the share would keep infecting.
+  - id: B
+    text: Disable antimalware on the file server to stop the alerts
+    explanation: Incorrect. This hides the problem.
+  - id: C
+    text: Ask users to stop using computers for the day
+    explanation: Incorrect. This does not address the source.
+  - id: D
+    text: 'Treat the share as the source: find and remove the file and check who wrote it'
+    explanation: Correct. A common path at the same time points to a shared origin.
+  answer:
+  - D
+  explanation: Look for the root cause behind clusters of detections. File server logs and share auditing identify who uploaded
+    the file.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0019
+  difficulty: hard
+  type: single
+  question: During malware remediation, why should a technician avoid running unknown "free cleaner" tools downloaded during
+    the incident?
+  choices:
+  - id: A
+    text: They may be malware themselves or damage evidence
+    explanation: Correct. Use only approved, trusted tools.
+  - id: B
+    text: They require a printer to be connected
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: They automatically report the user to the police
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Free tools always work better than the corporate antimalware product, so they confuse the results
+    explanation: Incorrect. Quality varies and is unverified.
+  answer:
+  - A
+  explanation: Use vetted tools from trusted sources, follow the incident procedure and document every action taken on the
+    system.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0020
+  difficulty: hard
+  type: single
+  question: After remediation, an organization wants to prevent the same malware from returning through macro-enabled documents.
+    Which control is most effective?
+  choices:
+  - id: A
+    text: Increase the email size limit
+    explanation: Incorrect. Irrelevant.
+  - id: B
+    text: Disable Windows Update
+    explanation: Incorrect. This increases risk.
+  - id: C
+    text: Ask users to only open documents they are sure about, without any technical controls being enforced
+    explanation: Incorrect. Awareness alone is unreliable.
+  - id: D
+    text: Block macros in files from the internet by policy
+    explanation: Correct. Users can no longer enable macros on downloaded documents.
+  answer:
+  - D
+  explanation: Microsoft Office blocks VBA macros in files marked from the internet by default, and policy can enforce it.
+    Combine with attachment filtering and ASR rules.
+  references:
+  - https://learn.microsoft.com/en-us/microsoft-365-apps/security/internet-macros-blocked
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0021
+  difficulty: easy
+  type: single
+  question: Which document should a technician update after removing malware from a user's laptop?
+  choices:
+  - id: A
+    text: The company's public website news page, describing the user and the infected laptop
+    explanation: Incorrect. Incidents are not published with personal details.
+  - id: B
+    text: The printer configuration page
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: The incident or service ticket with findings and actions taken
+    explanation: Correct. Documentation supports follow-up and lessons learned.
+  - id: D
+    text: The user's personal social media profile
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - C
+  explanation: Records of detections, actions and verification help spot trends and support audits.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.6-q0022
+  difficulty: medium
+  type: single
+  question: 'Exhibit: Windows Defender scan log line. What action did Defender take?'
+  exhibit: |
+    2026-12-28T09:41:12Z Threat detected: Trojan:Win32/Example!ml  Path: C:\Users\jsmith\Downloads\setup_crack.exe
+    2026-12-28T09:41:13Z Action: Quarantine  Result: Success
+  choices:
+  - id: A
+    text: It quarantined the file successfully
+    explanation: Correct. The file was isolated and cannot run.
+  - id: B
+    text: It deleted the user's Downloads folder and every other file that the user had downloaded
+    explanation: Incorrect. Only the detected file was acted on.
+  - id: C
+    text: It allowed the file because the user is an administrator
+    explanation: Incorrect. The log shows quarantine succeeded.
+  - id: D
+    text: It reported the file but took no action
+    explanation: Incorrect. The action was quarantine.
+  answer:
+  - A
+  explanation: '"Cracked" software is a common malware source. Follow up on how the file arrived and remind users of the acceptable
+    use policy.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
