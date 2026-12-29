@@ -1,0 +1,594 @@
+certification: veeam-vmce-plus
+topic: '1.4'
+questions:
+- id: veeam-vmce-plus-1.4-q0001
+  difficulty: easy
+  type: single
+  question: Which file extension does VBR use for a full backup file?
+  choices:
+  - id: A
+    text: '''.vbk'''
+    explanation: Correct. VBK files contain a full backup.
+  - id: B
+    text: '''.vrb'''
+    explanation: Incorrect. VRB files are reverse incremental rollbacks.
+  - id: C
+    text: '''.vib'''
+    explanation: Incorrect. VIB files are forward incremental backups.
+  - id: D
+    text: '''.vbm'''
+    explanation: Incorrect. VBM files hold backup metadata.
+  answer:
+  - A
+  explanation: A forward incremental chain is a VBK followed by VIB files. Reverse incremental chains use VRB files that precede
+    the full.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0002
+  difficulty: easy
+  type: single
+  question: How does a synthetic full backup differ from an active full backup?
+  choices:
+  - id: A
+    text: It reads every block from the source VM again but skips compression
+    explanation: Incorrect. That describes an active full, and compression still applies.
+  - id: B
+    text: It is stored as a VRB file in front of the newest full backup
+    explanation: Incorrect. VRB files belong to reverse incremental chains.
+  - id: C
+    text: It contains only the blocks changed since the last incremental backup
+    explanation: Incorrect. That is an incremental backup, not a full.
+  - id: D
+    text: It is built from data already in the repository instead of reading the source
+    explanation: Correct. No source data is read, so production load and network use are lower.
+  answer:
+  - D
+  explanation: In terms of data, a synthetic full is identical to a regular full and resets the backup chain. Fast clone makes
+    it cheap on ReFS and XFS.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0003
+  difficulty: easy
+  type: single
+  question: Which backup method keeps one full backup and merges the oldest increment into it when retention is exceeded?
+  choices:
+  - id: A
+    text: Forward incremental with monthly active fulls
+    explanation: Incorrect. This method also keeps several full backups.
+  - id: B
+    text: Forward incremental with weekly synthetic fulls
+    explanation: Incorrect. This method keeps several fulls and removes whole chains.
+  - id: C
+    text: Backup copy in periodic mode
+    explanation: Incorrect. This is a copy mode, not a primary backup method.
+  - id: D
+    text: Forever forward incremental
+    explanation: Correct. FFI injects the oldest VIB into the VBK to meet retention.
+  answer:
+  - D
+  explanation: FFI saves space but creates daily merge I/O, and it is not usable with immutable storage because files are
+    modified.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0004
+  difficulty: easy
+  type: single
+  question: In which backup copy mode does VBR copy restore points as soon as they appear in the source repository?
+  choices:
+  - id: A
+    text: Mirror sync
+    explanation: Incorrect. This is not a VBR backup copy mode name.
+  - id: B
+    text: Prohibited copy
+    explanation: Incorrect. There is no such mode; prohibited hours are a window setting.
+  - id: C
+    text: Immediate copy
+    explanation: Correct. Immediate copy follows the source jobs and can include log backups.
+  - id: D
+    text: Periodic copy
+    explanation: Incorrect. Periodic copy copies the latest point on a schedule.
+  answer:
+  - C
+  explanation: Immediate copy mirrors new restore points; periodic copy copies the latest restore point according to the job
+    schedule.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0005
+  difficulty: easy
+  type: single
+  question: What is the effect of the job option to retry failed items automatically?
+  choices:
+  - id: A
+    text: The whole job runs again from the first VM
+    explanation: Incorrect. A retry targets failed workloads only.
+  - id: B
+    text: The job switches to active full for all VMs
+    explanation: Incorrect. A retry does not change the backup method.
+  - id: C
+    text: Only failed workloads are processed again
+    explanation: Correct. Successful workloads are not processed a second time.
+  - id: D
+    text: The job is disabled until an administrator reviews it
+    explanation: Incorrect. Retries run automatically when enabled.
+  answer:
+  - C
+  explanation: A retry restarts the operation only for failed workloads, so it takes less time than a full job run.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0006
+  difficulty: easy
+  type: single
+  question: Which statement about GFS retention is correct?
+  choices:
+  - id: A
+    text: GFS creates a separate archive file format for every flagged point
+    explanation: Incorrect. No special new files are created; existing fulls are flagged.
+  - id: B
+    text: GFS keeps every daily increment for the number of years set
+    explanation: Incorrect. GFS keeps selected fulls, not daily increments.
+  - id: C
+    text: GFS can be used only with reverse incremental chains
+    explanation: Incorrect. GFS does not apply to reverse incremental chains.
+  - id: D
+    text: GFS assigns weekly, monthly or yearly flags to full backups
+    explanation: Correct. Flagged fulls are kept for the configured period.
+  answer:
+  - D
+  explanation: When a GFS flag is set, short-term retention ignores that full until the flag is removed at the end of its
+    period.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0007
+  difficulty: medium
+  type: single
+  question: In VBR v13, an administrator creating a new backup job looks for the reverse incremental method. What will they
+    find?
+  choices:
+  - id: A
+    text: It is the default method for jobs targeting a hardened repository
+    explanation: Incorrect. Hardened repositories need periodic fulls; reverse incremental is not supported there.
+  - id: B
+    text: It is deprecated and cannot be selected for new jobs
+    explanation: Correct. Older jobs that already use it continue to work.
+  - id: C
+    text: It must be enabled in the licence before it appears
+    explanation: Incorrect. The method is deprecated, not licence-gated.
+  - id: D
+    text: It is available only when the job targets object storage
+    explanation: Incorrect. Object storage does not enable reverse incremental.
+  answer:
+  - B
+  explanation: The v13 Help Center lists reverse incremental as deprecated. Forward incremental and forever forward incremental
+    remain.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0008
+  difficulty: medium
+  type: single
+  question: By default, when does the backup job health check run once it is enabled?
+  choices:
+  - id: A
+    text: Only when an administrator starts it from the console
+    explanation: Incorrect. It runs on a schedule once enabled.
+  - id: B
+    text: After every backup job session, on the newest increment
+    explanation: Incorrect. It runs on a schedule, not after every session.
+  - id: C
+    text: At midnight on the first day of each quarter
+    explanation: Incorrect. That is not the default schedule.
+  - id: D
+    text: At 5:00 on the last Saturday of every month
+    explanation: Correct. The schedule can be changed to other days, weekly or monthly.
+  answer:
+  - D
+  explanation: The health check performs CRC checks for metadata and hash checks for data blocks of the latest restore point.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0009
+  difficulty: medium
+  type: single
+  question: What does the backup job health check verify?
+  choices:
+  - id: A
+    text: That the source VM disks have no file system errors
+    explanation: Incorrect. The health check examines backup files, not the source.
+  - id: B
+    text: The latest restore point, using CRC and hash values
+    explanation: Correct. It checks metadata CRC and data block hashes of the latest point.
+  - id: C
+    text: That the VM boots and its applications respond in a lab
+    explanation: Incorrect. That is SureBackup, not the health check.
+  - id: D
+    text: Every restore point in the chain, from oldest to newest
+    explanation: Incorrect. Only the latest restore point is verified.
+  answer:
+  - B
+  explanation: If corruption is found on regular repositories, VBR can repair it. Linux immutable repositories do not support
+    repair; an active full is needed.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0010
+  difficulty: medium
+  type: single
+  question: A backup copy job is set with prohibited hours from 08:00 to 18:00 in immediate copy mode. What happens to a session
+    still transferring data at 08:00?
+  choices:
+  - id: A
+    text: It continues until finished, ignoring the window
+    explanation: Incorrect. Data transfer stops when prohibited hours start.
+  - id: B
+    text: It is stopped with the Failed status and resumes later
+    explanation: Correct. The untransferred points are copied when the window opens.
+  - id: C
+    text: It deletes the partially copied restore point
+    explanation: Incorrect. Missing points are copied when the window opens.
+  - id: D
+    text: It switches to periodic mode automatically
+    explanation: Incorrect. The mode does not change.
+  answer:
+  - B
+  explanation: During prohibited hours only data transfer stops; transformation processes on the target continue.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0011
+  difficulty: medium
+  type: single
+  question: Which statement about the first run of a backup copy job is correct?
+  choices:
+  - id: A
+    text: It copies every restore point that exists in the source repository
+    explanation: Incorrect. VBR always copies the most recent points.
+  - id: B
+    text: It copies the most recent complete restore point
+    explanation: Correct. Older existing points in the source are not copied first.
+  - id: C
+    text: It copies the oldest restore point and works forward
+    explanation: Incorrect. The first run takes the latest complete point.
+  - id: D
+    text: It copies restore points from imported backups as well
+    explanation: Incorrect. Imported backups are not copied.
+  answer:
+  - B
+  explanation: VBR does not copy incomplete points, points locked by transformations, points from imported backups or points
+    already copied by the same job.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0012
+  difficulty: medium
+  type: single
+  question: An administrator changed the storage optimization (block size) of the source backup job. What does the backup
+    copy job do with the new restore points?
+  choices:
+  - id: A
+    text: It copies them into a new chain on another repository automatically
+    explanation: Incorrect. No automatic new repository is used.
+  - id: B
+    text: It converts the new points to the old block size during the copy
+    explanation: Incorrect. No conversion is performed.
+  - id: C
+    text: It skips them until an active full is created for the copy
+    explanation: Correct. Points with a different block size are not copied.
+  - id: D
+    text: It copies them normally; block size does not matter
+    explanation: Incorrect. Block size changes stop the copy of new points.
+  answer:
+  - C
+  explanation: The job reports that the restore point is in a backup file with a different block size. Create an active full
+    for the backup copy job.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0013
+  difficulty: medium
+  type: multiple
+  question: Which two statements about synthetic full backups are correct? (Choose two.)
+  choices:
+  - id: A
+    text: They reset the backup chain for later increments
+    explanation: Correct. Later VIB files depend on the new full.
+  - id: B
+    text: They are created even when an active full is scheduled the same day
+    explanation: Incorrect. If both are scheduled on one day, the synthetic full is not created.
+  - id: C
+    text: They are created on object storage without GFS
+    explanation: Incorrect. For object storage, synthetic fulls need the GFS policy.
+  - id: D
+    text: They need a new VM snapshot to complete
+    explanation: Incorrect. No snapshot is needed; data comes from the repository.
+  - id: E
+    text: They do not read data from the source datastore
+    explanation: Correct. They are synthesized from existing backup files.
+  answer:
+  - A
+  - E
+  explanation: Synthetic fulls reduce production and network load. On object storage targets, GFS must be enabled to include
+    them.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0014
+  difficulty: medium
+  type: single
+  question: Which compression level does Veeam recommend for some deduplicating storage appliances and external WAN accelerators?
+  choices:
+  - id: A
+    text: Dedupe-friendly
+    explanation: Correct. This level uses the RLE algorithm to keep data dedupe-friendly.
+  - id: B
+    text: Extreme
+    explanation: Incorrect. Extreme uses most CPU and is not aimed at dedupe appliances.
+  - id: C
+    text: Optimal
+    explanation: Incorrect. Optimal is the general-purpose default, not the dedupe-specific recommendation.
+  - id: D
+    text: High
+    explanation: Incorrect. High compression makes data less suitable for appliance deduplication.
+  answer:
+  - A
+  explanation: None is recommended when the storage does its own compression and deduplication; Dedupe-friendly suits some
+    appliances and external WAN accelerators.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0015
+  difficulty: medium
+  type: single
+  question: Why might a forward incremental job keep more restore points on disk than the retention setting?
+  choices:
+  - id: A
+    text: VBR keeps double retention whenever encryption is enabled
+    explanation: Incorrect. Encryption does not change retention.
+  - id: B
+    text: Retention is applied only after a successful health check
+    explanation: Incorrect. Retention is not tied to health checks.
+  - id: C
+    text: Retention counts only full backup files
+    explanation: Incorrect. Retention counts restore points, including increments.
+  - id: D
+    text: Old increments depend on their full, so whole chains are removed
+    explanation: Correct. A chain is deleted only when the newer chain meets retention.
+  answer:
+  - D
+  explanation: Just before an old chain is removed, two chains exist. Size the repository for this peak.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0016
+  difficulty: medium
+  type: single
+  question: Which job type is used to copy file share backups to a second repository?
+  choices:
+  - id: A
+    text: A backup copy job in immediate mode
+    explanation: Incorrect. Backup copy jobs do not copy file share backups.
+  - id: B
+    text: A SureBackup content scan job
+    explanation: Incorrect. SureBackup verifies backups; it does not copy them.
+  - id: C
+    text: The file backup job with a secondary target
+    explanation: Correct. The Help Center states a backup copy job is not used for file share backups.
+  - id: D
+    text: A replication job to the DR site
+    explanation: Incorrect. Replication is for VMs, not file share backups.
+  answer:
+  - C
+  explanation: To copy file share backups, configure the secondary target in the file backup job instead of a backup copy
+    job.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0017
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. How many restore points can exist on disk just before the oldest chain is deleted?
+  exhibit: |
+    Job: BJ-APP  method: forward incremental
+    Retention: 7 restore points (daily)
+    Synthetic full: every Sunday
+    Repository: ReFS (fast clone), no GFS
+  choices:
+  - id: A
+    text: Up to 13, two chains
+    explanation: Correct. The old chain stays until the new one has 7 points.
+  - id: B
+    text: Exactly 1, because synthetic fulls replace the chain
+    explanation: Incorrect. The old chain stays until it is no longer needed.
+  - id: C
+    text: Exactly 7, because retention is strict
+    explanation: Incorrect. Forward incremental retention removes whole chains.
+  - id: D
+    text: Unlimited, because fast clone disables retention
+    explanation: Incorrect. Fast clone saves space but retention still applies.
+  answer:
+  - A
+  explanation: The old chain (full plus 6 increments) cannot be removed until the new chain alone meets 7 points, so 13 or
+    so points may exist at the peak.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0018
+  difficulty: hard
+  type: single
+  question: A job targets a hardened repository and uses forever forward incremental. Which problem should the administrator
+    expect?
+  choices:
+  - id: A
+    text: Application-aware processing is disabled
+    explanation: Incorrect. AAP is not related to the backup method.
+  - id: B
+    text: Backups are stored without compression
+    explanation: Incorrect. Compression is independent of the method.
+  - id: C
+    text: Merges fail because immutable files cannot be changed
+    explanation: Correct. Use forward incremental with periodic fulls instead.
+  - id: D
+    text: The job switches to reverse incremental automatically
+    explanation: Incorrect. VBR does not switch to a deprecated method.
+  answer:
+  - C
+  explanation: FFI modifies the full backup file during merges, which immutability forbids. Periodic synthetic or active fulls
+    are required.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two backup types can be copied in immediate copy mode but not in periodic copy mode, according to the v13
+    backup copy modes page? (Choose two.)
+  choices:
+  - id: A
+    text: Veeam Agent for Windows backups
+    explanation: Incorrect. They are supported in both modes.
+  - id: B
+    text: VMware vSphere VM backups
+    explanation: Incorrect. They are supported in both modes.
+  - id: C
+    text: Veeam Plug-in for Microsoft SQL Server backups
+    explanation: Correct. Plug-in backups are listed under immediate copy only.
+  - id: D
+    text: Hyper-V VM backups
+    explanation: Incorrect. They are supported in both modes.
+  - id: E
+    text: Veeam Plug-in for Oracle RMAN backups
+    explanation: Correct. Plug-in backups are listed under immediate copy only.
+  answer:
+  - C
+  - E
+  explanation: Backups from Veeam Plug-ins for Enterprise Applications appear in the immediate copy list. VM and agent backups
+    appear in both lists.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0020
+  difficulty: hard
+  type: single
+  question: A backup copy job targets object storage with GFS monthly retention, but no active fulls are scheduled. What happens
+    when a monthly flag is due?
+  choices:
+  - id: A
+    text: The monthly flag is skipped until an active full is scheduled
+    explanation: Incorrect. VBR creates a synthetic full instead.
+  - id: B
+    text: VBR flags the most recent increment as monthly
+    explanation: Incorrect. GFS flags are assigned only to full backups.
+  - id: C
+    text: VBR generates a synthetic full and assigns the flag
+    explanation: Correct. This is the documented behaviour for object storage repositories.
+  - id: D
+    text: The job fails with a GFS configuration error
+    explanation: Incorrect. The documented behaviour is to synthesize a full.
+  answer:
+  - C
+  explanation: For object storage, GFS flags go to matching active fulls; if none exists, VBR synthesizes a full and flags
+    it.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0021
+  difficulty: hard
+  type: single
+  question: A team chains five backup jobs with "After this job". The second job often runs long. What is the main drawback
+    of this design?
+  choices:
+  - id: A
+    text: Chained jobs are limited to one VM each
+    explanation: Incorrect. Job scope is independent of chaining.
+  - id: B
+    text: Chained jobs cannot use application-aware processing
+    explanation: Incorrect. Guest processing works for chained jobs.
+  - id: C
+    text: Chained jobs cannot target a scale-out backup repository
+    explanation: Incorrect. SOBR works with chained jobs.
+  - id: D
+    text: Delays in one job delay every later job
+    explanation: Correct. Chaining makes the whole sequence depend on each job.
+  answer:
+  - D
+  explanation: Scheduled start times plus resource scheduling are usually more resilient. Chaining can also stop synthetic
+    fulls when the initial job does not run on the scheduled day.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0022
+  difficulty: hard
+  type: single
+  question: Which statement about GFS flags on an active forever forward incremental chain is correct?
+  choices:
+  - id: A
+    text: VBR converts the chain to reverse incremental to keep the flag
+    explanation: Incorrect. VBR does not convert chains to a deprecated method.
+  - id: B
+    text: A flagged full cannot take merges, so short-term retention stops applying
+    explanation: Correct. VBR cannot merge increments into a flagged full.
+  - id: C
+    text: The GFS flag is moved to the oldest increment after each merge
+    explanation: Incorrect. Flags are only assigned to full backups.
+  - id: D
+    text: GFS flags apply to FFI chains without any periodic full backups
+    explanation: Incorrect. GFS applies to FFI only when fulls are created periodically.
+  answer:
+  - B
+  explanation: The GFS limitations state that a flagged full in an active chain blocks merges. For FFI, create fulls periodically,
+    manually or with scripts.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
+- id: veeam-vmce-plus-1.4-q0023
+  difficulty: medium
+  type: single
+  question: Which file holds a backup chain's metadata and can be rebuilt if lost?
+  choices:
+  - id: A
+    text: '''.vbm'''
+    explanation: Correct. The VBM file describes the backup and its restore points.
+  - id: B
+    text: '''.vib'''
+    explanation: Incorrect. VIB files hold incremental data.
+  - id: C
+    text: '''.vrb'''
+    explanation: Incorrect. VRB files hold reverse incremental data.
+  - id: D
+    text: '''.vlb'''
+    explanation: Incorrect. VLB files hold transaction log backups.
+  answer:
+  - A
+  explanation: Backup files (VBK, VIB, VRB) hold data; VBM files hold metadata. VLB files store log backups for SQL Server
+    and Oracle.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html
+  source: original
