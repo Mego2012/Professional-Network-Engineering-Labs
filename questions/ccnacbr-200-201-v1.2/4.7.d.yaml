@@ -1,0 +1,579 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.7.d
+questions:
+- id: ccnacbr-200-201-v1.2-4.7.d-q0001
+  difficulty: easy
+  type: single
+  question: What does the destination port of a client's TCP SYN usually indicate?
+  choices:
+  - id: A
+    text: The client's operating system, since each OS uses a different destination port for outbound connections
+    explanation: Incorrect. Ports identify services, not client OS.
+  - id: B
+    text: The length of the payload
+    explanation: Incorrect. Length fields are separate.
+  - id: C
+    text: The service the client is trying to reach
+    explanation: Correct. Servers listen on known ports, so the SYN's destination port names the target service.
+  - id: D
+    text: The packet's priority
+    explanation: Incorrect. Priority is in DSCP, not ports.
+  answer:
+  - C
+  explanation: Destination port = service hint (not proof) in the client-to-server direction.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0002
+  difficulty: easy
+  type: single
+  question: Which destination port is used by default for RDP?
+  choices:
+  - id: A
+    text: TCP 22, which RDP shares with the SSH service on Windows servers
+    explanation: Incorrect. TCP 22 is SSH.
+  - id: B
+    text: TCP 445
+    explanation: Incorrect. TCP 445 is SMB.
+  - id: C
+    text: UDP 161
+    explanation: Incorrect. UDP 161 is SNMP.
+  - id: D
+    text: TCP 3389
+    explanation: Correct. Remote Desktop Protocol listens on TCP 3389 (UDP 3389 is also used for transport).
+  answer:
+  - D
+  explanation: Exposed RDP (3389) is a frequent intrusion vector.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0003
+  difficulty: easy
+  type: single
+  question: Which destination port and protocol are used by standard DNS queries?
+  choices:
+  - id: A
+    text: UDP 53 (and TCP 53 for large responses and zone transfers)
+    explanation: Correct. DNS primarily uses UDP 53 and falls back to TCP 53.
+  - id: B
+    text: TCP 853 only, because all DNS traffic must be encrypted on modern networks by default
+    explanation: Incorrect. 853 is DNS over TLS, not standard DNS.
+  - id: C
+    text: UDP 123
+    explanation: Incorrect. UDP 123 is NTP.
+  - id: D
+    text: TCP 25
+    explanation: Incorrect. TCP 25 is SMTP.
+  answer:
+  - A
+  explanation: Unexpected DNS on other ports, or DNS to external servers, merits investigation.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0004
+  difficulty: easy
+  type: single
+  question: Which Wireshark display filter shows TCP traffic to port 445?
+  choices:
+  - id: A
+    text: tcp.srcport == 445 || udp.srcport == 445, covering both client requests and server replies
+    explanation: Incorrect. This matches packets from port 445.
+  - id: B
+    text: tcp.dstport == 445
+    explanation: Correct. This matches TCP packets whose destination port is 445.
+  - id: C
+    text: ip.dst == 445
+    explanation: Incorrect. ip.dst is an address field.
+  - id: D
+    text: frame.len == 445
+    explanation: Incorrect. This matches frame length.
+  answer:
+  - B
+  explanation: Use tcp.port == 445 for both directions of SMB sessions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0005
+  difficulty: easy
+  type: single
+  question: Which service commonly listens on TCP 22?
+  choices:
+  - id: A
+    text: SMTP for submission of email messages from mail clients to the outgoing server
+    explanation: Incorrect. Submission uses 587 (SMTP relay uses 25).
+  - id: B
+    text: Telnet
+    explanation: Incorrect. Telnet uses TCP 23.
+  - id: C
+    text: SSH
+    explanation: Correct. Secure Shell uses TCP 22 by default.
+  - id: D
+    text: HTTPS
+    explanation: Incorrect. HTTPS uses TCP 443.
+  answer:
+  - C
+  explanation: Brute-force attempts against TCP 22 are common on Internet-facing hosts.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0006
+  difficulty: easy
+  type: single
+  question: Why is a destination port alone not proof of which application is running?
+  choices:
+  - id: A
+    text: Destination ports are randomised for every packet in a TCP session, so they cannot be trusted at all
+    explanation: Incorrect. Ports stay constant within a session.
+  - id: B
+    text: Ports are encrypted by TLS
+    explanation: Incorrect. Ports are in the TCP header, outside TLS.
+  - id: C
+    text: Only UDP uses destination ports
+    explanation: Incorrect. TCP and UDP both use ports.
+  - id: D
+    text: Any application can listen on any port
+    explanation: Correct. Attackers and admins can run services on non-standard ports.
+  answer:
+  - D
+  explanation: Confirm the protocol by looking at the payload or using protocol detection.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Which service is the attacker targeting?
+  exhibit: |
+    198.51.100.90:50101 -> 10.102.2.40:1433  TCP [SYN]
+    10.102.2.40:1433    -> 198.51.100.90:50101 TCP [SYN, ACK]
+    198.51.100.90:50101 -> 10.102.2.40:1433  TDS  Login packet user=sa
+    10.102.2.40:1433    -> 198.51.100.90:50101 TDS  Error: Login failed for user 'sa'
+    ... 4,800 login attempts in 10 minutes
+  choices:
+  - id: A
+    text: Microsoft SQL Server on TCP 1433
+    explanation: Correct. All attempts go to destination port 1433, the default MS SQL port.
+  - id: B
+    text: The web server on port 80, since the source ports are above 50000 and that is typical of HTTP
+    explanation: Incorrect. Source ports are ephemeral; the destination port is 1433.
+  - id: C
+    text: DNS on UDP 53
+    explanation: Incorrect. The traffic is TCP to 1433.
+  - id: D
+    text: SMB on TCP 445
+    explanation: Incorrect. The destination port is 1433.
+  answer:
+  - A
+  explanation: Read the destination port of the initiator's packets to identify the targeted service.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two destination ports, seen in outbound traffic from a workstation to the Internet, are most suspicious in a typical enterprise? (Choose two.)
+  choices:
+  - id: A
+    text: TCP 445
+    explanation: Correct. SMB should not leave the enterprise; outbound 445 can leak credentials or indicate worms.
+  - id: B
+    text: TCP 443
+    explanation: Incorrect. HTTPS is normal outbound traffic.
+  - id: C
+    text: TCP 6667
+    explanation: Correct. 6667 is IRC, historically used for botnet C2 and rarely needed in business.
+  - id: D
+    text: UDP 53 to the corporate resolver
+    explanation: Incorrect. Queries to the internal resolver are expected.
+  - id: E
+    text: TCP 80
+    explanation: Incorrect. HTTP is normal outbound web traffic.
+  answer:
+  - A
+  - C
+  explanation: Egress baselines highlight ports that should never leave the network.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0009
+  difficulty: medium
+  type: single
+  question: An analyst sees connections from many internal hosts to an external server on destination port 443, but Wireshark decodes the payload as SSH. What does this indicate?
+  choices:
+  - id: A
+    text: Wireshark is wrong, since port 443 can only ever carry HTTPS according to the TCP standard
+    explanation: Incorrect. Ports do not restrict which protocol is used.
+  - id: B
+    text: SSH running on port 443, possibly to tunnel past port-based egress rules
+    explanation: Correct. The protocol does not match the port's usual service.
+  - id: C
+    text: TLS 1.3 always looks like SSH
+    explanation: Incorrect. TLS and SSH handshakes are clearly different.
+  - id: D
+    text: The server is a DNS resolver
+    explanation: Incorrect. DNS uses 53, and the payload is SSH.
+  answer:
+  - B
+  explanation: Protocol-port mismatches are classic tunnelling indicators.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0010
+  difficulty: medium
+  type: single
+  question: A host sends TCP SYNs to destination ports 1 through 1024 on one target within seconds. What is this?
+  choices:
+  - id: A
+    text: A horizontal scan that checks one port across every host in a large range of addresses
+    explanation: Incorrect. Horizontal scans fix the port and vary the host.
+  - id: B
+    text: A normal web page load
+    explanation: Incorrect. Web pages use 80/443, not a range of ports.
+  - id: C
+    text: A vertical port scan of the target
+    explanation: Correct. Many ports on one host is a vertical scan.
+  - id: D
+    text: A DHCP exchange
+    explanation: Incorrect. DHCP uses UDP 67/68.
+  answer:
+  - C
+  explanation: Vertical = many ports, one host. Horizontal = one port, many hosts.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0011
+  difficulty: medium
+  type: single
+  question: Which Wireshark filter isolates SYN packets to destination port 3389, useful for finding RDP connection attempts?
+  choices:
+  - id: A
+    text: tcp.port == 3389 && tcp.flags.ack == 1 && tcp.flags.syn == 1, which shows each client's first packet
+    explanation: Incorrect. This matches SYN-ACK replies from the server.
+  - id: B
+    text: udp.port == 3389 && dns
+    explanation: Incorrect. This mixes unrelated protocols.
+  - id: C
+    text: ip.dst == 3389
+    explanation: Incorrect. ip.dst is an address field.
+  - id: D
+    text: tcp.dstport == 3389 && tcp.flags.syn == 1 && tcp.flags.ack == 0
+    explanation: Correct. This matches initial SYNs to RDP, excluding SYN-ACKs.
+  answer:
+  - D
+  explanation: Counting SYNs per destination port reveals scanning and brute-force activity.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0012
+  difficulty: medium
+  type: single
+  question: Why should an analyst be cautious with destination ports above 1023 seen in server-to-client packets?
+  choices:
+  - id: A
+    text: In replies, the destination port is the client's ephemeral port, not a service
+    explanation: Correct. Swap direction before deciding which port is the service.
+  - id: B
+    text: Ports above 1023 are always malicious backdoors that attackers open on compromised hosts
+    explanation: Incorrect. High ports are normally ephemeral client ports.
+  - id: C
+    text: Ports above 1023 cannot be used by TCP
+    explanation: Incorrect. TCP uses the full 0-65535 range.
+  - id: D
+    text: Ports above 1023 are reserved for multicast
+    explanation: Incorrect. Multicast is identified by IP address, not port.
+  answer:
+  - A
+  explanation: 'Direction matters: identify the initiator first.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0013
+  difficulty: medium
+  type: single
+  question: An IDS alert shows traffic to destination port 5985. Which service is likely involved?
+  choices:
+  - id: A
+    text: NetBIOS name service, which uses TCP 5985 on recent Windows versions
+    explanation: Incorrect. NetBIOS name service uses UDP 137.
+  - id: B
+    text: WinRM over HTTP (PowerShell remoting)
+    explanation: Correct. WinRM uses TCP 5985 (HTTP) and 5986 (HTTPS).
+  - id: C
+    text: LDAP
+    explanation: Incorrect. LDAP uses TCP/UDP 389.
+  - id: D
+    text: Kerberos
+    explanation: Incorrect. Kerberos uses 88.
+  answer:
+  - B
+  explanation: WinRM to many hosts from one workstation can indicate lateral movement.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0014
+  difficulty: medium
+  type: single
+  question: A capture shows UDP traffic to destination port 4789 between two data centre switches. What is it most likely?
+  choices:
+  - id: A
+    text: A DNS amplification attack, because large UDP datagrams to high ports always indicate reflection
+    explanation: Incorrect. VXLAN is a normal overlay protocol.
+  - id: B
+    text: SNMP traps
+    explanation: Incorrect. SNMP traps use UDP 162.
+  - id: C
+    text: VXLAN encapsulated traffic
+    explanation: Correct. UDP 4789 is the IANA-assigned VXLAN port.
+  - id: D
+    text: Syslog
+    explanation: Incorrect. Syslog commonly uses UDP 514.
+  answer:
+  - C
+  explanation: Know infrastructure protocols to avoid mistaking normal overlay traffic for attacks, and decode inner headers to analyse it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0015
+  difficulty: medium
+  type: single
+  question: A host connects to an external IP on destination port 4444 shortly after a malicious document is opened. Why is the port significant?
+  choices:
+  - id: A
+    text: 4444 is reserved by IANA for Windows Update downloads from Microsoft servers
+    explanation: Incorrect. Windows Update does not use 4444.
+  - id: B
+    text: 4444 is always used by DNS over HTTPS
+    explanation: Incorrect. DoH uses 443.
+  - id: C
+    text: 4444 is the default SMTP port
+    explanation: Incorrect. SMTP uses 25/587/465.
+  - id: D
+    text: 4444 is a common default listener port for reverse shells in attack frameworks
+    explanation: Correct. Default ports of offensive tools are frequent indicators, though attackers can change them.
+  answer:
+  - D
+  explanation: Treat tool-default ports as leads, not proof.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0016
+  difficulty: medium
+  type: single
+  question: Which destination port indicates SMTP submission with STARTTLS from a mail client?
+  choices:
+  - id: A
+    text: TCP 587
+    explanation: Correct. Port 587 is the message submission port, usually with STARTTLS and authentication.
+  - id: B
+    text: TCP 110, which is used by mail clients to submit outgoing messages to the provider
+    explanation: Incorrect. 110 is POP3 for retrieving mail.
+  - id: C
+    text: TCP 143
+    explanation: Incorrect. 143 is IMAP.
+  - id: D
+    text: TCP 993
+    explanation: Incorrect. 993 is IMAP over TLS.
+  answer:
+  - A
+  explanation: Workstations sending directly to TCP 25 on the Internet can indicate spam bots.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What does the distribution of destination ports suggest?
+  exhibit: |
+    10.102.9.9 -> 10.102.3.30  dport 21   [SYN]   reply [RST, ACK]
+    10.102.9.9 -> 10.102.3.30  dport 22   [SYN]   reply [SYN, ACK]
+    10.102.9.9 -> 10.102.3.30  dport 23   [SYN]   reply [RST, ACK]
+    10.102.9.9 -> 10.102.3.30  dport 80   [SYN]   reply [RST, ACK]
+    10.102.9.9 -> 10.102.3.30  dport 443  [SYN]   reply [SYN, ACK]
+    10.102.9.9 -> 10.102.3.30  dport 3389 [SYN]   reply [RST, ACK]
+  choices:
+  - id: A
+    text: Normal application traffic from a client that uses many different services on the same server at once
+    explanation: Incorrect. Only SYNs and RSTs appear, with no data exchanged.
+  - id: B
+    text: A scan of common service ports on one host, with only 22 and 443 open
+    explanation: Correct. The scanner probes many ports; SYN-ACK replies show which are open.
+  - id: C
+    text: A UDP flood
+    explanation: Incorrect. All packets are TCP.
+  - id: D
+    text: An ARP scan
+    explanation: Incorrect. ARP has no ports.
+  answer:
+  - B
+  explanation: 'Pairing destination ports with response flags shows scan results: SYN-ACK = open, RST = closed.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0018
+  difficulty: hard
+  type: single
+  question: A host sends UDP packets to many external addresses on destination port 123 with small requests and receives very large responses. What type of activity does this suggest if the source address is spoofed as a victim's?
+  choices:
+  - id: A
+    text: Normal time synchronisation with a pool of public servers that respond with full clock histories
+    explanation: Incorrect. Normal NTP responses are small.
+  - id: B
+    text: A DNS zone transfer
+    explanation: Incorrect. Zone transfers use TCP 53.
+  - id: C
+    text: An NTP amplification attack using reflectors
+    explanation: Correct. Small NTP queries (e.g. monlist) trigger large responses aimed at the spoofed victim.
+  - id: D
+    text: An SNMP walk
+    explanation: Incorrect. SNMP uses UDP 161.
+  answer:
+  - C
+  explanation: Amplification abuses UDP services with large response-to-request ratios (DNS, NTP, memcached, SSDP).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two destination-port observations in a PCAP point to DNS tunnelling rather than ordinary DNS? (Choose two.)
+  choices:
+  - id: A
+    text: Occasional A record queries to the internal resolver
+    explanation: Incorrect. Normal lookups.
+  - id: B
+    text: Very high volumes of UDP 53 traffic from one client to one external server
+    explanation: Correct. Volume to an external server is abnormal for clients that should use the internal resolver.
+  - id: C
+    text: TCP 53 zone transfers between the two internal DNS servers
+    explanation: Incorrect. Normal server replication.
+  - id: D
+    text: TXT or NULL record queries with long, random subdomains on UDP 53
+    explanation: Correct. Tunnelling encodes data in labels and uses record types that carry arbitrary data.
+  - id: E
+    text: UDP 53 responses with short TTLs from a CDN
+    explanation: Incorrect. CDNs use short TTLs legitimately.
+  answer:
+  - B
+  - D
+  explanation: The port alone is legitimate; volume, destination and content reveal tunnelling.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which statement best describes the activity?
+  exhibit: |
+    10:02:11 10.102.7.55 -> 10.102.2.10:5985 [SYN]  ... HTTP POST /wsman
+    10:02:14 10.102.7.55 -> 10.102.2.11:5985 [SYN]  ... HTTP POST /wsman
+    10:02:19 10.102.7.55 -> 10.102.2.12:445  [SYN]  ... SMB2 Tree Connect \\10.102.2.12\ADMIN$
+    10:02:25 10.102.7.55 -> 10.102.2.13:5985 [SYN]  ... HTTP POST /wsman
+  choices:
+  - id: A
+    text: A routine Windows update cycle in which every workstation downloads patches from every server
+    explanation: Incorrect. Updates come from update servers, not many arbitrary servers over WinRM.
+  - id: B
+    text: A DNS failure
+    explanation: Incorrect. No DNS traffic is shown.
+  - id: C
+    text: Normal web browsing
+    explanation: Incorrect. The ports are 5985 and 445, not web ports.
+  - id: D
+    text: 'Lateral movement: WinRM and SMB connections from one workstation to many servers'
+    explanation: Correct. A workstation contacting many servers on 5985 and 445 in minutes suggests remote execution across hosts.
+  answer:
+  - D
+  explanation: Administrative ports (445, 135, 5985/5986, 3389, 22) from unusual sources indicate lateral movement.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0021
+  difficulty: hard
+  type: single
+  question: An egress firewall allows only TCP 80 and 443 outbound. A PCAP shows malware successfully communicating over TCP 443 with a custom binary protocol. Which control would detect or stop this?
+  choices:
+  - id: A
+    text: Application identification or TLS inspection that verifies the traffic is really HTTPS
+    explanation: Correct. Port-only rules let any protocol through on allowed ports; protocol validation does not.
+  - id: B
+    text: Adding more allowed destination ports so that the malware uses a port that is easier to spot in logs
+    explanation: Incorrect. Opening more ports increases exposure.
+  - id: C
+    text: Changing the DNS server
+    explanation: Incorrect. DNS changes do not affect a custom protocol on 443.
+  - id: D
+    text: Disabling ICMP
+    explanation: Incorrect. ICMP is unrelated.
+  answer:
+  - A
+  explanation: Ports describe intent; protocol inspection verifies it.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.d-q0022
+  difficulty: hard
+  type: single
+  question: A PCAP shows TCP traffic to destination port 0. What should an analyst conclude?
+  choices:
+  - id: A
+    text: A legitimate application is using the dynamic port that the server assigned to it during negotiation
+    explanation: Incorrect. Dynamic ports are never 0 on the wire.
+  - id: B
+    text: The packets are crafted or malformed, since port 0 is reserved and not used by real services
+    explanation: Correct. Port 0 traffic is typical of fingerprinting or malformed scans.
+  - id: C
+    text: It is IPv6 neighbour discovery
+    explanation: Incorrect. ND uses ICMPv6, not TCP port 0.
+  - id: D
+    text: It is a normal keep-alive
+    explanation: Incorrect. Keep-alives use the session's ports.
+  answer:
+  - B
+  explanation: Reserved or impossible values are anomalies worth investigating.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://www.rfc-editor.org/rfc/rfc6335
+  source: original
