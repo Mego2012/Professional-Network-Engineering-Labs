@@ -1,0 +1,40 @@
+id: ccst-lab-02-07-segmented-campus-dmz-acl-nat
+title: "Segmented campus: zone VLANs, a DMZ interface, PAT and static NAT, and a zone policy matrix enforced with IPv4 and IPv6 ACLs"
+track: security
+module: 02-network-security-concepts
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.2 Explain how network addresses impact network security (segmentation, CIDR, NAT, IPv4/IPv6)"
+  - "CCST Cybersecurity 100-160: 2.3 Describe network infrastructure and technologies (network security architecture, DMZ)"
+  - "CCST Cybersecurity 100-160: 2.5 Implement secure access technologies (ACL, firewall)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.2"
+  - "ccst-cybersecurity-100-160:2.3"
+  - "ccst-cybersecurity-100-160:2.5"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 and IOSvL2 15.2 (CML reference images, licensed) or IOL-XE and IOL-L2 (CML-Free; 6 nodes exceed its 5-node limit)"
+  - "Three Linux hosts: Ubuntu Server 24.04 or Alpine Linux (free) with curl, netcat, openssh and python3"
+  - "One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x"
+summary: >-
+  Implement a written zone policy (users, guests, management, servers, DMZ, Internet) on a router-on-a-stick and an
+  access switch: right-sized subnets, a dedicated DMZ interface, PAT and static NAT, inbound zone ACLs with
+  stateless return rules, an IPv6 twin for the user-to-server rules, and VTY access from the management VLAN only.
+  Every matrix cell is tested and four faults are injected.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", role: "Inter-VLAN router, DMZ, NAT, ACLs", config: configs/final/R1.cfg}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", role: "Access switch", config: configs/final/SW1.cfg}
+  - {name: ISP, type: isp, image: "IOSv 15.9", role: "Provider and Internet host", config: configs/final/ISP.cfg}
+  - {name: PC1, type: workstation, image: "Ubuntu 24.04 / Alpine Linux", role: "User / guest"}
+  - {name: SRV1, type: server, image: "Ubuntu Server 24.04 LTS", role: "Server 10.0.120.20"}
+  - {name: WEB1, type: server, image: "Ubuntu Server 24.04 / Alpine Linux", role: "DMZ web 172.16.50.10"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "SW1:GigabitEthernet0/0", note: "802.1Q trunk 10,30,99,120 native 999"}
+  - {a: "SW1:GigabitEthernet0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "SW1:GigabitEthernet0/2", b: "SRV1:eth0", subnet: "10.0.120.0/24"}
+  - {a: "R1:GigabitEthernet0/2", b: "WEB1:eth0", subnet: "172.16.50.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "ISP:GigabitEthernet0/0", subnet: "203.0.113.0/29"}

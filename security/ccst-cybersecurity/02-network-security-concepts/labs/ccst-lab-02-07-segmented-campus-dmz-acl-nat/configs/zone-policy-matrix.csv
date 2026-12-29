@@ -1,0 +1,15 @@
+from_zone,to_zone,allowed,implemented_by,test
+USERS (VLAN 10),SERVERS (VLAN 120),TCP 443 and 445; ICMP echo,USERS-IN lines 1-3 / USERS-IN-V6,curl -k https://10.0.120.20 ; nc -zv 10.0.120.20 445
+USERS,DMZ,TCP 80 and 443 to WEB1,USERS-IN,curl http://172.16.50.10
+USERS,MGMT (VLAN 99),nothing,USERS-IN deny 10.0.0.0/8,ssh 10.0.99.2 fails
+USERS,GUEST,nothing,USERS-IN deny 10.0.0.0/8,ping 10.0.30.x fails
+USERS,INTERNET,any (PAT 203.0.113.1),USERS-IN last line + NAT,ping 198.51.100.100
+GUEST (VLAN 30),any internal,nothing,GUEST-IN deny private ranges,ping 10.0.120.20 fails
+GUEST,INTERNET,any (PAT),GUEST-IN last line + NAT,ping 198.51.100.100
+SERVERS,USERS,replies only,SERVERS-IN established,ssh from SRV1 to PC1 fails
+SERVERS,INTERNET,TCP 443 and DNS,SERVERS-IN,curl -I https://198.51.100.100 (connection attempt is translated)
+DMZ,SERVERS,TCP 5432 from WEB1 to SRV1 (10.0.120.20),DMZ-IN,nc -zv 10.0.120.20 5432 from WEB1
+DMZ,any other internal,nothing,DMZ-IN deny 10.0.0.0/8,nc -zv 10.0.10.21 22 from WEB1 fails
+INTERNET,DMZ,TCP 80 and 443 to 203.0.113.10 -> WEB1,static NAT + OUTSIDE-IN,ISP: telnet 203.0.113.10 80
+INTERNET,anything else,nothing,OUTSIDE-IN deny any,ISP: telnet 203.0.113.1 22 fails
+MGMT,network devices,SSH,MGMT-ONLY on VTY,ssh netadmin@10.0.99.1 from VLAN 99
