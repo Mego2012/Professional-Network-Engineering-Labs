@@ -1,0 +1,21 @@
+{"_comment": "WS-FIN05 endpoint policy - corrected (lab 03-11)",
+ "host_firewall": {
+   "inbound": [
+     {"action": "allow", "proto": "tcp", "port": 3389, "src": "10.20.99.15/32", "name": "RDP from jump host"},
+     {"action": "block", "proto": "any", "port": "any", "src": "any", "name": "default inbound"}],
+   "outbound_default": "block",
+   "outbound": [
+     {"action": "allow", "proto": "tcp", "port": 443, "dst": "any", "name": "HTTPS via proxy policy"},
+     {"action": "allow", "proto": "udp", "port": 53, "dst": "10.20.0.53/32", "name": "DNS to internal resolver"}],
+   "log_dropped": true},
+ "attack_surface_reduction": {"block_office_child_processes": "block", "block_lsass_credential_theft": "block",
+   "exclusions": ["C:\\Windows\\System32\\splwow64.exe"]},
+ "antimalware": {"realtime": true, "exclusions": [], "signature_age_days": 0},
+ "application_control": {"mode": "enforce",
+   "allow_paths": ["C:\\Windows\\", "C:\\Program Files\\"], "allow_signed": true},
+ "hids_rules": [
+   {"id": 61138, "event_id": 7045, "enabled": true, "level": 10, "desc": "New Windows service created"},
+   {"id": 92200, "event_id": 1102, "enabled": true, "level": 12, "desc": "Security audit log cleared"},
+   {"id": 92300, "event_id": 10, "enabled": true, "level": 12, "desc": "LSASS process access", "match": "TargetImage=lsass.exe"}],
+ "log_forwarding": {"event_ids": [10, 1102, 4624, 4625, 4688, 7045]}
+}

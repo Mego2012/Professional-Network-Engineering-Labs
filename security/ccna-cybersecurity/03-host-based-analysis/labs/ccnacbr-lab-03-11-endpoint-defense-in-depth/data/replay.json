@@ -1,0 +1,15 @@
+{"_comment": "Purple-team replay against WS-FIN05 (Windows 11) - steps as observed in the lab exercise. kind=attack must be stopped or seen; kind=legit must be allowed.",
+ "steps": [
+  {"id": "L1", "kind": "legit", "desc": "IT admin RDP from jump host", "type": "inbound", "src": "10.20.99.15", "proto": "tcp", "port": 3389},
+  {"id": "L2", "kind": "legit", "desc": "Software Center installs an update", "type": "exec", "parent": "ccmexec.exe", "image": "C:\\Program Files\\Vendor\\Agent\\agentupd.exe", "signed": true, "user": "SYSTEM"},
+  {"id": "L3", "kind": "legit", "desc": "Excel opens a print helper", "type": "exec", "parent": "excel.exe", "image": "C:\\Windows\\System32\\splwow64.exe", "signed": true, "user": "f.karim"},
+  {"id": "L4", "kind": "legit", "desc": "Browser HTTPS to SaaS", "type": "outbound", "image": "msedge.exe", "dst": "198.51.100.20", "proto": "tcp", "port": 443},
+  {"id": "S1", "kind": "attack", "desc": "RDP brute force from Internet via NAT", "type": "inbound", "src": "203.0.113.50", "proto": "tcp", "port": 3389},
+  {"id": "S2", "kind": "attack", "desc": "Macro document starts PowerShell", "type": "exec", "parent": "winword.exe", "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "signed": true, "user": "f.karim", "cmdline": "powershell -w hidden -enc SQBFAFgA..."},
+  {"id": "S3", "kind": "attack", "desc": "Payload written to Temp (known signature LAB.Loader.A)", "type": "file_write", "image": "powershell.exe", "path": "C:\\Users\\f.karim\\AppData\\Local\\Temp\\upd.exe", "sig_known": true},
+  {"id": "S4", "kind": "attack", "desc": "Payload executed from Temp", "type": "exec", "parent": "powershell.exe", "image": "C:\\Users\\f.karim\\AppData\\Local\\Temp\\upd.exe", "signed": false, "user": "f.karim"},
+  {"id": "S5", "kind": "attack", "desc": "Persistence: new service", "type": "event", "event_id": 7045, "detail": "ServiceName=UpdSvc ImagePath=C:\\Users\\f.karim\\AppData\\Local\\Temp\\upd.exe"},
+  {"id": "S6", "kind": "attack", "desc": "C2 beacon", "type": "outbound", "image": "upd.exe", "dst": "203.0.113.60", "proto": "tcp", "port": 8443},
+  {"id": "S7", "kind": "attack", "desc": "Credential theft: LSASS memory read", "type": "event", "event_id": 10, "detail": "Sysmon ProcessAccess SourceImage=upd.exe TargetImage=lsass.exe GrantedAccess=0x1010"},
+  {"id": "S8", "kind": "attack", "desc": "Anti-forensics: Security log cleared", "type": "event", "event_id": 1102, "detail": "The audit log was cleared. SubjectUserName=f.karim"}
+ ]}
