@@ -1,0 +1,578 @@
+certification: ccnacbr-200-201-v1.2
+topic: '4.10'
+questions:
+- id: ccnacbr-200-201-v1.2-4.10-q0001
+  difficulty: easy
+  type: single
+  question: In a regular expression, what does the metacharacter '.' match by default?
+  choices:
+  - id: A
+    text: A literal full stop only, which is why IP address patterns can use it without escaping
+    explanation: Incorrect. A literal dot must be escaped as \.
+  - id: B
+    text: Any single character except a newline
+    explanation: Correct. The dot matches one character of any kind except newline (unless a dotall flag is set).
+  - id: C
+    text: Zero or more characters
+    explanation: Incorrect. That is .* (dot followed by a star).
+  - id: D
+    text: The end of a line
+    explanation: Incorrect. End of line is $.
+  answer:
+  - B
+  explanation: Escape the dot (\.) when matching IP addresses or domain names.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0002
+  difficulty: easy
+  type: single
+  question: What do the anchors '^' and '$' mean in a basic regular expression?
+  choices:
+  - id: A
+    text: Start of a word and end of a word, which is why they are used to match whole user names
+    explanation: Incorrect. Word boundaries are \b.
+  - id: B
+    text: Any digit and any letter
+    explanation: Incorrect. Digits are \d or [0-9].
+  - id: C
+    text: Start of line and end of line
+    explanation: Correct. ^ anchors at the beginning, $ at the end.
+  - id: D
+    text: Optional character and repeated character
+    explanation: Incorrect. Those are ? and + or *.
+  answer:
+  - C
+  explanation: Anchoring prevents partial matches inside longer strings.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0003
+  difficulty: easy
+  type: single
+  question: Which quantifier means 'one or more' of the preceding element?
+  choices:
+  - id: A
+    text: The star (*), which requires the element to appear at least once in the matched text
+    explanation: Incorrect. * allows zero occurrences.
+  - id: B
+    text: The question mark (?)
+    explanation: Incorrect. ? means zero or one.
+  - id: C
+    text: The caret (^)
+    explanation: Incorrect. ^ is an anchor (or negation inside brackets).
+  - id: D
+    text: The plus sign (+)
+    explanation: Correct. + requires at least one occurrence.
+  answer:
+  - D
+  explanation: 'Example: [0-9]+ matches one or more digits.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0004
+  difficulty: easy
+  type: single
+  question: What does the character class '[0-9]' match?
+  choices:
+  - id: A
+    text: Exactly one digit from zero to nine
+    explanation: Correct. A bracket expression matches one character from the set or range.
+  - id: B
+    text: The literal text '0-9', including the hyphen, as one three-character string
+    explanation: Incorrect. Inside brackets, 0-9 is a range.
+  - id: C
+    text: Any number of digits
+    explanation: Incorrect. Repetition requires a quantifier.
+  - id: D
+    text: Any character except digits
+    explanation: Incorrect. That is [^0-9].
+  answer:
+  - A
+  explanation: Many engines also support \d as shorthand for a digit.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0005
+  difficulty: easy
+  type: single
+  question: What does '[^a-z]' match?
+  choices:
+  - id: A
+    text: A lowercase letter at the start of a line, because ^ anchors the class to the line start
+    explanation: Incorrect. Inside brackets, ^ negates.
+  - id: B
+    text: One character that is not a lowercase letter
+    explanation: Correct. A caret as the first character inside brackets negates the set.
+  - id: C
+    text: Any lowercase word
+    explanation: Incorrect. A class matches one character.
+  - id: D
+    text: Nothing; this is invalid syntax
+    explanation: Incorrect. It is valid.
+  answer:
+  - B
+  explanation: Negated classes are useful for 'anything up to a delimiter', e.g. [^ ]+ for a field without spaces.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0006
+  difficulty: easy
+  type: single
+  question: Why must the dot be escaped ('\.') in a regex meant to match the domain 'corp.example.com' exactly?
+  choices:
+  - id: A
+    text: Unescaped dots make the regex case-sensitive, so 'CORP.EXAMPLE.COM' would no longer match
+    explanation: Incorrect. Dots do not affect case sensitivity.
+  - id: B
+    text: Unescaped dots are syntax errors
+    explanation: Incorrect. They are valid and match any character.
+  - id: C
+    text: An unescaped dot matches any character, so 'corpXexample' would also match
+    explanation: Correct. Escaping makes the dot literal.
+  - id: D
+    text: Escaping makes the regex faster
+    explanation: Incorrect. The point is correctness, not speed.
+  answer:
+  - C
+  explanation: Unescaped dots in indicators cause false positives.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Which lines does the regular expression 'Failed password for (invalid user )?\w+ from' match?
+  exhibit: |
+    Dec 12 03:14:07 bastion01 sshd[2210]: Failed password for invalid user admin from 198.51.100.23 port 51122 ssh2
+    Dec 12 03:14:09 bastion01 sshd[2210]: Failed password for root from 198.51.100.23 port 51130 ssh2
+    Dec 12 03:15:41 bastion01 sshd[2241]: Accepted publickey for opsadm from 10.116.0.15 port 50210 ssh2
+    Dec 12 03:16:02 bastion01 sshd[2250]: Failed password for opsadm from 203.0.113.9 port 40022 ssh2
+  choices:
+  - id: A
+    text: Line 1 only, because the group '(invalid user )' must be present for the regex to match a line
+    explanation: Incorrect. The ? makes the group optional.
+  - id: B
+    text: Lines 2 and 4 only
+    explanation: Incorrect. Line 1 also matches thanks to the optional group.
+  - id: C
+    text: All four lines
+    explanation: Incorrect. Line 3 does not contain 'Failed password'.
+  - id: D
+    text: Lines 1, 2 and 4
+    explanation: Correct. The optional group matches 'invalid user ' on line 1 and is skipped on lines 2 and 4; line 3 is 'Accepted'.
+  answer:
+  - D
+  explanation: Optional groups let one pattern cover message variants.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0008
+  difficulty: medium
+  type: single
+  question: Which regular expression extracts the source IP after 'from ' in the exhibit lines?
+  exhibit: |
+    Dec 12 03:14:07 bastion01 sshd[2210]: Failed password for invalid user admin from 198.51.100.23 port 51122 ssh2
+    Dec 12 03:14:09 bastion01 sshd[2210]: Failed password for root from 198.51.100.23 port 51130 ssh2
+    Dec 12 03:15:41 bastion01 sshd[2241]: Accepted publickey for opsadm from 10.116.0.15 port 50210 ssh2
+    Dec 12 03:16:02 bastion01 sshd[2250]: Failed password for opsadm from 203.0.113.9 port 40022 ssh2
+  choices:
+  - id: A
+    text: from ([0-9]{1,3}(\.[0-9]{1,3}){3})
+    explanation: Correct. This captures four dot-separated groups of one to three digits after 'from '.
+  - id: B
+    text: from (.*) which captures only the IPv4 address and stops before the word port in every line
+    explanation: Incorrect. Greedy .* captures to the end of the line.
+  - id: C
+    text: from ([a-z]+)
+    explanation: Incorrect. IP addresses are digits and dots, not letters.
+  - id: D
+    text: ^from [0-9]$
+    explanation: Incorrect. 'from' is not at line start, and [0-9] matches one digit.
+  answer:
+  - A
+  explanation: This simple pattern also accepts invalid values like 999.1.1.1; validate afterwards if needed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0009
+  difficulty: medium
+  type: multiple
+  question: 'Which two strings does the regex ''^ERR(OR)?: [0-9]{3}$'' match? (Choose two.)'
+  choices:
+  - id: A
+    text: 'ERROR: 503'
+    explanation: 'Correct. ERR + optional OR + '': '' + three digits.'
+  - id: B
+    text: 'ERROR: 5034'
+    explanation: Incorrect. Four digits break the $ anchor.
+  - id: C
+    text: 'ERR: 404'
+    explanation: Correct. The optional group is absent; three digits follow.
+  - id: D
+    text: 'error: 418'
+    explanation: Incorrect. The match is case-sensitive by default, so lowercase error fails.
+  - id: E
+    text: ERR 405
+    explanation: Incorrect. The colon is missing.
+  answer:
+  - A
+  - C
+  explanation: Test regexes against positive and negative examples before deploying them.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0010
+  difficulty: medium
+  type: single
+  question: What is the difference between '.*' and '.*?' in engines that support lazy quantifiers?
+  choices:
+  - id: A
+    text: '''.*'' matches only digits, while ''.*?'' matches letters and digits in log fields'
+    explanation: Incorrect. Neither is limited to digits.
+  - id: B
+    text: '''.*'' is greedy and matches as much as possible; ''.*?'' is lazy and matches as little as possible'
+    explanation: Correct. Greedy versus lazy changes where captures end.
+  - id: C
+    text: They are identical
+    explanation: Incorrect. They behave differently with following tokens.
+  - id: D
+    text: '''.*?'' is invalid syntax'
+    explanation: Incorrect. It is valid in PCRE, Python and most modern engines.
+  answer:
+  - B
+  explanation: 'Example: in ''a="x" b="y"'', "(.*)" captures ''x" b="y'' while "(.*?)" captures ''x''.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0011
+  difficulty: medium
+  type: single
+  question: What does '\b' represent in a regular expression?
+  choices:
+  - id: A
+    text: A backspace character used to delete the previous letter in the matched log line
+    explanation: Incorrect. In most regex engines \b is a word boundary (backspace only inside some classes).
+  - id: B
+    text: Any blank space
+    explanation: Incorrect. Whitespace is \s.
+  - id: C
+    text: A word boundary
+    explanation: Correct. \b matches the position between a word character and a non-word character.
+  - id: D
+    text: A binary digit
+    explanation: Incorrect. There is no such shorthand.
+  answer:
+  - C
+  explanation: \badmin\b matches 'admin' but not 'sysadmin'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0012
+  difficulty: medium
+  type: single
+  question: An analyst uses 'grep -E "cmd\.exe|powershell\.exe" process.log'. What does the '|' do?
+  choices:
+  - id: A
+    text: It pipes the matching lines from grep into the powershell program for execution
+    explanation: Incorrect. Inside the quoted pattern, | is regex alternation.
+  - id: B
+    text: It matches a literal vertical bar
+    explanation: Incorrect. In ERE, an unescaped | is alternation.
+  - id: C
+    text: It negates the match
+    explanation: Incorrect. Negation uses grep -v.
+  - id: D
+    text: 'It means alternation: match either expression'
+    explanation: Correct. Lines containing cmd.exe or powershell.exe match.
+  answer:
+  - D
+  explanation: In basic grep (BRE), use \| or -E for alternation.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0013
+  difficulty: medium
+  type: single
+  question: Which regex matches the complete port number, with all of its digits (up to five), after 'port '?
+  choices:
+  - id: A
+    text: port [0-9]{1,5}
+    explanation: Correct. One to five digits follow 'port '; range validation (<=65535) would need extra logic.
+  - id: B
+    text: port [0-9] which matches every digit of the port number regardless of how many there are
+    explanation: Incorrect. Without a quantifier it matches only the first digit.
+  - id: C
+    text: port [a-z]+
+    explanation: Incorrect. Ports are digits.
+  - id: D
+    text: ^port$
+    explanation: Incorrect. The line must be exactly 'port'.
+  answer:
+  - A
+  explanation: Regexes check format, not numeric ranges, unless crafted carefully.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0014
+  difficulty: medium
+  type: single
+  question: What does the interval quantifier '{2,4}' mean in 'x{2,4}'?
+  choices:
+  - id: A
+    text: Exactly the characters '2', ',' and '4' following an x in the matched text
+    explanation: Incorrect. Braces are a quantifier here.
+  - id: B
+    text: Between two and four consecutive x characters
+    explanation: Correct. The interval sets minimum and maximum repetitions.
+  - id: C
+    text: Two or four x characters but never three
+    explanation: Incorrect. The range includes three.
+  - id: D
+    text: At least 24 x characters
+    explanation: Incorrect. The comma separates min and max.
+  answer:
+  - B
+  explanation: '{n} = exactly n, {n,} = at least n, {n,m} = n to m.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0015
+  difficulty: medium
+  type: single
+  question: A SIEM rule uses the regex 'user=(\S+)'. What does '\S+' capture?
+  choices:
+  - id: A
+    text: One or more whitespace characters, which is how user names are separated in log fields
+    explanation: Incorrect. That would be \s+.
+  - id: B
+    text: Only uppercase letters
+    explanation: Incorrect. \S is not case-related.
+  - id: C
+    text: One or more non-whitespace characters
+    explanation: Correct. \S is any character that is not whitespace.
+  - id: D
+    text: A single digit
+    explanation: Incorrect. Digits are \d.
+  answer:
+  - C
+  explanation: \S+ is a handy 'value until the next space' pattern.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0016
+  difficulty: medium
+  type: single
+  question: Which regex would match both 'color' and 'colour' in a log keyword search?
+  choices:
+  - id: A
+    text: colo+ur, which makes the letter u optional while requiring at least one o
+    explanation: Incorrect. o+ repeats o; u is still required.
+  - id: B
+    text: col.r
+    explanation: Incorrect. Dot matches one character, so 'colour' (two characters between l and r) fails.
+  - id: C
+    text: '[colour]'
+    explanation: Incorrect. A class matches one character from the set.
+  - id: D
+    text: colou?r
+    explanation: Correct. The ? makes 'u' optional.
+  answer:
+  - D
+  explanation: Optional characters handle spelling or format variants.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which regex detects failed SSH logins only from addresses outside 10.0.0.0/8?
+  exhibit: |
+    Dec 12 03:14:07 bastion01 sshd[2210]: Failed password for invalid user admin from 198.51.100.23 port 51122 ssh2
+    Dec 12 03:14:09 bastion01 sshd[2210]: Failed password for root from 198.51.100.23 port 51130 ssh2
+    Dec 12 03:15:41 bastion01 sshd[2241]: Accepted publickey for opsadm from 10.116.0.15 port 50210 ssh2
+    Dec 12 03:16:02 bastion01 sshd[2250]: Failed password for opsadm from 203.0.113.9 port 40022 ssh2
+  choices:
+  - id: A
+    text: Failed password for .* from (?!10\.)[0-9.]+ port
+    explanation: Correct. The negative lookahead rejects addresses starting with '10.'; lines 1, 2 and 4 match.
+  - id: B
+    text: Failed password for .* from 10\.[0-9.]+ port, which excludes all private addresses
+    explanation: Incorrect. This matches only 10.x addresses, the opposite of the goal.
+  - id: C
+    text: Accepted .* from (?!10\.)
+    explanation: Incorrect. This matches successful logins.
+  - id: D
+    text: ^Failed
+    explanation: Incorrect. Lines start with a timestamp, so ^Failed matches nothing.
+  answer:
+  - A
+  explanation: Lookaheads are not supported by every engine (e.g. basic grep); check tool support.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two problems exist with the IOC regex 'evil.example.com' used to block a domain in proxy logs? (Choose two.)
+  choices:
+  - id: A
+    text: It is too short to be a valid regex
+    explanation: Incorrect. Length does not affect validity.
+  - id: B
+    text: Unescaped dots match any character, e.g. 'evilXexampleYcom'
+    explanation: Correct. The dots should be escaped.
+  - id: C
+    text: Regexes cannot contain letters
+    explanation: Incorrect. Letters are literal characters.
+  - id: D
+    text: Without anchors or boundaries it also matches 'notevil.example.com.attacker.net'
+    explanation: Correct. Unanchored patterns match inside longer strings.
+  - id: E
+    text: Dots are not allowed in regexes
+    explanation: Incorrect. Dots are valid metacharacters.
+  answer:
+  - B
+  - D
+  explanation: 'A safer pattern: (^|\.)evil\.example\.com$ applied to the host field.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0019
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What will the regex '"(GET|POST) ([^ ]+) HTTP' capture in group 2?
+  exhibit: |
+    10.116.4.20 - - [12/Dec/2026:11:02:33 +0000] "GET /shop/item.php?id=7%27%20OR%201=1 HTTP/1.1" 500 312 "-" "sqlmap/1.8"
+  choices:
+  - id: A
+    text: Only the file extension of the requested resource, such as php or html, without the path
+    explanation: Incorrect. The group captures the whole URI.
+  - id: B
+    text: The request path including the query string
+    explanation: Correct. [^ ]+ captures everything up to the next space after the method.
+  - id: C
+    text: The HTTP status code
+    explanation: Incorrect. The status code comes after the request line.
+  - id: D
+    text: The client IP address
+    explanation: Incorrect. The IP is at the start of the line, before the quote.
+  answer:
+  - B
+  explanation: Use negated classes to stop at delimiters instead of greedy .*.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0020
+  difficulty: hard
+  type: single
+  question: An analyst writes the regex '(a+)+$' to scan long log lines and notices the SIEM hangs on some inputs. What is the most likely cause?
+  choices:
+  - id: A
+    text: The $ anchor forces the engine to read the whole SIEM database before returning a result
+    explanation: Incorrect. $ only anchors at the end of the string.
+  - id: B
+    text: Regex engines cannot process the letter 'a'
+    explanation: Incorrect. Letters are processed normally.
+  - id: C
+    text: Catastrophic backtracking from nested quantifiers on inputs that almost match
+    explanation: Correct. Nested repetition causes exponential backtracking (ReDoS).
+  - id: D
+    text: The pattern is too short
+    explanation: Incorrect. Short patterns can still backtrack badly.
+  answer:
+  - C
+  explanation: Avoid nested quantifiers; prefer specific classes and possessive or atomic constructs where supported.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0021
+  difficulty: hard
+  type: single
+  question: Which regex best matches a Windows Event ID 4625 line and captures the account name in 'EventID=4625 ... TargetUserName=jdoe ...'?
+  choices:
+  - id: A
+    text: EventID=4625.*TargetUserName=(.*), which captures only the name and stops at the next field
+    explanation: Incorrect. Greedy (.*) runs to the end of the line.
+  - id: B
+    text: EventID=[4625]
+    explanation: Incorrect. A class matches one character from 4, 6, 2 or 5.
+  - id: C
+    text: ^TargetUserName$
+    explanation: Incorrect. The line is not exactly that word.
+  - id: D
+    text: EventID=4625\b.*?TargetUserName=([^ ]+)
+    explanation: Correct. The word boundary avoids 46250; lazy .*? and [^ ]+ capture just the name.
+  answer:
+  - D
+  explanation: Combine anchors or boundaries, lazy matching and negated classes for reliable field extraction.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
+- id: ccnacbr-200-201-v1.2-4.10-q0022
+  difficulty: hard
+  type: single
+  question: Which pattern matches an RFC 1918 address in the 192.168.0.0/16 block as a whole token, without matching '1192.168.1.5' or '192.1689.1.5'?
+  choices:
+  - id: A
+    text: \b192\.168\.[0-9]{1,3}\.[0-9]{1,3}\b
+    explanation: Correct. Word boundaries stop matches inside longer numbers, and escaped dots are literal.
+  - id: B
+    text: 192.168.*, which matches only addresses in the 192.168.0.0/16 range and nothing else in a log line
+    explanation: Incorrect. Unescaped dots and .* match far more than intended.
+  - id: C
+    text: ^192\.168$
+    explanation: Incorrect. This matches only the exact string 192.168.
+  - id: D
+    text: '[192.168]+ used as a bracket set'
+    explanation: Incorrect. A class matches characters from the set, not the sequence.
+  answer:
+  - A
+  explanation: Boundaries and escaping are the two most common fixes for over-matching IP patterns.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://docs.python.org/3/library/re.html
+  - https://www.gnu.org/software/grep/manual/grep.html
+  source: original
