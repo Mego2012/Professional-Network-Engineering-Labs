@@ -1,0 +1,40 @@
+id: win-lab-04-04-05-hyperv-dda-gpu-partitioning-basics
+title: "Hyper-V Device Assignment Basics: Survey a Host for DDA and GPU Partitioning, Prepare and Assign"
+track: windows-server
+module: 04-infrastructure-services/04-hyper-v
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802 3.1.f Configure device assignment, 3.1.g Configure GPU partitioning (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:3.1.f"
+  - "az-802:3.1.g"
+scope: modern
+platforms: [hyper-v, physical]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Physical server with Windows Server 2025 evaluation (Datacenter or Standard) and the Hyper-V role; DDA and GPU-P do not work in a nested host"
+  - "Firmware: VT-x/AMD-V, IOMMU (VT-d / AMD-Vi) and SR-IOV enabled; for the assignment tasks a spare PCIe GPU or NVMe device"
+  - "Optional for GPU-P: a GPU on Microsoft's GPU-P support list with the vendor host driver (and vendor licensing if required)"
+  - "Without suitable hardware the survey and VM preparation tasks still work; assignment steps are then read with the representative output"
+  - "Not GNS3/CML compatible in practice (needs real PCIe hardware); topology entries are a diagram aid"
+summary: >-
+  HVGPU01 is surveyed for IOMMU/SR-IOV, assignable devices, location paths and MMIO needs; VM-GPU01 is prepared for DDA
+  (TurnOff stop action, cache types, MMIO) and receives a whole device; VM-VDI01/02 each receive a GPU partition after
+  the host GPU is split; finally everything is returned to the host.
+nodes:
+  - name: HVGPU01
+    type: server
+    image: "Windows Server 2025 on physical hardware with GPU/NVMe"
+    role: "Hyper-V host 10.0.100.65"
+    config: scripts/Get-LabDeviceAssignmentReport.ps1
+  - {name: VM-GPU01, type: vm, image: "Windows Server 2025 generation 2", role: "DDA guest 10.0.100.91"}
+  - {name: VM-VDI01, type: vm, image: "Windows 11 Enterprise evaluation generation 2", role: "GPU-P guest 10.0.100.92"}
+  - {name: VM-VDI02, type: vm, image: "Windows 11 Enterprise evaluation generation 2", role: "GPU-P guest 10.0.100.93"}
+  - {name: LAB-SW, type: switch, image: "Physical or Hyper-V external switch", role: "10.0.100.0/24"}
+links:
+  - {a: "HVGPU01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "VM-GPU01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24", note: "via HVGPU01 external switch"}
+  - {a: "VM-VDI01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24", note: "via HVGPU01 external switch"}
+  - {a: "VM-VDI02:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24", note: "via HVGPU01 external switch"}
