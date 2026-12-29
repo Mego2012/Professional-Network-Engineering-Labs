@@ -1,0 +1,60 @@
+id: ccnacbr-lab-04-08-multi-stage-intrusion-reconstruction
+title: "Multi-stage intrusion reconstruction: phishing to exfiltration with file carving, XOR decoding, YARA and one UTC timeline"
+track: security
+module: 04-network-intrusion-analysis
+level: advanced
+difficulty: expert
+estimated_time_minutes: 300
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 4.1 Map the provided events to source technologies"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.2 Compare impact and no impact for these items"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.6 Extract files from a TCP stream when given a PCAP file and Wireshark"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.7 Identify key elements in an intrusion from a given PCAP file"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.9 Interpret common artifact elements from an event to identify an alert"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.10 Interpret basic regular expressions"
+objectives:
+  - "ccnacbr-200-201-v1.2:4.1.a"
+  - "ccnacbr-200-201-v1.2:4.1.b"
+  - "ccnacbr-200-201-v1.2:4.1.e"
+  - "ccnacbr-200-201-v1.2:4.1.f"
+  - "ccnacbr-200-201-v1.2:4.2.a"
+  - "ccnacbr-200-201-v1.2:4.2.b"
+  - "ccnacbr-200-201-v1.2:4.2.c"
+  - "ccnacbr-200-201-v1.2:4.2.d"
+  - "ccnacbr-200-201-v1.2:4.2.e"
+  - "ccnacbr-200-201-v1.2:4.6"
+  - "ccnacbr-200-201-v1.2:4.7.a"
+  - "ccnacbr-200-201-v1.2:4.7.b"
+  - "ccnacbr-200-201-v1.2:4.7.c"
+  - "ccnacbr-200-201-v1.2:4.7.d"
+  - "ccnacbr-200-201-v1.2:4.7.e"
+  - "ccnacbr-200-201-v1.2:4.7.f"
+  - "ccnacbr-200-201-v1.2:4.9.a"
+  - "ccnacbr-200-201-v1.2:4.9.b"
+  - "ccnacbr-200-201-v1.2:4.9.c"
+  - "ccnacbr-200-201-v1.2:4.9.d"
+  - "ccnacbr-200-201-v1.2:4.9.e"
+  - "ccnacbr-200-201-v1.2:4.9.f"
+  - "ccnacbr-200-201-v1.2:4.10"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V, KVM or VMware Workstation"
+  - "Ubuntu 24.04 LTS (free) with suricata 7, tshark 4.x, yara 4.x, jq, unzip (all free, apt)"
+  - "Python 3 with scapy 2.5+ (pip, free) to generate the case; CyberChef (free, offline HTML) optional for decoding"
+summary: >-
+  Reconstruct a complete synthetic intrusion on segment 10.0.40.0/24 - phishing ZIP, script dropper, XOR-encoded
+  second stage, jittered HTTP beacons, recon, WinRM lateral movement, archive pull and HTTP PUT exfiltration - from a
+  PCAP, an RFC 5424 firewall log, Sysmon and an AV log. Carve every file, decode the stage, match it with YARA,
+  build one UTC timeline, close each alert as TP/FP/benign/FN/TN, and repair a draft YARA rule, a draft beacon PCRE
+  and a sensor configuration that logs no file hashes.
+nodes:
+  - name: ANALYST1
+    type: workstation
+    image: "Ubuntu 24.04 LTS (suricata, tshark, yara, jq, python3 + scapy)"
+    role: "Analysis VM (offline)"
+    config: scripts/gen_campaign.py
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet0408)", role: "Isolated segment (offline lab)"}
+links:
+  - {a: "ANALYST1:eth0", b: "LAB-NET:port1", subnet: "10.0.40.0/24"}
