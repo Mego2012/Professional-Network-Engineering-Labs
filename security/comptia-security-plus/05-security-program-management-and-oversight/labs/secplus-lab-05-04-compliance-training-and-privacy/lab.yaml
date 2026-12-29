@@ -1,0 +1,35 @@
+id: secplus-lab-05-04-compliance-training-and-privacy
+title: Compliance Training, Attestations and Acknowledgements, Privacy Rights and Legal Holds
+track: security
+module: comptia-security-plus/05-security-program-management-and-oversight
+difficulty: beginner
+estimated_time_minutes: 150
+exam_mapping:
+  - "CompTIA Security+ SY0-801 V8 — 5.4 Summarize elements of effective security compliance"
+objectives:
+  - "comptia-security-plus-sy0-801:5.4.a"
+  - "comptia-security-plus-sy0-801:5.4.b"
+  - "comptia-security-plus-sy0-801:5.4.c"
+  - "comptia-security-plus-sy0-801:5.4.d"
+  - "comptia-security-plus-sy0-801:5.4.e"
+level: fundamentals
+requirements:
+  - "Ubuntu 24.04 LTS or Windows 11 workstation with Python 3.10+ (free)"
+  - "Optional: Moodle LMS (free, open source) on Ubuntu Server 24.04 to host the courses and export completions"
+  - "No emulator images (not a CML/GNS3 network lab)"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Measure mandatory compliance training (data handling, AML/CTF, anti-bribery) by audience, track policy
+  acknowledgements of the current version and management attestations, then work through privacy and legal
+  scenarios (erasure vs retention, correction, restriction, objection, opt-in/opt-out, controller vs processor,
+  ownership, legal hold, legal orders) and a consequences-of-non-compliance matrix.
+nodes:
+  - {name: ANALYST01, type: workstation, image: "Ubuntu 24.04 LTS Desktop or Windows 11", role: "Compliance analyst (Python)",
+     config: scripts/compliance_tracker.py}
+  - {name: LMS01, type: server, image: "Ubuntu Server 24.04 LTS with Moodle (optional)", role: "Learning management system"}
+  - {name: GRC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Lab segment"}
+links:
+  - {a: "ANALYST01:ens3", b: "GRC-NET:port1", subnet: "10.0.105.0/24"}
+  - {a: "LMS01:ens3", b: "GRC-NET:port2", subnet: "10.0.105.0/24"}
