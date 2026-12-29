@@ -1,0 +1,157 @@
+{
+  "type": "bundle",
+  "id": "bundle--5b0e1c3a-0000-4000-8000-000000000000",
+  "objects": [
+    {
+      "type": "threat-actor",
+      "spec_version": "2.1",
+      "id": "threat-actor--5b0e1c3a-0000-4000-8000-000000000001",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "name": "LAB-SPIDER (fictional)",
+      "threat_actor_types": [
+        "crime-syndicate"
+      ],
+      "primary_motivation": "personal-gain",
+      "sophistication": "intermediate",
+      "description": "Fictional actor for training. Sends invoice-themed lures to finance staff.",
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da"
+      ]
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--5b0e1c3a-0000-4000-8000-000000000002",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "name": "InvoiceLoader (fictional)",
+      "is_family": true,
+      "malware_types": [
+        "downloader",
+        "backdoor"
+      ],
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5b0e1c3a-0000-4000-8000-000000000101",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "name": "Lure download domain",
+      "pattern": "[domain-name:value = 'invoice-viewer.example.net']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-01T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5b0e1c3a-0000-4000-8000-000000000102",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "name": "C2 address",
+      "pattern": "[ipv4-addr:value = '198.51.100.66']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-01T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5b0e1c3a-0000-4000-8000-000000000103",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "name": "Second-stage file hash",
+      "pattern": "[file:hashes.'SHA-256' = 'b44e1491c204612e3b01fad22341735d9c10ad7a94d57585c6cc8305c3e4bf73']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-01T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da"
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5b0e1c3a-0000-4000-8000-000000000104",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "name": "C2 user agent",
+      "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'Go-http-client/1.1']",
+      "pattern_type": "stix",
+      "valid_from": "2026-11-01T00:00:00.000Z",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "object_marking_refs": [
+        "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5b0e1c3a-0000-4000-8000-000000000201",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "threat-actor--5b0e1c3a-0000-4000-8000-000000000001",
+      "target_ref": "malware--5b0e1c3a-0000-4000-8000-000000000002"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5b0e1c3a-0000-4000-8000-000000000211",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5b0e1c3a-0000-4000-8000-000000000101",
+      "target_ref": "malware--5b0e1c3a-0000-4000-8000-000000000002"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5b0e1c3a-0000-4000-8000-000000000212",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5b0e1c3a-0000-4000-8000-000000000102",
+      "target_ref": "malware--5b0e1c3a-0000-4000-8000-000000000002"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5b0e1c3a-0000-4000-8000-000000000213",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5b0e1c3a-0000-4000-8000-000000000103",
+      "target_ref": "malware--5b0e1c3a-0000-4000-8000-000000000002"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--5b0e1c3a-0000-4000-8000-000000000214",
+      "created": "2026-11-01T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5b0e1c3a-0000-4000-8000-000000000104",
+      "target_ref": "malware--5b0e1c3a-0000-4000-8000-000000000002"
+    }
+  ]
+}
