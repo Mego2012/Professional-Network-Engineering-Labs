@@ -1,0 +1,558 @@
+certification: veeam-vmce-plus
+topic: '1.9'
+questions:
+- id: veeam-vmce-plus-1.9-q0001
+  difficulty: easy
+  type: single
+  question: In which isolated environment does SureBackup start machines for Full recoverability testing?
+  choices:
+  - id: A
+    text: A failover plan
+    explanation: Incorrect. Failover plans start replicas in production DR.
+  - id: B
+    text: A protection group
+    explanation: Incorrect. Protection groups organize agent computers.
+  - id: C
+    text: A virtual lab
+    explanation: Correct. It is fenced off from production and mirrors its networks.
+  - id: D
+    text: A scale-out repository
+    explanation: Incorrect. SOBR is storage, not a test environment.
+  answer:
+  - C
+  explanation: The virtual lab is also used for On-Demand Sandbox and staged restore.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0002
+  difficulty: easy
+  type: single
+  question: What does the application group provide in a SureBackup job?
+  choices:
+  - id: A
+    text: The backup repositories to verify
+    explanation: Incorrect. Linked jobs define what is verified.
+  - id: B
+    text: Machines the verified machine depends on
+    explanation: Correct. For example a DC, DNS and DHCP server.
+  - id: C
+    text: The YARA rules used for scanning
+    explanation: Incorrect. YARA rules are scan settings.
+  - id: D
+    text: The list of users allowed to restore from the backups
+    explanation: Incorrect. That is an Enterprise Manager restore scope.
+  answer:
+  - B
+  explanation: Application group machines start first, in boot priority order, and are tested before the verified machine
+    starts.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0003
+  difficulty: easy
+  type: multiple
+  question: Which predefined tests can SureBackup run against a machine in Full recoverability testing? (Choose two.)
+  choices:
+  - id: A
+    text: Disk defragmentation test
+    explanation: Incorrect. No such test exists.
+  - id: B
+    text: Patch level test
+    explanation: Incorrect. No such test exists.
+  - id: C
+    text: Ping test
+    explanation: Correct. It checks network response.
+  - id: D
+    text: Heartbeat test
+    explanation: Correct. It checks that the guest is running.
+  - id: E
+    text: Licence compliance test
+    explanation: Incorrect. No such test exists.
+  answer:
+  - C
+  - D
+  explanation: SureBackup runs heartbeat, ping and application tests, and can validate backup files with a CRC check after
+    the tests.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0004
+  difficulty: easy
+  type: single
+  question: For how long, at minimum, can a hardened repository make backup files immutable?
+  choices:
+  - id: A
+    text: 3 days
+    explanation: Incorrect. Below the documented minimum.
+  - id: B
+    text: 1 day
+    explanation: Incorrect. Below the documented minimum.
+  - id: C
+    text: 30 days
+    explanation: Incorrect. Not the minimum value.
+  - id: D
+    text: 7 days
+    explanation: Correct. The period ranges from 7 to 9999 days.
+  answer:
+  - D
+  explanation: Immutability on the hardened repository is set per repository, from 7 to 9999 days.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0005
+  difficulty: easy
+  type: single
+  question: Where are changes written while a machine runs from backup in a SureBackup virtual lab?
+  choices:
+  - id: A
+    text: To the configuration database
+    explanation: Incorrect. The database is not used for VM writes.
+  - id: B
+    text: To the production VM's disks
+    explanation: Incorrect. The lab is isolated from production.
+  - id: C
+    text: Into the backup file itself
+    explanation: Incorrect. The backup remains read-only.
+  - id: D
+    text: To redo log files
+    explanation: Correct. The backup stays read-only and redo logs are removed afterwards.
+  answer:
+  - D
+  explanation: Redo logs are stored on the datastore selected in the virtual lab settings.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0006
+  difficulty: easy
+  type: single
+  question: Which SureBackup mode checks backup integrity and scans content without starting machines?
+  choices:
+  - id: A
+    text: Full recoverability testing with an empty application group
+    explanation: Incorrect. That mode boots machines.
+  - id: B
+    text: Backup verification and content scan only
+    explanation: Correct. No virtual lab or application group is needed.
+  - id: C
+    text: Staged restore
+    explanation: Incorrect. It runs scripts before restore.
+  - id: D
+    text: Instant Recovery
+    explanation: Incorrect. It is a restore type.
+  answer:
+  - B
+  explanation: This mode performs a CRC check and optional antivirus and YARA scans for the machines in linked jobs.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0007
+  difficulty: medium
+  type: single
+  question: What does the SureBackup proxy appliance do?
+  choices:
+  - id: A
+    text: Routes and translates traffic into the lab
+    explanation: Correct. It acts as a NAT gateway.
+  - id: B
+    text: Replicates the lab VMs to the DR site for later failover
+    explanation: Incorrect. It does not replicate.
+  - id: C
+    text: Runs the YARA engine for scans
+    explanation: Incorrect. Scans run on the mount server.
+  - id: D
+    text: Stores redo logs of the lab VMs
+    explanation: Incorrect. Redo logs are on a datastore.
+  answer:
+  - A
+  explanation: Without the proxy appliance, machines start in the lab but tests must be done manually from the console.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0008
+  difficulty: medium
+  type: single
+  question: Why does a virtual lab use masquerade IP addresses?
+  choices:
+  - id: A
+    text: Production DNS records must point to the lab during each test
+    explanation: Incorrect. Production is not redirected.
+  - id: B
+    text: Lab VMs get new random IPs at boot
+    explanation: Incorrect. Lab VMs keep their production IPs.
+  - id: C
+    text: Lab VMs keep production IPs, so they need entry points
+    explanation: Correct. The proxy translates masquerade IPs.
+  - id: D
+    text: Masquerade IPs encrypt lab traffic
+    explanation: Incorrect. Masquerading is address translation.
+  answer:
+  - C
+  explanation: VBR adds non-persistent static routes on the backup server for the masquerade networks, pointing to the proxy
+    appliance.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0009
+  difficulty: medium
+  type: single
+  question: A SureBackup job fails before any verified machine starts because an application group VM has no valid restore
+    point. What is the documented behaviour?
+  choices:
+  - id: A
+    text: The job starts verified machines anyway
+    explanation: Incorrect. It stops because the group is incomplete.
+  - id: B
+    text: The whole job fails
+    explanation: Correct. Application group machines are required.
+  - id: C
+    text: The job retries with the previous week
+    explanation: Incorrect. It does not search further back.
+  - id: D
+    text: Only that machine is skipped
+    explanation: Incorrect. Missing application group points fail the job.
+  answer:
+  - B
+  explanation: For verified machines, a missing point fails only that machine's verification and the job continues.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0010
+  difficulty: medium
+  type: single
+  question: By default, how many machines does a SureBackup job start and test at the same time?
+  choices:
+  - id: A
+    text: Eleven
+    explanation: Incorrect. Not the default.
+  - id: B
+    text: One
+    explanation: Incorrect. The default is higher.
+  - id: C
+    text: Three
+    explanation: Correct. The number can be increased.
+  - id: D
+    text: Ten
+    explanation: Incorrect. Not the default.
+  answer:
+  - C
+  explanation: Raising the number puts more load on the host where the virtual lab runs.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0011
+  difficulty: medium
+  type: single
+  question: A SureBackup job overlaps with its linked backup job. What does VBR do?
+  choices:
+  - id: A
+    text: It fails both jobs
+    explanation: Incorrect. Neither is failed for this reason.
+  - id: B
+    text: It stops the backup job
+    explanation: Incorrect. Backup jobs are not stopped.
+  - id: C
+    text: It waits until the backup job finishes
+    explanation: Correct. The backup file is locked during backup.
+  - id: D
+    text: It verifies the incomplete restore point
+    explanation: Incorrect. Incomplete points are not used.
+  answer:
+  - C
+  explanation: You can chain the jobs or set a timeout for the SureBackup job to avoid overlap.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0012
+  difficulty: medium
+  type: single
+  question: How does the immutability period on a hardened repository count for an active forward incremental chain?
+  choices:
+  - id: A
+    text: From the last restore point in the active chain
+    explanation: Correct. All files in the active chain are extended.
+  - id: B
+    text: From the creation date of each file separately
+    explanation: Incorrect. The active chain is extended together.
+  - id: C
+    text: From the date the repository was added
+    explanation: Incorrect. Not a per-chain calculation.
+  - id: D
+    text: From the next synthetic full only
+    explanation: Incorrect. Increments are covered too.
+  answer:
+  - A
+  explanation: Example from the Help Center - last increment on 14 January plus 10 days means all files in the chain stay
+    immutable until 24 January.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0013
+  difficulty: medium
+  type: single
+  question: Which service on a manually built hardened repository sets and removes the immutable attribute?
+  choices:
+  - id: A
+    text: Veeam Immutability Service (veeamimmureposvc)
+    explanation: Correct. It runs with root as a child of the Data Mover.
+  - id: B
+    text: Veeam Data Mover (veeamtransport) as root
+    explanation: Incorrect. The Data Mover runs as a non-root user.
+  - id: C
+    text: Veeam Installer Service on TCP 6160
+    explanation: Incorrect. It deploys and updates services.
+  - id: D
+    text: The Linux cron daemon
+    explanation: Incorrect. No cron job manages immutability.
+  answer:
+  - A
+  explanation: The Immutability Service checks attributes every 20 minutes and also performs time shift detection.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0014
+  difficulty: medium
+  type: single
+  question: Which object storage requirement must be met before Veeam can use it as an immutable repository?
+  choices:
+  - id: A
+    text: Versioning must be disabled
+    explanation: Incorrect. Object Lock depends on versioning.
+  - id: B
+    text: The bucket must be in the same region as the backup server
+    explanation: Incorrect. Region placement is a design choice.
+  - id: C
+    text: The bucket must support Object Lock
+    explanation: Correct. Prepare it before adding the repository.
+  - id: D
+    text: The bucket must use public access
+    explanation: Incorrect. Public access is unrelated and unsafe.
+  answer:
+  - C
+  explanation: Immutable object storage prevents manual removal, retention removal, provider tools and even provider support
+    from deleting data.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0015
+  difficulty: medium
+  type: single
+  question: What happens if a backup session to a hardened repository fails because of a network outage?
+  choices:
+  - id: A
+    text: The repository disables immutability
+    explanation: Incorrect. The setting is unchanged.
+  - id: B
+    text: The whole chain loses immutability
+    explanation: Incorrect. Existing immutable files keep it.
+  - id: C
+    text: The immutability flag is not set for that run
+    explanation: Correct. It is set in later runs when possible.
+  - id: D
+    text: The partial files are made immutable at once, even if incomplete
+    explanation: Incorrect. The flag is set when the session completes.
+  answer:
+  - C
+  explanation: If the next run creates a new full, files from the failed run are not made immutable automatically; Set-VBRImmutability
+    can set the flag manually.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0016
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. Retention has stopped on a manually built hardened repository. What does the output indicate?
+  exhibit: |
+    $ cat /etc/veeam/immureposvc/timeLog
+    systemTime=1767225600
+    moveTime=172800
+    hwTime=1767225600
+    accelerationTime=0
+  choices:
+  - id: A
+    text: The immutability period is set to 2 days, below the 7-day minimum
+    explanation: Incorrect. Values are time shifts, not periods.
+  - id: B
+    text: A time shift over 24 hours blocked retention
+    explanation: Correct. moveTime exceeds 86400 seconds.
+  - id: C
+    text: The repository is full and cannot write
+    explanation: Incorrect. The file shows time values, not capacity.
+  - id: D
+    text: The hardware clock failed and RTC is off
+    explanation: Incorrect. hwTime is present and accelerationTime is 0.
+  answer:
+  - B
+  explanation: If moveTime or accelerationTime exceeds 86400 seconds, retention is blocked. On a manual Linux server, an administrator
+    with root resolves it; on appliances use the TUI reset.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two statements about decreasing the immutability period on a hardened repository are correct? (Choose two.)
+  choices:
+  - id: A
+    text: The change needs a new repository
+    explanation: Incorrect. The setting is edited in place.
+  - id: B
+    text: Four-eyes approval can be required for the change
+    explanation: Correct. Reducing the period is a protected operation.
+  - id: C
+    text: All files become mutable at once
+    explanation: Incorrect. Existing locks remain.
+  - id: D
+    text: The change deletes older restore points
+    explanation: Incorrect. Deletion is governed by retention.
+  - id: E
+    text: Files already immutable keep their current expiry
+    explanation: Correct. Decreasing does not shorten locks already set.
+  answer:
+  - B
+  - E
+  explanation: When four-eyes authorization is enabled, disabling immutability or reducing the period on a Linux or hardened
+    repository needs approval.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0018
+  difficulty: hard
+  type: single
+  question: A Veeam Hardened Repository was deployed from the Veeam Infrastructure Appliance ISO. Which statement is correct?
+  choices:
+  - id: A
+    text: It must use certificate-based authentication
+    explanation: Correct. SSH cannot be used.
+  - id: B
+    text: It must use single-use SSH credentials
+    explanation: Incorrect. Appliance-based repositories use certificates.
+  - id: C
+    text: It must be joined to the production domain
+    explanation: Incorrect. It cannot be domain-joined by default.
+  - id: D
+    text: It can run any role, including tape server
+    explanation: Incorrect. Tape is not an allowed role.
+  answer:
+  - A
+  explanation: Veeam also recommends disabling the Host Management web UI on appliance-based hardened repositories to reduce
+    the attack surface.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0019
+  difficulty: hard
+  type: single
+  question: A SureBackup job reports that the application test on APP01 fails, while heartbeat and ping pass. APP01 needs
+    Active Directory to start its service. What is the most likely fix?
+  choices:
+  - id: A
+    text: Move APP01 to the capacity tier
+    explanation: Incorrect. Storage tier is unrelated.
+  - id: B
+    text: Increase the immutability period
+    explanation: Incorrect. Immutability does not affect tests.
+  - id: C
+    text: Disable the backup file validation step in the SureBackup job
+    explanation: Incorrect. Validation runs after tests.
+  - id: D
+    text: Add the domain controller to the application group
+    explanation: Correct. Dependencies must start first.
+  answer:
+  - D
+  explanation: Typical application groups include at least a DC, DNS and DHCP server so that verified machines behave as in
+    production.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about a hardened repository health check that finds corruption is correct?
+  choices:
+  - id: A
+    text: VBR deletes the corrupted chain
+    explanation: Incorrect. Immutable files cannot be deleted.
+  - id: B
+    text: VBR repairs the damaged blocks in place from the previous full
+    explanation: Incorrect. Immutable repositories do not support repair.
+  - id: C
+    text: VBR switches the job to FFI
+    explanation: Incorrect. The method is not changed.
+  - id: D
+    text: Repair is not supported; run an active full
+    explanation: Correct. The point is marked corrupted.
+  answer:
+  - D
+  explanation: The health check limitation notes that Linux immutable repositories do not support repair.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0021
+  difficulty: hard
+  type: single
+  question: Why is SureBackup with a content scan useful in combination with immutable repositories?
+  choices:
+  - id: A
+    text: Scans remove malware from immutable files
+    explanation: Incorrect. Immutable files cannot be changed.
+  - id: B
+    text: Scans are required before the repository can set the immutable flag
+    explanation: Incorrect. The flag is set by the repository.
+  - id: C
+    text: Scans extend the immutability period
+    explanation: Incorrect. Scans do not change locks.
+  - id: D
+    text: Immutability protects files but not their cleanliness
+    explanation: Correct. Scans find malware stored in backups.
+  answer:
+  - D
+  explanation: Immutable backups can still contain infected data written before detection. Scanning helps find the last clean
+    restore point.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
+- id: veeam-vmce-plus-1.9-q0022
+  difficulty: medium
+  type: single
+  question: What happens to the static routes that VBR adds on the backup server for a virtual lab?
+  choices:
+  - id: A
+    text: They are added on every client
+    explanation: Incorrect. Clients need manual routes.
+  - id: B
+    text: They are removed when the lab is powered off
+    explanation: Correct. The routes are non-persistent.
+  - id: C
+    text: They stay in the routing table until an administrator deletes them
+    explanation: Incorrect. They are removed automatically.
+  - id: D
+    text: They are written to DNS
+    explanation: Incorrect. Routing is not done with DNS.
+  answer:
+  - B
+  explanation: To let users reach lab VMs, add static routes to their machines manually (static IP mapping).
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html
+  source: original
