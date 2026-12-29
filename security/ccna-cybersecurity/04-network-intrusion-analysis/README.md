@@ -43,7 +43,7 @@ After this module you can:
 
 | Objective (200-201 v1.2) | Keywords | Key Concepts | Labs |
 |---|---|---|---|
-| 4.1 Map the provided events to source technologies | IDS/IPS, firewall, network application control, proxy logs, antivirus, transaction data (NetFlow) | §1 | 04-02, 04-03, 04-05, 04-06, 04-09 |
+| 4.1 Map the provided events to source technologies | IDS/IPS, firewall, network application control, proxy logs, antivirus, transaction data (NetFlow) | §1 | 04-02, 04-03, 04-05, 04-06, 04-08, 04-09 |
 | 4.2 Compare impact and no impact | False positive, false negative, true positive, true negative, benign | §2 | 04-02, 04-05, 04-08, 04-09 |
 | 4.3 DPI vs packet filtering vs stateful firewall | Stateless ACL, connection table, application-layer inspection | §3 | 04-03, 04-06, 04-09 |
 | 4.4 Inline traffic interrogation vs taps/traffic monitoring | Inline IPS, fail-open/closed, network TAP, SPAN | §4 | 04-03, 04-06, 04-09 |
@@ -510,10 +510,10 @@ Five-tuple, timing and byte counts, the TLS version and cipher offers, the SNI s
 | [04-03 Firewall types, taps and flow data](labs/ccnacbr-lab-04-03-firewall-types-taps-and-flow-data/README.md) | Fundamentals | Stateless vs stateful nftables vs Suricata DPI; SPAN/TAP vs inline; PCAP vs NetFlow from the same traffic | 4.1, 4.3, 4.4, 4.5 |
 | [04-04 Intrusion PCAP investigation](labs/ccnacbr-lab-04-04-intrusion-pcap-investigation/README.md) | Intermediate | Scan → web exploit → download → exfiltration in one PCAP; key elements, header fields, file carving, broken-capture faults | 4.6, 4.7, 4.8 |
 | [04-05 Multi-source alert triage](labs/ccnacbr-lab-04-05-multi-source-alert-triage/README.md) | Intermediate | Correlate Suricata, firewall, proxy, AV and Sysmon events; verdicts; regex hunts; faulty parsers and rules | 4.1, 4.2, 4.9, 4.10 |
-| [04-06 Sensor placement and visibility](labs/ccnacbr-lab-04-06-sensor-placement-and-visibility/README.md) | Intermediate | SPAN vs inline IPS on a Linux router, app control on non-standard ports, NetFlow export, visibility faults | 4.1, 4.3, 4.4, 4.5, 4.8 |
-| [04-07 Header anomalies and evasion](labs/ccnacbr-lab-04-07-header-anomalies-and-evasion/README.md) | Advanced | ARP spoofing, rogue RA, fragmentation, TCP flag scans, ICMP and DNS tunnelling, SMTP spoofing, SNI/Host mismatch | 4.7, 4.8, 4.10 |
-| [04-08 Multi-stage intrusion reconstruction](labs/ccnacbr-lab-04-08-multi-stage-intrusion-reconstruction/README.md) | Advanced | Phishing to C2 to exfiltration across PCAP and host artefacts; YARA and Suricata PCRE; timeline and verdicts | 4.1, 4.2, 4.6, 4.7, 4.9, 4.10 |
-| [04-09 Detection tuning and verdict metrics](labs/ccnacbr-lab-04-09-detection-tuning-and-verdict-metrics/README.md) | Advanced | Labelled traffic through Suricata; precision/recall; fix broken regex rules; flow-based beacon detection; inline vs tap decision | 4.1–4.5, 4.10 |
+| [04-06 Sensor placement and visibility](labs/ccnacbr-lab-04-06-sensor-placement-and-visibility/README.md) | Intermediate | Tagged SPAN vs edge TAP on IOS, NAT and duplicated routed packets, GRE/6in4 tunnels vs ACL and DPI, SPAN loss, Flexible NetFlow | 4.1, 4.3, 4.4, 4.5, 4.8 |
+| [04-07 Header anomalies and evasion](labs/ccnacbr-lab-04-07-header-anomalies-and-evasion/README.md) | Advanced | CAM flood, ARP spoofing, rogue RA, NULL/FIN/Xmas scans, forged RST (TTL/IP-ID), overlapping fragments and defrag policy, ICMP/DNS tunnels, SMTP spoofing, SNI/DNS mismatch, h2c | 4.7, 4.8, 4.10 |
+| [04-08 Multi-stage intrusion reconstruction](labs/ccnacbr-lab-04-08-multi-stage-intrusion-reconstruction/README.md) | Advanced | Phishing ZIP to WinRM lateral movement and HTTP PUT exfiltration; carving, XOR decoding, YARA `xor`, Suricata PCRE, UTC timeline and verdicts | 4.1, 4.2, 4.6, 4.7, 4.9, 4.10 |
+| [04-09 Detection tuning and verdict metrics](labs/ccnacbr-lab-04-09-detection-tuning-and-verdict-metrics/README.md) | Advanced | 157 labelled sessions scored against IDS, proxy, AV and NetFlow heuristics; precision/recall; regex and threshold tuning; inline vs tap decision; stateless vs stateful vs app-aware firewall | 4.1–4.5, 4.10 |
 
 ## References
 
