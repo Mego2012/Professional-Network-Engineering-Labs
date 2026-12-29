@@ -1,0 +1,43 @@
+id: win-lab-06-06-01-defender-for-servers-and-password-protection
+title: "Defender for Servers and Entra Password Protection Basics - Plan 1 for Arc and Azure VMs, MDE, EICAR Alert, Password Protection Audit Mode"
+track: windows-server
+module: 06-hybrid-and-azure/06-hybrid-security-and-monitoring
+difficulty: beginner
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 6.1.h Configure and manage Defender for Servers; 6.2.b Implement Microsoft Entra Password Protection for AD DS"
+  - "Confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:6.1.h"
+  - "az-802:6.2.b"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Azure subscription you own; cost drivers: Defender for Servers Plan 1 per server-hour after the 30-day trial, one B2s VM"
+  - "Microsoft Entra tenant with Entra ID P1 (trial is enough) and a Global Administrator or Security Administrator account"
+  - "Windows Server 2025 evaluation (180-day, free) x3 - DC01, PROXY01, SRV01 (Azure Arc-enabled, from lab 06-02-01)"
+  - "Entra Password Protection proxy and DC agent installers (free, Microsoft Download Center); Az PowerShell 12.x+"
+summary: >-
+  Turn on Defender for Servers Plan 1 for an Arc-enabled server and an Azure VM, verify Defender for Endpoint and raise
+  an alert with the EICAR test file, then deploy Microsoft Entra Password Protection (proxy, forest registration, DC
+  agent) in audit mode and read which weak passwords would have been rejected.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 evaluation"
+    role: "DC, DNS corp.example.com, Password Protection DC agent, 10.0.100.10"
+    config: scripts/Install-LabPasswordProtection.ps1
+  - {name: PROXY01, type: server, image: "Windows Server 2025 evaluation", role: "Password Protection proxy, 10.0.100.25"}
+  - {name: SRV01, type: server, image: "Windows Server 2025 evaluation + Azure Connected Machine agent", role: "Arc-enabled server, 10.0.100.20"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "rg-lab-06-06-01: VM-AZ01 (B2s, 10.6.1.4), Defender for Cloud, Entra tenant"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "PROXY01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "LAB-SW:uplink", b: "AZURE:nat0", note: "outbound HTTPS 443 only"}
