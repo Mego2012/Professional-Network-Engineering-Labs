@@ -1,0 +1,57 @@
+{
+  "report_format": "lab-sandbox/1",
+  "analysis": {
+    "id": "LSB-2026-1214-0044",
+    "duration_s": 300,
+    "environment": {
+      "os": "Ubuntu 22.04 x64",
+      "network": "simulated Internet"
+    }
+  },
+  "target": {
+    "filename": "kthreadd2",
+    "md5": "bf2d1183c0d12304a3f4724b11cdc70e",
+    "sha256": "7a52ba75e9eea0715464e47da7c9933f63024b304167e134d74dbf28f9c1d07a"
+  },
+  "verdict": {
+    "classification": "malicious",
+    "family_guess": "LabMiner 2.3 (cryptominer)"
+  },
+  "events": [
+    {
+      "type": "process",
+      "detail": "renames itself to [kthreadd2] to mimic a kernel thread"
+    },
+    {
+      "type": "file",
+      "detail": "writes /tmp/.ICE-unix/.x/config.json"
+    },
+    {
+      "type": "persistence",
+      "detail": "installs user crontab every 10 minutes"
+    }
+  ],
+  "network": {
+    "tcp": [
+      {
+        "dst": "203.0.113.141",
+        "port": 3333,
+        "protocol": "stratum mining"
+      }
+    ],
+    "dns": [],
+    "http": [
+      {
+        "method": "GET",
+        "url": "hxxp://203.0.113[.]140/k",
+        "status": 200
+      }
+    ]
+  },
+  "mitre_attack": [
+    "T1496",
+    "T1036.004",
+    "T1053.003",
+    "T1105"
+  ]
+}
