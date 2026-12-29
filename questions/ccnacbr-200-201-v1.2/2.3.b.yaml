@@ -1,0 +1,514 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.3.b
+questions:
+- id: ccnacbr-200-201-v1.2-2.3.b-q0001
+  difficulty: easy
+  type: single
+  question: How does PAT affect security monitoring of internet traffic?
+  choices:
+  - id: A
+    text: Many inside hosts share one public IP, hiding the individual host
+    explanation: Correct. External logs show only the translated address.
+  - id: B
+    text: PAT encrypts traffic so payloads cannot be inspected
+    explanation: Incorrect. PAT does not encrypt.
+  - id: C
+    text: PAT blocks all inbound traffic from the internet
+    explanation: Incorrect. PAT is not a filtering policy.
+  - id: D
+    text: PAT removes TCP port numbers from packets
+    explanation: Incorrect. PAT rewrites ports; it does not remove them.
+  answer:
+  - A
+  explanation: Attribution of external events requires NAT translation logs.
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0002
+  difficulty: easy
+  type: single
+  question: Which address ranges are defined for private use by RFC 1918?
+  choices:
+  - id: A
+    text: 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24
+    explanation: Incorrect. These are documentation ranges (RFC 5737).
+  - id: B
+    text: 100.64.0.0/10 only
+    explanation: Incorrect. That is shared address space for carrier-grade NAT.
+  - id: C
+    text: 169.254.0.0/16 only
+    explanation: Incorrect. That is link-local.
+  - id: D
+    text: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16
+    explanation: Correct. These are the RFC 1918 ranges.
+  answer:
+  - D
+  explanation: Private addresses are commonly translated at the edge.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0003
+  difficulty: easy
+  type: single
+  question: What does PAT change in addition to the IP address?
+  choices:
+  - id: A
+    text: The MAC address of the destination server
+    explanation: Incorrect. MACs change per hop regardless of NAT.
+  - id: B
+    text: The application payload
+    explanation: Incorrect. PAT does not alter payload (except ALGs).
+  - id: C
+    text: The transport-layer port number
+    explanation: Correct. PAT maps sessions using port numbers.
+  - id: D
+    text: The DNS name of the host
+    explanation: Incorrect. NAT does not change DNS names.
+  answer:
+  - C
+  explanation: The port distinguishes sessions sharing the same public address.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0004
+  difficulty: easy
+  type: single
+  question: Which log gives the mapping needed to identify the inside host behind a PAT address?
+  choices:
+  - id: A
+    text: DHCP option 82 logs on the access switch
+    explanation: Incorrect. Option 82 identifies switch ports, not NAT mappings.
+  - id: B
+    text: NAT translation logs
+    explanation: Correct. Translation logs record inside address and port mapped to outside address and port.
+  - id: C
+    text: OSPF adjacency logs
+    explanation: Incorrect. Routing logs are unrelated.
+  - id: D
+    text: Interface CRC error logs
+    explanation: Incorrect. Errors are physical.
+  answer:
+  - B
+  explanation: Without translation logs, a public IP and port cannot be traced to a host.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0005
+  difficulty: easy
+  type: single
+  question: Which NAT type maps one inside address permanently to one outside address?
+  choices:
+  - id: A
+    text: PAT (overload)
+    explanation: Incorrect. PAT maps many to one.
+  - id: B
+    text: Static NAT
+    explanation: Correct. Static NAT creates a fixed one-to-one mapping.
+  - id: C
+    text: Dynamic NAT with a pool
+    explanation: Incorrect. Dynamic NAT assigns from a pool as needed.
+  - id: D
+    text: NAT64
+    explanation: Incorrect. NAT64 translates between IPv6 and IPv4.
+  answer:
+  - B
+  explanation: Static NAT is used to publish servers and is easy to attribute.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0006
+  difficulty: easy
+  type: single
+  question: An external partner reports an attack from 198.51.100.5:40112 at 13:05:22. What does the SOC need to find the
+    source?
+  choices:
+  - id: A
+    text: The PAT translation log for that public address, port and time
+    explanation: Correct. Port and timestamp identify the session.
+  - id: B
+    text: The inside host's MAC address on the external partner's firewall
+    explanation: Incorrect. MACs do not cross routers.
+  - id: C
+    text: The routing table of the partner's router
+    explanation: Incorrect. Routes do not identify the source host.
+  - id: D
+    text: The partner's DNS logs
+    explanation: Incorrect. Partner DNS cannot reveal the inside host.
+  answer:
+  - A
+  explanation: Accurate timestamps (NTP) are critical for NAT attribution.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. Which inside host made the connection to 203.0.113.80?
+  exhibit: |
+    Pro Inside global        Inside local      Outside local      Outside global
+    tcp 198.51.100.5:1024    10.1.1.21:51514   203.0.113.80:443   203.0.113.80:443
+    tcp 198.51.100.5:1025    10.1.1.34:49820   192.0.2.15:80      192.0.2.15:80
+  choices:
+  - id: A
+    text: 10.1.1.34
+    explanation: Incorrect. That host's session goes to 192.0.2.15.
+  - id: B
+    text: 198.51.100.5
+    explanation: Incorrect. That is the shared inside global (public) address.
+  - id: C
+    text: 203.0.113.80
+    explanation: Incorrect. That is the outside server.
+  - id: D
+    text: 10.1.1.21
+    explanation: Correct. Its inside local address maps to the session with outside 203.0.113.80:443.
+  answer:
+  - D
+  explanation: In show ip nat translations, inside local is the real private host; inside global is the translated address.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0008
+  difficulty: medium
+  type: single
+  question: Why do NAT translations complicate correlating IDS alerts from an outside sensor with endpoint logs?
+  choices:
+  - id: A
+    text: IDS sensors cannot decode NATed packets
+    explanation: Incorrect. NATed packets are normal IP.
+  - id: B
+    text: NAT changes the timestamp of each packet
+    explanation: Incorrect. NAT does not alter time.
+  - id: C
+    text: The outside sensor sees the public address, not the internal host's IP
+    explanation: Correct. The sensor's view is post-translation.
+  - id: D
+    text: NAT removes the TCP header
+    explanation: Incorrect. Headers remain.
+  answer:
+  - C
+  explanation: Sensor placement on the inside avoids the problem for outbound traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two pieces of information must match to map a PAT session to an inside host? (Choose two.)
+  choices:
+  - id: A
+    text: The public IP and port
+    explanation: Correct. The translated tuple identifies the session.
+  - id: B
+    text: The inside host's operating system version
+    explanation: Incorrect. OS does not identify the session.
+  - id: C
+    text: The time of the connection
+    explanation: Correct. Ports are reused, so time is needed.
+  - id: D
+    text: The user's e-mail address
+    explanation: Incorrect. E-mail is not part of NAT.
+  - id: E
+    text: The destination's DNS TTL
+    explanation: Incorrect. TTL is unrelated.
+  answer:
+  - A
+  - C
+  explanation: Port reuse makes timing essential; NTP synchronization across devices matters.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0010
+  difficulty: medium
+  type: single
+  question: Carrier-grade NAT (CGNAT) puts many subscribers behind shared public addresses. What is the visibility impact
+    for a web server operator?
+  choices:
+  - id: A
+    text: CGNAT addresses always come from 10.0.0.0/8, which servers can see directly
+    explanation: Incorrect. Servers see the public address.
+  - id: B
+    text: CGNAT exposes the subscriber's MAC address to the server
+    explanation: Incorrect. MACs are not exposed.
+  - id: C
+    text: One IP may represent many unrelated users, so IP blocking is coarse
+    explanation: Correct. Blocking one CGNAT address can affect many users.
+  - id: D
+    text: CGNAT makes each user have a unique public IP
+    explanation: Incorrect. It does the opposite.
+  answer:
+  - C
+  explanation: Shared addressing reduces the reliability of IP-based attribution and blocking.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0011
+  difficulty: medium
+  type: single
+  question: An internal NetFlow collector receives exports from the edge router's outside interface. What problem does PAT
+    cause?
+  choices:
+  - id: A
+    text: Flows are exported with encrypted addresses
+    explanation: Incorrect. Flow exports are not encrypted by NAT.
+  - id: B
+    text: All outbound flows appear to come from the public address
+    explanation: Correct. Post-translation export hides inside hosts.
+  - id: C
+    text: No flows are exported for translated traffic
+    explanation: Incorrect. Translated traffic is exported.
+  - id: D
+    text: The collector receives duplicate flows for every session
+    explanation: Incorrect. Duplication is not a NAT effect.
+  answer:
+  - B
+  explanation: Exporting on inside interfaces or using NAT-aware fields keeps inside addresses visible.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0012
+  difficulty: medium
+  type: single
+  question: Which statement about NAT and IPv6 monitoring is most accurate?
+  choices:
+  - id: A
+    text: IPv6 normally avoids NAT, so host addresses stay visible end to end
+    explanation: Correct. Global IPv6 addressing usually removes the need for NAT.
+  - id: B
+    text: IPv6 requires PAT on every router, so visibility is always lost
+    explanation: Incorrect. IPv6 does not require PAT.
+  - id: C
+    text: IPv6 encrypts addresses by default
+    explanation: Incorrect. IPv6 does not encrypt addresses.
+  - id: D
+    text: IPv6 hides ports inside an extension header
+    explanation: Incorrect. Ports are in the transport header.
+  answer:
+  - A
+  explanation: Privacy extensions still rotate IPv6 addresses, so time-aware mapping remains important.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0013
+  difficulty: medium
+  type: single
+  question: How does NAT affect a threat intelligence lookup of an internal IP seen in a firewall log?
+  choices:
+  - id: A
+    text: Private addresses have the best reputation data available in public feeds
+    explanation: Incorrect. Feeds do not track private addresses meaningfully.
+  - id: B
+    text: NAT automatically enriches logs with reputation data
+    explanation: Incorrect. NAT does no enrichment.
+  - id: C
+    text: NAT forbids TI lookups by policy
+    explanation: Incorrect. There is no such rule.
+  - id: D
+    text: Private addresses have no public reputation; only the public IP can be looked up
+    explanation: Correct. RFC 1918 addresses are not globally unique.
+  answer:
+  - D
+  explanation: Analysts look up external addresses and map internal ones using inventory data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0014
+  difficulty: medium
+  type: single
+  question: Which configuration line on Cisco IOS enables PAT for an inside ACL using the outside interface address?
+  choices:
+  - id: A
+    text: ip nat outside source static 10.1.1.1 198.51.100.1
+    explanation: Incorrect. That is outside static NAT.
+  - id: B
+    text: ip nat pool PUB 198.51.100.10 198.51.100.20 prefix-length 24
+    explanation: Incorrect. That defines a pool only.
+  - id: C
+    text: ip nat translation timeout 300
+    explanation: Incorrect. That changes a timer.
+  - id: D
+    text: ip nat inside source list 1 interface Gi0/0 overload
+    explanation: Correct. overload enables PAT using the interface address.
+  answer:
+  - D
+  explanation: Logging can be added with ip nat log translations syslog for attribution.
+  references:
+  - https://www.cisco.com/c/en/us/support/docs/ip/network-address-translation-nat/13772-12.html
+  - https://www.rfc-editor.org/rfc/rfc3022
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0015
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. A partner reports abuse from 198.51.100.5 port 1025 at 09:14:07. Which host is responsible?
+  exhibit: |
+    09:13:58 NAT create tcp 10.2.0.40:50122 -> 198.51.100.5:1025 dst 192.0.2.9:443
+    09:14:02 NAT delete tcp 10.2.0.40:50122 198.51.100.5:1025
+    09:14:05 NAT create tcp 10.2.0.77:61010 -> 198.51.100.5:1025 dst 192.0.2.9:443
+    09:14:40 NAT delete tcp 10.2.0.77:61010 198.51.100.5:1025
+  choices:
+  - id: A
+    text: 10.2.0.40, because it was the first host to use port 1025
+    explanation: Incorrect. Its mapping ended at 09:14:02.
+  - id: B
+    text: Both hosts equally, because they shared the same public port
+    explanation: Incorrect. They used it at different times.
+  - id: C
+    text: 10.2.0.77, which held port 1025 from 09:14:05 to 09:14:40
+    explanation: Correct. Port 1025 was reassigned; only the second mapping covers 09:14:07.
+  - id: D
+    text: 192.0.2.9, because it is the destination server
+    explanation: Incorrect. That is the external destination.
+  answer:
+  - C
+  explanation: Port reuse makes precise timestamps decisive in NAT attribution.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0016
+  difficulty: hard
+  type: multiple
+  question: Which sensor placement best preserves inside-host visibility for outbound attacks in a PAT network? (Choose two.)
+  choices:
+  - id: A
+    text: An IDS on the ISP side of the edge router
+    explanation: Incorrect. It sees only translated addresses.
+  - id: B
+    text: An IDS on the inside segment before translation
+    explanation: Correct. Pre-NAT sensors see private addresses.
+  - id: C
+    text: A sensor inside the cloud provider network
+    explanation: Incorrect. It sees only public addresses.
+  - id: D
+    text: NetFlow exported from the inside interface of the PAT router
+    explanation: Correct. Inside-interface flows keep original addresses.
+  - id: E
+    text: NetFlow from the ISP's core router
+    explanation: Incorrect. It sees the public address.
+  answer:
+  - B
+  - D
+  explanation: Place sensors where they see the addresses needed for response.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0017
+  difficulty: hard
+  type: single
+  question: An organization logs NAT translations but its routers' clocks drift 3 minutes from the SIEM. What is the impact?
+  choices:
+  - id: A
+    text: NAT translations will stop working until NTP is fixed
+    explanation: Incorrect. NAT does not depend on time sync.
+  - id: B
+    text: Mappings may be matched to the wrong session, misattributing activity
+    explanation: Correct. Clock skew breaks time-based correlation.
+  - id: C
+    text: The SIEM will discard all router logs automatically
+    explanation: Incorrect. SIEMs usually ingest skewed logs.
+  - id: D
+    text: PAT will switch to static NAT
+    explanation: Incorrect. Clock drift does not change NAT mode.
+  answer:
+  - B
+  explanation: NTP across devices is a prerequisite for reliable attribution.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0018
+  difficulty: hard
+  type: single
+  question: Why can NAT application layer gateways (ALGs) affect inspected payload data?
+  choices:
+  - id: A
+    text: ALGs rewrite embedded addresses in payloads, such as FTP or SIP
+    explanation: Correct. Payload differs before and after translation.
+  - id: B
+    text: ALGs encrypt payload data for protocols that embed addresses
+    explanation: Incorrect. ALGs do not encrypt.
+  - id: C
+    text: ALGs remove the TCP header from inspected packets
+    explanation: Incorrect. Headers remain.
+  - id: D
+    text: ALGs block all traffic using embedded addresses
+    explanation: Incorrect. They adjust it to work through NAT.
+  answer:
+  - A
+  explanation: Analysts comparing captures inside and outside the NAT device may see different payload addresses.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0019
+  difficulty: hard
+  type: single
+  question: A threat hunt finds a public IP beaconing in proxy logs, but the proxy sits behind the edge PAT. Which address
+    will the proxy log show for internal clients?
+  choices:
+  - id: A
+    text: The client's private address, because the proxy sits inside before PAT
+    explanation: Correct. Inside devices see pre-translation addresses.
+  - id: B
+    text: The PAT public address, because all traffic is translated before it reaches any device
+    explanation: Incorrect. Translation happens at the edge, after the proxy.
+  - id: C
+    text: The ISP's address
+    explanation: Incorrect. The ISP is outside.
+  - id: D
+    text: No address, because proxies do not log clients
+    explanation: Incorrect. Proxies log client addresses.
+  answer:
+  - A
+  explanation: Knowing the order of devices determines which address each log contains.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0020
+  difficulty: hard
+  type: single
+  question: Which outcome is likely when a SOC blocks an abusive public IP that turns out to be a corporate partner's PAT
+    address?
+  choices:
+  - id: A
+    text: Only the single abusive host behind the partner's PAT is blocked
+    explanation: Incorrect. The SOC cannot see behind the partner's PAT.
+  - id: B
+    text: The partner's PAT router stops translating traffic
+    explanation: Incorrect. Blocking does not affect the partner's NAT.
+  - id: C
+    text: The block has no effect because PAT addresses cannot be blocked
+    explanation: Incorrect. They can be blocked.
+  - id: D
+    text: Legitimate users behind the same PAT address are blocked too
+    explanation: Correct. Shared addresses represent many users.
+  answer:
+  - D
+  explanation: NAT reduces attribution precision; collaboration with the owning organization is needed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0021
+  difficulty: hard
+  type: single
+  question: What is the visibility effect of twice NAT (translating both source and destination) on a firewall log?
+  choices:
+  - id: A
+    text: The firewall logs only MAC addresses for traffic translated with twice NAT rules
+    explanation: Incorrect. IP addresses are still logged.
+  - id: B
+    text: Twice NAT disables logging for the translated traffic
+    explanation: Incorrect. Logging continues.
+  - id: C
+    text: Real and mapped addresses differ for both ends, needing careful correlation
+    explanation: Correct. Both ends appear in translated and untranslated forms.
+  - id: D
+    text: Destination translation makes the traffic encrypted
+    explanation: Incorrect. NAT does not encrypt.
+  answer:
+  - C
+  explanation: Analysts must check which address form each data source records.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.b-q0022
+  difficulty: medium
+  type: single
+  question: An internal web server is published with static NAT. Which address appears in its own access logs for internet
+    clients when no proxy is used?
+  choices:
+  - id: A
+    text: The server's own public mapped address configured in the static NAT entry
+    explanation: Incorrect. That is the destination mapping.
+  - id: B
+    text: The client's public source address
+    explanation: Correct. Static destination NAT changes the server address, not the client source.
+  - id: C
+    text: The router's inside interface address for every client connection
+    explanation: Incorrect. That would require source NAT as well.
+  - id: D
+    text: An RFC 1918 address assigned by the ISP
+    explanation: Incorrect. Clients arrive with their public addresses.
+  answer:
+  - B
+  explanation: Destination NAT keeps client sources visible unless source NAT or a reverse proxy is added.
+  references: *id001
+  source: original
