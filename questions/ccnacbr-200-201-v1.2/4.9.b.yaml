@@ -1,0 +1,574 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.9.b
+questions:
+- id: ccnacbr-200-201-v1.2-4.9.b-q0001
+  difficulty: easy
+  type: single
+  question: In an alert showing '10.114.2.20:52344 -> 10.114.9.10:389', which side is most likely the server?
+  choices:
+  - id: A
+    text: 10.114.9.10 on port 389 (LDAP)
+    explanation: Correct. 389 is the well-known LDAP port, and 52344 is an ephemeral client port.
+  - id: B
+    text: 10.114.2.20 on port 52344, because higher port numbers belong to servers that handle many clients
+    explanation: Incorrect. High ports are usually ephemeral client ports.
+  - id: C
+    text: Both are servers
+    explanation: Incorrect. One side is a client.
+  - id: D
+    text: Neither; ports do not indicate roles
+    explanation: Incorrect. Port ranges are a strong hint of roles.
+  answer:
+  - A
+  explanation: Well-known or registered service port = server side; ephemeral port = client side.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0002
+  difficulty: easy
+  type: single
+  question: Which port range does IANA call 'system' or well-known ports?
+  choices:
+  - id: A
+    text: 1024-49151, which are reserved only for operating system processes and never for applications
+    explanation: Incorrect. These are registered (user) ports.
+  - id: B
+    text: 0-1023
+    explanation: Correct. System ports are 0-1023, traditionally used by core services.
+  - id: C
+    text: 49152-65535
+    explanation: Incorrect. These are dynamic/private ports.
+  - id: D
+    text: 65536 and above
+    explanation: Incorrect. Ports stop at 65535.
+  answer:
+  - B
+  explanation: Registered ports (1024-49151) include many server applications such as 1433, 3306, 3389.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0003
+  difficulty: easy
+  type: single
+  question: Which service is identified by server port 3306?
+  choices:
+  - id: A
+    text: Microsoft SQL Server, which uses 3306 for all database connections by default
+    explanation: Incorrect. MS SQL uses 1433.
+  - id: B
+    text: PostgreSQL
+    explanation: Incorrect. PostgreSQL uses 5432.
+  - id: C
+    text: MySQL
+    explanation: Correct. TCP 3306 is the default MySQL/MariaDB port.
+  - id: D
+    text: Oracle Database
+    explanation: Incorrect. Oracle commonly uses 1521.
+  answer:
+  - C
+  explanation: Database ports exposed beyond application tiers are a common finding.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0004
+  difficulty: easy
+  type: single
+  question: An alert shows traffic from server port 443 to client port 51000. In which direction is the data flowing?
+  choices:
+  - id: A
+    text: From the client to the server, because port 51000 is the HTTPS service port on the client
+    explanation: Incorrect. 51000 is the client's ephemeral port.
+  - id: B
+    text: Between two servers
+    explanation: Incorrect. One side uses an ephemeral port.
+  - id: C
+    text: It cannot be known
+    explanation: Incorrect. Ports show the direction of each packet.
+  - id: D
+    text: From the server to the client
+    explanation: Correct. The source port 443 means the packet comes from the HTTPS server.
+  answer:
+  - D
+  explanation: Read source and destination ports to know which side sent each packet.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0005
+  difficulty: easy
+  type: single
+  question: Which server port is associated with Kerberos authentication?
+  choices:
+  - id: A
+    text: '88'
+    explanation: Correct. Kerberos uses TCP/UDP 88.
+  - id: B
+    text: 636, which is used by domain controllers for Kerberos ticket requests from clients
+    explanation: Incorrect. 636 is LDAPS.
+  - id: C
+    text: '53'
+    explanation: Incorrect. 53 is DNS.
+  - id: D
+    text: '110'
+    explanation: Incorrect. 110 is POP3.
+  answer:
+  - A
+  explanation: Unusual Kerberos traffic patterns can reveal ticket attacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0006
+  difficulty: easy
+  type: single
+  question: Why do alerts usually show a random high port on the client side?
+  choices:
+  - id: A
+    text: The server picks a random port for the client and sends it inside the first packet of the session
+    explanation: Incorrect. The client chooses its own source port.
+  - id: B
+    text: The client OS assigns a temporary ephemeral port for each outgoing connection
+    explanation: Correct. Ephemeral ports let a client run many simultaneous connections.
+  - id: C
+    text: Firewalls replace every client port with a random value for security
+    explanation: Incorrect. PAT may change ports, but clients choose ephemeral ports first.
+  - id: D
+    text: Random ports indicate malware
+    explanation: Incorrect. Ephemeral ports are normal.
+  answer:
+  - B
+  explanation: A fixed or low client port is the unusual case worth noting.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Which host acted as the server in each connection?
+  exhibit: |
+    1  10.114.2.20:50122 -> 10.114.5.30:445   SMB2 Session Setup
+    2  10.114.5.30:49811 -> 10.114.2.20:22    SSH-2.0-OpenSSH_9.6
+  choices:
+  - id: A
+    text: 10.114.2.20 in both connections, because it appears in both lines of the alert listing
+    explanation: Incorrect. In connection 1, 10.114.2.20 uses an ephemeral port.
+  - id: B
+    text: 10.114.5.30 in both connections
+    explanation: Incorrect. In connection 2, 10.114.5.30 uses an ephemeral port.
+  - id: C
+    text: 10.114.5.30 in connection 1 and 10.114.2.20 in connection 2
+    explanation: Correct. The well-known ports (445 and 22) are on those hosts.
+  - id: D
+    text: Neither host acts as a server
+    explanation: Incorrect. Each connection has a service port.
+  answer:
+  - C
+  explanation: 'Roles are per connection: a host can be a client in one session and a server in another.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0008
+  difficulty: medium
+  type: single
+  question: An alert shows an internal workstation as the server side of a connection on TCP 4444 from an external IP. Why is that alarming?
+  choices:
+  - id: A
+    text: It is normal, since all Windows workstations listen on TCP 4444 for software updates from the vendor
+    explanation: Incorrect. Windows does not listen on 4444 by default.
+  - id: B
+    text: The workstation is the client, so there is no risk
+    explanation: Incorrect. The workstation holds the service port.
+  - id: C
+    text: Port 4444 is the HTTPS port
+    explanation: Incorrect. HTTPS is 443.
+  - id: D
+    text: The workstation is listening on a port associated with backdoors, and an outside host connected to it
+    explanation: Correct. Workstations rarely run listeners; an inbound connection on 4444 suggests a bind shell.
+  answer:
+  - D
+  explanation: Unexpected listening services on endpoints are a strong compromise indicator.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two server ports in alerts targeting domain controllers point to directory or authentication services? (Choose two.)
+  choices:
+  - id: A
+    text: 389 (LDAP)
+    explanation: Correct. LDAP provides directory queries.
+  - id: B
+    text: 1433 (MS SQL)
+    explanation: Incorrect. MS SQL is not a domain controller service by default.
+  - id: C
+    text: 88 (Kerberos)
+    explanation: Correct. Kerberos issues authentication tickets.
+  - id: D
+    text: 3306 (MySQL)
+    explanation: Incorrect. MySQL is unrelated to Active Directory.
+  - id: E
+    text: 5060 (SIP)
+    explanation: Incorrect. SIP is VoIP signalling.
+  answer:
+  - A
+  - C
+  explanation: Domain controller ports also include 53, 135, 445, 464, 636, 3268/3269.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0010
+  difficulty: medium
+  type: single
+  question: In a passive-mode FTP session, which side opens the data connection and to which kind of port?
+  choices:
+  - id: A
+    text: The client connects to a high port that the server announced in its PASV reply
+    explanation: Correct. Passive mode avoids inbound connections to the client.
+  - id: B
+    text: The server connects from port 20 to a client port announced in the PORT command
+    explanation: Incorrect. That describes active mode.
+  - id: C
+    text: Both sides use port 21 for data
+    explanation: Incorrect. Port 21 is the control channel.
+  - id: D
+    text: FTP does not use a separate data connection
+    explanation: Incorrect. FTP always uses separate data connections.
+  answer:
+  - A
+  explanation: Alerts on FTP data connections need the control channel to make sense of the ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0011
+  difficulty: medium
+  type: single
+  question: An alert shows '198.51.100.12:443 -> 10.114.3.40:61001 [SYN]'. What is unusual about it?
+  choices:
+  - id: A
+    text: Nothing, because servers always send the first SYN to clients when they want to push web pages
+    explanation: Incorrect. Clients initiate HTTPS connections.
+  - id: B
+    text: A SYN appears to come from port 443 toward a client port, the reverse of normal roles
+    explanation: Correct. Servers answer with SYN-ACK; a SYN from 443 suggests crafted packets or a scan using a trusted source port.
+  - id: C
+    text: Port 61001 is reserved for HTTPS
+    explanation: Incorrect. It is an ephemeral port.
+  - id: D
+    text: SYN packets never carry port numbers
+    explanation: Incorrect. All TCP segments carry ports.
+  answer:
+  - B
+  explanation: Check whether the port roles make sense for the flags shown.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0012
+  difficulty: medium
+  type: single
+  question: Why do analysts often treat the server port as more meaningful than the client port in alerts?
+  choices:
+  - id: A
+    text: Client ports are always encrypted and cannot be read by the IDS sensor at all
+    explanation: Incorrect. Ports are clear text.
+  - id: B
+    text: The server port identifies the user
+    explanation: Incorrect. Ports do not identify users.
+  - id: C
+    text: It indicates the service targeted or used, while client ports are normally random
+    explanation: Correct. The service port identifies what was attacked or accessed.
+  - id: D
+    text: Client ports are not logged
+    explanation: Incorrect. They are logged.
+  answer:
+  - C
+  explanation: Client ports still matter for correlating exact sessions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0013
+  difficulty: medium
+  type: single
+  question: Which server port typically belongs to SMB over NetBIOS, as opposed to direct SMB over TCP 445?
+  choices:
+  - id: A
+    text: UDP 445, which carries NetBIOS-encapsulated SMB in modern Windows networks
+    explanation: Incorrect. Direct SMB uses TCP 445.
+  - id: B
+    text: TCP 135
+    explanation: Incorrect. 135 is the RPC endpoint mapper.
+  - id: C
+    text: UDP 161
+    explanation: Incorrect. 161 is SNMP.
+  - id: D
+    text: TCP 139
+    explanation: Correct. NetBIOS Session Service uses TCP 139.
+  answer:
+  - D
+  explanation: Legacy NetBIOS ports (137, 138, 139) often indicate older systems or protocols.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0014
+  difficulty: medium
+  type: single
+  question: An alert shows RDP (TCP 3389) where the server side is a domain controller and the client side is another server that normally never initiates RDP. What does this suggest?
+  choices:
+  - id: A
+    text: Possible lateral movement using RDP from a compromised server
+    explanation: Correct. An unusual client initiating RDP to a high-value target warrants investigation.
+  - id: B
+    text: Normal Windows replication traffic, which uses TCP 3389 between servers
+    explanation: Incorrect. Replication does not use RDP.
+  - id: C
+    text: A DNS zone transfer
+    explanation: Incorrect. DNS uses port 53.
+  - id: D
+    text: A printer job
+    explanation: Incorrect. Printing uses other ports.
+  answer:
+  - A
+  explanation: Baseline which hosts act as clients for admin protocols.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0015
+  difficulty: medium
+  type: single
+  question: Which server port is used by LDAP over TLS?
+  choices:
+  - id: A
+    text: 389 only, because LDAP traffic is always encrypted with the same port as the clear-text version
+    explanation: Incorrect. 389 can use StartTLS, but LDAPS is 636.
+  - id: B
+    text: '636'
+    explanation: Correct. LDAPS uses TCP 636.
+  - id: C
+    text: '443'
+    explanation: Incorrect. 443 is HTTPS.
+  - id: D
+    text: '88'
+    explanation: Incorrect. 88 is Kerberos.
+  answer:
+  - B
+  explanation: Clear-text LDAP binds on 389 can expose credentials.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0016
+  difficulty: medium
+  type: single
+  question: A firewall translates many clients to one public IP. In an alert from an external partner, the client port is listed as 40213. Why is that port important?
+  choices:
+  - id: A
+    text: It identifies the partner's server application
+    explanation: Incorrect. The partner's service port is the destination.
+  - id: B
+    text: It is the service port on your network
+    explanation: Incorrect. It is the translated ephemeral port.
+  - id: C
+    text: With PAT, the public IP plus client port and time identify one internal host
+    explanation: Correct. The translated source port distinguishes clients sharing the address.
+  - id: D
+    text: It has no use, because NAT removes ports
+    explanation: Incorrect. PAT changes ports but keeps them meaningful.
+  answer:
+  - C
+  explanation: Ask partners for exact timestamps and client ports when reporting abuse from shared addresses.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which statement correctly describes the roles and activity?
+  exhibit: |
+    10.114.7.21:50101 -> 203.0.113.88:8081  [SYN]
+    203.0.113.88:8081 -> 10.114.7.21:50101  [SYN, ACK]
+    10.114.7.21:50102 -> 203.0.113.88:8081  [SYN]
+    10.114.7.21:50103 -> 203.0.113.88:8081  [SYN]
+  choices:
+  - id: A
+    text: 10.114.7.21 is a server listening on many ports, and the external host connects to it repeatedly
+    explanation: Incorrect. The changing ports are ephemeral client ports, and SYNs come from the internal host.
+  - id: B
+    text: Both are clients
+    explanation: Incorrect. One side listens on 8081.
+  - id: C
+    text: The roles cannot be determined
+    explanation: Incorrect. SYN direction and port patterns determine them.
+  - id: D
+    text: 10.114.7.21 is a client making outbound connections to a non-standard server port; the external host is the server
+    explanation: Correct. The ephemeral ports are on the internal host, and 8081 is the server port on the external host.
+  answer:
+  - D
+  explanation: The side that sends the SYN and uses a changing ephemeral port is the client.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two observations indicate that an endpoint is running an unexpected server process? (Choose two.)
+  choices:
+  - id: A
+    text: The endpoint uses ephemeral source ports for web browsing
+    explanation: Incorrect. Normal client behaviour.
+  - id: B
+    text: Inbound SYNs to the endpoint on a fixed port are answered with SYN-ACK
+    explanation: Correct. The endpoint is accepting connections on that port.
+  - id: C
+    text: The endpoint resolves names via the corporate resolver
+    explanation: Incorrect. Normal client behaviour.
+  - id: D
+    text: Endpoint telemetry shows a process listening on that port
+    explanation: Correct. Host data confirms the listener.
+  - id: E
+    text: The endpoint receives DHCP offers on UDP 68
+    explanation: Incorrect. Normal DHCP client behaviour.
+  answer:
+  - B
+  - D
+  explanation: Correlate network evidence (SYN-ACK) with host evidence (listening process).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0019
+  difficulty: hard
+  type: single
+  question: An alert says '10.114.4.10:53 -> 10.114.8.66:51522 UDP large response'. 10.114.4.10 is not a DNS server according to the CMDB. What is the most likely issue?
+  choices:
+  - id: A
+    text: An unauthorised DNS service is running on 10.114.4.10, possibly malicious or a misconfiguration
+    explanation: Correct. Server port 53 on a non-DNS asset means something is answering DNS.
+  - id: B
+    text: The CMDB is always correct, so the alert must be a sensor error that should be suppressed immediately
+    explanation: Incorrect. CMDBs can be outdated; the evidence should be investigated.
+  - id: C
+    text: 10.114.8.66 is the DNS server
+    explanation: Incorrect. It uses the ephemeral port, so it is the client.
+  - id: D
+    text: The traffic is SMB
+    explanation: Incorrect. The port is 53 and the protocol UDP.
+  answer:
+  - A
+  explanation: Service ports on unexpected assets can reveal rogue services.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0020
+  difficulty: hard
+  type: single
+  question: A SOC rule flags any outbound connection where the client port is below 1024. Which situation would trigger a legitimate (benign) alert?
+  choices:
+  - id: A
+    text: A browser connecting to an HTTPS site with an ephemeral source port from the dynamic range
+    explanation: Incorrect. Browsers use high ephemeral ports.
+  - id: B
+    text: NTP between servers using source and destination port 123
+    explanation: Correct. Some protocols use fixed low ports on both sides.
+  - id: C
+    text: An SSH client using an ephemeral port
+    explanation: Incorrect. Ephemeral ports are high.
+  - id: D
+    text: An RDP client using an ephemeral port
+    explanation: Incorrect. Ephemeral ports are high.
+  answer:
+  - B
+  explanation: Know protocols with fixed client ports (NTP 123, DHCP 68, IKE 500, some DNS servers) to tune rules.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0021
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the most important conclusion about port identity?
+  exhibit: |
+    10:11:02 203.0.113.40:44120 -> 10.114.3.10:8080   HTTP POST /api/upload (exploit alert sid=9013003)
+    10:11:04 10.114.3.10:50777  -> 203.0.113.40:9001  [SYN]
+    10:11:04 203.0.113.40:9001  -> 10.114.3.10:50777  [SYN, ACK]
+    10:11:05 10.114.3.10:50777  -> 203.0.113.40:9001  [PSH, ACK] "uid=1001(app) ..."
+  choices:
+  - id: A
+    text: The external host connected inbound to the web server's port 9001 to download a page
+    explanation: Incorrect. The SYN came from the internal server.
+  - id: B
+    text: The connection is normal web browsing by the server
+    explanation: Incorrect. Servers rarely browse; port 9001 is not a standard web port.
+  - id: C
+    text: The internal server initiated an outbound connection to an external listener, consistent with a reverse shell
+    explanation: Correct. 10.114.3.10 uses an ephemeral port toward an external server port 9001, right after the exploit.
+  - id: D
+    text: The traffic is DNS
+    explanation: Incorrect. No DNS ports are used.
+  answer:
+  - C
+  explanation: After an inbound exploit, look for outbound connections where the victim becomes the client.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.b-q0022
+  difficulty: hard
+  type: single
+  question: An alert shows a connection from 10.114.6.6:3389 to 10.114.6.9:49155. The SIEM labels it 'RDP from 10.114.6.6'. Why is the label probably wrong?
+  choices:
+  - id: A
+    text: The SIEM is right, because the host listed first in a log line is always the client of the session
+    explanation: Incorrect. The listed source depends on which packet was logged.
+  - id: B
+    text: RDP uses port 49155
+    explanation: Incorrect. RDP uses 3389.
+  - id: C
+    text: Both hosts are RDP servers
+    explanation: Incorrect. Only one side listens on 3389.
+  - id: D
+    text: Port 3389 is on 10.114.6.6, so it is the RDP server; 10.114.6.9 is the client
+    explanation: Correct. The packet shown is a server reply; the client is the other host.
+  answer:
+  - D
+  explanation: Normalise sessions to client/server roles before labelling activity.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc6335
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  source: original
