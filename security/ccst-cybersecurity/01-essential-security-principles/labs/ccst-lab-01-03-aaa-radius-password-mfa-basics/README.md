@@ -58,7 +58,7 @@ flowchart LR
 
 ## 6. VLAN Table
 
-Not applicable — single management network; RADIUS for switch ports and VLANs follows in Module 02 (Lab 02-12).
+Not applicable — single management network; RADIUS for network devices follows in Lab 01-06, and 802.1X with RADIUS-assigned VLANs in Module 02 (Labs 02-08 and 02-09).
 
 ## 7. Configuration Files
 
