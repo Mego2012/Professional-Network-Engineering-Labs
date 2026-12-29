@@ -1,0 +1,610 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.8.b
+questions:
+- id: ccnacbr-200-201-v1.2-4.8.b-q0001
+  difficulty: easy
+  type: single
+  question: What is the minimum length of an IPv4 header without options?
+  choices:
+  - id: A
+    text: 40 bytes, the same as the fixed IPv6 header length so that both versions can share hardware
+    explanation: Incorrect. 40 bytes is the IPv6 fixed header length.
+  - id: B
+    text: 8 bytes
+    explanation: Incorrect. 8 bytes is the UDP header length.
+  - id: C
+    text: 20 bytes
+    explanation: Correct. The IHL value 5 means 5 x 4 = 20 bytes.
+  - id: D
+    text: 60 bytes
+    explanation: Incorrect. 60 bytes is the IPv4 maximum, with options.
+  answer:
+  - C
+  explanation: 'IHL counts 32-bit words: minimum 5 (20 bytes), maximum 15 (60 bytes).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0002
+  difficulty: easy
+  type: single
+  question: In the exhibit, which protocol is carried in the IPv4 payload?
+  exhibit: |
+    Internet Protocol Version 4, Src: 10.105.2.15, Dst: 203.0.113.80
+        0100 .... = Version: 4
+        .... 0101 = Header Length: 20 bytes (5)
+        Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        Total Length: 1500
+        Identification: 0x5a1c (23068)
+        Flags: 0x2, Don't fragment
+        Fragment Offset: 0
+        Time to Live: 127
+        Protocol: TCP (6)
+        Header Checksum: 0x7c11 [validation disabled]
+  choices:
+  - id: A
+    text: UDP, because the packet has the Don't Fragment flag set, which UDP requires
+    explanation: Incorrect. UDP is protocol 17; DF is unrelated.
+  - id: B
+    text: ICMP
+    explanation: Incorrect. ICMP is protocol 1.
+  - id: C
+    text: GRE
+    explanation: Incorrect. GRE is protocol 47.
+  - id: D
+    text: TCP
+    explanation: Correct. Protocol 6 is TCP.
+  answer:
+  - D
+  explanation: The Protocol field tells the receiver which upper-layer header follows.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0003
+  difficulty: easy
+  type: single
+  question: What does the Time to Live (TTL) field do?
+  choices:
+  - id: A
+    text: Limits how many router hops a packet can cross before it is discarded
+    explanation: Correct. Each router decrements TTL; at zero the packet is dropped and ICMP Time Exceeded may be sent.
+  - id: B
+    text: Sets the number of seconds a TCP session can remain idle before the firewall removes its state
+    explanation: Incorrect. Idle timeouts are firewall settings, not TTL.
+  - id: C
+    text: Identifies the application
+    explanation: Incorrect. Ports identify applications.
+  - id: D
+    text: Encrypts the packet
+    explanation: Incorrect. TTL has nothing to do with encryption.
+  answer:
+  - A
+  explanation: TTL prevents routing loops from circulating packets forever and is used by traceroute.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0004
+  difficulty: easy
+  type: single
+  question: Which IPv4 header field helps reassemble fragments of the same original packet?
+  choices:
+  - id: A
+    text: Time to Live, which is set to the same value in every fragment so the receiver can group them
+    explanation: Incorrect. TTL is decremented independently and is not a grouping key.
+  - id: B
+    text: Identification
+    explanation: Correct. All fragments of a packet share the same Identification value.
+  - id: C
+    text: DSCP
+    explanation: Incorrect. DSCP marks QoS priority.
+  - id: D
+    text: Total Length
+    explanation: Incorrect. Total length is per fragment, not a grouping key.
+  answer:
+  - B
+  explanation: Fragment reassembly uses Identification, source, destination and protocol, plus the offset and MF flag.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0005
+  difficulty: easy
+  type: single
+  question: Which IPv4 flag tells routers not to fragment a packet?
+  choices:
+  - id: A
+    text: MF (More Fragments), which stops any further fragmentation by routers along the path
+    explanation: Incorrect. MF indicates more fragments follow.
+  - id: B
+    text: SYN
+    explanation: Incorrect. SYN is a TCP flag.
+  - id: C
+    text: DF (Don't Fragment)
+    explanation: Correct. If DF is set and fragmentation is needed, the router drops the packet and sends ICMP Fragmentation Needed.
+  - id: D
+    text: ECN
+    explanation: Incorrect. ECN signals congestion, not fragmentation.
+  answer:
+  - C
+  explanation: Path MTU discovery relies on DF and ICMP feedback.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0006
+  difficulty: easy
+  type: single
+  question: In the exhibit, what is the IPv4 header length?
+  exhibit: |
+    Internet Protocol Version 4, Src: 10.105.2.15, Dst: 203.0.113.80
+        0100 .... = Version: 4
+        .... 0101 = Header Length: 20 bytes (5)
+        Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        Total Length: 1500
+        Identification: 0x5a1c (23068)
+        Flags: 0x2, Don't fragment
+        Fragment Offset: 0
+        Time to Live: 127
+        Protocol: TCP (6)
+        Header Checksum: 0x7c11 [validation disabled]
+  choices:
+  - id: A
+    text: 1,500 bytes, as shown in the Total Length field of the header
+    explanation: Incorrect. Total Length includes the payload.
+  - id: B
+    text: 5 bytes
+    explanation: Incorrect. The value 5 counts 32-bit words, not bytes.
+  - id: C
+    text: 127 bytes
+    explanation: Incorrect. 127 is the TTL.
+  - id: D
+    text: 20 bytes
+    explanation: Correct. Header Length 5 words x 4 bytes = 20 bytes, so no options are present.
+  answer:
+  - D
+  explanation: Do not confuse IHL (header) with Total Length (header plus payload).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0007
+  difficulty: medium
+  type: single
+  question: In the exhibit, the TTL is 127 when captured one hop away from the source. What does this suggest about the sender's operating system?
+  exhibit: |
+    Internet Protocol Version 4, Src: 10.105.2.15, Dst: 203.0.113.80
+        0100 .... = Version: 4
+        .... 0101 = Header Length: 20 bytes (5)
+        Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        Total Length: 1500
+        Identification: 0x5a1c (23068)
+        Flags: 0x2, Don't fragment
+        Fragment Offset: 0
+        Time to Live: 127
+        Protocol: TCP (6)
+        Header Checksum: 0x7c11 [validation disabled]
+  choices:
+  - id: A
+    text: It probably started at 128, which is common for Windows
+    explanation: Correct. Windows typically uses an initial TTL of 128; one hop reduces it to 127.
+  - id: B
+    text: It probably started at 64, which is common for Linux, and the packet gained one hop on the way
+    explanation: Incorrect. TTL only decreases; it cannot rise from 64 to 127.
+  - id: C
+    text: It started at 255, typical for most Windows desktops
+    explanation: Incorrect. 255 is common on network devices and some Unix systems.
+  - id: D
+    text: TTL gives no OS hint
+    explanation: Incorrect. Initial TTL values are a well-known passive OS fingerprint.
+  answer:
+  - A
+  explanation: 'Common initial TTLs: 64 (Linux/macOS), 128 (Windows), 255 (many network devices).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two IPv4 header fields can reveal fragmentation-based evasion attempts? (Choose two.)
+  choices:
+  - id: A
+    text: Fragment Offset
+    explanation: Correct. Overlapping or unusual offsets indicate crafted fragmentation.
+  - id: B
+    text: Source address
+    explanation: Incorrect. Addresses do not reveal fragmentation.
+  - id: C
+    text: MF (More Fragments) flag
+    explanation: Correct. Many tiny fragments with MF set are typical of evasion.
+  - id: D
+    text: DSCP
+    explanation: Incorrect. QoS marking is unrelated.
+  - id: E
+    text: Version
+    explanation: Incorrect. Version is always 4 for IPv4.
+  answer:
+  - A
+  - C
+  explanation: IDS normalisation and reassembly counter overlapping and tiny-fragment evasion.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0009
+  difficulty: medium
+  type: single
+  question: A packet has Total Length 60 and Header Length 60 bytes. What does this mean?
+  choices:
+  - id: A
+    text: The packet carries 60 bytes of TCP payload and no IP options in its header at all
+    explanation: Incorrect. If the header is 60 bytes, nothing remains for payload.
+  - id: B
+    text: The packet has the maximum-size header with options and carries no payload
+    explanation: Correct. All 60 bytes are header (20 base + 40 options).
+  - id: C
+    text: The packet is invalid because Total Length cannot equal Header Length in any case
+    explanation: Incorrect. It is valid, though unusual.
+  - id: D
+    text: The packet is IPv6
+    explanation: Incorrect. These are IPv4 fields.
+  answer:
+  - B
+  explanation: Packets with large option headers and no payload are rare and worth examining.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0010
+  difficulty: medium
+  type: single
+  question: What does an IPv4 Protocol field value of 17 indicate?
+  choices:
+  - id: A
+    text: TCP, when the destination port is 53 for DNS queries and responses
+    explanation: Incorrect. TCP is 6 regardless of port.
+  - id: B
+    text: ICMP
+    explanation: Incorrect. ICMP is 1.
+  - id: C
+    text: UDP
+    explanation: Correct. IANA protocol 17 is UDP.
+  - id: D
+    text: ESP
+    explanation: Incorrect. ESP is 50.
+  answer:
+  - C
+  explanation: Protocol numbers are not port numbers; they identify the transport protocol.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0011
+  difficulty: medium
+  type: single
+  question: Why might an attacker set the DF flag on probe packets with varying sizes?
+  choices:
+  - id: A
+    text: To encrypt the probes so that the target's IDS cannot read them during the scan
+    explanation: Incorrect. DF does not encrypt anything.
+  - id: B
+    text: To make the packets travel faster
+    explanation: Incorrect. DF does not affect speed.
+  - id: C
+    text: To bypass all firewalls automatically
+    explanation: Incorrect. DF alone bypasses nothing.
+  - id: D
+    text: To discover the path MTU and map network devices through ICMP responses
+    explanation: Correct. DF with large sizes triggers ICMP Fragmentation Needed, revealing MTU and routers.
+  answer:
+  - D
+  explanation: Reconnaissance often uses IP header manipulation to elicit informative ICMP replies.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0012
+  difficulty: medium
+  type: single
+  question: A capture shows an IPv4 packet with the IHL value 4. What should the analyst conclude?
+  choices:
+  - id: A
+    text: The packet is malformed, since the minimum valid IHL is 5
+    explanation: Correct. An IHL below 5 is invalid and suggests a crafted packet.
+  - id: B
+    text: The header is 4 bytes long, which is normal for packets without options on modern networks
+    explanation: Incorrect. IHL counts words; 4 would be 16 bytes, below the minimum.
+  - id: C
+    text: The packet is an IPv4 fragment
+    explanation: Incorrect. Fragmentation does not change IHL.
+  - id: D
+    text: The packet carries IPv4 options
+    explanation: Incorrect. Options increase IHL above 5.
+  answer:
+  - A
+  explanation: Invalid header values signal crafting or fuzzing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0013
+  difficulty: medium
+  type: single
+  question: Which IPv4 header field is used for QoS marking and could be abused to prioritise malicious traffic?
+  choices:
+  - id: A
+    text: Identification, which routers use to decide the queue for each packet
+    explanation: Incorrect. Identification is for fragmentation.
+  - id: B
+    text: Differentiated Services (DSCP)
+    explanation: Correct. DSCP marks traffic classes; untrusted markings should be reset at the trust boundary.
+  - id: C
+    text: Header Checksum
+    explanation: Incorrect. The checksum detects header errors.
+  - id: D
+    text: Fragment Offset
+    explanation: Incorrect. Offset positions fragments.
+  answer:
+  - B
+  explanation: Trust boundaries re-mark DSCP from endpoints to prevent abuse.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0014
+  difficulty: medium
+  type: single
+  question: A capture taken near a server shows packets from one source with TTLs of 57, 57, 57, then suddenly 120 in the same TCP session. What might this indicate?
+  choices:
+  - id: A
+    text: Normal behaviour because TTL increases when the server sends acknowledgements back
+    explanation: Incorrect. TTL decreases per hop and should be consistent for the same path.
+  - id: B
+    text: The client upgraded its operating system mid-session
+    explanation: Incorrect. OS changes do not happen within a session.
+  - id: C
+    text: A different device injected packets into the session
+    explanation: Correct. A sudden TTL change within a flow suggests packets from another host or path, such as injected resets.
+  - id: D
+    text: The server is using IPv6
+    explanation: Incorrect. TTL values here are IPv4.
+  answer:
+  - C
+  explanation: TTL consistency checks help detect spoofed RSTs and injection.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0015
+  difficulty: medium
+  type: single
+  question: What does the Header Checksum in IPv4 protect?
+  choices:
+  - id: A
+    text: The full packet including all TCP payload data, preventing any tampering by attackers
+    explanation: Incorrect. It is not a security mechanism and does not cover payload.
+  - id: B
+    text: The Ethernet frame
+    explanation: Incorrect. The FCS protects frames.
+  - id: C
+    text: The TLS records
+    explanation: Incorrect. TLS has its own integrity protection.
+  - id: D
+    text: Only the IPv4 header
+    explanation: Correct. It covers header fields; payload integrity is left to upper layers.
+  answer:
+  - D
+  explanation: Routers recompute the checksum after decrementing TTL; it detects errors, not tampering.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0016
+  difficulty: medium
+  type: single
+  question: A host in 10.105.0.0/16 sends packets with source address 172.31.5.9 to the Internet. Why is this suspicious?
+  choices:
+  - id: A
+    text: It is a private address not belonging to the host's subnet, suggesting spoofing or misconfiguration
+    explanation: Correct. Egress filtering should drop sources outside the site's prefixes.
+  - id: B
+    text: 172.31.5.9 is a public address reserved for Internet backbone routers and cannot be used by hosts
+    explanation: Incorrect. 172.16.0.0/12 includes 172.31.x.x, which is private.
+  - id: C
+    text: 172.31.5.9 is a multicast address
+    explanation: Incorrect. Multicast is 224.0.0.0/4.
+  - id: D
+    text: It is the loopback address
+    explanation: Incorrect. Loopback is 127.0.0.0/8.
+  answer:
+  - A
+  explanation: Egress anti-spoofing (BCP 38) prevents your network from being a source of spoofed traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is happening?
+  exhibit: |
+    Frag 1: ID=0x3e01 Fragment offset=0 bytes  MF=1  data bytes 0-23   "GET /index.html HTTP/1.1"
+    Frag 2: ID=0x3e01 Fragment offset=8 bytes  MF=0  data bytes 8-31   "/../../etc/passwd HTTP/1"
+  choices:
+  - id: A
+    text: Normal fragmentation of a large packet across a link with a small MTU on the path
+    explanation: Incorrect. Normal fragments do not overlap.
+  - id: B
+    text: 'Overlapping fragments: the second fragment rewrites bytes of the first, a known IDS evasion technique'
+    explanation: Correct. Fragment 2 at offset 8 overlaps bytes 8-23 of fragment 1 (0-23).
+  - id: C
+    text: A TCP retransmission
+    explanation: Incorrect. These are IP fragments, not TCP segments.
+  - id: D
+    text: A routing loop
+    explanation: Incorrect. A loop would show decreasing TTL on repeated packets.
+  answer:
+  - B
+  explanation: Hosts and IDSs may reassemble overlaps differently; normalisation removes the ambiguity.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two TTL-related observations can help detect spoofed traffic? (Choose two.)
+  choices:
+  - id: A
+    text: All packets have TTL 64
+    explanation: Incorrect. Uniform TTLs from one host are normal.
+  - id: B
+    text: Packets claiming the same source arrive with very different TTLs
+    explanation: Correct. Different hop counts imply different origins.
+  - id: C
+    text: TTL decreases by one per router hop
+    explanation: Incorrect. This is normal behaviour.
+  - id: D
+    text: A source's TTL does not match the hop distance measured for genuine traffic from that host
+    explanation: Correct. Hop-count filtering compares expected and observed TTLs.
+  - id: E
+    text: ICMP Time Exceeded messages appear during traceroute
+    explanation: Incorrect. That is normal traceroute behaviour.
+  answer:
+  - B
+  - D
+  explanation: TTL is a cheap consistency signal for spoofing and injection.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0019
+  difficulty: hard
+  type: single
+  question: A capture shows thousands of tiny IPv4 fragments (8 bytes of data each) where the first fragment does not contain the full TCP header. Which attack technique is this?
+  choices:
+  - id: A
+    text: Path MTU discovery by a client that is trying to send the largest packet possible on the path
+    explanation: Incorrect. PMTUD uses DF, not tiny fragments.
+  - id: B
+    text: ARP spoofing
+    explanation: Incorrect. ARP is Layer 2.
+  - id: C
+    text: Tiny fragment attack to hide TCP header fields from filters
+    explanation: Correct. Splitting the TCP header across fragments can evade filters that only inspect the first fragment.
+  - id: D
+    text: DNS cache poisoning
+    explanation: Incorrect. This is an IP fragmentation technique.
+  answer:
+  - C
+  explanation: RFC 1858 discusses tiny fragment attacks; modern devices drop first fragments too small to hold transport headers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0020
+  difficulty: hard
+  type: single
+  question: A packet's Total Length field says 1,500 bytes, but the captured frame contains only 600 bytes of IPv4 data, and the capture snap length was 65,535. What is the most likely explanation?
+  choices:
+  - id: A
+    text: Normal behaviour, since Total Length always counts the Ethernet header and the FCS as well
+    explanation: Incorrect. Total Length covers only the IP packet.
+  - id: B
+    text: The remaining bytes were encrypted
+    explanation: Incorrect. Encryption does not change the captured length.
+  - id: C
+    text: IPv4 always compresses payloads
+    explanation: Incorrect. IPv4 does not compress.
+  - id: D
+    text: The packet is truncated or malformed, which Wireshark flags as an inconsistency
+    explanation: Correct. With a full snap length, a short frame means the packet was malformed or crafted.
+  answer:
+  - D
+  explanation: Length inconsistencies may indicate crafted packets intended to crash or confuse parsers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0021
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which statement best describes these packets?
+  exhibit: |
+    10.105.2.15 -> 198.51.100.50  UDP 33434  TTL=1
+    10.105.0.1  -> 10.105.2.15    ICMP Time-to-live exceeded
+    10.105.2.15 -> 198.51.100.50  UDP 33435  TTL=2
+    192.0.2.1   -> 10.105.2.15    ICMP Time-to-live exceeded
+    10.105.2.15 -> 198.51.100.50  UDP 33436  TTL=3
+  choices:
+  - id: A
+    text: 'A traceroute: TTL increases by one and routers reply with ICMP Time Exceeded'
+    explanation: Correct. Increasing TTLs elicit Time Exceeded from each hop, revealing the path.
+  - id: B
+    text: A ping sweep across several hosts in the same subnet using echo requests with a fixed TTL
+    explanation: Incorrect. The destination stays the same and TTL changes.
+  - id: C
+    text: A SYN flood
+    explanation: Incorrect. The probes are UDP to high ports, not repeated SYNs.
+  - id: D
+    text: A DNS query
+    explanation: Incorrect. The ports are traceroute-style high UDP ports.
+  answer:
+  - A
+  explanation: Traceroute reveals network topology; unusual traceroutes from outside may be reconnaissance.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.b-q0022
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Two packets in the same TCP session from 198.51.100.40 carry consecutive IPv4 Identification values from very different ranges and TTLs. What is the best interpretation?
+  exhibit: |
+    198.51.100.40:51100 -> 10.105.3.10:443  [ACK]       TTL=52  ID=0x1a2f
+    198.51.100.40:51100 -> 10.105.3.10:443  [ACK]       TTL=52  ID=0x1a30
+    198.51.100.40:51100 -> 10.105.3.10:443  [RST, ACK]  TTL=243 ID=0x0000
+  choices:
+  - id: A
+    text: Normal behaviour, since every host picks a new random TTL and ID range for each TCP flag it sends
+    explanation: Incorrect. Hosts keep a consistent initial TTL; a sudden jump points to another sender.
+  - id: B
+    text: The RST was probably injected by a different device spoofing the client's address
+    explanation: Correct. A different TTL and an unrelated IP ID sequence indicate the RST did not come from the client's stack.
+  - id: C
+    text: The client switched to IPv6 for the reset
+    explanation: Incorrect. Both packets are IPv4.
+  - id: D
+    text: The server sent the RST to itself
+    explanation: Incorrect. The source is the client address, not the server.
+  answer:
+  - B
+  explanation: IP ID and TTL consistency help reveal injected resets used for censorship, session hijacking or evasion.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc791
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
