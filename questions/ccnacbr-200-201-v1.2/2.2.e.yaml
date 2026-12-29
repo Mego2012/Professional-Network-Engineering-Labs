@@ -1,0 +1,511 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.2.e
+questions:
+- id: ccnacbr-200-201-v1.2-2.2.e-q0001
+  difficulty: easy
+  type: single
+  question: What is the main type of data provided by Application Visibility and Control (AVC)?
+  choices:
+  - id: A
+    text: Which applications are on the network and how much bandwidth each uses
+    explanation: Correct. AVC classifies traffic by application and reports usage.
+  - id: B
+    text: Full packet captures of every session stored for forensic analysis
+    explanation: Incorrect. AVC does not store full captures.
+  - id: C
+    text: User login and logout events from directory services
+    explanation: Incorrect. That is identity logging.
+  - id: D
+    text: Vulnerability findings for each host
+    explanation: Incorrect. That is scanner output.
+  answer:
+  - A
+  explanation: AVC turns traffic into application-level statistics that support policy and monitoring.
+  references: &id001
+  - https://www.cisco.com/c/en/us/products/routers/application-visibility-control/index.html
+  - https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-avc-nbar2.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0002
+  difficulty: easy
+  type: single
+  question: Which Cisco technology performs the deep packet inspection used by AVC to recognize applications?
+  choices:
+  - id: A
+    text: IP SLA
+    explanation: Incorrect. IP SLA measures path performance with probes.
+  - id: B
+    text: STP
+    explanation: Incorrect. Spanning Tree prevents layer 2 loops.
+  - id: C
+    text: OSPF
+    explanation: Incorrect. OSPF is a routing protocol.
+  - id: D
+    text: NBAR2
+    explanation: Correct. Network-Based Application Recognition (NBAR2) identifies applications.
+  answer:
+  - D
+  explanation: NBAR2 uses protocol packs with signatures and heuristics to classify more than a thousand applications.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0003
+  difficulty: easy
+  type: single
+  question: Which control action can AVC apply after identifying an application?
+  choices:
+  - id: A
+    text: Encrypt the application's traffic with IPsec automatically
+    explanation: Incorrect. Encryption is a separate VPN function.
+  - id: B
+    text: Patch the application on the endpoint
+    explanation: Incorrect. Network devices cannot patch endpoints.
+  - id: C
+    text: Prioritize, rate-limit or drop the application's traffic
+    explanation: Correct. AVC ties classification to QoS and policy actions.
+  - id: D
+    text: Remove malware from the application's files
+    explanation: Incorrect. Malware removal is an endpoint function.
+  answer:
+  - C
+  explanation: 'The "control" in AVC is typically QoS: marking, shaping, policing or blocking.'
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0004
+  difficulty: easy
+  type: single
+  question: How does AVC usually export its application data to a collector?
+  choices:
+  - id: A
+    text: SMTP e-mail messages sent to the administrator every hour
+    explanation: Incorrect. E-mail is not the export method.
+  - id: B
+    text: Flexible NetFlow or IPFIX records that include application fields
+    explanation: Correct. AVC adds application IDs to flow exports.
+  - id: C
+    text: SNMP traps sent for every new flow
+    explanation: Incorrect. Traps are not used per flow.
+  - id: D
+    text: Full pcap files uploaded by FTP
+    explanation: Incorrect. AVC exports metadata, not captures.
+  answer:
+  - B
+  explanation: Application name, bytes and performance metrics travel in flow records to tools like collectors or SD-WAN managers.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0005
+  difficulty: easy
+  type: single
+  question: Why is port-based classification less reliable than AVC application recognition?
+  choices:
+  - id: A
+    text: Port numbers are encrypted by TLS in modern traffic
+    explanation: Incorrect. TCP ports are not encrypted by TLS.
+  - id: B
+    text: Many applications share or change ports, such as TCP 443
+    explanation: Correct. Port numbers no longer map cleanly to applications.
+  - id: C
+    text: Routers cannot read port numbers in packet headers
+    explanation: Incorrect. Routers can read ports.
+  - id: D
+    text: Port-based classification works only with IPv6 traffic
+    explanation: Incorrect. It works with both.
+  answer:
+  - B
+  explanation: AVC looks deeper than ports to separate, for example, a video service from business SaaS on 443.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0006
+  difficulty: easy
+  type: single
+  question: A network team wants a report of the top ten applications by bandwidth at a branch. Which data source fits best?
+  choices:
+  - id: A
+    text: AVC application statistics
+    explanation: Correct. AVC reports usage per application.
+  - id: B
+    text: Syslog from the branch DHCP server
+    explanation: Incorrect. DHCP logs leases.
+  - id: C
+    text: The branch switch MAC address table
+    explanation: Incorrect. MAC tables show port mappings.
+  - id: D
+    text: Antivirus scan logs from branch PCs
+    explanation: Incorrect. AV logs show malware detections.
+  answer:
+  - A
+  explanation: Application usage reports are a core AVC use case.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0007
+  difficulty: medium
+  type: single
+  question: Which statement about AVC data in security monitoring is correct?
+  choices:
+  - id: A
+    text: It proves that a specific file contained malware by matching hashes
+    explanation: Incorrect. AVC does not hash files.
+  - id: B
+    text: It records the exact commands run inside an SSH session on a server
+    explanation: Incorrect. Encrypted content is not visible.
+  - id: C
+    text: It replaces the need for firewall logs by storing every denied packet
+    explanation: Incorrect. AVC does not log firewall denials.
+  - id: D
+    text: It can reveal unexpected applications, such as P2P or remote access tools, on a segment
+    explanation: Correct. Application classification highlights policy violations and risky tools.
+  answer:
+  - D
+  explanation: Security teams use AVC to spot unsanctioned or suspicious applications.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0008
+  difficulty: medium
+  type: single
+  question: Which AVC metric could help detect a data exfiltration attempt?
+  choices:
+  - id: A
+    text: The router's CPU temperature during working hours at the branch site
+    explanation: Incorrect. Hardware sensors are unrelated.
+  - id: B
+    text: The number of OSPF neighbors on the WAN router
+    explanation: Incorrect. Routing adjacency count is unrelated.
+  - id: C
+    text: An unusual rise in upload bytes for one application from one host
+    explanation: Correct. Volume anomalies per application can indicate exfiltration.
+  - id: D
+    text: The DHCP pool utilization in the guest VLAN
+    explanation: Incorrect. Address use does not show exfiltration.
+  answer:
+  - C
+  explanation: Combining application identity with direction and volume makes AVC useful for anomaly detection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0009
+  difficulty: medium
+  type: single
+  question: Which configuration command enables NBAR protocol discovery on a Cisco IOS interface?
+  choices:
+  - id: A
+    text: ip flow-export application
+    explanation: Incorrect. This is not the discovery command.
+  - id: B
+    text: application discovery enable
+    explanation: Incorrect. This is not a valid IOS interface command.
+  - id: C
+    text: ip nbar protocol-discovery
+    explanation: Correct. This interface command collects application statistics.
+  - id: D
+    text: nbar enable all-protocols
+    explanation: Incorrect. This command does not exist.
+  answer:
+  - C
+  explanation: Results are shown with show ip nbar protocol-discovery.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0010
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What can the analyst conclude?
+  exhibit: |
+    show ip nbar protocol-discovery interface Gi0/0/1 stats byte-count top-n 4
+     Protocol            Input        Output
+     ssl                 812345678    93201221
+     bittorrent          402331100    988120044
+     ms-teams            120110233    101992322
+     dns                 2201933      1980221
+  choices:
+  - id: A
+    text: No peer-to-peer traffic exists because SSL is the top protocol on the link
+    explanation: Incorrect. BitTorrent is listed.
+  - id: B
+    text: Significant BitTorrent traffic is present, with more output than input
+    explanation: Correct. BitTorrent is the second largest protocol and uploads heavily.
+  - id: C
+    text: DNS tunneling is confirmed because DNS appears in the top four
+    explanation: Incorrect. DNS volume here is small.
+  - id: D
+    text: Microsoft Teams is blocked on the interface by AVC policy
+    explanation: Incorrect. Teams shows traffic; nothing indicates blocking.
+  answer:
+  - B
+  explanation: NBAR statistics show applications per direction and can expose unsanctioned P2P usage.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0011
+  difficulty: medium
+  type: single
+  question: What is a limitation of AVC for traffic that uses TLS 1.3 with Encrypted Client Hello?
+  choices:
+  - id: A
+    text: Fewer cleartext clues remain, so recognition may fall back to generic "ssl"
+    explanation: Correct. Encryption of SNI and certificates removes key classification signals.
+  - id: B
+    text: AVC decrypts the traffic automatically using the router's private key
+    explanation: Incorrect. Routers do not hold server keys.
+  - id: C
+    text: AVC blocks all TLS 1.3 traffic by default on every router interface
+    explanation: Incorrect. There is no such default.
+  - id: D
+    text: AVC can read the full URL from encrypted traffic
+    explanation: Incorrect. URLs are encrypted.
+  answer:
+  - A
+  explanation: Increasing encryption reduces DPI accuracy; vendors add heuristics and DNS correlation to compensate.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0012
+  difficulty: medium
+  type: multiple
+  question: Which two outputs are typical of AVC? (Choose two.)
+  choices:
+  - id: A
+    text: Per-application bandwidth statistics
+    explanation: Correct. AVC reports byte and packet counts by application.
+  - id: B
+    text: Endpoint process trees showing parent and child processes
+    explanation: Incorrect. That is EDR data.
+  - id: C
+    text: Application-aware QoS actions such as shaping
+    explanation: Correct. AVC enables application-based control.
+  - id: D
+    text: Certificate revocation lists for internal PKI
+    explanation: Incorrect. CRLs come from certificate authorities.
+  - id: E
+    text: Windows Security event 4624 logons
+    explanation: Incorrect. Those are host logs.
+  answer:
+  - A
+  - C
+  explanation: AVC delivers visibility (statistics) and control (QoS/policy) per application.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0013
+  difficulty: medium
+  type: single
+  question: Why might AVC report an application as "unknown"?
+  choices:
+  - id: A
+    text: The router ran out of IP addresses in the DHCP pool configured for the branch
+    explanation: Incorrect. Address pools do not affect classification.
+  - id: B
+    text: The traffic was sent over IPv4 instead of IPv6
+    explanation: Incorrect. Both are classified.
+  - id: C
+    text: The application was patched recently
+    explanation: Incorrect. Patching does not affect network classification.
+  - id: D
+    text: The traffic did not match any signature in the protocol pack
+    explanation: Correct. Unrecognized traffic is labeled unknown or generic.
+  answer:
+  - D
+  explanation: Large volumes of unknown traffic deserve investigation, because custom C2 protocols often appear as unknown.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0014
+  difficulty: medium
+  type: single
+  question: How does updating the NBAR2 protocol pack affect security visibility?
+  choices:
+  - id: A
+    text: It disables AVC until the router reboots
+    explanation: Incorrect. Many platforms load packs without disruption.
+  - id: B
+    text: It encrypts the exported flow records with a new key
+    explanation: Incorrect. Protocol packs do not encrypt exports.
+  - id: C
+    text: It removes all historical statistics from the collector
+    explanation: Incorrect. Collector data is separate.
+  - id: D
+    text: It adds or improves signatures so new applications are recognized
+    explanation: Correct. Protocol packs are updated to track application changes.
+  answer:
+  - D
+  explanation: Keeping protocol packs current maintains accurate application data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0015
+  difficulty: medium
+  type: single
+  question: A security team wants to know whether a branch uses a forbidden remote desktop tool that runs over TCP 443. Which
+    data is most useful?
+  choices:
+  - id: A
+    text: An ACL hit counter for permit tcp any any eq 443 on the WAN interface
+    explanation: Incorrect. The counter cannot tell applications apart.
+  - id: B
+    text: Interface input and output error counters on the WAN link
+    explanation: Incorrect. Errors show physical issues.
+  - id: C
+    text: AVC application classification at the branch router
+    explanation: Correct. AVC can distinguish the tool from generic HTTPS.
+  - id: D
+    text: The router's routing table
+    explanation: Incorrect. Routes show paths only.
+  answer:
+  - C
+  explanation: Application recognition is needed when many applications share a port.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0016
+  difficulty: hard
+  type: single
+  question: AVC shows "unknown-tcp" as the third-largest category on a data center link, mostly from one server to one external
+    IP on port 8088. What is the best next step?
+  choices:
+  - id: A
+    text: Ignore it because unknown traffic is always encrypted backups
+    explanation: Incorrect. Unknown does not mean benign.
+  - id: B
+    text: Investigate the server process and the destination's reputation
+    explanation: Correct. Unknown, concentrated traffic is suspicious and needs endpoint and TI checks.
+  - id: C
+    text: Reboot the router to reset NBAR classification
+    explanation: Incorrect. Rebooting does not explain the traffic.
+  - id: D
+    text: Rate-limit all TCP traffic in the data center
+    explanation: Incorrect. That is disproportionate and does not identify the cause.
+  answer:
+  - B
+  explanation: Unclassified high-volume traffic to a single external destination can be a custom C2 or exfiltration channel.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0017
+  difficulty: hard
+  type: scenario
+  question: Which pairing correctly matches the data type with its source?
+  exhibit: |
+    1. "Application: webex-meeting, Bytes out: 1.2 GB"
+    2. "Src 10.0.0.5:51544 -> 192.0.2.9:443 TCP Bytes 1.2 GB" (no application field)
+    3. "Signature 1:2019401 ET TROJAN beacon"
+  choices:
+  - id: A
+    text: 1 AVC/NBAR, 2 NetFlow v5, 3 IDS/IPS
+    explanation: Correct. Application names come from AVC, plain five-tuple from basic NetFlow, signatures from IDS.
+  - id: B
+    text: 1 IDS/IPS, 2 AVC/NBAR, 3 NetFlow v5
+    explanation: Incorrect. Signature IDs are IDS data.
+  - id: C
+    text: 1 NetFlow v5, 2 IDS/IPS, 3 AVC/NBAR
+    explanation: Incorrect. NetFlow v5 has no application field.
+  - id: D
+    text: All three come from the same AVC export
+    explanation: Incorrect. AVC does not produce IDS signatures.
+  answer:
+  - A
+  explanation: Recognizing which technology produced a record helps analysts know what else that source can tell them.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0018
+  difficulty: hard
+  type: single
+  question: Why can AVC data help detect policy evasion even when an attacker changes ports frequently?
+  choices:
+  - id: A
+    text: Classification uses payload patterns and behavior, not only ports
+    explanation: Correct. Port hopping does not change application signatures.
+  - id: B
+    text: AVC records the MAC address of the attacker's machine across the internet
+    explanation: Incorrect. MAC addresses do not cross routers.
+  - id: C
+    text: AVC sends a reset to any connection that changes ports
+    explanation: Incorrect. AVC does not reset on port changes.
+  - id: D
+    text: Port numbers are the only field that AVC ignores entirely
+    explanation: Incorrect. AVC uses ports as one input among many.
+  answer:
+  - A
+  explanation: DPI-based classification resists simple port-based evasion.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0019
+  difficulty: hard
+  type: single
+  question: What is the main privacy and performance trade-off of AVC compared with basic NetFlow?
+  choices:
+  - id: A
+    text: AVC requires decrypting all traffic with a man-in-the-middle certificate on every client device
+    explanation: Incorrect. AVC classifies mostly without decryption.
+  - id: B
+    text: AVC exports full packet captures that must be stored for years
+    explanation: Incorrect. AVC exports metadata.
+  - id: C
+    text: AVC cannot be used on WAN links
+    explanation: Incorrect. AVC is commonly used on WAN edges.
+  - id: D
+    text: AVC inspects payload, using more device resources and revealing usage
+    explanation: Correct. DPI is more resource-intensive and more detailed.
+  answer:
+  - D
+  explanation: More visibility costs CPU and raises privacy considerations; policies should define acceptable use.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0020
+  difficulty: hard
+  type: single
+  question: AVC on an SD-WAN edge shows "dns" traffic from a host jumping from 2 MB per day to 900 MB per day. Which interpretation
+    is most reasonable?
+  choices:
+  - id: A
+    text: It is normal because DNS traffic grows with web browsing
+    explanation: Incorrect. Browsing does not create gigabytes of DNS.
+  - id: B
+    text: It shows an AVC classification bug that labels HTTPS as DNS
+    explanation: Incorrect. There is no evidence of misclassification.
+  - id: C
+    text: The volume suggests DNS tunneling and deserves query inspection
+    explanation: Correct. DNS is normally low-volume; large increases suggest misuse.
+  - id: D
+    text: It means the host is running a recursive DNS server for the branch
+    explanation: Incorrect. A workstation should not be a resolver.
+  answer:
+  - C
+  explanation: Application-level volume baselines expose protocol abuse.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0021
+  difficulty: hard
+  type: multiple
+  question: Which statements about AVC and NetFlow are true? (Choose two.)
+  choices:
+  - id: A
+    text: NetFlow v5 includes NBAR application names by default
+    explanation: Incorrect. v5 has a fixed format without application fields.
+  - id: B
+    text: AVC can include application IDs in Flexible NetFlow exports
+    explanation: Correct. Application fields can be added to flow records.
+  - id: C
+    text: AVC requires an agent on every endpoint
+    explanation: Incorrect. AVC runs on network devices.
+  - id: D
+    text: Basic NetFlow v5 cannot identify applications that share a port
+    explanation: Correct. v5 records only layer 3/4 fields.
+  - id: E
+    text: NetFlow and AVC both store packet payloads
+    explanation: Incorrect. Neither stores payload.
+  answer:
+  - B
+  - D
+  explanation: AVC enriches flow data with application identity.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.e-q0022
+  difficulty: hard
+  type: single
+  question: During an incident, an analyst needs the exact SQL statement an attacker sent to a database. Why is AVC data insufficient?
+  choices:
+  - id: A
+    text: AVC cannot recognize database protocols such as SQL Server or MySQL
+    explanation: Incorrect. NBAR recognizes many database protocols.
+  - id: B
+    text: AVC reports application identity and volume, not statement content
+    explanation: Correct. AVC classifies traffic; it does not keep content.
+  - id: C
+    text: AVC data is deleted every five minutes
+    explanation: Incorrect. Retention depends on the collector.
+  - id: D
+    text: AVC records only UDP traffic
+    explanation: Incorrect. AVC classifies TCP and UDP.
+  answer:
+  - B
+  explanation: Content questions need full packet capture or database audit logs.
+  references: *id001
+  source: original
