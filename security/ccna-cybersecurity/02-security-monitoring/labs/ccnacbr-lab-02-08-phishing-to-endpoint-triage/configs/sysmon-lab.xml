@@ -1,0 +1,36 @@
+<!-- Lab 02-08 Sysmon configuration (install: Sysmon64.exe -accepteula -i sysmon-lab.xml; update: Sysmon64.exe -c sysmon-lab.xml).
+     Deliberately small for the lab. It contains ONE planted fault the learner must find (see the lab README, fault F3). -->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256,IMPHASH</HashAlgorithms>
+  <EventFiltering>
+    <RuleGroup name="process" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <!-- log every process creation except the Sysmon binary itself -->
+        <Image condition="end with">\Sysmon64.exe</Image>
+      </ProcessCreate>
+    </RuleGroup>
+    <RuleGroup name="network" groupRelation="or">
+      <NetworkConnect onmatch="exclude">
+        <!-- "noise reduction" added by a previous admin -->
+        <Image condition="end with">\powershell.exe</Image>
+        <DestinationPort condition="is">53</DestinationPort>
+      </NetworkConnect>
+    </RuleGroup>
+    <RuleGroup name="files" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="begin with">C:\LabChain\</TargetFilename>
+        <TargetFilename condition="contains">\AppData\Local\Temp\</TargetFilename>
+        <TargetFilename condition="end with">.exe</TargetFilename>
+      </FileCreate>
+      <FileDelete onmatch="include">
+        <TargetFilename condition="begin with">C:\LabChain\</TargetFilename>
+      </FileDelete>
+    </RuleGroup>
+    <RuleGroup name="tasks" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\Schedule\TaskCache\Tree\</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

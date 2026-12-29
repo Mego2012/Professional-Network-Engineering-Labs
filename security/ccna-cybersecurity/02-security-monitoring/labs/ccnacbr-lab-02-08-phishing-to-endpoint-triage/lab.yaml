@@ -1,0 +1,39 @@
+id: ccnacbr-lab-02-08-phishing-to-endpoint-triage
+title: "Phishing to endpoint compromise: triage email and web-filter data, Sysmon process trees, C2 beaconing, ransomware behaviour and crash evidence"
+track: security
+module: ccna-cybersecurity/02-security-monitoring
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 2.2.f Web content filtering, 2.2.g Email content filtering"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.7 Describe social engineering attacks (manual and generative AI)"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.8 Describe endpoint-based attacks (buffer overflows, C2, malware, ransomware)"
+objectives:
+  - "ccnacbr-200-201-v1.2:2.2.f"
+  - "ccnacbr-200-201-v1.2:2.2.g"
+  - "ccnacbr-200-201-v1.2:2.7"
+  - "ccnacbr-200-201-v1.2:2.8"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) analyst workstation with Python 3 and jq"
+  - "Windows 11 Enterprise evaluation (free 90-day) with Microsoft Sysinternals Sysmon (free) for the live reproduction"
+  - "Ubuntu Server 24.04 (free) with nginx as the lab-only beacon target"
+summary: >-
+  Investigate a synthetic case in which a cloned-voice call and an allow-listed macro email lead to an encoded
+  PowerShell dropper, a scheduled-task implant beaconing every five minutes and a ransomware-like burst on a
+  file share. Build the process tree from Sysmon events, decode the payload, measure the beacon, recognise
+  ransomware behaviour and a buffer-overrun crash pattern, then reproduce the behaviour harmlessly on a lab
+  Windows VM and find the planted Sysmon, AV, web-filter and email-filter gaps.
+nodes:
+  - {name: ANALYST, type: workstation, image: "Ubuntu 24.04 Desktop (Python 3, jq)", role: "Analyst 10.20.99.60", config: scripts/triage08.py}
+  - {name: WIN11, type: workstation, image: "Windows 11 Enterprise evaluation + Sysmon", role: "Lab endpoint 10.20.10.47",
+     config: scripts/Invoke-LabChain.ps1}
+  - {name: C2LAB, type: server, image: "Ubuntu Server 24.04 (nginx)", role: "Lab-only beacon target 10.20.10.66"}
+  - {name: SW1, type: switch, image: "Hypervisor internal network", role: "Isolated segment"}
+links:
+  - {a: "ANALYST:eth0", b: "SW1:port1", subnet: "10.20.0.0/16 lab segment"}
+  - {a: "WIN11:Ethernet", b: "SW1:port2", subnet: "10.20.0.0/16 lab segment"}
+  - {a: "C2LAB:eth0", b: "SW1:port3", subnet: "10.20.0.0/16 lab segment"}
