@@ -1,0 +1,37 @@
+id: win-lab-05-04-05-performance-troubleshooting-tickets
+title: "Performance Troubleshooting Tickets - CPU Runaway, Memory Leak, Throttled Disk and Capped Network with WAC, PerfMon and Resource Monitor"
+track: windows-server
+module: 05-security-and-troubleshooting/04-auditing-and-event-logs
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 7.2.e Troubleshoot performance issues; 7.1.c Monitor servers by using Windows Admin Center"
+  - "Confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:7.1.c"
+  - "az-802:7.2.e"
+scope: modern
+platforms: [hyper-v]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "End state of lab 05-04-04 (Lab-Baseline DCS running on SRV01, WAC on MGMT01)"
+  - "Windows Server 2025 evaluation (180-day, free) x3; Hyper-V host access for two tickets"
+  - "diskspd (free) on SRV01"
+summary: >-
+  Four performance tickets on SRV01 - a scheduled task burning CPU, a process leaking memory, a disk throttled at the
+  hypervisor and a network adapter capped at the host. Use WAC, Performance Monitor, Resource Monitor and the
+  baseline to separate guest causes from host causes, fix each one and prove the result against the baseline.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "AD DS, DNS, file share for copy tests, 10.0.100.10"}
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 evaluation + 20 GB data disk"
+    role: "Server under investigation, 10.0.100.20"
+    config: scripts/Invoke-LabPerfTicket.ps1
+  - {name: MGMT01, type: server, image: "Windows Server 2025 evaluation + Windows Admin Center", role: "WAC gateway, 10.0.100.30"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "MGMT01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
