@@ -1,0 +1,32 @@
+{
+  "location": "westeurope",
+  "properties": {
+    "description": "Lab 06-02-04: System errors/warnings and Application errors from Arc servers",
+    "dataSources": {
+      "windowsEventLogs": [
+        {
+          "name": "lab-system-application",
+          "streams": ["Microsoft-Event"],
+          "xPathQueries": [
+            "System!*[System[(Level=1 or Level=2 or Level=3)]]",
+            "Application!*[System[(Level=1 or Level=2)]]"
+          ]
+        }
+      ]
+    },
+    "destinations": {
+      "logAnalytics": [
+        {
+          "name": "law-lab",
+          "workspaceResourceId": "__WORKSPACE_RESOURCE_ID__"
+        }
+      ]
+    },
+    "dataFlows": [
+      {
+        "streams": ["Microsoft-Event"],
+        "destinations": ["law-lab"]
+      }
+    ]
+  }
+}

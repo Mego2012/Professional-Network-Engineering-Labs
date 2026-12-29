@@ -1,0 +1,57 @@
+id: win-lab-06-02-04-arc-at-scale-policy-and-patching
+title: Arc at Scale - Service Principal Onboarding, AMA and DCR by Policy, Custom Machine Configuration and Scheduled Patching
+track: windows-server
+module: 06-hybrid-and-azure/02-azure-arc-and-hybrid-management
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "AZ-802: Implement Azure Arc-enabled Windows Server instances"
+  - "AZ-802: Implement device configuration by using Azure Arc"
+  - "AZ-802: Deploy Azure services with VM extensions on non-Azure machines"
+  - "AZ-802: Manage updates by using Azure Update Manager"
+objectives:
+  - "az-802:2.2.a"
+  - "az-802:2.2.b"
+  - "az-802:2.2.c"
+  - "az-802:2.2.d"
+scope: modern
+platforms: [hyper-v, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Azure subscription you own with Owner rights; Log Analytics ingestion, Update Manager and Machine Configuration on Arc are billed"
+  - "Expected cost for one lab day with two servers: a few USD at most (small event volume) - delete the resource group the same day"
+  - "Admin PC with PowerShell 7.4+, Az modules and GuestConfiguration + PSDesiredStateConfiguration 2.0.7 + PSDscResources"
+  - "Hyper-V or VirtualBox with two Windows Server 2025 evaluation VMs (180 days), outbound Internet over NAT"
+  - "Not CML-Free compatible: no Windows images; Arc is not supported on Azure VMs"
+summary: >-
+  Onboard two local servers with a least-privilege service principal and tags, deploy Azure Monitor Agent through
+  Azure Policy with a remediation task and a data collection rule, build and assign a custom Machine Configuration
+  package (AuditAndSet) that keeps SMBv1 disabled, and patch the servers with a maintenance configuration and a
+  tag-based dynamic scope - then fix four injected faults with measurable success criteria.
+nodes:
+  - name: SRV-ARC01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation (local VM)"
+    os: "Windows Server 2025"
+    role: "Arc server, tags PatchGroup=Wave1 Role=File - 10.0.100.31"
+    config: scripts/Connect-LabArcServerSp.ps1
+  - name: SRV-ARC02
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation (local VM)"
+    os: "Windows Server 2025"
+    role: "Arc server, tags PatchGroup=Wave1 Role=App - 10.0.100.33"
+    config: scripts/Connect-LabArcServerSp.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VirtualBox NAT Network"
+    role: "10.0.100.0/24, NAT gateway 10.0.100.1"
+  - name: AZURE
+    type: cloud
+    image: "Azure - rg-lab-arc-scale: service principal, Log Analytics, DCR, policies, maintenance configuration"
+    role: "Control plane reached outbound on 443"
+    config: scripts/New-LabArcOnboardingSp.ps1
+links:
+  - {a: "SRV-ARC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ARC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "AZURE:port0", b: "LAB-SW:port3", note: "NAT uplink - outbound 443 only"}
