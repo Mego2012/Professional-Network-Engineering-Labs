@@ -1,0 +1,576 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.2.b
+questions:
+- id: ccnacbr-200-201-v1.2-4.2.b-q0001
+  difficulty: easy
+  type: single
+  question: What is a false negative?
+  choices:
+  - id: A
+    text: An alert raised for traffic that turned out to be completely harmless after a full investigation
+    explanation: Incorrect. That is a false positive.
+  - id: B
+    text: A correctly detected attack
+    explanation: Incorrect. That is a true positive.
+  - id: C
+    text: Benign traffic that correctly raised no alert
+    explanation: Incorrect. That is a true negative.
+  - id: D
+    text: A real attack that produced no alert
+    explanation: Correct. The malicious condition was present, but the control did not detect it.
+  answer:
+  - D
+  explanation: False negative = attack, no alert. It is the most dangerous outcome because nobody responds.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0002
+  difficulty: easy
+  type: single
+  question: Why is a false negative generally considered more dangerous than a false positive?
+  choices:
+  - id: A
+    text: The attack proceeds unnoticed, so it can cause impact without any response
+    explanation: Correct. No alert means no investigation or containment.
+  - id: B
+    text: False negatives fill the SIEM with thousands of useless alerts every day and slow down the analysts
+    explanation: Incorrect. False negatives produce no alerts; noise comes from false positives.
+  - id: C
+    text: False negatives always crash the IDS sensor
+    explanation: Incorrect. Missed detections do not crash sensors.
+  - id: D
+    text: False negatives only happen on encrypted traffic
+    explanation: Incorrect. They can happen with any traffic or detection method.
+  answer:
+  - A
+  explanation: 'Impact of false negatives: undetected compromise, longer dwell time, larger damage.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0003
+  difficulty: easy
+  type: single
+  question: How are false negatives usually discovered?
+  choices:
+  - id: A
+    text: Immediately, from the alert the IDS raised
+    explanation: Incorrect. A false negative raised no alert.
+  - id: B
+    text: Later, through other evidence such as threat hunting, a third-party report or visible damage
+    explanation: Correct. Because the original control was silent, discovery comes from another source.
+  - id: C
+    text: From the sensor's built-in false negative counter, which counts every attack it missed
+    explanation: Incorrect. Sensors cannot count attacks they did not detect.
+  - id: D
+    text: They are never discovered
+    explanation: Incorrect. They are often found later by hunting, audits or incident response.
+  answer:
+  - B
+  explanation: Hunting, red-team exercises and post-incident reviews reveal detection gaps.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0004
+  difficulty: easy
+  type: single
+  question: Which situation is an example of a false negative?
+  choices:
+  - id: A
+    text: An IDS alerts on a vulnerability scan that the security team ran and approved earlier that week
+    explanation: Incorrect. This alert fired; at most it is benign or a false positive.
+  - id: B
+    text: Antivirus quarantines a known malware sample
+    explanation: Incorrect. That is a true positive.
+  - id: C
+    text: Ransomware encrypts a file server, and no security tool alerted beforehand
+    explanation: Correct. The attack happened and nothing detected it in time.
+  - id: D
+    text: A user browses a news site and no alert is raised
+    explanation: Incorrect. That is a true negative.
+  answer:
+  - C
+  explanation: If the attack is real and detection is silent, it is a false negative.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0005
+  difficulty: easy
+  type: single
+  question: What is a common cause of false negatives in signature-based detection?
+  choices:
+  - id: A
+    text: Too many analysts working on the SOC shift
+    explanation: Incorrect. Staffing does not change whether a signature matches.
+  - id: B
+    text: Sensors placed on high-speed links that carry only legitimate traffic and never any attacks
+    explanation: Incorrect. Placement on clean links does not create missed detections.
+  - id: C
+    text: Using NTP to synchronise sensor clocks
+    explanation: Incorrect. Time synchronisation improves correlation; it does not cause misses.
+  - id: D
+    text: New or modified attacks that no signature describes yet
+    explanation: Correct. Signatures only cover known patterns, so novel variants slip through.
+  answer:
+  - D
+  explanation: Zero-days and obfuscated variants are classic false-negative sources for signature engines.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0006
+  difficulty: easy
+  type: single
+  question: Which control helps find false negatives proactively?
+  choices:
+  - id: A
+    text: Hypothesis-driven threat hunting
+    explanation: Correct. Hunting searches for attacker activity that alerts did not catch.
+  - id: B
+    text: Increasing the alert severity of existing rules
+    explanation: Incorrect. Severity changes do not reveal missed attacks.
+  - id: C
+    text: Deleting old logs to save space
+    explanation: Incorrect. Deleting logs removes the evidence hunters need.
+  - id: D
+    text: Disabling anomaly detection
+    explanation: Incorrect. This would increase false negatives.
+  answer:
+  - A
+  explanation: Hunting assumes compromise and looks for traces in logs, flows and endpoints.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Investigation later confirms data was stolen through this session. How is the IDS outcome for this session classified?
+  exhibit: |
+    NetFlow:  10.91.3.40:51022 -> 198.51.100.120:443  duration 1:12:40  bytes 4.6 G  (00:20 - 01:33)
+    IDS:      no alerts for 10.91.3.40 between 00:00 and 06:00
+    DLP/EDR:  (later forensic finding) archive 'hr_export.7z' created 00:18 and uploaded by rclone.exe
+  choices:
+  - id: A
+    text: 'True negative: no alert and no attack'
+    explanation: Incorrect. There was an attack, so it is not a true negative.
+  - id: B
+    text: 'False negative: the attack occurred and no alert was raised'
+    explanation: Correct. The IDS log shows no alert, yet the session carried stolen data.
+  - id: C
+    text: 'False positive: an alert was raised on benign traffic'
+    explanation: Incorrect. No alert was raised.
+  - id: D
+    text: 'True positive: the attack was detected'
+    explanation: Incorrect. There was no detection.
+  answer:
+  - B
+  explanation: Flow data later revealed what detection missed. Feed the lessons into new detections, for example volume-based alerts.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0008
+  difficulty: medium
+  type: single
+  question: Why can encryption lead to false negatives in a network IDS?
+  choices:
+  - id: A
+    text: Encrypted packets are always dropped by the IDS sensor before inspection and never forwarded
+    explanation: Incorrect. Passive sensors do not drop traffic.
+  - id: B
+    text: Encryption doubles the number of alerts
+    explanation: Incorrect. Encryption reduces content visibility; it does not multiply alerts.
+  - id: C
+    text: Payload signatures cannot match content the sensor cannot decrypt
+    explanation: Correct. Exploit or malware patterns inside TLS are invisible to content rules.
+  - id: D
+    text: Encrypted traffic uses IP options that disable the sensor
+    explanation: Incorrect. TLS does not use IP options.
+  answer:
+  - C
+  explanation: Mitigate with decryption at proxies, endpoint telemetry, TLS metadata analysis and flow analytics.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two conditions commonly cause false negatives in a network IDS deployment? (Choose two.)
+  choices:
+  - id: A
+    text: The SPAN session is oversubscribed and drops packets before they reach the sensor
+    explanation: Correct. Packets that never reach the sensor cannot be inspected.
+  - id: B
+    text: The analyst documents each alert carefully
+    explanation: Incorrect. Good documentation does not cause missed detections.
+  - id: C
+    text: The attack traffic does not cross the segment the sensor monitors
+    explanation: Correct. Sensor placement determines visibility; east-west traffic may never pass the sensor.
+  - id: D
+    text: The sensor clock is synchronised with NTP
+    explanation: Incorrect. Accurate time does not cause misses.
+  - id: E
+    text: The rule set is updated daily
+    explanation: Incorrect. Frequent updates reduce, not cause, misses.
+  answer:
+  - A
+  - C
+  explanation: Visibility gaps (placement, SPAN drops, encryption) and coverage gaps (missing rules) are the main false-negative causes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0010
+  difficulty: medium
+  type: single
+  question: An antivirus engine has 'Exclude C:\Temp\*' configured for a legacy application. Malware is later found running from C:\Temp. What is the antivirus outcome for this malware?
+  choices:
+  - id: A
+    text: True negative, because the folder was excluded and nothing was detected
+    explanation: Incorrect. The malware was real, so missing it is not a true negative.
+  - id: B
+    text: False positive, because the folder contained legitimate files
+    explanation: Incorrect. No alert was raised.
+  - id: C
+    text: True positive
+    explanation: Incorrect. Nothing was detected.
+  - id: D
+    text: False negative created by an overly broad exclusion
+    explanation: Correct. The exclusion stopped scanning in that folder, so real malware was missed.
+  answer:
+  - D
+  explanation: Exclusions are deliberate blind spots; keep them narrow (hash, signer, exact path) and review them regularly.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0011
+  difficulty: medium
+  type: single
+  question: An attacker uses valid stolen credentials to log in over the corporate VPN during working hours. No alerts fire. What makes this a frequent false-negative scenario?
+  choices:
+  - id: A
+    text: The activity looks like normal user behaviour, so signature and threshold rules do not trigger
+    explanation: Correct. Legitimate credentials and normal timing blend in, defeating many detections.
+  - id: B
+    text: VPN traffic cannot be logged by any device because it is encrypted end to end between all hosts
+    explanation: Incorrect. VPN concentrators log authentication and sessions.
+  - id: C
+    text: Stolen credentials always trigger antivirus alerts
+    explanation: Incorrect. Credentials use does not involve files that AV scans.
+  - id: D
+    text: The attacker's packets have invalid checksums
+    explanation: Incorrect. Nothing indicates malformed packets.
+  answer:
+  - A
+  explanation: User behaviour analytics (unusual source, MFA anomalies, unusual resources) target credential-abuse false negatives.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0012
+  difficulty: medium
+  type: single
+  question: A red-team exercise performs a known attack technique, and no detection fires. What should the SOC do with this result?
+  choices:
+  - id: A
+    text: Mark it as a true negative because no alert fired
+    explanation: Incorrect. The activity was malicious by design, so silence is a false negative.
+  - id: B
+    text: Record it as a detection gap and build or tune a detection, then retest
+    explanation: Correct. Exercises exist to expose false negatives so they can be closed.
+  - id: C
+    text: Ignore it because red-team traffic is not real
+    explanation: Incorrect. The technique is real; attackers could use it the same way.
+  - id: D
+    text: Blame the red team for using an unusual technique
+    explanation: Incorrect. Finding gaps is the purpose of the exercise.
+  answer:
+  - B
+  explanation: 'Purple-team cycles: execute technique -> check telemetry and alerts -> fix gaps -> retest.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0013
+  difficulty: medium
+  type: single
+  question: Which measurement directly reflects a detection's false negative performance?
+  choices:
+  - id: A
+    text: 'Precision: true alerts divided by all alerts raised by that detection'
+    explanation: Incorrect. Precision reflects false positives, not misses.
+  - id: B
+    text: Alert volume per day
+    explanation: Incorrect. Volume does not show what was missed.
+  - id: C
+    text: 'Detection rate (recall): detected attacks divided by all real attacks'
+    explanation: Correct. Recall falls as false negatives rise; 1 - recall is the false negative rate.
+  - id: D
+    text: Average severity of alerts
+    explanation: Incorrect. Severity says nothing about missed attacks.
+  answer:
+  - C
+  explanation: Recall needs ground truth (known attacks), which is why testing with known-bad traffic matters.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0014
+  difficulty: medium
+  type: single
+  question: 'An IDS rule matches ''User-Agent: EvilBot''. An attacker changes the string to ''Mozilla/5.0''. No alert fires. What is the outcome and lesson?'
+  choices:
+  - id: A
+    text: True negative; Mozilla User-Agents are always legitimate
+    explanation: Incorrect. The traffic is still malicious.
+  - id: B
+    text: False positive; the rule fired incorrectly
+    explanation: Incorrect. The rule did not fire.
+  - id: C
+    text: True positive; the rule detected the change
+    explanation: Incorrect. There was no detection.
+  - id: D
+    text: False negative; brittle indicators are easy to change, so behavioural detections are needed
+    explanation: Correct. Trivial indicators sit low on the 'pyramid of pain' and are cheap for attackers to change.
+  answer:
+  - D
+  explanation: Prefer detections on behaviours (techniques) over easily changed artefacts such as strings, hashes or IPs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0015
+  difficulty: medium
+  type: single
+  question: A sensor's statistics show 18% packet drops during business hours. What is the likely effect on detection?
+  choices:
+  - id: A
+    text: Increased false negatives because some attack packets are never inspected
+    explanation: Correct. Dropped packets cannot match rules, and stream reassembly may fail.
+  - id: B
+    text: Increased true negatives because fewer packets mean fewer attacks
+    explanation: Incorrect. Attacks still happen; they just go unseen.
+  - id: C
+    text: No effect, because sensors only need one packet per session
+    explanation: Incorrect. Many rules need reassembled streams.
+  - id: D
+    text: Increased false positives only
+    explanation: Incorrect. Drops mainly cause misses, although broken streams can cause odd alerts too.
+  answer:
+  - A
+  explanation: Monitor sensor health (drops, CPU, memory). A silent sensor is not proof of a quiet network.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0016
+  difficulty: medium
+  type: single
+  question: Which statement about false negatives and impact is correct?
+  choices:
+  - id: A
+    text: False negatives never have impact because no alert was raised to cause disruption
+    explanation: Incorrect. The attack itself causes impact.
+  - id: B
+    text: A false negative can have impact because the attack is real and unchecked
+    explanation: Correct. Impact depends on the attack, which proceeds without response.
+  - id: C
+    text: False negatives only affect availability, never confidentiality
+    explanation: Incorrect. A missed attack can affect any CIA property.
+  - id: D
+    text: False negatives have impact only if the analyst closes the alert
+    explanation: Incorrect. There is no alert in a false negative.
+  answer:
+  - B
+  explanation: Impact is linked to what really happened, not to what the tools reported.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Why did the rule fail to alert, producing a false negative?
+  exhibit: |
+    alert tcp any any -> $HOME_NET 80 (msg:"LAB SQLi union select"; flow:to_server,established;
+        content:"union select"; nocase; sid:9007001; rev:1;)
+
+    Attack: 198.51.100.61:44210 -> 10.91.2.30:8080  GET /app/item?id=1+union+select+name,pass+from+users
+  choices:
+  - id: A
+    text: The rule is case-insensitive, so it cannot match the string 'union select' written in lower case
+    explanation: Incorrect. nocase makes the match case-insensitive, which helps it match.
+  - id: B
+    text: Rules cannot inspect GET requests
+    explanation: Incorrect. Rules commonly inspect GET request URIs.
+  - id: C
+    text: The rule only covers port 80, but the attack went to the application on port 8080
+    explanation: Correct. A hard-coded port excludes the same attack on another port.
+  - id: D
+    text: The flow keyword prevents matching on established sessions
+    explanation: Incorrect. flow:established is required for this kind of match.
+  answer:
+  - C
+  explanation: Use port variables or protocol detection (app-layer 'http' keyword) instead of fixed ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0018
+  difficulty: hard
+  type: single
+  question: An attacker sends an exploit over IPv6 to a dual-stack server. The IDS rules all use IPv4 address variables and the sensor is not configured to decode IPv6 tunnels. Which outcome is most likely?
+  choices:
+  - id: A
+    text: A true positive, because IDS sensors convert IPv6 to IPv4 automatically before inspection
+    explanation: Incorrect. Sensors do not convert traffic; they must be configured for IPv6.
+  - id: B
+    text: A false positive on all IPv4 traffic
+    explanation: Incorrect. Nothing suggests IPv4 traffic is affected.
+  - id: C
+    text: A true negative, because IPv6 cannot carry exploits
+    explanation: Incorrect. IPv6 can carry any payload.
+  - id: D
+    text: A false negative, because the IPv6 path is not covered by the rules or decoding
+    explanation: Correct. Unmonitored protocol paths are blind spots that attackers can use.
+  answer:
+  - D
+  explanation: Check coverage for IPv6, tunnels (6in4, Teredo), and non-standard ports.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two steps best reduce the chance of the same false negative happening again after an incident? (Choose two.)
+  choices:
+  - id: A
+    text: Delete the incident data after closing the case
+    explanation: Incorrect. Deleting data removes the ability to test detections.
+  - id: B
+    text: Write a detection for the observed technique and test it against captured incident data
+    explanation: Correct. A tested detection closes the specific gap.
+  - id: C
+    text: Lower the priority of all existing rules
+    explanation: Incorrect. Priority changes do not close gaps.
+  - id: D
+    text: Review telemetry gaps that hid the activity, such as missing logs or sensor placement
+    explanation: Correct. Fixing visibility prevents similar misses for related techniques.
+  - id: E
+    text: Disable logging to reduce noise
+    explanation: Incorrect. Less logging creates more blind spots.
+  answer:
+  - B
+  - D
+  explanation: 'Post-incident lessons learned: improve detection content and telemetry coverage, then validate.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0020
+  difficulty: hard
+  type: single
+  question: A SIEM rule alerts when more than 10 failed logins occur within 1 minute. An attacker makes 9 attempts per minute against many accounts for hours. What does this illustrate?
+  choices:
+  - id: A
+    text: Threshold evasion causing a false negative
+    explanation: Correct. Staying just under a fixed threshold defeats simple count-based rules.
+  - id: B
+    text: A true negative, because the threshold was never exceeded
+    explanation: Incorrect. The activity is malicious password spraying.
+  - id: C
+    text: A false positive, because the rule fired too often
+    explanation: Incorrect. The rule never fired.
+  - id: D
+    text: A true positive with low impact
+    explanation: Incorrect. There was no detection.
+  answer:
+  - A
+  explanation: Complement thresholds with longer windows, per-source aggregation across accounts and anomaly baselines.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0021
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A SOC reports 'zero incidents' for the quarter. What is the most important caveat?
+  exhibit: |
+    Quarterly SOC summary
+      Alerts escalated: 0     Incidents: 0
+      Sensor ids-dc-02: offline 41 days (disk failure)
+      Sensor ids-branch-07: offline 63 days (licence expired)
+      Domain controller security log forwarding: disabled since 2026-10-02
+  choices:
+  - id: A
+    text: Zero incidents proves the network was not attacked during the quarter
+    explanation: Incorrect. Absence of alerts is not evidence of absence when visibility is incomplete.
+  - id: B
+    text: Zero alerts may reflect telemetry gaps, which hide false negatives, not an absence of attacks
+    explanation: Correct. Two sensors offline and missing logs mean silence cannot be read as safety.
+  - id: C
+    text: The SOC must have too many false positives
+    explanation: Incorrect. The report shows silence, not noise.
+  - id: D
+    text: Zero incidents means every alert was a true negative
+    explanation: Incorrect. True negatives involve no alert; they say nothing about missed attacks.
+  answer:
+  - B
+  explanation: Report detection coverage and telemetry health alongside alert metrics.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: ccnacbr-200-201-v1.2-4.2.b-q0022
+  difficulty: hard
+  type: single
+  question: An IDS signature for a web exploit matches the string '/cgi-bin/vuln.cgi'. The attacker requests '/cgi-bin/%76uln.cgi'. The sensor's HTTP normalisation is disabled. What is the result?
+  choices:
+  - id: A
+    text: A true positive, because sensors always decode every encoding automatically even when normalisation is turned off
+    explanation: Incorrect. With normalisation disabled the raw URI is matched as sent.
+  - id: B
+    text: A false positive, because the server will reject the encoded URL
+    explanation: Incorrect. Servers decode %76 normally, so the exploit reaches the script.
+  - id: C
+    text: A false negative, because the encoded 'v' is not decoded before matching
+    explanation: Correct. %76 is 'v'; without URI normalisation the literal string never appears in the buffer the rule inspects.
+  - id: D
+    text: A true negative, because encoded requests cannot exploit a CGI script
+    explanation: Incorrect. The server decodes the request and runs the vulnerable script.
+  answer:
+  - C
+  explanation: Encoding tricks (percent-encoding, double encoding, Unicode, case) cause false negatives unless the engine normalises the URI before matching.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
