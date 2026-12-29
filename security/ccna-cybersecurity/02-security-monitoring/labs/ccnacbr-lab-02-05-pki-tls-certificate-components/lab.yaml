@@ -1,0 +1,38 @@
+id: ccnacbr-lab-02-05-pki-tls-certificate-components
+title: "PKI and TLS basics: build a two-tier lab CA, read X.509 and PKCS objects, compare TLS 1.2 and 1.3 cipher suites and key exchange"
+track: security
+module: ccna-cybersecurity/02-security-monitoring
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 2.10 Describe the impact of certificates on security (PKI, public/private crossing the network, asymmetric/symmetric)"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.11 Identify the certificate components in a given scenario (cipher suite, X.509, key exchange, protocol version, PKCS)"
+objectives:
+  - "ccnacbr-200-201-v1.2:2.10"
+  - "ccnacbr-200-201-v1.2:2.11.a"
+  - "ccnacbr-200-201-v1.2:2.11.b"
+  - "ccnacbr-200-201-v1.2:2.11.c"
+  - "ccnacbr-200-201-v1.2:2.11.d"
+  - "ccnacbr-200-201-v1.2:2.11.e"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 LTS (free) with OpenSSL 3.x for PKI1 (offline root and issuing CA) and WEB1 (nginx)"
+  - "Ubuntu 24.04 Desktop or Windows 11 evaluation (free) for CL1 with curl, OpenSSL and Wireshark"
+summary: >-
+  Build a root and issuing CA with OpenSSL, issue a server certificate from a PKCS#10 request, export PKCS#12
+  and PKCS#7 bundles, read every X.509 field, validate the chain, then publish the certificate on nginx and
+  capture TLS 1.2 and TLS 1.3 handshakes to identify protocol version, cipher suite, key exchange and what
+  public material crosses the network; finally decrypt a capture with a key log to see the symmetric data.
+nodes:
+  - {name: PKI1, type: server, image: "Ubuntu Server 24.04 (OpenSSL 3)", role: "Lab root + issuing CA 10.20.100.5 (keep offline)",
+     config: scripts/build_lab_pki.sh}
+  - {name: WEB1, type: server, image: "Ubuntu Server 24.04 (nginx)", role: "TLS server 10.20.100.10", config: configs/nginx-web1-tls.conf}
+  - {name: CL1, type: workstation, image: "Ubuntu 24.04 Desktop (curl, openssl, Wireshark)", role: "Client 10.20.100.21", config: scripts/inspect_tls.sh}
+  - {name: SW1, type: switch, image: "Hypervisor internal network / GNS3 Ethernet switch", role: "Lab segment 10.20.100.0/24"}
+links:
+  - {a: "PKI1:eth0", b: "SW1:port1", subnet: "10.20.100.0/24"}
+  - {a: "WEB1:eth0", b: "SW1:port2", subnet: "10.20.100.0/24"}
+  - {a: "CL1:eth0", b: "SW1:port3", subnet: "10.20.100.0/24"}
