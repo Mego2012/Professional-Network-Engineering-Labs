@@ -1,0 +1,7 @@
+# Lab 02-11 - SOC shift detection content (local SIDs 9011001-9011099). Teaching thresholds.
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB TCP SYN port sweep from external host"; flags:S; threshold:type both, track by_src, count 50, seconds 10; classtype:attempted-recon; sid:9011001; rev:1;)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB SQL injection UNION SELECT in URI"; http.uri; content:"UNION"; nocase; content:"SELECT"; nocase; distance:0; classtype:web-application-attack; sid:9011002; rev:1;)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB SQL injection tautology or time-based in URI"; http.uri; pcre:"/(%27|')\s*(OR|AND)\s+(%27|'|\d|SLEEP)/Ui"; classtype:web-application-attack; sid:9011003; rev:1;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB macro-enabled Office document download"; http.uri; content:".docm"; endswith; classtype:policy-violation; sid:9011004; rev:1;)
+alert dns $HOME_NET any -> any any (msg:"LAB DNS long TXT query (possible tunnel)"; dns.query; pcre:"/^[a-z2-7]{40,}\./"; threshold:type limit, track by_src, count 1, seconds 300; classtype:policy-violation; sid:9011005; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"LAB SYN flood toward shop"; flags:S; threshold:type both, track by_dst, count 200, seconds 5; classtype:attempted-dos; sid:9011006; rev:1;)
