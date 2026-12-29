@@ -1,0 +1,580 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.8.g
+questions:
+- id: ccnacbr-200-201-v1.2-4.8.g-q0001
+  difficulty: easy
+  type: single
+  question: Which DNS record type maps a host name to an IPv4 address?
+  choices:
+  - id: A
+    text: AAAA, which returns IPv4 addresses for hosts that do not support IPv6
+    explanation: Incorrect. AAAA returns IPv6 addresses.
+  - id: B
+    text: MX
+    explanation: Incorrect. MX names mail exchangers.
+  - id: C
+    text: PTR
+    explanation: Incorrect. PTR maps addresses to names (reverse lookup).
+  - id: D
+    text: A
+    explanation: Correct. A records return IPv4 addresses.
+  answer:
+  - D
+  explanation: 'Common types: A, AAAA, CNAME, MX, NS, PTR, TXT, SOA, SRV.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0002
+  difficulty: easy
+  type: single
+  question: Which DNS header field lets a client match a response to its query?
+  choices:
+  - id: A
+    text: Transaction ID
+    explanation: Correct. The 16-bit ID is copied from the query into the response.
+  - id: B
+    text: TTL of the answer record, which the server sets to the same value as in the query
+    explanation: Incorrect. TTL is a record caching value, not a matching field.
+  - id: C
+    text: QDCOUNT
+    explanation: Incorrect. QDCOUNT counts questions.
+  - id: D
+    text: Opcode
+    explanation: Incorrect. Opcode indicates the query type, such as standard query.
+  answer:
+  - A
+  explanation: Spoofed responses must guess the transaction ID (and source port).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0003
+  difficulty: easy
+  type: single
+  question: What does the response code NXDOMAIN mean?
+  choices:
+  - id: A
+    text: The DNS server refused to answer because the client is not authorised to use recursion
+    explanation: Incorrect. That is REFUSED (RCODE 5).
+  - id: B
+    text: The queried domain name does not exist
+    explanation: Correct. NXDOMAIN (RCODE 3) tells the client the name is not in DNS.
+  - id: C
+    text: The server failed internally
+    explanation: Incorrect. That is SERVFAIL (RCODE 2).
+  - id: D
+    text: The answer was truncated
+    explanation: Incorrect. Truncation is indicated by the TC flag.
+  answer:
+  - B
+  explanation: Bursts of NXDOMAIN can indicate DGA malware or typos at scale.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0004
+  difficulty: easy
+  type: single
+  question: Which flag in a DNS response indicates that the answer came from an authoritative server?
+  choices:
+  - id: A
+    text: RD (Recursion Desired), which the authoritative server sets to show it owns the zone
+    explanation: Incorrect. RD is set by clients requesting recursion.
+  - id: B
+    text: TC (Truncated)
+    explanation: Incorrect. TC indicates truncation.
+  - id: C
+    text: AA (Authoritative Answer)
+    explanation: Correct. AA is set when the responding server is authoritative for the zone.
+  - id: D
+    text: QR (Query/Response) set to 0
+    explanation: Incorrect. QR 0 indicates a query.
+  answer:
+  - C
+  explanation: QR distinguishes queries (0) from responses (1).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0005
+  difficulty: easy
+  type: single
+  question: Which record type is used for reverse DNS lookups (address to name)?
+  choices:
+  - id: A
+    text: CNAME, which returns the canonical host name for an IP address in the reverse zone
+    explanation: Incorrect. CNAME aliases one name to another.
+  - id: B
+    text: SOA
+    explanation: Incorrect. SOA describes zone authority.
+  - id: C
+    text: NS
+    explanation: Incorrect. NS lists name servers.
+  - id: D
+    text: PTR
+    explanation: Correct. PTR records live under in-addr.arpa and ip6.arpa.
+  answer:
+  - D
+  explanation: Reverse lookups help enrich addresses in logs but can be controlled by the address owner.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0006
+  difficulty: easy
+  type: single
+  question: What does the TC (truncated) flag in a DNS response mean?
+  choices:
+  - id: A
+    text: The response was too large for UDP and the client should retry over TCP
+    explanation: Correct. TC prompts a TCP retry to get the full answer.
+  - id: B
+    text: The response was tampered with by an attacker and the client must reject the answer completely
+    explanation: Incorrect. TC indicates size truncation, not tampering.
+  - id: C
+    text: The domain does not exist
+    explanation: Incorrect. That is NXDOMAIN.
+  - id: D
+    text: The query was recursive
+    explanation: Incorrect. Recursion is indicated by RD/RA.
+  answer:
+  - A
+  explanation: Large DNSSEC answers often trigger TCP fallback.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What is the most likely explanation?
+  exhibit: |
+    10.109.4.40 -> 10.109.0.53  A qx7v2kpl9d.example.biz    -> NXDOMAIN
+    10.109.4.40 -> 10.109.0.53  A m3n8zq0rrt.example.biz    -> NXDOMAIN
+    10.109.4.40 -> 10.109.0.53  A b9yyw4ce1k.example.biz    -> NXDOMAIN
+    10.109.4.40 -> 10.109.0.53  A t0aa61xvop.example.biz    -> A 203.0.113.140
+    ... 1,900 queries in 10 minutes, 99% NXDOMAIN
+  choices:
+  - id: A
+    text: A user mistyping the corporate intranet address several times in a row during the morning
+    explanation: Incorrect. Typos are not random strings at this rate.
+  - id: B
+    text: Domain generation algorithm (DGA) malware searching for its C2 domain
+    explanation: Correct. Many random-looking names with mostly NXDOMAIN and one success fit DGA behaviour.
+  - id: C
+    text: A DNS zone transfer
+    explanation: Incorrect. Zone transfers use AXFR over TCP.
+  - id: D
+    text: Normal CDN load balancing
+    explanation: Incorrect. CDN names are consistent and resolve successfully.
+  answer:
+  - B
+  explanation: 'DGA indicators: high entropy, high NXDOMAIN ratio, same TLD or pattern, regular timing.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two DNS characteristics suggest DNS tunnelling? (Choose two.)
+  choices:
+  - id: A
+    text: Long query names with high-entropy labels under one domain
+    explanation: Correct. Data is encoded in subdomain labels.
+  - id: B
+    text: Short A record lookups for common websites
+    explanation: Incorrect. Normal browsing.
+  - id: C
+    text: Heavy use of TXT or NULL records with large responses
+    explanation: Correct. These record types carry arbitrary data back to the client.
+  - id: D
+    text: Responses with the AA flag from the corporate DNS server for internal names
+    explanation: Incorrect. Normal authoritative answers.
+  - id: E
+    text: PTR lookups for internal addresses by the SIEM
+    explanation: Incorrect. Normal enrichment.
+  answer:
+  - A
+  - C
+  explanation: Volume per client and per domain, label length and entropy are key tunnelling metrics.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0009
+  difficulty: medium
+  type: single
+  question: A capture shows a host querying an external IP on UDP 53 directly, bypassing the corporate resolver. Why is this suspicious?
+  choices:
+  - id: A
+    text: External resolvers always return wrong answers for every domain that is queried
+    explanation: Incorrect. External resolvers work but bypass policy.
+  - id: B
+    text: Direct DNS queries cannot carry A records
+    explanation: Incorrect. They can carry any record type.
+  - id: C
+    text: Malware often uses its own resolvers to avoid corporate DNS logging and filtering
+    explanation: Correct. Policy usually requires internal resolvers; direct external DNS bypasses controls.
+  - id: D
+    text: UDP 53 is reserved for DHCP
+    explanation: Incorrect. UDP 53 is DNS.
+  answer:
+  - C
+  explanation: Block outbound DNS except from internal resolvers, and monitor exceptions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0010
+  difficulty: medium
+  type: single
+  question: What is DNS cache poisoning?
+  choices:
+  - id: A
+    text: Encrypting DNS responses with a weak key so that they can be read by attackers on the path
+    explanation: Incorrect. Poisoning is about forged data, not encryption.
+  - id: B
+    text: Deleting all records from an authoritative server
+    explanation: Incorrect. That is not poisoning.
+  - id: C
+    text: Sending NXDOMAIN for every query
+    explanation: Incorrect. That is a different denial technique.
+  - id: D
+    text: Inserting forged records into a resolver's cache so clients are sent to attacker addresses
+    explanation: Correct. Poisoned answers redirect users until the forged record expires.
+  answer:
+  - D
+  explanation: DNSSEC validation and randomised ports/IDs mitigate poisoning.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0011
+  difficulty: medium
+  type: single
+  question: Which Wireshark display filter shows DNS queries for names containing 'example.biz'?
+  choices:
+  - id: A
+    text: dns.qry.name contains "example.biz"
+    explanation: Correct. dns.qry.name holds the queried name.
+  - id: B
+    text: dns.a == "example.biz", which matches answers that contain the domain name in the address field
+    explanation: Incorrect. dns.a holds IPv4 addresses from answers.
+  - id: C
+    text: udp.port == example.biz
+    explanation: Incorrect. Ports are numbers.
+  - id: D
+    text: ip.dst == example.biz
+    explanation: Incorrect. ip.dst takes addresses, not names.
+  answer:
+  - A
+  explanation: dns.flags.rcode == 3 filters NXDOMAIN responses.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0012
+  difficulty: medium
+  type: single
+  question: What is a DNS zone transfer (AXFR), and why is an open AXFR a risk?
+  choices:
+  - id: A
+    text: A recursive query over UDP that returns the IP address of the zone's primary server only
+    explanation: Incorrect. AXFR transfers the entire zone.
+  - id: B
+    text: A full copy of a zone over TCP 53; open transfers reveal every host name to attackers
+    explanation: Correct. Unrestricted AXFR provides a complete map of the zone.
+  - id: C
+    text: An encrypted DNS lookup over HTTPS
+    explanation: Incorrect. That is DoH.
+  - id: D
+    text: A reverse lookup
+    explanation: Incorrect. That uses PTR records.
+  answer:
+  - B
+  explanation: Restrict zone transfers to authorised secondary servers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0013
+  difficulty: medium
+  type: single
+  question: A DNS response has TTL 30 seconds and returns a different A record each time for the same name, across many unrelated networks. What might this indicate?
+  choices:
+  - id: A
+    text: A misconfigured DHCP server on the client's network that is handing out the wrong addresses
+    explanation: Incorrect. DHCP does not change DNS answers.
+  - id: B
+    text: DNSSEC validation failure
+    explanation: Incorrect. DNSSEC failures produce SERVFAIL.
+  - id: C
+    text: Fast-flux hosting used to hide malicious infrastructure
+    explanation: Correct. Rapidly changing addresses with low TTLs make blocking harder.
+  - id: D
+    text: A normal zone transfer
+    explanation: Incorrect. Zone transfers are AXFR over TCP.
+  answer:
+  - C
+  explanation: Legitimate CDNs also use short TTLs, so combine with reputation and address diversity.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0014
+  difficulty: medium
+  type: single
+  question: What is the security significance of DNS over HTTPS (DoH) for network monitoring?
+  choices:
+  - id: A
+    text: DoH sends queries in clear text on UDP 53 with an extra HTTP header that monitoring tools can read
+    explanation: Incorrect. DoH is encrypted over HTTPS.
+  - id: B
+    text: DoH only works for internal names
+    explanation: Incorrect. DoH can resolve any name.
+  - id: C
+    text: DoH disables DNSSEC
+    explanation: Incorrect. DoH and DNSSEC are independent.
+  - id: D
+    text: DNS queries are encrypted in HTTPS, so network tools cannot see the names queried
+    explanation: Correct. DoH hides DNS content inside TLS on port 443.
+  answer:
+  - D
+  explanation: Enterprises often block public DoH resolvers and provide approved encrypted DNS internally.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0015
+  difficulty: medium
+  type: single
+  question: A DNS response to a query for an internal name arrives from an IP that is not the configured resolver, and before the real response. What might be happening?
+  choices:
+  - id: A
+    text: A spoofed DNS response attempting to redirect the client
+    explanation: Correct. Unexpected source plus a race with the real answer suggests spoofing.
+  - id: B
+    text: Normal anycast behaviour, which makes the resolver answer from a random internal address
+    explanation: Incorrect. Anycast uses the same address, not a different one.
+  - id: C
+    text: A DNS zone transfer
+    explanation: Incorrect. Zone transfers are not responses to client A queries.
+  - id: D
+    text: An NTP update
+    explanation: Incorrect. NTP is unrelated.
+  answer:
+  - A
+  explanation: Clients should accept responses only from the queried server, with matching ID and port.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0016
+  difficulty: medium
+  type: single
+  question: Which DNS record type is often abused by attackers to store encoded commands or data?
+  choices:
+  - id: A
+    text: PTR, because reverse lookups are never logged and can carry large binary files
+    explanation: Incorrect. PTR records hold names, and lookups are logged like others.
+  - id: B
+    text: TXT
+    explanation: Correct. TXT records hold arbitrary text, convenient for commands, payloads or tunnelled data.
+  - id: C
+    text: SOA
+    explanation: Incorrect. SOA holds zone parameters.
+  - id: D
+    text: NS
+    explanation: Incorrect. NS lists name servers.
+  answer:
+  - B
+  explanation: TXT is also used legitimately (SPF, DKIM, domain verification), so analyse content and volume.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which statement is the best assessment?
+  exhibit: |
+    10.109.7.21 -> 10.109.0.53  A 0001.mzxw6ytboi2dqnrv.gm2tiobqgm3dk.x.example.biz
+    10.109.7.21 -> 10.109.0.53  A 0002.gezdgnbvgy3tqojq.mfrggzdfmztwq.x.example.biz
+    10.109.7.21 -> 10.109.0.53  A 0003.nbswy3dpeb3w64tm.mqqgc3dmfzxa.x.example.biz
+    ... sequence continues to 8,412; domain registered 2 days ago
+  choices:
+  - id: A
+    text: Normal anti-spam DNS lookups made by the corporate mail server for each incoming message
+    explanation: Incorrect. These come from a workstation, and the labels are long encoded data.
+  - id: B
+    text: A DNS amplification attack against the resolver
+    explanation: Incorrect. The traffic is from one client, and responses are small.
+  - id: C
+    text: 'A data exfiltration attempt by DNS tunnelling: labels encode base32 data and the domain is attacker-controlled'
+    explanation: Correct. Sequential, encoded labels under one new domain with large volume indicate tunnelling.
+  - id: D
+    text: A failed zone transfer
+    explanation: Incorrect. There is no AXFR.
+  answer:
+  - C
+  explanation: Count bytes per domain per client and flag domains with heavy, unique subdomain traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two fields should match for a client to accept a DNS response over UDP? (Choose two.)
+  choices:
+  - id: A
+    text: The TTL of the answer
+    explanation: Incorrect. TTL is not used for matching.
+  - id: B
+    text: The transaction ID
+    explanation: Correct. The response must carry the ID used in the query.
+  - id: C
+    text: The AA flag
+    explanation: Incorrect. Responses from recursive resolvers are not authoritative.
+  - id: D
+    text: The source port the query was sent from (as the response's destination port)
+    explanation: Correct. The response must arrive at the query's source port.
+  - id: E
+    text: The packet's DSCP value
+    explanation: Incorrect. DSCP is unrelated.
+  answer:
+  - B
+  - D
+  explanation: Question section, server address, ID and port must align; randomisation of ID and port defeats blind spoofing.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0019
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What does this response indicate?
+  exhibit: |
+    Query:    10.109.3.15 -> 10.109.0.53  A intranet.corp.example.com
+    Response: 10.109.0.53 -> 10.109.3.15  A 203.0.113.66  TTL=86400  flags: QR RD RA
+    Baseline (yesterday): intranet.corp.example.com A 10.109.1.20 TTL=300
+  choices:
+  - id: A
+    text: A normal CNAME chain to the company's cloud-hosted intranet with a typical caching TTL value
+    explanation: Incorrect. No CNAME is present, and the change is unexpected.
+  - id: B
+    text: An NXDOMAIN response
+    explanation: Incorrect. An address was returned.
+  - id: C
+    text: A DNSSEC-validated answer
+    explanation: Incorrect. There is no AD flag or RRSIG.
+  - id: D
+    text: 'Possible DNS hijacking: an internal name resolves to an external address with an unusual TTL'
+    explanation: Correct. The intranet name should resolve internally; an external answer suggests tampering.
+  answer:
+  - D
+  explanation: Compare answers for sensitive names with known-good baselines; DNSSEC and resolver monitoring help.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0020
+  difficulty: hard
+  type: single
+  question: A web application server makes DNS queries for names like 'a1b2c3.attacker-oob.example.net' immediately after receiving crafted requests. What does this reveal?
+  choices:
+  - id: A
+    text: Out-of-band interaction confirming a blind injection vulnerability (such as SSRF, XXE or Log4Shell)
+    explanation: Correct. Attackers trigger DNS lookups to their domain to confirm code paths execute.
+  - id: B
+    text: Normal application telemetry sent by the web framework to its vendor for performance monitoring
+    explanation: Incorrect. Telemetry goes to fixed vendor domains, not unique attacker labels.
+  - id: C
+    text: A zone transfer from the web server
+    explanation: Incorrect. Zone transfers are AXFR between DNS servers.
+  - id: D
+    text: A DHCP renewal
+    explanation: Incorrect. DHCP does not create DNS queries of this form.
+  answer:
+  - A
+  explanation: DNS logs from servers can reveal blind exploitation even when no data comes back over HTTP.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about DNS response codes is correct for intrusion analysis?
+  choices:
+  - id: A
+    text: REFUSED always indicates that the client host is infected with malware and must be isolated
+    explanation: Incorrect. REFUSED usually reflects resolver policy.
+  - id: B
+    text: A high rate of SERVFAIL for one domain can indicate a broken or malicious authoritative server, or a DNSSEC failure
+    explanation: Correct. SERVFAIL means the resolver could not get a valid answer.
+  - id: C
+    text: NOERROR with no answers means the domain does not exist
+    explanation: 'Incorrect. That is NODATA: the name exists, but not that record type.'
+  - id: D
+    text: NXDOMAIN is returned only for IPv6 queries
+    explanation: Incorrect. NXDOMAIN applies to any non-existent name.
+  answer:
+  - B
+  explanation: Understand NOERROR, NODATA, NXDOMAIN, SERVFAIL and REFUSED to interpret DNS telemetry correctly.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.g-q0022
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A resolver log shows these lookups from one workstation within one second of a user opening an email attachment. Which interpretation is best supported?
+  exhibit: |
+    09:14:03.120 10.109.5.31  A    login-check.example.biz      NOERROR 203.0.113.71
+    09:14:03.410 10.109.5.31  A    203-0-113-72.cdn.example.net NOERROR 203.0.113.72
+    09:14:03.950 10.109.5.31  TXT  cfg.login-check.example.biz  NOERROR "c2=203.0.113.72;sleep=60"
+  choices:
+  - id: A
+    text: The mail client checked the sender's SPF and DKIM records, which every client does when it opens an attachment
+    explanation: Incorrect. SPF and DKIM checks are done by mail servers, and these names are not policy records.
+  - id: B
+    text: The workstation renewed its DHCP lease
+    explanation: Incorrect. DHCP does not create these DNS queries.
+  - id: C
+    text: The attachment ran code that resolved a staging host, then a C2 domain
+    explanation: Correct. Lookups for unusual domains right after opening the file, followed by a raw-IP style host name, indicate execution.
+  - id: D
+    text: The workstation performed a zone transfer of example.biz
+    explanation: Incorrect. There is no AXFR request.
+  answer:
+  - C
+  explanation: Timing correlation between user actions and DNS activity is a strong pivot from email to endpoint.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc1035
+  - https://www.rfc-editor.org/rfc/rfc8484
+  source: original
