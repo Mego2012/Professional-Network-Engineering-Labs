@@ -1,0 +1,34 @@
+id: ccnacbr-lab-02-10-tls-certificate-troubleshooting
+title: "TLS and certificate troubleshooting: ten faulty certificates and five server tickets (chain, name, purpose, key, revocation, version, cipher suite)"
+track: security
+module: ccna-cybersecurity/02-security-monitoring
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 2.10 Describe the impact of certificates on security"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.11 Identify the certificate components in a given scenario (a-e)"
+  - "CCNA Cybersecurity 200-201 v1.2: 2.3.e Encryption (impact on visibility)"
+objectives:
+  - "ccnacbr-200-201-v1.2:2.10"
+  - "ccnacbr-200-201-v1.2:2.11.a"
+  - "ccnacbr-200-201-v1.2:2.11.b"
+  - "ccnacbr-200-201-v1.2:2.11.c"
+  - "ccnacbr-200-201-v1.2:2.11.d"
+  - "ccnacbr-200-201-v1.2:2.11.e"
+  - "ccnacbr-200-201-v1.2:2.3.e"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 LTS (free) with OpenSSL 3.x and Python 3 + the 'cryptography' package (pip, free)"
+  - "Optional: Wireshark (free) on the same VM to watch the failing handshakes on the loopback interface"
+summary: >-
+  Generate a lab CA, a CRL and ten server certificates that each break one rule (expired, not yet valid, wrong
+  name, self-signed, wrong EKU, weak key, missing intermediate, revoked, CN-only), diagnose them with openssl
+  verify, then work five TLS server tickets on 127.0.0.1 - missing chain, protocol-version mismatch, no shared
+  cipher suite and name mismatch - and decide what a passive sensor can still see in each case.
+nodes:
+  - {name: TLS-LAB, type: workstation, image: "Ubuntu 24.04 (OpenSSL 3, Python 3 cryptography, Wireshark)", role: "All servers and clients on 127.0.0.1",
+     config: scripts/tls_tickets.sh}
+links: []
