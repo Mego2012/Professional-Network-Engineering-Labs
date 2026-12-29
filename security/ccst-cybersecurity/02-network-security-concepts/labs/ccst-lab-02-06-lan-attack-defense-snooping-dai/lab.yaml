@@ -1,0 +1,35 @@
+id: ccst-lab-02-06-lan-attack-defense-snooping-dai
+title: "LAN attacks and defences: rogue DHCP, starvation, ARP poisoning and MAC flooding vs DHCP snooping, DAI, port security and IP Source Guard"
+track: security
+module: 02-network-security-concepts
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.1 Describe TCP/IP protocol vulnerabilities (ARP, DHCP, ICMP, TCP)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.1"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 and IOSvL2 15.2 (CML reference images, licensed) or IOL-XE and IOL-L2 in CML-Free (free, 5 nodes)"
+  - "Kali Linux (free) for KALI1 with dsniff (arpspoof, macof), yersinia, dnsmasq and tshark"
+  - "Two Ubuntu 24.04 or Alpine Linux hosts (free) for PC1 and PC2"
+  - "One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x"
+summary: >-
+  Reproduce rogue DHCP, DHCP starvation, ARP man-in-the-middle and MAC flooding from a lab attacker against an
+  unprotected access switch, then harden it with DHCP snooping (trusted uplink, rate limits, option 82 handled),
+  DAI with a static binding for a printer, port security, IP Source Guard and BPDU Guard, and troubleshoot four
+  injected faults.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", role: "Gateway and DHCP server", config: configs/final/R1.cfg}
+  - {name: SW1, type: switch, image: "IOSvL2 15.2", role: "Access switch", config: configs/final/SW1.cfg}
+  - {name: PC1, type: workstation, image: "Ubuntu 24.04 / Alpine Linux", role: "DHCP client victim"}
+  - {name: PC2, type: workstation, image: "Ubuntu 24.04 / Alpine Linux", role: "Static printer 10.10.10.30"}
+  - {name: KALI1, type: workstation, image: "Kali Linux", role: "Lab attacker 10.10.10.66", config: scripts/lan-attacks.sh}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "SW1:GigabitEthernet0/0", subnet: "10.10.10.0/24"}
+  - {a: "SW1:GigabitEthernet0/1", b: "PC1:eth0", subnet: "10.10.10.0/24"}
+  - {a: "SW1:GigabitEthernet0/2", b: "PC2:eth0", subnet: "10.10.10.0/24"}
+  - {a: "SW1:GigabitEthernet0/3", b: "KALI1:eth0", subnet: "10.10.10.0/24"}
