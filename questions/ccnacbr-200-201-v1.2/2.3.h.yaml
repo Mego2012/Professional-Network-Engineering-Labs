@@ -1,0 +1,507 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.3.h
+questions:
+- id: ccnacbr-200-201-v1.2-2.3.h-q0001
+  difficulty: easy
+  type: single
+  question: How can a load balancer affect the source addresses seen by back-end servers?
+  choices:
+  - id: A
+    text: With source NAT, servers see the load balancer's IP instead of the client's
+    explanation: Correct. SNAT hides the client address from the server.
+  - id: B
+    text: Load balancers always encrypt the client's IP address in the TCP header
+    explanation: Incorrect. They do not encrypt addresses.
+  - id: C
+    text: Servers see the client's MAC address instead
+    explanation: Incorrect. MACs do not cross routers.
+  - id: D
+    text: Load balancers remove all source addresses
+    explanation: Incorrect. Packets always have a source.
+  answer:
+  - A
+  explanation: Headers such as X-Forwarded-For or Forwarded restore client identity for logging.
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc7239
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0002
+  difficulty: easy
+  type: single
+  question: Which HTTP header is commonly added by load balancers to preserve the client's IP address?
+  choices:
+  - id: A
+    text: Content-Type
+    explanation: Incorrect. It describes the body format.
+  - id: B
+    text: Accept-Language
+    explanation: Incorrect. It describes language preferences.
+  - id: C
+    text: Cache-Control
+    explanation: Incorrect. It controls caching.
+  - id: D
+    text: X-Forwarded-For
+    explanation: Correct. The XFF header lists client and proxy addresses.
+  answer:
+  - D
+  explanation: The standardized equivalent is the Forwarded header (RFC 7239).
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0003
+  difficulty: easy
+  type: single
+  question: Why do load balancers complicate per-server log analysis?
+  choices:
+  - id: A
+    text: Load balancers delete server logs every hour to save space on the back-end servers
+    explanation: Incorrect. They do not delete logs.
+  - id: B
+    text: Each server receives every request
+    explanation: Incorrect. Requests are distributed.
+  - id: C
+    text: One client's requests may be spread over several servers
+    explanation: Correct. Logs for one session may be split.
+  - id: D
+    text: Load balancers disable logging on servers
+    explanation: Incorrect. They do not change server logging.
+  answer:
+  - C
+  explanation: Central log collection is needed to rebuild full sessions.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0004
+  difficulty: easy
+  type: single
+  question: Where can TLS be terminated in a load-balanced web service?
+  choices:
+  - id: A
+    text: Only on the client device, never on any server or appliance
+    explanation: Incorrect. TLS terminates at a server-side endpoint.
+  - id: B
+    text: On the load balancer, which forwards to servers in cleartext or re-encrypted
+    explanation: Correct. TLS offload is common.
+  - id: C
+    text: On the DNS server
+    explanation: Incorrect. DNS does not terminate TLS.
+  - id: D
+    text: On the switch
+    explanation: Incorrect. Switches do not terminate TLS.
+  answer:
+  - B
+  explanation: TLS termination points determine where content can be inspected.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0005
+  difficulty: easy
+  type: single
+  question: What is DNS-based load balancing?
+  choices:
+  - id: A
+    text: Encrypting DNS responses so clients cannot see which server they reach
+    explanation: Incorrect. That is not load balancing.
+  - id: B
+    text: Returning different IP addresses for the same name to spread clients
+    explanation: Correct. DNS answers distribute load.
+  - id: C
+    text: Blocking DNS queries during peak hours
+    explanation: Incorrect. That would break service.
+  - id: D
+    text: Using one IP address for all servers worldwide in every DNS response
+    explanation: Incorrect. That is the opposite.
+  answer:
+  - B
+  explanation: Different clients may connect to different IPs for the same site, which affects IOC matching.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0006
+  difficulty: easy
+  type: single
+  question: Which load balancing feature keeps a client on the same back-end server?
+  choices:
+  - id: A
+    text: Session persistence (stickiness)
+    explanation: Correct. Persistence sends a client to the same server.
+  - id: B
+    text: Round robin
+    explanation: Incorrect. Round robin rotates servers.
+  - id: C
+    text: Health monitoring
+    explanation: Incorrect. Health checks detect failed servers.
+  - id: D
+    text: SNAT
+    explanation: Incorrect. SNAT changes source addresses.
+  answer:
+  - A
+  explanation: Persistence simplifies session analysis on one server.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit from a web server behind a load balancer. Which IP is the real client?
+  exhibit: |
+    10.30.0.5 - - [12/Nov/2026:10:22:31] "POST /login HTTP/1.1" 401 512 "-" "curl/8.4"
+    X-Forwarded-For: 203.0.113.77, 198.51.100.20
+  choices:
+  - id: A
+    text: 10.30.0.5, the address shown as the source in the server's access log line
+    explanation: Incorrect. That is the load balancer's address.
+  - id: B
+    text: 198.51.100.20, the last address in the header
+    explanation: Incorrect. That is an intermediate proxy.
+  - id: C
+    text: The client cannot be determined because the request failed
+    explanation: Incorrect. XFF still shows the client.
+  - id: D
+    text: 203.0.113.77, the first address in X-Forwarded-For
+    explanation: Correct. The left-most XFF address is the original client (if headers are trusted).
+  answer:
+  - D
+  explanation: XFF can be spoofed by clients, so only entries added by trusted proxies should be relied on.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0008
+  difficulty: medium
+  type: single
+  question: Why can a client spoof X-Forwarded-For values?
+  choices:
+  - id: A
+    text: Load balancers sign the header with a secret key that clients can easily copy from any response
+    explanation: Incorrect. XFF is not signed.
+  - id: B
+    text: XFF is set by the operating system kernel
+    explanation: Incorrect. It is an HTTP header.
+  - id: C
+    text: It is an ordinary header that clients can set
+    explanation: Correct. Servers should trust only entries added by known proxies.
+  - id: D
+    text: XFF is encrypted with the client's TLS key
+    explanation: Incorrect. It is plain text inside HTTP.
+  answer:
+  - C
+  explanation: Configure servers to take the address added by the trusted load balancer, not the left-most value blindly.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two effects of load balancing should an analyst consider when investigating a web attack? (Choose two.)
+  choices:
+  - id: A
+    text: Attack requests may be logged on several back-end servers
+    explanation: Correct. Distribution splits evidence.
+  - id: B
+    text: Load balancers prevent all web attacks from reaching servers
+    explanation: Incorrect. Plain load balancing does not filter attacks.
+  - id: C
+    text: Back-end logs may show the balancer's IP unless forwarded headers are logged
+    explanation: Correct. SNAT hides the client.
+  - id: D
+    text: Load balancers remove HTTP bodies from requests
+    explanation: Incorrect. Bodies are forwarded.
+  - id: E
+    text: Load balancers make all traffic UDP
+    explanation: Incorrect. Web traffic remains TCP.
+  answer:
+  - A
+  - C
+  explanation: Collect logs from all pool members and the load balancer itself.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0010
+  difficulty: medium
+  type: single
+  question: Where should an IDS be placed to inspect decrypted HTTP when the load balancer terminates TLS and forwards cleartext
+    to servers?
+  choices:
+  - id: A
+    text: Between the internet and the load balancer, where traffic is still TLS-encrypted
+    explanation: Incorrect. Traffic is encrypted there.
+  - id: B
+    text: On the DNS server
+    explanation: Incorrect. DNS does not carry the web traffic.
+  - id: C
+    text: Between the load balancer and the server pool
+    explanation: Correct. That segment carries cleartext.
+  - id: D
+    text: On the client's home router
+    explanation: Incorrect. That is not under the organization's control.
+  answer:
+  - C
+  explanation: TLS offload creates an internal cleartext segment that is valuable for monitoring.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0011
+  difficulty: medium
+  type: single
+  question: A threat-intel indicator lists one IP for a malicious domain, but proxy logs show the domain resolving to other
+    IPs. Why?
+  choices:
+  - id: A
+    text: The proxy logs are corrupted and show random IP addresses for every connection
+    explanation: Incorrect. Logs are accurate.
+  - id: B
+    text: The domain uses DNS or global load balancing across many IPs
+    explanation: Correct. Distributed hosting returns different IPs.
+  - id: C
+    text: DNS cannot return more than one IP for a name
+    explanation: Incorrect. DNS can return many.
+  - id: D
+    text: The domain changed registrars
+    explanation: Incorrect. Registrar changes do not change IPs.
+  answer:
+  - B
+  explanation: Domain-based indicators are often more stable than IP-based ones for distributed services.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0012
+  difficulty: medium
+  type: single
+  question: Which load balancer log field is most useful for correlating a request with the back-end server that served it?
+  choices:
+  - id: A
+    text: The selected pool member (back-end server) address
+    explanation: Correct. Balancer logs record which server handled the request.
+  - id: B
+    text: The client's preferred browser language from the Accept-Language header
+    explanation: Incorrect. Language preferences do not identify servers.
+  - id: C
+    text: The TLS cipher suite
+    explanation: Incorrect. Cipher choice does not identify servers.
+  - id: D
+    text: The DNS TTL
+    explanation: Incorrect. TTL is unrelated.
+  answer:
+  - A
+  explanation: Load balancer logs bridge client-side and server-side evidence.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0013
+  difficulty: medium
+  type: single
+  question: How does anycast-based load balancing affect monitoring of DDoS traffic?
+  choices:
+  - id: A
+    text: All attack traffic is sent to one site, which makes it easier to see everything in one log
+    explanation: Incorrect. Anycast distributes traffic.
+  - id: B
+    text: Anycast encrypts attack traffic
+    explanation: Incorrect. It does not encrypt.
+  - id: C
+    text: Anycast blocks all UDP traffic
+    explanation: Incorrect. It does not block traffic.
+  - id: D
+    text: Traffic is spread across sites, so each site sees part of the attack
+    explanation: Correct. The same IP is announced from many places.
+  answer:
+  - D
+  explanation: Correlating data across sites is needed for a full view.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0014
+  difficulty: medium
+  type: single
+  question: Why might health-check traffic from a load balancer create noise in security logs?
+  choices:
+  - id: A
+    text: Health checks contain malware samples that trigger antivirus engines on the back-end servers
+    explanation: Incorrect. They do not contain malware.
+  - id: B
+    text: Health checks delete log files
+    explanation: Incorrect. They only test availability.
+  - id: C
+    text: Health checks use encrypted DNS
+    explanation: Incorrect. They usually use HTTP or TCP probes.
+  - id: D
+    text: Frequent automated requests from one source can look like scanning
+    explanation: Correct. Health checks repeat regularly.
+  answer:
+  - D
+  explanation: Filtering known health-check sources and paths reduces false positives.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0015
+  difficulty: medium
+  type: single
+  question: Which statement about load balancers with web application firewall (WAF) features is correct?
+  choices:
+  - id: A
+    text: They cannot inspect HTTP requests because load balancers only see layer 3 headers
+    explanation: Incorrect. Application delivery controllers see HTTP.
+  - id: B
+    text: They remove the need for back-end server logs
+    explanation: Incorrect. Server logs remain important.
+  - id: C
+    text: They can log and block attacks at the point where TLS is terminated
+    explanation: Correct. WAF on the balancer sees decrypted requests.
+  - id: D
+    text: They hide attacks from all logs
+    explanation: Incorrect. They log them.
+  answer:
+  - C
+  explanation: Integrated WAFs make the load balancer a key log source.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Why can't the SOC block the attacker at the web servers' host firewalls?
+  exhibit: |
+    Web servers' host firewall logs: all connections from 10.30.0.5 (LB SNAT address)
+    LB log: client 203.0.113.91 -> VIP 198.51.100.80:443, pool member 10.30.1.12
+  choices:
+  - id: A
+    text: The attacker's IP is encrypted in the host firewall logs and cannot be read by analysts
+    explanation: Incorrect. It is not encrypted; it is replaced by SNAT.
+  - id: B
+    text: With SNAT, servers only see the LB address, so blocking it would block everyone
+    explanation: Correct. Blocking must happen at the load balancer or edge.
+  - id: C
+    text: Host firewalls cannot block any IPv4 addresses
+    explanation: Incorrect. They can block addresses.
+  - id: D
+    text: The attacker connects directly to 10.30.1.12, bypassing the LB
+    explanation: Incorrect. The LB log shows the connection went through the VIP.
+  answer:
+  - B
+  explanation: Control points must match where the original client address is visible.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two data sources together give the most complete picture of a load-balanced web attack? (Choose two.)
+  choices:
+  - id: A
+    text: The core switch's MAC address table
+    explanation: Incorrect. It does not show requests.
+  - id: B
+    text: Load balancer logs with client IP, VIP and chosen pool member
+    explanation: Correct. These link clients to servers.
+  - id: C
+    text: DHCP logs from the user VLAN
+    explanation: Incorrect. Clients are external.
+  - id: D
+    text: Application logs from all pool members including forwarded-for data
+    explanation: Correct. These show request details per server.
+  - id: E
+    text: Spanning-tree logs
+    explanation: Incorrect. STP is unrelated.
+  answer:
+  - B
+  - D
+  explanation: Combining edge and server logs reconstructs the full request path.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0018
+  difficulty: hard
+  type: single
+  question: Why does a load balancer that uses direct server return (DSR) affect monitoring?
+  choices:
+  - id: A
+    text: Responses bypass the load balancer, so it never sees server replies
+    explanation: Correct. Only inbound traffic passes through it.
+  - id: B
+    text: Responses are always encrypted twice by both the load balancer and the server
+    explanation: Incorrect. DSR does not add encryption.
+  - id: C
+    text: Requests bypass the load balancer completely
+    explanation: Incorrect. Requests go through it.
+  - id: D
+    text: DSR prevents the server from seeing the client IP
+    explanation: Incorrect. With DSR the server usually sees the real client IP.
+  answer:
+  - A
+  explanation: Monitoring of responses must be placed on the server side.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0019
+  difficulty: hard
+  type: single
+  question: A detection rule alerts when one source makes more than 100 failed logins per minute on any single web server.
+    Attackers stay below the threshold on each of six load-balanced servers. Which fix is best?
+  choices:
+  - id: A
+    text: Aggregate failed logins per client across all servers in the SIEM
+    explanation: Correct. Central aggregation removes the per-server blind spot.
+  - id: B
+    text: Lower the threshold to 1 failed login per minute on each server, alerting on every typo users make
+    explanation: Incorrect. That creates excessive noise.
+  - id: C
+    text: Remove the load balancer
+    explanation: Incorrect. That is not a monitoring solution.
+  - id: D
+    text: Disable the login page
+    explanation: Incorrect. That breaks the service.
+  answer:
+  - A
+  explanation: Distributed services need detection logic that correlates across nodes.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about global server load balancing (GSLB) and incident scoping is correct?
+  choices:
+  - id: A
+    text: GSLB ensures all traffic for a name reaches a single server, so one log source is enough
+    explanation: Incorrect. GSLB distributes traffic.
+  - id: B
+    text: GSLB prevents attackers from reaching any data center
+    explanation: Incorrect. It is not a security control.
+  - id: C
+    text: GSLB encrypts DNS responses
+    explanation: Incorrect. It does not encrypt DNS.
+  - id: D
+    text: Different regions may serve the same name, so evidence may sit in several data centers
+    explanation: Correct. GSLB sends clients to different sites.
+  answer:
+  - D
+  explanation: Scoping must include every site that serves the affected name.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0021
+  difficulty: hard
+  type: single
+  question: Why might a full packet capture taken in front of a TLS-terminating load balancer be less useful than logs from
+    the load balancer itself?
+  choices:
+  - id: A
+    text: Packet captures cannot record traffic destined for a virtual IP address on the balancer
+    explanation: Incorrect. Captures record traffic to any IP.
+  - id: B
+    text: Load balancer logs contain full payloads of every response
+    explanation: Incorrect. Logs usually contain metadata, not full payloads.
+  - id: C
+    text: The capture holds encrypted traffic, while the balancer logs decrypted request details
+    explanation: Correct. The balancer sees cleartext requests.
+  - id: D
+    text: Captures in front of a load balancer show only UDP
+    explanation: Incorrect. They show TCP as well.
+  answer:
+  - C
+  explanation: Choosing data sources requires knowing where decryption happens.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.h-q0022
+  difficulty: medium
+  type: single
+  question: Which log source records the virtual IP (VIP) that a client connected to in a load-balanced service?
+  choices:
+  - id: A
+    text: The back-end server's access log when SNAT is in use, which also records the client's real address
+    explanation: Incorrect. With SNAT the server does not see the client.
+  - id: B
+    text: The load balancer's traffic log
+    explanation: Correct. The balancer logs client, VIP and selected server.
+  - id: C
+    text: The switch MAC address table
+    explanation: Incorrect. It does not record VIPs.
+  - id: D
+    text: The DHCP server
+    explanation: Incorrect. DHCP does not record VIP connections.
+  answer:
+  - B
+  explanation: VIP-to-pool mapping lives on the load balancer.
+  references: *id001
+  source: original
