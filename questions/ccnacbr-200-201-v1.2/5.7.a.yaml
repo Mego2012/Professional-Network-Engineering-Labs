@@ -1,0 +1,573 @@
+certification: ccnacbr-200-201-v1.2
+topic: 5.7.a
+questions:
+- id: ccnacbr-200-201-v1.2-5.7.a-q0001
+  difficulty: easy
+  type: single
+  question: In network profiling, what does total throughput measure?
+  choices:
+  - id: A
+    text: The number of distinct users who logged on to the network during the day
+    explanation: Incorrect. That is a user count.
+  - id: B
+    text: The average length of each TCP session
+    explanation: Incorrect. Session duration.
+  - id: C
+    text: The amount of data moved over a link or by a host in a given time
+    explanation: Correct. Usually bits or bytes per second per interval.
+  - id: D
+    text: The number of open ports on a server
+    explanation: Incorrect. Server profiling.
+  answer:
+  - C
+  explanation: Throughput baselines describe normal volume by time, host and direction.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0002
+  difficulty: easy
+  type: single
+  question: Why must a throughput baseline cover daily, weekly and monthly cycles?
+  choices:
+  - id: A
+    text: Because routers reset their counters every week and lose all earlier data
+    explanation: Incorrect. Not the reason.
+  - id: B
+    text: Normal volume changes with business hours, backups and month-end jobs
+    explanation: Correct. Short baselines misclassify regular peaks.
+  - id: C
+    text: Because throughput is constant and longer baselines are just more accurate
+    explanation: Incorrect. Throughput varies.
+  - id: D
+    text: Because NetFlow only works monthly
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: A nightly backup peak at 01:00 is normal; the same volume at 15:00 from a different host may not be.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0003
+  difficulty: easy
+  type: single
+  question: Which data source is commonly used to build throughput profiles without capturing full packets?
+  choices:
+  - id: A
+    text: Antivirus quarantine logs
+    explanation: Incorrect. Not traffic volume.
+  - id: B
+    text: Password reset tickets
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: DHCP option lists
+    explanation: Incorrect. Not volume.
+  - id: D
+    text: Flow records such as NetFlow or IPFIX
+    explanation: Correct. Flows summarize bytes and packets per conversation.
+  answer:
+  - D
+  explanation: Flow data is lightweight and suited to long-term baselines.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0004
+  difficulty: easy
+  type: single
+  question: A server that normally sends 50 MB per day to the Internet suddenly sends 40 GB overnight. What might this indicate?
+  choices:
+  - id: A
+    text: Possible data exfiltration
+    explanation: Correct. A large outbound deviation is a classic exfiltration signal.
+  - id: B
+    text: Normal TCP keepalive traffic
+    explanation: Incorrect. Keepalives are tiny.
+  - id: C
+    text: A DNS cache flush
+    explanation: Incorrect. Negligible traffic.
+  - id: D
+    text: A successful patch deployment from WSUS to the server
+    explanation: Incorrect. Patches are inbound and smaller.
+  answer:
+  - A
+  explanation: 'Direction matters: inbound downloads and outbound uploads mean different things.'
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0005
+  difficulty: easy
+  type: single
+  question: Why should throughput be profiled separately for inbound and outbound directions?
+  choices:
+  - id: A
+    text: Uploads and downloads have different normal levels and risks
+    explanation: Correct. Outbound spikes can mean exfiltration.
+  - id: B
+    text: Because routers can only count one direction at a time
+    explanation: Incorrect. They count both.
+  - id: C
+    text: Because inbound traffic is never malicious
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Because direction does not matter for security
+    explanation: Incorrect. It matters.
+  answer:
+  - A
+  explanation: Most workstations download far more than they upload; reversal is notable.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0006
+  difficulty: easy
+  type: single
+  question: Which attack is most likely to show as a sudden, massive increase in inbound throughput to a public web server?
+  choices:
+  - id: A
+    text: A phishing email to one user
+    explanation: Incorrect. Minimal traffic.
+  - id: B
+    text: A password spraying attempt against a VPN at low rate
+    explanation: Incorrect. Low volume.
+  - id: C
+    text: An insider copying files to USB
+    explanation: Incorrect. Not network traffic.
+  - id: D
+    text: A volumetric DDoS attack
+    explanation: Correct. Floods saturate inbound bandwidth.
+  answer:
+  - D
+  explanation: Throughput profiles help distinguish DDoS from legitimate traffic surges such as product launches.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0007
+  difficulty: medium
+  type: single
+  question: Refer to the exhibit. Which interval is the strongest anomaly?
+  exhibit: |
+    host 10.10.40.15 (finance file server) outbound to Internet, MB per hour
+    baseline (30 days):  median 3   p95 12   max 25
+    2026-12-28 01:00  14
+    2026-12-28 09:00  8
+    2026-12-28 15:00  2
+    2026-12-29 03:00  9,850
+  choices:
+  - id: A
+    text: 2026-12-28 01:00
+    explanation: Incorrect. Slightly above p95 but below the maximum.
+  - id: B
+    text: 2026-12-28 09:00
+    explanation: Incorrect. Within normal range.
+  - id: C
+    text: 2026-12-29 03:00
+    explanation: Correct. Far above the 30-day maximum, at an unusual hour.
+  - id: D
+    text: 2026-12-28 15:00
+    explanation: Incorrect. Below median, normal.
+  answer:
+  - C
+  explanation: Compare with percentiles and the maximum, not only the average.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0008
+  difficulty: medium
+  type: single
+  question: Why are percentiles (for example p95) often better than averages for a throughput baseline?
+  choices:
+  - id: A
+    text: Because percentiles are always lower than averages and produce fewer alerts for analysts to handle
+    explanation: Incorrect. Not always lower.
+  - id: B
+    text: Averages hide peaks and are skewed by outliers
+    explanation: Correct. Percentiles describe the distribution.
+  - id: C
+    text: Because averages cannot be computed from flow data
+    explanation: Incorrect. They can.
+  - id: D
+    text: Because percentiles ignore direction
+    explanation: Incorrect. Direction is separate.
+  answer:
+  - B
+  explanation: A median and p95 per hour and day give a realistic band of normal behaviour.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO factors should be included when explaining a throughput peak in a profile? (Choose two.)
+  choices:
+  - id: A
+    text: The hosts and services responsible for the peak
+    explanation: Correct. Attribution of volume.
+  - id: B
+    text: The color of the network cables
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: The scheduled jobs (backups, replication) running at that time
+    explanation: Correct. Known causes.
+  - id: D
+    text: The router's serial number
+    explanation: Incorrect. Irrelevant.
+  - id: E
+    text: The employee birthday calendar
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - A
+  - C
+  explanation: A documented explanation for regular peaks keeps alerts meaningful.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0010
+  difficulty: medium
+  type: single
+  question: A workstation shows steady outbound throughput of 2 kB every 60 seconds to the same external IP, all day. How
+    does throughput profiling help?
+  choices:
+  - id: A
+    text: It proves the traffic is benign because the volume is so small
+    explanation: Incorrect. Small volume can be C2.
+  - id: B
+    text: It shows the workstation is idle
+    explanation: Incorrect. Activity exists.
+  - id: C
+    text: Low, regular volume to one destination suggests beaconing
+    explanation: Correct. Regularity is visible when volume is graphed per destination.
+  - id: D
+    text: It identifies the malware family
+    explanation: Incorrect. Profiling does not name families.
+  answer:
+  - C
+  explanation: Throughput anomalies are not only spikes; regular low-volume patterns matter too.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0011
+  difficulty: medium
+  type: single
+  question: Which statement about throughput alerts on encrypted traffic is correct?
+  choices:
+  - id: A
+    text: Throughput cannot be measured for TLS traffic because the payload is encrypted
+    explanation: Incorrect. Metadata remains.
+  - id: B
+    text: Throughput analysis still works because flow metadata is not encrypted
+    explanation: Correct. Volume, timing and endpoints remain visible.
+  - id: C
+    text: Encrypted traffic always has zero throughput
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Encryption doubles reported throughput
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: Flow-based profiling is valuable precisely because it does not need payloads.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0012
+  difficulty: medium
+  type: single
+  question: A planned migration moves 2 TB to a cloud provider over a weekend. What should the SOC do with the throughput
+    profile?
+  choices:
+  - id: A
+    text: Delete the entire baseline and start over from scratch after the migration completes
+    explanation: Incorrect. Overkill.
+  - id: B
+    text: Treat all transfers as exfiltration
+    explanation: Incorrect. Ignores approved change.
+  - id: C
+    text: Disable all monitoring for the weekend
+    explanation: Incorrect. Dangerous.
+  - id: D
+    text: Record the planned change and adjust alerting for the window
+    explanation: Correct. Known changes should be documented to avoid false alerts and to spot unplanned transfers.
+  answer:
+  - D
+  explanation: Profiles must be updated with approved changes while still watching for unrelated anomalies.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0013
+  difficulty: medium
+  type: single
+  question: Which unit confusion commonly causes errors when comparing throughput values?
+  choices:
+  - id: A
+    text: Bits per second versus bytes per second
+    explanation: Correct. A factor of 8 difference.
+  - id: B
+    text: Hertz versus decibels on the link
+    explanation: Incorrect. Not throughput units.
+  - id: C
+    text: Packets versus frames on Ethernet
+    explanation: Incorrect. Roughly equivalent for this purpose.
+  - id: D
+    text: Kelvin versus Celsius
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - A
+  explanation: Interfaces are rated in bits; files and many flow tools report bytes.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0014
+  difficulty: medium
+  type: single
+  question: Which host-level throughput change should be investigated as a possible compromised internal host?
+  choices:
+  - id: A
+    text: A workstation downloading an approved OS update from the internal update server
+    explanation: Incorrect. Expected.
+  - id: B
+    text: A backup server receiving nightly backups
+    explanation: Incorrect. Expected.
+  - id: C
+    text: A workstation suddenly sending large volumes to many internal hosts on SMB
+    explanation: Correct. Possible worm propagation or lateral movement.
+  - id: D
+    text: A printer receiving print jobs
+    explanation: Incorrect. Expected.
+  answer:
+  - C
+  explanation: Profiling internal east-west traffic is as important as Internet traffic.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0015
+  difficulty: medium
+  type: single
+  question: Why should throughput profiles be built per host or per role and not only for the whole link?
+  choices:
+  - id: A
+    text: Because link totals are not available from routers or flow exporters
+    explanation: Incorrect. They are.
+  - id: B
+    text: Because per-host data is always smaller
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: Because role-based profiles replace firewalls
+    explanation: Incorrect. They do not.
+  - id: D
+    text: A small host-level anomaly can be hidden in total link volume
+    explanation: Correct. Aggregates mask individual deviations.
+  answer:
+  - D
+  explanation: A 5 GB upload is invisible on a 10 Gb/s link but stands out for a single HR workstation.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0016
+  difficulty: medium
+  type: single
+  question: Which Zeek conn.log fields are summed to calculate bytes transferred by a connection?
+  choices:
+  - id: A
+    text: orig_bytes and resp_bytes
+    explanation: Correct. Payload bytes from originator and responder.
+  - id: B
+    text: uid and ts
+    explanation: Incorrect. Identifier and timestamp.
+  - id: C
+    text: proto and service
+    explanation: Incorrect. Protocol information.
+  - id: D
+    text: conn_state and history
+    explanation: Incorrect. State information.
+  answer:
+  - A
+  explanation: orig_ip_bytes and resp_ip_bytes include IP headers; choose one consistently.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0017
+  difficulty: hard
+  type: single
+  question: An analyst sees outbound throughput from a web server rise from 300 MB to 6 GB per day after a new marketing campaign,
+    with traffic to thousands of client IPs on 443. What is the best conclusion?
+  choices:
+  - id: A
+    text: Certain exfiltration because any increase above the baseline must be treated as data theft
+    explanation: Incorrect. Context suggests legitimate traffic.
+  - id: B
+    text: Likely legitimate growth; confirm and update the baseline while watching for single-destination outliers
+    explanation: Correct. Distribution across many clients matches a popular site.
+  - id: C
+    text: A DDoS attack against the server
+    explanation: Incorrect. DDoS increases inbound, not outbound to many clients.
+  - id: D
+    text: A broken flow exporter
+    explanation: Incorrect. No evidence.
+  answer:
+  - B
+  explanation: Volume alone is ambiguous; destination spread and business context matter.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO patterns in throughput data are consistent with data staging before exfiltration? (Choose two.)
+  choices:
+  - id: A
+    text: Normal nightly backup volume
+    explanation: Incorrect. Expected.
+  - id: B
+    text: Large internal transfers from several file servers to one workstation
+    explanation: Correct. Collecting data in one place.
+  - id: C
+    text: Daily antivirus signature downloads
+    explanation: Incorrect. Expected.
+  - id: D
+    text: A later outbound spike from that workstation to an external host
+    explanation: Correct. Exfiltration after staging.
+  - id: E
+    text: Constant low DNS traffic
+    explanation: Incorrect. Expected.
+  answer:
+  - B
+  - D
+  explanation: Correlating internal and external throughput reveals staging and exfiltration sequences.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0019
+  difficulty: hard
+  type: single
+  question: An attacker exfiltrates 50 GB slowly at 50 kB/s over 12 days. Why might an hourly throughput threshold miss this,
+    and what helps?
+  choices:
+  - id: A
+    text: Throughput thresholds never miss anything if they are set at the 95th percentile of the link
+    explanation: Incorrect. Low-and-slow stays under.
+  - id: B
+    text: Nothing helps; slow exfiltration is invisible
+    explanation: Incorrect. Aggregation helps.
+  - id: C
+    text: Increasing the threshold
+    explanation: Incorrect. Makes it worse.
+  - id: D
+    text: Each hour stays under threshold; cumulative per-destination volume over days reveals it
+    explanation: Correct. Long-window aggregation catches low-and-slow transfers.
+  answer:
+  - D
+  explanation: Profile cumulative volume per destination and per host over longer windows.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0020
+  difficulty: hard
+  type: single
+  question: Throughput from a database server to its backup target dropped to zero three nights ago. Why is this a security-relevant
+    profiling observation?
+  choices:
+  - id: A
+    text: Backups may have been disabled, a common ransomware precursor
+    explanation: Correct. Missing expected traffic is also an anomaly.
+  - id: B
+    text: It is not relevant because lower throughput always means lower risk
+    explanation: Incorrect. Absence can be a warning.
+  - id: C
+    text: It means the server has been decommissioned
+    explanation: Incorrect. Not established.
+  - id: D
+    text: It proves a DDoS attack
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Profiles define what should happen; disappearance of expected flows deserves investigation.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0021
+  difficulty: hard
+  type: single
+  question: Which method best compares current throughput to a baseline that has strong weekly seasonality?
+  choices:
+  - id: A
+    text: Compare each hour with the overall monthly average throughput, regardless of day or time
+    explanation: Incorrect. Ignores seasonality.
+  - id: B
+    text: Compare only with the previous hour
+    explanation: Incorrect. Misses seasonal patterns.
+  - id: C
+    text: Compare each hour with the same hour on the same weekday in past weeks
+    explanation: Correct. Seasonal comparison avoids false alerts.
+  - id: D
+    text: Compare with another company's network
+    explanation: Incorrect. Not relevant.
+  answer:
+  - C
+  explanation: Time-aware baselines reduce false positives at known busy periods.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.7.a-q0022
+  difficulty: hard
+  type: single
+  question: A flow exporter samples 1 in 1,000 packets. How does this affect throughput profiling?
+  choices:
+  - id: A
+    text: It has no effect because sampled flow data is always exact for every conversation
+    explanation: Incorrect. Sampling is approximate.
+  - id: B
+    text: Volumes are estimates that must be scaled, and small flows may be missed
+    explanation: Correct. Sampling reduces accuracy for small transfers.
+  - id: C
+    text: It increases accuracy
+    explanation: Incorrect. It reduces it.
+  - id: D
+    text: It encrypts the flow records
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Know exporter settings; sampled data is good for trends, weak for low-volume beacons.
+  references:
+  - https://docs.zeek.org/en/master/logs/conn.html
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
