@@ -1,0 +1,36 @@
+id: win-lab-06-05-08-bitlocker-server-volumes
+title: "BitLocker on Server Volumes - vTPM OS Volume, Data Volume Auto-Unlock, AD DS Escrow, Recovery-Password Unlock and Rotation"
+track: windows-server
+module: 06-hybrid-and-azure/05-hybrid-storage-and-files
+difficulty: beginner
+estimated_time_minutes: 90
+exam_mapping:
+  - "Modern AZ-802 5.3.j Manage BitLocker Drive Encryption; 5.3.k Manage and recover encrypted volumes"
+  - "Modern AZ-802 7.2.g Troubleshoot disk encryption issues - first-level checks (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:5.3.j"
+  - "az-802:5.3.k"
+  - "az-802:7.2.g"
+scope: modern
+platforms: [hyper-v, vmware-workstation]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) x2: DC01 and SRV-APP01"
+  - "Hyper-V generation 2 VM with Secure Boot and vTPM for SRV-APP01 (VMware Workstation 17: encrypted VM with vTPM)"
+  - "One 10 GB data VHDX for SRV-APP01; RSAT BitLocker Recovery Password Viewer on DC01"
+summary: >-
+  Install the BitLocker feature, apply an escrow GPO, encrypt the OS volume with the vTPM and a recovery password,
+  encrypt a data volume with XTS-AES 256 and auto-unlock, verify the recovery password in AD DS, lock and unlock the data
+  volume with the recovery password, suspend BitLocker for maintenance and rotate the disclosed password.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS, escrow GPO, 10.0.100.10"}
+  - name: SRV-APP01
+    type: server
+    image: "Windows Server 2025 evaluation (Gen 2, vTPM) + 10 GB data VHDX"
+    role: "Encrypted server, C: and E:, 10.0.100.60"
+    config: scripts/Enable-LabServerBitLocker.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-APP01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
