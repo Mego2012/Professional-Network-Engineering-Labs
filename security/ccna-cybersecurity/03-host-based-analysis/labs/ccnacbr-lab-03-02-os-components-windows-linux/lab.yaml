@@ -1,0 +1,29 @@
+id: ccnacbr-lab-03-02-os-components-windows-linux
+title: "Operating system components for analysts: Windows and Linux processes, services, registry, scheduled tasks, cron, users, sockets and /proc"
+track: security
+module: ccna-cybersecurity/03-host-based-analysis
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 3.2 Identify components of an operating system (such as Windows and Linux) in a given scenario"
+  - "CCNA Cybersecurity 200-201 v1.2: 3.5 Interpret operating system and command line logs to identify an event"
+objectives:
+  - "ccnacbr-200-201-v1.2:3.2"
+  - "ccnacbr-200-201-v1.2:3.5"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 LTS (free) with Python 3"
+  - "Windows 11 Enterprise evaluation (free 90-day) with Sysinternals Process Explorer and Autoruns (free) - optional, for the live part"
+summary: >-
+  Learn the operating-system parts an analyst inspects - kernel and user mode, processes and parents, services
+  and daemons, registry hives and Run keys, scheduled tasks and cron, accounts and UIDs, listening sockets, SUID
+  files and /proc - by reading snapshots from a Windows workstation and a Linux web server, triaging them with a
+  rule script, and reproducing the "deleted binary still running" trick on a live Linux VM.
+nodes:
+  - {name: LNX1, type: workstation, image: "Ubuntu 24.04 (Python 3)", role: "Analyst VM and live Linux exercises 10.20.10.31", config: scripts/os_triage.py}
+  - {name: CL1, type: workstation, image: "Windows 11 Enterprise evaluation (optional)", role: "Live Windows exercises 10.20.10.21"}
+links:
+  - {a: "LNX1:eth0", b: "CL1:eth0", subnet: "10.20.0.0/16 hypervisor internal network"}
