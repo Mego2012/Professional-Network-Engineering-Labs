@@ -1,0 +1,605 @@
+certification: ccst-cybersecurity-100-160
+topic: '5.1'
+questions:
+- id: ccst-cybersecurity-100-160-5.1-q0001
+  difficulty: easy
+  type: single
+  question: What is the main function of a SIEM?
+  choices:
+  - id: A
+    text: Collect, normalize and correlate logs from many sources to detect and investigate events
+    explanation: Correct. A SIEM centralizes security monitoring.
+  - id: B
+    text: Automatically patch every server in the organization as soon as the vendor releases an update
+    explanation: Incorrect. Patching is done by update tools.
+  - id: C
+    text: Encrypt all email
+    explanation: Incorrect. Not a SIEM function.
+  - id: D
+    text: Replace firewalls at the network edge
+    explanation: Incorrect. A SIEM does not filter traffic.
+  answer:
+  - A
+  explanation: SIEMs provide log aggregation, correlation rules, alerting, dashboards and search for investigations and compliance
+    reporting.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0002
+  difficulty: easy
+  type: single
+  question: What does a SOAR platform add to security operations?
+  choices:
+  - id: A
+    text: Wireless encryption
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Automated playbooks that run response steps across tools
+    explanation: Correct. SOAR orchestrates and automates repetitive tasks.
+  - id: C
+    text: Packet capture hardware
+    explanation: Incorrect. SOAR is software orchestration.
+  - id: D
+    text: Physical access control for the data center, including badge readers and visitor management
+    explanation: Incorrect. Not a SOAR function.
+  answer:
+  - B
+  explanation: SOAR can enrich alerts, query threat intelligence, isolate hosts or disable accounts, with analyst approval
+    where needed.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0003
+  difficulty: easy
+  type: single
+  question: Which data source provides the most detail about the actual content of network communications?
+  choices:
+  - id: A
+    text: NetFlow records, which store the full payload of each conversation between hosts
+    explanation: Incorrect. Flow records hold metadata only.
+  - id: B
+    text: Full packet capture
+    explanation: Correct. It stores complete packets, including payloads if not encrypted.
+  - id: C
+    text: DHCP lease table
+    explanation: Incorrect. It maps addresses to devices.
+  - id: D
+    text: Firewall rule base
+    explanation: Incorrect. It defines policy, not traffic content.
+  answer:
+  - B
+  explanation: Packet captures give the most detail but need much storage; flow data scales better for long-term visibility.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0004
+  difficulty: easy
+  type: single
+  question: What is a false negative in security monitoring?
+  choices:
+  - id: A
+    text: A real attack that produced no alert
+    explanation: Correct. The malicious activity was missed.
+  - id: B
+    text: An alert raised for benign activity that turned out to be a normal software update on a server
+    explanation: Incorrect. That is a false positive.
+  - id: C
+    text: An alert that correctly identified an attack
+    explanation: Incorrect. That is a true positive.
+  - id: D
+    text: Normal activity correctly ignored
+    explanation: Incorrect. That is a true negative.
+  answer:
+  - A
+  explanation: False negatives are dangerous because they create a false sense of security. Detection testing and threat hunting
+    help find gaps.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0005
+  difficulty: easy
+  type: single
+  question: In a tiered SOC, what does a Tier 1 analyst usually do when an alert is confirmed as a likely real incident beyond
+    their scope?
+  choices:
+  - id: A
+    text: Escalate it to Tier 2 or incident response with documented findings
+    explanation: Correct. Escalation hands it to staff with more authority and expertise.
+  - id: B
+    text: Post about it publicly
+    explanation: Incorrect. Disclosure follows the communication plan.
+  - id: C
+    text: Delete the related logs
+    explanation: Incorrect. That destroys evidence.
+  - id: D
+    text: Close the alert to keep the queue short and avoid bothering more senior staff with work
+    explanation: Incorrect. Closing real incidents is wrong.
+  answer:
+  - A
+  explanation: Escalation criteria (severity, asset criticality, data involved) should be written in the runbook so decisions
+    are consistent.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0006
+  difficulty: easy
+  type: single
+  question: Which type of data shows who talked to whom, when and how much, without the content?
+  choices:
+  - id: A
+    text: Antivirus signatures
+    explanation: Incorrect. Signatures describe malware.
+  - id: B
+    text: Flow data such as NetFlow or IPFIX
+    explanation: Correct. Flow records summarize conversations.
+  - id: C
+    text: Full packet capture, which stores only the header of the first packet of every conversation
+    explanation: Incorrect. Full capture stores complete packets.
+  - id: D
+    text: Configuration backups
+    explanation: Incorrect. These store device configuration.
+  answer:
+  - B
+  explanation: Flow data helps spot scanning, beaconing, large transfers and unusual connections with modest storage.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0007
+  difficulty: medium
+  type: single
+  question: 'Exhibit: SIEM correlation result. What should the analyst conclude?'
+  exhibit: |
+    Rule: Impossible travel
+    User: m.lee@corp.example.com
+    10:02 UTC  Sign-in success  IP 198.51.100.14  Location: Lisbon
+    10:19 UTC  Sign-in success  IP 203.0.113.201  Location: Singapore
+    MFA: satisfied (push) on both
+  choices:
+  - id: A
+    text: A DNS issue
+    explanation: Incorrect. Sign-in locations are unrelated to DNS.
+  - id: B
+    text: Possible account compromise; verify with the user and review sessions
+    explanation: Correct. Two distant locations 17 minutes apart are suspicious, even with MFA.
+  - id: C
+    text: A false alert from the firewall
+    explanation: Incorrect. The data comes from identity logs.
+  - id: D
+    text: Normal activity, because MFA succeeded on both sign-ins and MFA can never be bypassed by attackers
+    explanation: Incorrect. MFA can be bypassed by fatigue or session theft.
+  answer:
+  - B
+  explanation: 'Consider VPN or proxy explanations, but treat unexplained impossible travel as a potential incident: revoke
+    sessions and reset credentials if confirmed.'
+  references:
+  - https://attack.mitre.org/techniques/T1078/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO events should normally be escalated immediately rather than handled as routine? Choose two.
+  choices:
+  - id: A
+    text: Ransomware activity detected on multiple servers
+    explanation: Correct. Widespread, high-impact malware needs incident response.
+  - id: B
+    text: An antivirus signature update completing successfully
+    explanation: Incorrect. That is routine.
+  - id: C
+    text: Signs of data exfiltration from a database holding customer records
+    explanation: Correct. Regulated data may be leaving the organization.
+  - id: D
+    text: A single failed login by a user who then logged in successfully
+    explanation: Incorrect. That is normal behavior.
+  - id: E
+    text: A blocked port scan from the internet against the firewall
+    explanation: Incorrect. That is common background noise unless it is part of a pattern.
+  answer:
+  - A
+  - C
+  explanation: Escalation thresholds consider impact, scope, data sensitivity and whether the attack is ongoing.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0009
+  difficulty: medium
+  type: single
+  question: Why is time synchronization important for a SIEM?
+  choices:
+  - id: A
+    text: Because SIEMs use time as the encryption key
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Because NTP encrypts logs
+    explanation: Incorrect. NTP does not encrypt logs.
+  - id: C
+    text: Correlation across sources depends on accurate timestamps
+    explanation: Correct. Event order determines whether rules fire.
+  - id: D
+    text: Because the SIEM refuses to store any logs that were generated during daylight saving time changes
+    explanation: Incorrect. Not a real limitation.
+  answer:
+  - C
+  explanation: NTP on all sources and normalizing time zones (often to UTC) make timelines reliable.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0010
+  difficulty: medium
+  type: single
+  question: A SIEM generates 3,000 alerts a day, and analysts ignore most of them. What is the best improvement?
+  choices:
+  - id: A
+    text: Hire more analysts and keep every rule unchanged
+    explanation: Incorrect. Staffing does not fix noisy rules.
+  - id: B
+    text: Increase log retention
+    explanation: Incorrect. Retention does not reduce noise.
+  - id: C
+    text: Turn off all alerts and review logs manually once a month when analysts have spare time
+    explanation: Incorrect. This loses timely detection.
+  - id: D
+    text: Tune rules and add context so alerts are fewer and more accurate
+    explanation: Correct. Alert fatigue causes real incidents to be missed.
+  answer:
+  - D
+  explanation: Tuning, enrichment with asset and identity data, risk-based alerting and SOAR automation reduce noise.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0011
+  difficulty: medium
+  type: single
+  question: 'Exhibit: web server access log lines. What do they suggest?'
+  exhibit: |
+    203.0.113.55 - - [28/Dec/2026:13:01:02] "GET /search?q=shoes HTTP/1.1" 200
+    203.0.113.55 - - [28/Dec/2026:13:01:05] "GET /search?q=shoes'%20OR%201=1-- HTTP/1.1" 500
+    203.0.113.55 - - [28/Dec/2026:13:01:07] "GET /search?q=shoes'%20UNION%20SELECT%20username,password%20FROM%20users-- HTTP/1.1" 200
+  choices:
+  - id: A
+    text: A user searching for shoes using several different spellings and getting normal search results each time
+    explanation: Incorrect. The payloads are SQL syntax, not spellings.
+  - id: B
+    text: A cross-site scripting attack
+    explanation: Incorrect. No script payload is present.
+  - id: C
+    text: SQL injection attempts, possibly successful given the 200 on the UNION query
+    explanation: Correct. The payloads target the database.
+  - id: D
+    text: A DDoS attack
+    explanation: Incorrect. Three requests are not a flood.
+  answer:
+  - C
+  explanation: Escalate, check database logs, block the source and fix the code with parameterized queries. A WAF can provide
+    interim protection.
+  references:
+  - https://owasp.org/www-community/attacks/SQL_Injection
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0012
+  difficulty: medium
+  type: single
+  question: What is the main benefit of normalizing logs in a SIEM?
+  choices:
+  - id: A
+    text: It compresses log files so that they take up less disk space in the archive tier of the SIEM
+    explanation: Incorrect. Compression is separate.
+  - id: B
+    text: It deletes duplicate users
+    explanation: Incorrect. Not normalization.
+  - id: C
+    text: It encrypts log data
+    explanation: Incorrect. Not normalization.
+  - id: D
+    text: Fields from different vendors map to a common schema for searching and correlation
+    explanation: Correct. Rules work across sources.
+  answer:
+  - D
+  explanation: Normalization turns "src", "source_ip" and "client" into one field, making queries and rules consistent.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0013
+  difficulty: medium
+  type: single
+  question: Which SOAR action is generally safe to automate fully without analyst approval?
+  choices:
+  - id: A
+    text: Enriching an alert with IP reputation and asset owner details
+    explanation: Correct. Enrichment gathers information and changes nothing.
+  - id: B
+    text: Shutting down production database servers
+    explanation: Incorrect. High business impact needs approval.
+  - id: C
+    text: Permanently deleting user accounts involved in any alert, including alerts that are false positives
+    explanation: Incorrect. Destructive actions need review.
+  - id: D
+    text: Blocking an entire cloud provider's IP range
+    explanation: Incorrect. Collateral damage is likely.
+  answer:
+  - A
+  explanation: Automate low-risk, high-volume steps first; require human approval for actions with business impact.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0014
+  difficulty: medium
+  type: single
+  question: A user reports that their mouse moves by itself and windows open without input. What should the help desk do first?
+  choices:
+  - id: A
+    text: Wait to see if it happens again tomorrow
+    explanation: Incorrect. Delay allows the attacker to continue.
+  - id: B
+    text: Tell the user to keep working and buy a new mouse from the office supply catalog in the meantime
+    explanation: Incorrect. This ignores a strong indicator.
+  - id: C
+    text: Reboot and clear the browser cache
+    explanation: Incorrect. This may destroy evidence and not stop the attacker.
+  - id: D
+    text: Disconnect the PC from the network and escalate as a possible remote-access compromise
+    explanation: Correct. Remote control by an attacker must be contained quickly.
+  answer:
+  - D
+  explanation: User reports are an important detection source. Help desk runbooks should include security escalation triggers.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0015
+  difficulty: hard
+  type: single
+  question: 'Exhibit: flow records from a SIEM. Which host should be investigated first?'
+  exhibit: |
+    Src            Dst              Port  Bytes      Duration
+    10.2.5.30      10.2.0.10        445   2 MB       12s
+    10.2.5.44      203.0.113.180    53    850 MB     6h
+    10.2.5.51      10.2.0.25        443   15 MB      3m
+    10.2.5.62      198.51.100.20    443   40 MB      20m
+  choices:
+  - id: A
+    text: 10.2.5.62, because 40 MB of HTTPS over twenty minutes to an external site is always data theft
+    explanation: Incorrect. This is plausible normal web traffic.
+  - id: B
+    text: 10.2.5.30
+    explanation: Incorrect. A short SMB session to an internal server is normal.
+  - id: C
+    text: 10.2.5.44
+    explanation: Correct. 850 MB of DNS-port traffic over 6 hours to an external IP is not normal DNS.
+  - id: D
+    text: 10.2.5.51
+    explanation: Incorrect. Internal HTTPS of 15 MB is typical.
+  answer:
+  - C
+  explanation: DNS is low-volume. Large or long DNS sessions to a non-resolver destination suggest tunneling or exfiltration.
+  references:
+  - https://attack.mitre.org/techniques/T1048/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0016
+  difficulty: hard
+  type: multiple
+  question: Which TWO conditions should trigger escalation from Tier 1 even when the alert severity is "medium"? Choose two.
+  choices:
+  - id: A
+    text: The user is in the marketing department
+    explanation: Incorrect. Department alone is not a trigger.
+  - id: B
+    text: The affected asset is a domain controller or another critical system
+    explanation: Correct. Asset criticality raises impact.
+  - id: C
+    text: The activity matches a known active campaign against the sector
+    explanation: Correct. Threat context raises likelihood.
+  - id: D
+    text: The alert happened during business hours
+    explanation: Incorrect. Timing alone is not a trigger.
+  - id: E
+    text: The alert includes an IP address
+    explanation: Incorrect. Most alerts do.
+  answer:
+  - B
+  - C
+  explanation: Escalation decisions combine technical severity with asset value, data sensitivity, threat intelligence and
+    scope.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0017
+  difficulty: hard
+  type: single
+  question: A SOAR playbook automatically disables accounts when a phishing link click is detected. One day, 300 accounts
+    are disabled because a legitimate newsletter link matched a bad indicator. What should be changed?
+  choices:
+  - id: A
+    text: Keep the playbook as is, since disabling accounts is always safe
+    explanation: Incorrect. Mass disabling disrupts business.
+  - id: B
+    text: Add verification and approval gates for high-impact actions and better indicator quality
+    explanation: Correct. Automation needs safeguards.
+  - id: C
+    text: Remove the SIEM entirely so that no playbook can ever run against a user account again
+    explanation: Incorrect. Removing detection is an overreaction.
+  - id: D
+    text: Disable MFA for all users
+    explanation: Incorrect. Unrelated and harmful.
+  answer:
+  - B
+  explanation: Test playbooks, define thresholds and scopes, and keep humans in the loop for destructive steps.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0018
+  difficulty: hard
+  type: single
+  question: An IDS alert shows a known exploit against an internal server, but the server is not vulnerable to it (patched
+    OS, different software). How should it be classified?
+  choices:
+  - id: A
+    text: A false positive, which means the source of the traffic can be ignored without any further checks
+    explanation: Incorrect. The attempt itself was real.
+  - id: B
+    text: A system crash
+    explanation: Incorrect. No crash is described.
+  - id: C
+    text: A false negative
+    explanation: Incorrect. An alert was raised.
+  - id: D
+    text: True positive for the attempt, low impact; still check for a compromised source
+    explanation: Correct. The attack was real but could not succeed against this target.
+  answer:
+  - D
+  explanation: Distinguish attempt from success. An internal source of exploit traffic may itself be compromised and needs
+    investigation.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0019
+  difficulty: hard
+  type: single
+  question: Which approach detects an attacker using valid stolen credentials, which signature-based tools often miss?
+  choices:
+  - id: A
+    text: User and entity behavior analytics (UEBA) comparing activity to each user's baseline
+    explanation: Correct. Unusual behavior stands out even with valid credentials.
+  - id: B
+    text: Antivirus signatures, updated hourly, that recognize every stolen password as soon as it is used
+    explanation: Incorrect. Signatures do not recognize credentials.
+  - id: C
+    text: Increasing password length
+    explanation: Incorrect. This helps prevention, not detection of stolen credentials.
+  - id: D
+    text: Blocking all logins outside the office
+    explanation: Incorrect. It may help but is not detection and breaks remote work.
+  answer:
+  - A
+  explanation: UEBA looks for anomalies in time, location, access volume, resources touched and privilege use.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0020
+  difficulty: hard
+  type: single
+  question: 'Exhibit: Windows events collected by the SIEM from a file server within two minutes. What is the most likely
+    activity?'
+  exhibit: |
+    4663  Object access  User: CORP\j.roe  File: \\fs01\finance\*.xlsx  Access: WriteData   count=1,240
+    4663  Object access  User: CORP\j.roe  File: \\fs01\finance\*.locked Access: WriteData  count=1,240
+    4660  Object deleted User: CORP\j.roe  count=1,240
+  choices:
+  - id: A
+    text: A normal backup job copying files to tape
+    explanation: Incorrect. Backups read files; they do not rewrite and delete them.
+  - id: B
+    text: A user opening one spreadsheet
+    explanation: Incorrect. Counts are in the thousands.
+  - id: C
+    text: An antivirus quick scan
+    explanation: Incorrect. Scans read files; they do not rename them.
+  - id: D
+    text: Ransomware running under j.roe's account, encrypting and renaming files
+    explanation: Correct. Mass rewrite, new extension and deletions in minutes is a ransomware pattern.
+  answer:
+  - D
+  explanation: Isolate the host where j.roe is logged on, disable the account's sessions and start incident response. File
+    auditing and canary files speed detection.
+  references:
+  - https://attack.mitre.org/techniques/T1486/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0021
+  difficulty: hard
+  type: single
+  question: Why might a security team keep both full packet capture for a short period and flow records for a long period?
+  choices:
+  - id: A
+    text: Packets give detail for recent incidents; flows give long-term visibility at low cost
+    explanation: Correct. Each fits a different investigation need.
+  - id: B
+    text: Because regulations require packet capture to be deleted within one hour of collection in all countries
+    explanation: Incorrect. No such universal rule exists.
+  - id: C
+    text: Because flow records contain more data than packet capture
+    explanation: Incorrect. Flows contain less data.
+  - id: D
+    text: Because packet capture cannot be searched
+    explanation: Incorrect. Captures can be searched and filtered.
+  answer:
+  - A
+  explanation: Retention design balances investigative value, storage cost and privacy requirements.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0022
+  difficulty: medium
+  type: single
+  question: Which log entry most clearly indicates a successful brute-force attack?
+  choices:
+  - id: A
+    text: An account lockout followed by no further activity
+    explanation: Incorrect. The attack failed.
+  - id: B
+    text: Many failed logins for an account, then a success from the same source
+    explanation: Correct. Failures followed by success suggest a guessed password.
+  - id: C
+    text: A single successful login from the user's usual workstation at the usual time on a weekday
+    explanation: Incorrect. This is normal.
+  - id: D
+    text: A password change by the help desk after a ticket
+    explanation: Incorrect. This is routine with a ticket.
+  answer:
+  - B
+  explanation: Correlation rules often look for N failures followed by a success within a time window from the same source.
+  references:
+  - https://attack.mitre.org/techniques/T1110/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0023
+  difficulty: easy
+  type: single
+  question: Which tool is commonly used by analysts to open and inspect packet capture (pcap) files graphically?
+  choices:
+  - id: A
+    text: Disk Management
+    explanation: Incorrect. It manages disks.
+  - id: B
+    text: Notepad
+    explanation: Incorrect. It cannot decode binary captures.
+  - id: C
+    text: Wireshark
+    explanation: Correct. Wireshark decodes protocols and supports filtering.
+  - id: D
+    text: Event Viewer, which can open pcap files from the Security log
+    explanation: Incorrect. Event Viewer reads Windows event logs.
+  answer:
+  - C
+  explanation: Display filters (for example http.request or dns) help analysts find relevant packets quickly.
+  references:
+  - https://www.wireshark.org/docs/wsug_html_chunked/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-5.1-q0024
+  difficulty: medium
+  type: single
+  question: A SIEM dashboard shows that log volume from the edge firewall has dropped to zero, while internet traffic continues
+    normally. What does this most likely indicate?
+  choices:
+  - id: A
+    text: The firewall has been removed
+    explanation: Incorrect. Traffic still passes through.
+  - id: B
+    text: The internet is completely quiet and no attacks are happening against the organization at the moment
+    explanation: Incorrect. Traffic continues, so events are still occurring.
+  - id: C
+    text: Log forwarding has failed or was disabled, creating a blind spot
+    explanation: Correct. Traffic continues, but visibility is lost.
+  - id: D
+    text: The SIEM license has been upgraded
+    explanation: Incorrect. Not related.
+  answer:
+  - C
+  explanation: Monitor log source health. Missing logs can be a technical failure or an attacker disabling logging.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
