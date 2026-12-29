@@ -1,0 +1,524 @@
+certification: ccnacbr-200-201-v1.2
+topic: 5.6.b
+questions:
+- id: ccnacbr-200-201-v1.2-5.6.b-q0001
+  difficulty: easy
+  type: single
+  question: In SP 800-86, what does preserving data integrity during collection mean?
+  choices:
+  - id: A
+    text: Ensuring the evidence is not altered from the moment it is acquired
+    explanation: Correct. Integrity means the data remains unchanged.
+  - id: B
+    text: Making sure the evidence is encrypted so that nobody can read it, including the investigators
+    explanation: Incorrect. Encryption is about confidentiality.
+  - id: C
+    text: Collecting as much data as possible from every system in the organization
+    explanation: Incorrect. Volume is not integrity.
+  - id: D
+    text: Keeping evidence available 24/7
+    explanation: Incorrect. Availability, not integrity.
+  answer:
+  - A
+  explanation: Integrity is demonstrated with hashes, write blockers and documented handling.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0002
+  difficulty: easy
+  type: single
+  question: Which device prevents a forensic workstation from writing to a suspect drive during imaging?
+  choices:
+  - id: A
+    text: A passive network tap
+    explanation: Incorrect. Copies network traffic.
+  - id: B
+    text: A KVM switch
+    explanation: Incorrect. Shares keyboard and display.
+  - id: C
+    text: A UPS
+    explanation: Incorrect. Provides power.
+  - id: D
+    text: A write blocker
+    explanation: Correct. Hardware or software write blockers allow reads only.
+  answer:
+  - D
+  explanation: Write blockers stop the OS from modifying the source, for example by updating metadata.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0003
+  difficulty: easy
+  type: single
+  question: Which hash algorithm is a sound choice today for verifying forensic images?
+  choices:
+  - id: A
+    text: CRC-32
+    explanation: Incorrect. A checksum for accidental errors, not tampering.
+  - id: B
+    text: ROT13
+    explanation: Incorrect. A trivial cipher, not a hash.
+  - id: C
+    text: SHA-256
+    explanation: Correct. Widely used and collision resistant.
+  - id: D
+    text: Base64
+    explanation: Incorrect. An encoding.
+  answer:
+  - C
+  explanation: Many tools still compute MD5 and SHA-1 for compatibility, but SHA-256 is preferred for integrity.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0004
+  difficulty: easy
+  type: single
+  question: When should the hash of a disk image be compared with the hash of the source drive?
+  choices:
+  - id: A
+    text: Only once, years later when the case goes to court and the judge requests it
+    explanation: Incorrect. Verify at acquisition and transfers.
+  - id: B
+    text: Right after acquisition, and again whenever the evidence is copied or examined
+    explanation: Correct. Repeated verification proves it is unchanged.
+  - id: C
+    text: Never; hashes are informational only
+    explanation: Incorrect. They prove integrity.
+  - id: D
+    text: Only if the drive is encrypted
+    explanation: Incorrect. Always.
+  answer:
+  - B
+  explanation: Matching hashes show the copy is exact and unchanged over time.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0005
+  difficulty: easy
+  type: single
+  question: Why do examiners work on a verified copy rather than the original media for analysis?
+  choices:
+  - id: A
+    text: Because the original media is always too slow to read with forensic software
+    explanation: Incorrect. Speed is not the main reason.
+  - id: B
+    text: Because copies contain more data than the original
+    explanation: Incorrect. Copies are identical.
+  - id: C
+    text: Because originals are always encrypted
+    explanation: Incorrect. Not always.
+  - id: D
+    text: Analysis tools may change data, and the original must remain pristine
+    explanation: Correct. Working copies protect the original.
+  answer:
+  - D
+  explanation: SP 800-86 recommends examining copies and keeping originals preserved.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0006
+  difficulty: easy
+  type: single
+  question: Which record should store the evidence hash value so that it cannot be silently changed along with the evidence?
+  choices:
+  - id: A
+    text: The chain of custody form or case record kept separately
+    explanation: Correct. Storing the hash outside the evidence allows independent verification.
+  - id: B
+    text: A text file inside the same image directory that anyone with access can edit
+    explanation: Incorrect. It could be changed together with the image.
+  - id: C
+    text: The suspect's email
+    explanation: Incorrect. Inappropriate.
+  - id: D
+    text: Nowhere; memorize it
+    explanation: Incorrect. No record.
+  answer:
+  - A
+  explanation: Record hashes in independent documentation such as custody forms and the incident ticket.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0007
+  difficulty: medium
+  type: single
+  question: Refer to the exhibit. What does the result indicate?
+  exhibit: |
+    acquired 2026-12-20  sha256(source /dev/sdb) = 4f1c...a9e2
+    acquired 2026-12-20  sha256(sdb.img)         = 4f1c...a9e2
+    verified 2026-12-28  sha256(sdb.img)         = 77d0...13bc
+  choices:
+  - id: A
+    text: The image is still valid because the first two hashes matched on the day it was acquired
+    explanation: Incorrect. Later mismatch breaks integrity.
+  - id: B
+    text: The image changed after acquisition and its integrity is in doubt
+    explanation: Correct. A different hash means the data changed.
+  - id: C
+    text: SHA-256 produces different values each time it runs on the same data
+    explanation: Incorrect. Hashes are deterministic.
+  - id: D
+    text: The source drive changed, so the image is more accurate
+    explanation: Incorrect. The image is what changed.
+  answer:
+  - B
+  explanation: Investigate the custody record and fall back to a verified copy; document the discrepancy.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0008
+  difficulty: medium
+  type: single
+  question: Why is MD5 alone no longer recommended for proving evidence integrity in contested cases?
+  choices:
+  - id: A
+    text: Because MD5 cannot hash files larger than 4 GB, which excludes most disk images
+    explanation: Incorrect. No such limit.
+  - id: B
+    text: Because MD5 encrypts the data
+    explanation: Incorrect. It is a hash.
+  - id: C
+    text: Practical collision attacks exist
+    explanation: Correct. Collision weakness reduces confidence.
+  - id: D
+    text: Because MD5 is too slow for modern disks
+    explanation: Incorrect. Speed is not the issue.
+  answer:
+  - C
+  explanation: Use SHA-256 (often alongside MD5/SHA-1 for legacy tools).
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO practices support data integrity during disk acquisition? (Choose two.)
+  choices:
+  - id: A
+    text: Using a write blocker between the suspect drive and the forensic workstation
+    explanation: Correct. Prevents modification.
+  - id: B
+    text: Mounting the suspect drive read-write to check its contents first
+    explanation: Incorrect. Can change data.
+  - id: C
+    text: Running a defragmenter on the suspect drive
+    explanation: Incorrect. Changes data.
+  - id: D
+    text: Hashing source and image and recording both values
+    explanation: Correct. Proves the copy is exact.
+  - id: E
+    text: Booting the suspect operating system to look at files
+    explanation: Incorrect. Changes data.
+  answer:
+  - A
+  - D
+  explanation: Write protection plus verification are the basics of integrity.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0010
+  difficulty: medium
+  type: single
+  question: Volatile memory cannot be re-acquired to produce the same hash later. How is integrity shown for a memory capture?
+  choices:
+  - id: A
+    text: By capturing memory a second time and checking that both captures have the same hash
+    explanation: Incorrect. Memory changes, so hashes will differ.
+  - id: B
+    text: Hash the capture immediately after acquisition and verify that hash on every copy
+    explanation: Correct. Integrity is shown from acquisition onward.
+  - id: C
+    text: Memory captures cannot be used as evidence
+    explanation: Incorrect. They can.
+  - id: D
+    text: By printing the memory image
+    explanation: Incorrect. Impractical and not integrity.
+  answer:
+  - B
+  explanation: For volatile data, the acquisition hash and documentation of the collection process establish integrity.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0011
+  difficulty: medium
+  type: single
+  question: Which statement about software write blockers is correct?
+  choices:
+  - id: A
+    text: They are always superior to hardware write blockers because they cannot have bugs
+    explanation: Incorrect. Software can have bugs.
+  - id: B
+    text: They make imaging unnecessary
+    explanation: Incorrect. Imaging is still needed.
+  - id: C
+    text: They encrypt the suspect drive
+    explanation: Incorrect. Not their function.
+  - id: D
+    text: They prevent writes at the OS or driver level and must be tested
+    explanation: Correct. Validated configuration is important.
+  answer:
+  - D
+  explanation: Both hardware and software write blockers are used; their behaviour should be validated.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0012
+  difficulty: medium
+  type: single
+  question: Why does SP 800-86 recommend using trusted, validated forensic tools?
+  choices:
+  - id: A
+    text: Because validated tools automatically convict the suspect in court
+    explanation: Incorrect. Tools do not determine guilt.
+  - id: B
+    text: Because they are free
+    explanation: Incorrect. Cost is irrelevant.
+  - id: C
+    text: Results must be reliable and repeatable
+    explanation: Correct. Validated tools increase confidence.
+  - id: D
+    text: Because untrusted tools are faster
+    explanation: Incorrect. Not a reason.
+  answer:
+  - C
+  explanation: Tool validation is part of demonstrating integrity and accuracy.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0013
+  difficulty: medium
+  type: single
+  question: An examiner copies an image to a second analysis server. What should happen before analysis begins on the copy?
+  choices:
+  - id: A
+    text: Hash the copy and compare it with the recorded acquisition hash
+    explanation: Correct. Confirms the transfer did not alter the data.
+  - id: B
+    text: Nothing, because network transfers never alter data and checking is wasted time
+    explanation: Incorrect. Errors and tampering are possible.
+  - id: C
+    text: Compress the copy with a lossy algorithm
+    explanation: Incorrect. Lossy compression alters data.
+  - id: D
+    text: Rename the file to hide it
+    explanation: Incorrect. Not integrity.
+  answer:
+  - A
+  explanation: Every transfer is a point where integrity must be re-verified and documented.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0014
+  difficulty: medium
+  type: single
+  question: How do logs forwarded to a central server support integrity better than logs kept only on the compromised host?
+  choices:
+  - id: A
+    text: Central servers automatically sign every log line with a court-approved certificate
+    explanation: Incorrect. Not automatic.
+  - id: B
+    text: The attacker cannot easily change the copies already forwarded
+    explanation: Correct. Off-host copies resist tampering.
+  - id: C
+    text: Central logs are always more detailed
+    explanation: Incorrect. Not necessarily.
+  - id: D
+    text: Local logs are encrypted and cannot be read
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: Attackers often clear local logs; forwarded and protected logs preserve the record.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0015
+  difficulty: medium
+  type: single
+  question: Which practice protects the integrity of collected log files during an investigation?
+  choices:
+  - id: A
+    text: Editing the logs to remove noise and duplicates before saving the only copy to the case folder
+    explanation: Incorrect. Alters evidence.
+  - id: B
+    text: Emailing logs to personal accounts
+    explanation: Incorrect. Uncontrolled.
+  - id: C
+    text: Storing hashes of exported files and keeping them on write-once or access-controlled storage
+    explanation: Correct. Detects and prevents modification.
+  - id: D
+    text: Converting logs to images
+    explanation: Incorrect. Not an integrity control.
+  answer:
+  - C
+  explanation: Filtering is done on working copies; originals remain untouched and hashed.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0016
+  difficulty: medium
+  type: single
+  question: An analyst opened a file directly on the suspect drive without a write blocker. What is the main concern?
+  choices:
+  - id: A
+    text: Timestamps and metadata may have changed
+    explanation: Correct. Access can modify metadata such as last-access times.
+  - id: B
+    text: The file will be encrypted by the operating system as soon as it is opened
+    explanation: Incorrect. Not true.
+  - id: C
+    text: The drive will be erased
+    explanation: Incorrect. Not true.
+  - id: D
+    text: The analyst's account will be locked
+    explanation: Incorrect. Not relevant.
+  answer:
+  - A
+  explanation: Document the action and its likely effects; integrity concerns must be disclosed.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO pieces of information should accompany a hash value in documentation to make it meaningful? (Choose
+    two.)
+  choices:
+  - id: A
+    text: The hash algorithm used
+    explanation: Correct. Without the algorithm, the value cannot be verified.
+  - id: B
+    text: The analyst's favourite color
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: The price of the drive
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: The weather on the day of acquisition
+    explanation: Incorrect. Irrelevant.
+  - id: E
+    text: What exactly was hashed and when, by whom
+    explanation: Correct. Identifies the object and context.
+  answer:
+  - A
+  - E
+  explanation: Algorithm, object, time and person make the hash verifiable and attributable.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0018
+  difficulty: hard
+  type: single
+  question: A drive has bad sectors and imaging tools fill unreadable areas with zeros. How does this affect integrity verification?
+  choices:
+  - id: A
+    text: The image must be discarded because only perfect matches are ever acceptable as evidence
+    explanation: Incorrect. Documented imperfect acquisitions can still be used.
+  - id: B
+    text: Hashing should be skipped
+    explanation: Incorrect. Hashing is still needed.
+  - id: C
+    text: The source should be reformatted and imaged again
+    explanation: Incorrect. Destroys evidence.
+  - id: D
+    text: Source and image hashes may not match; document the errors and hash the image as acquired
+    explanation: Correct. Errors must be logged and the image hash established.
+  answer:
+  - D
+  explanation: Acquisition logs record read errors; the image hash then protects integrity from that point.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0019
+  difficulty: hard
+  type: single
+  question: Why might an examiner calculate hashes of individual files as well as the whole image?
+  choices:
+  - id: A
+    text: Because the image hash becomes invalid once the image is mounted read-only for analysis
+    explanation: Incorrect. Read-only mounting does not change the image.
+  - id: B
+    text: Because file hashes replace the need for an image hash
+    explanation: Incorrect. Both serve different purposes.
+  - id: C
+    text: Because file hashes encrypt the files
+    explanation: Incorrect. Not encryption.
+  - id: D
+    text: File hashes let specific items be verified and checked against known-good or known-bad sets
+    explanation: Correct. Supports filtering and reporting.
+  answer:
+  - D
+  explanation: Known-file filtering with reference hash sets speeds examination; file hashes also support reporting of specific
+    artefacts.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0020
+  difficulty: hard
+  type: single
+  question: An image file is stored on a share where several analysts have write access. Which control best protects integrity?
+  choices:
+  - id: A
+    text: Asking analysts to promise not to change the file and trusting that everyone remembers
+    explanation: Incorrect. Not a control.
+  - id: B
+    text: Renaming the file each day
+    explanation: Incorrect. Not an integrity control.
+  - id: C
+    text: Read-only storage for the master image, with analysts working on their own verified copies
+    explanation: Correct. Removes the chance of accidental changes.
+  - id: D
+    text: Deleting the image after each analyst finishes
+    explanation: Incorrect. Loses evidence.
+  answer:
+  - C
+  explanation: Access control plus hashing protects evidence integrity.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about integrity of evidence from cloud services is most accurate?
+  choices:
+  - id: A
+    text: Cloud data is always trustworthy, so integrity checks are not needed for provider exports
+    explanation: Incorrect. Checks are still needed.
+  - id: B
+    text: Hash exported data on receipt and record provider metadata
+    explanation: Correct. Integrity starts at receipt; provider records add context.
+  - id: C
+    text: Cloud data can never be used as evidence
+    explanation: Incorrect. It can.
+  - id: D
+    text: Integrity is guaranteed only if the data is printed
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: Document the export method, time, source and hash; request provider integrity information where available.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.6.b-q0022
+  difficulty: hard
+  type: single
+  question: During testimony, opposing counsel asks how the examiner knows the image analysed is the one collected. Which
+    evidence answers this best?
+  choices:
+  - id: A
+    text: Matching hashes at acquisition and each step, plus an unbroken custody record
+    explanation: Correct. Integrity and custody together prove identity of evidence.
+  - id: B
+    text: The examiner's long experience and strong personal memory of handling this particular case
+    explanation: Incorrect. Not objective proof.
+  - id: C
+    text: The file name of the image
+    explanation: Incorrect. Names can be changed.
+  - id: D
+    text: The image's file size
+    explanation: Incorrect. Size alone does not prove identity.
+  answer:
+  - A
+  explanation: Hashes prove content identity; custody records prove handling.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
