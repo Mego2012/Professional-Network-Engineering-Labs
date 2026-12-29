@@ -1,0 +1,32 @@
+id: secplus-lab-02-02-message-attachment-browser-vectors
+title: "Threat vectors you can see: message, image, attachment, browser and human-based lures (safe artefact pack)"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 90
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.3 Describe threat vectors and sources (message, image, attachment, browser, human-based)"
+objectives:
+  - "comptia-security-plus-sy0-801:2.3.b"
+  - "comptia-security-plus-sy0-801:2.3.c"
+  - "comptia-security-plus-sy0-801:2.3.d"
+  - "comptia-security-plus-sy0-801:2.3.e"
+  - "comptia-security-plus-sy0-801:2.3.k"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) with Python 3.10+ (standard library only)"
+  - "Optional free analysis tools on the same VM: oletools (olevba, rtfobj), pdfid.py, zbar-tools (zbarimg), qrencode"
+summary: >-
+  Generate thirteen harmless lure artefacts (phishing email with tracking pixel, SMS/RCS/IM/collaboration messages,
+  QR payload, fake CAPTCHA page, scripted SVG, RTF with embedded object, PDF with OpenAction JavaScript, macro-enabled
+  document, over-privileged browser extension, insecure session cookie, watering-hole proxy log, visitor and
+  contractor badge log) and classify each by threat vector using a static scanner and free tools.
+nodes:
+  - {name: ANALYSIS, type: workstation, image: "Ubuntu 24.04 + Python 3 (+ oletools, pdfid, zbar optional)",
+     role: "Isolated analysis VM 10.2.10.60, no Internet", config: scripts/scan_artefacts.py}
+  - {name: SW1, type: switch, image: "Hypervisor host-only network", role: "Isolated segment"}
+links:
+  - {a: "ANALYSIS:eth0", b: "SW1:port1", subnet: "10.2.10.0/24"}
