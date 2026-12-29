@@ -1,0 +1,510 @@
+certification: ccnacbr-200-201-v1.2
+topic: '2.8'
+questions:
+- id: ccnacbr-200-201-v1.2-2.8-q0001
+  difficulty: easy
+  type: single
+  question: What is a buffer overflow?
+  choices:
+  - id: A
+    text: Writing more data to a memory buffer than it can hold, overwriting adjacent memory
+    explanation: Correct. Overwritten memory can change program flow.
+  - id: B
+    text: Filling a disk with log files until the operating system stops writing new events
+    explanation: Incorrect. That is resource exhaustion.
+  - id: C
+    text: Flooding a network link
+    explanation: Incorrect. That is DoS.
+  - id: D
+    text: Sending phishing e-mails
+    explanation: Incorrect. That is social engineering.
+  answer:
+  - A
+  explanation: Overflows can allow arbitrary code execution.
+  references: &id001
+  - https://attack.mitre.org/tactics/TA0011/
+  - https://attack.mitre.org/techniques/T1486/
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0002
+  difficulty: easy
+  type: single
+  question: What is command and control (C2)?
+  choices:
+  - id: A
+    text: The process an administrator uses to approve changes to production systems
+    explanation: Incorrect. That is change management.
+  - id: B
+    text: A firewall rule set
+    explanation: Incorrect. Not C2.
+  - id: C
+    text: A backup system
+    explanation: Incorrect. Not C2.
+  - id: D
+    text: The channel attackers use to send instructions to and receive data from compromised hosts
+    explanation: Correct. C2 controls implants.
+  answer:
+  - D
+  explanation: Detecting C2 breaks the attacker's control.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0003
+  difficulty: easy
+  type: single
+  question: What is ransomware?
+  choices:
+  - id: A
+    text: Software that displays unwanted advertisements in the web browser of the infected user
+    explanation: Incorrect. That is adware.
+  - id: B
+    text: Malware that hides its presence by modifying the kernel
+    explanation: Incorrect. That is a rootkit.
+  - id: C
+    text: Malware that encrypts or steals data and demands payment
+    explanation: Correct. It extorts victims.
+  - id: D
+    text: A program that records keystrokes
+    explanation: Incorrect. That is a keylogger.
+  answer:
+  - C
+  explanation: Modern ransomware often combines encryption with data theft (double extortion).
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0004
+  difficulty: easy
+  type: single
+  question: Which type of malware spreads by itself across networks without user action?
+  choices:
+  - id: A
+    text: Trojan
+    explanation: Incorrect. Trojans need a user to run them.
+  - id: B
+    text: Worm
+    explanation: Correct. Worms self-propagate.
+  - id: C
+    text: Adware
+    explanation: Incorrect. Adware shows ads.
+  - id: D
+    text: Spyware
+    explanation: Incorrect. Spyware collects information.
+  answer:
+  - B
+  explanation: Worms exploit network services to spread rapidly.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0005
+  difficulty: easy
+  type: single
+  question: What is a Trojan?
+  choices:
+  - id: A
+    text: Malware that replicates by inserting copies of itself into other executable files on disk
+    explanation: Incorrect. That is a virus.
+  - id: B
+    text: Malware disguised as legitimate software
+    explanation: Correct. Users are tricked into running it.
+  - id: C
+    text: A network scanning tool
+    explanation: Incorrect. Not malware by itself.
+  - id: D
+    text: A firewall feature
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Trojans often deliver remote access tools.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0006
+  difficulty: easy
+  type: single
+  question: What does a rootkit do?
+  choices:
+  - id: A
+    text: Hides malicious activity by modifying the operating system
+    explanation: Correct. Rootkits conceal processes, files and connections.
+  - id: B
+    text: Encrypts files and displays a ransom note with payment instructions to the victim
+    explanation: Incorrect. That is ransomware.
+  - id: C
+    text: Shows pop-up ads
+    explanation: Incorrect. That is adware.
+  - id: D
+    text: Floods networks
+    explanation: Incorrect. That is DoS.
+  answer:
+  - A
+  explanation: Rootkits make host-based detection harder.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0007
+  difficulty: medium
+  type: single
+  question: Which protection makes buffer overflow exploitation harder by randomizing memory locations?
+  choices:
+  - id: A
+    text: Data loss prevention scanning of outbound e-mail for sensitive content
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Port security
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: NAT
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Address space layout randomization (ASLR)
+    explanation: Correct. Attackers cannot predict addresses.
+  answer:
+  - D
+  explanation: ASLR is combined with DEP/NX and stack canaries.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0008
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What does the EDR data indicate?
+  exhibit: |
+    02:10 winword.exe -> powershell.exe -nop -w hidden -enc SQBFAFgA...
+    02:10 powershell.exe -> connects 203.0.113.12:443 every 60 s
+    03:45 powershell.exe -> vssadmin delete shadows /all /quiet
+    03:46 thousands of files renamed *.locked
+  choices:
+  - id: A
+    text: A routine Office update that changed file extensions as part of a planned upgrade by IT
+    explanation: Incorrect. Updates do not delete shadow copies.
+  - id: B
+    text: A worm spreading via SMB
+    explanation: Incorrect. No SMB propagation shown.
+  - id: C
+    text: A macro document led to C2 and then ransomware that deleted shadow copies
+    explanation: Correct. The chain shows delivery, C2, recovery inhibition and encryption.
+  - id: D
+    text: A failed buffer overflow
+    explanation: Incorrect. The chain shows successful execution.
+  answer:
+  - C
+  explanation: Deleting shadow copies before encryption is a common ransomware step.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two network indicators are typical of C2 traffic? (Choose two.)
+  choices:
+  - id: A
+    text: Regular beacons to the same external host
+    explanation: Correct. Periodic check-ins are common.
+  - id: B
+    text: Traffic to the corporate intranet during working hours
+    explanation: Incorrect. Normal.
+  - id: C
+    text: Connections to newly registered or low-reputation domains
+    explanation: Correct. Attackers use fresh infrastructure.
+  - id: D
+    text: DNS queries to the internal resolver for internal names
+    explanation: Incorrect. Normal.
+  - id: E
+    text: NTP synchronization to the internal server
+    explanation: Incorrect. Normal.
+  answer:
+  - A
+  - C
+  explanation: Timing regularity and destination reputation together help find C2 channels.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0010
+  difficulty: medium
+  type: single
+  question: Which ransomware behavior can endpoint protection detect before most files are encrypted?
+  choices:
+  - id: A
+    text: The user opening a single PDF document from a trusted vendor during normal working hours
+    explanation: Incorrect. Normal behavior.
+  - id: B
+    text: A scheduled antivirus update
+    explanation: Incorrect. Normal.
+  - id: C
+    text: Rapid modification of many files with high-entropy content
+    explanation: Correct. Mass encryption is a behavior signature.
+  - id: D
+    text: The workstation connecting to the domain controller
+    explanation: Incorrect. Normal.
+  answer:
+  - C
+  explanation: Behavioral detection and rollback features limit damage.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0011
+  difficulty: medium
+  type: single
+  question: What is fileless malware?
+  choices:
+  - id: A
+    text: Malware that is delivered only on removable media and never touches any network connection
+    explanation: Incorrect. That describes delivery, not fileless execution.
+  - id: B
+    text: Malware that runs mainly in memory and abuses built-in tools such as PowerShell
+    explanation: Correct. Little or nothing is written to disk.
+  - id: C
+    text: Malware with no payload
+    explanation: Incorrect. It has a payload.
+  - id: D
+    text: A virus that deletes files
+    explanation: Incorrect. Not the definition.
+  answer:
+  - B
+  explanation: Memory and script logging help detect fileless attacks.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0012
+  difficulty: medium
+  type: single
+  question: Which data execution prevention concept stops code from running in memory marked as data?
+  choices:
+  - id: A
+    text: DEP / NX (no-execute) bit
+    explanation: Correct. Memory pages for data are not executable.
+  - id: B
+    text: Address resolution protocol inspection that validates ARP replies on the switch
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Stack pivoting
+    explanation: Incorrect. That is an exploitation technique.
+  - id: D
+    text: Spanning tree
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Attackers bypass DEP with return-oriented programming.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0013
+  difficulty: medium
+  type: single
+  question: Why do attackers often use HTTPS or DNS for C2?
+  choices:
+  - id: A
+    text: These protocols are blocked by every firewall, so they are never monitored by security teams
+    explanation: Incorrect. They are usually allowed.
+  - id: B
+    text: They make the malware smaller
+    explanation: Incorrect. Protocol choice does not change size.
+  - id: C
+    text: They cannot be logged
+    explanation: Incorrect. They can be logged.
+  - id: D
+    text: These protocols are usually allowed outbound and blend with normal traffic
+    explanation: Correct. Common protocols avoid suspicion.
+  answer:
+  - D
+  explanation: Defenders inspect DNS and TLS metadata to find C2.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0014
+  difficulty: medium
+  type: single
+  question: What is a keylogger used for?
+  choices:
+  - id: A
+    text: Encrypting the keys stored in the Windows certificate store so that users cannot sign mail
+    explanation: Incorrect. Not a keylogger function.
+  - id: B
+    text: Blocking keyboard input
+    explanation: Incorrect. Not its purpose.
+  - id: C
+    text: Updating keyboard drivers
+    explanation: Incorrect. Not malware.
+  - id: D
+    text: Recording keystrokes to steal credentials
+    explanation: Correct. Keyloggers capture typed data.
+  answer:
+  - D
+  explanation: Keyloggers are often part of remote access trojans.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0015
+  difficulty: medium
+  type: single
+  question: What is the purpose of a dropper?
+  choices:
+  - id: A
+    text: Encrypting all files on the host and leaving a ransom note on the desktop for the user
+    explanation: Incorrect. That is ransomware.
+  - id: B
+    text: Displaying ads
+    explanation: Incorrect. That is adware.
+  - id: C
+    text: Installing or downloading additional malware onto the host
+    explanation: Correct. Droppers deliver payloads.
+  - id: D
+    text: Scanning the network
+    explanation: Incorrect. That is a scanner.
+  answer:
+  - C
+  explanation: Multi-stage infections start with droppers or loaders.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit from a crash dump. What is most likely?
+  exhibit: |
+    Exception: access violation, EIP = 0x41414141
+    Stack contents near ESP: 41 41 41 41 41 41 41 41 ...
+    Input received: 2,048 bytes "A" in username field of service on TCP 9999
+  choices:
+  - id: A
+    text: A normal crash caused by insufficient disk space on the server during the night
+    explanation: Incorrect. The pattern shows input control of EIP.
+  - id: B
+    text: A stack buffer overflow overwrote the return address with attacker input
+    explanation: Correct. EIP contains 0x41 ("A") from the input.
+  - id: C
+    text: A SQL injection attack
+    explanation: Incorrect. The crash is in a native service.
+  - id: D
+    text: A DNS tunneling attempt
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Controlling EIP is a classic sign of exploitable overflows.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two controls best reduce the impact of ransomware? (Choose two.)
+  choices:
+  - id: A
+    text: Paying the ransom quickly
+    explanation: Incorrect. No guarantee and funds attackers.
+  - id: B
+    text: Offline or immutable backups with tested restores
+    explanation: Correct. Recovery without paying.
+  - id: C
+    text: Disabling endpoint protection to improve performance
+    explanation: Incorrect. Increases risk.
+  - id: D
+    text: Network segmentation and least privilege to limit spread
+    explanation: Correct. Limits how far ransomware reaches.
+  - id: E
+    text: Allowing RDP from the internet
+    explanation: Incorrect. A common entry point.
+  answer:
+  - B
+  - D
+  explanation: Preparation, not payment, is the reliable recovery path.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0018
+  difficulty: hard
+  type: single
+  question: An analyst sees a host making DNS queries for random-looking domains every few minutes, most returning NXDOMAIN,
+    with one resolving. What is the most likely explanation?
+  choices:
+  - id: A
+    text: Malware using a domain generation algorithm to find its C2 server
+    explanation: Correct. DGAs try many names until one resolves.
+  - id: B
+    text: A misconfigured browser that is trying to reach the corporate intranet with a typo in the name
+    explanation: Incorrect. Typos are not random and periodic.
+  - id: C
+    text: Normal Windows update behavior
+    explanation: Incorrect. Updates use known domains.
+  - id: D
+    text: A DDoS attack against the DNS server
+    explanation: Incorrect. The pattern is low volume.
+  answer:
+  - A
+  explanation: DGA detection uses entropy and NXDOMAIN rates.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0019
+  difficulty: hard
+  type: single
+  question: Why is lateral movement often the stage where defenders can detect endpoint-based attacks?
+  choices:
+  - id: A
+    text: Attackers use credentials and remote tools in unusual patterns between hosts
+    explanation: Correct. East-west activity creates detectable anomalies.
+  - id: B
+    text: Lateral movement never generates any logs on Windows systems, so it is invisible
+    explanation: Incorrect. It generates logs such as 4624 type 3.
+  - id: C
+    text: Attackers stop all activity during lateral movement
+    explanation: Incorrect. They are active.
+  - id: D
+    text: Lateral movement only happens on Linux
+    explanation: Incorrect. It happens on all OSs.
+  answer:
+  - A
+  explanation: Monitoring remote logons, SMB and WMI use helps detect spread.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about C2 frameworks used in authorized red team engagements and by attackers is correct?
+  choices:
+  - id: A
+    text: Commercial C2 frameworks cannot be detected by any defensive tool because they use encryption
+    explanation: Incorrect. Behavioral and fingerprint detection exist.
+  - id: B
+    text: Red team tools never create network traffic
+    explanation: Incorrect. They do.
+  - id: C
+    text: Attackers do not use C2 frameworks
+    explanation: Incorrect. They often do.
+  - id: D
+    text: The same tools appear in both, so detections should focus on behavior
+    explanation: Correct. Legitimate frameworks are abused by attackers.
+  answer:
+  - D
+  explanation: Behavioral analytics and JA3/JA4 fingerprints help detect framework traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0021
+  difficulty: hard
+  type: single
+  question: An EDR alert shows "lsass.exe memory read by unknown process". What endpoint-based attack is likely?
+  choices:
+  - id: A
+    text: A buffer overflow in the web browser that crashed the browser when visiting a page
+    explanation: Incorrect. Unrelated to LSASS.
+  - id: B
+    text: Adware installation
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Credential dumping to steal password hashes or tickets
+    explanation: Correct. LSASS holds credentials in memory.
+  - id: D
+    text: A DNS amplification attack
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Credential Guard and LSA protection reduce the risk.
+  references:
+  - https://attack.mitre.org/techniques/T1003/001/
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-2.8-q0022
+  difficulty: medium
+  type: single
+  question: Which endpoint behavior is a common persistence method used by malware on Windows?
+  choices:
+  - id: A
+    text: Clearing the browser cache once after a user finishes an online banking session
+    explanation: Incorrect. Not persistence.
+  - id: B
+    text: Adding a Run key in the registry or a scheduled task
+    explanation: Correct. These start the malware automatically.
+  - id: C
+    text: Changing the desktop wallpaper
+    explanation: Incorrect. Not persistence.
+  - id: D
+    text: Opening a PDF
+    explanation: Incorrect. Not persistence.
+  answer:
+  - B
+  explanation: Autoruns and Sysmon registry events help find persistence.
+  references: *id001
+  source: original
