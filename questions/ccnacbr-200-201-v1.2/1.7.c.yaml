@@ -1,0 +1,559 @@
+certification: ccnacbr-200-201-v1.2
+topic: 1.7.c
+questions:
+- id: ccnacbr-200-201-v1.2-1.7.c-q0001
+  difficulty: easy
+  type: single
+  question: What does the CVSS v3.1 Privileges Required (PR) metric describe?
+  choices:
+  - id: A
+    text: The privileges the attacker gains after the exploit succeeds, such as becoming root on the server
+    explanation: Incorrect. Gained privileges are reflected in impact.
+  - id: B
+    text: Whether a user must click a link
+    explanation: Incorrect. That is User Interaction.
+  - id: C
+    text: The level of privileges an attacker must have before successfully exploiting the vulnerability
+    explanation: Correct. PR measures required access before the attack.
+  - id: D
+    text: The privileges of the person scoring the vulnerability
+    explanation: Incorrect. Not relevant.
+  answer:
+  - C
+  explanation: PR values are None, Low and High. The fewer privileges required, the higher the score.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0002
+  difficulty: easy
+  type: single
+  question: Which PR value gives the highest base score?
+  choices:
+  - id: A
+    text: Low (L)
+    explanation: Incorrect. Low is between None and High.
+  - id: B
+    text: None (N)
+    explanation: Correct. No privileges required means easiest exploitation.
+  - id: C
+    text: High (H), because attackers with high privileges can cause the most damage to the system and its data
+    explanation: Incorrect. PR:H lowers the score.
+  - id: D
+    text: Required (R)
+    explanation: Incorrect. R is a User Interaction value.
+  answer:
+  - B
+  explanation: PR:N > PR:L > PR:H in score contribution.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0003
+  difficulty: easy
+  type: single
+  question: An attacker can exploit a web server flaw without logging in. Which PR value applies?
+  choices:
+  - id: A
+    text: None
+    explanation: Correct. Unauthenticated exploitation requires no privileges.
+  - id: B
+    text: High
+    explanation: Incorrect. No admin account is needed.
+  - id: C
+    text: Low, because the attacker must have a network connection to the server, which counts as a basic privilege
+    explanation: Incorrect. Network access is not a privilege in PR terms.
+  - id: D
+    text: Changed
+    explanation: Incorrect. That is a Scope value.
+  answer:
+  - A
+  explanation: Unauthenticated remote flaws are PR:N and are among the most dangerous.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0004
+  difficulty: easy
+  type: single
+  question: A flaw requires the attacker to have an ordinary user account on the application. Which PR value fits?
+  choices:
+  - id: A
+    text: Low
+    explanation: Correct. Basic user privileges correspond to PR:L.
+  - id: B
+    text: High
+    explanation: Incorrect. High requires administrative control.
+  - id: C
+    text: Unchanged
+    explanation: Incorrect. That is a Scope value.
+  - id: D
+    text: None, because ordinary user accounts are easy to create and should not count in CVSS
+    explanation: Incorrect. Any required account counts.
+  answer:
+  - A
+  explanation: PR:L means basic user capabilities affecting settings and files owned by a user.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0005
+  difficulty: easy
+  type: single
+  question: A flaw can only be exploited by an attacker who already has administrator rights on the device. Which PR value
+    fits?
+  choices:
+  - id: A
+    text: None, because administrators are trusted users who are never considered attackers in CVSS scoring
+    explanation: Incorrect. Admin-required flaws are PR:H.
+  - id: B
+    text: Required
+    explanation: Incorrect. Not a PR value.
+  - id: C
+    text: High
+    explanation: Correct. Administrative privileges are PR:H.
+  - id: D
+    text: Low
+    explanation: Incorrect. Low means basic user rights.
+  answer:
+  - C
+  explanation: PR:H flaws still matter, for example when they allow escaping to a higher-trust component, but they score lower.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0006
+  difficulty: easy
+  type: single
+  question: 'What is the vector abbreviation for "privileges required: low"?'
+  choices:
+  - id: A
+    text: PR:R
+    explanation: Incorrect. Not valid.
+  - id: B
+    text: PR:H
+    explanation: Incorrect. H means High.
+  - id: C
+    text: PR:N, because N is used for normal users who do not have any administrative privileges
+    explanation: Incorrect. N means None.
+  - id: D
+    text: PR:L
+    explanation: Correct. L stands for Low.
+  answer:
+  - D
+  explanation: Vector strings show each metric as an abbreviation and a value letter.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0007
+  difficulty: medium
+  type: single
+  question: Calculate the base score for CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H.
+  choices:
+  - id: A
+    text: 9.8, because Privileges Required does not affect the score when scope is unchanged
+    explanation: Incorrect. PR always affects exploitability.
+  - id: B
+    text: '9.9'
+    explanation: Incorrect. That is PR:L with Scope Changed.
+  - id: C
+    text: '8.8'
+    explanation: Correct. Requiring low privileges lowers 9.8 to 8.8.
+  - id: D
+    text: '7.2'
+    explanation: Incorrect. That is PR:H.
+  answer:
+  - C
+  explanation: 'PR weights (scope unchanged): None 0.85, Low 0.62, High 0.27.'
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0008
+  difficulty: medium
+  type: single
+  question: Calculate the base score for CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H.
+  choices:
+  - id: A
+    text: '4.9'
+    explanation: Incorrect. Not the score.
+  - id: B
+    text: '9.8'
+    explanation: Incorrect. That is PR:N.
+  - id: C
+    text: 8.8, because high and low privileges have the same weight in CVSS v3.1 when scope is unchanged
+    explanation: Incorrect. Their weights differ.
+  - id: D
+    text: '7.2'
+    explanation: Correct. High privileges lower the score substantially.
+  answer:
+  - D
+  explanation: With all impacts High and Scope Unchanged, PR:N = 9.8, PR:L = 8.8, PR:H = 7.2.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0009
+  difficulty: medium
+  type: single
+  question: Why do PR weights differ when Scope is Changed?
+  choices:
+  - id: A
+    text: Because Scope Changed vulnerabilities do not require any privileges at all by definition in CVSS v3.1
+    explanation: Incorrect. Privileges can still be required.
+  - id: B
+    text: Privileges on the vulnerable component matter less if the impact reaches a different security authority
+    explanation: Correct. PR:L and PR:H weigh more when scope changes.
+  - id: C
+    text: They do not differ
+    explanation: 'Incorrect. They do: Low 0.68 and High 0.5 when changed.'
+  - id: D
+    text: Because Scope only affects the temporal score
+    explanation: Incorrect. Scope affects the base score.
+  answer:
+  - B
+  explanation: When scope changes, PR:L weight rises from 0.62 to 0.68 and PR:H from 0.27 to 0.5, reflecting that attackers
+    escape the original authority.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0010
+  difficulty: medium
+  type: multiple
+  question: Which TWO statements about PR are correct? (Choose two.)
+  choices:
+  - id: A
+    text: PR:H typically means administrative or significant control over the vulnerable component
+    explanation: Correct. High equals admin-level rights.
+  - id: B
+    text: PR:N means the attacker gains no privileges from the attack
+    explanation: Incorrect. PR is about requirements.
+  - id: C
+    text: PR has four values in v3.1
+    explanation: Incorrect. It has three.
+  - id: D
+    text: PR is part of the impact sub-score
+    explanation: Incorrect. PR is exploitability.
+  - id: E
+    text: PR is assessed before the attack, not after
+    explanation: Correct. It describes required access, not gained access.
+  answer:
+  - A
+  - E
+  explanation: PR is an exploitability metric with values None, Low and High.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0011
+  difficulty: medium
+  type: single
+  question: A SOC compares these two vectors. Which explanation is correct?
+  exhibit: |
+    V1 CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H  9.8
+    V2 CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H  8.8
+  choices:
+  - id: A
+    text: V1 requires an administrator account
+    explanation: Incorrect. V1 needs no privileges.
+  - id: B
+    text: V2 requires the attacker to have a basic account first, so it is slightly harder to exploit
+    explanation: Correct. PR:L lowers exploitability.
+  - id: C
+    text: They are the same vulnerability
+    explanation: Incorrect. Different PR values describe different requirements.
+  - id: D
+    text: V2 gives the attacker fewer privileges after exploitation, so its impact is lower than V1's
+    explanation: Incorrect. Impact metrics are identical.
+  answer:
+  - B
+  explanation: Both are critical or high. V1 is open to anyone who can reach the service; V2 needs any authenticated user,
+    which in many apps is easy to obtain.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0012
+  difficulty: medium
+  type: single
+  question: A SaaS app allows anyone to self-register an account, and a flaw requires a logged-in user. How should PR be scored?
+  choices:
+  - id: A
+    text: PR:N, because self-registration means the vulnerability can be exploited without any privileges in practice
+    explanation: Incorrect. The specification scores the required privilege level.
+  - id: B
+    text: PR:L, because an account is required even if registration is easy
+    explanation: Correct. Ease of account creation does not change PR to None.
+  - id: C
+    text: PR:H, because cloud accounts are always administrative
+    explanation: Incorrect. Self-registered accounts are basic.
+  - id: D
+    text: PR is not applicable to SaaS
+    explanation: Incorrect. PR applies.
+  answer:
+  - B
+  explanation: Base scoring follows the required privilege. Organizations may note in risk analysis that accounts are trivial
+    to obtain.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0013
+  difficulty: medium
+  type: single
+  question: A container escape requires the attacker to be root inside the container and lets them control the host. Which
+    combination fits best?
+  choices:
+  - id: A
+    text: PR:L with UI:R
+    explanation: Incorrect. No user interaction is needed.
+  - id: B
+    text: PR:N with Scope Unchanged, because container root is not a real privilege and the host is the same component
+    explanation: Incorrect. Container root is a privilege and the host is a different authority.
+  - id: C
+    text: PR:H with Scope Changed
+    explanation: Correct. Root in the container is high privilege; impact reaches the host authority.
+  - id: D
+    text: PR:H with AV:P
+    explanation: Incorrect. No physical access is required.
+  answer:
+  - C
+  explanation: Escapes across isolation boundaries are classic Scope Changed cases. PR reflects the attacker's rights in the
+    vulnerable component.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0014
+  difficulty: medium
+  type: single
+  question: Calculate the base score of CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H.
+  choices:
+  - id: A
+    text: '9.1'
+    explanation: Correct. Scope Changed raises the PR:H score to 9.1.
+  - id: B
+    text: 7.2, because scope does not change the result when high privileges are required
+    explanation: Incorrect. Scope affects both PR weight and impact.
+  - id: C
+    text: '10.0'
+    explanation: Incorrect. That requires PR:N.
+  - id: D
+    text: '9.9'
+    explanation: Incorrect. That is PR:L with Scope Changed.
+  answer:
+  - A
+  explanation: Changed scope increases the impact calculation and the PR:H weight (0.5), producing 9.1.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0015
+  difficulty: medium
+  type: single
+  question: Which situation best fits PR:L?
+  choices:
+  - id: A
+    text: Exploitation needs no credentials
+    explanation: Incorrect. That is PR:N.
+  - id: B
+    text: Exploitation requires domain administrator credentials and access to a privileged workstation in the data center
+    explanation: Incorrect. That is PR:H.
+  - id: C
+    text: Exploitation needs physical access
+    explanation: Incorrect. That is AV:P.
+  - id: D
+    text: Exploitation requires a standard employee domain account with no admin rights
+    explanation: Correct. Basic user rights equal PR:L.
+  answer:
+  - D
+  explanation: PR:L covers basic user-level access to the vulnerable component.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0016
+  difficulty: hard
+  type: multiple
+  question: Which statements about Privileges Required are true? (Choose two.)
+  choices:
+  - id: A
+    text: A vulnerability exploited by an unauthenticated attacker over the network is usually PR:N
+    explanation: Correct. No account is needed.
+  - id: B
+    text: PR measures privileges on the vulnerable component, not on other systems
+    explanation: Correct. PR is component-specific.
+  - id: C
+    text: PR is the same metric as User Interaction
+    explanation: Incorrect. They are separate.
+  - id: D
+    text: PR depends on how many users exist in the organization
+    explanation: Incorrect. Population is not PR.
+  - id: E
+    text: PR:H vulnerabilities never need patching because administrators are trusted
+    explanation: Incorrect. They still need patching.
+  answer:
+  - A
+  - B
+  explanation: PR asks what access the attacker must already hold on the vulnerable component.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0017
+  difficulty: hard
+  type: single
+  question: An analyst sees CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H. What is the base score?
+  choices:
+  - id: A
+    text: 8.8, because scope changed vectors use the same PR weight as scope unchanged ones in every case
+    explanation: Incorrect. PR:L weight rises to 0.68 when scope changes.
+  - id: B
+    text: '10.0'
+    explanation: Incorrect. That needs PR:N.
+  - id: C
+    text: '9.1'
+    explanation: Incorrect. That is PR:H with Scope Changed.
+  - id: D
+    text: '9.9'
+    explanation: Correct. PR:L with Scope Changed and full impact scores 9.9.
+  answer:
+  - D
+  explanation: Scope Changed increases impact and adjusts PR weights, which leads to 9.9 for this vector.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0018
+  difficulty: hard
+  type: single
+  question: During risk analysis, a vulnerability with PR:H affects a system where 300 IT staff have administrative access.
+    Why might the SOC raise its priority?
+  choices:
+  - id: A
+    text: Many people hold the required privileges, and admin credentials are frequent attack targets
+    explanation: Correct. The required level is widely available.
+  - id: B
+    text: Because PR:H always produces a Critical base score regardless of the other metrics
+    explanation: Incorrect. PR:H lowers the score.
+  - id: C
+    text: Because PR:H means no authentication is needed
+    explanation: Incorrect. The opposite.
+  - id: D
+    text: Because administrators cannot be attackers
+    explanation: Incorrect. Insiders and stolen accounts are risks.
+  answer:
+  - A
+  explanation: Base scores do not reflect how many people hold privileges. Context such as broad admin access and credential
+    theft risk can raise priority.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0019
+  difficulty: hard
+  type: single
+  question: An analyst wants to reflect that, in their environment, the vulnerable function is only accessible to administrators,
+    although by default any user can reach it. Which metric should be used?
+  choices:
+  - id: A
+    text: Report Confidence set to Unknown, because the default configuration differs from the environment
+    explanation: Incorrect. RC concerns confidence in vulnerability details.
+  - id: B
+    text: Temporal Remediation Level
+    explanation: Incorrect. RL concerns fixes.
+  - id: C
+    text: Base PR changed to H in the shared vulnerability record
+    explanation: Incorrect. Base metrics should stay standard.
+  - id: D
+    text: Modified Privileges Required (MPR) set to High
+    explanation: Correct. MPR adjusts PR for the environment.
+  answer:
+  - D
+  explanation: Modified base metrics capture local hardening that changes exploitability, producing a more accurate environmental
+    score.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0020
+  difficulty: hard
+  type: single
+  question: A privilege escalation vulnerability lets a standard user become SYSTEM on the same Windows host. How are PR and
+    impact scored?
+  choices:
+  - id: A
+    text: PR is not scored for privilege escalation
+    explanation: Incorrect. PR is always scored.
+  - id: B
+    text: PR:L, with high impact metrics reflecting full control of the host
+    explanation: Correct. Required privilege is low; impact is high.
+  - id: C
+    text: PR:N, because local users do not count as privileged
+    explanation: Incorrect. Users hold low privileges.
+  - id: D
+    text: PR:H, because the attacker ends up with SYSTEM privileges, which are the highest level on Windows
+    explanation: Incorrect. PR measures required, not resulting, privileges.
+  answer:
+  - B
+  explanation: Privilege escalation flaws are commonly scored AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H = 7.8.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0021
+  difficulty: hard
+  type: single
+  question: Which comparison correctly orders these vectors from highest to lowest base score?
+  exhibit: |
+    A CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H
+    B CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+    C CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+  choices:
+  - id: A
+    text: B (9.8), C (8.8), A (7.2)
+    explanation: Correct. Fewer required privileges give higher scores.
+  - id: B
+    text: C, B, A
+    explanation: Incorrect. PR:N scores higher than PR:L.
+  - id: C
+    text: A (9.8), C (8.8), B (7.2), because higher privileges allow more damage and so score higher
+    explanation: Incorrect. The order is reversed.
+  - id: D
+    text: All three score 9.8
+    explanation: Incorrect. PR changes the score.
+  answer:
+  - A
+  explanation: 'PR is inversely related to score: None highest, High lowest.'
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
+- id: ccnacbr-200-201-v1.2-1.7.c-q0022
+  difficulty: hard
+  type: single
+  question: A stored XSS flaw in an admin-only settings page lets an administrator inject script that runs in other users'
+    browsers. Which PR value applies?
+  choices:
+  - id: A
+    text: PR does not apply to XSS
+    explanation: Incorrect. PR applies to all vulnerabilities.
+  - id: B
+    text: PR:N, because the victims who run the script do not need any account on the application at all
+    explanation: Incorrect. PR is about the attacker's required privileges.
+  - id: C
+    text: PR:H, because only administrators can reach the vulnerable input
+    explanation: Correct. PR reflects who can submit the payload.
+  - id: D
+    text: PR:L, because every XSS vulnerability is scored as requiring low privileges in the CVSS user guide
+    explanation: Incorrect. There is no such fixed rule.
+  answer:
+  - C
+  explanation: PR describes the attacker's required access to the vulnerable component. An admin-only injection point gives
+    PR:H even if victims are other users.
+  references:
+  - https://www.first.org/cvss/v3.1/specification-document
+  - https://www.first.org/cvss/v3.1/user-guide
+  source: original
