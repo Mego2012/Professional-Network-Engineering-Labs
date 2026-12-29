@@ -1,0 +1,511 @@
+certification: ccnacbr-200-201-v1.2
+topic: 3.3.d
+questions:
+- id: ccnacbr-200-201-v1.2-3.3.d-q0001
+  difficulty: easy
+  type: single
+  question: What is an indicator of attack (IOA)?
+  choices:
+  - id: A
+    text: Evidence of attacker behavior or intent in progress, regardless of the tools used
+    explanation: Correct. IOAs focus on what the attacker is trying to do.
+  - id: B
+    text: A file hash that is known to belong to a specific malware sample from a previous campaign
+    explanation: Incorrect. That is an IOC.
+  - id: C
+    text: A list of approved software
+    explanation: Incorrect. Not an indicator.
+  - id: D
+    text: A backup schedule
+    explanation: Incorrect. Not an indicator.
+  answer:
+  - A
+  explanation: IOAs describe sequences of actions such as credential dumping followed by lateral movement.
+  references: &id001
+  - https://attack.mitre.org/
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0002
+  difficulty: easy
+  type: single
+  question: How does an IOA differ from an IOC?
+  choices:
+  - id: A
+    text: IOAs are always IP addresses, while IOCs are always file hashes collected from hosts
+    explanation: Incorrect. Both can take many forms.
+  - id: B
+    text: IOAs are used only after an incident is closed
+    explanation: Incorrect. They support early detection.
+  - id: C
+    text: They are the same thing
+    explanation: Incorrect. They differ.
+  - id: D
+    text: IOAs describe behavior in progress; IOCs are artifacts of known compromise
+    explanation: Correct. Behavior versus artifacts.
+  answer:
+  - D
+  explanation: IOAs help detect new attacks without known artifacts.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0003
+  difficulty: easy
+  type: single
+  question: Which is an example of an IOA?
+  choices:
+  - id: A
+    text: The SHA-256 hash of a ransomware binary published by a vendor last month
+    explanation: Incorrect. That is an IOC.
+  - id: B
+    text: The IP address of a known C2 server
+    explanation: Incorrect. That is an IOC.
+  - id: C
+    text: An Office application launching PowerShell that downloads code
+    explanation: Correct. The behavior signals an attack regardless of file names.
+  - id: D
+    text: A malicious domain name
+    explanation: Incorrect. That is an IOC.
+  answer:
+  - C
+  explanation: Behavioral rules in EDR and SIEM platforms capture IOAs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0004
+  difficulty: easy
+  type: single
+  question: Why are IOAs valuable against new malware?
+  choices:
+  - id: A
+    text: They require an exact hash match before they can trigger any alert on the host
+    explanation: Incorrect. That is IOC behavior.
+  - id: B
+    text: They detect techniques even when files and infrastructure are new
+    explanation: Correct. Techniques change slowly.
+  - id: C
+    text: They only work on known malware
+    explanation: Incorrect. They target unknown too.
+  - id: D
+    text: They replace all logging
+    explanation: Incorrect. Logging is required.
+  answer:
+  - B
+  explanation: IOA detection is behavior-based, so it does not need prior knowledge of the file.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0005
+  difficulty: easy
+  type: single
+  question: Which framework is commonly used to describe IOA behaviors?
+  choices:
+  - id: A
+    text: The OSI model, which explains how each attack technique moves between the seven layers
+    explanation: Incorrect. OSI describes networking.
+  - id: B
+    text: MITRE ATT&CK
+    explanation: Correct. ATT&CK catalogs adversary techniques.
+  - id: C
+    text: ITIL
+    explanation: Incorrect. Service management.
+  - id: D
+    text: RFC 1918
+    explanation: Incorrect. Private addressing.
+  answer:
+  - B
+  explanation: Mapping IOAs to ATT&CK helps coverage analysis.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0006
+  difficulty: easy
+  type: single
+  question: At which point do IOAs ideally help defenders?
+  choices:
+  - id: A
+    text: During the attack, before the objective is reached
+    explanation: Correct. Early detection limits damage.
+  - id: B
+    text: Only after the attacker has finished and left the network, during the lessons learned meeting
+    explanation: Incorrect. Too late.
+  - id: C
+    text: Only during annual audits
+    explanation: Incorrect. Too infrequent.
+  - id: D
+    text: Never
+    explanation: Incorrect. They help.
+  answer:
+  - A
+  explanation: IOAs enable proactive response while the attack is still unfolding.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (EDR sequence). Which IOA best describes it?
+  exhibit: |
+    09:01 user opens invoice.docm
+    09:01 winword.exe -> powershell.exe -enc ...
+    09:02 powershell.exe -> rundll32.exe C:\Users\Public\a.dll
+    09:03 rundll32.exe -> network connection to 203.0.113.20:443
+  choices:
+  - id: A
+    text: A normal Office add-in update that downloads code from Microsoft's official update servers
+    explanation: Incorrect. The chain is abnormal.
+  - id: B
+    text: An IOC match on a known hash
+    explanation: Incorrect. No hash is involved.
+  - id: C
+    text: A failed login attempt
+    explanation: Incorrect. No authentication event.
+  - id: D
+    text: Malicious document execution leading to a loader and C2
+    explanation: Correct. The chain shows initial access, execution and C2 behavior.
+  answer:
+  - D
+  explanation: Behavior chains are the essence of IOAs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two sequences are IOAs for credential theft? (Choose two.)
+  choices:
+  - id: A
+    text: A process opening LSASS memory with read access
+    explanation: Correct. Credential dumping behavior.
+  - id: B
+    text: A user changing their desktop background
+    explanation: Incorrect. Benign.
+  - id: C
+    text: Registry hive export of SAM and SYSTEM by a non-backup process
+    explanation: Correct. Offline hash extraction.
+  - id: D
+    text: A printer driver update by IT
+    explanation: Incorrect. Benign.
+  - id: E
+    text: A browser cache cleanup
+    explanation: Incorrect. Benign.
+  answer:
+  - A
+  - C
+  explanation: These behaviors map to ATT&CK T1003 (OS Credential Dumping).
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0009
+  difficulty: medium
+  type: single
+  question: Why can IOAs produce more false positives than IOCs?
+  choices:
+  - id: A
+    text: IOAs are always based on random guesses rather than observed system activity on hosts
+    explanation: Incorrect. They use observed behavior.
+  - id: B
+    text: IOCs never produce false positives
+    explanation: Incorrect. They can.
+  - id: C
+    text: Legitimate admin activity may look like attacker behavior
+    explanation: Correct. Context is needed.
+  - id: D
+    text: IOAs ignore context entirely
+    explanation: Incorrect. Good IOAs use context.
+  answer:
+  - C
+  explanation: Tuning with asset and user context improves IOA precision.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0010
+  difficulty: medium
+  type: single
+  question: Which detection is based on an IOA rather than an IOC?
+  choices:
+  - id: A
+    text: Alerting when a file with a specific known hash is written to disk on any endpoint
+    explanation: Incorrect. That is IOC.
+  - id: B
+    text: Blocking a domain on a feed
+    explanation: Incorrect. IOC.
+  - id: C
+    text: Alerting when many hosts are accessed with one admin account in minutes
+    explanation: Correct. Behavior pattern of lateral movement.
+  - id: D
+    text: Blocking an IP on a feed
+    explanation: Incorrect. IOC.
+  answer:
+  - C
+  explanation: Behavioral analytics often use thresholds and sequences.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0011
+  difficulty: medium
+  type: single
+  question: How do IOAs support attribution in an investigation?
+  choices:
+  - id: A
+    text: IOAs reveal the attacker's real name in the process command lines on the infected host
+    explanation: Incorrect. They do not.
+  - id: B
+    text: Consistent behavior patterns can be compared with known actor TTPs
+    explanation: Correct. Behavior is harder to fake than tools.
+  - id: C
+    text: IOAs are irrelevant to attribution
+    explanation: Incorrect. They contribute evidence.
+  - id: D
+    text: IOAs require law enforcement data
+    explanation: Incorrect. They come from telemetry.
+  answer:
+  - B
+  explanation: TTP overlap with ATT&CK groups informs hypotheses.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0012
+  difficulty: medium
+  type: single
+  question: Which data source is most important for detecting IOAs on endpoints?
+  choices:
+  - id: A
+    text: Process, command-line, registry and network telemetry from EDR or Sysmon
+    explanation: Correct. Behavior requires rich telemetry.
+  - id: B
+    text: Daily antivirus signature update logs that show which definition version is installed
+    explanation: Incorrect. Not behavioral.
+  - id: C
+    text: Printer usage reports
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Hardware inventory
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: IOA detection depends on telemetry quality.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0013
+  difficulty: medium
+  type: single
+  question: An IOA rule fires for "shadow copy deletion via vssadmin". Why is this high priority?
+  choices:
+  - id: A
+    text: It is a normal maintenance task that happens daily on every Windows workstation in most companies
+    explanation: Incorrect. It is not routine on workstations.
+  - id: B
+    text: It indicates disk failure
+    explanation: Incorrect. It does not.
+  - id: C
+    text: It means backups succeeded
+    explanation: Incorrect. The opposite.
+  - id: D
+    text: It often precedes ransomware encryption
+    explanation: Correct. Attackers remove recovery options first.
+  answer:
+  - D
+  explanation: Early IOAs give time to contain before impact.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0014
+  difficulty: medium
+  type: single
+  question: Which statement about IOAs and encryption is correct?
+  choices:
+  - id: A
+    text: IOAs cannot detect anything when attackers use HTTPS for C2 on infected endpoints
+    explanation: Incorrect. Host behavior remains visible.
+  - id: B
+    text: Encryption converts IOAs into IOCs
+    explanation: Incorrect. It does not.
+  - id: C
+    text: IOAs require decrypted packet payloads
+    explanation: Incorrect. They use behavior.
+  - id: D
+    text: Endpoint IOAs still work because behavior is observed on the host
+    explanation: Correct. Host telemetry is not affected by network encryption.
+  answer:
+  - D
+  explanation: Endpoint behavior remains visible regardless of network encryption.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0015
+  difficulty: medium
+  type: single
+  question: Which IOA indicates possible data staging before exfiltration?
+  choices:
+  - id: A
+    text: A user printing a single document to the office printer during working hours on a weekday
+    explanation: Incorrect. Benign.
+  - id: B
+    text: An antivirus update
+    explanation: Incorrect. Benign.
+  - id: C
+    text: Many sensitive files compressed into an archive in a temp folder
+    explanation: Correct. Staging is a common pre-exfiltration step.
+  - id: D
+    text: A DHCP renewal
+    explanation: Incorrect. Benign.
+  answer:
+  - C
+  explanation: Archive creation with tools like 7-Zip or rar in unusual locations is a staging IOA.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which conclusion is best supported?
+  exhibit: |
+    02:10 Account svc_backup logs on to 12 servers in 4 minutes (type 3)
+    02:12 PsExec service created on each server
+    02:15 Each server runs: wmic shadowcopy delete
+    No file hash matches any IOC feed
+  choices:
+  - id: A
+    text: Normal backup software behavior, because the account name contains the word backup
+    explanation: Incorrect. Backup jobs do not delete shadow copies across servers.
+  - id: B
+    text: An attack in progress (lateral movement, then recovery inhibition) despite no IOC matches
+    explanation: Correct. Behavior indicates a likely ransomware precursor.
+  - id: C
+    text: Nothing to act on because no IOC matched
+    explanation: Incorrect. IOAs show the attack.
+  - id: D
+    text: A network outage
+    explanation: Incorrect. No such evidence.
+  answer:
+  - B
+  explanation: IOAs detect attacks that leave no known artifacts.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two actions best operationalize IOAs in a SOC? (Choose two.)
+  choices:
+  - id: A
+    text: Rely only on IOC feeds and disable behavioral rules
+    explanation: Incorrect. Loses IOA coverage.
+  - id: B
+    text: Map detection rules to ATT&CK techniques and measure coverage
+    explanation: Correct. Coverage mapping shows gaps.
+  - id: C
+    text: Delete endpoint telemetry after one hour
+    explanation: Incorrect. Loses context.
+  - id: D
+    text: Correlate behaviors across endpoints and identities into incidents
+    explanation: Correct. Sequences across sources strengthen IOAs.
+  - id: E
+    text: Block all PowerShell use without exception
+    explanation: Incorrect. Often impractical.
+  answer:
+  - B
+  - D
+  explanation: IOA programs need telemetry, rules and correlation.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0018
+  difficulty: hard
+  type: single
+  question: Why are IOAs considered more durable than IOCs over time?
+  choices:
+  - id: A
+    text: Attackers can change artifacts cheaply but must still perform the same actions
+    explanation: Correct. Objectives require similar behavior.
+  - id: B
+    text: IOAs are stored for longer in SIEM databases than IOCs are, so they last longer
+    explanation: Incorrect. Storage is not the reason.
+  - id: C
+    text: IOAs are always signed by vendors
+    explanation: Incorrect. Not true.
+  - id: D
+    text: IOCs never change
+    explanation: Incorrect. They change often.
+  answer:
+  - A
+  explanation: Behavior-based detection raises attacker costs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0019
+  difficulty: hard
+  type: single
+  question: An IOA alert shows "certutil.exe downloading a file from the internet". Which interpretation fits best?
+  choices:
+  - id: A
+    text: Possible living-off-the-land abuse; verify the URL, user and file
+    explanation: Correct. certutil downloads are rare in normal use.
+  - id: B
+    text: Certain compromise, so reimage the entire domain without any further checks or containment steps
+    explanation: Incorrect. Disproportionate without validation.
+  - id: C
+    text: Definitely benign because certutil.exe is a signed Microsoft binary on every system
+    explanation: Incorrect. Signed tools can be abused.
+  - id: D
+    text: An IOC match on a known hash
+    explanation: Incorrect. It is behavior-based.
+  answer:
+  - A
+  explanation: IOAs need validation with user, asset and destination context.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about IOAs and chain of custody is correct?
+  choices:
+  - id: A
+    text: IOAs do not require evidence preservation because they are only predictions of future behavior
+    explanation: Incorrect. They are based on observed events.
+  - id: B
+    text: Chain of custody applies only to IOCs
+    explanation: Incorrect. It applies to all evidence.
+  - id: C
+    text: IOAs automatically delete their source data
+    explanation: Incorrect. They do not.
+  - id: D
+    text: Telemetry behind an IOA must be preserved so behavior can be shown later
+    explanation: Correct. Evidence must remain available.
+  answer:
+  - D
+  explanation: Preserve EDR timelines and logs when escalating incidents.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0021
+  difficulty: hard
+  type: scenario
+  question: Which pairing correctly classifies each observation?
+  exhibit: |
+    1. Hash 4be1...9c0 found on disk
+    2. Excel spawning cmd.exe that runs whoami and net group "domain admins"
+    3. Domain update-cdn.example.net in DNS logs
+  choices:
+  - id: A
+    text: 1 IOA, 2 IOC, 3 IOA
+    explanation: Incorrect. Reversed.
+  - id: B
+    text: All three are IOAs
+    explanation: Incorrect. 1 and 3 are artifacts.
+  - id: C
+    text: 1 IOC, 2 IOA, 3 IOC
+    explanation: Correct. Artifacts are IOCs; the discovery behavior chain is an IOA.
+  - id: D
+    text: All three are IOCs
+    explanation: Incorrect. 2 is behavior.
+  answer:
+  - C
+  explanation: Classifying observations guides which detection approach applies.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.d-q0022
+  difficulty: medium
+  type: single
+  question: Which IOA suggests an attacker is performing discovery after initial access?
+  choices:
+  - id: A
+    text: A scheduled Windows Update that installs patches and restarts the workstation during the night
+    explanation: Incorrect. Routine.
+  - id: B
+    text: A new process running whoami, net user and nltest in quick succession
+    explanation: Correct. Discovery commands in sequence are a classic IOA.
+  - id: C
+    text: A user opening a spreadsheet
+    explanation: Incorrect. Routine.
+  - id: D
+    text: A backup job writing to tape
+    explanation: Incorrect. Routine.
+  answer:
+  - B
+  explanation: Discovery bursts from unusual parents are worth investigating.
+  references: *id001
+  source: original
