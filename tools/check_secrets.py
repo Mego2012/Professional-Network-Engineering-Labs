@@ -100,7 +100,7 @@ def run(argv: list[str]) -> int:
             for n, line in enumerate(text.splitlines(), 1):
                 if PS_PLAINTEXT_RE.search(line) or PS_PLAINTEXT_RE2.search(line):
                     rep.error(f"{rel(path)}:{n}: plaintext SecureString literal; use Get-Credential/Read-Host -AsSecureString")
-        elif suffix in {".py", ".yml", ".yaml", ".ini", ".cfg", ".json", ".env", ".toml"}:
+        elif suffix in {".py", ".yml", ".yaml", ".ini", ".cfg", ".json", ".env", ".toml", ".conf"}:
             for n, line in enumerate(text.splitlines(), 1):
                 m = GENERIC_ASSIGN_RE.search(line)
                 if m and not GENERIC_SAFE.search(m.group(2)):
