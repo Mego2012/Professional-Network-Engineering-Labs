@@ -34,7 +34,7 @@ After this module you can:
 | 2.1 Describe TCP/IP protocol vulnerabilities | TCP, UDP, HTTP, ARP, ICMP, DHCP, DNS | Key Concepts §1 | 02-01, 02-06, 02-10 |
 | 2.2 Explain how network addresses impact network security | IPv4 and IPv6 addresses, MAC addresses, network segmentation, CIDR notation, NAT, public vs. private networks | Key Concepts §2 | 02-02, 02-07, 02-11 |
 | 2.3 Describe network infrastructure and technologies | Network security architecture, DMZ, virtualization, cloud, honeypot, proxy server, IDS, IPS | Key Concepts §3 | 02-03, 02-07, 02-10 |
-| 2.4 Set up a secure wireless SoHo network | MAC address filtering, encryption standards and protocols, SSID | Key Concepts §4 | 02-04, 02-08, 02-13 |
+| 2.4 Set up a secure wireless SoHo network | MAC address filtering, encryption standards and protocols, SSID | Key Concepts §4 | 02-04, 02-08, 02-13 (planned) |
 | 2.5 Implement secure access technologies | ACL, firewall, VPN, NAC | Key Concepts §5 | 02-05, 02-07, 02-09, 02-11, 02-12 |
 
 ## Key Concepts
@@ -698,7 +698,7 @@ the printer's port should land in a restricted VLAN/ACL that allows only printin
 | [Lab 02-10 — IDS/IPS tuning and a honeypot](labs/ccst-lab-02-10-ids-ips-honeypot-detection/README.md) | Advanced | 2.1, 2.3 | Suricata inline IPS on NFQUEUE, custom rules for SYN flood, DNS tunnelling and HTTP attacks, OpenCanary honeypot in the DMZ, false-positive tuning and an eve.json summary script; four faults |
 | [Lab 02-11 — Secure access troubleshooting](labs/ccst-lab-02-11-secure-access-troubleshooting/README.md) | Advanced | 2.2, 2.5 | Six layered faults across ACL order and wildcards, NAT, an IPv6 bypass, a stateless rule that blocks return traffic and an IPsec proposal mismatch |
 | [Lab 02-12 — Enterprise secure-access design review](labs/ccst-lab-02-12-enterprise-access-design-review/README.md) | Advanced | 2.5 | Review a fictional company's access design: zone policy matrix, firewall rule-base analysis with a script (shadowed, redundant and any-any rules), VPN and NAC decisions, written recommendations |
-| [Lab 02-13 — Wireless security assessment of your own SoHo network](labs/ccst-lab-02-13-wireless-security-assessment/README.md) | Advanced | 2.4 | Authorised assessment of your own AP: hidden SSID and MAC filter bypass, WPS check, WPA2 handshake vs WPA3-SAE, PMF, scan grading script and hardening report |
+| Lab 02-13 — Wireless security assessment of your own SoHo network (planned, not yet published) | Advanced | 2.4 | Authorised assessment of your own AP: hidden SSID and MAC filter bypass, WPS check, WPA2 handshake vs WPA3-SAE, PMF, scan grading script and hardening report |
 
 ### References
 
