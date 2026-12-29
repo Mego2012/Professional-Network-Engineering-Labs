@@ -1,0 +1,46 @@
+id: win-lab-03-01-04-dnssec-signing-validation-nrpt
+title: "DNSSEC End to End: Explicit Keys, NSEC3, Trust Anchors on a Validating Resolver and NRPT Enforcement on Clients"
+track: windows-server
+module: 03-network-services/01-dns-server
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 4.1.f Implement DNS security extensions (DNSSEC) (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:4.1.f"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) for DC01, DC02 and SRV-DNS01 (workgroup)"
+  - "Windows 11 Enterprise evaluation (90-day, free) for CL01 with RSAT DNS Server Tools"
+  - "Baseline forest corp.example.com with AD-integrated DNS on DC01 and DC02 (for example from win-lab-03-01-dns-zones-dnssec)"
+  - "Hypervisor: Hyper-V, VMware Workstation, VirtualBox (free) or GNS3/CML with self-built Windows QEMU images"
+summary: >-
+  DC01 signs corp.example.com with an explicit RSA/SHA-256 KSK and ZSK, NSEC3 and RFC 5011 rollover and distributes
+  trust anchors to AD DNS servers; workgroup resolver SRV-DNS01 validates with an imported trust anchor; CL01 enforces
+  validation with an NRPT rule. Four layered faults hide behind each other until the enforcement is fixed.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2022/2025"
+    role: "DC, AD DNS, key master for corp.example.com, 10.0.100.10"
+    config: scripts/Initialize-DnssecLab.ps1
+  - {name: DC02, type: server, image: "Windows Server 2022/2025", role: "Additional DC and DNS, 10.0.100.11"}
+  - name: SRV-DNS01
+    type: server
+    image: "Windows Server 2022/2025 (workgroup)"
+    role: "Validating resolver, conditional forwarder to DC01, 10.0.100.12"
+    config: scripts/Initialize-DnssecLab.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise"
+    role: "Domain client, DNS 10.0.100.12, NRPT rule, 10.0.100.50"
+    config: scripts/Invoke-DnssecFaults.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "DC02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-DNS01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
