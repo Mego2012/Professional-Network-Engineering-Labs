@@ -1,0 +1,653 @@
+certification: ccst-cybersecurity-100-160
+topic: '1.4'
+questions:
+- id: ccst-cybersecurity-100-160-1.4-q0001
+  difficulty: easy
+  type: single
+  question: A small office wants to encrypt large backup files quickly with one secret key shared by the backup server and
+    the restore server. Which type of encryption fits?
+  choices:
+  - id: A
+    text: Encoding with Base64
+    explanation: Incorrect. Encoding provides no secrecy.
+  - id: B
+    text: Hashing with SHA-256
+    explanation: Incorrect. Hashing is one-way; the files could not be decrypted.
+  - id: C
+    text: Symmetric encryption such as AES
+    explanation: Correct. The same key encrypts and decrypts, and it is fast for bulk data.
+  - id: D
+    text: Asymmetric encryption such as RSA used directly on every block of the files
+    explanation: Incorrect. Asymmetric algorithms are far slower and are used for key exchange and signatures.
+  answer:
+  - C
+  explanation: Symmetric ciphers (AES) handle bulk data. Asymmetric cryptography (RSA, ECC) is used to exchange or wrap symmetric
+    keys and to sign data.
+  references:
+  - https://csrc.nist.gov/pubs/fips/197/final
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0002
+  difficulty: easy
+  type: single
+  question: In asymmetric encryption, which key does a sender use to encrypt a message so that only the recipient can read
+    it?
+  choices:
+  - id: A
+    text: The recipient's public key
+    explanation: Correct. Only the matching private key, held by the recipient, can decrypt it.
+  - id: B
+    text: The recipient's private key
+    explanation: Incorrect. The sender never has the recipient's private key.
+  - id: C
+    text: A shared symmetric key sent in the same email
+    explanation: Incorrect. Sending a key with the message defeats confidentiality.
+  - id: D
+    text: The sender's private key
+    explanation: Incorrect. Encrypting with the sender's private key creates a signature anyone can verify, not secrecy.
+  answer:
+  - A
+  explanation: Public keys encrypt for confidentiality and verify signatures; private keys decrypt and sign. The private key
+    must never be shared.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0003
+  difficulty: easy
+  type: single
+  question: What property of a cryptographic hash function makes it useful to detect that a downloaded file was changed?
+  choices:
+  - id: A
+    text: The hash can be decrypted to recover the original file contents
+    explanation: Incorrect. Hashes are one-way and cannot be decrypted.
+  - id: B
+    text: Any change to the input produces a very different fixed-length digest
+    explanation: Correct. Comparing digests reveals modification.
+  - id: C
+    text: The digest is always longer than the original file, so it stores a full copy of the content
+    explanation: Incorrect. Digests have a fixed length regardless of input size.
+  - id: D
+    text: The hash encrypts the file so attackers cannot read it
+    explanation: Incorrect. Hashing does not provide confidentiality.
+  answer:
+  - B
+  explanation: Hashes such as SHA-256 provide integrity checks. To also prove who published the file, the hash must be signed
+    or obtained over a trusted channel.
+  references:
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0004
+  difficulty: easy
+  type: single
+  question: Which state of data does TLS protect?
+  choices:
+  - id: A
+    text: Data in use
+    explanation: Incorrect. Data being processed in memory needs other protections such as confidential computing.
+  - id: B
+    text: Data in transit
+    explanation: Correct. TLS encrypts data moving across a network.
+  - id: C
+    text: Data in archive on offline tape stored in a vault at a backup site
+    explanation: Incorrect. Archived data is data at rest.
+  - id: D
+    text: Data at rest
+    explanation: Incorrect. Stored data needs disk, database or file encryption.
+  answer:
+  - B
+  explanation: 'Match controls to states: TLS, IPsec and SSH for transit; BitLocker, FileVault, LUKS or database encryption
+    for rest; memory isolation and trusted execution environments for use.'
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8446
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0005
+  difficulty: easy
+  type: single
+  question: Which algorithm is considered weak and should no longer be used to protect data?
+  choices:
+  - id: A
+    text: AES-256
+    explanation: Incorrect. AES-256 is a current strong cipher.
+  - id: B
+    text: DES
+    explanation: Correct. DES uses a 56-bit key that can be brute-forced.
+  - id: C
+    text: ECDSA with the P-256 curve
+    explanation: Incorrect. ECDSA P-256 is approved for signatures.
+  - id: D
+    text: SHA-256 used to verify the integrity of downloaded software packages
+    explanation: Incorrect. SHA-256 is a current hash function.
+  answer:
+  - B
+  explanation: NIST SP 800-131A disallows DES and two-key 3DES and deprecates weak hashes such as SHA-1 for signatures. Use
+    AES, SHA-2/SHA-3 and modern key sizes.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0006
+  difficulty: easy
+  type: single
+  question: Which protocol should replace Telnet for remote command-line management of a router?
+  choices:
+  - id: A
+    text: SSH
+    explanation: Correct. SSH encrypts the session, including credentials.
+  - id: B
+    text: HTTP on TCP port 80 with basic authentication enabled
+    explanation: Incorrect. HTTP basic authentication sends credentials essentially in clear text.
+  - id: C
+    text: FTP
+    explanation: Incorrect. FTP is a clear-text file transfer protocol.
+  - id: D
+    text: SNMPv1
+    explanation: Incorrect. SNMPv1 uses clear-text community strings and is not a CLI protocol.
+  answer:
+  - A
+  explanation: Telnet sends everything, including passwords, in clear text. SSH version 2 (RFC 4253) provides encryption,
+    integrity and server authentication.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc4253
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0007
+  difficulty: medium
+  type: single
+  question: What does a digital certificate bind together?
+  choices:
+  - id: A
+    text: A private key and a password, stored by the certificate authority for recovery
+    explanation: Incorrect. Private keys stay with the owner; CAs do not hold them for normal certificates.
+  - id: B
+    text: A symmetric session key and a hostname
+    explanation: Incorrect. Session keys are negotiated per connection, not certified.
+  - id: C
+    text: A public key and an identity, signed by a certificate authority
+    explanation: Correct. The CA signature vouches that the key belongs to the named subject.
+  - id: D
+    text: A username and a password hash
+    explanation: Incorrect. That is a credential record, not a certificate.
+  answer:
+  - C
+  explanation: X.509 certificates (RFC 5280) contain the subject, public key, validity period, extensions and the issuer's
+    signature. Clients validate the chain to a trusted root.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0008
+  difficulty: medium
+  type: single
+  question: A browser shows a certificate warning for https://intranet.corp.example.com. The certificate is valid and trusted
+    but was issued for portal.corp.example.com. Why does the browser warn?
+  choices:
+  - id: A
+    text: The certificate has been revoked
+    explanation: Incorrect. The scenario says it is valid.
+  - id: B
+    text: The hostname does not match the certificate's subject alternative names
+    explanation: Correct. Clients check that the name requested is listed in the certificate.
+  - id: C
+    text: The certificate uses an RSA key size that current browsers no longer accept for server authentication
+    explanation: Incorrect. Nothing in the scenario points to the key size.
+  - id: D
+    text: The CA is not in the trusted root store
+    explanation: Incorrect. The scenario says the chain is trusted.
+  answer:
+  - B
+  explanation: Certificate validation checks the chain, validity dates, revocation status and the name. A mismatch can mean
+    misconfiguration or an interception attempt.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc6125
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO protocols provide encryption for data in transit? Choose two.
+  choices:
+  - id: A
+    text: SFTP
+    explanation: Correct. SFTP runs over SSH and encrypts file transfers.
+  - id: B
+    text: Telnet
+    explanation: Incorrect. Telnet is clear text.
+  - id: C
+    text: TFTP
+    explanation: Incorrect. TFTP has no authentication or encryption.
+  - id: D
+    text: HTTPS
+    explanation: Correct. HTTP over TLS encrypts web traffic.
+  - id: E
+    text: SNMPv2c
+    explanation: Incorrect. SNMPv2c uses clear-text community strings.
+  answer:
+  - A
+  - D
+  explanation: 'Prefer encrypted protocols: HTTPS, SSH/SFTP, FTPS, SNMPv3 with privacy, LDAPS, IMAPS and IPsec or TLS VPNs.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0010
+  difficulty: medium
+  type: single
+  question: In a PKI, what is the purpose of a certificate revocation list (CRL) or OCSP?
+  choices:
+  - id: A
+    text: To store private keys in escrow for recovery by the security team
+    explanation: Incorrect. Key escrow is unrelated to revocation status.
+  - id: B
+    text: To let clients check whether a certificate was revoked before it expired
+    explanation: Correct. Revocation is needed when a key is compromised or a certificate is mis-issued.
+  - id: C
+    text: To renew every certificate automatically 30 days before it expires, using a protocol such as ACME on each server
+    explanation: Incorrect. Renewal is a separate process, for example ACME.
+  - id: D
+    text: To encrypt certificates so that only the CA can read them
+    explanation: Incorrect. Certificates are public documents.
+  answer:
+  - B
+  explanation: Certificates can be revoked by the CA. Clients consult a CRL or an OCSP responder (or a stapled OCSP response)
+    to learn current status.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0011
+  difficulty: medium
+  type: single
+  question: A sender signs a contract file with their private key. What does a successful signature verification with the
+    sender's public key prove?
+  choices:
+  - id: A
+    text: The recipient's certificate is trusted by the sender
+    explanation: Incorrect. The recipient's certificate is not involved in verifying this signature.
+  - id: B
+    text: The sender's private key has never been stolen
+    explanation: Incorrect. Verification cannot prove the key was not compromised.
+  - id: C
+    text: The file was encrypted and could only be read by the recipient
+    explanation: Incorrect. Signing does not hide content.
+  - id: D
+    text: The file is unaltered and was signed with that private key
+    explanation: Correct. Signatures give integrity, authentication and non-repudiation.
+  answer:
+  - D
+  explanation: A signature is created by hashing the data and signing the hash with the private key. Verification with the
+    public key confirms integrity and origin.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0012
+  difficulty: medium
+  type: single
+  question: Which is the best choice for protecting customer data stored on laptops that might be lost?
+  choices:
+  - id: A
+    text: An IPsec VPN to headquarters
+    explanation: Incorrect. A VPN protects data while in transit to headquarters.
+  - id: B
+    text: TLS 1.3 for all web traffic from the laptops to the internet
+    explanation: Incorrect. TLS protects data in transit, not stored data.
+  - id: C
+    text: SHA-256 hashes of every customer file
+    explanation: Incorrect. Hashes detect changes but do not hide data.
+  - id: D
+    text: Full-disk encryption with TPM and a pre-boot PIN
+    explanation: Correct. Data at rest stays unreadable without the key.
+  answer:
+  - D
+  explanation: Data at rest protection (BitLocker, FileVault, LUKS) mitigates theft. Recovery keys must be escrowed securely,
+    for example in a directory service.
+  references:
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0013
+  difficulty: medium
+  type: single
+  question: Why does TLS use both asymmetric and symmetric cryptography in one session?
+  choices:
+  - id: A
+    text: Using two algorithms doubles the key length and therefore the strength of the data
+    explanation: Incorrect. Combining them does not work that way.
+  - id: B
+    text: Symmetric cryptography authenticates the server certificate, and asymmetric encrypts the data
+    explanation: Incorrect. The roles are reversed.
+  - id: C
+    text: Asymmetric methods set up keys; symmetric ciphers encrypt the data
+    explanation: Correct. Each type is used where it performs best.
+  - id: D
+    text: Asymmetric encryption is required by law for data and symmetric encryption only for metadata
+    explanation: Incorrect. No such rule exists.
+  answer:
+  - C
+  explanation: In TLS 1.3, ephemeral (EC)DHE key exchange and certificate signatures authenticate and establish keys; AEAD
+    ciphers such as AES-GCM or ChaCha20-Poly1305 protect application data.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8446
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0014
+  difficulty: medium
+  type: single
+  question: A wireless audit finds a legacy access point using WEP. Why must it be replaced?
+  choices:
+  - id: A
+    text: WEP requires a RADIUS server that most small offices lack
+    explanation: Incorrect. WEP uses static keys without RADIUS.
+  - id: B
+    text: WEP's RC4 and IV design can be cracked in minutes, so traffic and keys are exposed
+    explanation: Correct. WEP encryption is fundamentally broken.
+  - id: C
+    text: WEP uses AES-256 keys that cause compatibility problems with modern clients
+    explanation: Incorrect. WEP does not use AES.
+  - id: D
+    text: WEP encrypts only the SSID and not the data frames
+    explanation: Incorrect. WEP encrypts data frames, but weakly.
+  answer:
+  - B
+  explanation: Weak protocols and algorithms include WEP, WPA-TKIP, SSL 3.0, TLS 1.0/1.1, DES, RC4, MD5 and SHA-1 for signatures.
+    Use WPA3 or WPA2-AES, TLS 1.2/1.3 and AES.
+  references:
+  - https://www.wi-fi.org/discover-wi-fi/security
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0015
+  difficulty: medium
+  type: single
+  question: What is a salt in password hashing?
+  choices:
+  - id: A
+    text: A secret key that encrypts the password hash in the database using AES
+    explanation: Incorrect. A server-side secret key is called a pepper, and it is not stored with each hash.
+  - id: B
+    text: A second hash function applied after the first
+    explanation: Incorrect. Chaining hashes is not what a salt is.
+  - id: C
+    text: A random per-password value stored alongside the hash
+    explanation: Correct. Salts defeat precomputed rainbow tables.
+  - id: D
+    text: The minimum number of characters a password must contain
+    explanation: Incorrect. That is a length policy.
+  answer:
+  - C
+  explanation: Each password gets a unique random salt. With slow hashing (bcrypt, scrypt, Argon2, PBKDF2) this makes large-scale
+    cracking expensive.
+  references:
+  - https://pages.nist.gov/800-63-4/sp800-63b.html
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0016
+  difficulty: hard
+  type: single
+  question: 'Exhibit: output from a test client connecting to an internal web server. Which finding is the most serious?'
+  exhibit: |
+    $ openssl s_client -connect app.corp.example.com:443 -tls1
+    CONNECTED(00000003)
+    Protocol  : TLSv1
+    Cipher    : DES-CBC3-SHA
+    Verify return code: 0 (ok)
+    subject=CN = app.corp.example.com
+    issuer=CN = Corp Example Issuing CA 01
+  choices:
+  - id: A
+    text: The verify return code shows the certificate chain failed
+    explanation: Incorrect. Code 0 means verification succeeded.
+  - id: B
+    text: The certificate is issued by an internal CA, which browsers can never trust
+    explanation: Incorrect. Internal CAs are trusted when their root is deployed to managed clients.
+  - id: C
+    text: The server listens on TCP 443, which should be changed to a random port
+    explanation: Incorrect. Port choice is not a security control.
+  - id: D
+    text: The server accepts TLS 1.0 with a 3DES cipher, both deprecated
+    explanation: Correct. Old protocol versions and 64-bit block ciphers should be disabled.
+  answer:
+  - D
+  explanation: RFC 8996 deprecates TLS 1.0 and 1.1, and NIST disallows 3DES for new encryption. Configure TLS 1.2/1.3 with
+    AEAD ciphers and forward secrecy.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8996
+  - https://csrc.nist.gov/pubs/sp/800/52/r2/final
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0017
+  difficulty: hard
+  type: single
+  question: 'Exhibit: an administrator verifies a downloaded installer. What should they conclude?'
+  exhibit: |
+    PS C:\> Get-FileHash .\agent-setup.exe -Algorithm SHA256
+    Algorithm  Hash
+    ---------  ----
+    SHA256     9F2C4B1E0A7D...D41E
+    Vendor website lists SHA256: 9F2C4B1E0A7D...D40E
+  choices:
+  - id: A
+    text: SHA-256 is too weak for this check, so the result does not matter
+    explanation: Incorrect. SHA-256 is a strong hash function.
+  - id: B
+    text: The hashes are close enough, so the file is safe to install
+    explanation: Incorrect. Hash digests either match exactly or they do not.
+  - id: C
+    text: The file must be decrypted with the vendor's public key before hashing
+    explanation: Incorrect. Installers are not encrypted; hashing is done on the file as downloaded.
+  - id: D
+    text: The hashes differ, so the file is corrupted or altered and should not be installed
+    explanation: Correct. Even a one-character difference means the content differs.
+  answer:
+  - D
+  explanation: Integrity checks require an exact match. Download again from the official source and, where possible, also
+    verify the vendor's code signature.
+  references:
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO statements about hashing and encryption are correct? Choose two.
+  choices:
+  - id: A
+    text: Encryption is reversible with the correct key; hashing is designed to be one-way
+    explanation: Correct. Hashes cannot be "decrypted".
+  - id: B
+    text: A longer hash always means the original file was larger
+    explanation: Incorrect. Digest length is fixed by the algorithm.
+  - id: C
+    text: A collision occurs when two different inputs produce the same hash value
+    explanation: Correct. Practical collisions make MD5 and SHA-1 unsuitable for signatures.
+  - id: D
+    text: Hashing a file also encrypts its contents for storage
+    explanation: Incorrect. Hashing produces a digest; the file remains readable.
+  - id: E
+    text: MD5 is still recommended for digital signatures because it is fast
+    explanation: Incorrect. MD5 collisions are practical; it must not be used for signatures.
+  answer:
+  - A
+  - C
+  explanation: 'Choose algorithms by purpose: AES/ChaCha20 for confidentiality, SHA-2/SHA-3 for integrity, HMAC for keyed
+    integrity, and digital signatures for origin and non-repudiation.'
+  references:
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0019
+  difficulty: hard
+  type: single
+  question: A company's public web server private key is suspected to have been copied by an attacker. What should be done
+    first regarding the certificate?
+  choices:
+  - id: A
+    text: Do nothing until the certificate expires naturally next year
+    explanation: Incorrect. An attacker could impersonate the site until then.
+  - id: B
+    text: Change the server's admin password; the certificate is not affected
+    explanation: Incorrect. The key itself is exposed, regardless of passwords.
+  - id: C
+    text: Renew the certificate with the same key pair to extend its validity
+    explanation: Incorrect. Reusing the compromised key leaves the risk in place.
+  - id: D
+    text: Revoke it and reissue with a new key pair
+    explanation: Correct. The stolen key could be used to impersonate the server until revoked.
+  answer:
+  - D
+  explanation: Key compromise requires revocation, new key generation (ideally on protected hardware) and reissue. With forward
+    secrecy, past captured sessions remain protected.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0020
+  difficulty: hard
+  type: single
+  question: Which key exchange property ensures that recorded TLS sessions stay protected even if the server's long-term private
+    key is stolen later?
+  choices:
+  - id: A
+    text: Forward secrecy using ephemeral Diffie-Hellman
+    explanation: Correct. Each session key is derived from temporary keys that are discarded.
+  - id: B
+    text: Certificate pinning
+    explanation: Incorrect. Pinning limits which certificates are trusted, not how keys are exchanged.
+  - id: C
+    text: Static RSA key transport, where the client encrypts the session secret with the server's public key
+    explanation: Incorrect. Stealing the private key would decrypt recorded sessions.
+  - id: D
+    text: Using a longer certificate validity period
+    explanation: Incorrect. Validity has no effect on session key secrecy.
+  answer:
+  - A
+  explanation: TLS 1.3 always uses ephemeral (EC)DHE, giving forward secrecy. TLS 1.2 should be configured with ECDHE suites.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8446
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0021
+  difficulty: hard
+  type: single
+  question: A database stores card numbers encrypted with AES-256, but the encryption key is kept in a configuration file
+    in the same web root. What is the main weakness?
+  choices:
+  - id: A
+    text: 'Poor key management: anyone who reaches the files gets both the data and the key'
+    explanation: Correct. Strong algorithms are useless if the key is exposed with the data.
+  - id: B
+    text: The data should be Base64-encoded before encryption
+    explanation: Incorrect. Encoding adds nothing to security.
+  - id: C
+    text: Card numbers should be hashed with MD5 instead of encrypted
+    explanation: Incorrect. MD5 is weak, and unsalted hashes of card numbers can be brute-forced.
+  - id: D
+    text: AES-256 is too weak for payment card data
+    explanation: Incorrect. AES-256 is a strong, approved cipher.
+  answer:
+  - A
+  explanation: Keys belong in a key management system or HSM, separate from the data, with access control, rotation and logging.
+    PCI DSS requires documented key management.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0022
+  difficulty: hard
+  type: single
+  question: Which choice best protects sensitive data while it is being processed in memory by a cloud workload?
+  choices:
+  - id: A
+    text: Daily snapshots of the virtual machine to another cloud region
+    explanation: Incorrect. Snapshots support availability, not confidentiality in memory.
+  - id: B
+    text: TLS 1.3 between the load balancer and the virtual machine
+    explanation: Incorrect. That protects data in transit only.
+  - id: C
+    text: A trusted execution environment (confidential computing) with memory encryption
+    explanation: Correct. Hardware-isolated enclaves protect data in use.
+  - id: D
+    text: Full-disk encryption on the virtual machine's storage volumes
+    explanation: Incorrect. That protects data at rest only.
+  answer:
+  - C
+  explanation: Data in use is the hardest state to protect. Trusted execution environments isolate and encrypt memory so even
+    the host operator cannot read it.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0023
+  difficulty: easy
+  type: single
+  question: Which encryption type uses a pair of mathematically related keys?
+  choices:
+  - id: A
+    text: Asymmetric (public key) encryption
+    explanation: Correct. A public key and a private key form the pair.
+  - id: B
+    text: Symmetric encryption with one shared secret that both parties already hold
+    explanation: Incorrect. Symmetric encryption uses a single shared key.
+  - id: C
+    text: Steganography
+    explanation: Incorrect. Steganography hides data inside other data.
+  - id: D
+    text: Hashing
+    explanation: Incorrect. Hashing uses no key (HMAC uses one shared key).
+  answer:
+  - A
+  explanation: Examples of asymmetric algorithms are RSA, ECDH and ECDSA. They solve key distribution and enable digital signatures.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0024
+  difficulty: medium
+  type: multiple
+  question: Which TWO items are part of a public key infrastructure (PKI)? Choose two.
+  choices:
+  - id: A
+    text: A syslog collector
+    explanation: Incorrect. Logging is not a PKI component.
+  - id: B
+    text: A RADIUS accounting server
+    explanation: Incorrect. RADIUS is an AAA protocol, not a PKI component.
+  - id: C
+    text: A registration authority that verifies requester identity
+    explanation: Correct. The RA checks identity before the CA issues a certificate.
+  - id: D
+    text: A DHCP server that hands out IP addresses
+    explanation: Incorrect. DHCP is unrelated to PKI.
+  - id: E
+    text: A certificate authority that signs certificates
+    explanation: Correct. The CA is the trust anchor that issues certificates.
+  answer:
+  - C
+  - E
+  explanation: A PKI includes CAs (root and issuing), RAs, certificate policies, repositories, and revocation services (CRL
+    distribution points, OCSP responders).
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
+- id: ccst-cybersecurity-100-160-1.4-q0025
+  difficulty: hard
+  type: single
+  question: A team must store files in a cloud bucket so that the provider cannot read them, even under a legal request to
+    the provider. Which approach meets this requirement?
+  choices:
+  - id: A
+    text: Encrypt client-side with keys the company alone controls
+    explanation: Correct. The provider stores only ciphertext and never holds the keys.
+  - id: B
+    text: Enable the provider's default server-side encryption with provider-managed keys
+    explanation: Incorrect. The provider can decrypt because it manages the keys.
+  - id: C
+    text: Use HTTPS when uploading the files to the bucket from the office network
+    explanation: Incorrect. HTTPS protects only the upload in transit.
+  - id: D
+    text: Store a SHA-256 hash next to each file in the bucket
+    explanation: Incorrect. Hashes do not hide the content of the files.
+  answer:
+  - A
+  explanation: Who holds the key decides who can read the data. Client-side encryption or customer-held keys in an external
+    HSM keep the provider from decrypting stored data.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  source: original
