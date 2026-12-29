@@ -1,0 +1,507 @@
+certification: ccnacbr-200-201-v1.2
+topic: 3.3.a
+questions:
+- id: ccnacbr-200-201-v1.2-3.3.a-q0001
+  difficulty: easy
+  type: single
+  question: What role do assets play in attributing activity during an investigation?
+  choices:
+  - id: A
+    text: Identifying which systems, data and owners were involved
+    explanation: Correct. Asset context tells analysts what was affected and who is responsible for it.
+  - id: B
+    text: Naming the criminal group that carried out the attack based on its preferred malware families
+    explanation: Incorrect. That is threat actor attribution.
+  - id: C
+    text: Calculating the attacker's bandwidth
+    explanation: Incorrect. Not asset attribution.
+  - id: D
+    text: Blocking IP addresses automatically
+    explanation: Incorrect. Not attribution.
+  answer:
+  - A
+  explanation: Asset inventories map IPs and hostnames to owners, roles and criticality.
+  references: &id001
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0002
+  difficulty: easy
+  type: single
+  question: Which data source maps an IP address to a specific device at a given time?
+  choices:
+  - id: A
+    text: A threat intelligence feed listing malicious domains seen by other organizations worldwide
+    explanation: Incorrect. Feeds describe external threats.
+  - id: B
+    text: The CVE database
+    explanation: Incorrect. Lists vulnerabilities.
+  - id: C
+    text: The firewall's rule base
+    explanation: Incorrect. Shows policy, not device mapping.
+  - id: D
+    text: DHCP logs
+    explanation: Correct. DHCP leases record which MAC held which IP and when.
+  answer:
+  - D
+  explanation: Time-accurate mapping is the basis of asset attribution.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0003
+  difficulty: easy
+  type: single
+  question: Why is an accurate asset inventory important in incident response?
+  choices:
+  - id: A
+    text: It lists the passwords of all administrators so responders can log in to any system quickly
+    explanation: Incorrect. Inventories should not store passwords.
+  - id: B
+    text: It replaces the need for logs
+    explanation: Incorrect. Logs are still needed.
+  - id: C
+    text: It shows what systems exist, who owns them and how critical they are
+    explanation: Correct. Inventories guide scope and priority.
+  - id: D
+    text: It blocks malware
+    explanation: Incorrect. Inventories do not block.
+  answer:
+  - C
+  explanation: Unknown assets are often unmonitored and unpatched.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0004
+  difficulty: easy
+  type: single
+  question: Which asset attribute most affects the priority of an alert?
+  choices:
+  - id: A
+    text: The color of the server rack where the hardware is installed in the data center
+    explanation: Incorrect. Not relevant.
+  - id: B
+    text: Business criticality and data sensitivity of the asset
+    explanation: Correct. High-value assets get higher priority.
+  - id: C
+    text: The asset's serial number length
+    explanation: Incorrect. Not relevant.
+  - id: D
+    text: The asset's purchase price only
+    explanation: Incorrect. Value is about business impact, not price.
+  answer:
+  - B
+  explanation: Asset context turns technical alerts into business risk.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0005
+  difficulty: easy
+  type: single
+  question: What does a CMDB provide to a SOC analyst?
+  choices:
+  - id: A
+    text: Real-time packet captures of all traffic entering and leaving every asset in the organization
+    explanation: Incorrect. Not a CMDB function.
+  - id: B
+    text: Configuration and ownership data about assets and their relationships
+    explanation: Correct. A CMDB stores configuration items.
+  - id: C
+    text: Antivirus signatures
+    explanation: Incorrect. Not a CMDB function.
+  - id: D
+    text: E-mail filtering
+    explanation: Incorrect. Not a CMDB function.
+  answer:
+  - B
+  explanation: CMDB data enriches alerts with owner, location and dependencies.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0006
+  difficulty: easy
+  type: single
+  question: Which identifier best ties an endpoint to a physical device even if its IP changes?
+  choices:
+  - id: A
+    text: The MAC address or hardware serial number
+    explanation: Correct. Hardware identifiers persist across IP changes.
+  - id: B
+    text: The current DNS TTL value returned by the resolver for the host's name
+    explanation: Incorrect. Not an identifier.
+  - id: C
+    text: The default gateway address
+    explanation: Incorrect. Shared by many hosts.
+  - id: D
+    text: The subnet mask
+    explanation: Incorrect. Shared by many hosts.
+  answer:
+  - A
+  explanation: MAC addresses can be spoofed, so they are combined with other data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. Which asset was involved in the alert at 14:05?
+  exhibit: |
+    Alert 14:05 src=10.12.4.77 -> 203.0.113.40:443 (C2 signature)
+    DHCP: 10.12.4.77 leased to MAC 00:1A:2B:3C:4D:5E 13:50-15:50
+    DHCP: 10.12.4.77 leased to MAC 00:1A:2B:9F:8E:7D 08:00-13:45
+    CMDB: 00:1A:2B:3C:4D:5E = LAPTOP-FIN-022 (owner: Finance)
+  choices:
+  - id: A
+    text: The device with MAC 00:1A:2B:9F:8E:7D, because it held the address for the longest time during the day
+    explanation: Incorrect. Its lease ended at 13:45.
+  - id: B
+    text: Both devices equally
+    explanation: Incorrect. Only one held the IP at 14:05.
+  - id: C
+    text: It cannot be determined
+    explanation: Incorrect. The leases determine it.
+  - id: D
+    text: LAPTOP-FIN-022, which held the IP from 13:50 to 15:50
+    explanation: Correct. The lease covering 14:05 maps to that MAC.
+  answer:
+  - D
+  explanation: Time-aligned DHCP and CMDB data attribute activity to assets.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two sources help attribute activity on a shared workstation to a specific user? (Choose two.)
+  choices:
+  - id: A
+    text: Windows logon events (4624) with session times
+    explanation: Correct. Show who was logged on.
+  - id: B
+    text: The workstation's MAC address
+    explanation: Incorrect. Identifies the device, not the user.
+  - id: C
+    text: EDR telemetry listing the user context of processes
+    explanation: Correct. Shows which account ran the process.
+  - id: D
+    text: The switch port speed
+    explanation: Incorrect. Unrelated.
+  - id: E
+    text: The DNS server address
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  - C
+  explanation: Asset attribution plus identity attribution answers who did what.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0009
+  difficulty: medium
+  type: single
+  question: Why do unmanaged or unknown assets complicate attribution?
+  choices:
+  - id: A
+    text: Unknown assets always belong to attackers and can be blocked without any investigation
+    explanation: Incorrect. They may be legitimate shadow IT.
+  - id: B
+    text: They are invisible to all network sensors
+    explanation: Incorrect. Network sensors may still see them.
+  - id: C
+    text: They lack agents, logs and ownership data
+    explanation: Correct. Little evidence is collected from them.
+  - id: D
+    text: They cannot get IP addresses
+    explanation: Incorrect. They can.
+  answer:
+  - C
+  explanation: Discovering and onboarding unknown assets improves future investigations.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0010
+  difficulty: medium
+  type: single
+  question: An alert involves a server in a data center, but the CMDB lists no owner. What is the best next step?
+  choices:
+  - id: A
+    text: Shut down the server immediately because unowned systems are always malicious
+    explanation: Incorrect. Shutting down may harm business.
+  - id: B
+    text: Ignore the alert
+    explanation: Incorrect. The risk remains.
+  - id: C
+    text: Find the owner using network location, software and access logs
+    explanation: Correct. Ownership is needed for response decisions.
+  - id: D
+    text: Delete the CMDB entry
+    explanation: Incorrect. That loses data.
+  answer:
+  - C
+  explanation: Ownership gaps slow response and should be fixed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0011
+  difficulty: medium
+  type: single
+  question: How does asset criticality influence containment decisions?
+  choices:
+  - id: A
+    text: Critical assets are never contained, regardless of the severity of the confirmed compromise
+    explanation: Incorrect. They can be contained carefully.
+  - id: B
+    text: Critical assets may need coordinated containment to avoid outages
+    explanation: Correct. Business impact shapes response.
+  - id: C
+    text: Asset criticality only matters for backups
+    explanation: Incorrect. It matters for response too.
+  - id: D
+    text: Low-value assets are never investigated
+    explanation: Incorrect. They may be entry points.
+  answer:
+  - B
+  explanation: Response plans should consider dependencies and business owners.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0012
+  difficulty: medium
+  type: single
+  question: Which log helps attribute VPN activity to a specific remote asset and user?
+  choices:
+  - id: A
+    text: VPN concentrator logs with user, assigned IP and device info
+    explanation: Correct. They map tunnel IPs to users.
+  - id: B
+    text: The public web server's access log showing visits to the corporate home page from the internet
+    explanation: Incorrect. Unrelated to VPN attribution.
+  - id: C
+    text: The printer log
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: The NTP log
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: VPN logs are essential for remote-work investigations.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0013
+  difficulty: medium
+  type: single
+  question: Why should asset data include software inventory?
+  choices:
+  - id: A
+    text: Software inventory is required to assign IP addresses through DHCP to each device
+    explanation: Incorrect. DHCP does not need it.
+  - id: B
+    text: It replaces antivirus
+    explanation: Incorrect. It does not.
+  - id: C
+    text: It encrypts the asset
+    explanation: Incorrect. It does not.
+  - id: D
+    text: It shows which assets run vulnerable or targeted software
+    explanation: Correct. Inventory links vulnerabilities to systems.
+  answer:
+  - D
+  explanation: Knowing affected software scopes exploitation quickly.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0014
+  difficulty: medium
+  type: single
+  question: Which asset attribute helps decide whether a connection from a server to the internet is suspicious?
+  choices:
+  - id: A
+    text: The server's operating system license key, which defines what destinations it may contact
+    explanation: Incorrect. Not related.
+  - id: B
+    text: The server's rack position
+    explanation: Incorrect. Not related.
+  - id: C
+    text: The server's hostname length
+    explanation: Incorrect. Not related.
+  - id: D
+    text: The server's role and expected communication patterns
+    explanation: Correct. A database server browsing the web is unusual.
+  answer:
+  - D
+  explanation: Role-based baselines improve detection precision.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0015
+  difficulty: medium
+  type: single
+  question: Which statement about cloud assets and attribution is correct?
+  choices:
+  - id: A
+    text: Cloud instances always keep the same IP address for their entire lifetime, so IPs are enough
+    explanation: Incorrect. Public IPs change.
+  - id: B
+    text: Cloud assets cannot be attributed to any owner or project
+    explanation: Incorrect. Tags and accounts identify owners.
+  - id: C
+    text: Short-lived instances need tags and logs to tie activity to owners
+    explanation: Correct. Ephemeral assets disappear quickly.
+  - id: D
+    text: Cloud providers prohibit logging
+    explanation: Incorrect. They provide logging.
+  answer:
+  - C
+  explanation: Tagging standards and centralized logs support cloud attribution.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which conclusion is correct?
+  exhibit: |
+    Firewall: 10.50.0.20 -> 198.51.100.9:22 at 02:14, 1.2 GB out
+    CMDB: 10.50.0.20 = DB-PROD-03 (role: database, owner: Payments, criticality: high)
+    Change calendar: no maintenance window 00:00-04:00
+  choices:
+  - id: A
+    text: A routine backup to an approved cloud provider that is scheduled every night for the payments team
+    explanation: Incorrect. No change or approval is recorded.
+  - id: B
+    text: A critical payments database sent 1.2 GB outside with no change; high priority
+    explanation: Correct. Asset context makes the event urgent.
+  - id: C
+    text: A low-priority event because the destination port is SSH, which is encrypted
+    explanation: Incorrect. Encryption does not reduce risk.
+  - id: D
+    text: No asset is involved because the IP is private
+    explanation: Incorrect. The CMDB identifies it.
+  answer:
+  - B
+  explanation: Asset role, owner and criticality drive triage.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two problems arise when NAT, DHCP and asset logs use different time zones? (Choose two.)
+  choices:
+  - id: A
+    text: Packets are dropped by the firewall
+    explanation: Incorrect. Time zones do not affect forwarding.
+  - id: B
+    text: Events may be attributed to the wrong asset
+    explanation: Correct. Time offsets break correlation.
+  - id: C
+    text: DHCP leases stop working
+    explanation: Incorrect. Leases still work.
+  - id: D
+    text: Timelines become inconsistent and harder to defend
+    explanation: Correct. Evidence quality suffers.
+  - id: E
+    text: Malware is removed automatically
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  - D
+  explanation: Normalize to UTC and synchronize clocks with NTP.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0018
+  difficulty: hard
+  type: single
+  question: An investigation shows the same MAC address on two switch ports at the same time. What does this mean for asset
+    attribution?
+  choices:
+  - id: A
+    text: Possible MAC spoofing, so MAC alone cannot attribute the activity
+    explanation: Correct. Duplicate MACs indicate spoofing or misconfiguration.
+  - id: B
+    text: The device has two network cards that share one MAC address by design on every system
+    explanation: Incorrect. Uncommon and not typical.
+  - id: C
+    text: The switch is faulty and all its data should be discarded
+    explanation: Incorrect. Not necessarily.
+  - id: D
+    text: MAC addresses are unique, so the second entry must be ignored
+    explanation: Incorrect. Duplicates need investigation.
+  answer:
+  - A
+  explanation: Combine 802.1X, device certificates and EDR identifiers for reliable attribution.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0019
+  difficulty: hard
+  type: single
+  question: Why might an investigator include network devices, such as routers and firewalls, as assets in scope?
+  choices:
+  - id: A
+    text: Attackers may change them, and their logs are evidence
+    explanation: Correct. Infrastructure can be both target and evidence source.
+  - id: B
+    text: Network devices cannot be compromised because they do not run an operating system of any kind
+    explanation: Incorrect. They run operating systems.
+  - id: C
+    text: They store all user files
+    explanation: Incorrect. They do not.
+  - id: D
+    text: They are always out of scope
+    explanation: Incorrect. They can be critical.
+  answer:
+  - A
+  explanation: Configuration backups and logs from infrastructure support the timeline.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about asset attribution and BYOD devices is correct?
+  choices:
+  - id: A
+    text: BYOD devices always run corporate EDR, giving the same visibility as company laptops
+    explanation: Incorrect. Often not true.
+  - id: B
+    text: BYOD devices cannot connect to corporate networks
+    explanation: Incorrect. They often can.
+  - id: C
+    text: BYOD devices have no MAC addresses
+    explanation: Incorrect. They do.
+  - id: D
+    text: Personal devices may lack agents and logs, so attribution relies on network and identity data
+    explanation: Correct. Limited endpoint visibility.
+  answer:
+  - D
+  explanation: Network access control and conditional access improve BYOD attribution.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0021
+  difficulty: hard
+  type: single
+  question: Which asset data element most helps estimate the impact of a confirmed compromise?
+  choices:
+  - id: A
+    text: The number of fans in the server chassis, which shows how hard the server was working
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: The asset's MAC vendor prefix
+    explanation: Incorrect. Limited relevance.
+  - id: C
+    text: The data the asset stores or processes and its sensitivity
+    explanation: Correct. Data sensitivity drives impact and notification duties.
+  - id: D
+    text: The asset's boot order
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Data classification links technical events to legal and business consequences.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.a-q0022
+  difficulty: medium
+  type: single
+  question: Which network access control data ties a wired connection to a specific managed device?
+  choices:
+  - id: A
+    text: Spanning-tree topology change notifications sent by the access switch when the port comes up
+    explanation: Incorrect. They do not identify devices.
+  - id: B
+    text: 802.1X authentication logs with the device certificate identity
+    explanation: Correct. Certificate-based 802.1X identifies the device on the port.
+  - id: C
+    text: Interface error counters
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Cable length test results
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: NAC logs from RADIUS servers add strong device and user attribution.
+  references: *id001
+  source: original
