@@ -1,0 +1,34 @@
+id: ccnacbr-lab-05-01-management-concepts-baseline
+title: Management Concepts Baseline - Assets, Configuration, MDM, Patching and Vulnerabilities
+track: security
+module: ccna-cybersecurity/05-security-policies-and-procedures
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.1 Describe management concepts (asset, configuration, mobile device, patch, vulnerability management)"
+objectives:
+  - "ccnacbr-200-201-v1.2:5.1.a"
+  - "ccnacbr-200-201-v1.2:5.1.b"
+  - "ccnacbr-200-201-v1.2:5.1.c"
+  - "ccnacbr-200-201-v1.2:5.1.d"
+  - "ccnacbr-200-201-v1.2:5.1.e"
+level: fundamentals
+requirements:
+  - "Analyst VM with Python 3.10+ (any OS; standard library only) to run scripts/mgmt_review.py"
+  - "Optional: Ubuntu Server 24.04 LTS VM (free) to collect real data with nmap, sshd -T and apt"
+  - "Optional: hypervisor (VirtualBox free, VMware Workstation Pro free for personal use, Hyper-V) or GNS3/CML with Ubuntu images"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3, cml]
+validation_status: static-review
+summary: >-
+  Reconcile a discovery sweep with a CMDB, measure sshd configuration drift against a golden baseline,
+  judge MDM compliance, check patch SLAs and rank vulnerability findings with asset context, using
+  synthetic data and a standard-library Python report; optionally repeat the collection on a real Ubuntu VM.
+nodes:
+  - {name: SOC01, type: workstation, image: "Ubuntu 24.04 LTS desktop", role: "Analyst workstation running mgmt_review.py",
+     config: scripts/mgmt_review.py}
+  - {name: SRV01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Optional real target for nmap, sshd -T and apt collection"}
+  - {name: LAB-NET, type: switch, image: "Hypervisor internal network", role: "Isolated lab segment"}
+links:
+  - {a: "SOC01:ens3", b: "LAB-NET:port1", subnet: "172.20.99.0/24"}
+  - {a: "SRV01:ens3", b: "LAB-NET:port2", subnet: "172.20.99.0/24"}
