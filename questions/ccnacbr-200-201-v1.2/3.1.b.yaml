@@ -1,0 +1,509 @@
+certification: ccnacbr-200-201-v1.2
+topic: 3.1.b
+questions:
+- id: ccnacbr-200-201-v1.2-3.1.b-q0001
+  difficulty: easy
+  type: single
+  question: How does signature-based antivirus detect malware?
+  choices:
+  - id: A
+    text: Matching files against patterns or hashes of known malware
+    explanation: Correct. Signatures identify known threats.
+  - id: B
+    text: Observing all network traffic on the core switch and alerting on malicious packets
+    explanation: Incorrect. That is NIDS.
+  - id: C
+    text: Asking the user whether each file is safe
+    explanation: Incorrect. Not detection.
+  - id: D
+    text: Encrypting files
+    explanation: Incorrect. Not detection.
+  answer:
+  - A
+  explanation: Signatures are precise but must be updated frequently.
+  references: &id001
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  - https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-windows
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0002
+  difficulty: easy
+  type: single
+  question: What is a limitation of signature-only antivirus?
+  choices:
+  - id: A
+    text: It cannot scan files stored on the local disk of the computer where the antivirus agent is installed
+    explanation: Incorrect. It scans local files.
+  - id: B
+    text: It requires no updates
+    explanation: Incorrect. It requires frequent updates.
+  - id: C
+    text: It detects every threat
+    explanation: Incorrect. It does not.
+  - id: D
+    text: It misses new or modified malware without a signature
+    explanation: Correct. Unknown variants evade signatures.
+  answer:
+  - D
+  explanation: Heuristics, behavior analysis and machine learning address this gap.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0003
+  difficulty: easy
+  type: single
+  question: What is heuristic analysis in antimalware?
+  choices:
+  - id: A
+    text: Checking the file's digital signature against the list of revoked certificates only
+    explanation: Incorrect. That is signature verification.
+  - id: B
+    text: Deleting all executables
+    explanation: Incorrect. Not practical.
+  - id: C
+    text: Detecting suspicious code characteristics or behaviors rather than exact signatures
+    explanation: Correct. Heuristics look for malware-like traits.
+  - id: D
+    text: Scanning only e-mail
+    explanation: Incorrect. Not the definition.
+  answer:
+  - C
+  explanation: Heuristics catch variants but may raise false positives.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0004
+  difficulty: easy
+  type: single
+  question: What does quarantine mean in antivirus software?
+  choices:
+  - id: A
+    text: Permanently deleting a file and overwriting the disk sectors so that it cannot be recovered
+    explanation: Incorrect. That is secure deletion.
+  - id: B
+    text: Isolating a detected file so it cannot run, while keeping it for review
+    explanation: Correct. Quarantined files can be restored or deleted.
+  - id: C
+    text: Uploading the file to a public website
+    explanation: Incorrect. Not quarantine.
+  - id: D
+    text: Renaming the user account
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Quarantine supports analysis and rollback of false positives.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0005
+  difficulty: easy
+  type: single
+  question: What is real-time (on-access) scanning?
+  choices:
+  - id: A
+    text: Scanning the entire disk once a month during the maintenance window at night
+    explanation: Incorrect. That is scheduled scanning.
+  - id: B
+    text: Scanning files as they are opened, created or executed
+    explanation: Correct. It inspects files at access time.
+  - id: C
+    text: Scanning only when the user clicks a button
+    explanation: Incorrect. That is on-demand.
+  - id: D
+    text: Scanning network routers
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Real-time protection prevents execution of known malware.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0006
+  difficulty: easy
+  type: single
+  question: How does cloud-delivered protection improve antimalware detection?
+  choices:
+  - id: A
+    text: It checks file reputation against cloud intelligence in near real time
+    explanation: Correct. Cloud lookups provide fresh verdicts.
+  - id: B
+    text: It stores all user files in the cloud so that malware cannot reach them on the local endpoint disk
+    explanation: Incorrect. Not its purpose.
+  - id: C
+    text: It removes the need for an agent
+    explanation: Incorrect. An agent still runs.
+  - id: D
+    text: It disables local scanning
+    explanation: Incorrect. Local scanning continues.
+  answer:
+  - A
+  explanation: Cloud models and sandboxes add detections faster than signature updates.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (antimalware log). Which statement is correct?
+  exhibit: |
+    2026-11-30 09:14:22 Detection: Trojan:Win32/Agent.XY (Severe)
+    Path: C:\Users\akim\Downloads\invoice_2026.pdf.exe
+    Action: Quarantine succeeded   Detection source: Real-time protection
+    Process: explorer.exe (user double-clicked the file)
+  choices:
+  - id: A
+    text: The malware ran successfully and encrypted files before the antivirus detected and removed it later
+    explanation: Incorrect. No such evidence.
+  - id: B
+    text: A scheduled scan found the file a week later
+    explanation: Incorrect. The source is real-time protection.
+  - id: C
+    text: The file was a legitimate PDF falsely detected
+    explanation: Incorrect. The double extension shows an executable.
+  - id: D
+    text: Real-time protection caught a disguised executable at launch and quarantined it
+    explanation: Correct. The log shows detection at execution and successful quarantine.
+  answer:
+  - D
+  explanation: Analysts still check how the file arrived and whether other hosts received it.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two techniques are used by modern antimalware beyond signatures? (Choose two.)
+  choices:
+  - id: A
+    text: Behavioral monitoring of process actions
+    explanation: Correct. Behavior reveals malicious intent.
+  - id: B
+    text: Disabling the operating system firewall
+    explanation: Incorrect. Not a detection technique.
+  - id: C
+    text: Machine learning models scoring file features
+    explanation: Correct. Predictive models detect unknown samples.
+  - id: D
+    text: Removing all user privileges permanently
+    explanation: Incorrect. Not a detection technique.
+  - id: E
+    text: Blocking DNS
+    explanation: Incorrect. Not a detection technique.
+  answer:
+  - A
+  - C
+  explanation: Layered detection increases coverage against new and modified malware.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0009
+  difficulty: medium
+  type: single
+  question: What is the main difference between traditional antivirus and endpoint detection and response (EDR)?
+  choices:
+  - id: A
+    text: EDR only scans e-mail attachments, while antivirus only scans network packets on the wire
+    explanation: Incorrect. Both are endpoint tools.
+  - id: B
+    text: Antivirus can isolate hosts from the network; EDR cannot
+    explanation: Incorrect. Isolation is an EDR feature.
+  - id: C
+    text: EDR records endpoint telemetry for investigation and response, not just file verdicts
+    explanation: Correct. EDR adds visibility and response actions.
+  - id: D
+    text: They are identical products
+    explanation: Incorrect. They differ in scope.
+  answer:
+  - C
+  explanation: Many products combine EPP (prevention) and EDR (detection/response).
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0010
+  difficulty: medium
+  type: single
+  question: Why do attackers pack or obfuscate malware?
+  choices:
+  - id: A
+    text: To make the malware easier for antivirus engines to scan by reducing its file size before delivery
+    explanation: Incorrect. The goal is evasion.
+  - id: B
+    text: To add a digital signature
+    explanation: Incorrect. Packing does not sign.
+  - id: C
+    text: To change the file's appearance and evade signatures
+    explanation: Correct. Repacking changes hashes and byte patterns.
+  - id: D
+    text: To improve compatibility with Linux
+    explanation: Incorrect. Not the reason.
+  answer:
+  - C
+  explanation: Emulation and behavior analysis help detect packed malware.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0011
+  difficulty: medium
+  type: single
+  question: Which antimalware feature helps defend against ransomware by protecting selected folders?
+  choices:
+  - id: A
+    text: Scheduled full scans that run once a week at night when users are not working
+    explanation: Incorrect. Too slow to stop encryption.
+  - id: B
+    text: Controlled folder access
+    explanation: Correct. Only trusted applications may change protected folders.
+  - id: C
+    text: Disabling real-time protection
+    explanation: Incorrect. Increases risk.
+  - id: D
+    text: Allowing all applications to write to Documents
+    explanation: Incorrect. Increases risk.
+  answer:
+  - B
+  explanation: Behavior-based ransomware protection adds another layer.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0012
+  difficulty: medium
+  type: single
+  question: What is a false positive in antivirus terms?
+  choices:
+  - id: A
+    text: A legitimate file wrongly detected as malware
+    explanation: Correct. The verdict is incorrect.
+  - id: B
+    text: A malware file that the antivirus failed to detect while it executed on the host
+    explanation: Incorrect. That is a false negative.
+  - id: C
+    text: A file scanned twice
+    explanation: Incorrect. Not a classification.
+  - id: D
+    text: A failed update
+    explanation: Incorrect. Not a classification.
+  answer:
+  - A
+  explanation: Exclusions should be narrow and documented to fix false positives.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0013
+  difficulty: medium
+  type: single
+  question: Why should antivirus exclusions be kept narrow?
+  choices:
+  - id: A
+    text: Exclusions make scans slower because the engine must check each exclusion list entry twice
+    explanation: Incorrect. Not the security concern.
+  - id: B
+    text: Exclusions automatically delete files
+    explanation: Incorrect. They do not.
+  - id: C
+    text: Exclusions disable updates
+    explanation: Incorrect. They do not.
+  - id: D
+    text: Attackers can place malware in excluded paths to avoid scanning
+    explanation: Correct. Broad exclusions create hiding places.
+  answer:
+  - D
+  explanation: Reviewing exclusions is a key hardening step.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0014
+  difficulty: medium
+  type: single
+  question: Which Windows component lets antimalware engines inspect scripts after they are deobfuscated at runtime?
+  choices:
+  - id: A
+    text: SMB signing, which verifies scripts copied over file shares to endpoints
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: BitLocker
+    explanation: Incorrect. Disk encryption.
+  - id: C
+    text: WSUS
+    explanation: Incorrect. Patch distribution.
+  - id: D
+    text: AMSI (Antimalware Scan Interface)
+    explanation: Correct. AMSI passes script content to the engine.
+  answer:
+  - D
+  explanation: AMSI helps detect fileless and script-based attacks.
+  references:
+  - https://learn.microsoft.com/en-us/windows/win32/amsi/antimalware-scan-interface-portal
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0015
+  difficulty: medium
+  type: single
+  question: Which data in an antimalware alert helps scope an outbreak across the organization?
+  choices:
+  - id: A
+    text: The screen resolution of the endpoint where the detection occurred
+    explanation: Incorrect. Not useful.
+  - id: B
+    text: The user's desktop wallpaper
+    explanation: Incorrect. Not useful.
+  - id: C
+    text: The file hash and detection name
+    explanation: Correct. Searching for the hash finds other affected hosts.
+  - id: D
+    text: The keyboard layout
+    explanation: Incorrect. Not useful.
+  answer:
+  - C
+  explanation: Central consoles and EDR allow fleet-wide hash searches.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. What is the best interpretation?
+  exhibit: |
+    10:02 AV: Behavior:Win32/SuspRansomware.A detected - process C:\ProgramData\x\svc.exe
+    10:02 AV: Remediation: process terminated, 34 files restored from rollback
+    10:03 AV: Tamper protection blocked attempt to disable real-time monitoring by svc.exe
+    10:05 EDR: svc.exe parent = rundll32.exe launched by scheduled task "UpdateCheck"
+  choices:
+  - id: A
+    text: The incident is fully resolved because the antivirus restored all files and terminated the process
+    explanation: Incorrect. Persistence remains.
+  - id: B
+    text: Behavior detection stopped ransomware, but the scheduled task persistence remains
+    explanation: Correct. The persistence mechanism must still be removed.
+  - id: C
+    text: The detections are false positives because the file was in ProgramData
+    explanation: Incorrect. The behavior is ransomware-like.
+  - id: D
+    text: The attack was a network DDoS
+    explanation: Incorrect. The events are host-based.
+  answer:
+  - B
+  explanation: Antimalware remediation should be followed by root-cause and persistence analysis.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two actions are appropriate when antimalware reports a detection on a domain controller? (Choose two.)
+  choices:
+  - id: A
+    text: Assume quarantine resolved everything and close the ticket
+    explanation: Incorrect. Root cause is unknown.
+  - id: B
+    text: Search for the same hash and indicators on other hosts
+    explanation: Correct. Determines scope.
+  - id: C
+    text: Disable antivirus on the server to prevent further alerts
+    explanation: Incorrect. Increases risk.
+  - id: D
+    text: Investigate how the file arrived and whether credentials were exposed
+    explanation: Correct. Domain controllers are high value.
+  - id: E
+    text: Reboot all workstations immediately without analysis
+    explanation: Incorrect. Disproportionate.
+  answer:
+  - B
+  - D
+  explanation: High-value assets warrant deeper investigation.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0018
+  difficulty: hard
+  type: single
+  question: Why might a predictive AI antimalware engine block an internally developed tool on its first run?
+  choices:
+  - id: A
+    text: The unsigned, rare file has features similar to malware
+    explanation: Correct. Low prevalence and lack of reputation raise risk scores.
+  - id: B
+    text: AI engines block every program that was compiled within the last year, regardless of content
+    explanation: Incorrect. Not true.
+  - id: C
+    text: The tool is known malware
+    explanation: Incorrect. Not necessarily.
+  - id: D
+    text: Internal tools cannot run on Windows
+    explanation: Incorrect. They can.
+  answer:
+  - A
+  explanation: Signing internal software and using allow rules reduce such blocks.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0019
+  difficulty: hard
+  type: single
+  question: An attacker uses a legitimate signed remote administration tool. Why may antivirus not detect it?
+  choices:
+  - id: A
+    text: The tool is not malware; abuse appears only in its behavior
+    explanation: Correct. Signatures target malicious files, not legitimate tools.
+  - id: B
+    text: Signed tools are encrypted, so antivirus engines cannot read their contents during scanning
+    explanation: Incorrect. Signed is not encrypted.
+  - id: C
+    text: Antivirus never scans signed files
+    explanation: Incorrect. Many do scan them.
+  - id: D
+    text: The tool runs only in memory
+    explanation: Incorrect. Not necessarily.
+  answer:
+  - A
+  explanation: Application control and EDR behavior analytics address tool abuse.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about legacy antivirus versus next-generation antimalware is most accurate?
+  choices:
+  - id: A
+    text: Next-generation antimalware no longer uses any signatures at all, only machine learning
+    explanation: Incorrect. Most still use signatures.
+  - id: B
+    text: Legacy antivirus provides better ransomware rollback
+    explanation: Incorrect. Not typically.
+  - id: C
+    text: They are identical in capability
+    explanation: Incorrect. They differ.
+  - id: D
+    text: Legacy AV relies mostly on signatures; next-generation adds behavior, ML and cloud analysis
+    explanation: Correct. Detection methods differ.
+  answer:
+  - D
+  explanation: Layered methods improve resilience against new malware.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0021
+  difficulty: hard
+  type: single
+  question: Which antimalware log entry would most strongly suggest an attacker tried to blind the endpoint?
+  choices:
+  - id: A
+    text: A signature update completed successfully at the scheduled time during the night for the host
+    explanation: Incorrect. Routine.
+  - id: B
+    text: A scheduled scan found no threats
+    explanation: Incorrect. Routine.
+  - id: C
+    text: Tamper protection blocked a change to exclusions or real-time settings
+    explanation: Correct. Attackers try to disable or exclude.
+  - id: D
+    text: A user opened a document
+    explanation: Incorrect. Routine.
+  answer:
+  - C
+  explanation: Tamper attempts are high-priority signals.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.1.b-q0022
+  difficulty: medium
+  type: single
+  question: Why must antimalware signature updates be monitored centrally?
+  choices:
+  - id: A
+    text: Signature updates delete user files that are older than the last update to free disk space
+    explanation: Incorrect. They do not.
+  - id: B
+    text: Hosts with outdated definitions miss recent threats
+    explanation: Correct. Stale signatures create blind spots.
+  - id: C
+    text: Updates disable logging
+    explanation: Incorrect. They do not.
+  - id: D
+    text: Updates change IP addresses
+    explanation: Incorrect. They do not.
+  answer:
+  - B
+  explanation: Compliance dashboards show which endpoints are out of date.
+  references: *id001
+  source: original
