@@ -1,0 +1,562 @@
+certification: ccnacbr-200-201-v1.2
+topic: 1.6.e
+questions:
+- id: ccnacbr-200-201-v1.2-1.6.e-q0001
+  difficulty: easy
+  type: single
+  question: What is rule-based access control?
+  choices:
+  - id: A
+    text: Access is open to everyone
+    explanation: Incorrect. No control.
+  - id: B
+    text: Access depends only on the user's job role in the HR system
+    explanation: Incorrect. That is RBAC.
+  - id: C
+    text: Access is allowed or denied by system-wide rules set by an administrator, applied to all subjects equally
+    explanation: Correct. Rules decide, not identities or roles.
+  - id: D
+    text: Access is decided by each file owner for each user individually, based on their personal judgment
+    explanation: Incorrect. That is DAC.
+  answer:
+  - C
+  explanation: Rule-based access control applies administrator-defined rules (for example, firewall ACLs) to every request
+    that matches, regardless of who the user is.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0002
+  difficulty: easy
+  type: single
+  question: Which is a common example of rule-based access control?
+  choices:
+  - id: A
+    text: A badge that opens doors based on department role
+    explanation: Incorrect. That is closer to RBAC.
+  - id: B
+    text: A user sharing a spreadsheet with a colleague by editing the file's sharing settings in a cloud drive
+    explanation: Incorrect. That is DAC.
+  - id: C
+    text: A firewall access list that permits or denies traffic by address, protocol and port
+    explanation: Correct. ACL rules apply to all matching traffic.
+  - id: D
+    text: A Top Secret label on a document
+    explanation: Incorrect. That is MAC.
+  answer:
+  - C
+  explanation: 'Router and firewall ACLs are the classic example: conditions in rules decide what is allowed.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0003
+  difficulty: easy
+  type: single
+  question: How are rules in a typical firewall ACL processed?
+  choices:
+  - id: A
+    text: In random order
+    explanation: Incorrect. Order is deterministic.
+  - id: B
+    text: Bottom to top, with the last matching rule always applied and earlier matches ignored completely
+    explanation: Incorrect. Most ACLs use first match from the top.
+  - id: C
+    text: All rules are applied and averaged
+    explanation: Incorrect. Not how ACLs work.
+  - id: D
+    text: Top to bottom, with the first matching rule applied
+    explanation: Correct. First match wins in most ACL implementations.
+  answer:
+  - D
+  explanation: Rule order matters. A broad permit placed above a specific deny will override it.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0004
+  difficulty: easy
+  type: single
+  question: What happens to traffic that matches no rule in a Cisco ACL?
+  choices:
+  - id: A
+    text: It is encrypted
+    explanation: Incorrect. Not related.
+  - id: B
+    text: It is permitted automatically, because unmatched traffic is assumed to be safe by the router
+    explanation: Incorrect. The default is deny.
+  - id: C
+    text: It is sent to the administrator by email
+    explanation: Incorrect. Not a router behavior.
+  - id: D
+    text: It is denied by the implicit deny at the end
+    explanation: Correct. Cisco ACLs end with an implicit deny any.
+  answer:
+  - D
+  explanation: The implicit deny supports a default-deny posture. Add explicit deny statements with logging if you need visibility
+    of dropped traffic.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0005
+  difficulty: easy
+  type: single
+  question: Why is the abbreviation "RBAC" sometimes confusing in exams?
+  choices:
+  - id: A
+    text: It can mean role-based or rule-based access control, so context must be checked
+    explanation: Correct. The same letters are used for two models.
+  - id: B
+    text: Because RBAC is not an access control term
+    explanation: Incorrect. It is.
+  - id: C
+    text: Because RBAC means remote backup access control
+    explanation: Incorrect. Not the meaning.
+  - id: D
+    text: Because RBAC only refers to a brand of firewall sold by one vendor
+    explanation: Incorrect. It is not a brand.
+  answer:
+  - A
+  explanation: Role-based uses job functions; rule-based uses administrator rules applied to everyone. Read the scenario to
+    tell which is meant.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0006
+  difficulty: easy
+  type: single
+  question: Which principle should guide rule-based access control on a firewall?
+  choices:
+  - id: A
+    text: Default deny, allowing only what is explicitly needed
+    explanation: Correct. Least privilege applied to traffic.
+  - id: B
+    text: No logging of denied traffic
+    explanation: Incorrect. Logging aids troubleshooting and detection.
+  - id: C
+    text: Allow everything during business hours
+    explanation: Incorrect. Too broad.
+  - id: D
+    text: Default allow, blocking only addresses that have attacked the company before and been reported by users
+    explanation: Incorrect. Default allow leaves gaps.
+  answer:
+  - A
+  explanation: A default-deny rule base with specific permits limits exposure and makes unexpected traffic visible.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0007
+  difficulty: medium
+  type: single
+  question: A firewall rule base has the following order. What happens to HTTPS from 192.0.2.50 to the web server?
+  exhibit: |
+    1 permit tcp any host 10.1.1.10 eq 443
+    2 deny   ip host 192.0.2.50 any
+    3 deny   ip any any
+  choices:
+  - id: A
+    text: It is dropped and logged as malformed
+    explanation: Incorrect. No such rule.
+  - id: B
+    text: It is permitted by rule 1 before rule 2 is evaluated
+    explanation: Correct. First match wins.
+  - id: C
+    text: It is denied by rule 3
+    explanation: Incorrect. Rule 1 matches first.
+  - id: D
+    text: It is denied by rule 2, because deny rules always take priority over permit rules regardless of their order
+    explanation: Incorrect. Order decides.
+  answer:
+  - B
+  explanation: To block that host, the specific deny must be placed above the general permit.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO are characteristics of rule-based access control? (Choose two.)
+  choices:
+  - id: A
+    text: Rules apply to all subjects that match the conditions
+    explanation: Correct. Rules are not tied to individual identities.
+  - id: B
+    text: Access is decided by sensitivity labels only
+    explanation: Incorrect. That is MAC.
+  - id: C
+    text: Each user owns and changes the rules for their own traffic
+    explanation: Incorrect. That would be discretionary.
+  - id: D
+    text: Rules are always based on the user's department
+    explanation: Incorrect. That is closer to RBAC.
+  - id: E
+    text: Rules are configured centrally by administrators
+    explanation: Correct. Users cannot change them.
+  answer:
+  - A
+  - E
+  explanation: Rule-based control is centrally defined, condition-driven and applied uniformly.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0009
+  difficulty: medium
+  type: single
+  question: A network administrator adds "permit ip any any" at the top of an ACL to troubleshoot and forgets to remove it.
+    What is the effect?
+  choices:
+  - id: A
+    text: The router reboots
+    explanation: Incorrect. No.
+  - id: B
+    text: Only ICMP is permitted, while all TCP and UDP traffic is still controlled by the existing rules below it
+    explanation: Incorrect. "ip any any" matches all IP traffic.
+  - id: C
+    text: The ACL stops working and drops all traffic
+    explanation: Incorrect. It permits all traffic.
+  - id: D
+    text: All traffic is permitted, making every later deny rule useless
+    explanation: Correct. First match permits everything.
+  answer:
+  - D
+  explanation: Temporary troubleshooting rules are a common cause of exposure. Change control and rule audits catch them.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0010
+  difficulty: medium
+  type: single
+  question: Which condition is typically used in a rule-based network access rule?
+  choices:
+  - id: A
+    text: The file owner's name
+    explanation: Incorrect. That is DAC data.
+  - id: B
+    text: The user's favorite browser and screen resolution recorded in the help desk system
+    explanation: Incorrect. Not network rule conditions.
+  - id: C
+    text: The document's classification
+    explanation: Incorrect. That is MAC.
+  - id: D
+    text: Source and destination address, protocol and port
+    explanation: Correct. These header fields define traffic.
+  answer:
+  - D
+  explanation: Network rules match header fields; NGFWs add application, user identity and content conditions.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0011
+  difficulty: medium
+  type: single
+  question: A SOC analyst wants visibility of traffic dropped by the implicit deny. What should be configured?
+  choices:
+  - id: A
+    text: An explicit "deny any any log" rule at the end of the ACL
+    explanation: Correct. Explicit deny with logging shows dropped traffic.
+  - id: B
+    text: Increase the router's memory
+    explanation: Incorrect. Not related.
+  - id: C
+    text: Remove all deny rules so that no traffic is ever dropped and nothing needs to be logged
+    explanation: Incorrect. That removes protection.
+  - id: D
+    text: Disable ACL logging globally
+    explanation: Incorrect. Removes visibility.
+  answer:
+  - A
+  explanation: Implicit denies usually do not log. An explicit final deny with logging gives evidence for troubleshooting
+    and detection.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0012
+  difficulty: medium
+  type: single
+  question: What is a shadowed rule?
+  choices:
+  - id: A
+    text: A rule that logs everything
+    explanation: Incorrect. Not the meaning.
+  - id: B
+    text: A rule that can never match because an earlier rule already matches all its traffic
+    explanation: Correct. Earlier rules hide it.
+  - id: C
+    text: A rule that is only active at night when the network traffic is lower and threats are higher
+    explanation: Incorrect. That is time-based.
+  - id: D
+    text: A rule that is encrypted
+    explanation: Incorrect. Not the meaning.
+  answer:
+  - B
+  explanation: Shadowed and redundant rules make rule bases harder to understand. Firewall audit tools find and remove them.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0013
+  difficulty: medium
+  type: single
+  question: Which statement best distinguishes rule-based from role-based access control?
+  choices:
+  - id: A
+    text: Rule-based applies conditions to all requests; role-based grants permissions according to the user's assigned role
+    explanation: Correct. Conditions versus roles.
+  - id: B
+    text: Rule-based uses job titles from HR, while role-based uses IP addresses and port numbers
+    explanation: Incorrect. This reverses them.
+  - id: C
+    text: They are identical
+    explanation: Incorrect. They are different models.
+  - id: D
+    text: Role-based is only used on firewalls
+    explanation: Incorrect. Role-based is used in applications and IAM.
+  answer:
+  - A
+  explanation: 'Rule-based: "Traffic to port 22 from the internet is denied." Role-based: "Users in the Helpdesk role can
+    reset passwords."'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0014
+  difficulty: medium
+  type: single
+  question: Which rule placement best follows best practice in a large ACL?
+  choices:
+  - id: A
+    text: Specific rules before general rules, and frequently matched rules near the top when order allows
+    explanation: Correct. Specificity and efficiency both matter.
+  - id: B
+    text: Random placement
+    explanation: Incorrect. Order matters.
+  - id: C
+    text: General permit rules first, followed by specific deny rules at the end of the list
+    explanation: Incorrect. General permits shadow specific denies.
+  - id: D
+    text: Alphabetical by rule name
+    explanation: Incorrect. Order must reflect logic.
+  answer:
+  - A
+  explanation: Order rules by specificity to keep intended behavior, then optimise for performance where it does not change
+    the result.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0015
+  difficulty: medium
+  type: single
+  question: Why do NGFWs extend rule-based access with user identity?
+  choices:
+  - id: A
+    text: Because IP addresses are no longer used in any network protocol that NGFWs need to inspect
+    explanation: Incorrect. IP is still used.
+  - id: B
+    text: Rules can then reference users or groups rather than only IP addresses
+    explanation: Correct. Identity-aware rules follow users across addresses.
+  - id: C
+    text: To remove the need for rules
+    explanation: Incorrect. Rules are still needed.
+  - id: D
+    text: To make firewalls slower
+    explanation: Incorrect. Not the goal.
+  answer:
+  - B
+  explanation: Identity-aware rules combine network conditions with directory groups, bridging rule-based and role-based concepts.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0016
+  difficulty: hard
+  type: single
+  question: An administrator wants to block one compromised host (10.2.2.50) from reaching the internet while leaving all
+    other rules unchanged. Where should the deny rule go?
+  choices:
+  - id: A
+    text: Anywhere, because ACL order never matters
+    explanation: Incorrect. Order matters.
+  - id: B
+    text: In a separate, unapplied ACL
+    explanation: Incorrect. Unapplied ACLs have no effect.
+  - id: C
+    text: Above any rule that permits 10.2.2.50's traffic to the internet
+    explanation: Correct. It must be evaluated first.
+  - id: D
+    text: At the very bottom of the ACL, after the final permit any any rule, so it is evaluated last
+    explanation: Incorrect. It would never match.
+  answer:
+  - C
+  explanation: Containment rules must be placed above broader permits. Verify with hit counters after applying.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about rule-based access control are true? (Choose two.)
+  choices:
+  - id: A
+    text: Rule-based control lets every user write their own exceptions
+    explanation: Incorrect. Rules are central.
+  - id: B
+    text: Rules should be reviewed regularly to remove obsolete or overly broad entries
+    explanation: Correct. Rule bases decay over time.
+  - id: C
+    text: Rule-based control cannot be used for physical access
+    explanation: Incorrect. Door systems can use rules too.
+  - id: D
+    text: The implicit deny always logs every dropped packet by default on all devices
+    explanation: Incorrect. Implicit deny usually does not log.
+  - id: E
+    text: Rule order affects the outcome in first-match systems
+    explanation: Correct. Order decides which rule applies.
+  answer:
+  - B
+  - E
+  explanation: Rule hygiene, ordering and logging determine how effective rule-based controls are.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0018
+  difficulty: hard
+  type: single
+  question: A SOC investigating lateral movement finds this ACL on an internal router. Which line allowed SMB from the user
+    VLAN to servers?
+  exhibit: |
+    10 permit tcp 10.10.0.0 0.0.255.255 10.20.0.0 0.0.255.255 eq 443
+    20 permit ip 10.10.0.0 0.0.255.255 10.20.0.0 0.0.0.255
+    30 deny   tcp 10.10.0.0 0.0.255.255 any eq 445 log
+    40 deny   ip any any log
+  choices:
+  - id: A
+    text: Line 30, because deny rules for port 445 always permit traffic to servers that share files with users
+    explanation: Incorrect. Line 30 denies.
+  - id: B
+    text: Line 10, which permits only TCP 443
+    explanation: Incorrect. SMB uses 445.
+  - id: C
+    text: Line 20, which permits all IP traffic from users to 10.20.0.0/24 before the SMB deny
+    explanation: Correct. The broad permit matches first.
+  - id: D
+    text: Line 40
+    explanation: Incorrect. It denies everything left.
+  answer:
+  - C
+  explanation: Line 20 is overly broad and shadows the SMB deny for that subnet. Rule reviews should catch such ordering problems.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0019
+  difficulty: hard
+  type: single
+  question: Why might a rule-based access policy be combined with time conditions or user identity?
+  choices:
+  - id: A
+    text: To guarantee no rules are ever needed
+    explanation: Incorrect. Rules are still needed.
+  - id: B
+    text: Because rule-based access control cannot work alone in any situation and always needs labels
+    explanation: Incorrect. It can work alone.
+  - id: C
+    text: To make rules more precise, such as allowing access only for certain groups or hours
+    explanation: Correct. Combining conditions reduces exposure.
+  - id: D
+    text: To remove the need for authentication
+    explanation: Incorrect. Identity needs authentication.
+  answer:
+  - C
+  explanation: Real policies often combine rules with identity, role, time and context, moving toward attribute-based control.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0020
+  difficulty: hard
+  type: single
+  question: During an audit, a firewall has 3,000 rules, many with "any" in source and service fields and no comments. What
+    is the best recommendation?
+  choices:
+  - id: A
+    text: Leave the rules because large rule bases are always more secure
+    explanation: Incorrect. Size does not equal security.
+  - id: B
+    text: Review rules with owners, remove unused or overly broad entries using hit counts, and require documented justification
+    explanation: Correct. Clean, justified rules reduce exposure.
+  - id: C
+    text: Add more "any any" rules at the top to make sure that nothing breaks during the audit period
+    explanation: Incorrect. That increases exposure.
+  - id: D
+    text: Delete all rules without review
+    explanation: Incorrect. That would cause outages.
+  answer:
+  - B
+  explanation: Rule base cleanup is a common hardening project. Hit counts, owners and change records help identify what can
+    be removed.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0021
+  difficulty: hard
+  type: single
+  question: Which outcome best describes the security benefit of rule-based control at a network boundary?
+  choices:
+  - id: A
+    text: It authenticates every packet with a digital certificate signed by the company's root certificate authority
+    explanation: Incorrect. ACLs do not authenticate packets.
+  - id: B
+    text: It detects malware inside files
+    explanation: Incorrect. Simple ACLs do not inspect content.
+  - id: C
+    text: It encrypts traffic
+    explanation: Incorrect. ACLs do not encrypt.
+  - id: D
+    text: It limits which services are reachable, reducing the attack surface regardless of user identity
+    explanation: Correct. Rules restrict exposure for everyone.
+  answer:
+  - D
+  explanation: Boundary rules enforce a default-deny posture, which is a foundation for defense in depth.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.e-q0022
+  difficulty: hard
+  type: single
+  question: A web server's host firewall allows TCP 443 from any source and TCP 22 only from 10.99.0.0/24. An attacker on
+    the user VLAN 10.10.0.0/16 tries SSH and fails, then exploits the web application over 443. What does this show about
+    rule-based control?
+  choices:
+  - id: A
+    text: Host firewalls inspect HTTPS payloads by default
+    explanation: Incorrect. Simple port rules do not inspect content.
+  - id: B
+    text: Rules limit which services are reachable but cannot stop attacks carried inside allowed traffic
+    explanation: Correct. Permitted services still need application-layer protection.
+  - id: C
+    text: The SSH rule should be removed because it did not stop the web exploit
+    explanation: Incorrect. The SSH rule still reduces exposure.
+  - id: D
+    text: Rule-based control failed completely, because every attack against a protected host must be blocked by its port
+      rules
+    explanation: Incorrect. The SSH rule worked as designed.
+  answer:
+  - B
+  explanation: Rule-based filtering reduces attack surface. Allowed services need other layers such as patching, WAF and monitoring.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/192/final
+  source: original
