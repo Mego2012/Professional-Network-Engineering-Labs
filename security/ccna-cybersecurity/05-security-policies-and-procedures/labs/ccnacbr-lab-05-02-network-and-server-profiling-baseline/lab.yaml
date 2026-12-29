@@ -1,0 +1,45 @@
+id: ccnacbr-lab-05-02-network-and-server-profiling-baseline
+title: Network and Server Profiling Baseline with Zeek conn.log and Host Collection Scripts
+track: security
+module: ccna-cybersecurity/05-security-policies-and-procedures
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.7 Identify elements used for network profiling (throughput, session duration, ports used, critical asset address space)"
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.8 Identify elements used for server profiling (listening ports, users/service accounts, processes, tasks, applications)"
+objectives:
+  - "ccnacbr-200-201-v1.2:5.7.a"
+  - "ccnacbr-200-201-v1.2:5.7.b"
+  - "ccnacbr-200-201-v1.2:5.7.c"
+  - "ccnacbr-200-201-v1.2:5.7.d"
+  - "ccnacbr-200-201-v1.2:5.8.a"
+  - "ccnacbr-200-201-v1.2:5.8.b"
+  - "ccnacbr-200-201-v1.2:5.8.c"
+  - "ccnacbr-200-201-v1.2:5.8.d"
+  - "ccnacbr-200-201-v1.2:5.8.e"
+level: fundamentals
+requirements:
+  - "Analyst VM with Python 3.10+ (standard library only)"
+  - "Optional: Ubuntu Server 24.04 or Rocky Linux 9 VM (free) for scripts/server_profile.sh"
+  - "Optional: Windows Server 2022 evaluation (180-day, free) for scripts/Get-ServerProfile.ps1"
+  - "Optional: Zeek 6.x or Security Onion 2.4 (free) to produce a real conn.log in an isolated lab"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3, cml]
+validation_status: static-review
+summary: >-
+  Generate a synthetic Zeek conn.log for a normal clinic day, profile total throughput, session duration,
+  ports used and traffic to the critical address space, save the result as a baseline, then collect
+  diff-friendly server profiles (listening ports, users and service accounts, processes, tasks, applications)
+  on Linux and Windows and compare them with a supplied baseline.
+nodes:
+  - {name: SOC01, type: workstation, image: "Ubuntu 24.04 LTS desktop", role: "Analyst workstation (profilers)",
+     config: scripts/profile_conn.py}
+  - {name: LNX01, type: server, image: "Ubuntu Server 24.04 LTS or Rocky Linux 9", role: "Linux server to profile",
+     config: scripts/server_profile.sh}
+  - {name: WIN01, type: server, image: "Windows Server 2022 evaluation", role: "Windows server to profile",
+     config: scripts/Get-ServerProfile.ps1}
+  - {name: LAB-NET, type: switch, image: "Hypervisor internal network", role: "Isolated lab segment"}
+links:
+  - {a: "SOC01:ens3", b: "LAB-NET:port1", subnet: "172.20.99.0/24"}
+  - {a: "LNX01:ens3", b: "LAB-NET:port2", subnet: "172.20.99.0/24"}
+  - {a: "WIN01:Ethernet", b: "LAB-NET:port3", subnet: "172.20.99.0/24"}
