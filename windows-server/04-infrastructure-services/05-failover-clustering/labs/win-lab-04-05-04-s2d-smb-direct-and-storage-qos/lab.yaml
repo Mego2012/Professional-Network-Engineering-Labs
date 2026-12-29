@@ -1,0 +1,45 @@
+id: win-lab-04-05-04-s2d-smb-direct-and-storage-qos
+title: "Storage Spaces Direct Basics - Two-Node Nested Cluster, File Share Witness, Mirror CSV, SMB Multichannel/SMB Direct Checks and Storage QoS"
+track: windows-server
+module: 04-infrastructure-services/05-failover-clustering
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 5.3.c Implement and manage Storage Spaces Direct; 5.3.f Configure SMB direct (SMB over RDMA)"
+  - "Modern AZ-802 5.3.g Configure Storage QoS (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Storage Spaces Direct"
+objectives:
+  - "az-802:5.3.c"
+  - "az-802:5.3.f"
+  - "az-802:5.3.g"
+scope: modern
+platforms: [hyper-v]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 Datacenter evaluation (180-day, free) x3: DC01, SRV-S2D01, SRV-S2D02 (S2D requires Datacenter)"
+  - "Hyper-V host with nested virtualization (VT-x/EPT or AMD-V/RVI), 32+ GB RAM, ~200 GB free disk"
+  - "Eight 20 GB dynamic VHDX (four per node) on a SCSI controller; three internal virtual switches"
+summary: >-
+  Build a two-node Storage Spaces Direct cluster from nested VMs: validation, file share witness, Enable-ClusterS2D,
+  a two-way mirror CSVFS_ReFS volume, health and storage jobs, SMB Multichannel paths and RDMA capability checks on the
+  storage networks, and a first Storage QoS policy applied to a VHDX on the S2D volume.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 Datacenter evaluation", role: "DC, DNS, file share witness \\\\DC01\\Witness, 10.0.100.10"}
+  - name: SRV-S2D01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation (nested Hyper-V, 4 x 20 GB VHDX)"
+    role: "S2D node 1: Mgmt 10.0.100.81, SMB1 10.0.130.81, SMB2 10.0.131.81"
+    config: scripts/New-LabS2DCluster.ps1
+  - {name: SRV-S2D02, type: server, image: "Windows Server 2025 Datacenter evaluation (nested Hyper-V, 4 x 20 GB VHDX)", role: "S2D node 2: Mgmt .82, SMB1 .82, SMB2 .82"}
+  - {name: MGMT-SW, type: switch, image: "Hyper-V internal virtual switch", role: "10.0.100.0/24"}
+  - {name: SMB1-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.130.0/24 storage/east-west"}
+  - {name: SMB2-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.131.0/24 storage/east-west"}
+links:
+  - {a: "DC01:Ethernet", b: "MGMT-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-S2D01:Mgmt", b: "MGMT-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-S2D02:Mgmt", b: "MGMT-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV-S2D01:SMB1", b: "SMB1-SW:port1", subnet: "10.0.130.0/24"}
+  - {a: "SRV-S2D02:SMB1", b: "SMB1-SW:port2", subnet: "10.0.130.0/24"}
+  - {a: "SRV-S2D01:SMB2", b: "SMB2-SW:port1", subnet: "10.0.131.0/24"}
+  - {a: "SRV-S2D02:SMB2", b: "SMB2-SW:port2", subnet: "10.0.131.0/24"}

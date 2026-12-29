@@ -15,6 +15,10 @@
 - Use Cluster Shared Volumes (CSV) and choose between *File Server for general use* and *Scale-Out File Server* (SOFS).
 - Perform maintenance with drain/resume and Cluster-Aware Updating (CAU).
 - Troubleshoot with the cluster log, event IDs 1069/1135/1177 and validation reports.
+- Deploy **Storage Spaces Direct** (S2D): eligibility, pool, cache, resiliency choices, volumes, repair jobs and health faults (AZ-802 5.3.c).
+- Replicate volumes with **Storage Replica**: topologies, synchronous vs asynchronous, log sizing, `Test-SRTopology`, failover and reversal (5.3.d).
+- Explain **SMB Direct** (RDMA: iWARP, RoCE, InfiniBand), SMB Multichannel and the DCB/PFC configuration RoCE needs (5.3.f).
+- Apply **Storage QoS** policies (dedicated vs aggregated, minimum/maximum IOPS and bandwidth) and read flows (5.3.g).
 
 ## Exam Mapping
 
@@ -22,6 +26,7 @@
 |---|---|---|
 | Legacy — MCSA 70-740 (retired 2021-01-31) | Implement failover clustering: quorum, CSV, roles, CAU, site-aware clusters, Storage Spaces Direct, VM resiliency | Historical mapping |
 | Modern — AZ-802 *Windows Server Administrator Associate* | Implement and manage Windows Server high availability: failover clusters, witness (including cloud witness), CSV, CAU, S2D | Confirm current objective wording on learn.microsoft.com |
+| Modern — AZ-802 5.3.c, 5.3.d, 5.3.f, 5.3.g | Storage Spaces Direct, Storage Replica, SMB Direct, Storage QoS | Sections *Storage Spaces Direct* to *Storage QoS* below and labs 04-05-04 to 04-05-07 |
 
 ## Key Concepts
 
@@ -77,6 +82,81 @@ Forced quorum (`Start-ClusterNode -FixQuorum`) starts a partition without majori
 | CSV | NTFS/ReFS volume accessible by **all** nodes at `C:\ClusterStorage\VolumeN`; metadata via coordinator node; used for Hyper-V VMs and SOFS |
 | Storage Spaces Direct | Local disks pooled across nodes (Datacenter), consumed as CSV |
 | Storage Replica | Block replication for stretch clusters / DR |
+
+### Storage Spaces Direct (S2D) — AZ-802 5.3.c
+
+S2D pools the **local** drives of 2–16 cluster nodes (Datacenter edition) into one software-defined pool and exposes
+volumes as CSV (`CSVFS_ReFS` recommended). Nodes talk to each other's drives over the **Software Storage Bus** (SMB 3
+with SMB Direct where RDMA exists).
+
+```mermaid
+flowchart TB
+    subgraph N1["Node 1"]
+      D1["NVMe/SSD cache"]
+      H1["SSD/HDD capacity"]
+    end
+    subgraph N2["Node 2"]
+      D2["NVMe/SSD cache"]
+      H2["SSD/HDD capacity"]
+    end
+    N1 <-- "Software Storage Bus · SMB 3 / SMB Direct (east-west)" --> N2
+    D1 & H1 & D2 & H2 --> POOL["Storage pool S2D on CLU"]
+    POOL --> VD["Virtual disks (mirror / parity / mirror-accelerated parity)"]
+    VD --> CSV["CSVFS_ReFS volumes C:\\ClusterStorage\\VolN"]
+```
+
+| Topic | Rule / guidance |
+|---|---|
+| Eligibility | Each node: ≥ 2 eligible capacity drives that are empty, not the boot drive, not on a RAID controller (HBA pass-through only); validate with `Test-Cluster -Include "Storage Spaces Direct",Inventory,Network,"System Configuration"` |
+| Cache | Fastest media type becomes cache automatically (NVMe > SSD > HDD); all-flash with one type has no cache |
+| Resiliency | 2 nodes: **two-way mirror** (50 % efficiency) or nested resiliency (2022+); 3 nodes: three-way mirror; 4+ nodes: dual parity or **mirror-accelerated parity** |
+| Fault domains | Default per node (*StorageScaleUnit*); can be chassis/rack with `New-ClusterFaultDomain` *before* enabling S2D |
+| Reserve capacity | Leave one capacity drive per node (up to 4) unallocated so repairs can rebuild in place |
+| Quorum | 2-node S2D needs a witness (file share or cloud); disk witness is impossible (no shared disk) |
+| Maintenance | `Suspend-ClusterNode -Drain`, wait for `Get-StorageJob` to finish after resume; `Enable-StorageMaintenanceMode` for a node's drives |
+| Health | Health Service: `Get-HealthFault`, `Get-StorageSubSystem Cluster* \| Get-StorageHealthReport`; `Get-PhysicalDisk` *OperationalStatus*/*HealthStatus*; `Get-VirtualDisk` *Degraded* |
+
+### Storage Replica — AZ-802 5.3.d
+
+Block-level, volume-to-volume replication over SMB 3 (TCP 445, plus WS-MAN 5985 for management).
+
+| Item | Detail |
+|---|---|
+| Topologies | Server-to-server, cluster-to-cluster, stretch cluster (one cluster across two sites, incl. S2D stretch from Windows Server 2022) |
+| Modes | **Synchronous** (write acknowledged after both logs commit — zero data loss, needs ≤ 5 ms RTT as a guideline) · **Asynchronous** (acknowledged locally, RPO > 0, tolerates latency) |
+| Volumes | Data volume + **log volume** on each side; same size data volumes, GPT, same sector size; log on fast media, ≥ 8 GB by default (`-LogSizeInBytes`) |
+| Destination | Dismounted (not accessible) while it is a destination — not a read replica (test failover in 2019+ mounts a snapshot) |
+| Edition | Datacenter: unlimited; Standard: one partnership, one replication group, volume up to 2 TB |
+| Planning | `Test-SRTopology` measures IOPS, log needs and latency and writes an HTML report |
+| Operations | `New-SRPartnership`, `Get-SRGroup` / `(Get-SRGroup).Replicas` (*ReplicationStatus*, *NumOfBytesRemaining*), `Set-SRPartnership -NewSourceComputerName` to reverse direction, `Remove-SRPartnership` + `Remove-SRGroup` to tear down; events in `Microsoft-Windows-StorageReplica/Admin` |
+
+### SMB Direct, SMB Multichannel and RDMA — AZ-802 5.3.f
+
+| Concept | Explanation |
+|---|---|
+| SMB Multichannel | Uses several NICs/paths per SMB session automatically (RSS-capable, same subnet or several subnets); on by default |
+| SMB Direct | SMB 3 over **RDMA** NICs: data placed directly in memory, very low CPU and latency; enabled automatically when both ends report `RdmaCapable` |
+| RDMA types | **iWARP** (TCP-based, routable, no switch config), **RoCE v2** (UDP-based, needs lossless Ethernet: DCB with **PFC** and ETS on hosts *and* switches), **InfiniBand** |
+| Host config for RoCE | `Install-WindowsFeature Data-Center-Bridging`; `New-NetQosPolicy SMB -NetDirectPortMatchCondition 445 -PriorityValue8021Action 3`; `Enable-NetQosFlowControl -Priority 3`; `New-NetQosTrafficClass SMB -Priority 3 -BandwidthPercentage 50 -Algorithm ETS`; `Enable-NetAdapterQos`; `Set-NetQosDcbxSetting -Willing $false` |
+| Virtual switches | SET (`New-VMSwitch -EnableEmbeddedTeaming $true`) with host vNICs; `Enable-NetAdapterRdma "vEthernet (SMB1)"`; map vNIC to pNIC with `Set-VMNetworkAdapterTeamMapping` |
+| Lab note | Nested VMs do not expose RDMA: `RdmaCapable False` is expected there; SMB Multichannel still works and is what you observe |
+
+Verification: `Get-NetAdapterRdma`, `Get-SmbClientNetworkInterface`, `Get-SmbServerNetworkInterface`,
+`Get-SmbMultichannelConnection` (column *Client RDMA Capable*), perfmon *RDMA Activity* and *SMB Direct Connection*.
+
+### Storage QoS — AZ-802 5.3.g
+
+Storage QoS (Hyper-V on CSV or SOFS) controls IOPS per virtual disk with cluster-wide **policies** managed by the
+Policy Manager cluster resource.
+
+| Policy type | Behaviour |
+|---|---|
+| `Dedicated` | Each virtual disk using the policy gets the full minimum/maximum (per VHDX) |
+| `Aggregated` (formerly *SingleInstance*) | All disks with the policy **share** the minimum/maximum together |
+| Values | `-MinimumIops`, `-MaximumIops`, `-MaximumIOBandwidth`; IOPS are *normalised* to 8 KB |
+
+`New-StorageQosPolicy`, `Set-VMHardDiskDrive -QoSPolicyID`, `Get-StorageQosFlow | Sort InitiatorIOPS` (status
+*Ok*, *InsufficientThroughput* when a minimum cannot be met), `Get-StorageQosVolume`.
 
 ### File server roles
 
@@ -235,6 +315,38 @@ Role 0 (*None*) excludes the network from cluster heartbeats and client access, 
 
 </details>
 
+**Q9.** A two-node S2D cluster has one 1 TB capacity drive failing per node in turn. Why should each node keep one drive's worth of unallocated pool capacity?
+
+<details><summary>Answer</summary>
+
+Reserve capacity lets S2D repair (rebuild the lost copies) immediately into free space on the surviving drives instead of waiting for a replacement drive, restoring resiliency quickly.
+
+</details>
+
+**Q10.** What is the visible difference between a Storage Replica destination volume and a DFS-R member?
+
+<details><summary>Answer</summary>
+
+The SR destination is dismounted and cannot be read (block replication of a volume), while a DFS-R member is a normal readable/writable folder replicated file by file.
+
+</details>
+
+**Q11.** RoCE NICs are installed, `Get-NetAdapterRdma` shows Enabled, but performance collapses under load with many retransmissions. What is missing?
+
+<details><summary>Answer</summary>
+
+Lossless Ethernet: Priority Flow Control for the SMB priority (and ETS) consistently on hosts and switches. RoCE needs DCB/PFC; iWARP does not.
+
+</details>
+
+**Q12.** Ten VMs share a policy with `-MaximumIops 1000`. When does the total reach 10,000 IOPS?
+
+<details><summary>Answer</summary>
+
+Only with a *Dedicated* policy (1000 each). With an *Aggregated* policy all ten VHDX share 1000 IOPS in total.
+
+</details>
+
 ## Labs
 
 | Lab | Level | Purpose |
@@ -242,6 +354,10 @@ Role 0 (*None*) excludes the network from cluster heartbeats and client access, 
 | [win-lab-04-05-failover-cluster-fs](labs/win-lab-04-05-failover-cluster-fs/README.md) | Fundamentals | Build a validated two-node iSCSI cluster with disk witness, a continuously available file server role, planned/unplanned failover and CAU |
 | [win-lab-04-05-02-cluster-hyperv-csv](labs/win-lab-04-05-02-cluster-hyperv-csv/README.md) | Intermediate | Nested Hyper-V on the nodes, CSV, dedicated live-migration network, highly available VM with placement rules and Storage QoS policies |
 | [win-lab-04-05-03-cluster-failure-recovery](labs/win-lab-04-05-03-cluster-failure-recovery/README.md) | Advanced | Network loss, partition, quorum loss with forced quorum, accidental eviction and witness redesign, diagnosed with Get-ClusterLog and events |
+| [win-lab-04-05-04-s2d-smb-direct-and-storage-qos](labs/win-lab-04-05-04-s2d-smb-direct-and-storage-qos/README.md) | Fundamentals | Two-node nested S2D cluster with file share witness, mirror CSV volume, SMB Multichannel/SMB Direct checks and a first Storage QoS policy |
+| [win-lab-04-05-05-storage-replica-server-to-server](labs/win-lab-04-05-05-storage-replica-server-to-server/README.md) | Fundamentals | Test-SRTopology, synchronous server-to-server partnership, planned direction reversal and teardown |
+| [win-lab-04-05-06-s2d-and-replica-operations](labs/win-lab-04-05-06-s2d-and-replica-operations/README.md) | Intermediate | Drive failure and repair, node maintenance, volume expansion, async replica with log sizing, RDMA/DCB configuration review, four tickets |
+| [win-lab-04-05-07-hci-storage-fault-hunt](labs/win-lab-04-05-07-hci-storage-fault-hunt/README.md) | Advanced | Six-fault hunt across S2D health, reserve capacity, SMB network selection, Storage QoS starvation and Storage Replica log/latency faults |
 
 Prerequisite: [iSCSI storage lab](../03-iscsi-storage/labs/win-lab-04-03-iscsi-mpio/README.md). Related: [Hyper-V](../04-hyper-v/README.md), [Backup and WSUS](../06-backup-and-wsus/README.md).
 
@@ -252,6 +368,11 @@ Prerequisite: [iSCSI storage lab](../03-iscsi-storage/labs/win-lab-04-03-iscsi-m
 - Microsoft Learn — Cluster-Aware Updating: <https://learn.microsoft.com/windows-server/failover-clustering/cluster-aware-updating>
 - Microsoft Learn — FailoverClusters PowerShell module: <https://learn.microsoft.com/powershell/module/failoverclusters/>
 
+- Microsoft Learn — Storage Spaces Direct overview: <https://learn.microsoft.com/windows-server/storage/storage-spaces/storage-spaces-direct-overview>
+- Microsoft Learn — Storage Replica overview: <https://learn.microsoft.com/windows-server/storage/storage-replica/storage-replica-overview>
+- Microsoft Learn — SMB Direct: <https://learn.microsoft.com/windows-server/storage/file-server/smb-direct>
+- Microsoft Learn — Storage QoS: <https://learn.microsoft.com/windows-server/storage/storage-qos/storage-qos-overview>
+
 ## ملخص بالعربية
 
 **Failover Clustering** يجمع عدة خوادم (nodes) لتشغيل الأدوار (roles) بتوافر عالٍ؛ إذا فشلت عقدة تنتقل الأدوار إلى عقدة أخرى. قبل الإنشاء يجب تشغيل `Test-Cluster` للتحقق من التخزين والشبكة والإعدادات. للعنقود اسم CNO في AD، ولكل دور اسم VCO ينشئه الـ CNO.
@@ -259,3 +380,11 @@ Prerequisite: [iSCSI storage lab](../03-iscsi-storage/labs/win-lab-04-03-iscsi-m
 **Quorum** يعتمد على الأصوات: كل عقدة صوت، والـ **witness** (قرص أو مشاركة ملفات أو cloud witness) صوت إضافي، ويستمر العنقود إذا كانت أكثر من نصف الأصوات متاحة. dynamic quorum يعدّل الأصوات تلقائياً، لكن يجب دائماً إعداد witness. عند فقدان الـ quorum يظهر الحدث 1177.
 
 **CSV** يسمح لجميع العقد بالوصول إلى نفس الحجم، ويُستخدم مع Hyper-V وScale-Out File Server. لملفات المستخدمين استخدم **File Server for general use** مع مشاركات continuously available. للصيانة استخدم drain/resume، و**Cluster-Aware Updating** لتحديث العقد واحدة تلو الأخرى دون توقف الخدمة.
+
+**Storage Spaces Direct (S2D)** يجمع الأقراص المحلية لعقد العنقود (إصدار Datacenter) في مجمّع واحد، ويُستخدم أسرع نوع
+أقراص كذاكرة مؤقتة، ونختار المرونة حسب عدد العقد (two-way mirror لعقدتين، three-way mirror لثلاث، ومزيج mirror/parity
+لأربع فأكثر)، مع ترك سعة احتياطية لإعادة البناء ومراقبة الصحة عبر `Get-HealthFault` و`Get-StorageJob`.
+**Storage Replica** ينسخ الحجوم على مستوى الكتل بين خادمين أو عنقودين أو داخل stretch cluster، بشكل متزامن (بلا فقد بيانات
+ويحتاج زمن استجابة منخفض) أو غير متزامن، ويحتاج حجم سجل (log) سريعاً، ويبقى حجم الوجهة غير قابل للقراءة. **SMB Direct**
+يستخدم بطاقات RDMA (iWARP أو RoCE أو InfiniBand) لنقل SMB بأقل استهلاك للمعالج، وRoCE يتطلب DCB/PFC على الخوادم
+والمبدّلات. أما **Storage QoS** فيضع سياسات IOPS دنيا وقصوى للأقراص الافتراضية، Dedicated لكل قرص أو Aggregated مشتركة.
