@@ -1,0 +1,577 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.7.b
+questions:
+- id: ccnacbr-200-201-v1.2-4.7.b-q0001
+  difficulty: easy
+  type: single
+  question: Which Wireshark display filter shows only packets sent to 10.100.2.30?
+  choices:
+  - id: A
+    text: ip.dst == 10.100.2.30
+    explanation: Correct. ip.dst matches the destination address field.
+  - id: B
+    text: ip.src == 10.100.2.30 || ip.addr == 10.100.2.30 && tcp
+    explanation: Incorrect. This also matches packets sent by the host.
+  - id: C
+    text: ip.addr == 10.100.2.30
+    explanation: Incorrect. This matches both directions.
+  - id: D
+    text: udp.dstport == 10.100.2.30
+    explanation: Incorrect. Port fields contain numbers, not addresses.
+  answer:
+  - A
+  explanation: Use ip.dst when you need only traffic arriving at the target.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0002
+  difficulty: easy
+  type: single
+  question: In an inbound web attack captured in a PCAP, what does the destination address of the attacker's request usually identify?
+  choices:
+  - id: A
+    text: The attacker's own workstation, because requests are addressed back to the sender for confirmation
+    explanation: Incorrect. Requests are addressed to the server.
+  - id: B
+    text: The targeted server
+    explanation: Correct. The attacker sends the request to the victim's address.
+  - id: C
+    text: The DNS resolver used by the attacker
+    explanation: Incorrect. DNS is not involved in the request packet's destination.
+  - id: D
+    text: The capture tool
+    explanation: Incorrect. Capture tools do not appear as destinations.
+  answer:
+  - B
+  explanation: Destination of the malicious request = target; source = attacker or intermediary.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0003
+  difficulty: easy
+  type: single
+  question: Which address type is 224.0.0.251 as a destination?
+  choices:
+  - id: A
+    text: A private unicast address assigned to a single host on the local network segment
+    explanation: Incorrect. Private unicast ranges are 10/8, 172.16/12 and 192.168/16.
+  - id: B
+    text: A loopback address
+    explanation: Incorrect. Loopback is 127.0.0.0/8.
+  - id: C
+    text: A multicast address
+    explanation: Correct. 224.0.0.0/4 is the IPv4 multicast range; 224.0.0.251 is used by mDNS.
+  - id: D
+    text: A broadcast address
+    explanation: Incorrect. Limited broadcast is 255.255.255.255.
+  answer:
+  - C
+  explanation: Recognising multicast and broadcast destinations helps separate local service chatter from attacks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0004
+  difficulty: easy
+  type: single
+  question: Which Wireshark statistics view lists destination addresses together with the source addresses that contacted them?
+  choices:
+  - id: A
+    text: Statistics > Capture File Properties, which lists every destination address with the source addresses that contacted it
+    explanation: Incorrect. Capture File Properties shows file metadata and summary counts.
+  - id: B
+    text: View > Packet Bytes
+    explanation: Incorrect. This shows raw bytes of one packet.
+  - id: C
+    text: Go > Go to Packet
+    explanation: Incorrect. This jumps to a frame number.
+  - id: D
+    text: Statistics > Conversations
+    explanation: Correct. Conversations shows address pairs with packets and bytes in each direction.
+  answer:
+  - D
+  explanation: Conversations quickly reveal one-to-many (scan) or many-to-one (flood) patterns.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0005
+  difficulty: easy
+  type: single
+  question: What does a destination address of 255.255.255.255 indicate?
+  choices:
+  - id: A
+    text: A limited broadcast to all hosts on the local network
+    explanation: Correct. 255.255.255.255 is not forwarded by routers.
+  - id: B
+    text: A unicast packet to the default gateway of the subnet that the sending host is configured with
+    explanation: Incorrect. The gateway has its own unicast address.
+  - id: C
+    text: A packet to the Internet's root DNS servers
+    explanation: Incorrect. Root servers have specific unicast addresses.
+  - id: D
+    text: An IPv6 all-nodes multicast
+    explanation: Incorrect. That is ff02::1.
+  answer:
+  - A
+  explanation: DHCP discovery and some legacy protocols use limited broadcast.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0006
+  difficulty: easy
+  type: single
+  question: During exfiltration analysis, why is the destination address of large outbound transfers important?
+  choices:
+  - id: A
+    text: It identifies which internal user account was logged on to the workstation when the data was sent out
+    explanation: Incorrect. User identity is not in the IP header.
+  - id: B
+    text: It identifies where the data was sent
+    explanation: Correct. The receiving host is the key indicator for blocking and attribution.
+  - id: C
+    text: It reveals the encryption key
+    explanation: Incorrect. Addresses have nothing to do with keys.
+  - id: D
+    text: It shows the file name
+    explanation: Incorrect. File names are payload data.
+  answer:
+  - B
+  explanation: Enrich the destination with reputation, geolocation, ASN and hosting type.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What pattern do the destination addresses show?
+  exhibit: |
+    10.100.9.9 -> 10.100.5.1   ICMP Echo (ping) request id=0x4a01 seq=1
+    10.100.9.9 -> 10.100.5.2   ICMP Echo (ping) request id=0x4a01 seq=2
+    10.100.9.9 -> 10.100.5.3   ICMP Echo (ping) request id=0x4a01 seq=3
+    10.100.5.3 -> 10.100.9.9   ICMP Echo (ping) reply   id=0x4a01 seq=3
+    10.100.9.9 -> 10.100.5.4   ICMP Echo (ping) request id=0x4a01 seq=4
+  choices:
+  - id: A
+    text: A denial-of-service attack against 10.100.9.9 from many sources on the same subnet sending large packets
+    explanation: Incorrect. There is one source and many destinations, not the reverse.
+  - id: B
+    text: Normal DNS lookups
+    explanation: Incorrect. The packets are ICMP echo requests, not DNS.
+  - id: C
+    text: A ping sweep of 10.100.5.0/24 from one source
+    explanation: Correct. One source sends ICMP echo requests to consecutive destinations.
+  - id: D
+    text: A routing loop
+    explanation: Incorrect. A loop would repeat the same packet with falling TTL, not sequential destinations.
+  answer:
+  - C
+  explanation: Host discovery shows as sequential or wide destination ranges from a single source.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two observations in a PCAP suggest that an internal host is beaconing to a C2 server? (Choose two.)
+  choices:
+  - id: A
+    text: Repeated connections to the same external destination at regular intervals
+    explanation: Correct. Periodic contact with one destination is a classic beacon trait.
+  - id: B
+    text: The destination is the corporate DNS resolver
+    explanation: Incorrect. Contact with the internal resolver is normal.
+  - id: C
+    text: The destination is a rarely seen address with no business purpose
+    explanation: Correct. Rare destinations, especially new or low-reputation ones, raise suspicion.
+  - id: D
+    text: The destination is a multicast group used by the local printer discovery protocol
+    explanation: Incorrect. Multicast service discovery is normal LAN chatter.
+  - id: E
+    text: The destination is the default gateway's MAC address
+    explanation: Incorrect. Gateway MAC as Layer 2 destination is normal for off-subnet traffic.
+  answer:
+  - A
+  - C
+  explanation: Frequency, regularity and rarity of destinations are key beacon signals.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0009
+  difficulty: medium
+  type: single
+  question: A capture shows many internal hosts sending SMB traffic to 10.100.1.50 after a phishing campaign. 10.100.1.50 is a workstation, not a file server. What does this suggest?
+  choices:
+  - id: A
+    text: Normal file sharing, since every workstation in a Windows domain acts as a file server for its neighbours by design
+    explanation: Incorrect. Normal patterns concentrate on file servers.
+  - id: B
+    text: DNS failure
+    explanation: Incorrect. SMB connections do not indicate DNS failure.
+  - id: C
+    text: A printer driver update
+    explanation: Incorrect. Printer updates come from print servers or vendors.
+  - id: D
+    text: Possible lateral movement or staging on that workstation
+    explanation: Correct. Workstations do not normally receive SMB from many peers; this could be a pivot or staging host.
+  answer:
+  - D
+  explanation: Unusual destinations for a protocol (SMB to workstations, RDP to many hosts) are lateral-movement indicators.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0010
+  difficulty: medium
+  type: single
+  question: What does a destination IP address of 169.254.169.254 in traffic from a cloud virtual machine usually indicate?
+  choices:
+  - id: A
+    text: Access to the cloud instance metadata service
+    explanation: Correct. Cloud providers expose instance metadata at this link-local address; SSRF attacks target it to steal credentials.
+  - id: B
+    text: A DHCP server on the Internet that assigns public addresses to cloud workloads on request
+    explanation: Incorrect. This is a link-local address, not an Internet host.
+  - id: C
+    text: A multicast group
+    explanation: Incorrect. 169.254.0.0/16 is link-local unicast.
+  - id: D
+    text: A broadcast to all virtual machines
+    explanation: Incorrect. It is not a broadcast address.
+  answer:
+  - A
+  explanation: Unexpected requests to the metadata endpoint from web applications can reveal SSRF exploitation.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0011
+  difficulty: medium
+  type: single
+  question: In a PCAP, you see TCP SYNs from many external sources to 10.100.3.80:443 and the server's SYN-ACKs are never acknowledged. Which destination is under attack?
+  choices:
+  - id: A
+    text: The external sources, because they receive SYN-ACK packets they never asked for from the server
+    explanation: Incorrect. They may be spoofed addresses receiving backscatter, but the attack targets the server.
+  - id: B
+    text: 10.100.3.80
+    explanation: Correct. It is the common destination of all the SYNs.
+  - id: C
+    text: The default gateway
+    explanation: Incorrect. The gateway forwards the traffic.
+  - id: D
+    text: The DNS server
+    explanation: Incorrect. DNS is not involved.
+  answer:
+  - B
+  explanation: Many-to-one patterns point to the victim as the shared destination.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0012
+  difficulty: medium
+  type: single
+  question: A capture shows DNS responses with destination ports changing and destination 192.0.2.80, but no matching queries from 192.0.2.80. What is happening?
+  choices:
+  - id: A
+    text: 192.0.2.80 is an open resolver answering queries for clients that are spread around the Internet
+    explanation: Incorrect. It is receiving responses, not sending them.
+  - id: B
+    text: 192.0.2.80 is performing a zone transfer
+    explanation: Incorrect. Zone transfers use TCP and are requested by the receiver.
+  - id: C
+    text: 192.0.2.80 is the victim of a reflection attack using its spoofed address
+    explanation: Correct. Responses arrive without queries because the attacker forged queries with the victim's address.
+  - id: D
+    text: The DNS server is down
+    explanation: Incorrect. Servers that are down do not send responses.
+  answer:
+  - C
+  explanation: Unsolicited responses to one destination are a reflection signature.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0013
+  difficulty: medium
+  type: single
+  question: Why should an analyst check whether a suspicious destination address belongs to a CDN or cloud provider?
+  choices:
+  - id: A
+    text: CDN addresses cannot be the destination of malicious traffic because providers filter all malware
+    explanation: Incorrect. Attackers commonly host content on CDNs and clouds.
+  - id: B
+    text: CDN addresses are always in RFC 1918 ranges
+    explanation: Incorrect. CDN addresses are public.
+  - id: C
+    text: Cloud destinations cannot be captured by Wireshark
+    explanation: Incorrect. Wireshark captures any traffic on the link.
+  - id: D
+    text: Many unrelated sites share such addresses, so blocking by IP may disrupt legitimate services
+    explanation: Correct. Shared infrastructure makes IP-based blocking imprecise.
+  answer:
+  - D
+  explanation: Use domain names, SNI, URLs and certificates alongside addresses when destinations are shared.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0014
+  difficulty: medium
+  type: single
+  question: Which IPv6 destination address indicates traffic to all nodes on the local link?
+  choices:
+  - id: A
+    text: ff02::1
+    explanation: Correct. ff02::1 is the link-local all-nodes multicast address.
+  - id: B
+    text: 2001:db8::1, which is reserved for documentation and reaches every node on the link
+    explanation: Incorrect. 2001:db8::/32 is a documentation prefix, not a multicast group.
+  - id: C
+    text: ::1
+    explanation: Incorrect. ::1 is the loopback address.
+  - id: D
+    text: fe80::1
+    explanation: Incorrect. fe80::/10 is link-local unicast, not all-nodes multicast.
+  answer:
+  - A
+  explanation: IPv6 has no broadcast; multicast groups such as ff02::1 and ff02::2 serve similar purposes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0015
+  difficulty: medium
+  type: single
+  question: An analyst filters 'ip.dst == 198.51.100.77' and sees no packets, but the IDS alert names that address. Which filter might reveal the traffic if the address appears as a source instead?
+  choices:
+  - id: A
+    text: ip.dst != 198.51.100.77 && ip.src != 198.51.100.77, which matches all packets for that host
+    explanation: Incorrect. This excludes all packets involving the host.
+  - id: B
+    text: ip.addr == 198.51.100.77
+    explanation: Correct. ip.addr matches the address in either the source or destination field.
+  - id: C
+    text: eth.addr == 198.51.100.77
+    explanation: Incorrect. eth.addr is for MAC addresses.
+  - id: D
+    text: ip.ttl == 77
+    explanation: Incorrect. This is unrelated to addresses.
+  answer:
+  - B
+  explanation: Start broad (ip.addr) and narrow down to direction once the traffic is found.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0016
+  difficulty: medium
+  type: single
+  question: A capture taken on a server's switch port shows outbound connections from the server to 203.0.113.50:4444 right after an exploit. What is significant about this destination?
+  choices:
+  - id: A
+    text: It is the server's Windows Update service, which always uses TCP 4444 for downloads
+    explanation: Incorrect. Windows Update does not use TCP 4444.
+  - id: B
+    text: It is a multicast group
+    explanation: Incorrect. 203.0.113.50 is a unicast documentation address.
+  - id: C
+    text: It may be the attacker's listener for a reverse shell
+    explanation: Correct. Port 4444 is a common default for reverse shell listeners, and the timing follows the exploit.
+  - id: D
+    text: It is the default gateway
+    explanation: Incorrect. The gateway would not be the destination of an application connection.
+  answer:
+  - C
+  explanation: Outbound connections from servers to unusual destinations after an alert are strong impact indicators.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A web application makes these outbound requests after receiving a crafted URL parameter. What does the destination reveal?
+  exhibit: |
+    Inbound:  203.0.113.14 -> 10.100.6.10:443  GET /fetch?url=http://169.254.169.254/latest/meta-data/iam/
+    Outbound: 10.100.6.10:51200 -> 169.254.169.254:80  GET /latest/meta-data/iam/security-credentials/ HTTP/1.1
+              169.254.169.254:80 -> 10.100.6.10:51200  HTTP/1.1 200 OK (text/plain)
+  choices:
+  - id: A
+    text: A normal DNS lookup performed by the web server to resolve the external CDN address used for images
+    explanation: Incorrect. The traffic is HTTP to a link-local address, not DNS.
+  - id: B
+    text: A client-side cross-site scripting attack
+    explanation: Incorrect. XSS executes in browsers, not as server-originated requests.
+  - id: C
+    text: An ARP spoofing attempt
+    explanation: Incorrect. ARP does not use HTTP.
+  - id: D
+    text: Server-side request forgery against the cloud metadata service
+    explanation: Correct. The server is tricked into requesting 169.254.169.254, which can expose credentials.
+  answer:
+  - D
+  explanation: Destinations that should never be contacted by an application (metadata, internal admin services) reveal SSRF.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0018
+  difficulty: hard
+  type: single
+  question: An analyst sees a host sending UDP packets to destination 10.100.255.255 on port 137 repeatedly. The subnet is 10.100.0.0/16. Which interpretation is correct?
+  choices:
+  - id: A
+    text: Directed broadcast to the local /16 for NetBIOS name service, usually normal Windows behaviour
+    explanation: Correct. 10.100.255.255 is the broadcast address of 10.100.0.0/16; NBNS uses UDP 137 broadcasts.
+  - id: B
+    text: A unicast attack against a single host named 10.100.255.255 that the attacker found during reconnaissance
+    explanation: Incorrect. In a /16 this is the broadcast address, not a host.
+  - id: C
+    text: Multicast DNS traffic
+    explanation: Incorrect. mDNS uses 224.0.0.251 on UDP 5353.
+  - id: D
+    text: An SSH brute force
+    explanation: Incorrect. SSH uses TCP 22.
+  answer:
+  - A
+  explanation: Calculate the subnet's broadcast address before deciding whether a destination is a host.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two characteristics of destination addresses in a PCAP suggest DNS-based fast-flux infrastructure behind a malicious domain? (Choose two.)
+  choices:
+  - id: A
+    text: All connections go to one IP in the corporate data centre
+    explanation: Incorrect. A single internal destination is not fast-flux.
+  - id: B
+    text: The same domain resolves to many different IP addresses with very short TTLs
+    explanation: Correct. Fast-flux rotates addresses rapidly to resist blocking.
+  - id: C
+    text: The destination is the internal resolver
+    explanation: Incorrect. Queries to the resolver are normal.
+  - id: D
+    text: Connections from the infected host go to a different destination IP every few minutes for the same host name
+    explanation: Correct. Rotating destinations for one name is visible in successive connections.
+  - id: E
+    text: The destination TTL in the IP header is 64
+    explanation: Incorrect. IP TTL is unrelated to DNS record TTL.
+  answer:
+  - B
+  - D
+  explanation: 'Fast-flux: many A records, low DNS TTLs, residential or diverse ASNs.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which destination should be treated as the primary indicator for scoping other infected hosts?
+  exhibit: |
+    10.100.8.21 -> 10.100.0.53:53    DNS query A cdn-sync.example.biz
+    10.100.0.53 -> 10.100.8.21       DNS response A 203.0.113.120
+    10.100.8.21 -> 203.0.113.120:80  GET /s2/loader.bin
+    10.100.8.21 -> 203.0.113.120:443 TLS ClientHello (every 300 s)
+    10.100.8.21 -> 224.0.0.252:5355  LLMNR query WPAD
+  choices:
+  - id: A
+    text: 10.100.0.53, because every infected host queried the corporate DNS resolver before connecting outbound
+    explanation: Incorrect. Every host uses the resolver; it does not distinguish infected hosts.
+  - id: B
+    text: 203.0.113.120, the destination of the second-stage download and repeated C2 traffic
+    explanation: Correct. Other hosts contacting this address are likely infected too.
+  - id: C
+    text: 10.100.0.1, the default gateway
+    explanation: Incorrect. The gateway handles all traffic.
+  - id: D
+    text: 224.0.0.252, the LLMNR multicast group
+    explanation: Incorrect. LLMNR is normal LAN traffic.
+  answer:
+  - B
+  explanation: Choose indicators that are specific to the malicious activity and rare in normal traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0021
+  difficulty: hard
+  type: single
+  question: An IDS alert lists destination 10.100.4.20, but in the PCAP from the core switch the same packets show destination 192.0.2.20. What is the most likely reason?
+  choices:
+  - id: A
+    text: The IDS rewrote the destination address before logging the alert to protect the server's identity
+    explanation: Incorrect. IDS sensors do not rewrite addresses.
+  - id: B
+    text: The packets were routed to a different server
+    explanation: Incorrect. The flow is the same; only the address representation differs.
+  - id: C
+    text: 'Static NAT: 192.0.2.20 is the public address translated to the internal server 10.100.4.20'
+    explanation: Correct. Captures before and after NAT show different destination addresses for the same flow.
+  - id: D
+    text: Wireshark displays all private addresses as public ones
+    explanation: Incorrect. Wireshark shows addresses as captured.
+  answer:
+  - C
+  explanation: Map capture and sensor locations relative to NAT devices before comparing addresses.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.b-q0022
+  difficulty: hard
+  type: single
+  question: An analyst sees TCP SYN-ACK packets arriving at the company's public range from random external addresses, without any SYNs leaving the company. What does this destination pattern indicate?
+  choices:
+  - id: A
+    text: A successful outbound connection from every host in the company to those external servers on the Internet
+    explanation: Incorrect. No SYNs left the company, so these are not replies to real connections.
+  - id: B
+    text: An ARP poisoning attack
+    explanation: Incorrect. ARP is local and does not involve external TCP traffic.
+  - id: C
+    text: A DNS zone transfer
+    explanation: Incorrect. Zone transfers are TCP 53 sessions initiated by the requester.
+  - id: D
+    text: 'Backscatter: the company''s addresses were spoofed as sources in a SYN flood against those external hosts'
+    explanation: Correct. Victims reply to the forged sources, which are the company's addresses.
+  answer:
+  - D
+  explanation: Unsolicited replies reveal that someone else is using your addresses as spoofed sources.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
