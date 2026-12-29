@@ -1,0 +1,597 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.7.a
+questions:
+- id: ccnacbr-200-201-v1.2-4.7.a-q0001
+  difficulty: easy
+  type: single
+  question: In the exhibit, what is the source IP address of the attacking client?
+  exhibit: |
+    No.  Time       Source          Destination     Protocol Length Info
+     1   0.000000   203.0.113.45    10.99.1.20      TCP      74     51544 > 80 [SYN] Seq=0 Win=64240
+     2   0.000210   10.99.1.20      203.0.113.45    TCP      74     80 > 51544 [SYN, ACK] Seq=0 Ack=1
+     3   0.031002   203.0.113.45    10.99.1.20      TCP      66     51544 > 80 [ACK] Seq=1 Ack=1
+     4   0.031400   203.0.113.45    10.99.1.20      HTTP     412    GET /admin/../../etc/passwd HTTP/1.1
+     5   0.032100   10.99.1.20      203.0.113.45    HTTP     1514   HTTP/1.1 200 OK (text/plain)
+  choices:
+  - id: A
+    text: 10.99.1.20
+    explanation: Incorrect. This is the web server that receives the request and replies.
+  - id: B
+    text: 198.51.100.45
+    explanation: Incorrect. This address does not appear in the capture.
+  - id: C
+    text: 10.99.1.1
+    explanation: Incorrect. This address does not appear in the capture.
+  - id: D
+    text: 203.0.113.45
+    explanation: Correct. It sends the initial SYN and the malicious GET request.
+  answer:
+  - D
+  explanation: The host that sends the first SYN and the request is the client; in an attack it is usually the attacker's address (possibly a proxy or NAT).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0002
+  difficulty: easy
+  type: single
+  question: Which Wireshark display filter shows all packets sent from 203.0.113.45?
+  choices:
+  - id: A
+    text: ip.src == 203.0.113.45
+    explanation: Correct. ip.src matches the source address field of IPv4 packets.
+  - id: B
+    text: ip.addr == 203.0.113.45 && ip.dst == 203.0.113.45
+    explanation: Incorrect. This only matches packets sent to the host, not from it.
+  - id: C
+    text: ip.dst == 203.0.113.45
+    explanation: Incorrect. That shows packets sent to the host.
+  - id: D
+    text: tcp.srcport == 203.0.113.45
+    explanation: Incorrect. A port field cannot contain an IP address.
+  answer:
+  - A
+  explanation: ip.addr matches either direction; ip.src and ip.dst match one direction.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0003
+  difficulty: easy
+  type: single
+  question: Which header carries the source IP address of a packet?
+  choices:
+  - id: A
+    text: The TCP header, next to the sequence number and the acknowledgement number fields
+    explanation: Incorrect. TCP carries ports, not IP addresses.
+  - id: B
+    text: The IP header (IPv4 or IPv6)
+    explanation: Correct. Source and destination addresses are Layer 3 header fields.
+  - id: C
+    text: The Ethernet header
+    explanation: Incorrect. Ethernet carries MAC addresses.
+  - id: D
+    text: The HTTP request line
+    explanation: Incorrect. HTTP carries methods and URIs, not packet addresses.
+  answer:
+  - B
+  explanation: 'Layer 2: MAC. Layer 3: IP. Layer 4: ports.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0004
+  difficulty: easy
+  type: single
+  question: Which Wireshark menu helps quickly identify which source addresses sent the most traffic in a capture?
+  choices:
+  - id: A
+    text: Edit > Configuration Profiles, then choose the Classic profile for the capture file
+    explanation: Incorrect. Profiles change layout settings, not statistics.
+  - id: B
+    text: View > Zoom In
+    explanation: Incorrect. Zoom changes font size.
+  - id: C
+    text: Statistics > Endpoints (IPv4 tab)
+    explanation: Correct. Endpoints lists each address with packet and byte counts, sortable.
+  - id: D
+    text: File > Merge
+    explanation: Incorrect. Merge combines capture files.
+  answer:
+  - C
+  explanation: Endpoints and Conversations are the fastest way to find top talkers and unusual hosts.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0005
+  difficulty: easy
+  type: single
+  question: Why might the source IP address of an attack in a PCAP not be the attacker's real address?
+  choices:
+  - id: A
+    text: Wireshark randomises source addresses when it saves the capture file in pcapng format
+    explanation: Incorrect. Wireshark does not alter addresses.
+  - id: B
+    text: Source addresses are always encrypted
+    explanation: Incorrect. IP headers are not encrypted in normal traffic.
+  - id: C
+    text: IPv4 does not have a source address field
+    explanation: Incorrect. IPv4 has a source address field.
+  - id: D
+    text: The attacker may use a proxy, VPN, compromised host or spoofed address
+    explanation: Correct. Source addresses can be intermediaries or, for some traffic, forged.
+  answer:
+  - D
+  explanation: 'Attribution needs more than one IP: consider NAT, proxies, Tor exits, cloud hosts and spoofing.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0006
+  difficulty: easy
+  type: single
+  question: Which address in the exhibit belongs to an RFC 1918 private range?
+  exhibit: |
+    No.  Time       Source          Destination     Protocol Length Info
+     1   0.000000   203.0.113.45    10.99.1.20      TCP      74     51544 > 80 [SYN] Seq=0 Win=64240
+     2   0.000210   10.99.1.20      203.0.113.45    TCP      74     80 > 51544 [SYN, ACK] Seq=0 Ack=1
+     3   0.031002   203.0.113.45    10.99.1.20      TCP      66     51544 > 80 [ACK] Seq=1 Ack=1
+     4   0.031400   203.0.113.45    10.99.1.20      HTTP     412    GET /admin/../../etc/passwd HTTP/1.1
+     5   0.032100   10.99.1.20      203.0.113.45    HTTP     1514   HTTP/1.1 200 OK (text/plain)
+  choices:
+  - id: A
+    text: 10.99.1.20
+    explanation: Correct. 10.0.0.0/8 is a private range defined in RFC 1918.
+  - id: B
+    text: 203.0.113.45
+    explanation: Incorrect. 203.0.113.0/24 is a documentation range (RFC 5737), not RFC 1918.
+  - id: C
+    text: Both addresses
+    explanation: Incorrect. Only 10.99.1.20 is in an RFC 1918 range.
+  - id: D
+    text: Neither address
+    explanation: Incorrect. 10.99.1.20 is private.
+  answer:
+  - A
+  explanation: 'RFC 1918: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0007
+  difficulty: medium
+  type: single
+  question: Spoofed source addresses are most practical for which type of traffic?
+  choices:
+  - id: A
+    text: A full HTTP session where the attacker needs to read the server's responses on a TCP connection
+    explanation: Incorrect. A completed TCP handshake needs replies to reach the real sender.
+  - id: B
+    text: Stateless traffic such as UDP floods or reflection attacks
+    explanation: Correct. The attacker does not need replies, so a forged source works.
+  - id: C
+    text: An interactive SSH login
+    explanation: Incorrect. SSH needs a completed handshake and bidirectional exchange.
+  - id: D
+    text: A file download over FTP
+    explanation: Incorrect. The attacker must receive the data.
+  answer:
+  - B
+  explanation: If a TCP session completed with data exchange, the source address was almost certainly reachable by the server, so it is not blindly spoofed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0008
+  difficulty: medium
+  type: single
+  question: In a capture of a SYN flood, thousands of SYNs arrive at a server from random source addresses, and the server's SYN-ACKs go unanswered. What can the analyst conclude about the source addresses?
+  choices:
+  - id: A
+    text: Each address belongs to a separate attacker who wants to log in to the server's web application
+    explanation: Incorrect. Random, non-responsive addresses point to spoofing, not many real users.
+  - id: B
+    text: They are all internal hosts
+    explanation: Incorrect. Nothing shows they are internal.
+  - id: C
+    text: They are likely spoofed and do not identify the attacker
+    explanation: Correct. Random sources that never complete handshakes are typical of spoofing.
+  - id: D
+    text: They are the server's own addresses reflected back
+    explanation: Incorrect. The packets are inbound from many sources.
+  answer:
+  - C
+  explanation: Spoofed floods are traced through upstream providers, not by the source field alone.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0009
+  difficulty: medium
+  type: single
+  question: Review the exhibit. The firewall performs PAT, and the capture was taken on the inside interface. Which address identifies the internal host involved?
+  exhibit: |
+    Capture point: FW inside interface
+    10.99.4.17:52011 -> 198.51.100.200:443  TCP [SYN]
+    198.51.100.200:443 -> 10.99.4.17:52011  TCP [SYN, ACK]
+    (FW PAT rule: inside 10.99.4.0/24 -> outside 192.0.2.10)
+  choices:
+  - id: A
+    text: 192.0.2.10
+    explanation: Incorrect. That is the PAT address used on the outside interface; it is not visible inside.
+  - id: B
+    text: 198.51.100.200
+    explanation: Incorrect. That is the external server.
+  - id: C
+    text: 10.99.4.1
+    explanation: Incorrect. That is the gateway, which does not appear as the source here.
+  - id: D
+    text: 10.99.4.17
+    explanation: Correct. On the inside interface, the internal host's real private address appears before translation.
+  answer:
+  - D
+  explanation: 'Capture location matters: inside captures show private addresses; outside captures show translated ones.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0010
+  difficulty: medium
+  type: multiple
+  question: Which two Wireshark features help determine whether one source address is responsible for most suspicious connections? (Choose two.)
+  choices:
+  - id: A
+    text: Statistics > Conversations, sorted by address A
+    explanation: Correct. Conversations show pairs and counts per source/destination.
+  - id: B
+    text: View > Colorize Packet List toggle
+    explanation: Incorrect. Colouring helps visually but does not count by source.
+  - id: C
+    text: Statistics > Endpoints, sorted by packets
+    explanation: Correct. Endpoints show which addresses sent the most packets.
+  - id: D
+    text: Help > About Wireshark
+    explanation: Incorrect. This shows version information.
+  - id: E
+    text: Edit > Copy > as Hex Dump
+    explanation: Incorrect. This copies packet bytes.
+  answer:
+  - A
+  - C
+  explanation: 'Use statistics before scrolling through packets: they reveal outliers immediately.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0011
+  difficulty: medium
+  type: single
+  question: A capture shows packets with source address 10.99.0.0 and destination 10.99.255.255. What is notable about the source?
+  choices:
+  - id: A
+    text: It is the network address of 10.99.0.0/16, which a normal host should not use as a source
+    explanation: Correct. Network addresses (and broadcast addresses) as sources are anomalies that may indicate crafted packets.
+  - id: B
+    text: It is a normal unicast address that any host in the 10.99.0.0/16 network is expected to use
+    explanation: Incorrect. In a /16 the all-zeros host part is the network address.
+  - id: C
+    text: It is a multicast address
+    explanation: Incorrect. Multicast is 224.0.0.0/4.
+  - id: D
+    text: It is a loopback address
+    explanation: Incorrect. Loopback is 127.0.0.0/8.
+  answer:
+  - A
+  explanation: Bogus sources (network, broadcast, loopback, multicast, unallocated) suggest crafted or misconfigured traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0012
+  difficulty: medium
+  type: single
+  question: An analyst sees packets arriving on the Internet-facing interface with source address 10.99.1.50, an internal range. What does this suggest?
+  choices:
+  - id: A
+    text: Normal return traffic from internal hosts that have been translated by the firewall's NAT rules
+    explanation: Incorrect. Return traffic arrives with the external server's address as the source.
+  - id: B
+    text: Spoofed packets that ingress filtering should drop
+    explanation: Correct. Packets from the Internet claiming internal sources are a classic spoofing sign.
+  - id: C
+    text: A misconfigured DNS server
+    explanation: Incorrect. DNS configuration does not explain external packets with internal sources.
+  - id: D
+    text: A routing loop inside the LAN
+    explanation: Incorrect. The packets arrive from the Internet side.
+  answer:
+  - B
+  explanation: Ingress filtering (BCP 38 / uRPF) blocks private and internal-range sources on external interfaces.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0013
+  difficulty: medium
+  type: single
+  question: What is the IPv6 equivalent of filtering on the source address in Wireshark?
+  choices:
+  - id: A
+    text: ip.src == 2001:db8::25 with the IPv4 dissector forced to decode the IPv6 traffic as IPv4
+    explanation: Incorrect. ip.src is the IPv4 field.
+  - id: B
+    text: eth.src == 2001:db8::25
+    explanation: Incorrect. eth.src is a MAC address field.
+  - id: C
+    text: ipv6.src == 2001:db8::25
+    explanation: Correct. ipv6.src matches the IPv6 source address field.
+  - id: D
+    text: tcp.src == 2001:db8::25
+    explanation: Incorrect. There is no tcp.src address field.
+  answer:
+  - C
+  explanation: IPv4 fields use 'ip.' and IPv6 fields use 'ipv6.'.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0014
+  difficulty: medium
+  type: single
+  question: In a capture, a single source sends packets with TTL 64 for the first SYN and TTL 128 for later packets in the same session. What might this indicate?
+  choices:
+  - id: A
+    text: Normal behaviour, since every operating system changes its initial TTL during each TCP session
+    explanation: Incorrect. Operating systems use a consistent initial TTL.
+  - id: B
+    text: The client switched from TCP to UDP
+    explanation: Incorrect. The protocol is unchanged.
+  - id: C
+    text: The capture tool rewrote the TTL
+    explanation: Incorrect. Capture tools do not modify TTLs.
+  - id: D
+    text: Packets from different systems are using the same source address, which may indicate spoofing or injection
+    explanation: Correct. A sudden TTL change within one session suggests packets from different hosts or paths.
+  answer:
+  - D
+  explanation: TTL consistency helps validate that packets with the same source address really come from the same host.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0015
+  difficulty: medium
+  type: single
+  question: Which source address in a PCAP should be checked first when investigating a suspected data exfiltration from a server?
+  choices:
+  - id: A
+    text: The server's own address as the source of large outbound transfers
+    explanation: Correct. Exfiltration means data sent from the server outward, so it appears as the source of the large flows.
+  - id: B
+    text: The address of the external host sending small acknowledgements back to the server during the transfer
+    explanation: Incorrect. That is the receiver of the data.
+  - id: C
+    text: The DNS resolver's address
+    explanation: Incorrect. The resolver is not the data source.
+  - id: D
+    text: The NTP server's address
+    explanation: Incorrect. NTP is unrelated.
+  answer:
+  - A
+  explanation: 'Direction matters: who sent the bytes? Use Conversations with byte counts per direction.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0016
+  difficulty: medium
+  type: single
+  question: What does a source address of 0.0.0.0 with destination 255.255.255.255 on UDP 68 to 67 usually indicate?
+  choices:
+  - id: A
+    text: A spoofed attack that should be blocked at the Internet edge by the ingress access list
+    explanation: Incorrect. This is normal local DHCP behaviour.
+  - id: B
+    text: A DHCP client requesting an address before it has one
+    explanation: Correct. DHCP DISCOVER/REQUEST messages use 0.0.0.0 as source.
+  - id: C
+    text: An ARP reply
+    explanation: Incorrect. ARP does not use IP addresses in this way or UDP ports.
+  - id: D
+    text: A DNS zone transfer
+    explanation: Incorrect. DNS uses port 53.
+  answer:
+  - B
+  explanation: Know normal special-case sources before flagging anomalies.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which statement about the source of the scan is most accurate?
+  exhibit: |
+    10.99.7.33:61001 -> 10.99.2.10:21   [SYN]
+    10.99.2.10:21    -> 10.99.7.33:61001 [RST, ACK]
+    10.99.7.33:61001 -> 10.99.2.10:22   [SYN]
+    10.99.2.10:22    -> 10.99.7.33:61001 [SYN, ACK]
+    10.99.7.33:61001 -> 10.99.2.10:22   [RST]
+    10.99.7.33:61001 -> 10.99.2.10:23   [SYN]
+    10.99.2.10:23    -> 10.99.7.33:61001 [RST, ACK]
+  choices:
+  - id: A
+    text: 10.99.2.10 is scanning 10.99.7.33 because it sends the SYN/ACK and RST/ACK packets back to it
+    explanation: Incorrect. Replies come from the target, not the scanner.
+  - id: B
+    text: Both hosts are scanning each other
+    explanation: Incorrect. Only 10.99.7.33 initiates connections.
+  - id: C
+    text: 10.99.7.33 is the scanning source; the replies show which ports are open
+    explanation: Correct. 10.99.7.33 sends SYNs to many ports; RST/ACK replies mean closed, SYN/ACK means open.
+  - id: D
+    text: The source cannot be identified from a PCAP
+    explanation: Incorrect. The initiator of SYNs is clearly visible.
+  answer:
+  - C
+  explanation: The initiator of connections (SYN sender) is the source of a scan; responses come from the target.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0018
+  difficulty: hard
+  type: single
+  question: A DNS amplification attack hits a victim at 192.0.2.80. A capture on the victim's link shows large DNS responses from many open resolvers. What is the true origin of the attack, and why?
+  choices:
+  - id: A
+    text: The open resolvers' addresses, because they are the source addresses of the large packets arriving at the victim
+    explanation: Incorrect. Resolvers are abused reflectors, not the origin.
+  - id: B
+    text: 192.0.2.80, because the queries carried that source address
+    explanation: Incorrect. The victim's address was forged in the queries.
+  - id: C
+    text: The victim's default gateway
+    explanation: Incorrect. The gateway only forwards traffic.
+  - id: D
+    text: 'Unknown from this capture: the attacker spoofed the victim''s address as the source of small queries sent to the resolvers'
+    explanation: Correct. The resolvers are reflectors; the attacker's address never appears in the victim's capture.
+  answer:
+  - D
+  explanation: Reflection hides attackers behind third-party servers; identifying them needs upstream cooperation.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two pieces of evidence support that the source address in an HTTP exploit session was the real reachable address of the attacking system (or its proxy)? (Choose two.)
+  choices:
+  - id: A
+    text: The source address is outside RFC 1918 ranges
+    explanation: Incorrect. Public addresses can still be spoofed in one-way traffic.
+  - id: B
+    text: The three-way handshake completed and the client acknowledged server data
+    explanation: Correct. Acknowledging server sequence numbers requires receiving the server's packets.
+  - id: C
+    text: The packet TTL was 64
+    explanation: Incorrect. TTL alone does not prove reachability.
+  - id: D
+    text: The client sent follow-up requests that depend on the server's responses, such as a session cookie
+    explanation: Correct. Using data from responses proves the client received them.
+  - id: E
+    text: The source port was above 49152
+    explanation: Incorrect. Ephemeral ports do not prove reachability.
+  answer:
+  - B
+  - D
+  explanation: Bidirectional, state-dependent exchanges cannot be done blindly with a spoofed address.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which source address should be blocked to stop the attack, assuming a perimeter firewall that filters on the outside interface?
+  exhibit: |
+    Capture on web server 10.99.3.20:
+      Source 10.99.3.5 (reverse proxy) -> 10.99.3.20:8080
+      GET /login.php?user=admin'-- HTTP/1.1
+      Host: portal.example.com
+      X-Forwarded-For: 203.0.113.88
+  choices:
+  - id: A
+    text: 203.0.113.88, the external client shown in X-Forwarded-For by the reverse proxy
+    explanation: Correct. The reverse proxy forwards on behalf of the real client, whose address it records in the header.
+  - id: B
+    text: 10.99.3.5, because it is the IP source address of every malicious request seen in the capture on the web server
+    explanation: Incorrect. That is the internal reverse proxy; blocking it breaks the site.
+  - id: C
+    text: 10.99.3.20
+    explanation: Incorrect. That is the web server itself.
+  - id: D
+    text: 127.0.0.1
+    explanation: Incorrect. Loopback does not appear in the traffic.
+  answer:
+  - A
+  explanation: Behind proxies and load balancers, the IP source is the intermediary; the original client is in headers such as X-Forwarded-For (which can also be forged if not set by a trusted proxy).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0021
+  difficulty: hard
+  type: single
+  question: A PCAP from an internal segment shows the same source IP 10.99.5.40 associated with two different source MAC addresses within seconds. What is the most likely explanation?
+  choices:
+  - id: A
+    text: Normal behaviour, since every host rotates its MAC address on each packet it sends for privacy
+    explanation: Incorrect. MAC randomisation does not change per packet within an active session.
+  - id: B
+    text: IP address spoofing or ARP poisoning by a second device on the segment
+    explanation: Correct. Two MACs claiming one IP is a sign of an address conflict or a man-in-the-middle attempt.
+  - id: C
+    text: The default gateway is routing the packets
+    explanation: Incorrect. Routed packets would carry the gateway MAC for all remote sources, not alternate for one local IP.
+  - id: D
+    text: The capture is corrupt
+    explanation: Incorrect. Corruption would not create a consistent pattern of two MACs.
+  answer:
+  - B
+  explanation: Correlate Layer 2 and Layer 3 sources; mismatches reveal spoofing on local segments.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
+- id: ccnacbr-200-201-v1.2-4.7.a-q0022
+  difficulty: hard
+  type: single
+  question: Review the exhibit. The capture was taken on the outside interface of a firewall that performs PAT for all inside users. Which conclusion about the source of the suspicious request is correct?
+  exhibit: |
+    Capture point: FW outside interface
+    192.0.2.10:40122 -> 198.51.100.60:80  GET /payload/stage2.bin HTTP/1.1
+  choices:
+  - id: A
+    text: 192.0.2.10 is the workstation that sent the request, because the outside capture always shows the real host address
+    explanation: Incorrect. PAT replaces the inside address on the outside interface.
+  - id: B
+    text: 198.51.100.60 is the internal host that started the connection
+    explanation: Incorrect. 198.51.100.60 is the external destination server.
+  - id: C
+    text: 192.0.2.10 is the translated address; the inside host must be found in the firewall's translation log
+    explanation: Correct. On the outside, every inside host appears as the PAT address, so the real source needs the xlate record for port 40122.
+  - id: D
+    text: The source cannot be determined by any means
+    explanation: Incorrect. The PAT port and time map back to one inside host through translation logs.
+  answer:
+  - C
+  explanation: Outside captures show translated sources; combine the public port and timestamp with NAT logs to find the inside host.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html
+  - https://www.rfc-editor.org/rfc/rfc791
+  source: original
