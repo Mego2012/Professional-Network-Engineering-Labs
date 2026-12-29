@@ -1,0 +1,35 @@
+id: win-lab-05-01-07-osconfig-baseline-and-credential-guard
+title: "OSConfig Security Baseline and Credential Guard on Windows Server 2025 - Apply, Read Compliance, Record a Deviation, Verify VBS"
+track: windows-server
+module: 05-security-and-troubleshooting/01-hardening-and-security-policies
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802 6.1.f Manage Windows Server security baseline by using OSConfig; 6.1.c Configure and manage Credential Guard"
+  - "Confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:6.1.c"
+  - "az-802:6.1.f"
+scope: modern
+platforms: [hyper-v]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) x2 - DC01 and SRV02 (Generation 2 VM, Secure Boot, vTPM)"
+  - "Microsoft.OSConfig PowerShell module (free, PowerShell Gallery; Save-Module on an Internet-connected host for isolated labs)"
+  - "Hyper-V host with nested virtualization exposed to SRV02 (Set-VMProcessor -ExposeVirtualizationExtensions)"
+summary: >-
+  Prepare a Generation 2 VM for virtualization-based security, enable Credential Guard without UEFI lock and verify
+  it, then apply the OSConfig Windows Server 2025 member server baseline, read per-setting compliance, record one
+  documented deviation and watch drift control restore a manual change.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "AD DS, DNS, 10.0.100.10"}
+  - name: SRV02
+    type: server
+    image: "Windows Server 2025 evaluation, Gen 2 VM, vTPM"
+    role: "Member server, OSConfig baseline + Credential Guard, 10.0.100.21"
+    config: scripts/Enable-LabOSConfigAndCG.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
