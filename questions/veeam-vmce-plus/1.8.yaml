@@ -1,0 +1,576 @@
+certification: veeam-vmce-plus
+topic: '1.8'
+questions:
+- id: veeam-vmce-plus-1.8-q0001
+  difficulty: easy
+  type: single
+  question: For which RPO does Veeam recommend snapshot-based VM replication?
+  choices:
+  - id: A
+    text: An RPO of several weeks
+    explanation: Incorrect. Weekly needs do not call for replicas.
+  - id: B
+    text: An RPO of seconds
+    explanation: Incorrect. That is the CDP use case.
+  - id: C
+    text: An RPO of hours
+    explanation: Correct. For seconds, Veeam points to CDP.
+  - id: D
+    text: An RPO of zero for any workload
+    explanation: Incorrect. No method gives zero for all cases.
+  answer:
+  - C
+  explanation: The replication page recommends replication for RPOs of hours and CDP when an RPO of seconds is needed.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0002
+  difficulty: easy
+  type: single
+  question: Which protection method is the right choice when the main need is to keep many months of history?
+  choices:
+  - id: A
+    text: CDP with a long journal
+    explanation: Incorrect. The CDP journal keeps at most 7 days.
+  - id: B
+    text: Replication with many snapshots
+    explanation: Incorrect. Replica points are limited and costly.
+  - id: C
+    text: Failover plans
+    explanation: Incorrect. Plans orchestrate replicas; they keep no history.
+  - id: D
+    text: Backups with GFS retention
+    explanation: Correct. Backups are designed for long history.
+  answer:
+  - D
+  explanation: GFS flags keep weekly, monthly and yearly fulls without creating special new files.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0003
+  difficulty: easy
+  type: single
+  question: Why do CDP replicas and VM replicas give a low RTO?
+  choices:
+  - id: A
+    text: They are restored by Instant Recovery
+    explanation: Incorrect. Replicas are started by failover.
+  - id: B
+    text: They are tested by SureBackup automatically
+    explanation: Incorrect. Testing does not lower RTO.
+  - id: C
+    text: They are in a ready-to-start state
+    explanation: Correct. Failover starts them directly.
+  - id: D
+    text: They are stored compressed in the repository
+    explanation: Incorrect. Replicas are not stored in repositories.
+  answer:
+  - C
+  explanation: Both CDP and snapshot-based replicas keep a VM ready on the DR host, so starting it takes minutes or less.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0004
+  difficulty: easy
+  type: single
+  question: Which hypervisor platform supports Veeam CDP in VBR?
+  choices:
+  - id: A
+    text: Microsoft Hyper-V
+    explanation: Incorrect. Hyper-V uses snapshot-based replication.
+  - id: B
+    text: VMware vSphere
+    explanation: Correct. CDP uses vSphere APIs for I/O filtering.
+  - id: C
+    text: Linux file servers
+    explanation: Incorrect. File servers use file backup jobs.
+  - id: D
+    text: Physical Windows servers with agents
+    explanation: Incorrect. Agents create backups.
+  answer:
+  - B
+  explanation: For Hyper-V, frequent replication gives the best RPO; CDP is a vSphere feature (VMware Cloud Director is also
+    covered by CDP for VCD).
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0005
+  difficulty: easy
+  type: single
+  question: Which method gives a fast restart of a failed VM from a backup without a second site or replica?
+  choices:
+  - id: A
+    text: Replica seeding
+    explanation: Incorrect. Seeding prepares a replica.
+  - id: B
+    text: Planned failover
+    explanation: Incorrect. Planned failover needs a replica.
+  - id: C
+    text: Backup copy job
+    explanation: Incorrect. It copies backups; it does not start VMs.
+  - id: D
+    text: Instant Recovery
+    explanation: Correct. The VM is started directly from the backup.
+  answer:
+  - D
+  explanation: Instant Recovery gives an RTO of minutes with performance limited by the repository until the VM is migrated
+    to production.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0006
+  difficulty: easy
+  type: single
+  question: Which statement about a backup compared with a replica is correct?
+  choices:
+  - id: A
+    text: Backups support immutability; replicas do not
+    explanation: Correct. Immutable storage protects backup history.
+  - id: B
+    text: Replicas keep unlimited restore points
+    explanation: Incorrect. Replica points are limited.
+  - id: C
+    text: Replicas are immutable on Hyper-V hosts
+    explanation: Incorrect. Replicas are ordinary VMs on the target.
+  - id: D
+    text: Backups always start faster than replicas after a site failure
+    explanation: Incorrect. Replicas start faster.
+  answer:
+  - A
+  explanation: Backups on hardened repositories, object storage with Object Lock and some appliances can be made immutable.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0007
+  difficulty: medium
+  type: single
+  question: A payment database on vSphere can lose at most 15 seconds of data and must be running at the DR site within minutes.
+    Which method meets these targets?
+  choices:
+  - id: A
+    text: Hourly replication
+    explanation: Incorrect. The RPO would be up to one hour.
+  - id: B
+    text: Daily backup plus Instant Recovery
+    explanation: Incorrect. The RPO would be up to one day.
+  - id: C
+    text: Backup copy to object storage
+    explanation: Incorrect. Copies do not give a seconds-level RPO.
+  - id: D
+    text: A CDP policy to the DR site
+    explanation: Correct. It gives an RPO of seconds and a ready replica.
+  answer:
+  - D
+  explanation: Keep backups as well so you have immutable history; CDP replicates bad writes as quickly as good ones.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0008
+  difficulty: medium
+  type: single
+  question: A Hyper-V application must be back within 30 minutes with full performance after site loss; losing up to two hours
+    of data is acceptable. Which choice fits best?
+  choices:
+  - id: A
+    text: Replication every hour plus backups
+    explanation: Correct. Failover gives a quick RTO; backups add history.
+  - id: B
+    text: CDP policy
+    explanation: Incorrect. CDP is not available for Hyper-V.
+  - id: C
+    text: Daily backup with a full VM restore to the DR host
+    explanation: Incorrect. Restoring a large VM can take hours.
+  - id: D
+    text: Archive tier copies
+    explanation: Incorrect. Archive restores take hours to prepare.
+  answer:
+  - A
+  explanation: The replica gives full performance on DR hardware immediately, unlike Instant Recovery from a repository.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0009
+  difficulty: medium
+  type: single
+  question: Why is a replica alone not enough protection against ransomware that encrypts VM disks?
+  choices:
+  - id: A
+    text: Replicas are deleted when malware is found
+    explanation: Incorrect. VBR does not delete replicas on detection.
+  - id: B
+    text: Replicas cannot be failed over during an attack
+    explanation: Incorrect. Failover remains possible.
+  - id: C
+    text: Replicas only store application logs
+    explanation: Incorrect. Replicas are full VMs.
+  - id: D
+    text: Encrypted blocks are replicated like any change
+    explanation: Correct. The next run copies the damage.
+  answer:
+  - D
+  explanation: Only a limited number of replica points exist, so clean history may roll out quickly. Immutable backups provide
+    older clean points.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0010
+  difficulty: medium
+  type: single
+  question: A small company has one site, no DR hardware and needs the file server back in under an hour after a VM failure.
+    Which approach fits?
+  choices:
+  - id: A
+    text: Monthly archive tier backups
+    explanation: Incorrect. Archive restores are slow and infrequent.
+  - id: B
+    text: Backups on fast local storage with Instant Recovery
+    explanation: Correct. The VM starts from backup in minutes.
+  - id: C
+    text: CDP to a second site
+    explanation: Incorrect. There is no second site.
+  - id: D
+    text: Replication to a second VM on the same host that failed
+    explanation: Incorrect. The replica would share the failure.
+  answer:
+  - B
+  explanation: Instant Recovery needs no replica, but the repository must be fast enough to serve production I/O until migration.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0011
+  difficulty: medium
+  type: single
+  question: Which statement correctly compares CDP long-term restore points with backups?
+  choices:
+  - id: A
+    text: They extend replica history but are not immutable backups
+    explanation: Correct. Keep backups for protected history.
+  - id: B
+    text: They are kept for years by default
+    explanation: Incorrect. Retention is configured in the policy.
+  - id: C
+    text: They replace the need for backup copy jobs
+    explanation: Incorrect. They are part of the replica, not off-site copies.
+  - id: D
+    text: They are stored as immutable files on a hardened repository
+    explanation: Incorrect. They are on the target datastore.
+  answer:
+  - A
+  explanation: Long-term points let you go back hours or days, but they live on the replica side and share its risks.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0012
+  difficulty: medium
+  type: single
+  question: Which workload is the best candidate for VM replication rather than backup only?
+  choices:
+  - id: A
+    text: A tier-1 app with an RTO of minutes
+    explanation: Correct. Replication suits short RTOs.
+  - id: B
+    text: A file share kept seven years
+    explanation: Incorrect. That is a retention need.
+  - id: C
+    text: An archive server read once per year
+    explanation: Incorrect. A long RTO is acceptable.
+  - id: D
+    text: A test VM rebuilt from scripts
+    explanation: Incorrect. It needs neither backups nor replicas.
+  answer:
+  - A
+  explanation: Match cost to business need. Replicas cost DR compute and storage; reserve them for workloads that need fast
+    failover.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0013
+  difficulty: medium
+  type: single
+  question: Which method avoids reading production storage twice when the same VMs are both backed up and replicated?
+  choices:
+  - id: A
+    text: CDP policy
+    explanation: Incorrect. CDP reads I/O continuously.
+  - id: B
+    text: Replica from backup
+    explanation: Correct. It uses the existing backup chain as the source.
+  - id: C
+    text: Planned failover
+    explanation: Incorrect. It is a failover method.
+  - id: D
+    text: Replica seeding
+    explanation: Incorrect. Seeding uses a backup only on the first run.
+  answer:
+  - B
+  explanation: Replica from backup creates only one snapshot and transfers VM data only once, reducing load on production.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0014
+  difficulty: medium
+  type: single
+  question: A team plans maintenance on the production cluster this weekend and wants no data loss when moving VMs to the
+    DR replicas. Which operation should they use?
+  choices:
+  - id: A
+    text: Failover to the latest restore point
+    explanation: Incorrect. Changes since the last run would be lost.
+  - id: B
+    text: Permanent failover
+    explanation: Incorrect. It is used after a failover to finalize it.
+  - id: C
+    text: Planned failover
+    explanation: Correct. It syncs, shuts down the source and syncs again.
+  - id: D
+    text: Instant Recovery from the last backup
+    explanation: Incorrect. Data since the backup would be lost.
+  answer:
+  - C
+  explanation: Planned failover is designed to move the current workload; it does not ask for a restore point.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0015
+  difficulty: medium
+  type: single
+  question: When does Veeam recommend using quick rollback during failback?
+  choices:
+  - id: A
+    text: After a problem inside the guest OS of the replica
+    explanation: Correct. Only changed sectors are compared.
+  - id: B
+    text: After a storage array failure at the production site corrupted the VM disks
+    explanation: Incorrect. Not for hardware or storage problems.
+  - id: C
+    text: When failing back to a new location
+    explanation: Incorrect. It requires the original location.
+  - id: D
+    text: After a power loss at the production site
+    explanation: Incorrect. Not after power loss either.
+  answer:
+  - A
+  explanation: Quick rollback reduces failback time by using CBT data. It is ignored for ESXi 7.0 and later hosts.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0016
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. Which protection method should each VM use?
+  exhibit: |
+    VM        Platform  RPO target   RTO target  History needed
+    DB01      vSphere   10 s         15 min      90 days
+    WEB02     Hyper-V   1 h          30 min      30 days
+    FILE03    Hyper-V   24 h         4 h         7 years
+  choices:
+  - id: A
+    text: All three on CDP with long-term points
+    explanation: Incorrect. CDP is not available for Hyper-V and does not give years of history.
+  - id: B
+    text: All three on daily backups only
+    explanation: Incorrect. DB01 and WEB02 would miss their RPO or RTO.
+  - id: C
+    text: DB01 hourly replication, WEB02 CDP, FILE03 replication
+    explanation: Incorrect. The RPO and platform rules are broken.
+  - id: D
+    text: DB01 CDP+backup, WEB02 replication+backup, FILE03 backup with GFS
+    explanation: Correct. Each method fits its targets.
+  answer:
+  - D
+  explanation: CDP covers the seconds-level RPO on vSphere, replication covers the minutes-level RTO on Hyper-V, and backups
+    with GFS cover long retention.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two statements about using replicas for DR testing are correct? (Choose two.)
+  choices:
+  - id: A
+    text: Test failover converts the replica into a backup
+    explanation: Incorrect. No conversion happens.
+  - id: B
+    text: The source VM is powered off during a test failover
+    explanation: Incorrect. It remains powered on.
+  - id: C
+    text: Isolate the replica if source and replica share a network
+    explanation: Correct. Avoid conflicts with the running source.
+  - id: D
+    text: Undo failover discards changes made during the test
+    explanation: Correct. The replica returns to Ready.
+  - id: E
+    text: Replication continues during the test
+    explanation: Incorrect. Replication for the VM pauses until the replica is Ready.
+  answer:
+  - C
+  - D
+  explanation: VBR stops replication for the VM while its replica is in the Failover state. Plan network isolation for tests.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0018
+  difficulty: hard
+  type: single
+  question: A design must survive ransomware that also deletes data on the DR hypervisors. Which addition is most important
+    beyond replication?
+  choices:
+  - id: A
+    text: A second failover plan for the same replicas
+    explanation: Incorrect. Plans do not protect data.
+  - id: B
+    text: An immutable backup copy outside the DR hypervisor domain
+    explanation: Correct. Replicas share the DR hosts' fate.
+  - id: C
+    text: Twice as many replica restore points kept on the same DR hosts
+    explanation: Incorrect. They are lost if the hosts are wiped.
+  - id: D
+    text: CDP to the same DR cluster
+    explanation: Incorrect. It adds RPO, not isolation.
+  answer:
+  - B
+  explanation: Replicas and CDP improve RTO and RPO but not resilience to destructive attacks. Immutable or offline backups
+    do.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0019
+  difficulty: hard
+  type: single
+  question: A vSphere VM writes heavily and the WAN between sites is 50 Mbps. Which consideration matters most before choosing
+    CDP?
+  choices:
+  - id: A
+    text: CDP only works with Windows guests
+    explanation: Incorrect. CDP is guest OS-independent.
+  - id: B
+    text: The network must carry the full write rate
+    explanation: Correct. Veeam recommends at least 100 Mbps.
+  - id: C
+    text: CDP requires application-aware processing
+    explanation: Incorrect. It works at the I/O level.
+  - id: D
+    text: CDP needs a hardened repository at both sites
+    explanation: Incorrect. CDP targets datastores, not repositories.
+  answer:
+  - B
+  explanation: Slower networks cannot handle the generated disk traffic without interruption; 10 Gbps and MTU 9000 perform
+    best.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0020
+  difficulty: hard
+  type: single
+  question: An RTO of five minutes is required for 40 interdependent VMs. Which combination supports this best?
+  choices:
+  - id: A
+    text: Full restore of all VMs from backup
+    explanation: Incorrect. Restoring 40 VMs takes hours.
+  - id: B
+    text: Backup copy jobs to object storage
+    explanation: Incorrect. Copies do not start VMs.
+  - id: C
+    text: Replicas with an ordered failover plan
+    explanation: Correct. Dependencies start first, then the rest.
+  - id: D
+    text: Instant Recovery of all 40 VMs at once
+    explanation: Incorrect. Repository I/O becomes the limit.
+  answer:
+  - C
+  explanation: Failover plans start replicas in order with delays; up to 10 VMs start simultaneously.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about RPO for Hyper-V workloads in VBR is correct?
+  choices:
+  - id: A
+    text: Planned failover lowers RPO for unplanned events
+    explanation: Incorrect. It is for planned events.
+  - id: B
+    text: CDP gives seconds-level RPO on Hyper-V 2022
+    explanation: Incorrect. CDP is a vSphere feature.
+  - id: C
+    text: Frequent replication gives the lowest RPO
+    explanation: Correct. CDP is not available for Hyper-V.
+  - id: D
+    text: Backup copy in immediate mode gives zero RPO
+    explanation: Incorrect. Copies follow backups, not live writes.
+  answer:
+  - C
+  explanation: Plan Hyper-V RPO through replication frequency and backup schedules.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.8-q0022
+  difficulty: medium
+  type: single
+  question: Which statement about Instant Recovery compared with replica failover is correct?
+  choices:
+  - id: A
+    text: It needs no DR host replica, but runs from the repository
+    explanation: Correct. Performance depends on repository speed.
+  - id: B
+    text: It requires CDP on vSphere
+    explanation: Incorrect. Instant Recovery works from backups.
+  - id: C
+    text: It gives better performance than a replica
+    explanation: Incorrect. The replica runs on normal VM storage.
+  - id: D
+    text: It cannot be finalized
+    explanation: Incorrect. Migrate to production finalizes it.
+  answer:
+  - A
+  explanation: Instant Recovery trades performance for not needing a replica. Migrate to production soon after starting the
+    VM.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  source: original
