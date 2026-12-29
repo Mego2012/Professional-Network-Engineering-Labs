@@ -1,0 +1,628 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.8.h
+questions:
+- id: ccnacbr-200-201-v1.2-4.8.h-q0001
+  difficulty: easy
+  type: single
+  question: Which protocol is used to send email between mail servers?
+  choices:
+  - id: A
+    text: SMTP
+    explanation: Correct. SMTP transfers mail between servers (TCP 25) and from clients for submission (587).
+  - id: B
+    text: IMAP, which relays messages between the sending and receiving organisations' servers
+    explanation: Incorrect. IMAP is for clients to access mailboxes.
+  - id: C
+    text: POP3
+    explanation: Incorrect. POP3 is for clients to download mail.
+  - id: D
+    text: SNMP
+    explanation: Incorrect. SNMP is for network management.
+  answer:
+  - A
+  explanation: SMTP = send/relay. POP3/IMAP = retrieve.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0002
+  difficulty: easy
+  type: single
+  question: Which default ports are used by POP3 and IMAP without TLS?
+  choices:
+  - id: A
+    text: POP3 TCP 995, IMAP TCP 993, which are the plain-text ports used inside the corporate LAN
+    explanation: Incorrect. 995 and 993 are the TLS-wrapped ports.
+  - id: B
+    text: POP3 TCP 110, IMAP TCP 143
+    explanation: Correct. These are the clear-text default ports.
+  - id: C
+    text: POP3 TCP 25, IMAP TCP 587
+    explanation: Incorrect. 25 and 587 are SMTP ports.
+  - id: D
+    text: POP3 UDP 110, IMAP UDP 143
+    explanation: Incorrect. Both use TCP.
+  answer:
+  - B
+  explanation: Clear-text POP3/IMAP expose credentials and message content in captures.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0003
+  difficulty: easy
+  type: single
+  question: In an SMTP session, which command specifies the envelope sender?
+  choices:
+  - id: A
+    text: RCPT TO, which tells the server who the message is from before the DATA phase starts
+    explanation: Incorrect. RCPT TO specifies recipients.
+  - id: B
+    text: HELO
+    explanation: Incorrect. HELO/EHLO identifies the client host.
+  - id: C
+    text: MAIL FROM
+    explanation: Correct. MAIL FROM sets the envelope (return-path) sender.
+  - id: D
+    text: QUIT
+    explanation: Incorrect. QUIT ends the session.
+  answer:
+  - C
+  explanation: 'The envelope sender can differ from the From: header that users see.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0004
+  difficulty: easy
+  type: single
+  question: What does the SMTP reply code 354 mean?
+  choices:
+  - id: A
+    text: The server rejected the recipient address because the mailbox does not exist on the system
+    explanation: Incorrect. That is a 550 code.
+  - id: B
+    text: The server is closing the connection
+    explanation: Incorrect. That is 221.
+  - id: C
+    text: Authentication succeeded
+    explanation: Incorrect. That is 235.
+  - id: D
+    text: The server is ready to receive the message body
+    explanation: Correct. 354 follows DATA and invites the message content.
+  answer:
+  - D
+  explanation: 'SMTP reply classes: 2xx success, 3xx intermediate, 4xx temporary failure, 5xx permanent failure.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0005
+  difficulty: easy
+  type: single
+  question: What does STARTTLS do in an SMTP, POP3 or IMAP session?
+  choices:
+  - id: A
+    text: Upgrades a clear-text connection to TLS on the same port
+    explanation: Correct. After STARTTLS, the session continues encrypted.
+  - id: B
+    text: Starts a new connection on a different port that is permanently encrypted from the first packet
+    explanation: Incorrect. That describes implicit TLS ports such as 465, 993, 995.
+  - id: C
+    text: Authenticates the user with a password
+    explanation: Incorrect. Authentication uses AUTH/USER/LOGIN commands.
+  - id: D
+    text: Compresses the message
+    explanation: Incorrect. STARTTLS does not compress.
+  answer:
+  - A
+  explanation: Attackers on the path may strip STARTTLS offers (downgrade) if TLS is not enforced.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0006
+  difficulty: easy
+  type: single
+  question: Which POP3 commands send the username and password?
+  choices:
+  - id: A
+    text: LOGIN and AUTH, which POP3 sends in one encrypted message by default
+    explanation: Incorrect. LOGIN is an IMAP command, and POP3 does not encrypt by default.
+  - id: B
+    text: USER and PASS
+    explanation: Correct. Without TLS these appear in clear text in captures.
+  - id: C
+    text: HELO and EHLO
+    explanation: Incorrect. These are SMTP greetings.
+  - id: D
+    text: RETR and DELE
+    explanation: Incorrect. These retrieve and delete messages.
+  answer:
+  - B
+  explanation: Follow the TCP stream on port 110 to see POP3 credentials in clear text.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Which element is the strongest indicator of a business email compromise attempt?
+  exhibit: |
+    S: 220 mx1.example.com ESMTP
+    C: EHLO mailer.example.net
+    S: 250-mx1.example.com
+    S: 250 STARTTLS
+    C: MAIL FROM:<billing@example.net>
+    S: 250 OK
+    C: RCPT TO:<ap-team@corp.example.com>
+    S: 250 OK
+    C: DATA
+    S: 354 End data with <CR><LF>.<CR><LF>
+    C: From: "Accounts Payable" <ap@corp.example.com>
+    C: Reply-To: pay-urgent@example.org
+    C: Subject: Updated bank details - action required
+  choices:
+  - id: A
+    text: The server supports STARTTLS, which is only offered by servers that accept phishing messages
+    explanation: Incorrect. STARTTLS support is normal.
+  - id: B
+    text: The EHLO command
+    explanation: Incorrect. EHLO is a normal greeting.
+  - id: C
+    text: 'The From: header claims an internal sender while Reply-To points to an outside address'
+    explanation: Correct. Replies would go to the attacker even though the message appears internal.
+  - id: D
+    text: The 354 reply code
+    explanation: Incorrect. 354 is normal before the message body.
+  answer:
+  - C
+  explanation: Compare envelope sender, From:, Reply-To and the sending host; mismatches are classic phishing signs.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0008
+  difficulty: medium
+  type: single
+  question: In the exhibit, what is the envelope sender of the message?
+  exhibit: |
+    S: 220 mx1.example.com ESMTP
+    C: EHLO mailer.example.net
+    S: 250-mx1.example.com
+    S: 250 STARTTLS
+    C: MAIL FROM:<billing@example.net>
+    S: 250 OK
+    C: RCPT TO:<ap-team@corp.example.com>
+    S: 250 OK
+    C: DATA
+    S: 354 End data with <CR><LF>.<CR><LF>
+    C: From: "Accounts Payable" <ap@corp.example.com>
+    C: Reply-To: pay-urgent@example.org
+    C: Subject: Updated bank details - action required
+  choices:
+  - id: A
+    text: 'ap@corp.example.com, because the From: header always overrides the MAIL FROM command for delivery'
+    explanation: 'Incorrect. The From: header is part of the message content, not the envelope.'
+  - id: B
+    text: pay-urgent@example.org
+    explanation: Incorrect. That is the Reply-To header.
+  - id: C
+    text: ap-team@corp.example.com
+    explanation: Incorrect. That is the recipient.
+  - id: D
+    text: billing@example.net
+    explanation: Correct. MAIL FROM sets the envelope sender.
+  answer:
+  - D
+  explanation: 'SPF checks the envelope sender domain; DMARC aligns it with the visible From: domain.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two IMAP observations in a clear-text capture are security concerns? (Choose two.)
+  choices:
+  - id: A
+    text: A LOGIN command containing the username and password
+    explanation: Correct. Credentials are exposed to anyone capturing the traffic.
+  - id: B
+    text: A CAPABILITY response listing STARTTLS
+    explanation: Incorrect. Advertising STARTTLS is good if the client uses it.
+  - id: C
+    text: FETCH responses containing full message bodies
+    explanation: Correct. Message content is exposed in clear text.
+  - id: D
+    text: Use of TCP port 993
+    explanation: Incorrect. 993 is IMAP over TLS, which protects content.
+  - id: E
+    text: A LOGOUT command
+    explanation: Incorrect. LOGOUT is normal.
+  answer:
+  - A
+  - C
+  explanation: Enforce TLS for all mail access protocols.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0010
+  difficulty: medium
+  type: single
+  question: An analyst sees a workstation making outbound TCP 25 connections to hundreds of external mail servers. What is the likely cause?
+  choices:
+  - id: A
+    text: The workstation is infected and sending spam directly
+    explanation: Correct. Workstations should submit mail via the corporate server; direct port 25 is typical of spam bots.
+  - id: B
+    text: Normal Outlook behaviour, since mail clients always deliver directly to each recipient's server
+    explanation: Incorrect. Clients submit to their configured server.
+  - id: C
+    text: A DNS zone transfer
+    explanation: Incorrect. DNS uses port 53.
+  - id: D
+    text: NTP synchronisation
+    explanation: Incorrect. NTP uses UDP 123.
+  answer:
+  - A
+  explanation: Block outbound TCP 25 except from authorised mail servers.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0011
+  difficulty: medium
+  type: single
+  question: What does the SMTP reply code 550 typically indicate?
+  choices:
+  - id: A
+    text: A temporary failure that tells the sender to try again later because the server is busy
+    explanation: Incorrect. That is 4xx, such as 451 or 421.
+  - id: B
+    text: A permanent failure, such as the mailbox not existing or the message being rejected by policy
+    explanation: Correct. 5xx replies are permanent failures.
+  - id: C
+    text: Successful delivery
+    explanation: Incorrect. That is 250.
+  - id: D
+    text: Start of message input
+    explanation: Incorrect. That is 354.
+  answer:
+  - B
+  explanation: Many 550 replies from one sender can indicate directory harvesting attempts.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0012
+  difficulty: medium
+  type: single
+  question: Which SMTP header lines help trace the path a message took?
+  choices:
+  - id: A
+    text: Subject headers, which mail servers update at each hop with their own host name
+    explanation: Incorrect. Subject is set by the sender and not used for tracing.
+  - id: B
+    text: X-Mailer only
+    explanation: Incorrect. X-Mailer names the client software.
+  - id: C
+    text: Received headers, added by each server that handled it
+    explanation: 'Correct. Each hop prepends a Received: line with sender, receiver and time.'
+  - id: D
+    text: Content-Type
+    explanation: Incorrect. Content-Type describes the body format.
+  answer:
+  - C
+  explanation: 'Read Received: lines from bottom (oldest) to top; only the ones added by your own servers are fully trustworthy.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0013
+  difficulty: medium
+  type: single
+  question: A capture shows 'AUTH LOGIN' in an SMTP session followed by two base64 strings. Why is this a concern if the session is not using TLS?
+  choices:
+  - id: A
+    text: Base64 strings are encrypted with the server's key and cannot be read without it
+    explanation: Incorrect. Base64 is not encryption.
+  - id: B
+    text: AUTH LOGIN is used only for anonymous access
+    explanation: Incorrect. It sends real credentials.
+  - id: C
+    text: The strings are message attachments
+    explanation: Incorrect. They are credentials in the authentication exchange.
+  - id: D
+    text: Base64 is only encoding, so the username and password can be decoded easily
+    explanation: Correct. AUTH LOGIN sends credentials base64-encoded, not encrypted.
+  answer:
+  - D
+  explanation: Never accept SMTP AUTH over unencrypted connections.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0014
+  difficulty: medium
+  type: single
+  question: Which POP3 command retrieves a message from the server?
+  choices:
+  - id: A
+    text: RETR
+    explanation: Correct. RETR n downloads message number n.
+  - id: B
+    text: FETCH, which POP3 uses to retrieve messages and their flags from the mailbox
+    explanation: Incorrect. FETCH is an IMAP command.
+  - id: C
+    text: DATA
+    explanation: Incorrect. DATA is an SMTP command.
+  - id: D
+    text: RCPT
+    explanation: Incorrect. RCPT is an SMTP command.
+  answer:
+  - A
+  explanation: POP3 typically downloads and may delete; IMAP keeps mail on the server with folders and flags.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0015
+  difficulty: medium
+  type: single
+  question: 'In an email capture, what does a ''Content-Transfer-Encoding: base64'' header on a MIME part indicate?'
+  choices:
+  - id: A
+    text: The message is encrypted end to end with S/MIME and cannot be read without a private key
+    explanation: Incorrect. Base64 is encoding, not encryption.
+  - id: B
+    text: The part's content, often an attachment, is base64-encoded and must be decoded to analyse it
+    explanation: Correct. Binary attachments are encoded as base64 text for SMTP transport.
+  - id: C
+    text: The attachment is always malicious
+    explanation: Incorrect. Base64 is normal for any binary attachment.
+  - id: D
+    text: The message was sent over POP3
+    explanation: Incorrect. Encoding is independent of the retrieval protocol.
+  answer:
+  - B
+  explanation: Decode the part and check magic bytes and hashes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0016
+  difficulty: medium
+  type: single
+  question: Why might an IMAP session show many failed LOGIN attempts from one external IP against different user names?
+  choices:
+  - id: A
+    text: Normal synchronisation by mobile mail clients that log in with each user's name in turn
+    explanation: Incorrect. Each client logs in only with its own user.
+  - id: B
+    text: DNS resolution failure
+    explanation: Incorrect. DNS failures do not cause IMAP login attempts.
+  - id: C
+    text: Password spraying against mail accounts
+    explanation: Correct. Attackers try common passwords across many accounts to avoid lockouts.
+  - id: D
+    text: STARTTLS negotiation
+    explanation: Incorrect. STARTTLS does not generate failed logins.
+  answer:
+  - C
+  explanation: Legacy protocols that bypass MFA are prime spraying targets.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the most significant finding?
+  exhibit: |
+    C: EHLO spam.example.org         (client 203.0.113.99)
+    C: MAIL FROM:<promo@example.org>
+    S: 250 OK
+    C: RCPT TO:<victim@example.net>
+    S: 250 OK
+    C: DATA
+    S: 354 Go ahead
+    (mx1.corp.example.com is neither the sender's nor the recipient's mail server)
+  choices:
+  - id: A
+    text: The server correctly rejected the message, since 250 replies mean the message was refused
+    explanation: Incorrect. 250 means accepted.
+  - id: B
+    text: The client used STARTTLS
+    explanation: Incorrect. STARTTLS was not used in this exchange.
+  - id: C
+    text: The recipient's domain does not exist
+    explanation: Incorrect. The server accepted the recipient.
+  - id: D
+    text: The server allowed relaying for an external sender to an external recipient (open relay)
+    explanation: Correct. Accepting mail from outside to outside lets spammers abuse the server.
+  answer:
+  - D
+  explanation: Open relays are blacklisted quickly; restrict relaying to authenticated users and internal networks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two findings in SMTP traffic suggest a STARTTLS downgrade attack? (Choose two.)
+  choices:
+  - id: A
+    text: The session uses port 465 with implicit TLS
+    explanation: Incorrect. Implicit TLS resists stripping.
+  - id: B
+    text: The server's EHLO response, as seen by the client, lacks STARTTLS although the server normally offers it
+    explanation: Correct. An on-path attacker can strip the capability.
+  - id: C
+    text: The server replies 220 Ready to start TLS
+    explanation: Incorrect. This shows TLS negotiation proceeding.
+  - id: D
+    text: The client then sends AUTH and message data in clear text
+    explanation: Correct. Without TLS enforcement, the client falls back to plaintext.
+  - id: E
+    text: The message is signed with DKIM
+    explanation: Incorrect. DKIM signs content but does not affect transport encryption.
+  answer:
+  - B
+  - D
+  explanation: MTA-STS and DANE allow senders to require TLS and detect stripping.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0019
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What can the analyst conclude?
+  exhibit: |
+    198.51.100.31:50120 -> 10.110.2.25:143
+    C: a1 LOGIN kpatel Winter2026!
+    S: a1 OK LOGIN completed
+    C: a2 SELECT INBOX
+    S: * 4211 EXISTS
+    C: a3 FETCH 1:4211 (BODY[])
+    S: * 1 FETCH (BODY[] {18233} ...
+  choices:
+  - id: A
+    text: Clear-text IMAP credentials were captured and the attacker downloaded the mailbox
+    explanation: Correct. LOGIN shows credentials in clear text, then FETCH retrieves messages.
+  - id: B
+    text: The IMAP session was encrypted with TLS, so the captured data is not readable at all
+    explanation: Incorrect. The commands are visible in clear text on port 143.
+  - id: C
+    text: The login failed, so no data was exposed
+    explanation: Incorrect. The server replied OK to LOGIN.
+  - id: D
+    text: This is a POP3 session
+    explanation: Incorrect. The commands (LOGIN, SELECT, FETCH) are IMAP.
+  answer:
+  - A
+  explanation: Captured clear-text logins require password resets and investigation of mailbox access.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0020
+  difficulty: hard
+  type: single
+  question: 'An analyst investigates a phishing email that passed SPF. The envelope sender is ''bounce@mailer.example.net'' and the From: header is ''ceo@corp.example.com''. Why did SPF pass, and which control would catch this?'
+  choices:
+  - id: A
+    text: 'SPF checks the From: header, which matched the company domain, so nothing could catch this message'
+    explanation: 'Incorrect. SPF does not check the From: header.'
+  - id: B
+    text: 'SPF checks the envelope domain, which the attacker controls; DMARC alignment with the From: domain would fail'
+    explanation: 'Correct. DMARC requires the visible From: domain to align with an authenticated domain.'
+  - id: C
+    text: SPF passed because the message used IMAP
+    explanation: Incorrect. SPF is evaluated at SMTP receipt, unrelated to IMAP.
+  - id: D
+    text: SPF always passes for messages with attachments
+    explanation: Incorrect. Attachments do not affect SPF.
+  answer:
+  - B
+  explanation: SPF, DKIM and DMARC together protect the visible sender domain.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about the ports and security of mail protocols is correct?
+  choices:
+  - id: A
+    text: All mail protocols encrypt by default on every port, so captures never show any mail content
+    explanation: Incorrect. Several ports start in clear text.
+  - id: B
+    text: Port 25 always uses implicit TLS for server-to-server traffic
+    explanation: Incorrect. Port 25 uses opportunistic STARTTLS.
+  - id: C
+    text: Ports 465, 993 and 995 use implicit TLS, while 25, 110, 143 and 587 start in clear text and may upgrade with STARTTLS
+    explanation: Correct. Implicit TLS starts encrypted; the others need STARTTLS.
+  - id: D
+    text: IMAP uses UDP 143
+    explanation: Incorrect. IMAP uses TCP.
+  answer:
+  - C
+  explanation: Knowing which ports start in clear text tells analysts what a capture may reveal.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
+- id: ccnacbr-200-201-v1.2-4.8.h-q0022
+  difficulty: hard
+  type: single
+  question: A capture of POP3 traffic shows 'USER jdoe', 'PASS ...', '+OK', then 'RETR 1' ... 'RETR 480' and 'DELE 1' ... 'DELE 480' from an external IP. What does this suggest?
+  choices:
+  - id: A
+    text: Normal behaviour of the user's phone, which deletes all messages after reading them on the device every time
+    explanation: Incorrect. The external IP and full deletion are suspicious.
+  - id: B
+    text: A failed login
+    explanation: Incorrect. +OK shows success.
+  - id: C
+    text: An SMTP relay test
+    explanation: Incorrect. The commands are POP3.
+  - id: D
+    text: Account compromise with mailbox theft and deletion to hide evidence
+    explanation: Correct. Downloading and deleting every message from an external IP indicates malicious access.
+  answer:
+  - D
+  explanation: Correlate source IP, timing and volume; legacy protocol access from unusual locations is a red flag.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://www.rfc-editor.org/rfc/rfc5321
+  - https://www.rfc-editor.org/rfc/rfc1939
+  - https://www.rfc-editor.org/rfc/rfc9051
+  source: original
