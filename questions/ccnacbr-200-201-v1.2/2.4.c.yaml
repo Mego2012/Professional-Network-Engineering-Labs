@@ -1,0 +1,508 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.4.c
+questions:
+- id: ccnacbr-200-201-v1.2-2.4.c-q0001
+  difficulty: easy
+  type: single
+  question: What is transaction data in network security monitoring?
+  choices:
+  - id: A
+    text: Records of individual requests and responses within a session
+    explanation: Correct. Transaction data captures application-level exchanges like HTTP requests or DNS queries.
+  - id: B
+    text: Counters of total bytes per interface per hour gathered from SNMP polling of routers
+    explanation: Incorrect. That is statistical data.
+  - id: C
+    text: Complete copies of all packets
+    explanation: Incorrect. That is FPC.
+  - id: D
+    text: Signature alerts
+    explanation: Incorrect. That is alert data.
+  answer:
+  - A
+  explanation: Zeek http.log, dns.log and proxy logs are typical transaction data.
+  references: &id001
+  - https://docs.zeek.org/en/master/logs/http.html
+  - https://docs.zeek.org/en/master/logs/dns.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0002
+  difficulty: easy
+  type: single
+  question: Which is an example of transaction data?
+  choices:
+  - id: A
+    text: A NetFlow record showing 4 MB between two hosts
+    explanation: Incorrect. That is session data.
+  - id: B
+    text: A pcap file of a full day
+    explanation: Incorrect. That is FPC.
+  - id: C
+    text: A graph of bandwidth per hour
+    explanation: Incorrect. That is statistical data.
+  - id: D
+    text: A DNS query for login.example.com and its answer
+    explanation: Correct. Each query/response pair is a transaction.
+  answer:
+  - D
+  explanation: Transactions sit between sessions and packets in detail.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0003
+  difficulty: easy
+  type: single
+  question: Which HTTP transaction field shows whether a request succeeded?
+  choices:
+  - id: A
+    text: The TCP source port
+    explanation: Incorrect. Ports do not indicate success.
+  - id: B
+    text: The IP header length
+    explanation: Incorrect. Header length is unrelated.
+  - id: C
+    text: The response status code
+    explanation: Correct. Codes like 200 or 404 indicate the result.
+  - id: D
+    text: The Ethernet type
+    explanation: Incorrect. EtherType is unrelated.
+  answer:
+  - C
+  explanation: Status codes help confirm whether an attack request was served.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0004
+  difficulty: easy
+  type: single
+  question: Which log type records each requested URL through a web proxy?
+  choices:
+  - id: A
+    text: Router interface counter log
+    explanation: Incorrect. Counters are statistics.
+  - id: B
+    text: Proxy access log
+    explanation: Correct. It records each HTTP request as a transaction.
+  - id: C
+    text: Switch MAC table
+    explanation: Incorrect. MAC tables are not transaction logs.
+  - id: D
+    text: BIOS event log
+    explanation: Incorrect. BIOS logs record firmware events.
+  answer:
+  - B
+  explanation: Proxy logs are a primary transaction data source.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0005
+  difficulty: easy
+  type: single
+  question: What advantage does transaction data have over full packet capture?
+  choices:
+  - id: A
+    text: It contains more payload than FPC, including every byte of each file transferred
+    explanation: Incorrect. FPC contains more payload.
+  - id: B
+    text: Application detail in a much smaller, searchable form
+    explanation: Correct. Transactions summarize application exchanges efficiently.
+  - id: C
+    text: It never needs storage
+    explanation: Incorrect. It still needs storage.
+  - id: D
+    text: It decrypts TLS automatically
+    explanation: Incorrect. It does not decrypt.
+  answer:
+  - B
+  explanation: Transaction logs offer a good balance of detail and size.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0006
+  difficulty: easy
+  type: single
+  question: Which Zeek log records DNS transactions?
+  choices:
+  - id: A
+    text: dns.log
+    explanation: Correct. Zeek writes DNS queries and answers to dns.log.
+  - id: B
+    text: conn.log
+    explanation: Incorrect. conn.log has session data.
+  - id: C
+    text: weird.log
+    explanation: Incorrect. weird.log records protocol anomalies.
+  - id: D
+    text: notice.log
+    explanation: Incorrect. notice.log records Zeek notices.
+  answer:
+  - A
+  explanation: Analysts hunt in dns.log for tunneling and DGA domains.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (proxy transactions). What is the most likely activity?
+  exhibit: |
+    10:15:01 GET /index.php?id=1 200
+    10:15:02 GET /index.php?id=1' 500
+    10:15:03 GET /index.php?id=1' OR '1'='1 200
+    10:15:04 GET /index.php?id=1 UNION SELECT username,password FROM users-- 200
+  choices:
+  - id: A
+    text: A normal user paging through product listings on the company website
+    explanation: Incorrect. The payloads are SQL syntax.
+  - id: B
+    text: A cross-site scripting attack
+    explanation: Incorrect. No script payload is present.
+  - id: C
+    text: A directory traversal attack
+    explanation: Incorrect. No ../ sequences appear.
+  - id: D
+    text: A SQL injection attempt that may have succeeded
+    explanation: Correct. Escalating SQL payloads and 200 responses suggest success.
+  answer:
+  - D
+  explanation: Transaction data shows the attack progression and server responses.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two items are typical transaction data for e-mail? (Choose two.)
+  choices:
+  - id: A
+    text: Sender, recipients and subject of each message
+    explanation: Correct. These describe each message transaction.
+  - id: B
+    text: Total SMTP bytes per day for the whole mail server
+    explanation: Incorrect. That is statistical.
+  - id: C
+    text: Attachment names and verdicts per message
+    explanation: Correct. Gateways log these per message.
+  - id: D
+    text: Full disk image of the mail server
+    explanation: Incorrect. That is forensic data.
+  - id: E
+    text: CPU usage of the mail server
+    explanation: Incorrect. That is performance data.
+  answer:
+  - A
+  - C
+  explanation: Message tracking logs are e-mail transaction data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0009
+  difficulty: medium
+  type: single
+  question: Which DNS transaction pattern suggests a domain generation algorithm (DGA)?
+  choices:
+  - id: A
+    text: Repeated queries for the company's own mail server domain from all clients every few minutes
+    explanation: Incorrect. That is normal.
+  - id: B
+    text: A few queries for popular websites
+    explanation: Incorrect. That is normal.
+  - id: C
+    text: Many NXDOMAIN answers for random-looking domains from one host
+    explanation: Correct. DGA malware tries many generated names.
+  - id: D
+    text: Queries for time.windows.com
+    explanation: Incorrect. That is normal.
+  answer:
+  - C
+  explanation: DNS transaction logs reveal DGA behavior quickly.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0010
+  difficulty: medium
+  type: single
+  question: How does transaction data help investigate a web-based attack better than session data?
+  choices:
+  - id: A
+    text: It shows the exact bytes of every TCP packet, including retransmissions
+    explanation: Incorrect. That is FPC.
+  - id: B
+    text: It shows the MAC address of the attacker
+    explanation: Incorrect. MACs do not cross routers.
+  - id: C
+    text: It shows the requested URLs, methods and response codes
+    explanation: Correct. Session data lacks application detail.
+  - id: D
+    text: It shows the attacker's physical location
+    explanation: Incorrect. Logs do not show location.
+  answer:
+  - C
+  explanation: Transactions reveal what was requested and how the server responded.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0011
+  difficulty: medium
+  type: single
+  question: What HTTP transaction field can reveal automated tools instead of real browsers?
+  choices:
+  - id: A
+    text: Content-Length
+    explanation: Incorrect. Length does not identify the client.
+  - id: B
+    text: User-Agent
+    explanation: Correct. Tools often use distinctive user agents.
+  - id: C
+    text: Date
+    explanation: Incorrect. Date shows time.
+  - id: D
+    text: Connection
+    explanation: Incorrect. It controls connection reuse.
+  answer:
+  - B
+  explanation: User-Agent can be spoofed, but unusual values are useful leads.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0012
+  difficulty: medium
+  type: single
+  question: Which transaction log would show that a host downloaded an executable from a newly registered domain?
+  choices:
+  - id: A
+    text: Proxy or Zeek http.log with URL, MIME type and domain
+    explanation: Correct. These show the download request and type.
+  - id: B
+    text: NetFlow records with byte counts collected at the edge router of the network
+    explanation: Incorrect. They lack URL and MIME type.
+  - id: C
+    text: Switch port statistics
+    explanation: Incorrect. They show utilization.
+  - id: D
+    text: DHCP logs
+    explanation: Incorrect. They show addresses.
+  answer:
+  - A
+  explanation: Combining domain age with transaction details flags risky downloads.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0013
+  difficulty: medium
+  type: single
+  question: Why does TLS encryption reduce the transaction data available from network sensors?
+  choices:
+  - id: A
+    text: TLS removes DNS queries from the network, so DNS logs are always empty
+    explanation: Incorrect. DNS is separate unless DoH is used.
+  - id: B
+    text: TLS prevents session records
+    explanation: Incorrect. Session records are still produced.
+  - id: C
+    text: TLS deletes proxy logs
+    explanation: Incorrect. Explicit proxies still log CONNECT requests.
+  - id: D
+    text: HTTP requests inside TLS cannot be parsed without decryption
+    explanation: Correct. Only the TLS handshake is visible.
+  answer:
+  - D
+  explanation: Sensors can still log TLS handshake transactions (SNI, certificates in TLS 1.2).
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0014
+  difficulty: medium
+  type: single
+  question: Which Zeek log records TLS handshake transactions such as SNI and version?
+  choices:
+  - id: A
+    text: files.log
+    explanation: Incorrect. files.log records transferred files.
+  - id: B
+    text: dhcp.log
+    explanation: Incorrect. dhcp.log records DHCP.
+  - id: C
+    text: smtp.log
+    explanation: Incorrect. smtp.log records SMTP.
+  - id: D
+    text: ssl.log
+    explanation: Correct. Zeek records TLS handshake details in ssl.log.
+  answer:
+  - D
+  explanation: ssl.log supports detection of unusual TLS clients and servers.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0015
+  difficulty: medium
+  type: single
+  question: Which statement correctly orders network data types from most to least detail?
+  choices:
+  - id: A
+    text: Statistical data, session data, transaction data, full packet capture
+    explanation: Incorrect. That is least to most detail.
+  - id: B
+    text: Session data, full packet capture, statistical data, transaction data
+    explanation: Incorrect. That order is wrong.
+  - id: C
+    text: Full packet capture, transaction data, session data, statistical data
+    explanation: Correct. Detail decreases as data is summarized.
+  - id: D
+    text: Transaction data, statistical data, full packet capture, session data
+    explanation: Incorrect. That order is wrong.
+  answer:
+  - C
+  explanation: Detail and storage cost decrease together.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit (Zeek dns.log). What is the most likely explanation?
+  exhibit: |
+    query                                             qtype  rcode   answers
+    4f2a9c1b0e.d.example.org                          TXT    NOERROR "aW1hZ2UgY2h1bmsgMDE="
+    8d1e7a33c2.d.example.org                          TXT    NOERROR "Y29tbWFuZDogZXhlYw=="
+    1b9f0c2e77.d.example.org                          TXT    NOERROR "c2xlZXAgNjA="
+  choices:
+  - id: A
+    text: Normal SPF lookups by the mail server for incoming e-mail from partner domains
+    explanation: Incorrect. SPF TXT records do not look like base64 commands.
+  - id: B
+    text: 'C2 over DNS: encoded commands returned in TXT records'
+    explanation: Correct. Random labels and base64 TXT answers indicate DNS C2.
+  - id: C
+    text: A DNS zone transfer
+    explanation: Incorrect. That uses AXFR.
+  - id: D
+    text: DNSSEC key rollover
+    explanation: Incorrect. That uses DNSKEY records.
+  answer:
+  - B
+  explanation: DNS transaction logs can reveal tunnels that session data would show only as small UDP flows.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two transaction sources best scope a credential phishing campaign? (Choose two.)
+  choices:
+  - id: A
+    text: Router CPU statistics
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: E-mail message tracking showing who received the message
+    explanation: Correct. It identifies recipients.
+  - id: C
+    text: Spanning-tree logs
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Proxy transactions showing who visited the phishing URL
+    explanation: Correct. It identifies clickers.
+  - id: E
+    text: Interface error counters
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  - D
+  explanation: Linking e-mail and web transactions identifies exposed users.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0018
+  difficulty: hard
+  type: single
+  question: An HTTP transaction shows "POST /wp-login.php 302" repeated 4,000 times from one IP, with the last one followed
+    by "GET /wp-admin/ 200". What does this suggest?
+  choices:
+  - id: A
+    text: A brute-force attack that ended with a successful login
+    explanation: Correct. The final redirect and admin page access indicate success.
+  - id: B
+    text: Normal administrator activity using a password manager to log in once to the site
+    explanation: Incorrect. 4,000 attempts are not normal.
+  - id: C
+    text: A DDoS attack that took the site offline
+    explanation: Incorrect. The site responded.
+  - id: D
+    text: A failed SQL injection
+    explanation: Incorrect. No SQL payload is shown.
+  answer:
+  - A
+  explanation: Response codes and subsequent requests show the attack's outcome.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0019
+  difficulty: hard
+  type: single
+  question: Why might an analyst prefer transaction data over FPC for a 90-day retrospective hunt for a malicious domain?
+  choices:
+  - id: A
+    text: Transaction logs are small enough to keep 90 days and fast to search
+    explanation: Correct. FPC rarely covers 90 days.
+  - id: B
+    text: FPC cannot store DNS traffic, so it would not contain the malicious domain at all
+    explanation: Incorrect. FPC can store DNS.
+  - id: C
+    text: Transaction data contains more payload than FPC
+    explanation: Incorrect. FPC contains more.
+  - id: D
+    text: Transaction data is always encrypted
+    explanation: Incorrect. It is not inherently encrypted.
+  answer:
+  - A
+  explanation: Retention and searchability make transaction data ideal for retrospective hunts.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0020
+  difficulty: hard
+  type: single
+  question: A proxy transaction log lists "CONNECT api.example.com:443 200" but no further URL details. What does this mean?
+  choices:
+  - id: A
+    text: The request failed because the CONNECT method is not allowed on any proxy server
+    explanation: Incorrect. 200 indicates success.
+  - id: B
+    text: The proxy decrypted the traffic but chose not to log URLs
+    explanation: Incorrect. CONNECT without inspection hides URLs.
+  - id: C
+    text: The client used plain HTTP
+    explanation: Incorrect. CONNECT is used for HTTPS tunnels.
+  - id: D
+    text: HTTPS was tunneled through the proxy without inspection, so only the host is known
+    explanation: Correct. CONNECT creates a tunnel.
+  answer:
+  - D
+  explanation: TLS inspection on the proxy would expose full URL transactions.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0021
+  difficulty: hard
+  type: single
+  question: Which transaction data would best help determine whether malware on a host exfiltrated data over HTTP POST?
+  choices:
+  - id: A
+    text: DNS logs showing only A record lookups for popular sites over the previous week
+    explanation: Incorrect. They do not show uploads.
+  - id: B
+    text: NetFlow from a distant router
+    explanation: Incorrect. It lacks application detail.
+  - id: C
+    text: Proxy logs with method, URL, destination and request body size
+    explanation: Correct. POST size and destination show possible exfiltration.
+  - id: D
+    text: Switch logs
+    explanation: Incorrect. They lack application detail.
+  answer:
+  - C
+  explanation: Request-size fields in transaction logs reveal uploads.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.4.c-q0022
+  difficulty: hard
+  type: single
+  question: Why are transaction logs from multiple tools (proxy, DNS, e-mail) often normalized in a SIEM?
+  choices:
+  - id: A
+    text: Normalization encrypts the logs so attackers cannot read the contents
+    explanation: Incorrect. It does not encrypt.
+  - id: B
+    text: Common fields let analysts correlate events across sources
+    explanation: Correct. Normalization enables cross-source queries.
+  - id: C
+    text: Each tool's logs are invalid until they are normalized
+    explanation: Incorrect. Raw logs are valid.
+  - id: D
+    text: Normalization removes timestamps
+    explanation: Incorrect. Timestamps are kept.
+  answer:
+  - B
+  explanation: Normalized fields (src_ip, user, url) speed up investigations.
+  references: *id001
+  source: original
