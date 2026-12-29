@@ -1,0 +1,560 @@
+certification: ccnacbr-200-201-v1.2
+topic: 1.6.a
+questions:
+- id: ccnacbr-200-201-v1.2-1.6.a-q0001
+  difficulty: easy
+  type: single
+  question: In discretionary access control (DAC), who decides who can access a resource?
+  choices:
+  - id: A
+    text: The operating system vendor
+    explanation: Incorrect. Vendors do not decide per-file access.
+  - id: B
+    text: A central security administrator using labels that users cannot change, based on clearance and classification levels
+    explanation: Incorrect. That describes MAC.
+  - id: C
+    text: The network firewall
+    explanation: Incorrect. Firewalls control traffic, not file ownership.
+  - id: D
+    text: The resource owner
+    explanation: Correct. Owners grant and revoke access at their discretion.
+  answer:
+  - D
+  explanation: DAC lets the owner of an object, such as a file creator, set its permissions. It is flexible but depends on
+    owners making good choices.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0002
+  difficulty: easy
+  type: single
+  question: Which everyday example uses discretionary access control?
+  choices:
+  - id: A
+    text: A military system that only allows users with Top Secret clearance to open Top Secret files based on labels
+    explanation: Incorrect. That is MAC.
+  - id: B
+    text: Access granted automatically because a user is in the Nurse role
+    explanation: Incorrect. That is RBAC.
+  - id: C
+    text: A user sharing a document from their home folder with a colleague by editing its permissions
+    explanation: Correct. The owner grants access.
+  - id: D
+    text: Access allowed only between 08:00 and 18:00
+    explanation: Incorrect. That is time-based.
+  answer:
+  - C
+  explanation: 'Standard Windows NTFS and Linux file permissions are DAC models: owners set ACLs or mode bits.'
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0003
+  difficulty: easy
+  type: single
+  question: What is an access control list (ACL) in a DAC system?
+  choices:
+  - id: A
+    text: A list of passwords
+    explanation: Incorrect. Not an ACL.
+  - id: B
+    text: A list attached to an object that names subjects and their permissions
+    explanation: Correct. ACLs record who can do what.
+  - id: C
+    text: A list of patches
+    explanation: Incorrect. Not an ACL.
+  - id: D
+    text: A list of IP addresses that a router uses to forward traffic based on longest prefix match
+    explanation: Incorrect. That is a routing table.
+  answer:
+  - B
+  explanation: Each ACL entry pairs a user or group with permissions such as read, write or execute.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0004
+  difficulty: easy
+  type: single
+  question: On Linux, which command changes the permission bits of a file?
+  choices:
+  - id: A
+    text: chmod
+    explanation: Correct. chmod changes file mode bits.
+  - id: B
+    text: ls
+    explanation: Incorrect. ls lists files.
+  - id: C
+    text: ping
+    explanation: Incorrect. ping tests reachability.
+  - id: D
+    text: chown, which changes permission bits for user, group and others
+    explanation: Incorrect. chown changes owner and group.
+  answer:
+  - A
+  explanation: chmod sets read, write and execute bits for owner, group and others, a classic DAC mechanism.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0005
+  difficulty: easy
+  type: single
+  question: What is a main weakness of DAC?
+  choices:
+  - id: A
+    text: Users can grant access inappropriately, and malware running as the user inherits the user's rights
+    explanation: Correct. Discretion can be misused.
+  - id: B
+    text: DAC cannot be used on any modern operating system, including Windows and Linux distributions
+    explanation: Incorrect. DAC is widely used.
+  - id: C
+    text: DAC requires security labels on every file
+    explanation: Incorrect. That is MAC.
+  - id: D
+    text: DAC never allows sharing
+    explanation: Incorrect. DAC allows sharing.
+  answer:
+  - A
+  explanation: Because owners control access and programs run with user rights, DAC is vulnerable to careless sharing and
+    Trojan horse programs.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0006
+  difficulty: easy
+  type: single
+  question: In DAC, what does ownership of a file usually allow?
+  choices:
+  - id: A
+    text: Reading every other user's files
+    explanation: Incorrect. Ownership applies to owned objects only.
+  - id: B
+    text: Changing who else may access the file
+    explanation: Correct. Owners control the permissions.
+  - id: C
+    text: Changing the system clock
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Bypassing all audit logs on the system so that no access to the file is ever recorded
+    explanation: Incorrect. Ownership does not disable auditing.
+  answer:
+  - B
+  explanation: The owner typically has the right to modify the ACL or mode bits, which is the defining feature of DAC.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0007
+  difficulty: medium
+  type: single
+  question: A Linux file has these permissions. Who can modify it?
+  exhibit: |
+    -rw-r----- 1 alice finance 2048 Mar 3 10:12 budget.xlsx
+  choices:
+  - id: A
+    text: Only alice (and root)
+    explanation: Correct. Only the owner has the w bit.
+  - id: B
+    text: Every member of the finance group, because group members always have the same rights as the owner on Linux
+    explanation: Incorrect. The group has read only.
+  - id: C
+    text: Everyone on the system
+    explanation: Incorrect. Others have no permissions.
+  - id: D
+    text: No one, including alice
+    explanation: Incorrect. The owner has write.
+  answer:
+  - A
+  explanation: rw- for owner, r-- for group, --- for others. Root can override DAC permissions on standard Linux.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0008
+  difficulty: medium
+  type: single
+  question: Why do Trojan horse programs pose a special problem for DAC?
+  choices:
+  - id: A
+    text: A Trojan runs with the user's rights and can change permissions or copy data the user can access
+    explanation: Correct. DAC trusts programs acting for the user.
+  - id: B
+    text: Because Trojans cannot read files in DAC systems
+    explanation: Incorrect. They can, with the user's rights.
+  - id: C
+    text: Because DAC encrypts all files
+    explanation: Incorrect. DAC does not encrypt.
+  - id: D
+    text: Because DAC systems refuse to run any program that has not been signed by the operating system vendor
+    explanation: Incorrect. That is application control.
+  answer:
+  - A
+  explanation: 'MAC was developed partly to address this: labels are enforced by the system regardless of user or program
+    discretion.'
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0009
+  difficulty: medium
+  type: single
+  question: 'A user sets a sensitive file share to "Everyone: Full control" to make collaboration easier. What DAC risk does
+    this illustrate?'
+  choices:
+  - id: A
+    text: DAC prevents any user from changing share permissions, so the setting is not possible on a Windows file server
+    explanation: Incorrect. Owners can change permissions.
+  - id: B
+    text: The data becomes encrypted automatically
+    explanation: Incorrect. No encryption occurs.
+  - id: C
+    text: Owners can over-share, exposing data to unauthorised users
+    explanation: Correct. Discretion can lead to excessive access.
+  - id: D
+    text: Everyone loses access
+    explanation: Incorrect. The opposite.
+  answer:
+  - C
+  explanation: Regular access reviews, DLP and limits on who can change share permissions reduce over-sharing risk in DAC
+    systems.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0010
+  difficulty: medium
+  type: multiple
+  question: Which TWO are characteristics of DAC? (Choose two.)
+  choices:
+  - id: A
+    text: Permissions can be passed on by users who have the right to grant them
+    explanation: Correct. Propagation of rights is possible.
+  - id: B
+    text: Access is controlled by system-enforced sensitivity labels that users cannot change
+    explanation: Incorrect. That is MAC.
+  - id: C
+    text: Access decisions are based on the identity of the user and the owner's settings
+    explanation: Correct. Identity-based, owner-controlled.
+  - id: D
+    text: Access is decided only by time of day
+    explanation: Incorrect. That is time-based.
+  - id: E
+    text: Access is decided only by job function
+    explanation: Incorrect. That is RBAC.
+  answer:
+  - A
+  - C
+  explanation: DAC is identity-based and owner-controlled, allowing flexible sharing but weaker central control.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0011
+  difficulty: medium
+  type: single
+  question: On a Windows file server using NTFS permissions, which model is being used by default?
+  choices:
+  - id: A
+    text: Rule-based access control only
+    explanation: Incorrect. Not the default model.
+  - id: B
+    text: No access control
+    explanation: Incorrect. NTFS enforces ACLs.
+  - id: C
+    text: Discretionary access control
+    explanation: Correct. NTFS uses discretionary ACLs (DACLs).
+  - id: D
+    text: Mandatory access control based on classification labels assigned by a central authority and enforced on every file
+    explanation: Incorrect. Default NTFS is not MAC.
+  answer:
+  - C
+  explanation: Windows security descriptors contain a DACL (discretionary ACL) set by owners or administrators.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0012
+  difficulty: medium
+  type: single
+  question: Which control helps reduce DAC weaknesses in an enterprise?
+  choices:
+  - id: A
+    text: Disabling all auditing
+    explanation: Incorrect. That removes oversight.
+  - id: B
+    text: Periodic access reviews and alerts on permission changes to sensitive shares
+    explanation: Correct. Oversight catches over-sharing.
+  - id: C
+    text: Giving every user ownership of every file so that they can fix permissions whenever they want
+    explanation: Incorrect. That increases risk.
+  - id: D
+    text: Making everyone a local administrator
+    explanation: Incorrect. That increases risk.
+  answer:
+  - B
+  explanation: Governance processes add oversight to owner-controlled permissions.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0013
+  difficulty: medium
+  type: single
+  question: A user with Read permission on a file copies its contents to a new file they own and shares it with others. What
+    does this show?
+  choices:
+  - id: A
+    text: The original file's ACL applies to the copy
+    explanation: Incorrect. The copy has new permissions.
+  - id: B
+    text: The user needed write permission to copy
+    explanation: Incorrect. Read is enough to copy content.
+  - id: C
+    text: DAC cannot control information flow once a user can read it
+    explanation: Correct. Readers can redistribute content.
+  - id: D
+    text: DAC automatically prevents copying of files to new locations by tracking content fingerprints in the kernel
+    explanation: Incorrect. DAC does not track content.
+  answer:
+  - C
+  explanation: This information flow problem is a reason for MAC and DLP controls in high-security environments.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0014
+  difficulty: medium
+  type: single
+  question: What does the Linux permission string drwxr-x--- mean for a directory?
+  choices:
+  - id: A
+    text: Everyone can write files into the directory, but only the owner can read them back afterwards
+    explanation: Incorrect. Others have no access.
+  - id: B
+    text: Owner can list, create and enter; group can list and enter; others have no access
+    explanation: Correct. The bits apply to owner, group and others.
+  - id: C
+    text: Only the group can enter
+    explanation: Incorrect. The owner can too.
+  - id: D
+    text: The directory is world-readable
+    explanation: Incorrect. Others have ---.
+  answer:
+  - B
+  explanation: For directories, r allows listing, w allows creating or deleting entries, and x allows entering (traversing).
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0015
+  difficulty: medium
+  type: single
+  question: Which statement about root or Administrator in DAC systems is true?
+  choices:
+  - id: A
+    text: The superuser can only log in remotely
+    explanation: Incorrect. Not true.
+  - id: B
+    text: DAC systems have no privileged accounts
+    explanation: Incorrect. They do.
+  - id: C
+    text: The superuser is restricted more than normal users and cannot read files owned by other users
+    explanation: Incorrect. Superusers can.
+  - id: D
+    text: The superuser can usually override DAC permissions, so protecting that account is critical
+    explanation: Correct. Superusers bypass discretionary controls.
+  answer:
+  - D
+  explanation: Privileged accounts break DAC isolation, so least privilege and privileged access management are essential.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0016
+  difficulty: hard
+  type: single
+  question: An attacker gains a user's session on a DAC-based file server. Which data is at risk?
+  choices:
+  - id: A
+    text: Only system files
+    explanation: Incorrect. Users usually cannot access those.
+  - id: B
+    text: No data, because DAC encrypts files per user
+    explanation: Incorrect. DAC does not encrypt.
+  - id: C
+    text: Only files the user created personally, because shared files require a second password in DAC
+    explanation: Incorrect. No second password exists in DAC.
+  - id: D
+    text: All data the user can access, including files other owners shared with that user
+    explanation: Correct. The attacker inherits the user's rights.
+  answer:
+  - D
+  explanation: The blast radius of a compromised account equals that account's effective permissions. Least privilege limits
+    it.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements comparing DAC with MAC are true? (Choose two.)
+  choices:
+  - id: A
+    text: MAC lets owners freely share data with anyone
+    explanation: Incorrect. That is DAC.
+  - id: B
+    text: DAC is more flexible for users but offers weaker central control
+    explanation: Correct. Flexibility comes at the cost of control.
+  - id: C
+    text: MAC enforces policy based on labels that users cannot override
+    explanation: Correct. MAC removes user discretion.
+  - id: D
+    text: DAC always provides stronger confidentiality than MAC
+    explanation: Incorrect. MAC is generally stronger.
+  - id: E
+    text: DAC and MAC cannot exist on the same system
+    explanation: Incorrect. Systems like SELinux add MAC on top of DAC.
+  answer:
+  - B
+  - C
+  explanation: Many systems combine DAC with MAC (for example, Linux permissions plus SELinux) to balance flexibility and
+    control.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0018
+  difficulty: hard
+  type: single
+  question: A Linux file has the setuid bit set and is owned by root. Why might this matter in a DAC environment?
+  choices:
+  - id: A
+    text: It makes the file read-only
+    explanation: Incorrect. setuid does not change read/write bits.
+  - id: B
+    text: The program runs with root's privileges, so a flaw in it can lead to privilege escalation
+    explanation: Correct. setuid elevates the effective user.
+  - id: C
+    text: It disables the program
+    explanation: Incorrect. setuid does not disable programs.
+  - id: D
+    text: It means the file is encrypted with root's key and cannot be read by anyone else on the system
+    explanation: Incorrect. setuid does not encrypt.
+  answer:
+  - B
+  explanation: setuid root binaries are a classic escalation path. Audits for unexpected setuid files are a common hardening
+    and hunting step.
+  references:
+  - https://attack.mitre.org/techniques/T1548/001/
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0019
+  difficulty: hard
+  type: single
+  question: 'A security review finds hundreds of shares where the owner granted "Domain Users: Modify." Which response is
+    best?'
+  choices:
+  - id: A
+    text: Leave the permissions, because owners in a DAC system always choose correctly and should never be questioned
+    explanation: Incorrect. Owners make mistakes.
+  - id: B
+    text: Delete all shares and files
+    explanation: Incorrect. This destroys data.
+  - id: C
+    text: Grant Everyone full control to simplify the review
+    explanation: Incorrect. This increases exposure.
+  - id: D
+    text: Run an access review with owners, remove broad grants and restrict who can change permissions on sensitive data
+    explanation: Correct. This addresses DAC sprawl.
+  answer:
+  - D
+  explanation: DAC sprawl is common. Owner-driven access reviews and data governance tools reduce excessive access.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0020
+  difficulty: hard
+  type: single
+  question: Which Linux mechanism provides finer-grained discretionary permissions than owner/group/other mode bits?
+  choices:
+  - id: A
+    text: POSIX ACLs managed with setfacl and getfacl
+    explanation: Correct. ACLs add entries for specific users and groups.
+  - id: B
+    text: SELinux type enforcement policies defined by administrators that users cannot change
+    explanation: Incorrect. That is MAC.
+  - id: C
+    text: iptables
+    explanation: Incorrect. That filters network traffic.
+  - id: D
+    text: cron
+    explanation: Incorrect. That schedules jobs.
+  answer:
+  - A
+  explanation: POSIX ACLs extend DAC by allowing additional named users and groups with specific permissions on a file.
+  references:
+  - https://man7.org/linux/man-pages/man5/acl.5.html
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0021
+  difficulty: hard
+  type: single
+  question: An analyst sees this Windows security event. What DAC-related activity does it show?
+  exhibit: |
+    EventID 4670  Permissions on an object were changed
+    Object: \\fs01\hr\salaries.xlsx
+    Subject: CORP\jsmith
+    Old SD: D:(A;;FA;;;BA)(A;;FR;;;S-1-5-21-...-HR)
+    New SD: D:(A;;FA;;;BA)(A;;FR;;;S-1-5-21-...-HR)(A;;FA;;;WD)
+  choices:
+  - id: A
+    text: The file was deleted
+    explanation: Incorrect. The event is a permission change.
+  - id: B
+    text: jsmith removed all access to the file for every user except built-in administrators on the server
+    explanation: Incorrect. Access was added, not removed.
+  - id: C
+    text: jsmith logged off
+    explanation: Incorrect. Not shown.
+  - id: D
+    text: jsmith added Full Access for Everyone (WD) to a sensitive file
+    explanation: Correct. The new DACL entry grants Everyone full access.
+  answer:
+  - D
+  explanation: Event 4670 records DACL changes. The SDDL entry (A;;FA;;;WD) grants full access to Everyone, which is a serious
+    over-share to investigate.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-1.6.a-q0022
+  difficulty: hard
+  type: single
+  question: Why is DAC considered identity-based access control?
+  choices:
+  - id: A
+    text: Because each user's identity card is scanned at the server rack before any file can be opened
+    explanation: Incorrect. That is physical access control.
+  - id: B
+    text: Because identities are never used in DAC
+    explanation: Incorrect. They are central to DAC.
+  - id: C
+    text: Decisions depend on the identity of the subject (or its groups) in the object's ACL
+    explanation: Correct. Identity drives the decision.
+  - id: D
+    text: Because DAC uses job roles only
+    explanation: Incorrect. That is RBAC.
+  answer:
+  - C
+  explanation: DAC checks who the subject is against the object's ACL. MAC adds labels; RBAC adds roles; ABAC adds attributes.
+  references:
+  - https://csrc.nist.gov/glossary/term/discretionary_access_control
+  - https://man7.org/linux/man-pages/man1/chmod.1.html
+  source: original
