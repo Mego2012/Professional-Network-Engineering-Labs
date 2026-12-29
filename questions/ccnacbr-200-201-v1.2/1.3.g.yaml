@@ -1,0 +1,572 @@
+certification: ccnacbr-200-201-v1.2
+topic: 1.3.g
+questions:
+- id: ccnacbr-200-201-v1.2-1.3.g-q0001
+  difficulty: easy
+  type: single
+  question: What is sliding window anomaly detection?
+  choices:
+  - id: A
+    text: Evaluating a metric over a time window that moves forward continuously and flagging values that deviate from normal
+    explanation: Correct. The window slides over the data stream.
+  - id: B
+    text: Comparing each file on disk with a fixed list of known malware hashes once per day at midnight
+    explanation: Incorrect. That is signature scanning.
+  - id: C
+    text: Encrypting data in fixed-size blocks
+    explanation: Incorrect. That is encryption.
+  - id: D
+    text: Closing firewall ports that are not used
+    explanation: Incorrect. That is hardening.
+  answer:
+  - A
+  explanation: A sliding window keeps the most recent N events or N minutes of data, recalculates a value (count, sum, average)
+    as new data arrives, and compares it with a threshold or baseline.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0002
+  difficulty: easy
+  type: single
+  question: In a 5-minute sliding window that advances every minute, how much do consecutive windows overlap?
+  choices:
+  - id: A
+    text: One minute
+    explanation: Incorrect. Only one minute changes, so four overlap.
+  - id: B
+    text: Five minutes
+    explanation: Incorrect. Then the windows would be identical.
+  - id: C
+    text: Four minutes
+    explanation: Correct. Each new window drops the oldest minute and adds one new minute.
+  - id: D
+    text: Zero minutes, because every window covers a completely separate period with no shared events at all
+    explanation: Incorrect. That describes non-overlapping (tumbling) windows.
+  answer:
+  - C
+  explanation: Sliding windows overlap when the step is smaller than the window size. Here the step is 1 minute and the size
+    5 minutes, so 4 minutes are shared.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0003
+  difficulty: easy
+  type: single
+  question: Which metric is commonly measured with a sliding window to detect brute-force logon attempts?
+  choices:
+  - id: A
+    text: The number of installed fonts on a workstation
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: The count of failed logons per account or source in the last few minutes
+    explanation: Correct. A burst of failures shows guessing.
+  - id: C
+    text: The average size in bytes of all successful file downloads by the finance department over the past year
+    explanation: Incorrect. That is unrelated to brute force.
+  - id: D
+    text: The disk serial numbers of servers
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Counting failures per source or account in a moving window detects bursts that a daily total might hide.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0004
+  difficulty: easy
+  type: single
+  question: What is a tumbling window?
+  choices:
+  - id: A
+    text: A window that overlaps the previous one by exactly half of its size at every step without exception
+    explanation: Incorrect. That is a hopping or sliding window.
+  - id: B
+    text: A window that grows forever
+    explanation: Incorrect. That is a cumulative window.
+  - id: C
+    text: A window used only for encryption
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A fixed-size window that does not overlap with the next window
+    explanation: Correct. Tumbling windows split time into back-to-back blocks.
+  answer:
+  - D
+  explanation: Tumbling windows (for example, each full hour) are simple but can split a burst across two windows, which sliding
+    windows avoid.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0005
+  difficulty: easy
+  type: single
+  question: What does the term baseline mean in anomaly detection?
+  choices:
+  - id: A
+    text: The default password of a device
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: The first firewall rule in the rule base
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: The normal range of a metric, learned from historical data
+    explanation: Correct. Anomalies are deviations from the baseline.
+  - id: D
+    text: The minimum hardware specification required to install a SIEM in a production data center
+    explanation: Incorrect. That is a sizing guideline.
+  answer:
+  - C
+  explanation: Baselines describe expected behavior, often per user, host or time of day. Sliding windows compare current
+    activity against them.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0006
+  difficulty: easy
+  type: single
+  question: Why does a sliding window detect a short burst better than a daily total?
+  choices:
+  - id: A
+    text: Sliding windows store more data on disk
+    explanation: Incorrect. Storage is not the reason.
+  - id: B
+    text: Daily totals cannot include failed logons
+    explanation: Incorrect. They can include them.
+  - id: C
+    text: Daily totals are always calculated incorrectly by every SIEM product because of time zones
+    explanation: Incorrect. Daily totals are accurate but coarse.
+  - id: D
+    text: The burst stands out in a short window, while it is diluted in a whole day's count
+    explanation: Correct. Short windows show short spikes.
+  answer:
+  - D
+  explanation: 'Time granularity matters: a short window highlights sudden changes; a long period averages them out.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0007
+  difficulty: medium
+  type: single
+  question: A rule alerts when one source IP has more than 50 failed SSH logons in any 2-minute sliding window. The attacker
+    sends 40 attempts per 2 minutes continuously. What happens?
+  choices:
+  - id: A
+    text: No alert fires, because the attacker stays below the threshold in every window
+    explanation: Correct. Low-and-slow attacks evade fixed thresholds.
+  - id: B
+    text: An alert fires immediately, because 40 is greater than 2
+    explanation: Incorrect. The threshold is 50 per window.
+  - id: C
+    text: An alert fires after one hour, because the rule adds up all attempts since the attacker started sending traffic
+    explanation: Incorrect. A sliding window does not accumulate forever.
+  - id: D
+    text: The firewall blocks the attacker automatically
+    explanation: Incorrect. The rule only alerts.
+  answer:
+  - A
+  explanation: Attackers can throttle below thresholds. Combining short and long windows (for example, also 500 in 24 hours)
+    catches low-and-slow activity.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0008
+  difficulty: medium
+  type: single
+  question: A SOC wants to detect a host whose outbound bytes in the last 10 minutes exceed its normal level by a large margin.
+    Which approach fits sliding window anomaly detection?
+  choices:
+  - id: A
+    text: Count the host's open ports once a week
+    explanation: Incorrect. That is scanning.
+  - id: B
+    text: Block every host that sends more than one packet to the internet in any period of time at any time of day
+    explanation: Incorrect. That is not anomaly detection and would break everything.
+  - id: C
+    text: Compare the rolling 10-minute byte count to the host's historical mean plus several standard deviations
+    explanation: Correct. This combines a sliding window with a statistical baseline.
+  - id: D
+    text: Look only at the host's DNS name
+    explanation: Incorrect. Names do not measure volume.
+  answer:
+  - C
+  explanation: A rolling metric compared with a learned baseline (mean and standard deviation, or percentiles) flags unusual
+    volume for that specific host.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0009
+  difficulty: medium
+  type: single
+  question: What is the effect of making a sliding window very short, for example 10 seconds, for a failed-logon count?
+  choices:
+  - id: A
+    text: It reacts quickly but may produce false positives from normal short bursts and miss slower attacks
+    explanation: Correct. Short windows are sensitive and narrow.
+  - id: B
+    text: It stops all logging
+    explanation: Incorrect. Window size does not stop logging.
+  - id: C
+    text: It always reduces false positives to zero while also catching every low-and-slow attack that spans several days
+    explanation: Incorrect. No window size does both.
+  - id: D
+    text: It increases encryption strength
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: 'Window size is a trade-off: short windows detect bursts quickly but are noisy; long windows smooth noise but
+    react slowly.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0010
+  difficulty: medium
+  type: multiple
+  question: Which TWO are benefits of sliding windows over tumbling windows for detection? (Choose two.)
+  choices:
+  - id: A
+    text: Detection can happen as soon as the threshold is crossed rather than at the end of a fixed block
+    explanation: Correct. Continuous evaluation reduces delay.
+  - id: B
+    text: Sliding windows make thresholds unnecessary
+    explanation: Incorrect. Thresholds or models still decide alerts.
+  - id: C
+    text: A burst that crosses a window boundary is still seen in full in some window
+    explanation: Correct. Overlap avoids boundary splitting.
+  - id: D
+    text: Sliding windows need no computation
+    explanation: Incorrect. They need more frequent calculation.
+  - id: E
+    text: Sliding windows remove the need for baselines
+    explanation: Incorrect. Baselines are still useful.
+  answer:
+  - A
+  - C
+  explanation: Sliding windows trade more computation for better timeliness and no boundary blind spots.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0011
+  difficulty: medium
+  type: single
+  question: The table shows failed logons per minute for one account. A rule alerts if the sum over any 3-minute sliding window
+    is 15 or more. When does it first alert?
+  exhibit: |
+    minute:  1  2  3  4  5  6
+    fails:   2  4  5  6  3  1
+  choices:
+  - id: A
+    text: 'At minute 3 (window 1-3: 2+4+5 = 11), because 11 is already more than half of the threshold set in the rule'
+    explanation: Incorrect. 11 is below 15.
+  - id: B
+    text: 'At minute 5 (window 3-5: 5+6+3 = 14)'
+    explanation: Incorrect. 14 is below 15 and comes later.
+  - id: C
+    text: It never alerts
+    explanation: Incorrect. Window 2-4 reaches 15.
+  - id: D
+    text: 'At minute 4 (window 2-4: 4+5+6 = 15)'
+    explanation: Correct. This is the first window whose sum reaches 15.
+  answer:
+  - D
+  explanation: 'Windows: 1-3 = 11, 2-4 = 15, 3-5 = 14, 4-6 = 10. The first window at or above 15 ends at minute 4.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0012
+  difficulty: medium
+  type: single
+  question: Why should sliding window baselines often be different for business hours and nights?
+  choices:
+  - id: A
+    text: Because log timestamps are not recorded at night by default on most operating systems and network devices
+    explanation: Incorrect. Logs are recorded at all times.
+  - id: B
+    text: Because SIEMs cannot calculate averages at night
+    explanation: Incorrect. They can.
+  - id: C
+    text: Because attackers only work during business hours
+    explanation: Incorrect. Attackers often work at night.
+  - id: D
+    text: Normal activity levels differ by time of day, so one baseline causes false alerts or missed anomalies
+    explanation: Correct. Seasonality affects normal behavior.
+  answer:
+  - D
+  explanation: Time-of-day and day-of-week patterns (seasonality) must be modelled, or night-time anomalies hide under a daytime
+    baseline.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0013
+  difficulty: medium
+  type: single
+  question: A sliding window rule counts distinct destination ports contacted by a host in 60 seconds. What is it designed
+    to detect?
+  choices:
+  - id: A
+    text: A slow DNS server
+    explanation: Incorrect. Latency does not create many distinct ports.
+  - id: B
+    text: Port scanning from that host
+    explanation: Correct. Many distinct ports in a short time indicate a scan.
+  - id: C
+    text: A user printing a large document to a shared printer on the same floor of the building
+    explanation: Incorrect. Printing uses one port.
+  - id: D
+    text: An expired certificate
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Counting distinct values (ports, hosts, user names) in a window is a common way to detect scanning, spraying
+    and enumeration.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0014
+  difficulty: medium
+  type: single
+  question: What is a drawback of a static threshold in a sliding window rule?
+  choices:
+  - id: A
+    text: It cannot be applied to counts of failed logons collected from domain controllers in any environment
+    explanation: Incorrect. Static thresholds are commonly used for that.
+  - id: B
+    text: It requires machine learning
+    explanation: Incorrect. Static thresholds do not.
+  - id: C
+    text: It does not adapt to growth or normal changes, so it gets noisy or blind over time
+    explanation: Correct. Static values drift away from reality.
+  - id: D
+    text: It encrypts the data
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Static thresholds are simple and explainable but need tuning. Adaptive baselines adjust to changes in normal
+    behavior.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0015
+  difficulty: medium
+  type: single
+  question: Which data is needed to run a per-host sliding window detection on outbound bytes?
+  choices:
+  - id: A
+    text: A list of software licenses on each host including their purchase dates and invoice numbers
+    explanation: Incorrect. Not traffic data.
+  - id: B
+    text: A photo of the server rack
+    explanation: Incorrect. Not data for the detection.
+  - id: C
+    text: Time-stamped flow or proxy records with the host identifier and byte counts
+    explanation: Correct. The window aggregates these records.
+  - id: D
+    text: The host's BIOS password
+    explanation: Incorrect. Not relevant.
+  answer:
+  - C
+  explanation: Sliding window analytics need consistent, time-stamped records keyed by the entity being measured, such as
+    NetFlow or proxy logs.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0016
+  difficulty: hard
+  type: single
+  question: An attacker exfiltrates 50 MB every hour from a host whose baseline is 45-60 MB per hour. A 10-minute sliding
+    window detection uses the host's own baseline. Why does it fail, and what helps?
+  choices:
+  - id: A
+    text: The exfiltration blends into the host's normal volume; adding destination rarity or peer comparison helps
+    explanation: Correct. Volume alone is not enough here.
+  - id: B
+    text: The baseline must be set to zero bytes
+    explanation: Incorrect. That would alert constantly.
+  - id: C
+    text: The window is too long; a 1-second window would detect it with no false positives at all
+    explanation: Incorrect. Shorter windows do not fix blended volume.
+  - id: D
+    text: Sliding windows can never detect exfiltration
+    explanation: Incorrect. They can when the change is visible.
+  answer:
+  - A
+  explanation: Volume-based anomaly detection fails when malicious traffic looks like normal volume. Combining features (new
+    destination, unusual time, peer group) improves detection.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about sliding window anomaly detection are true? (Choose two.)
+  choices:
+  - id: A
+    text: Using several window sizes at once can detect both fast bursts and slow trends
+    explanation: Correct. Multi-scale windows cover more attack speeds.
+  - id: B
+    text: Sliding windows only work on network data, not logon data
+    explanation: Incorrect. They work on any time series.
+  - id: C
+    text: Window size and threshold must be tuned to the behavior being detected
+    explanation: Correct. Different attacks need different windows.
+  - id: D
+    text: A sliding window always detects attacks with zero false positives
+    explanation: Incorrect. Anomalies are not always malicious.
+  - id: E
+    text: Sliding windows cannot be used in a SIEM
+    explanation: Incorrect. SIEMs support windowed aggregation.
+  answer:
+  - A
+  - C
+  explanation: Tuning and multi-window design are key to useful sliding window detection.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0018
+  difficulty: hard
+  type: single
+  question: A sliding window rule fires every Monday at 08:00 for mass logons. Investigation shows normal staff arrival. What
+    is the best fix?
+  choices:
+  - id: A
+    text: Lower the threshold so the rule fires more often
+    explanation: Incorrect. That increases noise.
+  - id: B
+    text: Use a baseline that accounts for weekly seasonality, or compare against the same hour on previous weeks
+    explanation: Correct. The model must learn the weekly pattern.
+  - id: C
+    text: Disable logon auditing
+    explanation: Incorrect. That removes visibility.
+  - id: D
+    text: Delete all Monday logs before they reach the SIEM so the rule cannot fire on Monday mornings
+    explanation: Incorrect. This removes visibility.
+  answer:
+  - B
+  explanation: Seasonal baselines compare current values with comparable periods, reducing false positives from predictable
+    cycles.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0019
+  difficulty: hard
+  type: single
+  question: A team must choose between a fixed 1-hour tumbling window and a 1-hour sliding window updated every 5 minutes
+    for exfiltration detection. An attacker sends 600 MB from 10:50 to 11:10. The threshold is 500 MB per hour. Which statement
+    is correct?
+  choices:
+  - id: A
+    text: The sliding window catches it in a window such as 10:20-11:20, while each tumbling window sees only part of the
+      transfer
+    explanation: Correct. Tumbling windows split the burst at 11:00.
+  - id: B
+    text: The tumbling window detects it first because it is longer
+    explanation: Incorrect. Both windows are one hour.
+  - id: C
+    text: Both detect it equally, because 600 MB is always above 500 MB in any window type regardless of boundaries
+    explanation: Incorrect. The tumbling windows each see about 300 MB.
+  - id: D
+    text: Neither detects it, because sliding windows ignore data near window edges
+    explanation: Incorrect. Sliding windows include the whole transfer in some window.
+  answer:
+  - A
+  explanation: With tumbling windows 10:00-11:00 and 11:00-12:00, each sees roughly 300 MB. A sliding window that spans 10:50-11:10
+    sees all 600 MB.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0020
+  difficulty: hard
+  type: single
+  question: What is concept drift in the context of baselines for anomaly detection?
+  choices:
+  - id: A
+    text: The physical movement of servers between racks during a data center migration project
+    explanation: Incorrect. That is not concept drift.
+  - id: B
+    text: A clock that is a few seconds wrong
+    explanation: Incorrect. That is clock skew.
+  - id: C
+    text: An analyst changing teams
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Normal behavior changing over time, which makes an old baseline inaccurate
+    explanation: Correct. Baselines must be refreshed.
+  answer:
+  - D
+  explanation: New applications, staff changes and growth shift normal patterns. Rolling baselines and periodic retraining
+    keep anomaly detection accurate.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0021
+  difficulty: hard
+  type: single
+  question: A SIEM sliding window rule shows this output. What should the analyst conclude?
+  exhibit: |
+    entity=10.10.8.44 metric=distinct_dest_hosts window=5m
+    baseline_p99=12  current=318
+    dest_port=445  time=03:12-03:17
+  choices:
+  - id: A
+    text: The host is performing DNS resolution
+    explanation: Incorrect. The port is 445, not 53.
+  - id: B
+    text: The host is likely scanning or spreading over SMB and needs investigation
+    explanation: Correct. Hundreds of new SMB destinations far exceed the baseline.
+  - id: C
+    text: The host is a normal file server, because file servers always contact hundreds of new hosts every night at 03:00
+    explanation: Incorrect. Servers receive connections; they do not usually start them to hundreds of hosts.
+  - id: D
+    text: The SIEM is broken because the current value is larger than the baseline
+    explanation: Incorrect. Exceeding the baseline is what the rule detects.
+  answer:
+  - B
+  explanation: A huge jump in distinct destinations on TCP 445 is typical of worm propagation or SMB scanning. Contain and
+    investigate the host.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.3.g-q0022
+  difficulty: hard
+  type: single
+  question: Why might a sliding window detection be combined with a rule-based check before alerting?
+  choices:
+  - id: A
+    text: To make the detection slower on purpose
+    explanation: Incorrect. Speed is not the goal.
+  - id: B
+    text: To reduce false positives by requiring both an anomaly and a known suspicious condition
+    explanation: Correct. Combined logic increases alert fidelity.
+  - id: C
+    text: Because sliding window detections cannot produce any output without an attached signature from a vendor
+    explanation: Incorrect. They can alert alone.
+  - id: D
+    text: Because rules make anomalies disappear
+    explanation: Incorrect. Rules do not remove anomalies.
+  answer:
+  - B
+  explanation: Hybrid detections (for example, anomalous volume and a destination outside approved services) balance sensitivity
+    with precision.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
