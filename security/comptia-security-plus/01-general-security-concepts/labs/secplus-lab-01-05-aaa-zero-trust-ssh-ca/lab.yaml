@@ -1,0 +1,32 @@
+id: secplus-lab-01-05-aaa-zero-trust-ssh-ca
+title: AAA, Zero Trust and Non-Repudiation - Short-Lived SSH Certificates, Device Posture and a Tamper-Evident Log
+track: security
+module: comptia-security-plus/01-general-security-concepts
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 1.1 Explain security concepts and controls"
+  - "CompTIA Security+ SY0-801 — 1.3 Digital signatures"
+objectives:
+  - "comptia-security-plus-sy0-801:1.1.a"
+  - "comptia-security-plus-sy0-801:1.1.b"
+  - "comptia-security-plus-sy0-801:1.1.c"
+  - "comptia-security-plus-sy0-801:1.3.d"
+level: intermediate
+requirements:
+  - "Ubuntu Server 24.04 LTS VMs (free) with OpenSSH 9.x and libpam-google-authenticator"
+  - "Python 3.10+ and OpenSSL 3 on CA01"
+  - "Any free TOTP authenticator app"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, physical]
+validation_status: static-review
+summary: >-
+  Replace static admin SSH keys with a Zero Trust broker that checks MFA, device inventory and health and role,
+  then issues 8h/4h OpenSSH certificates with only the granted principal; WEB01 enforces certificate plus TOTP and
+  principals; every decision goes into a hash-chained log whose head is signed with Ed25519. Five AAA faults are
+  injected and diagnosed.
+nodes:
+  - {name: CA01, type: server, image: "Ubuntu Server 24.04 LTS", role: "SSH user CA, broker, log signer 10.0.99.5", config: scripts/zt_cert_broker.py}
+  - {name: WEB01, type: server, image: "Ubuntu Server 24.04 LTS (OpenSSH 9.x)", role: "Enforcement point 10.0.100.21", config: configs/sshd/zt.conf}
+  - {name: ADMIN-LT, type: workstation, image: "Linux VM / WSL with OpenSSH client", role: "Admin laptop LT-0142 10.0.99.21"}
+links: []
