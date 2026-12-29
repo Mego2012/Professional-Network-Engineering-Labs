@@ -1,0 +1,511 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.2.d
+questions:
+- id: ccnacbr-200-201-v1.2-2.2.d-q0001
+  difficulty: easy
+  type: single
+  question: What data does a traditional stateful firewall primarily log?
+  choices:
+  - id: A
+    text: Connection details such as addresses, ports, protocol and permit/deny
+    explanation: Correct. Stateful firewalls log layer 3/4 connection data and the policy action.
+  - id: B
+    text: The application name and the user identity behind each connection
+    explanation: Incorrect. That is NGFW data.
+  - id: C
+    text: The full payload of every allowed packet
+    explanation: Incorrect. Firewalls do not store payload by default.
+  - id: D
+    text: The file hashes of downloaded executables
+    explanation: Incorrect. That requires file inspection features.
+  answer:
+  - A
+  explanation: Stateful firewall logs answer who connected to what, on which port, and whether it was allowed.
+  references: &id001
+  - https://www.cisco.com/c/en/us/td/docs/security/asa/syslog/asa-syslog.html
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0002
+  difficulty: easy
+  type: single
+  question: What does a stateful firewall keep in its state (connection) table?
+  choices:
+  - id: A
+    text: A list of all URLs visited by each user
+    explanation: Incorrect. URL data needs web filtering.
+  - id: B
+    text: The MAC address table of the connected switch
+    explanation: Incorrect. MAC tables live on switches.
+  - id: C
+    text: Antivirus signatures for scanned files
+    explanation: Incorrect. Signatures are used by AV engines.
+  - id: D
+    text: Active sessions, so replies can be matched
+    explanation: Correct. The state table tracks connections to permit replies.
+  answer:
+  - D
+  explanation: Statefulness means the firewall remembers connections instead of evaluating every packet in isolation.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0003
+  difficulty: easy
+  type: single
+  question: A stateful firewall allows an outbound HTTP connection. Why is the reply from the web server allowed without an
+    inbound rule?
+  choices:
+  - id: A
+    text: All traffic from port 80 is always allowed by default
+    explanation: Incorrect. Source port alone is not trusted.
+  - id: B
+    text: The firewall disables filtering for HTTP replies
+    explanation: Incorrect. Filtering is not disabled.
+  - id: C
+    text: It matches an existing entry in the state table
+    explanation: Correct. Return traffic of tracked sessions is allowed automatically.
+  - id: D
+    text: The server's IP is on a global allow list
+    explanation: Incorrect. No allow list is involved.
+  answer:
+  - C
+  explanation: Stateful inspection removes the need for broad inbound rules for return traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0004
+  difficulty: easy
+  type: single
+  question: Which layers of the OSI model does a traditional stateful firewall mainly inspect?
+  choices:
+  - id: A
+    text: Layer 7 only
+    explanation: Incorrect. That describes application proxies.
+  - id: B
+    text: Layers 3 and 4
+    explanation: Correct. It looks at IP and TCP/UDP header fields plus connection state.
+  - id: C
+    text: Layer 1 and 2 only
+    explanation: Incorrect. Those are physical and data link layers.
+  - id: D
+    text: Layer 6 encryption fields only
+    explanation: Incorrect. Firewalls do not focus on presentation-layer data.
+  answer:
+  - B
+  explanation: Some stateful firewalls add limited application inspection (for example, FTP fixups), but their core data is
+    layer 3/4.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0005
+  difficulty: easy
+  type: single
+  question: Which Cisco ASA syslog message type is typically used to see connections being built and torn down?
+  choices:
+  - id: A
+    text: Interface up and down messages
+    explanation: Incorrect. These are link status events.
+  - id: B
+    text: Built and Teardown connection messages
+    explanation: Correct. ASA logs "Built ... connection" and "Teardown ... connection" events.
+  - id: C
+    text: Configuration change messages
+    explanation: Incorrect. These record admin changes.
+  - id: D
+    text: Failover state messages
+    explanation: Incorrect. These describe high availability.
+  answer:
+  - B
+  explanation: Connection build/teardown messages give start, end, duration and bytes for sessions.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0006
+  difficulty: easy
+  type: single
+  question: A firewall log line ends with "action=deny". What does it indicate?
+  choices:
+  - id: A
+    text: The traffic matched a rule or default policy that blocked it
+    explanation: Correct. Deny means the packet was dropped by policy.
+  - id: B
+    text: The traffic was permitted but marked as suspicious
+    explanation: Incorrect. That would be allowed with an alert.
+  - id: C
+    text: The destination host refused the connection with a TCP reset
+    explanation: Incorrect. That is a host response, not a firewall action.
+  - id: D
+    text: The connection timed out because of idle time
+    explanation: Incorrect. Timeouts are logged differently.
+  answer:
+  - A
+  explanation: Denied connections show attempted access and can reveal scans or misconfiguration.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What does it show?
+  exhibit: |
+    %ASA-6-302013: Built inbound TCP connection 4411 for outside:203.0.113.9/51200 (203.0.113.9/51200) to dmz:10.50.0.10/443 (198.51.100.10/443)
+    %ASA-6-302014: Teardown TCP connection 4411 for outside:203.0.113.9/51200 to dmz:10.50.0.10/443 duration 0:00:42 bytes 18233 TCP FINs
+  choices:
+  - id: A
+    text: A denied connection attempt from 203.0.113.9 to an internal server on port 443
+    explanation: Incorrect. Built means the connection was allowed.
+  - id: B
+    text: An outbound session from the DMZ server to the internet on port 51200
+    explanation: Incorrect. It is an inbound connection to port 443.
+  - id: C
+    text: A connection reset by the firewall after the IPS detected an attack
+    explanation: Incorrect. The teardown reason is TCP FINs.
+  - id: D
+    text: An allowed HTTPS session from the internet to a DMZ server, closed normally
+    explanation: Correct. It was built and torn down with FINs after 42 seconds.
+  answer:
+  - D
+  explanation: ASA messages show both real and mapped addresses (198.51.100.10 is the public mapped IP), duration and byte
+    count.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0008
+  difficulty: medium
+  type: single
+  question: Which question can a traditional stateful firewall log NOT answer?
+  choices:
+  - id: A
+    text: Which external IP connected to the mail server at 03:00
+    explanation: Incorrect. Connection logs show this.
+  - id: B
+    text: How many bytes were transferred in a session
+    explanation: Incorrect. Teardown messages include bytes.
+  - id: C
+    text: Which web application feature the user used inside an HTTPS session
+    explanation: Correct. Application-level content is outside its visibility.
+  - id: D
+    text: Whether an inbound connection to TCP 3389 was denied
+    explanation: Incorrect. Deny logs show this.
+  answer:
+  - C
+  explanation: Stateful firewall logs give connection metadata, not application semantics.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0009
+  difficulty: medium
+  type: single
+  question: A stateful firewall logs thousands of denied inbound packets from one external IP to sequential ports on a public
+    server. What is the most likely activity?
+  choices:
+  - id: A
+    text: A normal user browsing the website hosted on that server
+    explanation: Incorrect. Browsing uses one or two ports.
+  - id: B
+    text: A routing loop in the service provider network
+    explanation: Incorrect. A loop would not target sequential ports.
+  - id: C
+    text: A port scan against the public server
+    explanation: Correct. Sequential ports from one source indicate scanning.
+  - id: D
+    text: DNS cache poisoning against an internal resolver
+    explanation: Incorrect. The pattern does not involve DNS.
+  answer:
+  - C
+  explanation: Deny logs are a cheap source for detecting reconnaissance against the perimeter.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0010
+  difficulty: medium
+  type: single
+  question: Which data does a stateful firewall provide that NetFlow typically does not?
+  choices:
+  - id: A
+    text: Source and destination port numbers for the connection
+    explanation: Incorrect. NetFlow records ports.
+  - id: B
+    text: The policy decision (permit/deny) and the rule that matched
+    explanation: Correct. Firewalls log their action and rule.
+  - id: C
+    text: Byte and packet counters for the session
+    explanation: Incorrect. NetFlow records counters.
+  - id: D
+    text: Start time of the conversation
+    explanation: Incorrect. NetFlow records timestamps.
+  answer:
+  - B
+  explanation: Firewall logs add enforcement context; flow data adds broad coverage from many devices.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0011
+  difficulty: medium
+  type: single
+  question: Why do stateful firewalls track TCP sequence numbers and flags?
+  choices:
+  - id: A
+    text: To reject packets that do not fit a valid connection state
+    explanation: Correct. Out-of-state packets such as stray ACKs can be dropped.
+  - id: B
+    text: To decrypt TLS sessions that run over the TCP connection
+    explanation: Incorrect. Sequence numbers do not decrypt anything.
+  - id: C
+    text: To identify the application running inside each session
+    explanation: Incorrect. Sequence numbers do not reveal applications.
+  - id: D
+    text: To count how many users share an IP address
+    explanation: Incorrect. Sequence tracking does not count users.
+  answer:
+  - A
+  explanation: State checks block some spoofing and evasion attempts, such as ACK scans through the firewall.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0012
+  difficulty: medium
+  type: multiple
+  question: Which two items commonly appear in a stateful firewall teardown log? (Choose two.)
+  choices:
+  - id: A
+    text: Connection duration
+    explanation: Correct. Teardown messages report duration.
+  - id: B
+    text: The SHA-256 hash of transferred files
+    explanation: Incorrect. File hashing is not a stateful firewall function.
+  - id: C
+    text: Teardown reason, such as FINs, reset or idle timeout
+    explanation: Correct. The reason helps analysis.
+  - id: D
+    text: The Active Directory group of the user
+    explanation: Incorrect. Identity is NGFW data.
+  - id: E
+    text: The HTTP status code returned by the server
+    explanation: Incorrect. HTTP status is application data.
+  answer:
+  - A
+  - C
+  explanation: Duration, bytes and teardown reason help spot long C2 sessions or abnormal resets.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0013
+  difficulty: medium
+  type: single
+  question: An analyst sees many "Deny TCP (no connection) ... flags RST ACK" messages. What does the firewall indicate?
+  choices:
+  - id: A
+    text: It blocked a new SYN that matched a deny rule
+    explanation: Incorrect. The message names RST ACK, not a SYN.
+  - id: B
+    text: It detected malware in the TCP payload
+    explanation: Incorrect. Stateful logs do not report malware.
+  - id: C
+    text: The session was decrypted and found to be invalid
+    explanation: Incorrect. There is no decryption.
+  - id: D
+    text: It saw TCP packets with no matching connection in the state table
+    explanation: Correct. No connection means the packet is out of state.
+  answer:
+  - D
+  explanation: Out-of-state packets may result from asymmetric routing, timeouts, or spoofed/backscatter traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0014
+  difficulty: medium
+  type: single
+  question: Which type of traffic visibility is lost when a traditional stateful firewall allows "any" outbound on TCP 443?
+  choices:
+  - id: A
+    text: Which internal hosts made the connections to external servers
+    explanation: Incorrect. Source addresses are logged.
+  - id: B
+    text: The destination IP address of each connection
+    explanation: Incorrect. Destinations are logged.
+  - id: C
+    text: Whether the connection completed or was reset
+    explanation: Incorrect. State is tracked.
+  - id: D
+    text: What applications or services are used over that port
+    explanation: Correct. Port-based rules cannot tell HTTPS from tunnels or other applications on 443.
+  answer:
+  - D
+  explanation: Port-based policy leaves application usage invisible, which is why NGFW application control exists.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0015
+  difficulty: medium
+  type: single
+  question: Why can a stateful firewall's log show the same connection with two different destination addresses?
+  choices:
+  - id: A
+    text: The firewall logs each packet with a random destination address
+    explanation: Incorrect. Logs are accurate.
+  - id: B
+    text: The connection was split between two servers by the firewall's IPS
+    explanation: Incorrect. IPS does not split connections.
+  - id: C
+    text: 'NAT: the log shows the real and the mapped addresses'
+    explanation: Correct. Logs often show both real and translated addresses.
+  - id: D
+    text: The client changed its destination mid-session
+    explanation: Incorrect. TCP sessions keep the same endpoints.
+  answer:
+  - C
+  explanation: Understanding NAT notation is necessary to correlate firewall logs with internal host data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. What is the most likely cause?
+  exhibit: |
+    %ASA-6-302013: Built outbound TCP connection 9001 for outside:192.0.2.40/445 to inside:10.1.1.80/50321
+    %ASA-6-302014: Teardown TCP connection 9001 duration 0:00:30 bytes 0 SYN Timeout
+    (repeated for 400 different outside hosts within 60 seconds)
+  choices:
+  - id: A
+    text: External hosts are attacking 10.1.1.80 inbound on port 445
+    explanation: Incorrect. The connections are outbound from the inside host.
+  - id: B
+    text: Internal host 10.1.1.80 is scanning or spreading over SMB
+    explanation: Correct. Many outbound SMB attempts that time out indicate scanning or worm behavior.
+  - id: C
+    text: A backup job copying data from 10.1.1.80 to a cloud service
+    explanation: Incorrect. Bytes are 0 and destinations vary.
+  - id: D
+    text: The firewall is misconfigured with an idle timeout of 30 seconds
+    explanation: Incorrect. SYN Timeout means no reply, not idle timeout.
+  answer:
+  - B
+  explanation: Zero-byte SYN timeouts to many destinations from one host are a strong scanning indicator.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0017
+  difficulty: hard
+  type: multiple
+  question: A firewall logs a session as allowed, but the web server shows no matching access log entry. Which explanations
+    are plausible? (Choose two.)
+  choices:
+  - id: A
+    text: The firewall stored the HTTP request instead of forwarding it
+    explanation: Incorrect. Firewalls forward allowed traffic.
+  - id: B
+    text: The TCP handshake completed but no HTTP request was sent
+    explanation: Correct. A scanner or health check may connect without sending a request.
+  - id: C
+    text: Stateful firewalls never forward HTTP requests to web servers
+    explanation: Incorrect. They forward allowed HTTP.
+  - id: D
+    text: The firewall's mapped address differs from what the server logs, hiding the match
+    explanation: Correct. NAT or proxies can change the address seen by the server.
+  - id: E
+    text: The server logs only denied requests
+    explanation: Incorrect. Access logs record served requests.
+  answer:
+  - B
+  - D
+  explanation: Correlation across sources must account for incomplete sessions and address translation.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0018
+  difficulty: hard
+  type: single
+  question: Why are stateful firewall logs alone weak at detecting malware C2 that uses HTTPS to a cloud-hosted service?
+  choices:
+  - id: A
+    text: They show allowed 443 connections to reputable cloud IPs with no application or content context
+    explanation: Correct. The traffic looks like normal HTTPS.
+  - id: B
+    text: Stateful firewalls cannot log outbound connections to the internet at all
+    explanation: Incorrect. They log outbound connections.
+  - id: C
+    text: C2 traffic always uses UDP, which firewalls do not log
+    explanation: Incorrect. C2 commonly uses HTTPS over TCP.
+  - id: D
+    text: Cloud providers block firewall logging through contractual agreements
+    explanation: Incorrect. Logging is a local function.
+  answer:
+  - A
+  explanation: Detection requires layer 7 data, DNS/proxy logs, endpoint telemetry or behavioral analysis.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0019
+  difficulty: hard
+  type: single
+  question: A SOC sees "Deny inbound UDP from 198.51.100.66/53 to 10.0.0.5/40021" repeated thousands of times, with no prior
+    query from 10.0.0.5 in DNS logs. What is a likely explanation?
+  choices:
+  - id: A
+    text: Spoofed DNS responses or backscatter from a reflection attack
+    explanation: Correct. Unsolicited DNS replies indicate spoofing or reflection activity.
+  - id: B
+    text: The internal host is resolving names normally and the firewall is misconfigured
+    explanation: Incorrect. No prior query exists.
+  - id: C
+    text: A DNS zone transfer is being performed by an administrator
+    explanation: Incorrect. Zone transfers use TCP and are initiated by the client.
+  - id: D
+    text: The firewall is performing DNS inspection and logging allowed packets
+    explanation: Incorrect. The packets were denied.
+  answer:
+  - A
+  explanation: Unsolicited replies denied by the state table point to spoofing; the firewall's state data makes this visible.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0020
+  difficulty: hard
+  type: single
+  question: Which advantage do stateful firewall deny logs have over IDS alerts for incident scoping?
+  choices:
+  - id: A
+    text: They identify the exploit and CVE used in each attempt with high accuracy
+    explanation: Incorrect. Firewalls do not name exploits.
+  - id: B
+    text: They always contain full payload for forensics
+    explanation: Incorrect. No payload is logged.
+  - id: C
+    text: They are immune to log volume issues on busy networks
+    explanation: Incorrect. Deny logging can be very noisy.
+  - id: D
+    text: They record every blocked attempt regardless of signatures
+    explanation: Correct. Deny logs capture policy violations without needing a matching signature.
+  answer:
+  - D
+  explanation: 'Firewall and IDS data complement each other: policy coverage versus attack semantics.'
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0021
+  difficulty: hard
+  type: single
+  question: A firewall reports a connection with "duration 18:42:10 bytes 2.1 MB" from a server to an external IP on TCP 8443.
+    What is the best next step?
+  choices:
+  - id: A
+    text: Ignore it because 8443 is a common alternative HTTPS port for web traffic
+    explanation: Incorrect. A common port does not make the session legitimate.
+  - id: B
+    text: Block all TCP 8443 immediately for the entire organization
+    explanation: Incorrect. Broad blocks without analysis may break services.
+  - id: C
+    text: Check the server process and the destination's reputation
+    explanation: Correct. A long, low-volume session may be C2; endpoint and TI data confirm it.
+  - id: D
+    text: Increase the firewall idle timeout to keep the session alive
+    explanation: Incorrect. That does nothing for investigation.
+  answer:
+  - C
+  explanation: Firewall duration and byte data highlight candidates; endpoint and intelligence sources decide.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.d-q0022
+  difficulty: medium
+  type: single
+  question: Which log source would show that an external host tried to reach TCP 22 on a DMZ server and was blocked by policy?
+  choices:
+  - id: A
+    text: The DMZ server's SSH authentication log, which records each blocked attempt in detail
+    explanation: Incorrect. Blocked packets never reach the server.
+  - id: B
+    text: The stateful firewall deny log
+    explanation: Correct. Policy drops are logged by the firewall.
+  - id: C
+    text: The DHCP server lease log
+    explanation: Incorrect. DHCP is unrelated.
+  - id: D
+    text: The web proxy access log
+    explanation: Incorrect. Proxies log outbound web requests.
+  answer:
+  - B
+  explanation: Traffic dropped at the firewall is visible only in firewall logs, not on the protected host.
+  references: *id001
+  source: original
