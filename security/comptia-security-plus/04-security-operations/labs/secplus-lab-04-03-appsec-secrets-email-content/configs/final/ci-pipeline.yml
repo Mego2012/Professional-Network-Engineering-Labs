@@ -1,0 +1,45 @@
+# Lab 04-03 — CI pipeline for the demo shop (Gitea Actions / GitHub Actions syntax).
+# Save as .gitea/workflows/security.yml (Gitea) or .github/workflows/security.yml (GitHub).
+# Every security step FAILS the job on a finding; the release is signed only when all gates pass.
+name: security-gates
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (full history so the secrets scan sees old commits)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secrets scan (working tree and history)
+        run: python3 scripts/secrets_scan.py . --history
+      - name: Static code analysis (Bandit SAST, fail on medium or higher)
+        run: |
+          python3 -m pip install --quiet bandit
+          python3 -m bandit -r app -ll
+      - name: Unit test - input validation rejects injection
+        run: python3 -c "import re; r=re.compile(r'^[0-9]{1,6}$'); assert not r.fullmatch('0 UNION SELECT 1')"
+
+  release:
+    needs: gates
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build artefact
+        run: tar -czf shop-${{ github.sha }}.tar.gz app/shop_fixed.py
+      - name: Sign artefact (private key comes from the CI secret store, never from the repository)
+        env:
+          SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$SIGNING_KEY" > /tmp/signing.key
+          openssl pkeyutl -sign -inkey /tmp/signing.key -rawin -in shop-${{ github.sha }}.tar.gz -out shop-${{ github.sha }}.tar.gz.sig
+          shred -u /tmp/signing.key

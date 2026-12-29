@@ -1,0 +1,43 @@
+id: secplus-lab-04-03-appsec-secrets-email-content
+title: Application Security, Secrets Scanning, Email Authentication and Content Filtering
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: beginner
+estimated_time_minutes: 180
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.k Content filter (DLP, agent-based, centralized proxy); 4.1.n Repositories: secrets scanning"
+  - "CompTIA Security+ SY0-801 — 4.1.o Application security (input validation, secure cookies, static code analysis, code signing)"
+  - "CompTIA Security+ SY0-801 — 4.1.p Email security (DMARC, SPF, DKIM, BIMI); 4.6.e SecOps: CI/CD"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.k"
+  - "comptia-security-plus-sy0-801:4.1.n"
+  - "comptia-security-plus-sy0-801:4.1.o"
+  - "comptia-security-plus-sy0-801:4.1.p"
+  - "comptia-security-plus-sy0-801:4.6.e"
+level: fundamentals
+requirements:
+  - "Ubuntu Server 24.04 LTS VMs (free): DEV01 with Python 3, Git and OpenSSL; PROXY01 with Squid; MAIL01 with Postfix and OpenDKIM"
+  - "Gitea (free, self-hosted) with Gitea Actions and an act_runner, or a free GitHub account with Actions (optional)"
+  - "Bandit from PyPI (free) for static code analysis"
+  - "BIND 9 or dnsmasq (free) on DNS01 for the lab example.com zone"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Find and fix SQL injection and insecure cookies in a small web app, prove it with Bandit (SAST), find fake
+  secrets in Git history, put both checks into a CI pipeline that signs the release, design SPF, DKIM, DMARC and
+  BIMI records and evaluate five test messages, and block risky downloads and card-number uploads with a proxy and
+  an agent-style DLP check.
+nodes:
+  - {name: DEV01, type: workstation, image: "Ubuntu Desktop 24.04 LTS", role: "Developer workstation, demo app", config: app/shop_fixed.py}
+  - {name: GITEA01, type: server, image: "Ubuntu Server 24.04 LTS (Gitea + act_runner)", role: "Repository and CI", config: configs/final/ci-pipeline.yml}
+  - {name: PROXY01, type: server, image: "Ubuntu Server 24.04 LTS (Squid)", role: "Centralized content filter", config: configs/final/squid.conf}
+  - {name: DNS01, type: server, image: "Ubuntu Server 24.04 LTS (BIND 9)", role: "Lab DNS for example.com", config: configs/final/example.com.zone}
+  - {name: MAIL01, type: server, image: "Ubuntu Server 24.04 LTS (Postfix + OpenDKIM)", role: "Mail server (10.0.10.25, published as 203.0.113.25)"}
+  - {name: LAB-SW, type: switch, image: "Hypervisor internal network", role: "Lab segment"}
+links:
+  - {a: "DEV01:ens3", b: "LAB-SW:port1", subnet: "10.0.10.0/24"}
+  - {a: "GITEA01:ens3", b: "LAB-SW:port2", subnet: "10.0.10.0/24"}
+  - {a: "PROXY01:ens3", b: "LAB-SW:port3", subnet: "10.0.10.0/24"}
+  - {a: "DNS01:ens3", b: "LAB-SW:port4", subnet: "10.0.10.0/24"}
+  - {a: "MAIL01:ens3", b: "LAB-SW:port5", subnet: "10.0.10.0/24"}
