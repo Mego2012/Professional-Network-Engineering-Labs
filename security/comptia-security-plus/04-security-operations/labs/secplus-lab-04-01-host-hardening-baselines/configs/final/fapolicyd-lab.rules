@@ -1,0 +1,8 @@
+# /etc/fapolicyd/rules.d/30-lab.rules — allow-list for lab 04-01 (RHEL-family host SRV-APP01)
+# Allow programs that the RPM database trusts (installed packages) and the signed lab tool by hash.
+allow perm=any uid=0 : dir=/usr/local/sbin/ trust=1
+allow perm=execute all : sha256hash=<sha256 of /opt/labtool/parse.py> trust=1
+# Deny execution of anything else from writable user locations (classic malware drop zones).
+deny_audit perm=execute all : dir=/home/
+deny_audit perm=execute all : dir=/tmp/
+deny_audit perm=execute all : dir=/dev/shm/

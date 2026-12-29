@@ -1,0 +1,49 @@
+id: secplus-lab-04-01-host-hardening-baselines
+title: Host Hardening Baselines with Benchmarks, SELinux, Group Policy and Application Control
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: beginner
+estimated_time_minutes: 150
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.b Access controls; 4.1.c Hardening; 4.1.d Sandboxing; 4.1.h Application control"
+  - "CompTIA Security+ SY0-801 — 4.1.l Endpoint security (antivirus); 4.1.q Operating systems security (Group Policy, SELinux)"
+  - "CompTIA Security+ SY0-801 — 4.4.c Tools (benchmarks, agentless, antivirus); 4.4.d Protocols (SCAP)"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.b"
+  - "comptia-security-plus-sy0-801:4.1.c"
+  - "comptia-security-plus-sy0-801:4.1.d"
+  - "comptia-security-plus-sy0-801:4.1.h"
+  - "comptia-security-plus-sy0-801:4.1.l"
+  - "comptia-security-plus-sy0-801:4.1.q"
+  - "comptia-security-plus-sy0-801:4.4.c"
+  - "comptia-security-plus-sy0-801:4.4.d"
+level: fundamentals
+requirements:
+  - "Ubuntu Server 24.04 LTS VM (free) with openssh-server, auditd, chrony, clamav, openscap-scanner"
+  - "SCAP Security Guide content for Ubuntu 24.04 (ComplianceAsCode release, free)"
+  - "Rocky Linux 9 or AlmaLinux 9 VM (free) for SELinux and fapolicyd"
+  - "Windows Server 2022 or 2025 evaluation (180-day, free) as DC01 and Windows 11 Enterprise evaluation (90-day, free) as CL01"
+  - "Python 3.10+ for scripts/baseline_check.py"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Measure an Ubuntu host against a small CIS-inspired baseline, harden SSH, kernel and services, scan with OpenSCAP
+  (SCAP), enforce SELinux on a Rocky Linux web server without disabling it, push a Windows baseline GPO with an
+  AppLocker audit policy, add a fapolicyd allow list, run an untrusted parser in a systemd sandbox and test
+  antivirus with EICAR.
+nodes:
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables router)", role: "Routes VLAN 10 and VLAN 110"}
+  - {name: LNX01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Hardening target", config: configs/final/sshd_config}
+  - {name: SRV-APP01, type: server, image: "Rocky Linux 9", role: "SELinux and fapolicyd target", config: configs/final/fapolicyd-lab.rules}
+  - {name: DC01, type: server, image: "Windows Server 2022 evaluation", role: "AD DS, DNS, Group Policy", config: scripts/Set-Lab0401Baseline.ps1}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "GPO and AppLocker target"}
+  - {name: USERS-SW, type: switch, image: "Hypervisor internal network", role: "VLAN 10 USERS"}
+  - {name: SERVERS-SW, type: switch, image: "Hypervisor internal network", role: "VLAN 110 SERVERS"}
+links:
+  - {a: "FW01:ens4", b: "USERS-SW:port1", subnet: "10.0.10.0/24"}
+  - {a: "FW01:ens5", b: "SERVERS-SW:port1", subnet: "10.0.110.0/24"}
+  - {a: "LNX01:ens3", b: "USERS-SW:port2", subnet: "10.0.10.0/24"}
+  - {a: "CL01:Ethernet0", b: "USERS-SW:port3", subnet: "10.0.10.0/24"}
+  - {a: "DC01:Ethernet0", b: "SERVERS-SW:port2", subnet: "10.0.110.0/24"}
+  - {a: "SRV-APP01:ens3", b: "SERVERS-SW:port3", subnet: "10.0.110.0/24"}
