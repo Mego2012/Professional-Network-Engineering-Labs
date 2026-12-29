@@ -1,0 +1,47 @@
+id: ccnacbr-lab-01-09-enterprise-aaa-access-control
+title: Enterprise AAA and Access Control Models - RADIUS Roles, CLI Views, ABAC Policy, Rule- and Time-Based ACLs
+track: security
+module: ccna-cybersecurity/01-security-concepts
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.6.a–h Access control models"
+objectives:
+  - "ccnacbr-200-201-v1.2:1.6.a"
+  - "ccnacbr-200-201-v1.2:1.6.b"
+  - "ccnacbr-200-201-v1.2:1.6.c"
+  - "ccnacbr-200-201-v1.2:1.6.d"
+  - "ccnacbr-200-201-v1.2:1.6.e"
+  - "ccnacbr-200-201-v1.2:1.6.f"
+  - "ccnacbr-200-201-v1.2:1.6.g"
+  - "ccnacbr-200-201-v1.2:1.6.h"
+level: intermediate
+requirements:
+  - "Cisco IOSv 15.9 (CML reference platform image; GNS3/EVE-NG need a legally obtained image)"
+  - "Ubuntu Server 24.04 LTS with FreeRADIUS 3.2 and chrony (free) for RAD01"
+  - "Two small Linux VMs or containers (ADMIN-PC with freeradius-utils and an SSH client, USER-PC) and one Linux server (SRV01) with SSH and a web server"
+scope: exam
+platforms: [gns3, cml, eve-ng, physical]
+validation_status: static-review
+summary: >-
+  Build centralised AAA for network administration: FreeRADIUS returns roles (privilege 15 or an IOS role-based
+  CLI view), enforces login hours and an attribute-based rule for auditors, and keeps a disabled leaver account;
+  R1 enforces the role, filters user traffic with a rule-based ACL that has a time-based entry, and logs
+  accounting records. Each control is mapped to DAC, MAC, nondiscretionary, RBAC, rule-based, time-based and
+  attribute-based access control. Five faults are injected and fixed.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", role: "Gateway, RADIUS client, policy enforcement point", config: configs/final/R1.cfg}
+  - {name: RAD01, type: server, image: "Ubuntu Server 24.04 LTS (FreeRADIUS 3.2, chrony)", role: "RADIUS/NTP/syslog 10.0.99.20",
+     config: configs/freeradius/authorize-lab0109}
+  - {name: ADMIN-PC, type: workstation, image: "Ubuntu 24.04 (freeradius-utils, openssh-client)", role: "Administrator 10.0.99.10"}
+  - {name: USER-PC, type: workstation, image: "Ubuntu 24.04 / Alpine Linux", role: "User 10.0.10.10"}
+  - {name: SRV01, type: server, image: "Ubuntu Server 24.04 LTS (nginx, openssh-server)", role: "Intranet server 10.0.100.10"}
+  - {name: SW-USERS, type: switch, image: "Unmanaged switch / Ethernet switch", role: "User segment 10.0.10.0/24"}
+  - {name: SW-MGMT, type: switch, image: "Unmanaged switch / Ethernet switch", role: "Management segment 10.0.99.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "SW-USERS:port1", subnet: "10.0.10.0/24"}
+  - {a: "USER-PC:eth0", b: "SW-USERS:port2", subnet: "10.0.10.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "SW-MGMT:port1", subnet: "10.0.99.0/24"}
+  - {a: "ADMIN-PC:eth0", b: "SW-MGMT:port2", subnet: "10.0.99.0/24"}
+  - {a: "RAD01:eth0", b: "SW-MGMT:port3", subnet: "10.0.99.0/24"}
+  - {a: "R1:GigabitEthernet0/2", b: "SRV01:eth0", subnet: "10.0.100.0/24"}

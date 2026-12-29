@@ -1,0 +1,25 @@
+# Add at the TOP of /etc/freeradius/3.0/mods-config/files/authorize on RAD01.
+# Lab passwords are the placeholder; production stores identities in AD/LDAP.
+# Check items (first line) decide WHO and WHEN; reply items are the ROLE that R1 enforces.
+
+# Network administrator: privilege 15, any time
+nina    Cleartext-Password := "CHANGE_ME_LAB_ONLY"
+        Service-Type = Administrative-User,
+        Cisco-AVPair = "shell:priv-lvl=15",
+        Reply-Message = "role=netadmin"
+
+# Help desk: HELPDESK view, weekdays 08:00-18:00 only (time-based, needs the logintime module)
+hank    Cleartext-Password := "CHANGE_ME_LAB_ONLY", Login-Time := "Wk0800-1800"
+        Service-Type = NAS-Prompt-User,
+        Cisco-AVPair = "shell:cli-view-name=HELPDESK",
+        Reply-Message = "role=helpdesk"
+
+# Auditor: AUDIT view; extra attribute conditions are enforced in policy lab0109_abac
+audrey  Cleartext-Password := "CHANGE_ME_LAB_ONLY"
+        Service-Type = NAS-Prompt-User,
+        Cisco-AVPair = "shell:cli-view-name=AUDIT",
+        Reply-Message = "role=auditor"
+
+# Leaver: account kept for audit history, always rejected
+oldeng  Auth-Type := Reject
+        Reply-Message = "account disabled - HR-2026-118"

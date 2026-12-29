@@ -1,0 +1,21 @@
+# /etc/freeradius/3.0/policy.d/lab0109 on RAD01. Call it in sites-enabled/default, authorize section, after "files":
+#     files
+#     lab0109_abac
+# ABAC: the decision uses attributes of the subject (User-Name), the resource (NAS-IP-Address) and the
+# environment (Calling-Station-Id = source address of the SSH client), not only the role.
+lab0109_abac {
+    if (&User-Name == "audrey") {
+        if (&NAS-IP-Address != 10.0.99.1) {
+            update reply {
+                &Reply-Message := "ABAC deny: auditor may log in to R1 only"
+            }
+            reject
+        }
+        if (!&Calling-Station-Id || &Calling-Station-Id !~ /^10\.0\.99\.10$/) {
+            update reply {
+                &Reply-Message := "ABAC deny: auditor must connect from ADMIN-PC"
+            }
+            reject
+        }
+    }
+}
