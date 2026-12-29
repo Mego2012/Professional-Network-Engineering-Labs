@@ -1,0 +1,570 @@
+certification: veeam-vmce-plus
+topic: '1.12'
+questions:
+- id: veeam-vmce-plus-1.12-q0001
+  difficulty: easy
+  type: single
+  question: Which restore type starts a VM directly from the compressed and deduplicated backup file in minutes?
+  choices:
+  - id: A
+    text: Virtual disk restore attached to a powered-off VM
+    explanation: Incorrect. It copies disk files; it does not start a VM from backup.
+  - id: B
+    text: Instant Recovery
+    explanation: Correct. The workload runs from the backup with limited I/O performance.
+  - id: C
+    text: Entire VM restore to a new location on another host
+    explanation: Incorrect. It copies all VM data to production storage first.
+  - id: D
+    text: Guest OS file restore through a helper appliance
+    explanation: Incorrect. It restores files and folders, not a running VM.
+  answer:
+  - B
+  explanation: Instant Recovery creates a "temporary spare". Migrate it to production for full performance or stop publishing
+    it.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0002
+  difficulty: easy
+  type: single
+  question: During Instant Recovery, what happens to the backup file while the VM is running?
+  choices:
+  - id: A
+    text: It is copied in full to production storage before the boot
+    explanation: Incorrect. That is entire VM restore.
+  - id: B
+    text: It is deleted once the VM boots, to free repository space
+    explanation: Incorrect. The backup is kept.
+  - id: C
+    text: It is modified in place with every write from the running VM
+    explanation: Incorrect. The image is never modified.
+  - id: D
+    text: It stays read-only
+    explanation: Correct. Changes go to redo logs or a redirect datastore.
+  answer:
+  - D
+  explanation: Changes are discarded when the VM is removed, or merged when it is migrated to production.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0003
+  difficulty: easy
+  type: single
+  question: Which tool restores a single deleted Active Directory user from an image-level backup of a domain controller?
+  choices:
+  - id: A
+    text: Veeam Explorer for Microsoft SharePoint with the AD connector
+    explanation: Incorrect. SharePoint Explorer does not restore AD objects.
+  - id: B
+    text: Instant Recovery of the domain controller into production
+    explanation: Incorrect. That restores the whole DC, not one object.
+  - id: C
+    text: Guest file restore of the NTDS folder copied onto the live DC
+    explanation: Incorrect. Copying database files is not an item restore.
+  - id: D
+    text: Veeam Explorer for Microsoft Active Directory
+    explanation: Correct. It restores objects and attributes.
+  answer:
+  - D
+  explanation: Veeam Explorers come with VBR at no extra licence; the feature set depends on the installed edition.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0004
+  difficulty: easy
+  type: single
+  question: Which restore option lets a user copy a few documents back from a Windows VM backup without starting the VM?
+  choices:
+  - id: A
+    text: Instant Recovery followed by a manual copy from the running VM
+    explanation: Incorrect. That starts a VM, which is unnecessary.
+  - id: B
+    text: Entire VM restore to a new location, then copy
+    explanation: Incorrect. That extracts the whole VM image.
+  - id: C
+    text: Guest OS file restore
+    explanation: Correct. Files are restored directly from the image-level backup.
+  - id: D
+    text: SureBackup in Full recoverability testing mode
+    explanation: Incorrect. SureBackup verifies backups.
+  answer:
+  - C
+  explanation: Guest file restore works from backups, replicas and storage snapshots; files can go to the original or a new
+    location.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0005
+  difficulty: easy
+  type: single
+  question: Which restore option finalizes Instant Recovery so the VM runs with full performance on production storage?
+  choices:
+  - id: A
+    text: Migrate to production
+    explanation: Correct. The VM is moved off the repository-backed datastore.
+  - id: B
+    text: Undo failover
+    explanation: Incorrect. That reverts a replica after failover.
+  - id: C
+    text: Commit failback
+    explanation: Incorrect. That finalizes replica failback.
+  - id: D
+    text: Stop publishing
+    explanation: Incorrect. That removes the recovered VM and discards changes.
+  answer:
+  - A
+  explanation: Do not leave VMs running from backups for long; the repository serves production I/O until migration.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0006
+  difficulty: easy
+  type: single
+  question: When restoring an entire Hyper-V VM to its original location, what does VBR do with the existing VM?
+  choices:
+  - id: A
+    text: Exports it to a new backup before overwriting
+    explanation: Incorrect. No automatic export is made.
+  - id: B
+    text: Renames it with a _old suffix and keeps it running
+    explanation: Incorrect. The original VM is deleted.
+  - id: C
+    text: Converts it into a replica at the DR site
+    explanation: Incorrect. No replica is created.
+  - id: D
+    text: Powers it off and deletes it before the restore
+    explanation: Correct. The VM keeps its original identifiers.
+  answer:
+  - D
+  explanation: Because original identifiers are kept, jobs that process the VM do not need to be updated.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0007
+  difficulty: medium
+  type: single
+  question: When does Veeam recommend enabling quick rollback for an entire VM restore?
+  choices:
+  - id: A
+    text: After a guest OS problem, such as an application error
+    explanation: Correct. Only changed blocks are restored.
+  - id: B
+    text: After a host power loss
+    explanation: Incorrect. Not after power loss.
+  - id: C
+    text: After a datastore failure
+    explanation: Incorrect. Not for storage-level problems.
+  - id: D
+    text: For restores to a new host in another cluster
+    explanation: Incorrect. It is for original location restores.
+  answer:
+  - A
+  explanation: Quick rollback uses CBT to find blocks that differ, which reduces restore time and production impact.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0008
+  difficulty: medium
+  type: single
+  question: A VM disk must be restored while the target VM stays powered on. Which method fits?
+  choices:
+  - id: A
+    text: Instant Disk Recovery
+    explanation: Correct. It publishes disks to a running VM.
+  - id: B
+    text: Guest file restore of the whole volume to the original path
+    explanation: Incorrect. It restores files, not disks.
+  - id: C
+    text: Virtual Disk Restore, which copies the disk file back while the VM is off
+    explanation: Incorrect. It needs the VM turned off.
+  - id: D
+    text: Entire VM restore to the original location with quick rollback
+    explanation: Incorrect. This replaces the whole VM.
+  answer:
+  - A
+  explanation: Instant Disk Recovery must be finalized by migrating the disks (Quick Migration) or stopping publishing.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0009
+  difficulty: medium
+  type: single
+  question: Which restore mode runs a script on a VM in a virtual lab before the VM is restored to production?
+  choices:
+  - id: A
+    text: Instant Recovery with a redirect datastore
+    explanation: Incorrect. It starts the VM from backup.
+  - id: B
+    text: Staged restore
+    explanation: Correct. It can remove personal or sensitive data first.
+  - id: C
+    text: Quick rollback with changed block tracking
+    explanation: Incorrect. It restores changed blocks only.
+  - id: D
+    text: Secure restore with antivirus
+    explanation: Incorrect. It scans disks; it does not run custom scripts.
+  answer:
+  - B
+  explanation: Staged restore needs a virtual lab; scripts reside on the backup server and VMs are restored with Quick Migration.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0010
+  difficulty: medium
+  type: single
+  question: What is the role of the helper appliance in guest file restore?
+  choices:
+  - id: A
+    text: It replicates restored files to a second site for DR
+    explanation: Incorrect. It does not replicate.
+  - id: B
+    text: It mounts non-Windows file systems for restore
+    explanation: Correct. It is a small Linux VM.
+  - id: C
+    text: It encrypts files before restore
+    explanation: Incorrect. It does not encrypt.
+  - id: D
+    text: It scans files with YARA rules
+    explanation: Incorrect. Scans use mount servers.
+  answer:
+  - B
+  explanation: Other options are a mount server, a helper host or the original host, which is recommended for performance.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0011
+  difficulty: medium
+  type: single
+  question: Which requirement must be met to restore a SQL Server database to a specific time between two image backups?
+  choices:
+  - id: A
+    text: The VM was backed up with quick rollback enabled
+    explanation: Incorrect. Quick rollback is a restore option.
+  - id: B
+    text: Periodic transaction log backup was enabled in the job
+    explanation: Correct. Logs allow point-in-time recovery.
+  - id: C
+    text: The job used Dedupe-friendly compression
+    explanation: Incorrect. Compression is unrelated to point-in-time restore.
+  - id: D
+    text: The backup was stored on a hardened repository
+    explanation: Incorrect. Storage type is unrelated.
+  answer:
+  - B
+  explanation: Veeam Explorer for SQL Server then replays logs to the chosen time or transaction.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0012
+  difficulty: medium
+  type: single
+  question: Which statement about Instant Recovery support for agent backups is correct?
+  choices:
+  - id: A
+    text: Agent backups can only be restored to the same hardware
+    explanation: Incorrect. They can be recovered to virtual platforms too.
+  - id: B
+    text: Agent backups need conversion to VBK files before any restore
+    explanation: Incorrect. Agent backups are already Veeam backups.
+  - id: C
+    text: Agent backups can be started as VMs with Instant Recovery
+    explanation: Correct. Physical servers can be recovered as VMs.
+  - id: D
+    text: Only Linux agent backups support Instant Recovery
+    explanation: Incorrect. Windows agent backups are supported too.
+  answer:
+  - C
+  explanation: Instant Recovery supports backups from Veeam Agent for Microsoft Windows and Linux, as well as VM and cloud
+    backups.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0013
+  difficulty: medium
+  type: single
+  question: Which of these is a Veeam Explorer included with VBR?
+  choices:
+  - id: A
+    text: Veeam Explorer for Cisco IOS
+    explanation: Incorrect. No such Explorer exists.
+  - id: B
+    text: Veeam Explorer for VMware vCenter
+    explanation: Incorrect. No such Explorer exists.
+  - id: C
+    text: Veeam Explorer for Oracle
+    explanation: Correct. It restores Oracle databases and items.
+  - id: D
+    text: Veeam Explorer for DHCP
+    explanation: Incorrect. No such Explorer exists.
+  answer:
+  - C
+  explanation: The list also includes Exchange, SharePoint, SQL Server, Active Directory, PostgreSQL, SAP HANA and MongoDB,
+    among others.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0014
+  difficulty: medium
+  type: single
+  question: A physical server suffered a disk controller failure and is replaced with new hardware. How is it recovered from
+    its Veeam Agent backup?
+  choices:
+  - id: A
+    text: Quick rollback of the changed blocks only
+    explanation: Incorrect. Quick rollback is for VMs in the original location.
+  - id: B
+    text: Restore with Veeam Explorer for Active Directory
+    explanation: Incorrect. That restores AD items, not a server.
+  - id: C
+    text: Bare-metal recovery from recovery media
+    explanation: Correct. The entire machine image is restored.
+  - id: D
+    text: Planned failover to its replica
+    explanation: Incorrect. Physical servers are not replicated by VBR.
+  answer:
+  - C
+  explanation: Test recovery media drivers in advance. Instant Recovery to a VM is another option for a fast temporary recovery.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0015
+  difficulty: medium
+  type: single
+  question: Which statement about restoring an Oracle database from Veeam Plug-in for Oracle RMAN backups is correct?
+  choices:
+  - id: A
+    text: Use RMAN or Veeam Explorer for Oracle
+    explanation: Correct. Plug-in backups are restored with the application's tools.
+  - id: B
+    text: Use entire VM restore of the Oracle VM
+    explanation: Incorrect. Plug-in backups are database-level.
+  - id: C
+    text: Use guest file restore of the datafiles
+    explanation: Incorrect. Datafiles are not stored as guest files.
+  - id: D
+    text: Use Instant Recovery of the database server
+    explanation: Incorrect. Plug-in backups are not VM images.
+  answer:
+  - A
+  explanation: RMAN uses the plug-in's SBT_TAPE channel to restore and recover; Veeam Explorer for Oracle is a GUI alternative.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0016
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. An Instant Recovery VM is very slow. What is the most effective improvement?
+  exhibit: |
+    Instant Recovery: APP01 -> HV01
+    Backup repository: DEDUPE-APPLIANCE-01 (deduplicating storage)
+    Redo/write cache: on repository server
+    Users report: 30 s page loads
+  choices:
+  - id: A
+    text: Run a health check on the backup chain
+    explanation: Incorrect. It checks integrity, not performance.
+  - id: B
+    text: Enable quick rollback on the running VM
+    explanation: Incorrect. Quick rollback applies to entire VM restore.
+  - id: C
+    text: Increase GFS retention on the backup job to keep more fulls
+    explanation: Incorrect. Retention does not affect performance.
+  - id: D
+    text: Redirect writes to fast storage and migrate soon
+    explanation: Correct. Dedupe storage is slow for random reads.
+  answer:
+  - D
+  explanation: Performance depends on repository speed. Use fast block storage for Instant Recovery and migrate the VM to
+    production quickly.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0017
+  difficulty: hard
+  type: single
+  question: A ransomware attack hit APP01 three days ago. Which restore approach reduces the risk of restoring malware?
+  choices:
+  - id: A
+    text: Secure Restore with a clean point found by Scan Backup
+    explanation: Correct. Malware is checked before data returns.
+  - id: B
+    text: Entire VM restore of the latest point with quick rollback
+    explanation: Incorrect. Quick rollback assumes a healthy VM.
+  - id: C
+    text: 'Guest file restore of the whole C: drive'
+    explanation: Incorrect. It still restores unverified data.
+  - id: D
+    text: Instant Recovery of the latest point with network on
+    explanation: Incorrect. It may bring back infected data.
+  answer:
+  - A
+  explanation: Secure Restore scans the mounted disks and can abort or restore with network adapters disconnected.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two statements about entire VM restore are correct? (Choose two.)
+  choices:
+  - id: A
+    text: Staged restore is one of the restore modes
+    explanation: Correct. It is selected in the Restore Mode step.
+  - id: B
+    text: Disks of a multi-disk VM are restored in parallel
+    explanation: Correct. VBR restores VM disks in parallel.
+  - id: C
+    text: The VM image is not extracted to production storage
+    explanation: Incorrect. Entire VM restore fully extracts the image.
+  - id: D
+    text: It can only restore the latest restore point
+    explanation: Incorrect. Any restore point can be chosen.
+  - id: E
+    text: Restoring to a new location keeps the original VM ID automatically
+    explanation: Incorrect. You must choose to preserve UUIDs when supported.
+  answer:
+  - A
+  - B
+  explanation: Entire VM restore copies data to production storage, registers the VM and optionally powers it on.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0019
+  difficulty: hard
+  type: single
+  question: A vSphere VM backup must be started on a Hyper-V host because the vSphere cluster is down. Which option supports
+    this?
+  choices:
+  - id: A
+    text: Replica failover to Hyper-V
+    explanation: Incorrect. Replication is within one platform.
+  - id: B
+    text: Quick rollback to the Hyper-V host
+    explanation: Incorrect. Quick rollback needs the original VM.
+  - id: C
+    text: Guest file restore to a Hyper-V share
+    explanation: Incorrect. It restores files only.
+  - id: D
+    text: Instant Recovery to Microsoft Hyper-V
+    explanation: Correct. Cross-platform Instant Recovery is supported.
+  answer:
+  - D
+  explanation: VBR can instantly recover VM and agent backups from other platforms as Hyper-V VMs.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0020
+  difficulty: hard
+  type: single
+  question: During Instant Recovery to vSphere, how can you improve write performance for the recovered VM?
+  choices:
+  - id: A
+    text: Disable the vPower NFS service
+    explanation: Incorrect. vPower NFS is needed for IR.
+  - id: B
+    text: Convert the backup to reverse incremental
+    explanation: Incorrect. The method does not affect IR writes.
+  - id: C
+    text: Redirect VM changes to a datastore near the host
+    explanation: Correct. A snapshot puts changes there.
+  - id: D
+    text: Turn on guest file indexing
+    explanation: Incorrect. Indexing is unrelated.
+  answer:
+  - C
+  explanation: By default changes go to redo logs on the vPower NFS server; redirecting them to a production datastore improves
+    I/O.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about guest file restore from Windows VMs over the network in v13 is correct?
+  choices:
+  - id: A
+    text: Files can be restored only to a new location
+    explanation: Incorrect. Original location is supported.
+  - id: B
+    text: Only the Linux helper appliance can be used to mount Windows file systems
+    explanation: Incorrect. Several mount options exist.
+  - id: C
+    text: VBR installs the Installer Service and Transport on the workload
+    explanation: Correct. Old v12 services must be removed first.
+  - id: D
+    text: No components are ever installed on the workload
+    explanation: Incorrect. Components are installed for network restore.
+  answer:
+  - C
+  explanation: If these services were installed by version 12 or earlier, remove them before performing the recovery.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
+- id: veeam-vmce-plus-1.12-q0022
+  difficulty: medium
+  type: single
+  question: An administrator needs a few files from a replica restore point without failing over. Which option fits?
+  choices:
+  - id: A
+    text: Guest OS file restore from the replica
+    explanation: Correct. Replicas are a supported source.
+  - id: B
+    text: Permanent failover of the replica
+    explanation: Incorrect. It makes the replica production.
+  - id: C
+    text: Planned failover with the source on
+    explanation: Incorrect. It moves the workload.
+  - id: D
+    text: Undo failover on the replica
+    explanation: Incorrect. It discards replica changes.
+  answer:
+  - A
+  explanation: Guest file restore can use backups, replicas and storage snapshots as sources.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html
+  source: original
