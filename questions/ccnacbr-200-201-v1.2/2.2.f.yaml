@@ -1,0 +1,511 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.2.f
+questions:
+- id: ccnacbr-200-201-v1.2-2.2.f-q0001
+  difficulty: easy
+  type: single
+  question: What type of data does a web content filter (secure web gateway) provide?
+  choices:
+  - id: A
+    text: Records of requested URLs, categories and allow or block actions per user
+    explanation: Correct. Web filters log web transactions with category and policy decisions.
+  - id: B
+    text: Full disk images of the endpoints that browsed the web
+    explanation: Incorrect. Disk images come from forensics tools.
+  - id: C
+    text: NetFlow records from core routers
+    explanation: Incorrect. NetFlow comes from network devices.
+  - id: D
+    text: Windows registry changes on the client
+    explanation: Incorrect. Registry data comes from endpoints.
+  answer:
+  - A
+  explanation: 'Web proxy and filter logs are transaction data: who requested what URL, when, and what happened.'
+  references: &id001
+  - https://docs.umbrella.com/umbrella-user-guide/docs/manage-content-categories
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0002
+  difficulty: easy
+  type: single
+  question: Which field in a web filter log helps identify the type of site visited, such as news or malware?
+  choices:
+  - id: A
+    text: TCP sequence number
+    explanation: Incorrect. Sequence numbers do not describe content.
+  - id: B
+    text: IP TTL
+    explanation: Incorrect. TTL counts hops.
+  - id: C
+    text: Ethernet type
+    explanation: Incorrect. EtherType identifies the layer 3 protocol.
+  - id: D
+    text: URL category
+    explanation: Correct. Categories classify sites by content or risk.
+  answer:
+  - D
+  explanation: Category data supports policy enforcement and threat hunting.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0003
+  difficulty: easy
+  type: single
+  question: Which item is typically found in web proxy access logs?
+  choices:
+  - id: A
+    text: BGP AS path for the destination prefix
+    explanation: Incorrect. AS paths are in routing data.
+  - id: B
+    text: The process ID that opened the socket on the client
+    explanation: Incorrect. Process data requires endpoint telemetry.
+  - id: C
+    text: HTTP method, URL, response code and user agent
+    explanation: Correct. These are standard proxy log fields.
+  - id: D
+    text: The CPU usage of the web server
+    explanation: Incorrect. Server metrics are not proxy logs.
+  answer:
+  - C
+  explanation: Proxy logs show web transactions in detail, often including bytes and user identity.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0004
+  difficulty: easy
+  type: single
+  question: What does a web reputation score indicate?
+  choices:
+  - id: A
+    text: The number of users who visited the site today in the organization
+    explanation: Incorrect. Popularity is not reputation.
+  - id: B
+    text: The estimated risk that a URL or domain is malicious
+    explanation: Correct. Reputation rates trustworthiness from threat intelligence.
+  - id: C
+    text: The speed of the web server in responding to requests
+    explanation: Incorrect. Performance is not reputation.
+  - id: D
+    text: Whether the site uses HTTP/2 or HTTP/1.1
+    explanation: Incorrect. Protocol version is not reputation.
+  answer:
+  - B
+  explanation: Low-reputation sites may be blocked even if their category is allowed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0005
+  difficulty: easy
+  type: single
+  question: A user reports that a site is blocked. Which web filter data helps explain why?
+  choices:
+  - id: A
+    text: The DHCP lease time of the user's workstation
+    explanation: Incorrect. Lease time does not explain blocks.
+  - id: B
+    text: The log entry showing category, reputation and the rule that blocked it
+    explanation: Correct. The block reason is in the transaction record.
+  - id: C
+    text: The switch port speed of the user's connection
+    explanation: Incorrect. Port speed is irrelevant.
+  - id: D
+    text: The router's OSPF cost to the internet
+    explanation: Incorrect. Routing cost is irrelevant.
+  answer:
+  - B
+  explanation: Analysts use the matched policy and category to confirm or correct the decision.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0006
+  difficulty: easy
+  type: single
+  question: Which deployment lets a web filter see traffic without browser proxy settings?
+  choices:
+  - id: A
+    text: Transparent proxy using traffic redirection, such as WCCP or policy routing
+    explanation: Correct. Redirection sends web traffic to the proxy transparently.
+  - id: B
+    text: Disabling DNS on all clients
+    explanation: Incorrect. Clients would fail to resolve names.
+  - id: C
+    text: Installing a second NIC on each workstation
+    explanation: Incorrect. That does not redirect web traffic.
+  - id: D
+    text: Using only IPv6 addressing
+    explanation: Incorrect. Addressing does not redirect traffic.
+  answer:
+  - A
+  explanation: Explicit proxies need client configuration; transparent proxies intercept traffic in the path.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What is the most likely conclusion?
+  exhibit: |
+    2026-11-03 14:22:10 user=CORP\lmendes src=10.40.3.21 GET http://update-check.example.org/a.php?id=7f3a
+    category=Uncategorized reputation=-8.7 action=BLOCK rule=Low-Reputation
+    (same request repeated every 300 seconds since 09:00)
+  choices:
+  - id: A
+    text: The user is reading a news site that was blocked by category policy
+    explanation: Incorrect. The category is Uncategorized and the requests are automatic.
+  - id: B
+    text: The proxy is misconfigured and repeats the same log entry
+    explanation: Incorrect. Repeated, timed entries indicate repeated requests.
+  - id: C
+    text: The workstation is downloading Windows updates normally from Microsoft
+    explanation: Incorrect. The domain and reputation do not match.
+  - id: D
+    text: Likely malware beaconing from 10.40.3.21 was blocked by reputation
+    explanation: Correct. Periodic requests to a low-reputation site suggest beaconing.
+  answer:
+  - D
+  explanation: A precise interval and low reputation are strong beacon indicators; the host needs endpoint investigation even
+    though the request was blocked.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0008
+  difficulty: medium
+  type: single
+  question: Why does a web filter need TLS inspection to log full URLs for HTTPS sites?
+  choices:
+  - id: A
+    text: HTTPS sites cannot be categorized at all without decryption of the full session
+    explanation: Incorrect. Domain-level categorization works without decryption.
+  - id: B
+    text: TLS inspection is required to read the destination IP address
+    explanation: Incorrect. IP addresses are not encrypted.
+  - id: C
+    text: Without decryption only the domain (via SNI or CONNECT) is visible
+    explanation: Correct. The path and query string are encrypted.
+  - id: D
+    text: Browsers refuse to use a proxy without TLS inspection
+    explanation: Incorrect. Browsers use proxies with CONNECT tunnels.
+  answer:
+  - C
+  explanation: Without inspection, logs show the host name; with it, they show full URLs and can scan downloaded content.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two data elements can a web content filter add to an investigation of a malware download? (Choose two.)
+  choices:
+  - id: A
+    text: The full URL from which the file was downloaded
+    explanation: Correct. The proxy records the requested URL.
+  - id: B
+    text: The memory dump of the process that executed the file
+    explanation: Incorrect. Memory data comes from endpoints.
+  - id: C
+    text: The user and host that requested it
+    explanation: Correct. Proxy logs often include user identity and source IP.
+  - id: D
+    text: The registry key used for persistence
+    explanation: Incorrect. Registry data comes from endpoints.
+  - id: E
+    text: The BIOS version of the workstation
+    explanation: Incorrect. Hardware inventory is unrelated.
+  answer:
+  - A
+  - C
+  explanation: Proxy data identifies delivery and scope; endpoint data shows execution.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0010
+  difficulty: medium
+  type: single
+  question: What does a large number of HTTP 407 responses in proxy logs usually indicate?
+  choices:
+  - id: A
+    text: Successful downloads of large files from cloud storage
+    explanation: Incorrect. Successful requests return 200.
+  - id: B
+    text: The destination web server is down for maintenance
+    explanation: Incorrect. Server unavailability is usually 503.
+  - id: C
+    text: Clients failing proxy authentication
+    explanation: Correct. 407 means Proxy Authentication Required.
+  - id: D
+    text: The client requested a page that does not exist on the server
+    explanation: Incorrect. That is 404.
+  answer:
+  - C
+  explanation: A spike of 407s can mean misconfigured clients or malware that cannot authenticate to the proxy.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc9110
+  - https://www.cisco.com/site/us/en/learn/training-certifications/exams/cbrops.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0011
+  difficulty: medium
+  type: single
+  question: Which user-agent value in a proxy log should most concern an analyst on a corporate Windows workstation?
+  choices:
+  - id: A
+    text: '"Mozilla/5.0 (Windows NT 10.0; Win64; x64) ... Edg/120"'
+    explanation: Incorrect. That is a normal browser.
+  - id: B
+    text: '"python-requests/2.31" from a finance laptop'
+    explanation: Correct. A scripting user agent from a normal user device is unusual.
+  - id: C
+    text: '"Microsoft-CryptoAPI/10.0" fetching a CRL from a public CA'
+    explanation: Incorrect. Windows uses this for certificate checks.
+  - id: D
+    text: '"Windows-Update-Agent" contacting Microsoft update servers'
+    explanation: Incorrect. That is expected.
+  answer:
+  - B
+  explanation: Unusual user agents are a lightweight hunting signal in proxy logs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0012
+  difficulty: medium
+  type: single
+  question: A web filter blocks a request with category "Newly Registered Domain". Why is this category useful for security?
+  choices:
+  - id: A
+    text: Attackers often use freshly registered domains for phishing and C2
+    explanation: Correct. New domains have no reputation history and are favored by attackers.
+  - id: B
+    text: New domains are always hosted on the same IP as known malware sites
+    explanation: Incorrect. Hosting varies.
+  - id: C
+    text: Newly registered domains cannot use HTTPS certificates
+    explanation: Incorrect. They can obtain certificates easily.
+  - id: D
+    text: The category is required by DNS standards
+    explanation: Incorrect. It is a vendor classification.
+  answer:
+  - A
+  explanation: Domain age is an effective risk signal used by web filters and DNS security tools.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0013
+  difficulty: medium
+  type: single
+  question: What is a DNS-layer content filter's main visibility limitation compared with a full web proxy?
+  choices:
+  - id: A
+    text: It cannot block any traffic because DNS is read-only
+    explanation: Incorrect. DNS filters block by returning a block page or sinkhole.
+  - id: B
+    text: It only works for IPv6 traffic
+    explanation: Incorrect. DNS filtering works for both families.
+  - id: C
+    text: It requires decrypting every TLS session
+    explanation: Incorrect. DNS filtering does not decrypt TLS.
+  - id: D
+    text: It sees requested domains but not URL paths or downloaded content
+    explanation: Correct. DNS filtering acts on names only.
+  answer:
+  - D
+  explanation: DNS-layer security is lightweight and broad but less detailed than proxy inspection.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0014
+  difficulty: medium
+  type: single
+  question: Which proxy log field best supports detecting large data uploads to file-sharing sites?
+  choices:
+  - id: A
+    text: The HTTP response code returned for each request
+    explanation: Incorrect. Codes show results, not volume.
+  - id: B
+    text: The proxy server's host name
+    explanation: Incorrect. The proxy name does not show uploads.
+  - id: C
+    text: The URL category alone
+    explanation: Incorrect. Category without volume cannot show size.
+  - id: D
+    text: Bytes sent from client to server per request
+    explanation: Correct. Upload volume reveals exfiltration attempts.
+  answer:
+  - D
+  explanation: Combining category (file sharing) with outbound bytes highlights exfiltration.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0015
+  difficulty: medium
+  type: single
+  question: Why might a web filter show traffic from many internal hosts to the same uncategorized domain right after a phishing
+    campaign?
+  choices:
+  - id: A
+    text: The domain is the corporate intranet that every employee visits each morning
+    explanation: Incorrect. The intranet would be categorized or allowlisted.
+  - id: B
+    text: The proxy cache is replaying old requests
+    explanation: Incorrect. Caches do not create client requests.
+  - id: C
+    text: Users clicked the phishing link
+    explanation: Correct. The shared destination after delivery suggests clicks.
+  - id: D
+    text: The DNS server is broken
+    explanation: Incorrect. DNS failures would not produce successful proxy requests.
+  answer:
+  - C
+  explanation: Proxy logs scope phishing click-through and identify affected users.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which statement is correct?
+  exhibit: |
+    10:01:12 CONNECT files-share.example.net:443 user=CORP\tnguyen bytes_out=1,842 bytes_in=5,201 action=ALLOW category=File Storage
+    10:01:15 CONNECT files-share.example.net:443 user=CORP\tnguyen bytes_out=2,415,889,201 bytes_in=11,024 action=ALLOW category=File Storage
+  choices:
+  - id: A
+    text: The proxy decrypted the session and recorded the names of the uploaded files
+    explanation: Incorrect. CONNECT without inspection hides content.
+  - id: B
+    text: The proxy saw only the tunnel; about 2.4 GB was uploaded
+    explanation: Correct. CONNECT entries show host and bytes; bytes_out reveals a large upload.
+  - id: C
+    text: The traffic was blocked because the category is File Storage
+    explanation: Incorrect. Action is ALLOW.
+  - id: D
+    text: The user downloaded 2.4 GB from the site
+    explanation: Incorrect. bytes_out is client-to-server.
+  answer:
+  - B
+  explanation: Even without decryption, proxy byte counters and categories support exfiltration triage.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0017
+  difficulty: hard
+  type: multiple
+  question: Which pair of sources would best confirm that a user's browser actually rendered a blocked page rather than malware
+    making the request? (Choose two.)
+  choices:
+  - id: A
+    text: The URL category alone
+    explanation: Incorrect. Category does not identify the requester.
+  - id: B
+    text: The user agent string and referrer in the proxy log
+    explanation: Correct. Browser-like headers and a referrer chain suggest user browsing.
+  - id: C
+    text: The proxy's CPU utilization
+    explanation: Incorrect. Load is unrelated.
+  - id: D
+    text: Endpoint process telemetry showing which process opened the connection
+    explanation: Correct. EDR identifies the requesting process.
+  - id: E
+    text: The destination IP's ASN
+    explanation: Incorrect. ASN does not show the requesting process.
+  answer:
+  - B
+  - D
+  explanation: Proxy headers suggest the client type; endpoint data confirms it.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0018
+  difficulty: hard
+  type: single
+  question: A web filter allows a site categorized "Business" but a sandbox later marks a file downloaded from it as malicious.
+    What does this show?
+  choices:
+  - id: A
+    text: Category alone is not a security verdict; legitimate sites can be compromised
+    explanation: Correct. Categories describe content, not trust.
+  - id: B
+    text: The web filter is defective and must be replaced immediately
+    explanation: Incorrect. This is expected behavior.
+  - id: C
+    text: The sandbox verdict must be a false positive because the category is Business
+    explanation: Incorrect. Category does not override analysis.
+  - id: D
+    text: Business sites are always exempt from inspection by design
+    explanation: Incorrect. Exemptions are policy choices.
+  answer:
+  - A
+  explanation: Layered controls (reputation, file scanning, sandboxing) complement categorization.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0019
+  difficulty: hard
+  type: single
+  question: An attacker uses domain fronting through a large CDN. Which web filter data is most likely misleading?
+  choices:
+  - id: A
+    text: The SNI or CONNECT host shows a benign domain while the inner Host header differs
+    explanation: Correct. Domain fronting hides the real destination inside encrypted HTTP.
+  - id: B
+    text: The source IP address of the internal host
+    explanation: Incorrect. Internal addressing is accurate.
+  - id: C
+    text: The number of bytes transferred
+    explanation: Incorrect. Byte counts are accurate.
+  - id: D
+    text: The timestamp of the connection
+    explanation: Incorrect. Timestamps are accurate.
+  answer:
+  - A
+  explanation: TLS inspection can reveal the mismatch between SNI and Host header.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0020
+  difficulty: hard
+  type: single
+  question: Why do analysts correlate web filter logs with DHCP or identity logs?
+  choices:
+  - id: A
+    text: Because web filters never record any IP addresses in their transaction logs
+    explanation: Incorrect. They do record IPs.
+  - id: B
+    text: To decrypt the HTTPS sessions recorded by the proxy
+    explanation: Incorrect. Identity data does not decrypt sessions.
+  - id: C
+    text: Because DHCP logs contain the URLs visited
+    explanation: Incorrect. DHCP logs contain leases only.
+  - id: D
+    text: To map the source IP of a request to the right device and user at that time
+    explanation: Correct. IP addresses are reassigned, so time-correct mapping matters.
+  answer:
+  - D
+  explanation: Attribution needs time-aligned mappings, especially without proxy authentication.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0021
+  difficulty: hard
+  type: single
+  question: 'A web filter logs a request: GET /wp-admin/admin-ajax.php?action=download&file=../../../../etc/passwd to an organization''s
+    public site. What does this data most directly show?'
+  choices:
+  - id: A
+    text: A successful SQL injection that dumped the database
+    explanation: Incorrect. There is no SQL syntax.
+  - id: B
+    text: A normal WordPress plugin update performed by an administrator
+    explanation: Incorrect. Updates do not request /etc/passwd.
+  - id: C
+    text: A path traversal attempt reaching the web tier through a reverse proxy
+    explanation: Correct. The ../ sequence targets files outside the web root.
+  - id: D
+    text: A cross-site scripting payload stored in a comment
+    explanation: Incorrect. No script content appears.
+  answer:
+  - C
+  explanation: Reverse-proxy and web filter logs capture attack attempts; server responses confirm success.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.f-q0022
+  difficulty: hard
+  type: single
+  question: Which characteristic distinguishes a web filter's data from NGFW connection events?
+  choices:
+  - id: A
+    text: The source and destination IP addresses of each connection
+    explanation: Incorrect. Both record addresses.
+  - id: B
+    text: Per-request HTTP detail such as method, path and response code
+    explanation: Correct. Proxies log each HTTP transaction.
+  - id: C
+    text: The time the connection started
+    explanation: Incorrect. Both record time.
+  - id: D
+    text: Whether the traffic was allowed or blocked by policy rules
+    explanation: Incorrect. Both record actions.
+  answer:
+  - B
+  explanation: Proxy logs are transaction data; firewall logs are mostly session data.
+  references: *id001
+  source: original
