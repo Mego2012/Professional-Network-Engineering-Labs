@@ -1,0 +1,68 @@
+id: win-lab-06-02-07-arc-and-wac-management-fault-hunt
+title: Arc and Windows Admin Center Management Fault Hunt - Proxy, Extension Allow List, Machine Configuration, Rogue Patching and WAC Access
+track: windows-server
+module: 06-hybrid-and-azure/02-azure-arc-and-hybrid-management
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "AZ-802: Implement Azure Arc-enabled Windows Server instances; implement device configuration by using Azure Arc"
+  - "AZ-802: Deploy Azure services with VM extensions on non-Azure machines; manage updates by using Azure Update Manager"
+  - "AZ-802: Deploy and manage Windows Admin Center on-premises and in the Azure portal"
+objectives:
+  - "az-802:2.2.a"
+  - "az-802:2.2.b"
+  - "az-802:2.2.c"
+  - "az-802:2.2.d"
+  - "az-802:2.1.a"
+scope: modern
+platforms: [hyper-v, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Labs 06-02-04 and 06-02-05 completed: two Arc servers with AMA, DCR, custom Machine Configuration, maintenance configuration and WAC extension"
+  - "WAC01: Windows Server 2025 evaluation member server with Windows Admin Center (gateway) installed - not on a domain controller"
+  - "Azure subscription you own; same cost drivers as Lab 06-02-04 for one more day"
+  - "A partner (or the lab instructor) injects the faults; Hyper-V or VirtualBox with four Windows Server 2025 evaluation VMs (about 16 GB RAM)"
+  - "Not CML-Free compatible: no Windows images; Arc is not supported on Azure VMs"
+summary: >-
+  Six tickets arrive after a weekend change window: an Arc server Disconnected, an extension that will not reinstall,
+  a Machine Configuration assignment stuck in Pending, servers rebooting outside the maintenance window, a helpdesk
+  user unable to open Windows Admin Center from the portal and an on-premises WAC gateway that keeps prompting for
+  credentials. Collect evidence with a health-report script, prove each root cause, fix it and meet the success criteria.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS, RBCD settings - 10.0.100.10"
+  - name: WAC01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation + Windows Admin Center gateway"
+    os: "Windows Server 2025"
+    role: "On-premises WAC gateway https://wac01.corp.example.com - 10.0.100.40"
+  - name: SRV-ARC01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation, CORP member, Arc-enabled"
+    os: "Windows Server 2025"
+    role: "Arc server (File), faults F2 F3 F4 - 10.0.100.31"
+    config: scripts/Invoke-LabArcFaultInjection.ps1
+  - name: SRV-ARC02
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation, CORP member, Arc-enabled"
+    os: "Windows Server 2025"
+    role: "Arc server (App), fault F1 - 10.0.100.33"
+    config: scripts/Get-LabArcHealthReport.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VirtualBox NAT Network"
+    role: "10.0.100.0/24, NAT gateway 10.0.100.1"
+  - name: AZURE
+    type: cloud
+    image: "Azure - rg-lab-arc-scale (machines, policies, maintenance configuration), role assignments"
+    role: "Control plane, outbound 443 from the servers"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "WAC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ARC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ARC02:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24"}
+  - {a: "AZURE:port0", b: "LAB-SW:port5", note: "NAT uplink - outbound 443 only"}
