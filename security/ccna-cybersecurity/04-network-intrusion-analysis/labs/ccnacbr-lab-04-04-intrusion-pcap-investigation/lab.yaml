@@ -1,0 +1,51 @@
+id: ccnacbr-lab-04-04-intrusion-pcap-investigation
+title: "Intrusion PCAP investigation: sweep, scan, web-shell upload, tool download and three exfiltration channels"
+track: security
+module: 04-network-intrusion-analysis
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 4.6 Extract files from a TCP stream when given a PCAP file and Wireshark"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.7 Identify key elements in an intrusion from a given PCAP file"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.8 Interpret the fields in protocol headers as related to intrusion analysis"
+objectives:
+  - "ccnacbr-200-201-v1.2:4.6"
+  - "ccnacbr-200-201-v1.2:4.7.a"
+  - "ccnacbr-200-201-v1.2:4.7.b"
+  - "ccnacbr-200-201-v1.2:4.7.c"
+  - "ccnacbr-200-201-v1.2:4.7.d"
+  - "ccnacbr-200-201-v1.2:4.7.e"
+  - "ccnacbr-200-201-v1.2:4.7.f"
+  - "ccnacbr-200-201-v1.2:4.8.a"
+  - "ccnacbr-200-201-v1.2:4.8.b"
+  - "ccnacbr-200-201-v1.2:4.8.c"
+  - "ccnacbr-200-201-v1.2:4.8.d"
+  - "ccnacbr-200-201-v1.2:4.8.e"
+  - "ccnacbr-200-201-v1.2:4.8.f"
+  - "ccnacbr-200-201-v1.2:4.8.g"
+  - "ccnacbr-200-201-v1.2:4.8.h"
+  - "ccnacbr-200-201-v1.2:4.8.i"
+  - "ccnacbr-200-201-v1.2:4.8.j"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V, KVM or VMware Workstation"
+  - "Ubuntu Desktop 24.04 LTS (free) with Wireshark/tshark 4.x, python3-venv and scapy 2.5+ (pip)"
+  - "A second, network-isolated Ubuntu VM (free) as a sandbox for opening carved files"
+summary: >-
+  Investigate a 9-minute DMZ capture end to end: ICMP sweep, IPv4 and IPv6 SYN scans, a web-shell upload disguised
+  as an image, web-shell commands, an HTTP tool download on TCP 8080 with out-of-order and retransmitted segments,
+  and exfiltration over FTP, SMTP and HTTPS. Build the timeline from five-tuples and headers, carve every transferred
+  file, and fix four analysis faults.
+nodes:
+  - name: ANALYST1
+    type: workstation
+    image: "Ubuntu Desktop 24.04 (Wireshark, tshark, python3 + scapy)"
+    role: "Analyst workstation; generates and analyses case-0119.pcap"
+    config: scripts/gen_intrusion_pcap.py
+  - {name: SANDBOX1, type: vm, image: "Ubuntu 24.04, no network adapter", role: "Isolated VM to inspect carved files"}
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet)", role: "Isolated segment for ANALYST1"}
+links:
+  - {a: "ANALYST1:eth0", b: "LAB-NET:port1", subnet: "10.0.10.0/24"}
