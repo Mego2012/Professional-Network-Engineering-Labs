@@ -1,0 +1,509 @@
+certification: ccnacbr-200-201-v1.2
+topic: 3.3.e
+questions:
+- id: ccnacbr-200-201-v1.2-3.3.e-q0001
+  difficulty: easy
+  type: single
+  question: What is chain of custody?
+  choices:
+  - id: A
+    text: A documented record of who collected, handled and stored evidence, and when
+    explanation: Correct. It shows evidence integrity from collection to presentation.
+  - id: B
+    text: A list of firewall rules that control which hosts may reach the evidence storage server on the network
+    explanation: Incorrect. That is access control.
+  - id: C
+    text: The order in which malware infects hosts
+    explanation: Incorrect. Not chain of custody.
+  - id: D
+    text: A backup rotation scheme
+    explanation: Incorrect. Not chain of custody.
+  answer:
+  - A
+  explanation: Gaps in custody can make evidence unusable.
+  references: &id001
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0002
+  difficulty: easy
+  type: single
+  question: Why is chain of custody important?
+  choices:
+  - id: A
+    text: It speeds up the malware analysis by removing the need to calculate hashes of each evidence file
+    explanation: Incorrect. Hashes are part of custody.
+  - id: B
+    text: It encrypts evidence automatically
+    explanation: Incorrect. Not automatic.
+  - id: C
+    text: It identifies the attacker
+    explanation: Incorrect. Not its purpose.
+  - id: D
+    text: It proves evidence was not altered and supports admissibility
+    explanation: Correct. Integrity and accountability.
+  answer:
+  - D
+  explanation: Courts and disciplinary processes rely on documented handling.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0003
+  difficulty: easy
+  type: single
+  question: Which action helps prove that a disk image has not changed since collection?
+  choices:
+  - id: A
+    text: Renaming the image file every time an analyst opens it so that each access is visible
+    explanation: Incorrect. Renaming does not prove integrity.
+  - id: B
+    text: Compressing the image
+    explanation: Incorrect. Compression does not prove integrity.
+  - id: C
+    text: Recording its cryptographic hash at acquisition and verifying it later
+    explanation: Correct. Matching hashes show integrity.
+  - id: D
+    text: Storing it on a shared drive
+    explanation: Incorrect. Increases risk.
+  answer:
+  - C
+  explanation: SHA-256 is commonly used for evidence hashing.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0004
+  difficulty: easy
+  type: single
+  question: Which item is typically recorded on a chain of custody form?
+  choices:
+  - id: A
+    text: The attacker's motivation, which must be proven before any evidence can be collected
+    explanation: Incorrect. Not required.
+  - id: B
+    text: Item description, date and time, and who handled it and why
+    explanation: Correct. These establish accountability.
+  - id: C
+    text: The analyst's salary
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: The SIEM vendor name
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - B
+  explanation: Each transfer of evidence is logged with signatures.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0005
+  difficulty: easy
+  type: single
+  question: What tool prevents changes to a source drive during forensic acquisition?
+  choices:
+  - id: A
+    text: A network switch configured with port security on the forensic workstation's port
+    explanation: Incorrect. Not relevant.
+  - id: B
+    text: A write blocker
+    explanation: Correct. It allows reading but blocks writes.
+  - id: C
+    text: A label printer
+    explanation: Incorrect. Not relevant.
+  - id: D
+    text: A packet sniffer
+    explanation: Incorrect. Not relevant.
+  answer:
+  - B
+  explanation: Write blockers protect original evidence.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0006
+  difficulty: easy
+  type: single
+  question: Where should physical evidence be stored?
+  choices:
+  - id: A
+    text: In a secure, access-controlled location with logged access
+    explanation: Correct. Restricted storage preserves custody.
+  - id: B
+    text: On the analyst's desk so it is easy to reach when someone needs to look at it quickly
+    explanation: Incorrect. Uncontrolled.
+  - id: C
+    text: In a public cabinet
+    explanation: Incorrect. Uncontrolled.
+  - id: D
+    text: In the attacker's office
+    explanation: Incorrect. Not secure.
+  answer:
+  - A
+  explanation: Evidence lockers and safes with access logs are common.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit (custody log). What is the problem?
+  exhibit: |
+    Item: HDD-07 (laptop LAP-114 drive)  SHA256 at acquisition: 9a1c...e4
+    10:00 Collected by A. Rossi
+    10:45 Transferred to B. Chen (signed)
+    13:20 Imaged by unknown analyst (no entry)
+    15:00 SHA256 re-verified: 9a1c...e4
+  choices:
+  - id: A
+    text: The hash changed, proving the evidence was altered after collection by the second analyst
+    explanation: Incorrect. The hash matches.
+  - id: B
+    text: Nothing, because the hash still matches the original value recorded at 10:00
+    explanation: Incorrect. Matching hashes help, but the gap remains.
+  - id: C
+    text: The drive should have been collected by B. Chen
+    explanation: Incorrect. Who collects is not the issue.
+  - id: D
+    text: An unrecorded handler imaged the drive, creating a custody gap
+    explanation: Correct. Every handler must be documented.
+  answer:
+  - D
+  explanation: Hashes show integrity, but custody also requires documented handling.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two practices maintain chain of custody for digital evidence? (Choose two.)
+  choices:
+  - id: A
+    text: Hashing evidence at collection and at each transfer
+    explanation: Correct. Hashes verify integrity.
+  - id: B
+    text: Allowing anyone in IT to copy evidence freely
+    explanation: Incorrect. Breaks custody.
+  - id: C
+    text: Logging every access, transfer and storage location
+    explanation: Correct. Documentation shows accountability.
+  - id: D
+    text: Analyzing the original disk directly
+    explanation: Incorrect. Risks alteration.
+  - id: E
+    text: Deleting duplicate copies without record
+    explanation: Incorrect. Breaks custody.
+  answer:
+  - A
+  - C
+  explanation: Work on verified copies and document everything.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0009
+  difficulty: medium
+  type: single
+  question: Why do analysts work on forensic copies instead of originals?
+  choices:
+  - id: A
+    text: Because originals cannot be read by forensic tools without first being converted to a special format
+    explanation: Incorrect. They can be read with write blocking.
+  - id: B
+    text: Copies are always faster
+    explanation: Incorrect. Not the reason.
+  - id: C
+    text: To avoid altering the original evidence
+    explanation: Correct. Copies protect originals.
+  - id: D
+    text: Originals are always encrypted
+    explanation: Incorrect. Not necessarily.
+  answer:
+  - C
+  explanation: Verified bit-for-bit copies allow repeatable analysis.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0010
+  difficulty: medium
+  type: single
+  question: How does chain of custody relate to attribution?
+  choices:
+  - id: A
+    text: Attribution is complete once the attacker's IP address is known, so custody is unnecessary
+    explanation: Incorrect. Custody remains necessary.
+  - id: B
+    text: Chain of custody identifies the threat actor automatically
+    explanation: Incorrect. It does not.
+  - id: C
+    text: Attribution conclusions are only as strong as the integrity of the evidence
+    explanation: Correct. Unreliable evidence weakens conclusions.
+  - id: D
+    text: They are unrelated
+    explanation: Incorrect. They are linked.
+  answer:
+  - C
+  explanation: Evidence handling supports both legal and technical credibility.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0011
+  difficulty: medium
+  type: single
+  question: Which collection order follows the principle of order of volatility?
+  choices:
+  - id: A
+    text: Backups first, then disk, then memory at the end once the system has been shut down
+    explanation: Incorrect. Memory would be lost.
+  - id: B
+    text: Memory first, then disk, then archived logs
+    explanation: Correct. Volatile data disappears first.
+  - id: C
+    text: Disk first, then memory
+    explanation: Incorrect. Memory may be lost.
+  - id: D
+    text: Printed reports first
+    explanation: Incorrect. Least volatile.
+  answer:
+  - B
+  explanation: RFC 3227 describes order of volatility for evidence collection.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc3227
+  - https://csrc.nist.gov/pubs/sp/800/86/final
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0012
+  difficulty: medium
+  type: single
+  question: Which statement about cloud evidence and chain of custody is correct?
+  choices:
+  - id: A
+    text: Exported logs and snapshots should be hashed and documented like other evidence
+    explanation: Correct. Cloud data needs the same handling.
+  - id: B
+    text: Cloud data does not need chain of custody because the provider guarantees its integrity forever
+    explanation: Incorrect. Customers must document handling.
+  - id: C
+    text: Cloud evidence cannot be exported
+    explanation: Incorrect. It can.
+  - id: D
+    text: Cloud snapshots change their hash every hour
+    explanation: Incorrect. A stored snapshot file has a fixed hash.
+  answer:
+  - A
+  explanation: Record who exported what, when and how, and keep the hash values.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0013
+  difficulty: medium
+  type: single
+  question: An investigator finds that evidence was sent by unencrypted e-mail to a third party. What is the main concern?
+  choices:
+  - id: A
+    text: E-mail transfer automatically creates a perfect custody record that courts always accept
+    explanation: Incorrect. Not sufficient.
+  - id: B
+    text: There is no concern because the attacker cannot read e-mail
+    explanation: Incorrect. Not guaranteed.
+  - id: C
+    text: It makes the evidence smaller
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: Integrity and confidentiality may be compromised, weakening custody
+    explanation: Correct. Uncontrolled transfer creates doubt.
+  answer:
+  - D
+  explanation: Use secure, documented transfer methods.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0014
+  difficulty: medium
+  type: single
+  question: Which item best demonstrates integrity of a log export used as evidence?
+  choices:
+  - id: A
+    text: The file's last-modified timestamp shown by the operating system after it was copied to a USB drive
+    explanation: Incorrect. Timestamps can change.
+  - id: B
+    text: The file name
+    explanation: Incorrect. Names can change.
+  - id: C
+    text: The file size only
+    explanation: Incorrect. Size can match despite changes.
+  - id: D
+    text: A SHA-256 hash recorded at export, verified before analysis
+    explanation: Correct. Matching hashes demonstrate no change.
+  answer:
+  - D
+  explanation: Hashes are the standard integrity check.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0015
+  difficulty: medium
+  type: single
+  question: Why should screenshots and notes taken during live response be time-stamped and preserved?
+  choices:
+  - id: A
+    text: Screenshots replace the need for memory or disk acquisition in every investigation
+    explanation: Incorrect. They do not.
+  - id: B
+    text: Notes are only needed for training
+    explanation: Incorrect. They are evidence documentation.
+  - id: C
+    text: They document actions that changed the system and support the timeline
+    explanation: Correct. Live actions must be explained later.
+  - id: D
+    text: Time stamps slow down the response
+    explanation: Incorrect. Minor cost, high value.
+  answer:
+  - C
+  explanation: Contemporaneous notes strengthen credibility.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. Which statement is most accurate?
+  exhibit: |
+    Memory image MEM-02: SHA256 at collection 77ab...10
+    Analyst copied MEM-02 to a USB drive for home analysis (not logged)
+    Next day: SHA256 of the lab copy 77ab...10
+  choices:
+  - id: A
+    text: Custody is intact because the hash still matches, so undocumented transfers are acceptable
+    explanation: Incorrect. Documentation is required.
+  - id: B
+    text: Integrity is shown, but the unlogged transfer breaks custody and may expose data
+    explanation: Correct. Custody documentation and security are both required.
+  - id: C
+    text: The evidence is altered because it was copied
+    explanation: Incorrect. The hash matches.
+  - id: D
+    text: Memory images do not need chain of custody
+    explanation: Incorrect. All evidence does.
+  answer:
+  - B
+  explanation: Both technical integrity and procedural custody matter.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two situations most likely make digital evidence inadmissible or less credible? (Choose two.)
+  choices:
+  - id: A
+    text: Hashes recorded at collection and verified later
+    explanation: Incorrect. Strengthens credibility.
+  - id: B
+    text: Unexplained gaps in the custody record
+    explanation: Correct. Gaps raise doubt.
+  - id: C
+    text: Evidence stored in a locked evidence room
+    explanation: Incorrect. Strengthens credibility.
+  - id: D
+    text: Analysis performed directly on the original drive without write blocking
+    explanation: Correct. Original may be altered.
+  - id: E
+    text: Using validated forensic tools
+    explanation: Incorrect. Strengthens credibility.
+  answer:
+  - B
+  - D
+  explanation: Following documented procedures preserves evidential value.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0018
+  difficulty: hard
+  type: single
+  question: During an internal investigation, HR asks a SOC analyst to "just e-mail the logs". What should the analyst do?
+  choices:
+  - id: A
+    text: Export the logs, hash them, log the transfer and use an approved secure channel
+    explanation: Correct. Custody and confidentiality must be preserved.
+  - id: B
+    text: E-mail the logs immediately without documentation because HR is an internal department
+    explanation: Incorrect. Internal cases also need custody.
+  - id: C
+    text: Refuse to provide any logs to anyone
+    explanation: Incorrect. Legitimate requests should be fulfilled properly.
+  - id: D
+    text: Edit the logs to remove noise first
+    explanation: Incorrect. Editing alters evidence.
+  answer:
+  - A
+  explanation: Internal investigations can end in legal proceedings.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0019
+  difficulty: hard
+  type: single
+  question: Which statement about live acquisition and chain of custody is correct?
+  choices:
+  - id: A
+    text: Live acquisition changes the system, so tools and commands must be documented
+    explanation: Correct. Documented changes can be explained.
+  - id: B
+    text: Live acquisition never changes anything on the system, so no documentation is needed at all
+    explanation: Incorrect. It changes memory and files.
+  - id: C
+    text: Live acquisition is not allowed in investigations
+    explanation: Incorrect. It is common.
+  - id: D
+    text: Live acquisition removes the need for hashing
+    explanation: Incorrect. Hashing is still needed.
+  answer:
+  - A
+  explanation: Courts accept live acquisition when it is justified and documented.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0020
+  difficulty: hard
+  type: single
+  question: A third-party forensic firm receives evidence. Which step preserves custody at handover?
+  choices:
+  - id: A
+    text: The firm generates new hashes and discards the original values to avoid confusion
+    explanation: Incorrect. Original hashes are needed for comparison.
+  - id: B
+    text: Evidence is sent without packaging to save time
+    explanation: Incorrect. Risky.
+  - id: C
+    text: The SOC deletes its own copy without record
+    explanation: Incorrect. Breaks custody.
+  - id: D
+    text: Both parties sign a transfer record and verify hashes
+    explanation: Correct. Joint verification documents the handover.
+  answer:
+  - D
+  explanation: Each transfer should be a documented, verified event.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0021
+  difficulty: hard
+  type: single
+  question: Why might an organization keep evidence for months after an incident is closed?
+  choices:
+  - id: A
+    text: Evidence must be deleted the day the incident closes to comply with every privacy law
+    explanation: Incorrect. Retention policies vary.
+  - id: B
+    text: Evidence becomes more accurate over time
+    explanation: Incorrect. It does not.
+  - id: C
+    text: Legal action, insurance claims or regulatory review may need it
+    explanation: Correct. Retention supports later proceedings.
+  - id: D
+    text: To train antivirus engines
+    explanation: Incorrect. Not the reason.
+  answer:
+  - C
+  explanation: Legal hold processes define how long evidence is retained.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-3.3.e-q0022
+  difficulty: medium
+  type: single
+  question: Which packaging practice supports chain of custody for physical media?
+  choices:
+  - id: A
+    text: Plain envelopes that any staff member can open and reseal when they need to borrow the item
+    explanation: Incorrect. No tamper evidence.
+  - id: B
+    text: Tamper-evident bags sealed and signed with an evidence number
+    explanation: Correct. Seals show whether the item was opened.
+  - id: C
+    text: Unlabeled boxes
+    explanation: Incorrect. No identification.
+  - id: D
+    text: Leaving drives loose on a shelf
+    explanation: Incorrect. No protection.
+  answer:
+  - B
+  explanation: Seals, labels and signatures document the item's state.
+  references: *id001
+  source: original
