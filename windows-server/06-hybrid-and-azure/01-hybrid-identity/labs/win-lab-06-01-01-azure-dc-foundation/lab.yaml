@@ -1,0 +1,50 @@
+id: win-lab-06-01-01-azure-dc-foundation
+title: Azure DC Foundation - Static NIC IP, Caching-None Data Disk, No Public IP and VNet Custom DNS
+track: windows-server
+module: 06-hybrid-and-azure/01-hybrid-identity
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "AZ-802: Deploy and manage AD DS domain controllers - deploy and manage domain controllers in Azure (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:1.1.b"
+scope: modern
+platforms: [hyper-v, virtualbox]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Azure subscription you own (free account or pay-as-you-go); about USD 1-3 for a 3-hour session with two Standard_B2s VMs, then delete the resource group"
+  - "Az PowerShell modules Az.Accounts, Az.Resources, Az.Network, Az.Compute (PowerShell 7.4+ on the admin PC) or Azure Cloud Shell"
+  - "Windows Server 2025 Datacenter Azure Edition marketplace image (licence included in the VM price)"
+  - "Optional local rehearsal: Hyper-V or VirtualBox with two Windows Server 2025 evaluation VMs (180 days)"
+  - "Not CML-Free compatible: Cisco CML ships no Windows images"
+summary: >-
+  Build a domain controller on an Azure VM the supported way: static private IP on the NIC with DHCP inside Windows,
+  no public IP, NTDS and SYSVOL on a data disk with host caching None, VNet custom DNS pointing at the DC, and the
+  Azure-provided resolver as forwarder. Promote a practice forest, join a member VM through VNet DNS and audit the
+  build with Azure and AD commands.
+nodes:
+  - name: AZ-DC1
+    type: server
+    image: "Windows Server 2025 Datacenter Azure Edition (Azure VM Standard_B2s)"
+    os: "Windows Server 2025"
+    role: "Forest root DC/DNS/GC, NIC static 10.50.1.4, data disk F: caching None"
+    config: scripts/Install-LabAzureForest.ps1
+  - name: AZ-APP1
+    type: server
+    image: "Windows Server 2025 Datacenter Azure Edition (Azure VM Standard_B2s)"
+    os: "Windows Server 2025"
+    role: "Member server 10.50.2.4 (DHCP from Azure, DNS from VNet settings)"
+  - name: AZ-VNET
+    type: switch
+    image: "Azure virtual network vnet-corp-azure 10.50.0.0/16 (vswitch equivalent when rehearsed locally)"
+    role: "snet-identity 10.50.1.0/24, snet-apps 10.50.2.0/24 - Azure system routes between subnets"
+  - name: AZURE
+    type: cloud
+    image: "Azure control plane (Resource Manager, Bastion Developer) - learner subscription"
+    role: "Deployment with scripts/Deploy-LabAzureDc.ps1; administrative access without public IPs"
+    config: scripts/Deploy-LabAzureDc.ps1
+links:
+  - {a: "AZ-DC1:Ethernet", b: "AZ-VNET:port1", subnet: "10.50.1.0/24"}
+  - {a: "AZ-APP1:Ethernet", b: "AZ-VNET:port2", subnet: "10.50.2.0/24"}
+  - {a: "AZURE:port0", b: "AZ-VNET:port3", note: "Control plane / Bastion - not a data-plane cable"}
