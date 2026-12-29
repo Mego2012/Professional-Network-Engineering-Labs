@@ -54,7 +54,7 @@ def tool_archive() -> bytes:
 
 
 def make_dump() -> bytes:
-    rows = [f"INSERT INTO customers VALUES ({i},'customer{i}@example.com','LAB-FAKE-{i:05d}');" for i in range(1, 121)]
+    rows = [f"INSERT INTO customers VALUES ({i},'customer{i}@example.com','LAB-FAKE-{i:05d}');" for i in range(1, 121)]  # noqa: S608 - fake data
     return ("-- LAB FAKE DATABASE DUMP --\n" + "\n".join(rows) + "\n").encode()
 
 
