@@ -1,0 +1,32 @@
+id: ccst-lab-02-04-secure-soho-wireless
+title: "Secure SoHo wireless: admin and firmware hardening, WPA3/WPA2-AES with PMF, WPS off, guest isolation, SSID hiding and MAC filtering tested"
+track: security
+module: 02-network-security-concepts
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.4 Set up a secure wireless SoHo network (MAC address filtering, encryption standards and protocols, SSID)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.4"
+scope: exam
+platforms: [physical, packet-tracer]
+validation_status: static-review
+requirements:
+  - "A SoHo Wi-Fi router or access point you own (WPA3 support recommended) or Packet Tracer 8.x (free, NetAcad) with WRT300N / HomeRouter-PT"
+  - "Two Wi-Fi clients (Windows or Linux laptop plus phone or second laptop); Packet Tracer Laptop-PT with WPC300N"
+  - "Optional: Linux laptop with an AP-mode USB Wi-Fi adapter and hostapd (free) for the WPA3 transition example"
+summary: >-
+  Audit a SoHo router against a 16-point checklist, then harden it: unique admin passphrase, no remote management,
+  current firmware, neutral SSID, WPA3-Personal or WPA2-AES with a long passphrase and PMF, WPS and TKIP off, and an
+  isolated guest network. Own-device tests show that a hidden SSID is still announced by clients and that MAC
+  filtering is bypassed by copying an allowed MAC. Client scripts verify the negotiated security.
+nodes:
+  - {name: WR1, type: access-point, image: "SoHo Wi-Fi router / Packet Tracer WRT300N or HomeRouter-PT", role: "Wireless router 192.168.10.1"}
+  - {name: CL1, type: workstation, image: "Windows 11 or Linux laptop / PT Laptop-PT", role: "Staff client", config: scripts/Get-LabWifiStatus.ps1}
+  - {name: CL2, type: workstation, image: "Phone or laptop / PT Laptop-PT", role: "Guest client", config: scripts/wifi-client-check.sh}
+  - {name: PC-LAN, type: workstation, image: "Any wired PC / PT PC-PT", role: "Wired till 192.168.10.20"}
+links:
+  - {a: "WR1:LAN1", b: "PC-LAN:eth0", subnet: "192.168.10.0/24"}
+  - {a: "WR1:wlan0", b: "CL1:wlan0", subnet: "192.168.10.0/24", note: "SSID SHOP-STAFF"}
+  - {a: "WR1:wlan0", b: "CL2:wlan0", subnet: "192.168.30.0/24", note: "SSID SHOP-GUEST"}
