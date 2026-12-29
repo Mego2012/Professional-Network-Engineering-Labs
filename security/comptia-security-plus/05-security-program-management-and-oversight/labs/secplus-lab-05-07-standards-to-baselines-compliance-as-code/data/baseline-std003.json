@@ -1,0 +1,18 @@
+{
+  "id": "BL-LNX-001",
+  "version": "1.1",
+  "standard": "STD-003 Linux Server Security Baseline + STD-001 + STD-002",
+  "source_note": "Derived from a public benchmark and tailored by the CISO; tailoring decisions are listed in the lab README.",
+  "controls": [
+    {"id": "LNX-01a", "title": "SSH: root login disabled", "type": "sshd", "key": "PermitRootLogin", "expect": "no"},
+    {"id": "LNX-01b", "title": "SSH: password authentication disabled", "type": "sshd", "key": "PasswordAuthentication", "expect": "no"},
+    {"id": "PWD-01", "title": "Local passwords at least 15 characters", "type": "kv", "file": "etc/security/pwquality.conf", "key": "minlen", "op": "ge", "value": "15"},
+    {"id": "PWD-02", "title": "No periodic forced password change", "type": "kv", "file": "etc/login.defs", "key": "PASS_MAX_DAYS", "op": "ge", "value": "99999"},
+    {"id": "CRY-01", "title": "Web: TLS 1.0 and 1.1 not offered", "type": "regex", "file": "etc/nginx/nginx.conf", "pattern": "^\\s*ssl_protocols[^;]*TLSv1(\\.1)?(?![.\\d])", "must": "absent"},
+    {"id": "CRY-02", "title": "Web: only TLS 1.2/1.3 configured", "type": "regex", "file": "etc/nginx/nginx.conf", "pattern": "^\\s*ssl_protocols(\\s+TLSv1\\.[23])+\\s*;", "must": "present"},
+    {"id": "LNX-02", "title": "Host firewall default-deny inbound", "type": "regex", "file": "etc/nftables.conf", "pattern": "chain input \\{[^}]*policy drop", "must": "present"},
+    {"id": "LNX-03", "title": "Automatic security updates enabled", "type": "regex", "file": "etc/apt/apt.conf.d/20auto-upgrades", "pattern": "^APT::Periodic::Unattended-Upgrade\\s+\"1\";", "must": "present"},
+    {"id": "LNX-04", "title": "Audit events forwarded (audisp syslog plugin)", "type": "regex", "file": "etc/audit/plugins.d/syslog.conf", "pattern": "^\\s*active\\s*=\\s*yes", "must": "present"},
+    {"id": "LNX-05", "title": "Time synchronised to internal NTP", "type": "regex", "file": "etc/systemd/timesyncd.conf", "pattern": "^NTP=10\\.0\\.105\\.5\\b", "must": "present"}
+  ]
+}
