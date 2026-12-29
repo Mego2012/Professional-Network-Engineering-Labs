@@ -1,0 +1,566 @@
+certification: ccst-cybersecurity-100-160
+topic: '2.2'
+questions:
+- id: ccst-cybersecurity-100-160-2.2-q0001
+  difficulty: easy
+  type: single
+  question: Which address range is private (RFC 1918) and not routed on the public internet?
+  choices:
+  - id: A
+    text: 192.0.2.0/24
+    explanation: Incorrect. This is TEST-NET-1, reserved for documentation (RFC 5737), not private addressing.
+  - id: B
+    text: 100.64.0.0/10
+    explanation: Incorrect. This is shared address space for carrier-grade NAT (RFC 6598).
+  - id: C
+    text: 172.16.0.0/12
+    explanation: Correct. 172.16.0.0 to 172.31.255.255 is one of the three RFC 1918 blocks.
+  - id: D
+    text: 172.32.0.0/12
+    explanation: Incorrect. This range is outside the private block.
+  answer:
+  - C
+  explanation: The RFC 1918 blocks are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. They need NAT to reach the internet.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0002
+  difficulty: easy
+  type: single
+  question: How many usable host addresses does an IPv4 /26 subnet provide?
+  choices:
+  - id: A
+    text: '62'
+    explanation: Correct. 2^6 = 64 addresses minus network and broadcast = 62.
+  - id: B
+    text: '126'
+    explanation: Incorrect. That is a /25.
+  - id: C
+    text: '30'
+    explanation: Incorrect. That is a /27.
+  - id: D
+    text: '64'
+    explanation: Incorrect. That counts the network and broadcast addresses.
+  answer:
+  - A
+  explanation: Usable hosts = 2^(32 - prefix) - 2 for ordinary IPv4 subnets. CIDR notation (RFC 4632) expresses the prefix
+    length.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc4632
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0003
+  difficulty: easy
+  type: single
+  question: How long is an IPv6 address?
+  choices:
+  - id: A
+    text: 48 bits
+    explanation: Incorrect. That is a MAC address.
+  - id: B
+    text: 32 bits
+    explanation: Incorrect. That is IPv4.
+  - id: C
+    text: 64 bits, of which the first 32 identify the provider and the last 32 the host
+    explanation: Incorrect. 64 bits is the usual interface identifier length, not the full address.
+  - id: D
+    text: 128 bits
+    explanation: Correct. IPv6 addresses are 128 bits, written as eight groups of four hex digits.
+  answer:
+  - D
+  explanation: IPv6 (RFC 4291) uses 128-bit addresses; a typical LAN uses a /64 prefix.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc4291
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0004
+  difficulty: easy
+  type: single
+  question: What is the main security benefit of network segmentation?
+  choices:
+  - id: A
+    text: It removes the need for endpoint antivirus software on every workstation and server in the network
+    explanation: Incorrect. Segmentation complements endpoint controls.
+  - id: B
+    text: It makes IP addresses impossible to spoof
+    explanation: Incorrect. Spoofing is addressed by other controls.
+  - id: C
+    text: It encrypts all traffic between segments
+    explanation: Incorrect. Segmentation does not encrypt traffic by itself.
+  - id: D
+    text: It limits how far an attacker can move after compromising one host
+    explanation: Correct. Segments and filters contain lateral movement.
+  answer:
+  - D
+  explanation: VLANs, subnets and firewalls or ACLs between zones enforce least privilege at the network level and shrink
+    the blast radius of an incident.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/207/final
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0005
+  difficulty: easy
+  type: single
+  question: Which address identifies a network interface card at Layer 2 on an Ethernet LAN?
+  choices:
+  - id: A
+    text: MAC address
+    explanation: Correct. The 48-bit MAC address is used for frame delivery on the local segment.
+  - id: B
+    text: Fully qualified domain name
+    explanation: Incorrect. FQDNs are names, resolved by DNS.
+  - id: C
+    text: Port number assigned by the transport layer to the application that is listening
+    explanation: Incorrect. Ports are Layer 4.
+  - id: D
+    text: IPv4 address
+    explanation: Incorrect. IP addresses are Layer 3.
+  answer:
+  - A
+  explanation: MAC addresses are burned in but easily changed in software, so they are weak identifiers for security decisions
+    such as MAC filtering.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0006
+  difficulty: easy
+  type: single
+  question: What does NAT overload (PAT) do for an office using private addresses?
+  choices:
+  - id: A
+    text: It maps many inside private addresses to one public address using port numbers
+    explanation: Correct. Translations are tracked by source port.
+  - id: B
+    text: It replaces DNS for internal name resolution
+    explanation: Incorrect. NAT is unrelated to DNS.
+  - id: C
+    text: It encrypts all traffic leaving the office toward the internet service provider's router
+    explanation: Incorrect. NAT does not encrypt.
+  - id: D
+    text: It assigns public IP addresses to every internal host
+    explanation: Incorrect. PAT shares one public address.
+  answer:
+  - A
+  explanation: PAT conserves public IPv4 addresses. It hides internal addressing but is not a firewall; stateful filtering
+    is still required.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0007
+  difficulty: medium
+  type: single
+  question: Which statement correctly describes NAT as a security control?
+  choices:
+  - id: A
+    text: It authenticates every outbound user
+    explanation: Incorrect. NAT has no user authentication.
+  - id: B
+    text: It hides internal addresses but is not a replacement for a firewall policy
+    explanation: Correct. Obscuring addresses is not the same as enforcing rules.
+  - id: C
+    text: It blocks all malware because translated packets are inspected by default on every router
+    explanation: Incorrect. NAT does not inspect content.
+  - id: D
+    text: It prevents phishing emails from reaching users
+    explanation: Incorrect. Email arrives through allowed connections.
+  answer:
+  - B
+  explanation: Unsolicited inbound traffic usually has no translation entry, which looks like filtering, but port forwards
+    and outbound-initiated threats bypass it. Use explicit firewall rules.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0008
+  difficulty: medium
+  type: single
+  question: An analyst sees traffic from 192.168.50.0/24 arriving on the internet-facing interface of the company's edge router.
+    What should the router do?
+  choices:
+  - id: A
+    text: Forward it normally because 192.168.50.0/24 is a valid public range used by cloud providers
+    explanation: Incorrect. It is an RFC 1918 private range.
+  - id: B
+    text: Translate it with NAT and send it to the internal DNS server
+    explanation: Incorrect. Spoofed traffic should not be translated inward.
+  - id: C
+    text: Drop it as spoofed, since private sources should not come from the internet
+    explanation: Correct. Ingress filtering removes bogon sources.
+  - id: D
+    text: Reply with an ICMP redirect to the source
+    explanation: Incorrect. Redirects are not used for filtering.
+  answer:
+  - C
+  explanation: Ingress filtering (BCP 38 / RFC 2827) blocks packets with private, reserved or internal source addresses arriving
+    from outside, which defeats many spoofing attacks.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc2827
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0009
+  difficulty: medium
+  type: single
+  question: Which IPv6 address type is equivalent in purpose to IPv4 private addresses and is not routed on the internet?
+  choices:
+  - id: A
+    text: Multicast addresses (ff00::/8)
+    explanation: Incorrect. Multicast addresses identify groups.
+  - id: B
+    text: Global unicast addresses (2000::/3)
+    explanation: Incorrect. Global addresses are internet routable.
+  - id: C
+    text: Unique local addresses (fc00::/7)
+    explanation: Correct. ULAs are for internal use within a site or organization.
+  - id: D
+    text: Link-local addresses (fe80::/10) used for neighbor discovery and next-hop routing on a single link
+    explanation: Incorrect. Link-local addresses are valid only on one link, not across a site.
+  answer:
+  - C
+  explanation: RFC 4193 defines ULAs. IPv6 hosts usually also have global addresses, so firewall policy, not addressing, provides
+    protection.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc4193
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0010
+  difficulty: medium
+  type: single
+  question: A host has address 10.20.30.77/27. Which range contains its subnet?
+  choices:
+  - id: A
+    text: 10.20.30.72 to 10.20.30.79
+    explanation: Incorrect. That is a /29.
+  - id: B
+    text: 10.20.30.77 to 10.20.30.108, counting 32 addresses up from the host itself
+    explanation: Incorrect. Subnets start on block boundaries, not at the host.
+  - id: C
+    text: 10.20.30.0 to 10.20.30.127
+    explanation: Incorrect. That is a /25.
+  - id: D
+    text: 10.20.30.64 to 10.20.30.95
+    explanation: Correct. /27 blocks are 32 addresses; .77 falls in .64-.95.
+  answer:
+  - D
+  explanation: Knowing subnet boundaries matters for writing accurate ACLs and firewall rules; an overly broad prefix allows
+    more hosts than intended.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc4632
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0011
+  difficulty: medium
+  type: single
+  question: Why is MAC address filtering alone weak access control on a network?
+  choices:
+  - id: A
+    text: MAC addresses change every time the device reboots on every operating system
+    explanation: Incorrect. Some devices randomize, but the issue is spoofing.
+  - id: B
+    text: MAC filtering requires IPv6
+    explanation: Incorrect. MAC filtering is independent of IP version.
+  - id: C
+    text: MAC addresses are visible in traffic and easily changed
+    explanation: Correct. An attacker can copy an allowed MAC address.
+  - id: D
+    text: MAC addresses are encrypted by WPA3 and therefore cannot be read by an attacker
+    explanation: Incorrect. MAC headers are not hidden by WPA3.
+  answer:
+  - C
+  explanation: Use 802.1X/NAC or strong Wi-Fi authentication for access control. MAC filtering is at most an inventory aid.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0012
+  difficulty: medium
+  type: multiple
+  question: Which TWO address blocks are reserved for documentation and examples and should never appear in production routing?
+    Choose two.
+  choices:
+  - id: A
+    text: 8.8.8.0/24
+    explanation: Incorrect. This is public address space.
+  - id: B
+    text: 2001:db8::/32
+    explanation: Correct. The IPv6 documentation prefix (RFC 3849).
+  - id: C
+    text: 10.0.0.0/8
+    explanation: Incorrect. This is a private range used in production networks.
+  - id: D
+    text: 198.51.100.0/24
+    explanation: Correct. TEST-NET-2 (RFC 5737).
+  - id: E
+    text: fe80::/10
+    explanation: Incorrect. This is link-local, used on every IPv6 link.
+  answer:
+  - B
+  - D
+  explanation: Documentation ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24, 2001:db8::/32) keep examples from colliding
+    with real networks. Seeing them in live traffic suggests misconfiguration or spoofing.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5737
+  - https://www.rfc-editor.org/rfc/rfc3849
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0013
+  difficulty: medium
+  type: single
+  question: A company places its payment card systems on a separate VLAN with a firewall that allows only required ports from
+    specific hosts. What is this approach called?
+  choices:
+  - id: A
+    text: Network segmentation to reduce the scope of sensitive systems
+    explanation: Correct. Isolating cardholder systems limits exposure and audit scope.
+  - id: B
+    text: Port address translation of the payment systems behind a single public address
+    explanation: Incorrect. PAT does not isolate systems.
+  - id: C
+    text: DHCP reservation
+    explanation: Incorrect. Reservations fix addresses, not access.
+  - id: D
+    text: MAC filtering on the access switches throughout the building
+    explanation: Incorrect. MAC filtering is weak and is not segmentation.
+  answer:
+  - A
+  explanation: PCI DSS recognizes segmentation as a way to reduce the cardholder data environment scope, provided segmentation
+    controls are tested.
+  references:
+  - https://www.pcisecuritystandards.org/
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0014
+  difficulty: medium
+  type: single
+  question: Which address is a public (globally routable) IPv4 address?
+  choices:
+  - id: A
+    text: 203.0.114.10
+    explanation: Correct. It lies outside the private, documentation and special-purpose ranges.
+  - id: B
+    text: 10.255.1.1
+    explanation: Incorrect. This is in 10.0.0.0/8 (private).
+  - id: C
+    text: 172.20.4.1
+    explanation: Incorrect. This is in 172.16.0.0/12 (private).
+  - id: D
+    text: 169.254.10.5
+    explanation: Incorrect. This is link-local (APIPA).
+  answer:
+  - A
+  explanation: The IANA special-purpose registry (RFC 6890) lists ranges that are not globally routable. 203.0.113.0/24 is
+    documentation space, but 203.0.114.0 lies outside it.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc6890
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0015
+  difficulty: hard
+  type: single
+  question: 'Exhibit: a firewall rule intended to allow only the management subnet 10.10.8.0/24 to reach a server over SSH.
+    What is the problem?'
+  exhibit: |
+    access-list MGMT-IN permit tcp 10.10.0.0 0.0.255.255 host 10.10.50.5 eq 22
+    access-list MGMT-IN deny   tcp any host 10.10.50.5 eq 22
+  choices:
+  - id: A
+    text: The second line blocks the management subnet as well
+    explanation: Incorrect. The first match permits it before the deny.
+  - id: B
+    text: The wildcard mask allows all of 10.10.0.0/16, not just 10.10.8.0/24
+    explanation: Correct. Every subnet in 10.10.x.x can reach SSH.
+  - id: C
+    text: The host keyword cannot be used with a destination
+    explanation: Incorrect. host is valid for a single destination.
+  - id: D
+    text: SSH uses UDP port 22, so the rule never matches
+    explanation: Incorrect. SSH uses TCP 22.
+  answer:
+  - B
+  explanation: Overly broad CIDR or wildcard values are a common misconfiguration. The correct entry is permit tcp 10.10.8.0
+    0.0.0.255 host 10.10.50.5 eq 22.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0016
+  difficulty: hard
+  type: single
+  question: A host receives the address 169.254.33.7 with mask 255.255.0.0. What is the most likely explanation, and why does
+    it matter to security monitoring?
+  choices:
+  - id: A
+    text: The address was assigned by NAT overload
+    explanation: Incorrect. NAT does not assign host addresses.
+  - id: B
+    text: The host is using a unique local IPv6 address
+    explanation: Incorrect. The address is IPv4.
+  - id: C
+    text: DHCP failed and the host self-assigned a link-local address; it may signal DHCP problems or starvation
+    explanation: Correct. APIPA indicates no DHCP offer was received.
+  - id: D
+    text: The host received a public address from the internet service provider and is directly exposed to scanning
+    explanation: Incorrect. 169.254.0.0/16 is link-local, not public.
+  answer:
+  - C
+  explanation: Clusters of APIPA addresses can indicate a failed DHCP server, a VLAN error or a starvation attack. They are
+    worth an alert in monitoring.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc3927
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO statements about IPv6 security are correct? Choose two.
+  choices:
+  - id: A
+    text: An IPv4-only firewall policy does not protect a dual-stack network's IPv6 traffic
+    explanation: Correct. IPv6 needs its own rules.
+  - id: B
+    text: IPv6 addresses cannot be scanned at all, so hosts need no hardening
+    explanation: Incorrect. Hosts are discovered in other ways, such as DNS and logs.
+  - id: C
+    text: All IPv6 traffic is encrypted with IPsec by default
+    explanation: Incorrect. IPsec is supported but not mandatory in use.
+  - id: D
+    text: IPv6 has no ARP, so on-path attacks on the local link are impossible
+    explanation: Incorrect. Neighbor Discovery can also be spoofed.
+  - id: E
+    text: Hosts can configure global addresses via SLAAC without DHCP, so rogue Router Advertisements are a risk
+    explanation: Correct. RA Guard protects against forged RAs.
+  answer:
+  - A
+  - E
+  explanation: Dual-stack networks must apply equivalent IPv6 filtering, RA Guard, DHCPv6 guard and monitoring. Unmanaged
+    IPv6 is a common blind spot.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc6105
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0018
+  difficulty: hard
+  type: single
+  question: A /22 prefix is needed for a new segment that must hold 900 hosts. Which network address and mask are valid?
+  choices:
+  - id: A
+    text: 10.40.6.0 255.255.252.0
+    explanation: Incorrect. 6 is not a /22 boundary.
+  - id: B
+    text: 10.40.5.0 255.255.254.0
+    explanation: Incorrect. That is a /23 not aligned to a /23 boundary, with only 510 hosts.
+  - id: C
+    text: 10.40.4.0 255.255.255.0
+    explanation: Incorrect. A /24 holds only 254 hosts.
+  - id: D
+    text: 10.40.4.0 255.255.252.0
+    explanation: Correct. A /22 starts on a multiple of 4 in the third octet and holds 1022 hosts.
+  answer:
+  - D
+  explanation: For a /22, the block size in the third octet is 4. Accurate prefixes are essential for scoping firewall rules
+    to exactly the intended hosts.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc4632
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0019
+  difficulty: hard
+  type: single
+  question: 'Exhibit: NAT translations on an edge router. An external IDS reports an attack from 198.51.100.20:40512. Which
+    inside host is responsible?'
+  exhibit: |
+    Pro Inside global         Inside local         Outside local        Outside global
+    tcp 198.51.100.20:40511   192.168.1.14:52200   203.0.113.80:443     203.0.113.80:443
+    tcp 198.51.100.20:40512   192.168.1.37:61025   203.0.113.90:22      203.0.113.90:22
+    tcp 198.51.100.20:40513   192.168.1.14:52201   203.0.113.80:443     203.0.113.80:443
+  choices:
+  - id: A
+    text: 203.0.113.90
+    explanation: Incorrect. That is the outside destination.
+  - id: B
+    text: 192.168.1.37
+    explanation: Correct. Inside global port 40512 maps to inside local 192.168.1.37:61025.
+  - id: C
+    text: 192.168.1.14
+    explanation: Incorrect. That host uses ports 40511 and 40513.
+  - id: D
+    text: 198.51.100.20
+    explanation: Incorrect. That is the shared public address.
+  answer:
+  - B
+  explanation: With PAT, the public address plus port identifies the inside host. NAT logs with timestamps are essential evidence
+    for attributing activity.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc3022
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0020
+  difficulty: hard
+  type: single
+  question: A team wants to stop workstations in VLAN 20 from reaching database servers in VLAN 40, while allowing application
+    servers in VLAN 30 to reach them. What is the most effective design?
+  choices:
+  - id: A
+    text: Give the database servers public IP addresses so that workstations cannot route to them internally
+    explanation: Incorrect. Public addressing does not block internal routing.
+  - id: B
+    text: Route between VLANs through a firewall or ACL allowing only VLAN 30 to the DB ports
+    explanation: Correct. Enforcement at the inter-VLAN boundary implements least privilege.
+  - id: C
+    text: Use NAT between VLAN 20 and VLAN 40
+    explanation: Incorrect. NAT does not restrict which hosts connect.
+  - id: D
+    text: Put all three groups in one VLAN with different DHCP scopes
+    explanation: Incorrect. Same-VLAN hosts can talk directly at Layer 2.
+  answer:
+  - B
+  explanation: Segmentation only works when traffic between segments passes through enforcement points with explicit rules.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0021
+  difficulty: easy
+  type: single
+  question: Which CIDR notation equals the subnet mask 255.255.255.0?
+  choices:
+  - id: A
+    text: /16
+    explanation: Incorrect. That is 255.255.0.0.
+  - id: B
+    text: /8
+    explanation: Incorrect. That is 255.0.0.0.
+  - id: C
+    text: /28
+    explanation: Incorrect. That is 255.255.255.240.
+  - id: D
+    text: /24
+    explanation: Correct. 24 bits are set to 1 in the mask.
+  answer:
+  - D
+  explanation: CIDR notation counts the leading 1 bits of the mask.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc4632
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
+- id: ccst-cybersecurity-100-160-2.2-q0022
+  difficulty: medium
+  type: single
+  question: Why does a flat network (all devices in one subnet) increase risk?
+  choices:
+  - id: A
+    text: Flat networks cannot use DHCP, so all addresses must be set statically by hand on every device
+    explanation: Incorrect. Flat networks can use DHCP.
+  - id: B
+    text: A compromised device can reach every other device directly
+    explanation: Correct. No internal boundary limits lateral movement.
+  - id: C
+    text: Broadcasts are encrypted in flat networks
+    explanation: Incorrect. Broadcasts are not encrypted.
+  - id: D
+    text: Flat networks require public IP addresses
+    explanation: Incorrect. Addressing is unrelated to flatness.
+  answer:
+  - B
+  explanation: Segmentation by function and sensitivity (users, servers, management, IoT, guests) is a foundation of network
+    security architecture.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc1918
+  source: original
