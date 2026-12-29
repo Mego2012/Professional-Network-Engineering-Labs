@@ -1,0 +1,581 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.1.d
+questions:
+- id: ccnacbr-200-201-v1.2-4.1.d-q0001
+  difficulty: easy
+  type: single
+  question: Which set of fields is most characteristic of a web proxy access log?
+  choices:
+  - id: A
+    text: Signature ID, classtype, priority and the matched packet's sequence number
+    explanation: Incorrect. This describes IDS/IPS alert fields, not proxy logs.
+  - id: B
+    text: Exporter ID, input interface index, packet and byte counters
+    explanation: Incorrect. These are NetFlow/IPFIX record fields.
+  - id: C
+    text: Threat name, quarantine path and engine version
+    explanation: Incorrect. These are antivirus event fields.
+  - id: D
+    text: Client IP, user, method, URL, status code, bytes and content type
+    explanation: Correct. A proxy brokers each web request, so it logs the request line, the outcome and the user.
+  answer:
+  - D
+  explanation: 'Proxy logs are the richest network source for web activity: who requested which URL, when, with what result.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0002
+  difficulty: easy
+  type: single
+  question: In the exhibit, what does 'TCP_DENIED/403' on the second line indicate?
+  exhibit: |
+    1764838921.412    245 10.60.3.21 TCP_MISS/200 48211 GET http://updates.example.com/agent/patch.cab - HIER_DIRECT/198.51.100.12 application/vnd.ms-cab-compressed
+    1764838925.007     12 10.60.3.21 TCP_DENIED/403 3920 GET http://files.example.net/tools/mimi.zip - HIER_NONE/- text/html
+    1764838930.880  60011 10.60.3.44 TCP_TUNNEL/200 5120 CONNECT login.example.org:443 jdoe HIER_DIRECT/203.0.113.30 -
+  choices:
+  - id: A
+    text: The proxy refused the request, returning HTTP 403 Forbidden to the client
+    explanation: Correct. Squid's result code TCP_DENIED with status 403 shows the proxy blocked the request.
+  - id: B
+    text: The remote web server returned 403 after the proxy forwarded the request to it over HTTPS
+    explanation: Incorrect. HIER_NONE shows the request was never forwarded upstream.
+  - id: C
+    text: The TCP handshake to the proxy failed three times before the client gave up
+    explanation: Incorrect. A logged HTTP status means the request reached the proxy.
+  - id: D
+    text: The file was downloaded and then quarantined by the endpoint
+    explanation: Incorrect. The proxy denied it; nothing was downloaded.
+  answer:
+  - A
+  explanation: Squid's 'result/status' field combines the cache result (TCP_MISS, TCP_HIT, TCP_DENIED, TCP_TUNNEL) with the HTTP status.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0003
+  difficulty: easy
+  type: single
+  question: What does a 'CONNECT host:443' method in a proxy log mean?
+  choices:
+  - id: A
+    text: The client uploaded a file to the proxy's local cache
+    explanation: Incorrect. Uploads use POST or PUT.
+  - id: B
+    text: The client asked the proxy to open a tunnel for HTTPS to that host
+    explanation: Correct. CONNECT creates a TCP tunnel; without TLS interception the proxy sees only the host and port.
+  - id: C
+    text: The proxy forwarded a plain HTTP request to a web server on port 443
+    explanation: Incorrect. CONNECT does not forward a plain HTTP request; it opens a tunnel.
+  - id: D
+    text: The client authenticated to the proxy with a certificate
+    explanation: Incorrect. CONNECT is not an authentication method.
+  answer:
+  - B
+  explanation: For HTTPS without inspection, proxy logs show CONNECT, the host name, bytes and duration, but not the full URL path.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0004
+  difficulty: easy
+  type: single
+  question: Which HTTP status code class in a proxy log indicates a client-side error such as a forbidden or missing resource?
+  choices:
+  - id: A
+    text: 2xx
+    explanation: Incorrect. 2xx indicates success.
+  - id: B
+    text: 3xx
+    explanation: Incorrect. 3xx indicates redirection.
+  - id: C
+    text: 4xx
+    explanation: Correct. 4xx codes (400, 401, 403, 404, 407) indicate problems with the client request or authorisation.
+  - id: D
+    text: 5xx
+    explanation: Incorrect. 5xx indicates server-side errors.
+  answer:
+  - C
+  explanation: 'Status classes: 1xx informational, 2xx success, 3xx redirection, 4xx client error, 5xx server error (RFC 9110).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0005
+  difficulty: easy
+  type: single
+  question: What does HTTP status 407 in a proxy log typically indicate?
+  choices:
+  - id: A
+    text: The origin server is temporarily unavailable because of maintenance or overload
+    explanation: Incorrect. That describes 503 Service Unavailable.
+  - id: B
+    text: The requested resource has permanently moved
+    explanation: Incorrect. That is 301 Moved Permanently.
+  - id: C
+    text: The request succeeded and the response was cached
+    explanation: Incorrect. Success is 2xx.
+  - id: D
+    text: The proxy requires the client to authenticate before forwarding the request
+    explanation: Correct. 407 Proxy Authentication Required is sent by the proxy, not the origin server.
+  answer:
+  - D
+  explanation: A burst of 407s followed by 200s is a normal authentication handshake; endless 407s may show non-browser software (possibly malware) without credentials.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0006
+  difficulty: easy
+  type: single
+  question: Why are proxy logs valuable for identifying the user behind web activity?
+  choices:
+  - id: A
+    text: Authenticated proxies record the username alongside each request
+    explanation: Correct. When users authenticate to the proxy, each log line carries an identity, not just an IP.
+  - id: B
+    text: Proxies read the user's password from every request and store it in the log for auditing
+    explanation: Incorrect. Passwords are never logged; only the authenticated username is.
+  - id: C
+    text: The proxy log always includes the MAC address of the remote web server
+    explanation: Incorrect. Remote MAC addresses are not visible through routed networks.
+  - id: D
+    text: Proxies replace the client IP with the username in the TCP header
+    explanation: Incorrect. TCP headers have no username field.
+  answer:
+  - A
+  explanation: Username + URL + time makes proxy logs strong evidence for user-level investigations, subject to privacy policy.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Which line is most worth escalating?
+  exhibit: |
+    1764838921.412    245 10.60.3.21 TCP_MISS/200 48211 GET http://updates.example.com/agent/patch.cab - HIER_DIRECT/198.51.100.12 application/vnd.ms-cab-compressed
+    1764838925.007     12 10.60.3.21 TCP_DENIED/403 3920 GET http://files.example.net/tools/mimi.zip - HIER_NONE/- text/html
+    1764838930.880  60011 10.60.3.44 TCP_TUNNEL/200 5120 CONNECT login.example.org:443 jdoe HIER_DIRECT/203.0.113.30 -
+  choices:
+  - id: A
+    text: Line 1, a successful update download from a vendor update site that the organisation uses every day for its agents
+    explanation: Incorrect. This looks like a routine agent patch from an expected update domain.
+  - id: B
+    text: Line 2, a blocked request for a file whose name suggests a credential-dumping tool
+    explanation: Correct. A blocked attempt to fetch a tool named like a credential dumper suggests a hands-on attacker or risky user on 10.60.3.21.
+  - id: C
+    text: Line 3, because every CONNECT request is malicious
+    explanation: Incorrect. CONNECT is used for all HTTPS through an explicit proxy; it is not malicious by itself.
+  - id: D
+    text: None, because the proxy blocked or allowed everything correctly
+    explanation: 'Incorrect. Blocks still have investigative value: they show intent and the host involved.'
+  answer:
+  - B
+  explanation: Blocked events still reveal intent. Pivot from the client IP and time to endpoint telemetry to see which process requested the file.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0008
+  difficulty: medium
+  type: single
+  question: Review the exhibit. What does the elapsed time field (60011 ms) on line 3 most likely represent?
+  exhibit: |
+    1764838921.412    245 10.60.3.21 TCP_MISS/200 48211 GET http://updates.example.com/agent/patch.cab - HIER_DIRECT/198.51.100.12 application/vnd.ms-cab-compressed
+    1764838925.007     12 10.60.3.21 TCP_DENIED/403 3920 GET http://files.example.net/tools/mimi.zip - HIER_NONE/- text/html
+    1764838930.880  60011 10.60.3.44 TCP_TUNNEL/200 5120 CONNECT login.example.org:443 jdoe HIER_DIRECT/203.0.113.30 -
+  choices:
+  - id: A
+    text: The time the proxy needed to authenticate user jdoe against the directory server
+    explanation: Incorrect. Authentication time is not reported separately in this field.
+  - id: B
+    text: The DNS lookup time for login.example.org
+    explanation: Incorrect. DNS resolution is a small part of the request, not 60 seconds.
+  - id: C
+    text: How long the HTTPS tunnel stayed open
+    explanation: Correct. For CONNECT tunnels, the elapsed time is the tunnel lifetime, about 60 seconds here.
+  - id: D
+    text: The age of the cached object
+    explanation: Incorrect. Tunnelled HTTPS is not cached by the proxy.
+  answer:
+  - C
+  explanation: Squid's second field is elapsed milliseconds. Long-lived tunnels with small byte counts can indicate polling or C2 keep-alives.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two proxy log observations most strongly suggest automated malware traffic rather than a human browsing? (Choose two.)
+  choices:
+  - id: A
+    text: Requests to the same URL every 300 seconds, around the clock
+    explanation: Correct. Strict periodicity with no human pattern indicates automation such as beaconing.
+  - id: B
+    text: Requests to many different news sites during lunch time
+    explanation: Incorrect. This fits normal human browsing.
+  - id: C
+    text: A User-Agent string that is empty or unusual, such as a scripting library default
+    explanation: Correct. Malware and scripts often use rare or missing User-Agent values.
+  - id: D
+    text: A mix of HTML, CSS, images and JavaScript from one site
+    explanation: Incorrect. Browsers fetch page resources this way; it is a normal pattern.
+  - id: E
+    text: A 407 response followed by a 200 for the same URL
+    explanation: Incorrect. That is the normal proxy authentication sequence.
+  answer:
+  - A
+  - C
+  explanation: 'Beacon hunting in proxy logs: frequency analysis, rare User-Agents, rare domains, small consistent response sizes.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0010
+  difficulty: medium
+  type: single
+  question: A proxy log shows 'POST http://203.0.113.55/upload.php' with 25 MB sent from a finance workstation to a raw IP address with no domain name. Why is this suspicious?
+  choices:
+  - id: A
+    text: POST requests are never used by legitimate web applications or business software
+    explanation: Incorrect. POST is used constantly for forms and APIs.
+  - id: B
+    text: Port 80 cannot carry uploads larger than 10 MB
+    explanation: Incorrect. HTTP has no such size limit.
+  - id: C
+    text: The proxy should have converted the IP to a domain name automatically
+    explanation: Incorrect. Proxies do not perform reverse lookups to rewrite requests.
+  - id: D
+    text: Large uploads to a bare IP address bypass domain reputation and are typical of exfiltration or C2
+    explanation: Correct. Legitimate services normally use domain names; a large POST to a raw IP is unusual.
+  answer:
+  - D
+  explanation: 'Red flags: IP-literal URLs, large outbound bodies, unusual hours, rare destinations, uncategorised sites.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0011
+  difficulty: medium
+  type: single
+  question: What limitation applies to a proxy log for HTTPS traffic when TLS inspection is NOT enabled?
+  choices:
+  - id: A
+    text: Only the destination host, port, bytes and timing are visible, not the URL path or content
+    explanation: Correct. Without decryption, the proxy just relays the encrypted tunnel after the CONNECT.
+  - id: B
+    text: HTTPS requests are not logged at all, because the proxy never sees the CONNECT request or the tunnel
+    explanation: Incorrect. CONNECT requests are logged.
+  - id: C
+    text: The client IP address is replaced by the server IP
+    explanation: Incorrect. The client IP is still recorded.
+  - id: D
+    text: The proxy cannot tell how many bytes were transferred
+    explanation: Incorrect. Byte counts are recorded for tunnels.
+  answer:
+  - A
+  explanation: TLS inspection (with a trusted internal CA) restores full URL visibility but raises privacy, legal and compatibility considerations.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0012
+  difficulty: medium
+  type: single
+  question: A proxy log shows a 302 redirect from a compromised news site to 'http://cdn-check.example.net/gate.php', followed by a 200 response with content type 'application/x-msdownload'. What does this sequence suggest?
+  choices:
+  - id: A
+    text: A normal image load from a content delivery network that the news site uses for its photos
+    explanation: Incorrect. An image would have an image/* content type, not an executable type.
+  - id: B
+    text: A drive-by download chain delivering a Windows executable
+    explanation: Correct. Redirect to a gate script, then an executable content type, is a typical exploit-kit or malvertising chain.
+  - id: C
+    text: A failed login to a web application
+    explanation: Incorrect. Logins are shown by 401/403 or form POSTs, not executable downloads.
+  - id: D
+    text: An HTTP/2 upgrade negotiation
+    explanation: Incorrect. HTTP/2 negotiation does not redirect to executables.
+  answer:
+  - B
+  explanation: 'Follow the chain: referrer, redirects, content type and file name. Then check the endpoint for the downloaded file''s hash.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0013
+  difficulty: medium
+  type: single
+  question: Which proxy log field helps determine how a user arrived at a malicious page?
+  choices:
+  - id: A
+    text: The cache hierarchy code
+    explanation: Incorrect. Hierarchy codes show how the proxy fetched the object, not how the user navigated.
+  - id: B
+    text: The elapsed time in milliseconds
+    explanation: Incorrect. Timing does not show the navigation path.
+  - id: C
+    text: The Referer header value
+    explanation: Correct. Referer shows the previous page that linked to or redirected to the current request.
+  - id: D
+    text: The proxy's own IP address
+    explanation: Incorrect. The proxy address is the same for all requests.
+  answer:
+  - C
+  explanation: 'Referer chains rebuild the browsing path: phishing email link -> landing page -> redirect -> payload.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0014
+  difficulty: medium
+  type: single
+  question: An analyst sees many proxy requests from one host to domains such as 'xk2j9qpl.example.biz', 'p0zmw7aa.example.biz' and 'b8rrq2ce.example.biz', mostly answered with errors. What is the likely cause?
+  choices:
+  - id: A
+    text: A user typing addresses incorrectly
+    explanation: Incorrect. Human typos do not produce many random strings in quick succession.
+  - id: B
+    text: A content delivery network balancing load across servers
+    explanation: Incorrect. CDNs use consistent, readable naming, and the requests would succeed.
+  - id: C
+    text: A browser prefetching the links it found on a search engine results page
+    explanation: Incorrect. Prefetching uses real links from the page, not random names.
+  - id: D
+    text: Malware using a domain generation algorithm to find its C2 server
+    explanation: Correct. Random-looking domains with many failures are typical of DGA-based malware searching for an active domain.
+  answer:
+  - D
+  explanation: 'DGA indicators: high entropy names, many NXDOMAIN or connection errors, same parent domain or TLD, regular timing.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0015
+  difficulty: medium
+  type: single
+  question: What does a proxy log category value such as 'Newly Registered Domain' or 'Uncategorized' contribute to an investigation?
+  choices:
+  - id: A
+    text: 'Risk context: new and unknown domains are more often used for phishing and malware'
+    explanation: Correct. Reputation and category enrich raw URLs and help prioritise requests.
+  - id: B
+    text: Proof that the domain is malicious and must be blocked forever
+    explanation: Incorrect. Category is a risk indicator, not proof.
+  - id: C
+    text: The geographic location of the requesting user
+    explanation: Incorrect. Category describes the destination, not the user.
+  - id: D
+    text: The encryption cipher used by the site
+    explanation: Incorrect. Ciphers are a TLS detail, not a category.
+  answer:
+  - A
+  explanation: Enrichment (category, reputation, age of domain) turns proxy logs into prioritised leads.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0016
+  difficulty: medium
+  type: single
+  question: Which status code, appearing many times for one internal host against many different URLs on an internal web application, might indicate directory brute forcing through the proxy?
+  choices:
+  - id: A
+    text: 200 OK
+    explanation: Incorrect. Successful requests alone do not indicate guessing.
+  - id: B
+    text: 404 Not Found
+    explanation: Correct. Many 404s across guessed paths indicate automated content discovery.
+  - id: C
+    text: 304 Not Modified
+    explanation: Incorrect. 304 indicates cached content validation.
+  - id: D
+    text: 101 Switching Protocols
+    explanation: Incorrect. 101 indicates a protocol upgrade such as WebSocket.
+  answer:
+  - B
+  explanation: Forced browsing creates high volumes of 404s (and some 403/200) in a short time from one client.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0017
+  difficulty: hard
+  type: single
+  question: Review the exhibit (proxy log extract). What is the most accurate assessment?
+  exhibit: |
+    2026-12-04 11:00:00 10.60.8.15 - GET http://update-check.example.info/api/v2/ping 200 512 "-" "python-requests/2.31"
+    2026-12-04 11:01:00 10.60.8.15 - GET http://update-check.example.info/api/v2/ping 200 512 "-" "python-requests/2.31"
+    2026-12-04 11:02:00 10.60.8.15 - GET http://update-check.example.info/api/v2/ping 200 512 "-" "python-requests/2.31"
+    2026-12-04 11:03:01 10.60.8.15 - GET http://update-check.example.info/api/v2/ping 200 512 "-" "python-requests/2.31"
+  choices:
+  - id: A
+    text: Normal Windows Update activity, because the domain name contains 'update' and all requests succeed
+    explanation: Incorrect. The name alone proves nothing, and Windows Update traffic does not look like this.
+  - id: B
+    text: A failed attack, because all responses were small
+    explanation: Incorrect. Small responses are typical of C2 check-ins; size does not imply failure.
+  - id: C
+    text: 'Possible beaconing: fixed 60-second interval, identical response size and a non-browser User-Agent'
+    explanation: Correct. Regular timing, constant 512-byte responses and a scripting User-Agent fit automated C2 polling.
+  - id: D
+    text: A human user refreshing a page every minute
+    explanation: Incorrect. A browser would send a browser User-Agent and fetch page resources.
+  answer:
+  - C
+  explanation: Treat lookalike names with suspicion. Confirm by finding the process on 10.60.8.15 that makes the requests.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0018
+  difficulty: hard
+  type: single
+  question: An explicit proxy is deployed, but an analyst sees firewall logs of a workstation connecting directly to external hosts on TCP 443. What does this indicate, and what control would close the gap?
+  choices:
+  - id: A
+    text: Nothing unusual; explicit proxies always pass HTTPS directly through the firewall
+    explanation: Incorrect. With an explicit proxy, HTTPS goes to the proxy via CONNECT, not directly.
+  - id: B
+    text: The proxy is inspecting the traffic in transparent mode and logging it as direct
+    explanation: Incorrect. Transparent interception would still produce proxy logs.
+  - id: C
+    text: The firewall logs are wrong because proxies hide all direct connections
+    explanation: Incorrect. Firewalls log what they forward; direct connections are real.
+  - id: D
+    text: Some software is bypassing the proxy; egress rules should allow web traffic only from the proxy
+    explanation: Correct. If the firewall permits direct outbound 443, malware can ignore the proxy setting. Restricting egress forces traffic through the proxy.
+  answer:
+  - D
+  explanation: Proxy logs only cover traffic that uses the proxy. Egress filtering makes the proxy the only exit for web traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two pieces of evidence from a proxy and other sources best confirm that a user actually downloaded a malicious file, rather than only attempting to? (Choose two.)
+  choices:
+  - id: A
+    text: A proxy entry with TCP_DENIED/403 for the URL
+    explanation: Incorrect. A denial shows the attempt failed.
+  - id: B
+    text: A proxy entry with status 200, a response size matching the file and an executable content type
+    explanation: Correct. Success status and plausible size show the content was delivered to the client.
+  - id: C
+    text: A DNS query for the domain with no further connection
+    explanation: Incorrect. Resolution alone does not prove a download.
+  - id: D
+    text: An endpoint event showing a file with the same hash written to the user's Downloads folder
+    explanation: Correct. Endpoint evidence confirms the file arrived on disk.
+  - id: E
+    text: A URL category of 'Malware' in the denied request
+    explanation: Incorrect. Category on a blocked request confirms risk, not delivery.
+  answer:
+  - B
+  - D
+  explanation: Impact assessment links network delivery (200 + size) with endpoint presence (file hash on disk, execution events).
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0020
+  difficulty: hard
+  type: single
+  question: 'A proxy log shows: ''GET http://intranet.corp.example.com/search?q=%27%20OR%201%3D1--'' 200 from an internal host. What is the decoded query string and what does it suggest?'
+  choices:
+  - id: A
+    text: q=' OR 1=1-- ; a SQL injection probe against the search parameter
+    explanation: Correct. %27 is a single quote, %20 a space, %3D an equals sign; ' OR 1=1-- is a classic SQLi tautology.
+  - id: B
+    text: q=<script> ; a cross-site scripting attempt that injects JavaScript into the search results page
+    explanation: Incorrect. There are no encoded angle brackets (%3C, %3E) in the string.
+  - id: C
+    text: q=../../etc/passwd ; a directory traversal attempt
+    explanation: Incorrect. No encoded dots or slashes are present.
+  - id: D
+    text: q=admin ; a harmless search for the word admin
+    explanation: Incorrect. The encoded characters do not decode to 'admin'.
+  answer:
+  - A
+  explanation: 'URL-decode before judging: %27 = '', %22 = ", %3C = <, %3E = >, %2F = /, %3D = =, %20 = space.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0021
+  difficulty: hard
+  type: single
+  question: In a TLS-inspecting proxy log, a request shows 'tls_inspection=bypass category=Financial Services'. Why might that be, and what is the analytical impact?
+  choices:
+  - id: A
+    text: The proxy failed to decrypt because financial websites use UDP only
+    explanation: Incorrect. Financial sites use TCP/HTTPS like others; the bypass is a policy choice.
+  - id: B
+    text: Policy exempts sensitive categories for privacy, so URL paths and content are not visible
+    explanation: Correct. Common practice exempts banking and health sites; those sessions appear only as host-level tunnels.
+  - id: C
+    text: Bypass means the request was blocked before decryption
+    explanation: Incorrect. Bypass means not decrypted, but still forwarded.
+  - id: D
+    text: The proxy decrypted the session and then deleted the log to protect the user
+    explanation: Incorrect. Bypassed sessions are logged; they are just not decrypted.
+  answer:
+  - B
+  explanation: 'Know your inspection exemptions: attackers may abuse categories that are exempt from decryption.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
+- id: ccnacbr-200-201-v1.2-4.1.d-q0022
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A user reports their browser 'downloaded an invoice'. Which conclusion is best supported by the proxy log?
+  exhibit: |
+    10:21:14 10.60.2.77 jdoe GET http://mail-link.example.org/r/8812 302 410 text/html cat=Uncategorized
+    10:21:15 10.60.2.77 jdoe GET http://invoice-portal.example.biz/doc/Invoice_8812.pdf.js 200 18344 application/javascript cat="Newly Registered Domain"
+  choices:
+  - id: A
+    text: The invoice was a normal PDF from the company's billing system
+    explanation: Incorrect. The content type is application/javascript, not application/pdf, and the domain is new.
+  - id: B
+    text: The proxy blocked the download, so no action is needed
+    explanation: Incorrect. Status 200 and 18 KB delivered show the download succeeded.
+  - id: C
+    text: The 'invoice' was a JavaScript file served from a recently registered domain after a redirect, and the host needs triage
+    explanation: Correct. The redirect, newly registered category and script content type contradict a normal PDF invoice.
+  - id: D
+    text: The user mistyped the URL, causing a 302
+    explanation: Incorrect. The 302 came from the first site's response, not user input.
+  answer:
+  - C
+  explanation: Script-based droppers (.js, .vbs, .hta) disguised as documents are common. Check whether the script ran on the endpoint.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://wiki.squid-cache.org/Features/LogFormat
+  - https://www.rfc-editor.org/rfc/rfc9110
+  source: original
