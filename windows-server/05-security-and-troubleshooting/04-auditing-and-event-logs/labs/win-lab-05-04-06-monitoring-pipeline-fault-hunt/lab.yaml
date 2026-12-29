@@ -1,0 +1,39 @@
+id: win-lab-05-04-06-monitoring-pipeline-fault-hunt
+title: "Monitoring Pipeline Fault Hunt - Silent Data Collector Sets, Broken Counter Alerts, Disabled PLA Log, System Insights Gaps and WAC Reachability"
+track: windows-server
+module: 05-security-and-troubleshooting/04-auditing-and-event-logs
+difficulty: expert
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 7.1.b data collector sets; 7.1.c Windows Admin Center monitoring; 7.1.d System Insights"
+  - "Confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:7.1.b"
+  - "az-802:7.1.c"
+  - "az-802:7.1.d"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "End state of lab 05-04-04 (Lab-Baseline, Lab-CpuAlert, System Insights on SRV01; WAC on MGMT01)"
+  - "Windows Server 2025 evaluation (180-day, free) x3"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  The monitoring for SRV01 looks configured but nothing reaches the on-call team. Six injected faults - a collector
+  that stops after one minute, an unreachable alert threshold, an alert without action, a disabled PLA log, System
+  Insights capabilities and schedules turned off and a WinRM rule that locks out the WAC gateway. Prove the pipeline end
+  to end with a synthetic load test and an answer key.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "AD DS, DNS, 10.0.100.10"}
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 evaluation + 20 GB data disk"
+    role: "Monitored server, 10.0.100.20"
+    config: scripts/Invoke-LabMonitoringFault.ps1
+  - {name: MGMT01, type: server, image: "Windows Server 2025 evaluation + Windows Admin Center", role: "WAC gateway, 10.0.100.30"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "MGMT01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}

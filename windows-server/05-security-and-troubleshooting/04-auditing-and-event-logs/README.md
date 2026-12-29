@@ -15,12 +15,16 @@
 - Build **Event Viewer custom views** and size/retain logs correctly.
 - Design **Windows Event Forwarding** (source-initiated subscriptions) to a **Windows Event Collector**.
 - Map events to troubleshooting questions: who locked out an account, who added a user to Domain Admins, who cleared a log.
+- Monitor with **Performance Monitor** and **data collector sets** (counter, trace, configuration, alert), and analyse logs with relog/PAL-style thresholds (AZ-802 7.1.a, 7.1.b).
+- Monitor servers and configure alerts with **Windows Admin Center** and analyse forecasts with **System Insights** (7.1.c, 7.1.d).
+- Troubleshoot **performance** (CPU, memory, disk, network) and **storage** problems with a repeatable method (7.2.e, 7.2.h).
 
 ## Exam Mapping
 
 | Track | Exam | Objective area | Coverage |
 |---|---|---|---|
 | **Modern** | AZ-802 | Monitor Windows Server (event logs, performance, Azure Monitor); configure auditing; troubleshoot AD and logon | Full module |
+| **Modern** | AZ-802 7.1.a–7.1.d, 7.2.e, 7.2.h | Performance Monitor, data collector sets, Windows Admin Center monitoring and alerts, System Insights, performance and storage troubleshooting | Sections 6–9; labs 05-04-04 to 05-04-06 |
 | **Legacy** | 70-742 | Configure advanced audit policies; monitor and audit AD DS | Audit policy, AD change auditing |
 | **Legacy** | 70-740 | Monitor server installations (Event Viewer, subscriptions) | Custom views, WEF |
 
@@ -163,6 +167,83 @@ Requirements for source-initiated over Kerberos:
    *Event Log Readers* group (GPO Restricted Groups/GPP), or append `(A;;0x1;;;NS)` to the Security channel access SDDL.
 5. Delivery optimisation: *Normal* (15 min batches), *Minimize Bandwidth* (6 h), *Minimize Latency* (30 s).
 
+### 6. Performance Monitor and data collector sets (7.1.a, 7.1.b)
+
+Performance Monitor (`perfmon.exe`) shows **counters** (`\Object(Instance)\Counter`) live or from logs (`.blg`).
+**Data collector sets (DCS)** group collectors and run on a schedule or on demand:
+
+| Collector type | Collects | Typical use |
+|---|---|---|
+| Performance counter | Counter samples at an interval | Baselines, capacity trends |
+| Event trace | ETW providers (kernel, SMB, DNS...) | Deep analysis with WPA |
+| Configuration | Registry keys, WMI, files | State at capture time |
+| **Performance counter alert** | Threshold on a counter | Action: log an event (Microsoft-Windows-Diagnosis-PLA/Operational **2031**), start another DCS, run a task |
+
+Built-in templates: *System Performance* and *System Diagnostics* (60 s, report with warnings). Command line:
+`logman create counter Baseline -c "\Processor(_Total)\% Processor Time" "\Memory\Available MBytes" -si 00:00:15 -f bincirc -max 512 -o C:\PerfLogs\Baseline`,
+`logman start|stop|query`, `relog in.blg -f csv -o out.csv`, `Get-Counter -ListSet *`. Remote collection needs the
+*Performance Log Users* group and firewall rules for *Performance Logs and Alerts*.
+
+Starting thresholds (investigate, do not alarm blindly):
+
+| Area | Counter | Investigate when |
+|---|---|---|
+| CPU | `\Processor(_Total)\% Processor Time`; `\System\Processor Queue Length` | > 85 % sustained; queue > 2 per core |
+| Memory | `\Memory\Available MBytes`; `\Memory\Pages/sec`; `\Memory\Committed Bytes` vs `Commit Limit` | < 10 % of RAM free; paging with low available memory |
+| Disk | `\LogicalDisk(*)\Avg. Disk sec/Read` and `/Write`; `Current Disk Queue Length`; `% Free Space` | > 20 ms (HDD) / > 5 ms (SSD) latency; < 15 % free |
+| Network | `\Network Interface(*)\Bytes Total/sec`; `Output Queue Length`; `\TCPv4\Segments Retransmitted/sec` | > 70 % link; queue > 2; rising retransmits |
+
+### 7. System Insights (7.1.d)
+
+System Insights (Windows Server 2019+) runs local machine-learning **forecasts** on performance data.
+
+| Capability | Forecasts |
+|---|---|
+| CPU capacity forecasting | CPU usage |
+| Networking capacity forecasting | Throughput per adapter |
+| Total storage consumption forecasting | All local volumes |
+| Volume consumption forecasting | Each volume |
+
+```powershell
+Add-WindowsFeature System-Insights -IncludeManagementTools
+Get-InsightsCapability
+Invoke-InsightsCapability -Name 'Volume consumption forecasting' -Confirm:$false
+Get-InsightsCapabilityResult -Name 'Volume consumption forecasting' -History
+Set-InsightsCapabilitySchedule -Name 'CPU capacity forecasting' -Daily -DaysOfWeek Monday -AtTime 03:00
+Set-InsightsCapabilityAction -Name 'Volume consumption forecasting' -Type Warning -Action C:\Ops\Expand-Volume.ps1 -ActionCredential (Get-Credential)
+```
+
+Results are *Ok*, *Warning*, *Critical*, *Error* or *None* (not enough data — forecasts need some days of history).
+Actions turn a forecast into automatic remediation; WAC has a *System Insights* tool for the same tasks.
+
+### 8. Windows Admin Center monitoring and alerts (7.1.c)
+
+| WAC tool | Use |
+|---|---|
+| Overview | Live CPU, memory, network charts; restart/shutdown |
+| Performance Monitor | Workspaces with counters from several servers side by side (saved per user) |
+| Events | Filter and export event logs remotely |
+| Processes / Services / Storage | Live drill-down, kill process, disk/volume state |
+| System Insights | Capabilities, forecasts, schedules, actions |
+| Azure Monitor / *Monitoring alerts* | Onboards the server to Azure Monitor (agent + Log Analytics workspace) and creates alert rules — WAC itself does not send alerts |
+
+On-premises-only alerting: PerfMon alert collectors (event 2031) or System Insights actions, forwarded with WEF.
+Hybrid alerting: Azure Monitor alerts on Log Analytics data (see module 06-06).
+
+### 9. Troubleshooting performance and storage (7.2.e, 7.2.h)
+
+Method: **define** the symptom (what, since when, who) → **baseline** comparison → **bottleneck** by resource (USE:
+utilisation, saturation, errors) → **process** level (`Get-Process | Sort CPU -Desc`, Resource Monitor, `Get-Counter
+'\Process(*)\% Processor Time'`) → **change** one thing → **measure** again.
+
+| Storage symptom | First checks |
+|---|---|
+| Volume full / growing fast | `Get-Volume`, System Insights volume forecast, shadow copy storage (`vssadmin list shadowstorage`), dedup GC |
+| High latency | `Avg. Disk sec/Transfer` per disk, `Get-StorageQoSFlow` (S2D/CSV), `Get-PhysicalDisk \| Get-StorageReliabilityCounter` |
+| Disk offline/read-only | `Get-Disk` (*OperationalStatus*, *IsReadOnly*), SAN policy `Get-StorageSetting`, System log *disk*/*Ntfs*/*storvsc* events |
+| Pool/space degraded | `Get-VirtualDisk`, `Get-StorageJob`, `Get-PhysicalDisk` health, `Repair-VirtualDisk` |
+| File system errors | `Repair-Volume -Scan`, `chkdsk /scan`, events 55/98 (*Ntfs*) |
+
 ## Configuration Reference
 
 ```powershell
@@ -288,6 +369,22 @@ Grant the NETWORK SERVICE account read access to the Security log, normally by a
 
 </details>
 
+**Q10.** A *Performance counter alert* fires but nobody notices. How can the alert reach your WEF collector?
+
+<details><summary>Answer</summary>
+
+Configure the alert action *Log an entry in the application event log*: it writes event 2031 to *Microsoft-Windows-Diagnosis-PLA/Operational*. Add that channel (event ID 2031) to the WEF subscription, or start a task that sends a notification.
+
+</details>
+
+**Q11.** `Get-InsightsCapabilityResult` shows status *None* on a newly built server. Why?
+
+<details><summary>Answer</summary>
+
+System Insights needs enough historical data before it can forecast; on a new server the capability has nothing to predict from yet.
+
+</details>
+
 ## Labs
 
 | Lab | Level | Purpose | Time |
@@ -295,6 +392,9 @@ Grant the NETWORK SERVICE account read access to the Security log, normally by a
 | [win-lab-05-04-advanced-audit-and-wef](labs/win-lab-05-04-advanced-audit-and-wef/README.md) | Fundamentals | Advanced audit policy by GPO, lockout and group-change investigation, source-initiated Windows Event Forwarding | 120 min |
 | [win-lab-05-04-02-perfmon-dcs-and-powershell-logging](labs/win-lab-05-04-02-perfmon-dcs-and-powershell-logging/README.md) | Intermediate | PerfMon baseline, data collector set alert forwarded as an event, System Insights, PowerShell logging and log sizing | 150 min |
 | [win-lab-05-04-03-incident-timeline-investigation](labs/win-lab-05-04-03-incident-timeline-investigation/README.md) | Advanced | Reconstruct a replayed intrusion and its CPU incident from local and forwarded events; contain and report | 180 min |
+| [win-lab-05-04-04-performance-baseline-and-wac-monitoring](labs/win-lab-05-04-04-performance-baseline-and-wac-monitoring/README.md) | Fundamentals | Baseline DCS with logman, counter alert to event 2031, WAC Performance Monitor workspace, System Insights, guided CPU/memory/disk/storage triage | 150 min |
+| [win-lab-05-04-05-performance-troubleshooting-tickets](labs/win-lab-05-04-05-performance-troubleshooting-tickets/README.md) | Intermediate | Four performance tickets (CPU runaway, memory leak, disk latency, network saturation) worked with WAC, PerfMon and Resource Monitor against a baseline | 150 min |
+| [win-lab-05-04-06-monitoring-pipeline-fault-hunt](labs/win-lab-05-04-06-monitoring-pipeline-fault-hunt/README.md) | Advanced | Six faults that silence monitoring: stopped DCS, wrong counter path, alert without action, PLA log disabled, System Insights schedule off, WAC gateway trust | 180 min |
 
 Reusable tooling: [Get-AcademyEventLogSummary.ps1](../../scripts/Get-AcademyEventLogSummary.ps1) in the [scripts library](../../scripts/README.md).
 
@@ -322,3 +422,8 @@ Reusable tooling: [Get-AcademyEventLogSummary.ps1](../../scripts/Get-AcademyEven
 Forwarding بنمط source-initiated حيث يرسل الخادم الأحداث إلى الـ Collector حسب GPO، مع إضافة حساب
 NETWORK SERVICE إلى مجموعة Event Log Readers ليتمكن من قراءة سجل الأمان، ثم يمكن إرسالها إلى SIEM
 مثل Microsoft Sentinel.
+
+**مراقبة الأداء:** نستخدم Performance Monitor ومجموعات جمع البيانات (Data Collector Sets) لبناء خط أساس للأداء وتنبيهات
+تكتب الحدث 2031، ونستخدم Windows Admin Center لعرض العدادات والأحداث والعمليات من عدة خوادم، أما التنبيهات المركزية فتتم
+عبر Azure Monitor. وتقدّم ميزة System Insights تنبؤات محلية لاستهلاك المعالج والشبكة والتخزين، ويمكن ربطها بسكربتات
+إصلاح تلقائية. ولحل مشكلات الأداء والتخزين نعرّف العَرَض، ونقارن بخط الأساس، ونحدد المورد المختنق ثم العملية المسببة.
