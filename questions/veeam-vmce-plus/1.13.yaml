@@ -1,0 +1,557 @@
+certification: veeam-vmce-plus
+topic: '1.13'
+questions:
+- id: veeam-vmce-plus-1.13-q0001
+  difficulty: easy
+  type: single
+  question: What is the purpose of the Veeam Plug-ins for Enterprise Applications?
+  choices:
+  - id: A
+    text: Convert databases into VMs for Instant Recovery
+    explanation: Incorrect. Plug-ins do not convert databases.
+  - id: B
+    text: Replace the database engine's own backup tools with image-level VM backups
+    explanation: Incorrect. The plug-ins integrate with native tools rather than replacing them.
+  - id: C
+    text: Send native database backups to Veeam repositories
+    explanation: Correct. DBAs keep their own tools.
+  - id: D
+    text: Monitor database performance from the Veeam ONE console
+    explanation: Incorrect. That is a monitoring task, not the plug-ins' role.
+  answer:
+  - C
+  explanation: The plug-ins let tools such as RMAN, SAP HANA backint or SQL Server native backup write to Veeam storage with
+    Veeam retention, encryption and copies.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0002
+  difficulty: easy
+  type: single
+  question: Which Oracle tool performs backup and restore when Veeam Plug-in for Oracle RMAN is used?
+  choices:
+  - id: A
+    text: Oracle Data Pump export utility
+    explanation: Incorrect. Data Pump makes logical exports, not RMAN backups.
+  - id: B
+    text: Veeam Agent for Linux in file-level mode
+    explanation: Incorrect. Agents do not use the RMAN plug-in.
+  - id: C
+    text: Oracle Enterprise Manager Cloud Control only
+    explanation: Incorrect. RMAN is the engine that uses the plug-in.
+  - id: D
+    text: Oracle RMAN
+    explanation: Correct. All backup and restore operations can run in the RMAN console.
+  answer:
+  - D
+  explanation: After configuration, RMAN's default device type changes from DISK to SBT_TAPE, handing media management to
+    the plug-in.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0003
+  difficulty: easy
+  type: single
+  question: Which interface does Veeam Plug-in for SAP HANA integrate with?
+  choices:
+  - id: A
+    text: Oracle RMAN SBT_TAPE channel
+    explanation: Incorrect. That is the Oracle RMAN plug-in.
+  - id: B
+    text: Microsoft VSS writer for SQL Server
+    explanation: Incorrect. That is used for application-aware processing.
+  - id: C
+    text: SAP BR*Tools for Oracle databases
+    explanation: Incorrect. That is the SAP on Oracle plug-in.
+  - id: D
+    text: SAP HANA backint
+    explanation: Correct. The plug-in acts as a backint backup tool.
+  answer:
+  - D
+  explanation: SAP HANA Studio or SQL commands start backups that the plug-in sends to a Veeam repository.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0004
+  difficulty: easy
+  type: single
+  question: Which of these is a Veeam Plug-in for Enterprise Applications?
+  choices:
+  - id: A
+    text: Veeam Plug-in for Cisco UCS Manager
+    explanation: Incorrect. No such enterprise application plug-in exists.
+  - id: B
+    text: Veeam Plug-in for Microsoft Exchange
+    explanation: Incorrect. Exchange is protected with image backups and Veeam Explorer.
+  - id: C
+    text: Veeam Plug-in for VMware vCenter
+    explanation: Incorrect. vCenter is protected as a VM, not by an application plug-in.
+  - id: D
+    text: Veeam Plug-in for IBM Db2
+    explanation: Correct. Db2 is one of the supported enterprise applications.
+  answer:
+  - D
+  explanation: The enterprise application plug-ins cover Oracle RMAN, SAP HANA, SAP on Oracle, Microsoft SQL Server, IBM Db2
+    and SAP MaxDB.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0005
+  difficulty: easy
+  type: single
+  question: Which Oracle RMAN device type does the Veeam plug-in configure as the default?
+  choices:
+  - id: A
+    text: SBT_TAPE
+    explanation: Correct. The plug-in takes control of media management.
+  - id: B
+    text: DISK
+    explanation: Incorrect. DISK is the native default before configuration.
+  - id: C
+    text: ASM
+    explanation: Incorrect. ASM is storage management, not an RMAN device type.
+  - id: D
+    text: FRA
+    explanation: Incorrect. FRA is a disk location, not a device type.
+  answer:
+  - A
+  explanation: Oracle DBAs keep running RMAN commands while data goes to Veeam repositories.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0006
+  difficulty: easy
+  type: single
+  question: In standalone mode, which TCP ports does the database server with Veeam Plug-in for Oracle RMAN use to reach the
+    backup server?
+  choices:
+  - id: A
+    text: 9392 and 9419
+    explanation: Incorrect. These are console and REST API ports.
+  - id: B
+    text: 10006 and 443
+    explanation: Correct. These are the default control ports.
+  - id: C
+    text: 2500 and 3300
+    explanation: Incorrect. These bound the data mover range.
+  - id: D
+    text: 1521 and 1522
+    explanation: Incorrect. These are common Oracle listener ports.
+  answer:
+  - B
+  explanation: Data goes directly from the database server to the repository or gateway on TCP 6162, bypassing the backup
+    server.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0007
+  difficulty: medium
+  type: multiple
+  question: Which plug-ins can VBR discover, deploy and manage centrally with application backup policies? (Choose two.)
+  choices:
+  - id: A
+    text: Veeam Plug-in for IBM Db2
+    explanation: Incorrect. It is used in standalone mode.
+  - id: B
+    text: Veeam Plug-in for SAP MaxDB
+    explanation: Incorrect. It is used in standalone mode.
+  - id: C
+    text: Veeam Plug-in for Microsoft SQL Server
+    explanation: Correct. It is supported for managed mode.
+  - id: D
+    text: Veeam Plug-in for Oracle RMAN
+    explanation: Correct. It is supported for managed mode.
+  - id: E
+    text: Veeam Plug-in for Kasten K10
+    explanation: Incorrect. This is not an enterprise application plug-in.
+  answer:
+  - C
+  - D
+  explanation: Managed mode covers SAP HANA, Oracle RMAN, SAP on Oracle and Microsoft SQL Server.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0008
+  difficulty: medium
+  type: single
+  question: In standalone mode, which path does plug-in backup data take?
+  choices:
+  - id: A
+    text: Through a WAN accelerator in every case
+    explanation: Incorrect. WAN acceleration is not required.
+  - id: B
+    text: Through Enterprise Manager on TCP 9443
+    explanation: Incorrect. Enterprise Manager is not in the data path.
+  - id: C
+    text: Directly to the repository or gateway on TCP 6162
+    explanation: Correct. It bypasses the backup server.
+  - id: D
+    text: Through the backup server on TCP 10006 first, then to the repository
+    explanation: Incorrect. 10006 is used for control traffic.
+  answer:
+  - C
+  explanation: Size the network between database servers and repositories accordingly; the backup server handles control only.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0009
+  difficulty: medium
+  type: single
+  question: What does an application backup policy define in managed mode?
+  choices:
+  - id: A
+    text: The RMAN catalog schema used by each database
+    explanation: Incorrect. RMAN catalog design is a DBA task.
+  - id: B
+    text: Schedule, retention and log backup settings
+    explanation: Correct. Settings apply at computer, system or database level.
+  - id: C
+    text: The VM snapshot method used for each database host
+    explanation: Incorrect. Plug-ins do not take VM snapshots.
+  - id: D
+    text: Which VBR console users may log in
+    explanation: Incorrect. That is configured in Users and Roles.
+  answer:
+  - B
+  explanation: Computers are discovered through protection groups and the plug-in is deployed from VBR.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0010
+  difficulty: medium
+  type: single
+  question: Which plug-in backups can be copied by a backup copy job?
+  choices:
+  - id: A
+    text: Only SQL Server plug-in backups, in periodic copy mode
+    explanation: Incorrect. Plug-in backups are listed for immediate copy.
+  - id: B
+    text: Plug-in backups, in immediate copy mode
+    explanation: Correct. Enterprise plug-in backups are in the immediate list.
+  - id: C
+    text: Only backups made by managed plug-ins, in periodic mode
+    explanation: Incorrect. The mode listed is immediate copy.
+  - id: D
+    text: None; plug-in backups cannot be copied by VBR jobs
+    explanation: Incorrect. Backup copy supports them.
+  answer:
+  - B
+  explanation: Backup copy jobs for enterprise application backups follow the source points as they appear.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0011
+  difficulty: medium
+  type: single
+  question: A DBA needs to restore an Oracle database from a backup owned by another server's plug-in. What can the Backup
+    Administrator provide?
+  choices:
+  - id: A
+    text: A recovery token for that backup
+    explanation: Correct. It grants access to a specific backup.
+  - id: B
+    text: A new licence key for the target server
+    explanation: Incorrect. Licensing does not grant backup access.
+  - id: C
+    text: The repository server's local administrator password
+    explanation: Incorrect. Sharing admin passwords is not the method.
+  - id: D
+    text: A copy of the configuration database
+    explanation: Incorrect. The database is not used for this.
+  answer:
+  - A
+  explanation: Recovery tokens allow secure restore of a database by users who are not the backup owner.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0012
+  difficulty: medium
+  type: single
+  question: Which statement about plug-in licensing is correct?
+  choices:
+  - id: A
+    text: Each database on a protected server needs its own licence instance
+    explanation: Incorrect. Licensing is per installed instance.
+  - id: B
+    text: Plug-ins never consume licence instances
+    explanation: Incorrect. Protected instances consume licences.
+  - id: C
+    text: Licences are assigned only by Veeam Support
+    explanation: Incorrect. Assignment is done by the administrator.
+  - id: D
+    text: Admins can assign or revoke instances per installed plug-in
+    explanation: Correct. This is done in the License window.
+  answer:
+  - D
+  explanation: The "Allow unlicensed agents to consume instances" option controls automatic consumption.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0013
+  difficulty: medium
+  type: single
+  question: Which plug-in integrates with SAP BR*Tools (BRBACKUP, BRARCHIVE)?
+  choices:
+  - id: A
+    text: Veeam Plug-in for Oracle RMAN
+    explanation: Incorrect. It uses RMAN directly.
+  - id: B
+    text: Veeam Plug-in for SAP on Oracle
+    explanation: Correct. It works with BR*Tools.
+  - id: C
+    text: Veeam Plug-in for SAP HANA
+    explanation: Incorrect. It uses the backint interface.
+  - id: D
+    text: Veeam Plug-in for SAP MaxDB
+    explanation: Incorrect. It protects MaxDB databases.
+  answer:
+  - B
+  explanation: SAP systems running on Oracle use BR*Tools; the plug-in plugs Veeam storage into that workflow.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0014
+  difficulty: medium
+  type: single
+  question: How are Veeam Plug-in for Oracle RMAN backups restored?
+  choices:
+  - id: A
+    text: Only by Veeam Support
+    explanation: Incorrect. Restores are self-service.
+  - id: B
+    text: With Instant Recovery of the Oracle host from the plug-in backup
+    explanation: Incorrect. Plug-in backups are not VM images.
+  - id: C
+    text: With RMAN, or with Veeam Explorer for Oracle
+    explanation: Correct. Both can use plug-in backups.
+  - id: D
+    text: With guest file restore of datafiles
+    explanation: Incorrect. Datafiles are not stored as files.
+  answer:
+  - C
+  explanation: RMAN RESTORE and RECOVER commands read from the plug-in channel; point-in-time recovery uses SET UNTIL.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0015
+  difficulty: medium
+  type: single
+  question: Which statement about protecting MongoDB in VBR v13 is correct?
+  choices:
+  - id: A
+    text: MongoDB can only be protected by agent file-level backups of its data path
+    explanation: Incorrect. VBR offers MongoDB backup.
+  - id: B
+    text: MongoDB uses Veeam Plug-in for Oracle RMAN
+    explanation: Incorrect. RMAN is for Oracle.
+  - id: C
+    text: VBR offers MongoDB Backup with application backup policies
+    explanation: Correct. Backups go to Veeam repositories.
+  - id: D
+    text: MongoDB uses the SAP HANA backint plug-in
+    explanation: Incorrect. Backint is SAP HANA-specific.
+  answer:
+  - C
+  explanation: MongoDB Backup appears among the backup types supported by backup copy and Veeam Explorer for MongoDB.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0016
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. RMAN fails right after a VBR upgrade. What is the most likely cause?
+  exhibit: |
+    RMAN> BACKUP DATABASE PLUS ARCHIVELOG;
+    ORA-19554: error allocating device, device type: SBT_TAPE
+    ORA-27211: Failed to load Media Management Library
+    Plug-in version: 12.3   Backup server: 13.1
+  choices:
+  - id: A
+    text: The Oracle listener port is blocked
+    explanation: Incorrect. Listener issues give other errors.
+  - id: B
+    text: SBT_TAPE needs a physical tape drive attached to the database server
+    explanation: Incorrect. SBT_TAPE is an API, not a tape drive.
+  - id: C
+    text: The repository is immutable
+    explanation: Incorrect. Immutability does not stop library loading.
+  - id: D
+    text: The plug-in is older than the backup server supports
+    explanation: Correct. Upgrade plug-ins with VBR.
+  answer:
+  - D
+  explanation: VBR 13.1 supports plug-ins from version 13 only; also check the SBT_LIBRARY path in CONFIGURE CHANNEL.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0017
+  difficulty: hard
+  type: single
+  question: A team wants central schedules and retention for Oracle and also protects IBM Db2. Which design fits?
+  choices:
+  - id: A
+    text: Managed mode for Oracle, standalone for Db2
+    explanation: Correct. Db2 is not in managed mode.
+  - id: B
+    text: Image backup of both VMs with no plug-ins
+    explanation: Incorrect. Loses native database consistency.
+  - id: C
+    text: Standalone for Oracle, managed for Db2
+    explanation: Incorrect. This reverses the supported modes.
+  - id: D
+    text: Managed mode for both through one protection group
+    explanation: Incorrect. Db2 cannot be managed centrally.
+  answer:
+  - A
+  explanation: Use the plug-in configuration tools on Db2 servers and protection groups with policies for Oracle.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two statements about the standalone Oracle RMAN plug-in are correct? (Choose two.)
+  choices:
+  - id: A
+    text: It only runs on Windows
+    explanation: Incorrect. It supports several OSes.
+  - id: B
+    text: RMAN scripts or DBA schedulers start backups
+    explanation: Correct. The backup server does not schedule them.
+  - id: C
+    text: It sends data through the backup server
+    explanation: Incorrect. Data goes directly to the repository.
+  - id: D
+    text: It is configured with the plug-in config tool
+    explanation: Correct. For example OracleRMANConfigTool --wizard.
+  - id: E
+    text: VBR deploys it through a protection group
+    explanation: Incorrect. That is managed mode.
+  answer:
+  - B
+  - D
+  explanation: Standalone mode keeps control with the DBA while storing backups in Veeam repositories.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0019
+  difficulty: hard
+  type: multiple
+  question: Which statements about Veeam Plug-in for Oracle RMAN on Windows are correct? (Choose two.)
+  choices:
+  - id: A
+    text: It requires Oracle Enterprise Manager to run backups
+    explanation: Incorrect. RMAN runs the backups.
+  - id: B
+    text: It replaces RMAN with a Veeam scheduler
+    explanation: Incorrect. RMAN is still used.
+  - id: C
+    text: A configuration wizard changes RMAN settings
+    explanation: Correct. Original RMAN settings are saved first.
+  - id: D
+    text: It stores backups only in the Oracle FRA
+    explanation: Incorrect. Backups go to Veeam repositories.
+  - id: E
+    text: The plug-in compresses backups before transfer
+    explanation: Correct. Data is compressed and sent to the repository.
+  answer:
+  - C
+  - E
+  explanation: On Windows the Veeam RMAN Configuration Wizard creates the plug-in configuration; on Linux and Unix the OracleRMANConfigTool
+    does the same.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0020
+  difficulty: hard
+  type: single
+  question: A Veeam administrator does not want new database servers with plug-ins to consume licences automatically. What
+    should they change?
+  choices:
+  - id: A
+    text: Switch the plug-ins to SBT_TAPE device type
+    explanation: Incorrect. Device type does not affect licensing.
+  - id: B
+    text: Remove the plug-in protection group from the console
+    explanation: Incorrect. Discovery is not the licence control.
+  - id: C
+    text: Clear "Allow unlicensed agents to consume instances"
+    explanation: Correct. Then assign instances manually.
+  - id: D
+    text: Disable the Veeam Data Mover service on the repository
+    explanation: Incorrect. Backups would fail instead.
+  answer:
+  - C
+  explanation: Instances can be assigned or revoked per installed plug-in in the License window, Instances tab.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0021
+  difficulty: hard
+  type: single
+  question: Why would an organisation choose a Veeam Plug-in over application-aware VM backups for a large SAP HANA system?
+  choices:
+  - id: A
+    text: DBAs keep backint control with Veeam storage
+    explanation: Correct. Native consistency and logs remain.
+  - id: B
+    text: VM snapshots are faster for large memory systems
+    explanation: Incorrect. Large in-memory databases favour native tools.
+  - id: C
+    text: Plug-ins remove the need for log backups
+    explanation: Incorrect. Log backups remain part of the process.
+  - id: D
+    text: Plug-ins avoid licence consumption
+    explanation: Incorrect. Protected instances consume licences.
+  answer:
+  - A
+  explanation: The plug-in combines the database's native backup interface with Veeam retention, immutability and backup copy.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
+- id: veeam-vmce-plus-1.13-q0022
+  difficulty: medium
+  type: single
+  question: Which Veeam component restores SQL Server databases from Veeam Plug-in for Microsoft SQL Server backups using
+    a GUI?
+  choices:
+  - id: A
+    text: Veeam Explorer for Microsoft SQL Server
+    explanation: Correct. It can work with plug-in backups.
+  - id: B
+    text: Veeam Explorer for Active Directory
+    explanation: Incorrect. It restores AD objects.
+  - id: C
+    text: Veeam Explorer for Microsoft Exchange
+    explanation: Incorrect. It restores mailbox items.
+  - id: D
+    text: Veeam ONE Reporter
+    explanation: Incorrect. It reports; it does not restore.
+  answer:
+  - A
+  explanation: Plug-in backups can also be restored with SQL Server native tools such as SSMS.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html
+  source: original
