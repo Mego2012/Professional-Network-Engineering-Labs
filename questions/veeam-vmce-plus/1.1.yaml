@@ -1,0 +1,578 @@
+certification: veeam-vmce-plus
+topic: '1.1'
+questions:
+- id: veeam-vmce-plus-1.1-q0001
+  difficulty: easy
+  type: single
+  question: In the 3-2-1 rule described in the Veeam documentation, what does the "2" require?
+  choices:
+  - id: A
+    text: Two separate encryption passwords configured for every backup job
+    explanation: Incorrect. Encryption is a separate control and is not part of the 3-2-1 rule.
+  - id: B
+    text: At least two different types of media for the copies
+    explanation: Correct. The rule asks for two media types, for example local disk and cloud.
+  - id: C
+    text: Two backup servers in separate sites
+    explanation: Incorrect. The rule counts copies and media, not backup servers.
+  - id: D
+    text: Two restore points kept per day
+    explanation: Incorrect. Retention is configured per job and is not what the digit means.
+  answer:
+  - B
+  explanation: The 3-2-1 rule asks for three copies of the data (production plus two backups), on two different media types,
+    with one copy off-site.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0002
+  difficulty: easy
+  type: single
+  question: A design keeps production data, one backup on a local repository and one backup copy in a remote site on object
+    storage. Which part of the 3-2-1 rule does the remote copy satisfy?
+  choices:
+  - id: A
+    text: 'The "3": three backup jobs'
+    explanation: Incorrect. The "3" counts copies of the data, not jobs.
+  - id: B
+    text: 'The second "1": one immutable copy'
+    explanation: Incorrect. Being remote does not by itself make the copy immutable or offline.
+  - id: C
+    text: 'The "1": one copy kept off-site'
+    explanation: Correct. A copy in another location protects against the loss of the primary site.
+  - id: D
+    text: 'The "0": zero verification errors'
+    explanation: Incorrect. The "0" is an extension of the rule and refers to verified recoverability.
+  answer:
+  - C
+  explanation: The off-site copy is the "1" of 3-2-1. The extended 3-2-1-1-0 version adds an offline, air-gapped or immutable
+    copy and zero errors after recovery verification.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0003
+  difficulty: easy
+  type: single
+  question: In the extended 3-2-1-1-0 approach, what does the final "0" stand for?
+  choices:
+  - id: A
+    text: Zero errors after automated recovery verification
+    explanation: Correct. Verified restores (for example with SureBackup) prove the backups are usable.
+  - id: B
+    text: Zero copies kept on the production site
+    explanation: Incorrect. The design keeps a local copy for fast restores.
+  - id: C
+    text: Zero administrator accounts left on the repository host after deployment
+    explanation: Incorrect. Accounts are needed to manage repositories; the digit does not refer to them.
+  - id: D
+    text: Zero data loss for every workload
+    explanation: Incorrect. No backup design promises zero data loss; RPO is always greater than zero for backups.
+  answer:
+  - A
+  explanation: The "0" means the backups were tested and recovered without errors. In VBR this is delivered by SureBackup
+    jobs, health checks and content scans.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0004
+  difficulty: easy
+  type: single
+  question: Which VBR feature mainly delivers the second "1" (offline, air-gapped or immutable copy) of 3-2-1-1-0 on disk-based
+    storage?
+  choices:
+  - id: A
+    text: Guest file system indexing
+    explanation: Incorrect. Indexing builds a file catalog; it does not protect files from deletion.
+  - id: B
+    text: Immutable backups on a hardened or object repository
+    explanation: Correct. Immutable files cannot be changed or deleted until the period ends.
+  - id: C
+    text: Network traffic encryption
+    explanation: Incorrect. Encrypting traffic protects data in transit, not the stored copy against deletion.
+  - id: D
+    text: Application-aware processing with transaction log truncation
+    explanation: Incorrect. AAP makes backups consistent; it does not make them immutable.
+  answer:
+  - B
+  explanation: Hardened (Linux) repositories, object storage with Object Lock and some deduplicating appliances support immutability,
+    which gives the immutable copy on disk.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0005
+  difficulty: easy
+  type: single
+  question: What is the recovery point objective (RPO) of a workload?
+  choices:
+  - id: A
+    text: The maximum acceptable time to restore the service
+    explanation: Incorrect. That is the recovery time objective (RTO).
+  - id: B
+    text: The size of the latest restore point
+    explanation: Incorrect. RPO is a time value, not a data size.
+  - id: C
+    text: The number of restore points kept in the repository
+    explanation: Incorrect. That is retention, not RPO.
+  - id: D
+    text: The maximum acceptable data loss measured in time
+    explanation: Correct. RPO describes how far back in time the restored data may be.
+  answer:
+  - D
+  explanation: RPO is driven by how often data is protected (backup, replication or CDP frequency). RTO is how long recovery
+    may take.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0006
+  difficulty: easy
+  type: single
+  question: Which Veeam technology is aimed at the lowest RPO, in the range of seconds, for VMware vSphere VMs?
+  choices:
+  - id: A
+    text: Forward incremental backup job
+    explanation: Incorrect. Scheduled backups typically give an RPO of hours or a day.
+  - id: B
+    text: Snapshot-based replication job
+    explanation: Incorrect. Replication jobs run on a schedule; Veeam recommends them for RPOs of hours.
+  - id: C
+    text: Backup copy job in periodic mode
+    explanation: Incorrect. Periodic copy runs once per interval and gives an RPO of hours.
+  - id: D
+    text: Continuous data protection (CDP)
+    explanation: Correct. CDP replicates I/O continuously and gives near-zero RPO.
+  answer:
+  - D
+  explanation: CDP uses vSphere APIs for I/O filtering and does not create snapshots, which allows an RPO of seconds. Snapshot-based
+    replication is recommended for RPOs of hours.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0007
+  difficulty: medium
+  type: single
+  question: A company has one VBR repository in the same rack as the hypervisor hosts. Which risk does this design leave open
+    that a 3-2-1 design closes?
+  choices:
+  - id: A
+    text: A site-level disaster destroys production and the only backup together
+    explanation: Correct. Without an off-site copy, one event can remove every copy of the data.
+  - id: B
+    text: Incremental backups can no longer use changed block tracking on the hosts
+    explanation: Incorrect. CBT/RCT work regardless of where the repository is.
+  - id: C
+    text: Restores cannot use Instant Recovery
+    explanation: Incorrect. Instant Recovery works from a local repository and is often fastest there.
+  - id: D
+    text: Application-consistent backups cannot be created
+    explanation: Incorrect. Consistency depends on guest processing, not repository location.
+  answer:
+  - A
+  explanation: The Veeam documentation explains that the primary backup may be destroyed together with production data; a
+    second backup in another location is needed.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0008
+  difficulty: medium
+  type: single
+  question: Why does Veeam guidance treat a replica as a complement to backups rather than a replacement for them?
+  choices:
+  - id: A
+    text: Replicas can only be created for physical servers
+    explanation: Incorrect. Replication protects VMs; agents protect physical servers.
+  - id: B
+    text: Replicas are stored compressed and must be decompressed
+    explanation: Incorrect. Replica disks are stored uncompressed in native format.
+  - id: C
+    text: Replicas cannot be powered on without a restore first
+    explanation: Incorrect. Replicas are in a ready-to-start state; that is their main benefit.
+  - id: D
+    text: Replicas keep little history and copy bad writes too
+    explanation: Correct. A replica gives fast RTO but little history and no protection from bad writes.
+  answer:
+  - D
+  explanation: Replication minimises RTO, but long retention, immutability and verified history come from backups. Ransomware
+    writes are replicated like any other change.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0009
+  difficulty: medium
+  type: single
+  question: Which statement about immutability in VBR is correct?
+  choices:
+  - id: A
+    text: Immutable backups cannot be deleted from VBR until the immutability period expires
+    explanation: Correct. The product does not support deleting immutable backups before expiry.
+  - id: B
+    text: A second administrator can approve early deletion of immutable files with four-eyes authorization
+    explanation: Incorrect. The documentation states immutable files cannot be deleted even with four-eyes authorization.
+  - id: C
+    text: Immutability encrypts the backup files with AES-256
+    explanation: Incorrect. Immutability prevents change and deletion; encryption is a separate setting.
+  - id: D
+    text: Immutability is available for every SMB share repository
+    explanation: Incorrect. SMB shares are not in the list of repository types that support immutability.
+  answer:
+  - A
+  explanation: Immutability can be enabled for hardened repositories, object storage repositories, scale-out repositories,
+    and supported Dell Data Domain and HPE StoreOnce appliances.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0010
+  difficulty: medium
+  type: single
+  question: An auditor asks for proof that the backups of a business application are recoverable, not only that the jobs succeeded.
+    Which VBR capability provides this evidence?
+  choices:
+  - id: A
+    text: Enabling compression level Optimal
+    explanation: Incorrect. Compression affects size, not recoverability evidence.
+  - id: B
+    text: A SureBackup job with application tests
+    explanation: Correct. Full recoverability testing starts machines from backup and tests live applications.
+  - id: C
+    text: Enabling guest file system indexing
+    explanation: Incorrect. Indexing supports file search, not recovery testing.
+  - id: D
+    text: The job session report showing the Success status
+    explanation: Incorrect. A successful job proves data was written, not that it can be restored and started.
+  answer:
+  - B
+  explanation: SureBackup in Full recoverability testing mode runs machines in an isolated environment directly from backup
+    and performs heartbeat, ping and application tests.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0011
+  difficulty: medium
+  type: multiple
+  question: Which two items belong to a Veeam-aligned protection strategy against ransomware that targets backups? (Choose
+    two.)
+  choices:
+  - id: A
+    text: Store all backups on SMB shares for easy access
+    explanation: Incorrect. SMB shares are the most exposed repository type and are not immutable.
+  - id: B
+    text: Isolate the backup server and protect its accounts with MFA
+    explanation: Correct. Stolen production credentials then do not give control over backups.
+  - id: C
+    text: Join the backup server to the production domain for single sign-on
+    explanation: Incorrect. Sharing the production domain gives an attacker a path to the backup server.
+  - id: D
+    text: Keep at least one copy on immutable or offline storage
+    explanation: Correct. An attacker with backup admin rights cannot delete immutable or air-gapped copies.
+  - id: E
+    text: Disable backup encryption to speed up restores
+    explanation: Incorrect. Encryption protects confidentiality and does not stop recovery when keys are managed.
+  answer:
+  - B
+  - D
+  explanation: Ransomware operators look for the backup console and repositories first. Immutable/offline copies plus a hardened,
+    isolated backup server with MFA limit what they can destroy.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0012
+  difficulty: medium
+  type: single
+  question: A team must decide how long backup copies are needed for compliance (seven years for month-end data). Which VBR
+    mechanism is designed for this?
+  choices:
+  - id: A
+    text: Instant Recovery with a long cache
+    explanation: Incorrect. Instant Recovery is a restore method, not a retention policy.
+  - id: B
+    text: Short-term retention of 2,555 days on the primary backup job
+    explanation: Incorrect. Short-term retention for years would keep every daily point and waste space.
+  - id: C
+    text: GFS flags on full backups
+    explanation: Correct. GFS keeps selected fulls for weeks, months or years.
+  - id: D
+    text: Replication with 2,555 restore points
+    explanation: Incorrect. Replica restore points are snapshots or checkpoints and are not meant for years of history.
+  answer:
+  - C
+  explanation: Long-term (GFS) retention marks existing full backups with W, M or Y flags. They are kept for the configured
+    period without creating special new files.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0013
+  difficulty: medium
+  type: single
+  question: Which statement best describes the role of the backup copy job in a data protection strategy?
+  choices:
+  - id: A
+    text: It converts backups into running replicas at the DR site
+    explanation: Incorrect. That is replication (or replication from backup), not backup copy.
+  - id: B
+    text: It reads data from production VMs a second time
+    explanation: Incorrect. Backup copy reads from the source repository and does not touch production.
+  - id: C
+    text: It copies backups to other repositories with separate retention
+    explanation: Correct. Backup copy implements the extra copies and off-site parts of 3-2-1.
+  - id: D
+    text: It moves the primary backup chain to the target and then deletes the source chain
+    explanation: Incorrect. A backup copy is a copy; the source chain stays.
+  answer:
+  - C
+  explanation: Backup copy reads blocks from the source repository and writes them in the same format to a target repository.
+    It needs no new VM or VSS snapshots.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0014
+  difficulty: medium
+  type: single
+  question: A CFO asks why the backup administrators also need a tested configuration backup of the backup server. What is
+    the strongest reason?
+  choices:
+  - id: A
+    text: The configuration backup is required for SureBackup to run
+    explanation: Incorrect. SureBackup does not depend on configuration backups.
+  - id: B
+    text: The configuration backup contains all VM data
+    explanation: Incorrect. It holds configuration and metadata, not the backup data itself.
+  - id: C
+    text: Rebuilding all jobs and settings by hand after server loss would take too long
+    explanation: Correct. The configuration database holds jobs, infrastructure and restore point metadata.
+  - id: D
+    text: The configuration backup replaces the need for backup copy jobs to a second site
+    explanation: Incorrect. It protects settings only; data copies are still needed.
+  answer:
+  - C
+  explanation: Losing the backup server does not destroy the backups, but rebuilding it quickly requires the configuration
+    backup, which Veeam recommends taking regularly.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0015
+  difficulty: medium
+  type: single
+  question: Which combination best matches a workload that needs an RTO of minutes with full performance and an RPO of about
+    one hour, on Hyper-V?
+  choices:
+  - id: A
+    text: CDP policy plus backups
+    explanation: Incorrect. CDP is available only for VMware vSphere, not Hyper-V.
+  - id: B
+    text: Hourly VM replication to a DR host plus regular backups
+    explanation: Correct. Replicas give fast failover; backups provide history.
+  - id: C
+    text: Monthly GFS backups to the archive tier
+    explanation: Incorrect. Archive tier restores need preparation and give very long RTOs.
+  - id: D
+    text: Daily backup with full VM restore
+    explanation: Incorrect. A full restore takes hours and daily backups give an RPO of a day.
+  answer:
+  - B
+  explanation: Replication keeps a ready-to-start VM at the target, giving an RTO of minutes; backups add retention and immutability.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0016
+  difficulty: medium
+  type: single
+  question: What is the main reason to keep the primary backup repository close to the production workloads, even when an
+    off-site copy exists?
+  choices:
+  - id: A
+    text: Fast day-to-day restores and Instant Recovery
+    explanation: Correct. Most restores are day-to-day and benefit from a fast, nearby repository.
+  - id: B
+    text: Backup copy jobs cannot read source backups from repositories located in another site
+    explanation: Incorrect. Backup copy jobs read from repositories in any location reachable by the data movers.
+  - id: C
+    text: Off-site copies cannot be restored directly
+    explanation: Incorrect. Backup copies have the same format and can be used for restores.
+  - id: D
+    text: Immutability works only on local disks
+    explanation: Incorrect. Object storage also supports immutability.
+  answer:
+  - A
+  explanation: The primary copy serves RTO; the secondary copies serve resilience. Instant Recovery performance depends on
+    repository speed.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0017
+  difficulty: hard
+  type: single
+  question: A design uses a hardened repository with 30-day immutability as the only backup, in the same data centre as production.
+    Which part of 3-2-1-1-0 is still missing?
+  choices:
+  - id: A
+    text: Application-consistent processing
+    explanation: Incorrect. Consistency is a job setting and not a 3-2-1-1-0 digit.
+  - id: B
+    text: Three backup jobs per VM
+    explanation: Incorrect. The rule counts copies of data, not jobs.
+  - id: C
+    text: An off-site copy on a second media type
+    explanation: Correct. Immutability protects against deletion but not against losing the site.
+  - id: D
+    text: An immutable copy
+    explanation: Incorrect. The hardened repository already provides immutability.
+  answer:
+  - C
+  explanation: One immutable copy in the same room covers the second "1" but not the "2" (media) or the first "1" (off-site).
+    A backup copy to object storage or a remote site closes the gap.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0018
+  difficulty: hard
+  type: single
+  question: Which threat is NOT mitigated by a correctly built hardened repository with immutability?
+  choices:
+  - id: A
+    text: Stolen repository credentials taken from VBR
+    explanation: Incorrect. Single-use credentials are not stored in VBR.
+  - id: B
+    text: An attacker with root access to the repository host console
+    explanation: Correct. Root on the host can bypass the protection; physical and console access must be controlled.
+  - id: C
+    text: An administrator who reduces retention in the job
+    explanation: Incorrect. Retention cannot remove files that are still immutable.
+  - id: D
+    text: A compromised backup server that sends deletion requests for backup files during the immutability period
+    explanation: Incorrect. The backup server cannot delete immutable files before expiry.
+  answer:
+  - B
+  explanation: The hardened repository protects against remote and backup-server-level attacks. Root access on the host, hardware
+    destruction or already-infected data need other controls.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0019
+  difficulty: hard
+  type: single
+  question: A company wants an RPO of 15 seconds for a vSphere database VM and must also keep 90 days of history that ransomware
+    cannot alter. Which design meets both?
+  choices:
+  - id: A
+    text: A CDP policy for the VM plus backups to an immutable repository
+    explanation: Correct. CDP gives the RPO; immutable backups keep protected history.
+  - id: B
+    text: A backup job every 15 seconds to a hardened repository
+    explanation: Incorrect. Backup jobs are not designed to run at that frequency.
+  - id: C
+    text: A CDP policy with long-term restore points kept for 90 days
+    explanation: Incorrect. CDP replicas are not immutable backups and replicate malicious writes.
+  - id: D
+    text: An hourly replication job with 90 restore points
+    explanation: Incorrect. Hourly replication cannot meet a 15-second RPO.
+  answer:
+  - A
+  explanation: Each technology covers a different requirement. CDP gives near-zero RPO, and backups on immutable storage give
+    tamper-proof history.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0020
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. Which change best aligns this design with 3-2-1-1-0?
+  exhibit: |
+    Workload: 120 Hyper-V VMs, site HQ only
+    Job BJ-ALL  -> REPO-HQ (Windows ReFS, same site)   retention 14 days
+    Copy  BCJ-1 -> NAS-HQ  (SMB share, same site)      retention 30 days
+    SureBackup  -> none
+  choices:
+  - id: A
+    text: Add a second backup job to REPO-HQ
+    explanation: Incorrect. A second copy on the same repository adds no resilience.
+  - id: B
+    text: Enable guest indexing on all VMs
+    explanation: Incorrect. Indexing helps file search but does not change the protection level.
+  - id: C
+    text: Increase BJ-ALL retention to 60 days and BCJ-1 retention to 365 days
+    explanation: Incorrect. Longer retention does not add a site, media type or immutability.
+  - id: D
+    text: Copy off-site to immutable object storage and add SureBackup
+    explanation: Correct. This adds off-site, immutable and verified copies in one change set.
+  answer:
+  - D
+  explanation: The current copies are all on site and none are immutable or verified. An off-site immutable copy covers the
+    "1" and "1", and SureBackup provides the "0".
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0021
+  difficulty: hard
+  type: multiple
+  question: Which two statements correctly describe how the "0" of 3-2-1-1-0 can be produced in VBR v13? (Choose two.)
+  choices:
+  - id: A
+    text: SureBackup Full recoverability testing boots machines in a virtual lab and runs tests
+    explanation: Correct. This proves the workloads start and their applications respond.
+  - id: B
+    text: A job that ends with the Success status proves zero restore errors
+    explanation: Incorrect. A successful backup session does not prove the data can be restored.
+  - id: C
+    text: Enabling immutability proves restores will succeed
+    explanation: Incorrect. Immutability prevents deletion; it does not test recoverability.
+  - id: D
+    text: Replication automatically verifies every restore point
+    explanation: Incorrect. Replication does not include automatic recoverability testing.
+  - id: E
+    text: SureBackup Backup verification and content scan only checks integrity and content without a virtual lab
+    explanation: Correct. This mode verifies backup integrity and scans for malware or unwanted data.
+  answer:
+  - A
+  - E
+  explanation: The two SureBackup modes are the VBR tools for verified recoverability. The content-scan mode does not need
+    a virtual lab or application group.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
+- id: veeam-vmce-plus-1.1-q0022
+  difficulty: hard
+  type: single
+  question: A design review finds that the backup server, its configuration backup target and the only repository are on the
+    same Windows host. What is the most important improvement?
+  choices:
+  - id: A
+    text: Switch the configuration backup schedule to hourly
+    explanation: Incorrect. Frequency does not help if the target is lost with the server.
+  - id: B
+    text: Target a separate immutable or off-site repository
+    explanation: Correct. Losing the host would otherwise remove the server and its recovery data together.
+  - id: C
+    text: Protect the backup server with an hourly VM replication job to a second Hyper-V host in the same room
+    explanation: Incorrect. Veeam advises against backing up or replicating the backup server with its own jobs; use configuration
+      backup.
+  - id: D
+    text: Disable encryption for the configuration backup
+    explanation: Incorrect. Encryption is needed to include credentials; removing it weakens recovery.
+  answer:
+  - B
+  explanation: A configuration backup on the backup server's own disk is lost with that server. Veeam warns about local targets
+    and recommends a separate repository.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html
+  source: original
