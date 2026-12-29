@@ -1,0 +1,33 @@
+id: secplus-lab-05-03-vendor-selection-and-agreements
+title: Third-Party Selection — RFI/RFP Scoring, Due Diligence, Conflict of Interest, Agreements and Rules of Engagement
+track: security
+module: comptia-security-plus/05-security-program-management-and-oversight
+difficulty: beginner
+estimated_time_minutes: 180
+exam_mapping:
+  - "CompTIA Security+ SY0-801 V8 — 5.3 Explain the assessment and management processes associated with third-party risk"
+objectives:
+  - "comptia-security-plus-sy0-801:5.3.a"
+  - "comptia-security-plus-sy0-801:5.3.b"
+  - "comptia-security-plus-sy0-801:5.3.c"
+  - "comptia-security-plus-sy0-801:5.3.d"
+  - "comptia-security-plus-sy0-801:5.3.e"
+level: fundamentals
+requirements:
+  - "Ubuntu 24.04 LTS or Windows 11 workstation with Python 3.10+ (free)"
+  - "Spreadsheet application (LibreOffice Calc is free) for the scoring sheet"
+  - "No emulator images: a procurement and contract exercise (not a CML/GNS3 network lab)"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Run a small procurement for a managed detection and response service: choose between EOI, RFI, RFP and RFQ,
+  apply due-diligence knock-outs (attestations, data region, right to audit), recuse a conflicted evaluator,
+  compute weighted scores, 3-year TCO, ROI and lock-in, map contract clauses to MSA/SOW/SLA/SLO/NDA/MOU/MOA,
+  write a vendor registry entry with a monitoring plan and draft rules of engagement for a test of the service.
+nodes:
+  - {name: ANALYST01, type: workstation, image: "Ubuntu 24.04 LTS Desktop or Windows 11", role: "Procurement analyst (Python, spreadsheet)",
+     config: scripts/vendor_eval.py}
+  - {name: GRC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Lab segment"}
+links:
+  - {a: "ANALYST01:ens3", b: "GRC-NET:port1", subnet: "10.0.105.0/24"}
