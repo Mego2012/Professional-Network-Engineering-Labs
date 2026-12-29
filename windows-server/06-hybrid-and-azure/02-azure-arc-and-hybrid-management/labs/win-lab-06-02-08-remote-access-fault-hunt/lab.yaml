@@ -1,0 +1,52 @@
+id: win-lab-06-02-08-remote-access-fault-hunt
+title: Remote Access Fault Hunt - OpenSSH Key ACLs, Subsystem and Default Shell, RDP Port and Firewall Scope, Arc Incoming Ports
+track: windows-server
+module: 06-hybrid-and-azure/02-azure-arc-and-hybrid-management
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "AZ-802: Configure and manage remote Secure Shell (SSH)"
+  - "AZ-802: Configure and manage remote desktop access"
+objectives:
+  - "az-802:2.1.c"
+  - "az-802:2.1.d"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Labs 06-02-02 and 06-02-05 completed on SRV-ARC01 (sshd key-only, PowerShell 7 subsystem, RDP GPO)"
+  - "Windows Server 2025 evaluation (DC01, SRV-ARC01) and Windows 11 Enterprise evaluation (CL01); about 12 GB RAM"
+  - "Optional Azure part (fault F6): SRV-ARC01 Arc-enabled and Azure CLI with the ssh extension - no extra cost"
+  - "A partner injects the faults with scripts/Invoke-LabRemoteAccessFault.ps1"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  A partner breaks SSH and RDP on SRV-ARC01 in six ways - a loosened ACL on administrators_authorized_keys, a
+  PowerShell subsystem path with a space, a misspelled default shell, a moved RDP port, a mis-scoped firewall group
+  and an Arc incoming-ports restriction. The learner collects evidence with a read-only report, client-side verbose
+  output and event logs, restores service and documents each root cause against measurable success criteria.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS - 10.0.100.10"
+  - name: SRV-ARC01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation, CORP member (Arc-enabled for F6)"
+    os: "Windows Server 2025"
+    role: "Target of the fault hunt - 10.0.100.31"
+    config: scripts/Get-LabRemoteAccessReport.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise evaluation, CORP member, PowerShell 7, Azure CLI"
+    os: "Windows 11"
+    role: "Client for ssh -vvv, Enter-PSSession -SSHTransport, mstsc - 10.0.100.50"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VMware VMnet / VirtualBox NAT Network"
+    role: "10.0.100.0/24, gateway 10.0.100.1"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ARC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
