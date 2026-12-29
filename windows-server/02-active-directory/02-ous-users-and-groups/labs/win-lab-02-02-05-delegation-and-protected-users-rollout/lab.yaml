@@ -1,0 +1,38 @@
+id: win-lab-02-02-05-delegation-and-protected-users-rollout
+title: "AD Delegation Model and Protected Users Rollout - Least-Privilege Tasks with dsacls, Delegation Review, Readiness Checks and Four Tickets"
+track: windows-server
+module: 02-active-directory/02-ous-users-and-groups
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 6.2.h Manage AD delegation; 6.2.c Manage protected users (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-742 (retired 2021-01-31): delegate administrative tasks"
+objectives:
+  - "az-802:6.2.c"
+  - "az-802:6.2.h"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) x2 - DC01 (domain functional level 2016 or later), SRV01"
+  - "Windows 11 Enterprise evaluation (free) as CL01 with RSAT"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  Replace broad rights with a documented delegation model (helpdesk password reset and unlock, server team computer
+  join, group owners managing membership), review delegations with ACL reports, then roll out Protected Users to Tier 0
+  accounts after readiness checks and close four tickets about over-delegation, AdminSDHolder, NTLM-by-IP and a
+  service account placed in Protected Users.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 evaluation"
+    role: "AD DS, DNS, 10.0.100.10"
+    config: scripts/Set-LabDelegation.ps1
+  - {name: SRV01, type: server, image: "Windows Server 2025 evaluation", role: "Member server, file share by IP test, 10.0.100.20"}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation + RSAT", role: "Helpdesk and admin workstation, 10.0.100.50"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
