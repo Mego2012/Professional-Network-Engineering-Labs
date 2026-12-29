@@ -1,0 +1,577 @@
+certification: ccnacbr-200-201-v1.2
+topic: 5.8.e
+questions:
+- id: ccnacbr-200-201-v1.2-5.8.e-q0001
+  difficulty: easy
+  type: single
+  question: Why does a server profile include the list of installed applications?
+  choices:
+  - id: A
+    text: Because application lists determine the server's hostname and its DNS records automatically
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Because applications never change after deployment, so the list is only needed once
+    explanation: Incorrect. Software changes.
+  - id: C
+    text: Installed software defines the vulnerabilities and tools available on the server
+    explanation: Correct. It drives vulnerability mapping and anomaly detection.
+  - id: D
+    text: Because the list shows the users' passwords for each program
+    explanation: Incorrect. Not true.
+  answer:
+  - C
+  explanation: A software baseline reveals unapproved installations and supports patching.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0002
+  difficulty: easy
+  type: single
+  question: Which command lists installed packages on a Debian or Ubuntu server?
+  choices:
+  - id: A
+    text: dpkg-query -W
+    explanation: Correct. Shows package names and versions.
+  - id: B
+    text: rpm -qa
+    explanation: Incorrect. For RPM-based distributions such as RHEL.
+  - id: C
+    text: df -h
+    explanation: Incorrect. Disk usage.
+  - id: D
+    text: lsblk
+    explanation: Incorrect. Block devices.
+  answer:
+  - A
+  explanation: rpm -qa is the equivalent on Red Hat-family systems.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0003
+  difficulty: easy
+  type: single
+  question: Which command lists installed packages on a RHEL or Rocky Linux server?
+  choices:
+  - id: A
+    text: apt-cache policy without arguments
+    explanation: Incorrect. Debian tool showing repository priorities.
+  - id: B
+    text: rpm -qa
+    explanation: Correct. Queries all installed RPM packages.
+  - id: C
+    text: ip addr
+    explanation: Incorrect. Network addresses.
+  - id: D
+    text: free -h
+    explanation: Incorrect. Memory usage.
+  answer:
+  - B
+  explanation: dnf list installed gives similar output.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0004
+  difficulty: easy
+  type: single
+  question: Where can an analyst find installed programs on Windows without third-party tools?
+  choices:
+  - id: A
+    text: The Recycle Bin
+    explanation: Incorrect. Deleted files.
+  - id: B
+    text: The hosts file
+    explanation: Incorrect. Name resolution.
+  - id: C
+    text: The Startup folder only
+    explanation: Incorrect. Startup items, not installed software.
+  - id: D
+    text: The Uninstall registry keys or Get-Package
+    explanation: Correct. Both list installed software.
+  answer:
+  - D
+  explanation: HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall and the WOW6432Node equivalent.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0005
+  difficulty: easy
+  type: single
+  question: Which kind of application should raise concern if found on a database server?
+  choices:
+  - id: A
+    text: The database engine itself
+    explanation: Incorrect. Expected.
+  - id: B
+    text: The approved backup agent
+    explanation: Incorrect. Expected.
+  - id: C
+    text: A remote access tool that is not approved
+    explanation: Correct. Dual-use software can provide attacker access.
+  - id: D
+    text: The approved monitoring agent
+    explanation: Incorrect. Expected.
+  answer:
+  - C
+  explanation: Unapproved remote access, file sync or hacking tools are high-priority findings.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0006
+  difficulty: easy
+  type: single
+  question: What is an application allow list?
+  choices:
+  - id: A
+    text: A list of malware signatures that the antivirus engine blocks when it sees them
+    explanation: Incorrect. That is a block list.
+  - id: B
+    text: A list of users who may install software
+    explanation: Incorrect. Permissions, not allow listing.
+  - id: C
+    text: A list of open ports
+    explanation: Incorrect. Network profile.
+  - id: D
+    text: A list of software permitted to run, with everything else blocked
+    explanation: Correct. Default-deny execution control.
+  answer:
+  - D
+  explanation: Allow listing is practical on servers with stable software.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0007
+  difficulty: medium
+  type: single
+  question: Refer to the exhibit. Which installed package is the most suspicious on a web server?
+  exhibit: |
+    $ dpkg-query -W -f='${Package} ${Version}\n' | grep -Ev '^lib'
+    nginx 1.24.0-2
+    openssh-server 1:9.6p1-3
+    postgresql-client-16 16.3-1
+    ncat 7.94+git20230807
+    certbot 2.9.0-1
+  choices:
+  - id: A
+    text: nginx
+    explanation: Incorrect. Expected web server.
+  - id: B
+    text: ncat
+    explanation: Correct. A network utility often used for reverse shells; unusual on a web server unless approved.
+  - id: C
+    text: openssh-server
+    explanation: Incorrect. Expected admin access.
+  - id: D
+    text: certbot
+    explanation: Incorrect. Expected certificate tool.
+  answer:
+  - B
+  explanation: Check when and by whom ncat was installed (apt history, dpkg log).
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO sources reveal when a package was installed on a Debian-based server? (Choose two.)
+  choices:
+  - id: A
+    text: /var/log/dpkg.log
+    explanation: Correct. Records package installs and removals.
+  - id: B
+    text: /etc/resolv.conf
+    explanation: Incorrect. DNS configuration.
+  - id: C
+    text: /etc/hostname
+    explanation: Incorrect. Host name.
+  - id: D
+    text: /var/log/apt/history.log
+    explanation: Correct. Records apt commands and who ran them.
+  - id: E
+    text: /proc/meminfo
+    explanation: Incorrect. Memory information.
+  answer:
+  - A
+  - D
+  explanation: Install time and user help connect software changes to an intrusion timeline.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0009
+  difficulty: medium
+  type: single
+  question: Why is software installed outside the package manager harder to profile?
+  choices:
+  - id: A
+    text: It does not appear in the package database, so inventories miss it
+    explanation: Correct. Manually copied binaries evade package-based inventory.
+  - id: B
+    text: Because the package manager deletes any software it did not install itself during updates
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Because such software cannot run
+    explanation: Incorrect. It can.
+  - id: D
+    text: Because it is always open source
+    explanation: Incorrect. Not necessarily.
+  answer:
+  - A
+  explanation: File-integrity monitoring and EDR inventories help cover such software.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0010
+  difficulty: medium
+  type: single
+  question: Why should application versions, not only names, be in the server profile?
+  choices:
+  - id: A
+    text: Vulnerabilities apply to specific versions
+    explanation: Correct. Version data maps advisories to hosts.
+  - id: B
+    text: Because version numbers determine the order in which applications start after a reboot
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Because names are always unique
+    explanation: Incorrect. Not the reason.
+  - id: D
+    text: Because versions reveal licence keys
+    explanation: Incorrect. Not true.
+  answer:
+  - A
+  explanation: Name plus version supports vulnerability management.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0011
+  difficulty: medium
+  type: single
+  question: Which change to the application profile would most likely indicate an attacker preparing for exfiltration?
+  choices:
+  - id: A
+    text: A routine security update to the database engine approved by the change board
+    explanation: Incorrect. Expected.
+  - id: B
+    text: Removal of an old unused text editor
+    explanation: Incorrect. Benign cleanup.
+  - id: C
+    text: Installation of a monitoring agent by IT
+    explanation: Incorrect. Expected if approved.
+  - id: D
+    text: A new cloud sync or archive tool installed on a file server
+    explanation: Correct. Staging and transfer tools.
+  answer:
+  - D
+  explanation: Tools like rclone, 7-Zip or MEGAsync on servers deserve scrutiny.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0012
+  difficulty: medium
+  type: single
+  question: Why should server application baselines be reviewed against the server's role?
+  choices:
+  - id: A
+    text: Because the role determines how much disk space each application is allowed to consume
+    explanation: Incorrect. Not the security reason.
+  - id: B
+    text: Because roles define user passwords
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Software that does not fit the role increases risk without business need
+    explanation: Correct. Least functionality.
+  - id: D
+    text: Because roles disable logging
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: A database server needs no browser or office suite; removing them reduces attack surface.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0013
+  difficulty: medium
+  type: single
+  question: Which Windows event or log can show that an MSI package was installed?
+  choices:
+  - id: A
+    text: DNS client events in the Microsoft-Windows-DNS-Client operational channel
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Application log events from MsiInstaller (for example 11707)
+    explanation: Correct. Windows Installer records installs.
+  - id: C
+    text: Kernel power events
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Print service events
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Combine with Sysmon process creation for msiexec.exe.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0014
+  difficulty: medium
+  type: single
+  question: Why is a browser installed on a domain controller a concern in a server profile?
+  choices:
+  - id: A
+    text: Because browsers stop Active Directory replication from working between domain controllers
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Because browsers delete group policies
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Browsing from a high-value server exposes it to web threats
+    explanation: Correct. Unnecessary software on critical servers adds risk.
+  - id: D
+    text: Because it is impossible to install one
+    explanation: Incorrect. Possible.
+  answer:
+  - C
+  explanation: Admin tasks should be done from hardened admin workstations, not by browsing on DCs.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0015
+  difficulty: medium
+  type: single
+  question: Which profiling practice best detects portable applications run from a user folder on a server?
+  choices:
+  - id: A
+    text: Reviewing the Uninstall registry key once per quarter
+    explanation: Incorrect. Portable apps are not listed.
+  - id: B
+    text: Monitoring process execution paths and file creation in user-writable folders
+    explanation: Correct. Portable apps do not register as installed.
+  - id: C
+    text: Checking the server's uptime
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Counting installed fonts
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Execution telemetry complements installed-software lists.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0016
+  difficulty: medium
+  type: single
+  question: An application in the profile reaches end of support next month. Why is this relevant to the SOC?
+  choices:
+  - id: A
+    text: Because the application will stop running automatically on the end-of-support date
+    explanation: Incorrect. It keeps running.
+  - id: B
+    text: Because end of support removes logging
+    explanation: Incorrect. Not necessarily.
+  - id: C
+    text: Because it changes IP addresses
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: It will stop receiving security fixes, increasing risk
+    explanation: Correct. Unsupported software accumulates vulnerabilities.
+  answer:
+  - D
+  explanation: Plan migration or compensating controls before support ends.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0017
+  difficulty: hard
+  type: single
+  question: Refer to the exhibit. What is the best conclusion?
+  exhibit: |
+    Software inventory diff (srv-fs02)  baseline 2026-12-01 -> 2026-12-29
+    + AnyDesk 8.0.9            installed 2026-12-27 02:14  by CORP\svc-backup
+    + 7-Zip 23.01              installed 2026-12-27 02:16  by CORP\svc-backup
+    ~ Microsoft Defender       platform 4.18.24090 -> 4.18.24110 (auto-update)
+  choices:
+  - id: A
+    text: Remote access and archive tools installed at night by a service account suggest compromise
+    explanation: Correct. Dual-use tools, odd time, wrong account.
+  - id: B
+    text: The Defender update shows the server was compromised because security tools never update automatically
+    explanation: Incorrect. Auto-updates are normal.
+  - id: C
+    text: Nothing unusual, because AnyDesk and 7-Zip are legitimate and widely used products
+    explanation: Incorrect. Legitimacy depends on context.
+  - id: D
+    text: The service account is performing its normal backup duties
+    explanation: Incorrect. Backups do not need AnyDesk.
+  answer:
+  - A
+  explanation: Investigate svc-backup activity, remove unauthorized software after evidence collection and reset credentials.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO controls help keep server application profiles accurate and enforceable? (Choose two.)
+  choices:
+  - id: A
+    text: Application control (allow listing) on servers
+    explanation: Correct. Blocks unapproved software.
+  - id: B
+    text: Granting all users local administrator rights
+    explanation: Incorrect. Allows uncontrolled installs.
+  - id: C
+    text: Disabling installation logs
+    explanation: Incorrect. Removes evidence.
+  - id: D
+    text: Relying on users to report what they install
+    explanation: Incorrect. Unreliable.
+  - id: E
+    text: Automated software inventory feeding the CMDB
+    explanation: Correct. Keeps records current.
+  answer:
+  - A
+  - E
+  explanation: Prevention plus automated inventory provides both enforcement and visibility.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0019
+  difficulty: hard
+  type: single
+  question: Why can an attacker's use of built-in tools (living off the land) reduce the value of an application list, and
+    what compensates?
+  choices:
+  - id: A
+    text: No new software appears, so execution and command-line monitoring of built-in tools is needed
+    explanation: Correct. Behaviour monitoring covers native tools.
+  - id: B
+    text: Living off the land is impossible on Windows servers because built-in tools are signed by Microsoft
+    explanation: Incorrect. Signed tools can be abused.
+  - id: C
+    text: Removing all built-in tools from every server
+    explanation: Incorrect. Not practical.
+  - id: D
+    text: Nothing compensates
+    explanation: Incorrect. Behavioural monitoring helps.
+  answer:
+  - A
+  explanation: Profiles of normal tool usage (who runs PowerShell, certutil, wmic) catch abuse.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0020
+  difficulty: hard
+  type: single
+  question: A container image on a server includes an outdated OpenSSL library not listed in the host's package database.
+    What does this show about application profiling?
+  choices:
+  - id: A
+    text: Container libraries are irrelevant because containers cannot be exploited in any circumstance
+    explanation: Incorrect. They can.
+  - id: B
+    text: The host package database automatically includes container contents
+    explanation: Incorrect. It does not.
+  - id: C
+    text: OpenSSL is never used in containers
+    explanation: Incorrect. It often is.
+  - id: D
+    text: Container images must be inventoried separately because their software is not in the host package list
+    explanation: Correct. Layers hide software.
+  answer:
+  - D
+  explanation: Image scanning and SBOMs extend profiles to containers.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about software bills of materials (SBOMs) and server profiling is accurate?
+  choices:
+  - id: A
+    text: An SBOM replaces the need for any vulnerability scanning on servers
+    explanation: Incorrect. Scanning is still needed.
+  - id: B
+    text: An SBOM lists components inside an application, helping find vulnerable libraries the server inventory does not
+      show
+    explanation: Correct. Deeper component visibility.
+  - id: C
+    text: An SBOM is a list of users who installed software
+    explanation: Incorrect. Not true.
+  - id: D
+    text: SBOMs are only for hardware
+    explanation: Incorrect. Software components.
+  answer:
+  - B
+  explanation: SBOMs complement package inventories for application-embedded components.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.e-q0022
+  difficulty: hard
+  type: single
+  question: During an incident, the application profile shows that a server has a database client, compiler and network scanner
+    installed, but its role is a static web server. What is the best interpretation?
+  choices:
+  - id: A
+    text: The tools are required for any web server to deliver static pages efficiently
+    explanation: Incorrect. Not required.
+  - id: B
+    text: The server is a developer laptop
+    explanation: Incorrect. Its role is a web server.
+  - id: C
+    text: The extra tools exceed the role and may be attacker tooling or poor hygiene; investigate and remove
+    explanation: Correct. Role mismatch indicates risk.
+  - id: D
+    text: The tools prove the server was never compromised
+    explanation: Incorrect. They prove nothing of the sort.
+  answer:
+  - C
+  explanation: Compare with installation logs to determine when and by whom they were added.
+  references:
+  - https://csrc.nist.gov/pubs/sp/1800/5/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://attack.mitre.org/
+  source: original
