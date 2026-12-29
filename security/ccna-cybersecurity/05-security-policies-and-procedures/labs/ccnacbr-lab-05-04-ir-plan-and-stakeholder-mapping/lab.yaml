@@ -1,0 +1,41 @@
+id: ccnacbr-lab-05-04-ir-plan-and-stakeholder-mapping
+title: NIST SP 800-61 Incident Response Plan, Phase Mapping and Stakeholder RACI
+track: security
+module: ccna-cybersecurity/05-security-policies-and-procedures
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.2 Elements of an incident response plan (NIST SP 800-61)"
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.3 Apply the incident handling process to an event"
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.4 Map elements to the NIST SP 800-61 steps of analysis"
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.5 Map organization stakeholders against the NIST IR categories (CMMC, NIST SP 800-61)"
+objectives:
+  - "ccnacbr-200-201-v1.2:5.2"
+  - "ccnacbr-200-201-v1.2:5.3"
+  - "ccnacbr-200-201-v1.2:5.4.a"
+  - "ccnacbr-200-201-v1.2:5.4.b"
+  - "ccnacbr-200-201-v1.2:5.4.c"
+  - "ccnacbr-200-201-v1.2:5.4.d"
+  - "ccnacbr-200-201-v1.2:5.5.a"
+  - "ccnacbr-200-201-v1.2:5.5.b"
+  - "ccnacbr-200-201-v1.2:5.5.c"
+  - "ccnacbr-200-201-v1.2:5.5.d"
+level: fundamentals
+requirements:
+  - "Analyst VM with Python 3.10+ (standard library only) and a text editor"
+  - "Optional: Windows 11 or Windows Server 2022 evaluation VM (free) with Microsoft Defender Antivirus for the EICAR event"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3, cml]
+validation_status: static-review
+summary: >-
+  Complete an incident response plan against the NIST SP 800-61 Rev. 2 plan elements, sort fifteen activities
+  into the four life-cycle phases, build a stakeholder RACI per phase including CMMC/DFARS reporting duties,
+  and apply the process end to end to a harmless EICAR detection on a lab workstation.
+nodes:
+  - {name: SOC01, type: workstation, image: "Ubuntu 24.04 LTS desktop", role: "Analyst running ir_plan_check.py",
+     config: scripts/ir_plan_check.py}
+  - {name: WS01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Optional EICAR event source"}
+  - {name: LAB-NET, type: switch, image: "Hypervisor internal network", role: "Isolated lab segment"}
+links:
+  - {a: "SOC01:ens3", b: "LAB-NET:port1", subnet: "172.20.99.0/24"}
+  - {a: "WS01:Ethernet", b: "LAB-NET:port2", subnet: "172.20.99.0/24"}
