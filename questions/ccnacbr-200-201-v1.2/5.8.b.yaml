@@ -1,0 +1,573 @@
+certification: ccnacbr-200-201-v1.2
+topic: 5.8.b
+questions:
+- id: ccnacbr-200-201-v1.2-5.8.b-q0001
+  difficulty: easy
+  type: single
+  question: Why does a server profile record which users and service accounts normally log on?
+  choices:
+  - id: A
+    text: Because log-on data shows how much RAM each user is allowed to consume on the server
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Because it lists the users' home addresses
+    explanation: Incorrect. Not appropriate.
+  - id: C
+    text: Because it determines the server's patch level
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Unexpected accounts or log-on types can reveal compromise
+    explanation: Correct. Deviations from normal identity use are indicators.
+  answer:
+  - D
+  explanation: Profiles define who should be on a server, how and when.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0002
+  difficulty: easy
+  type: single
+  question: Which Linux command shows users currently logged in and what they are doing?
+  choices:
+  - id: A
+    text: w
+    explanation: Correct. Shows logged-in users, origin and current command.
+  - id: B
+    text: pwd
+    explanation: Incorrect. Prints working directory.
+  - id: C
+    text: date
+    explanation: Incorrect. Prints date.
+  - id: D
+    text: cal
+    explanation: Incorrect. Prints calendar.
+  answer:
+  - A
+  explanation: who, w and last are standard for current and recent sessions.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0003
+  difficulty: easy
+  type: single
+  question: Which Linux command lists recent log-in history from the wtmp file?
+  choices:
+  - id: A
+    text: top
+    explanation: Incorrect. Shows processes.
+  - id: B
+    text: last
+    explanation: Correct. Shows past log-ins and reboots.
+  - id: C
+    text: du
+    explanation: Incorrect. Shows disk usage.
+  - id: D
+    text: ping
+    explanation: Incorrect. Tests reachability.
+  answer:
+  - B
+  explanation: last reads /var/log/wtmp; lastb shows failed log-ins from btmp. Both help profile who uses a server.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0004
+  difficulty: easy
+  type: single
+  question: What is a service account?
+  choices:
+  - id: A
+    text: The personal account of the IT help desk manager
+    explanation: Incorrect. A human account.
+  - id: B
+    text: A guest account for visitors
+    explanation: Incorrect. Not a service account.
+  - id: C
+    text: A non-human account that an application or service uses to run
+    explanation: Correct. It should not be used for interactive log-ons.
+  - id: D
+    text: An account used only for email
+    explanation: Incorrect. Not necessarily.
+  answer:
+  - C
+  explanation: Service accounts often have broad rights and static passwords, making them attractive targets.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0005
+  difficulty: easy
+  type: single
+  question: Which Windows Security event ID records a successful log-on?
+  choices:
+  - id: A
+    text: '4624'
+    explanation: Correct. An account was successfully logged on.
+  - id: B
+    text: '4625'
+    explanation: Incorrect. Failed log-on.
+  - id: C
+    text: '4688'
+    explanation: Incorrect. Process creation.
+  - id: D
+    text: '4720'
+    explanation: Incorrect. User account created.
+  answer:
+  - A
+  explanation: The Logon Type field in 4624 shows how the log-on occurred.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0006
+  difficulty: easy
+  type: single
+  question: Which Windows command lists users with sessions on a server, including RDP sessions?
+  choices:
+  - id: A
+    text: ver
+    explanation: Incorrect. Shows OS version.
+  - id: B
+    text: cls
+    explanation: Incorrect. Clears the screen.
+  - id: C
+    text: tree
+    explanation: Incorrect. Shows directory tree.
+  - id: D
+    text: quser
+    explanation: Correct. Displays user sessions.
+  answer:
+  - D
+  explanation: query user (quser) is useful for terminal server profiling.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0007
+  difficulty: medium
+  type: single
+  question: A service account used by a web application shows a 4624 event with Logon Type 10. Why is this suspicious?
+  choices:
+  - id: A
+    text: Type 10 means the account was locked out after too many failed attempts from the RDP gateway
+    explanation: Incorrect. Not the meaning.
+  - id: B
+    text: Type 10 is a normal batch job
+    explanation: Incorrect. Batch is type 4.
+  - id: C
+    text: Type 10 is RemoteInteractive (RDP), which a service account should not use
+    explanation: Correct. Interactive use of a service account indicates misuse.
+  - id: D
+    text: Type 10 means a service started
+    explanation: Incorrect. Service is type 5.
+  answer:
+  - C
+  explanation: 'Common types: 2 interactive, 3 network, 4 batch, 5 service, 10 RemoteInteractive.'
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0008
+  difficulty: medium
+  type: single
+  question: Refer to the exhibit. Which line is most concerning on a Linux database server?
+  exhibit: |
+    $ last -n 6
+    dbadmin  pts/0  10.30.99.3     Mon Dec 28 09:10 - 11:02  (01:52)
+    dbadmin  pts/1  10.30.99.3     Mon Dec 28 14:20 - 14:45  (00:25)
+    postgres pts/2  198.51.100.23  Tue Dec 29 02:41   still logged in
+    reboot   system boot  5.15.0   Sun Dec 27 22:00
+  choices:
+  - id: A
+    text: dbadmin from the admin subnet on Monday morning
+    explanation: Incorrect. Expected.
+  - id: B
+    text: postgres logged in interactively from an external IP at 02:41
+    explanation: Correct. Service account, interactive shell, external source, odd hour.
+  - id: C
+    text: dbadmin from the admin subnet on Monday afternoon
+    explanation: Incorrect. Expected.
+  - id: D
+    text: The reboot on Sunday night
+    explanation: Incorrect. Likely maintenance; verify, but lower priority.
+  answer:
+  - B
+  explanation: Service accounts should have no interactive shell; this suggests compromise.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO checks reveal a backdoor account on a Linux server? (Choose two.)
+  choices:
+  - id: A
+    text: Checking the system's hostname
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Counting CPU cores
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Looking for accounts other than root with UID 0 in /etc/passwd
+    explanation: Correct. Extra UID 0 accounts have root rights.
+  - id: D
+    text: Comparing the account list with the baseline and identity records
+    explanation: Correct. New, unexplained accounts are suspicious.
+  - id: E
+    text: Listing installed fonts
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  - D
+  explanation: 'awk -F: ''$3==0'' /etc/passwd finds UID 0 accounts.'
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0010
+  difficulty: medium
+  type: single
+  question: Which PowerShell approach identifies the account each Windows service runs as?
+  choices:
+  - id: A
+    text: Get-Volume | Select DriveLetter, FileSystemLabel
+    explanation: Incorrect. Shows disk volumes.
+  - id: B
+    text: Get-CimInstance Win32_Service | Select Name, StartName
+    explanation: Correct. StartName shows the service log-on account.
+  - id: C
+    text: Get-NetAdapter
+    explanation: Incorrect. Shows network adapters.
+  - id: D
+    text: Get-Culture
+    explanation: Incorrect. Shows locale.
+  answer:
+  - B
+  explanation: Profiles should list services running as privileged or domain accounts.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0011
+  difficulty: medium
+  type: single
+  question: Why should service accounts be denied interactive and remote interactive log-on rights?
+  choices:
+  - id: A
+    text: It limits misuse if the credentials are stolen
+    explanation: Correct. Attackers cannot simply RDP or log in with them.
+  - id: B
+    text: Because service accounts are unable to authenticate at all once interactive rights are removed
+    explanation: Incorrect. They still authenticate for services.
+  - id: C
+    text: Because it speeds up services
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Because it is required for patching
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: User rights assignments such as 'Deny log on through Remote Desktop Services' implement this.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0012
+  difficulty: medium
+  type: single
+  question: A server normally sees log-ons only from the admin subnet during business hours. Today an admin account logs on
+    at 03:15 from a workstation subnet. What is the best next step?
+  choices:
+  - id: A
+    text: Ignore it because admin accounts are trusted and may log on from anywhere at any time
+    explanation: Incorrect. Deviations matter.
+  - id: B
+    text: Delete the admin account immediately
+    explanation: Incorrect. Premature.
+  - id: C
+    text: Reboot the server
+    explanation: Incorrect. Destroys volatile evidence.
+  - id: D
+    text: Verify with the account owner and check the source workstation for compromise
+    explanation: Correct. Deviation in source and time needs validation.
+  answer:
+  - D
+  explanation: Identity baselines include source, time and log-on type.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0013
+  difficulty: medium
+  type: single
+  question: Which Linux file records failed log-in attempts viewable with lastb?
+  choices:
+  - id: A
+    text: /etc/hosts
+    explanation: Incorrect. Name resolution.
+  - id: B
+    text: /etc/fstab
+    explanation: Incorrect. File system mounts.
+  - id: C
+    text: /var/log/btmp
+    explanation: Correct. Binary record of bad log-ins.
+  - id: D
+    text: /proc/cpuinfo
+    explanation: Incorrect. CPU information.
+  answer:
+  - C
+  explanation: auth.log or secure also record authentication events in text form.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0014
+  difficulty: medium
+  type: single
+  question: Why is a sudden increase in the number of distinct accounts logging on to a file server relevant?
+  choices:
+  - id: A
+    text: It always means the file server is running out of disk space
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: It may indicate credential misuse or lateral movement
+    explanation: Correct. Unusual identity breadth is suspicious.
+  - id: C
+    text: It proves the server is being patched
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: It is irrelevant to security monitoring
+    explanation: Incorrect. It is relevant.
+  answer:
+  - B
+  explanation: Profile typical counts of distinct users per server and alert on large deviations.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0015
+  difficulty: medium
+  type: single
+  question: Which practice reduces the risk posed by service accounts with static passwords?
+  choices:
+  - id: A
+    text: Writing the password in the server's description field so admins can find it quickly
+    explanation: Incorrect. Exposes the secret.
+  - id: B
+    text: Using the same password for all services
+    explanation: Incorrect. Increases risk.
+  - id: C
+    text: Managed or group managed service accounts with automatic password rotation
+    explanation: Correct. Rotation limits the value of stolen secrets.
+  - id: D
+    text: Making the account a domain admin
+    explanation: Incorrect. Increases risk.
+  answer:
+  - C
+  explanation: gMSAs on Windows rotate passwords automatically; vaults do the same elsewhere.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0016
+  difficulty: medium
+  type: single
+  question: An account's 4624 events show Logon Type 3 to many servers within minutes. What does this pattern suggest?
+  choices:
+  - id: A
+    text: A user physically walking to each server and typing their password at the console
+    explanation: Incorrect. That would be type 2.
+  - id: B
+    text: A service starting
+    explanation: Incorrect. Type 5.
+  - id: C
+    text: A screen unlock
+    explanation: Incorrect. Type 7.
+  - id: D
+    text: Network log-ons across many hosts, typical of lateral movement
+    explanation: Correct. Breadth and speed are suspicious.
+  answer:
+  - D
+  explanation: Correlate with the source host and tools used.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO deviations in a server's logged-in users profile should trigger immediate escalation? (Choose two.)
+  choices:
+  - id: A
+    text: The usual backup account logging on at its scheduled time
+    explanation: Incorrect. Expected.
+  - id: B
+    text: An admin from the admin subnet during a change window
+    explanation: Incorrect. Expected.
+  - id: C
+    text: A new local administrator account created outside change control
+    explanation: Correct. Possible persistence.
+  - id: D
+    text: A service account with an interactive session from an external address
+    explanation: Correct. Credential misuse.
+  - id: E
+    text: A monitoring account polling via its normal method
+    explanation: Incorrect. Expected.
+  answer:
+  - C
+  - D
+  explanation: New privileged accounts and abnormal service-account use are high-priority indicators.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0018
+  difficulty: hard
+  type: single
+  question: Refer to the exhibit. What is the most likely explanation?
+  exhibit: |
+    4624  Account: svc-backup  LogonType: 3  Source: 10.10.30.5 (backup01)   01:00
+    4624  Account: svc-backup  LogonType: 3  Source: 10.10.30.5 (backup01)   01:00
+    4624  Account: svc-backup  LogonType: 10 Source: 10.10.5.88 (ws-0588)    13:22
+    4672  Account: svc-backup  Special privileges assigned                    13:22
+  choices:
+  - id: A
+    text: svc-backup credentials are being used interactively from a workstation with privileges
+    explanation: Correct. Departure from the scheduled network log-ons.
+  - id: B
+    text: Normal nightly backups that run at different times each day for load balancing
+    explanation: Incorrect. Type 10 from a workstation is not a backup.
+  - id: C
+    text: A failed brute-force attempt
+    explanation: Incorrect. These are successful log-ons.
+  - id: D
+    text: A service restart on backup01
+    explanation: Incorrect. Source is a workstation.
+  answer:
+  - A
+  explanation: Investigate ws-0588, reset the service account password and review what was accessed.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0019
+  difficulty: hard
+  type: single
+  question: Why can logged-in user lists from live commands miss attacker activity?
+  choices:
+  - id: A
+    text: Attackers can use non-interactive methods or tamper with utmp/wtmp records
+    explanation: Correct. Live lists show only certain session types.
+  - id: B
+    text: Because live commands only show users who logged in more than one year ago
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Because attackers can never log in to servers
+    explanation: Incorrect. They can.
+  - id: D
+    text: Because live commands show passwords instead
+    explanation: Incorrect. Not true.
+  answer:
+  - A
+  explanation: Correlate with central authentication logs and process ownership.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0020
+  difficulty: hard
+  type: single
+  question: A Windows server shows a service running as a domain admin account. What is the risk, and what should the profile
+    recommend?
+  choices:
+  - id: A
+    text: No risk, because service accounts cannot be used by attackers in any way
+    explanation: Incorrect. They can.
+  - id: B
+    text: Recommend making all services run as domain admin for consistency
+    explanation: Incorrect. Increases risk.
+  - id: C
+    text: Recommend disabling the server's firewall
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Service compromise exposes domain admin credentials; use a least-privilege managed account
+    explanation: Correct. Least privilege limits blast radius.
+  answer:
+  - D
+  explanation: Credentials of services can be extracted from memory or LSA secrets.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0021
+  difficulty: hard
+  type: single
+  question: Which process-ownership check complements logged-in user data to spot service account misuse on Linux?
+  choices:
+  - id: A
+    text: Counting how many files exist in /tmp regardless of their owner, size or modification time
+    explanation: Incorrect. Not specific.
+  - id: B
+    text: Listing processes by user (ps -eo user,pid,cmd) and looking for shells owned by service accounts
+    explanation: Correct. Service accounts should not own interactive shells.
+  - id: C
+    text: Measuring network latency
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Listing kernel modules
+    explanation: Incorrect. Unrelated to user processes.
+  answer:
+  - B
+  explanation: A bash process owned by www-data is a typical webshell indicator.
+  references:
+  - https://man7.org/linux/man-pages/man1/ps.1.html
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  source: original
+- id: ccnacbr-200-201-v1.2-5.8.b-q0022
+  difficulty: hard
+  type: single
+  question: Which baseline element helps detect a compromised account that logs on from the usual source at the usual time?
+  choices:
+  - id: A
+    text: The account's password length, which changes when an attacker logs in with it
+    explanation: Incorrect. Not observable.
+  - id: B
+    text: The server's MAC address
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: The account's normal actions and accessed resources after log-on
+    explanation: Correct. Behaviour after log-on reveals misuse.
+  - id: D
+    text: The keyboard layout
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Profiles should cover what accounts do, not only when they log on.
+  references:
+  - https://man7.org/linux/man-pages/man1/who.1.html
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/61/r2/final
+  source: original
