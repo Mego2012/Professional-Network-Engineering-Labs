@@ -1,0 +1,48 @@
+id: win-lab-06-05-05-hybrid-file-services-fault-hunt
+title: "Hybrid File Services Fault Hunt - Private Endpoint DNS, Storage Firewall, Share RBAC, ACLs, Sync Health, Tiering Recall and a Bad Cutover"
+track: windows-server
+module: 06-hybrid-and-azure/05-hybrid-storage-and-files
+difficulty: expert
+estimated_time_minutes: 210
+exam_mapping:
+  - "Modern AZ-802 5.1.a-5.1.f Configure and manage Azure Files and Azure File Sync, monitor sync, migrations"
+  - "Modern AZ-802 troubleshooting practice for hybrid file services (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:5.1.a"
+  - "az-802:5.1.b"
+  - "az-802:5.1.c"
+  - "az-802:5.1.d"
+  - "az-802:5.1.e"
+  - "az-802:5.1.f"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Azure subscription you own; cost drivers: Standard_B2s VM (deallocate between sessions), private endpoint, storage account"
+  - "Starting state: the healthy result of labs 06-05-03 and 06-05-04 (AD DS identity source, Azure File Sync endpoint on SRV-FS01)"
+  - "Windows Server 2025 evaluation x2 and Windows 11 Enterprise evaluation on-premises (free); Az PowerShell 12.x+"
+  - "Hypervisor: Hyper-V, VirtualBox or VMware Workstation; outbound HTTPS 443 and TCP 445"
+summary: >-
+  Six injected faults across the hybrid file service: private DNS zone link removed, storage firewall trusted-services
+  exception removed, default share permission downgraded, deny ACE on a folder, a scan job that recalls every tiered file,
+  and a Robocopy /MIR cutover mistake that deletes a folder in Azure. Diagnose with Test-NetConnection, Resolve-DnsName,
+  Debug-AzStorageAccountAuth, sync health, telemetry events and share snapshots; prove six measurable success criteria.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2025 evaluation + 20 GB data VHDX"
+    role: "Azure File Sync server endpoint D:\\Finance, 10.0.100.40"
+    config: scripts/Invoke-LabHybridFilesFault.ps1
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "User client, 10.0.100.50"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "VNet 10.5.0.0/16, VM-APP01 10.5.100.10, private endpoint 10.5.110.4, stlabhunt<suffix>/finance"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "LAB-SW:uplink", b: "AZURE:nat0", note: "public endpoint restricted to the lab NAT address; HTTPS 443 for sync"}
