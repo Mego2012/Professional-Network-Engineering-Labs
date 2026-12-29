@@ -1,0 +1,42 @@
+id: win-lab-04-04-07-hyperv-vhd-management-replica
+title: "Hyper-V Virtual Disk Management and Replica Operations: Chains, Conversion, Resize, VHD Sets and Recovery Points"
+track: windows-server
+module: 04-infrastructure-services/04-hyper-v
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "Modern AZ-802 3.1.j Manage virtual hard disks, 3.1.n Configure Hyper-V Replica (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:3.1.j"
+  - "az-802:3.1.n"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) for DC01, HV01, HV02 and the guests"
+  - "Physical lab host with SLAT, 6+ cores, 32+ GB RAM; nested virtualization on HV01 and HV02 (static memory, MAC spoofing)"
+  - "Baseline: HV01/HV02 with SET-LAB, Kerberos live migration and Replica server as built in win-lab-04-04-04"
+  - "A sysprepped Windows Server 2025 parent VHDX (D:\\Hyper-V\\VHDs\\WS2025-Parent.vhdx) and a copy in D:\\Hyper-V\\VHDs\\Parents"
+  - "Not CML-Free compatible: Windows Server is not a CML reference image"
+summary: >-
+  VM-FS01 runs on a differencing disk with dynamic and legacy data disks; the learner converts, resizes, compacts and
+  merges disks, creates a VHD Set, then replicates VM-FS01 to HV02 with app-consistent recovery points and a planned
+  failover. Five faults (broken chain, unextended volume, closed listener, lost recovery history, unreplicated new
+  disk) are then diagnosed.
+nodes:
+  - {name: LABHOST, type: server, image: "Windows Server 2025 or Windows 11 Pro (physical)", role: "Outer Hyper-V host, private switch LAB-SW"}
+  - {name: DC01, type: server, image: "Windows Server 2025", role: "DC and DNS corp.example.com, 10.0.100.10"}
+  - name: HV01
+    type: vm
+    image: "Windows Server 2025 (nested Hyper-V)"
+    role: "Primary host 10.0.100.61"
+    config: scripts/New-LabVhdSet.ps1
+  - {name: HV02, type: vm, image: "Windows Server 2025 (nested Hyper-V)", role: "Replica server 10.0.100.62"}
+  - {name: VM-FS01, type: vm, image: "Windows Server 2025 generation 2", role: "File server guest 10.0.100.85"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "Flat lab segment 10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24", note: "MAC spoofing on"}
+  - {a: "HV02:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24", note: "MAC spoofing on"}
+  - {a: "VM-FS01:Ethernet", b: "HV01:SET-LAB", subnet: "10.0.100.0/24"}
