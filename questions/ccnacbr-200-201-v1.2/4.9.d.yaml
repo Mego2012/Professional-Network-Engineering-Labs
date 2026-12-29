@@ -1,0 +1,583 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.9.d
+questions:
+- id: ccnacbr-200-201-v1.2-4.9.d-q0001
+  difficulty: easy
+  type: single
+  question: What is an API call in the context of malware analysis?
+  choices:
+  - id: A
+    text: A network packet that a program sends to a web server using the HTTP protocol on port 80
+    explanation: Incorrect. Web APIs are different; here API means OS function calls.
+  - id: B
+    text: A registry key
+    explanation: Incorrect. Registry keys are data locations.
+  - id: C
+    text: A request a program makes to operating system functions, such as creating files or processes
+    explanation: Correct. Programs use OS APIs to act; tracing them reveals behaviour.
+  - id: D
+    text: A file hash
+    explanation: Incorrect. Hashes identify files.
+  answer:
+  - C
+  explanation: Sandboxes and EDRs log API calls to describe what a program did.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0002
+  difficulty: easy
+  type: single
+  question: Which Windows API is commonly used to start a new process?
+  choices:
+  - id: A
+    text: RegSetValueEx, which starts a program immediately after writing its path to the registry
+    explanation: Incorrect. RegSetValueEx writes registry values.
+  - id: B
+    text: GetTickCount
+    explanation: Incorrect. GetTickCount returns uptime.
+  - id: C
+    text: InternetOpen
+    explanation: Incorrect. InternetOpen initialises WinINet networking.
+  - id: D
+    text: CreateProcess
+    explanation: Correct. CreateProcess (CreateProcessA/W) launches executables.
+  answer:
+  - D
+  explanation: Unexpected CreateProcess calls from documents or browsers indicate exploitation.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0003
+  difficulty: easy
+  type: single
+  question: Which API family is typically used by programs to download data over HTTP on Windows?
+  choices:
+  - id: A
+    text: WinINet or WinHTTP (e.g. InternetOpenUrl, WinHttpSendRequest)
+    explanation: Correct. These APIs perform HTTP(S) requests.
+  - id: B
+    text: CreateFile and ReadFile, which download files from web servers when given a URL
+    explanation: Incorrect. These work on local files and devices.
+  - id: C
+    text: RegOpenKeyEx
+    explanation: Incorrect. This opens registry keys.
+  - id: D
+    text: VirtualAlloc
+    explanation: Incorrect. This allocates memory.
+  answer:
+  - A
+  explanation: Network APIs in an unexpected program can reveal download or C2 behaviour.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0004
+  difficulty: easy
+  type: single
+  question: Which API call writes a value to the Windows registry?
+  choices:
+  - id: A
+    text: WriteProcessMemory, which updates registry keys stored inside other processes' memory
+    explanation: Incorrect. WriteProcessMemory writes into another process's memory.
+  - id: B
+    text: RegSetValueEx
+    explanation: Correct. RegSetValueEx sets registry values, often used for persistence.
+  - id: C
+    text: Sleep
+    explanation: Incorrect. Sleep pauses execution.
+  - id: D
+    text: socket
+    explanation: Incorrect. socket creates network sockets.
+  answer:
+  - B
+  explanation: RegSetValueEx targeting Run keys is a common persistence pattern.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0005
+  difficulty: easy
+  type: single
+  question: Where do analysts usually obtain API call traces for a suspicious file?
+  choices:
+  - id: A
+    text: From NetFlow records exported by the core router for the host that downloaded the file
+    explanation: Incorrect. Flows have no API data.
+  - id: B
+    text: From the DHCP server
+    explanation: Incorrect. DHCP logs hold lease data.
+  - id: C
+    text: From a sandbox or dynamic analysis environment
+    explanation: Correct. Sandboxes execute the file and log its API calls.
+  - id: D
+    text: From the file name
+    explanation: Incorrect. Names do not reveal API calls.
+  answer:
+  - C
+  explanation: EDR products also record a subset of API activity on live endpoints.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0006
+  difficulty: easy
+  type: single
+  question: What does the API call 'IsDebuggerPresent' in a malware trace often indicate?
+  choices:
+  - id: A
+    text: The malware is installing a debugger to help the user fix application crashes
+    explanation: Incorrect. It only queries debugger state.
+  - id: B
+    text: The malware is encrypting files
+    explanation: Incorrect. That uses cryptographic APIs.
+  - id: C
+    text: The malware is connecting to a C2 server
+    explanation: Incorrect. That uses network APIs.
+  - id: D
+    text: 'Anti-analysis: the malware checks whether it is being debugged'
+    explanation: Correct. Malware may change behaviour or exit when analysed.
+  answer:
+  - D
+  explanation: Evasion checks include debugger detection, sandbox artefacts, sleep delays and VM checks.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0007
+  difficulty: medium
+  type: single
+  question: Review the exhibit. Which technique does this API sequence represent?
+  exhibit: |
+    Sandbox API trace (sample.exe, PID 4412)
+      OpenProcess(PROCESS_ALL_ACCESS, FALSE, 2208)          -> handle 0x1f4   ; 2208 = explorer.exe
+      VirtualAllocEx(0x1f4, NULL, 0x3000, MEM_COMMIT, PAGE_EXECUTE_READWRITE) -> 0x02a10000
+      WriteProcessMemory(0x1f4, 0x02a10000, <buffer>, 0x2e40, ...)
+      CreateRemoteThread(0x1f4, NULL, 0, 0x02a10000, NULL, 0, ...)
+  choices:
+  - id: A
+    text: Classic remote process injection into explorer.exe
+    explanation: Correct. OpenProcess, VirtualAllocEx, WriteProcessMemory and CreateRemoteThread implement code injection.
+  - id: B
+    text: Normal Windows Explorer startup performed by the user's logon process every time Windows boots
+    explanation: Incorrect. Explorer is started by userinit, not by this sequence from another program.
+  - id: C
+    text: A registry persistence technique
+    explanation: Incorrect. No registry APIs are used.
+  - id: D
+    text: A file download over HTTP
+    explanation: Incorrect. No network APIs appear.
+  answer:
+  - A
+  explanation: This sequence is a textbook injection pattern detected by EDR and Sysmon Event ID 8.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0008
+  difficulty: medium
+  type: single
+  question: In the exhibit, why is the memory protection value PAGE_EXECUTE_READWRITE significant?
+  exhibit: |
+    Sandbox API trace (sample.exe, PID 4412)
+      OpenProcess(PROCESS_ALL_ACCESS, FALSE, 2208)          -> handle 0x1f4   ; 2208 = explorer.exe
+      VirtualAllocEx(0x1f4, NULL, 0x3000, MEM_COMMIT, PAGE_EXECUTE_READWRITE) -> 0x02a10000
+      WriteProcessMemory(0x1f4, 0x02a10000, <buffer>, 0x2e40, ...)
+      CreateRemoteThread(0x1f4, NULL, 0, 0x02a10000, NULL, 0, ...)
+  choices:
+  - id: A
+    text: It makes the allocated memory read-only so the target process cannot modify it
+    explanation: Incorrect. RWX allows writing and execution.
+  - id: B
+    text: It allocates memory that can be written and executed, needed to run injected code
+    explanation: Correct. RWX memory in a remote process is a strong injection indicator.
+  - id: C
+    text: It encrypts the memory region
+    explanation: Incorrect. Protection flags do not encrypt.
+  - id: D
+    text: It frees memory
+    explanation: Incorrect. VirtualFreeEx frees memory.
+  answer:
+  - B
+  explanation: Legitimate software rarely allocates RWX memory in other processes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two API calls in a sandbox report suggest keylogging? (Choose two.)
+  choices:
+  - id: A
+    text: SetWindowsHookEx with WH_KEYBOARD_LL
+    explanation: Correct. Low-level keyboard hooks capture keystrokes system-wide.
+  - id: B
+    text: CreateFile on the program's own configuration file
+    explanation: Incorrect. Normal file access.
+  - id: C
+    text: GetAsyncKeyState called in a tight loop
+    explanation: Correct. Polling key states is another keylogging method.
+  - id: D
+    text: GetSystemTime
+    explanation: Incorrect. Common in many programs.
+  - id: E
+    text: MessageBox
+    explanation: Incorrect. Displaying dialogs is not keylogging.
+  answer:
+  - A
+  - C
+  explanation: Combine API evidence with file writes (log files) and network uploads.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0010
+  difficulty: medium
+  type: single
+  question: A sandbox trace shows repeated calls to CryptEncrypt and many file renames to '.locked' across user folders. What behaviour does this indicate?
+  choices:
+  - id: A
+    text: A backup agent compressing documents for upload to the corporate archive server
+    explanation: Incorrect. Backup agents do not rename files to .locked in place.
+  - id: B
+    text: A web browser caching images
+    explanation: Incorrect. Browsers do not encrypt user documents.
+  - id: C
+    text: Ransomware encrypting user files
+    explanation: Correct. Bulk encryption and renaming across folders is typical ransomware behaviour.
+  - id: D
+    text: A printer spooler
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Look also for shadow copy deletion (vssadmin, WMI) and ransom note creation.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0011
+  difficulty: medium
+  type: single
+  question: Why might malware call 'Sleep' with a very long delay at startup?
+  choices:
+  - id: A
+    text: To save battery power on laptops so that users do not notice the malware running
+    explanation: Incorrect. The aim is evasion, not power saving.
+  - id: B
+    text: To synchronise its clock with NTP
+    explanation: Incorrect. Sleep does not synchronise time.
+  - id: C
+    text: To encrypt its configuration
+    explanation: Incorrect. Sleep does not encrypt.
+  - id: D
+    text: To outlast sandbox analysis time limits before showing malicious behaviour
+    explanation: Correct. Long sleeps evade sandboxes that run samples for a few minutes.
+  answer:
+  - D
+  explanation: Sandboxes counter this by accelerating time or hooking sleep functions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0012
+  difficulty: medium
+  type: single
+  question: Which API call would a program use to read the memory of lsass.exe for credential theft?
+  choices:
+  - id: A
+    text: ReadProcessMemory (after OpenProcess with read access)
+    explanation: Correct. Reading LSASS memory lets tools extract credential material.
+  - id: B
+    text: RegQueryValueEx, which reads the passwords stored as plain text in the Run key
+    explanation: Incorrect. Passwords are not stored in Run keys.
+  - id: C
+    text: CreateDirectory
+    explanation: Incorrect. This creates folders.
+  - id: D
+    text: GetComputerName
+    explanation: Incorrect. This returns the host name.
+  answer:
+  - A
+  explanation: Protected Process Light (PPL) for LSASS and Credential Guard reduce this risk.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0013
+  difficulty: medium
+  type: single
+  question: A sandbox report lists 'URLDownloadToFile' followed by 'ShellExecute' on the downloaded file. What is the behaviour?
+  choices:
+  - id: A
+    text: Opening the user's default browser on the vendor's help page after installation finishes
+    explanation: Incorrect. The downloaded file itself is executed.
+  - id: B
+    text: Download and execute a second-stage payload
+    explanation: Correct. The sample fetches a file and runs it, a typical dropper chain.
+  - id: C
+    text: Encrypting a file
+    explanation: Incorrect. No crypto APIs are involved.
+  - id: D
+    text: Creating a registry backup
+    explanation: Incorrect. No registry APIs are involved.
+  answer:
+  - B
+  explanation: Extract the URL from the trace as a network IOC.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0014
+  difficulty: medium
+  type: single
+  question: Which API is commonly used by malware to find out if it runs inside a virtual machine, by checking hardware or registry artefacts?
+  choices:
+  - id: A
+    text: WriteFile to the desktop, which fails only on virtual machines
+    explanation: Incorrect. Writing files does not detect VMs.
+  - id: B
+    text: CloseHandle
+    explanation: Incorrect. Closing handles is routine.
+  - id: C
+    text: Registry and WMI queries for VM vendor strings (e.g. RegOpenKeyEx on hardware keys)
+    explanation: Correct. Malware looks for VMware, VirtualBox or Hyper-V artefacts.
+  - id: D
+    text: lstrlen
+    explanation: Incorrect. String length functions are routine.
+  answer:
+  - C
+  explanation: VM-aware malware may stay dormant in sandboxes.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0015
+  difficulty: medium
+  type: single
+  question: What does a call to 'AdjustTokenPrivileges' enabling SeDebugPrivilege suggest?
+  choices:
+  - id: A
+    text: The program is a debugger that the user installed to fix their own source code
+    explanation: Incorrect. Possible, but in malware traces it precedes injection or dumping.
+  - id: B
+    text: The program is changing the system time
+    explanation: Incorrect. That needs SeSystemtimePrivilege.
+  - id: C
+    text: The program is shutting down
+    explanation: Incorrect. That needs SeShutdownPrivilege.
+  - id: D
+    text: The program wants rights to open and manipulate other processes, often before injection or credential dumping
+    explanation: Correct. SeDebugPrivilege allows access to processes owned by other users, including SYSTEM.
+  answer:
+  - D
+  explanation: Privilege adjustments provide context for later API calls.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0016
+  difficulty: medium
+  type: single
+  question: A trace shows 'NtUnmapViewOfSection' on a newly created suspended svchost.exe, then 'WriteProcessMemory' and 'ResumeThread'. Which technique is this?
+  choices:
+  - id: A
+    text: Process hollowing
+    explanation: Correct. The legitimate image is unmapped and replaced with malicious code before resuming.
+  - id: B
+    text: DLL search order hijacking performed by the Windows loader when a program starts normally
+    explanation: Incorrect. No DLL loading from a planted path is shown.
+  - id: C
+    text: Registry Run key persistence
+    explanation: Incorrect. No registry APIs.
+  - id: D
+    text: Keylogging
+    explanation: Incorrect. No keyboard APIs.
+  answer:
+  - A
+  explanation: Hollowed processes look legitimate by name and path but run attacker code.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0017
+  difficulty: medium
+  type: single
+  question: Why are API call traces useful even when a malware sample is packed?
+  choices:
+  - id: A
+    text: Packing removes all API calls, so traces show the packer's licence information instead
+    explanation: Incorrect. Unpacked code still calls APIs.
+  - id: B
+    text: Behaviour at runtime reveals what the code does after it unpacks itself
+    explanation: Correct. Packing hides static strings, but execution still calls OS APIs.
+  - id: C
+    text: API traces show the original source code
+    explanation: Incorrect. Traces show calls, not source.
+  - id: D
+    text: Packed samples cannot run
+    explanation: Incorrect. Packed samples run normally.
+  answer:
+  - B
+  explanation: Dynamic analysis complements static analysis for obfuscated samples.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0018
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the most likely purpose of this API sequence?
+  exhibit: |
+    GetModuleFileNameW(NULL)              -> C:\Users\rkhan\Downloads\scan_invoice.exe
+    CopyFileW(src, C:\Users\rkhan\AppData\Roaming\MsUpdate\msupd.exe)
+    RegOpenKeyExW(HKCU, Software\Microsoft\Windows\CurrentVersion\Run)
+    RegSetValueExW("MsUpdate", REG_SZ, C:\Users\rkhan\AppData\Roaming\MsUpdate\msupd.exe)
+  choices:
+  - id: A
+    text: Installing a legitimate software update that users requested through the company portal
+    explanation: Incorrect. The masquerading name and Run key indicate persistence by malware.
+  - id: B
+    text: Credential dumping from LSASS
+    explanation: Incorrect. No process memory APIs are used.
+  - id: C
+    text: 'Persistence: the sample copies itself and registers a Run key entry'
+    explanation: Correct. Copying to AppData and writing a Run value ensures it starts at logon.
+  - id: D
+    text: Encrypting user documents
+    explanation: Incorrect. No crypto APIs are used.
+  answer:
+  - C
+  explanation: 'API traces map directly to ATT&CK techniques (here: Boot or Logon Autostart Execution).'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0019
+  difficulty: hard
+  type: multiple
+  question: Which two API patterns suggest a sample is trying to evade sandbox analysis? (Choose two.)
+  choices:
+  - id: A
+    text: CreateFile on a document the user opened
+    explanation: Incorrect. Normal file access.
+  - id: B
+    text: GetCursorPos called repeatedly to check for mouse movement before acting
+    explanation: Correct. No mouse movement suggests an automated sandbox.
+  - id: C
+    text: InternetOpenUrl to a well-known update server
+    explanation: Incorrect. Not inherently evasive.
+  - id: D
+    text: Queries for the number of CPU cores and the amount of RAM, followed by exiting on low values
+    explanation: Correct. Small virtual machines are typical of sandboxes.
+  - id: E
+    text: WriteFile to its own log
+    explanation: Incorrect. Normal behaviour.
+  answer:
+  - B
+  - D
+  explanation: Evasion checks look for human activity and realistic hardware.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0020
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What does the API trace reveal about network behaviour?
+  exhibit: |
+    WinHttpOpen(L"Mozilla/4.0 (compatible; LabBot 1.0)", ...)
+    WinHttpConnect(hSession, L"sync.example.biz", 443, 0)
+    WinHttpOpenRequest(hConnect, L"POST", L"/api/v1/beacon", ..., WINHTTP_FLAG_SECURE)
+    WinHttpSendRequest(...)  ; repeated every 60 s
+  choices:
+  - id: A
+    text: Normal Windows telemetry sent to the operating system vendor using the standard agent and host
+    explanation: Incorrect. The host and User-Agent are not Microsoft telemetry.
+  - id: B
+    text: A DNS zone transfer
+    explanation: Incorrect. No DNS transfer APIs or records are present.
+  - id: C
+    text: Local file encryption
+    explanation: Incorrect. No crypto APIs are present.
+  - id: D
+    text: C2 communication over HTTPS to a hard-coded host with a custom User-Agent
+    explanation: Correct. WinHTTP calls show the host, path and a distinctive User-Agent usable as IOCs.
+  answer:
+  - D
+  explanation: 'API arguments often contain the best network indicators: hosts, paths, User-Agents.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0021
+  difficulty: hard
+  type: single
+  question: 'An EDR alert reports ''suspicious API call: MiniDumpWriteDump on PID 624 (lsass.exe)'' by rundll32.exe loading comsvcs.dll. What should the analyst conclude?'
+  choices:
+  - id: A
+    text: Likely credential dumping using a built-in DLL; treat accounts on the host as compromised
+    explanation: Correct. comsvcs.dll MiniDump via rundll32 is a known LOLBin technique to dump LSASS.
+  - id: B
+    text: Normal crash reporting by Windows Error Reporting, which always uses rundll32 for LSASS dumps
+    explanation: Incorrect. WER does not dump LSASS through rundll32 comsvcs on demand.
+  - id: C
+    text: A printer driver error
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A false positive because rundll32 is signed by Microsoft
+    explanation: Incorrect. Signed binaries are often abused.
+  answer:
+  - A
+  explanation: Reset credentials that may have been cached on the host and look for lateral movement.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.d-q0022
+  difficulty: hard
+  type: single
+  question: Which statement about using API call artefacts in alerts is most accurate?
+  choices:
+  - id: A
+    text: Any program that calls CreateProcess is malware and should be blocked by policy immediately
+    explanation: Incorrect. Almost every program uses CreateProcess legitimately.
+  - id: B
+    text: Individual API calls are often benign; sequences and context indicate malicious behaviour
+    explanation: Correct. Many programs call VirtualAlloc or CreateProcess; the pattern and target matter.
+  - id: C
+    text: API calls cannot be monitored on Windows
+    explanation: Incorrect. EDR, ETW and sandboxes monitor them.
+  - id: D
+    text: API calls are only relevant for Linux malware
+    explanation: Incorrect. They are central to Windows analysis too.
+  answer:
+  - B
+  explanation: Detection engineering focuses on suspicious sequences (open -> alloc -> write -> thread) rather than single calls.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+  - https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-createremotethread
+  source: original
