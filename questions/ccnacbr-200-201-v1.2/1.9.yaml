@@ -1,0 +1,564 @@
+certification: ccnacbr-200-201-v1.2
+topic: '1.9'
+questions:
+- id: ccnacbr-200-201-v1.2-1.9-q0001
+  difficulty: easy
+  type: single
+  question: What is a traffic profile in network security monitoring?
+  choices:
+  - id: A
+    text: A firewall vendor's product brochure
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: A baseline of normal traffic patterns, such as volumes, protocols, destinations and timing
+    explanation: Correct. Profiles describe what normal looks like.
+  - id: C
+    text: A list of employees' home addresses
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A user's social media profile, which describes their interests and contacts outside the company network
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Comparing current traffic with a profile reveals anomalies that may indicate data loss.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0002
+  difficulty: easy
+  type: single
+  question: Which change in a host's traffic profile most suggests possible data exfiltration?
+  choices:
+  - id: A
+    text: A large, unusual increase in outbound bytes to an unfamiliar external destination
+    explanation: Correct. Unusual outbound volume is a classic indicator.
+  - id: B
+    text: A decrease in total traffic at night
+    explanation: Incorrect. Normal.
+  - id: C
+    text: Regular DNS queries to the internal resolver
+    explanation: Incorrect. Normal.
+  - id: D
+    text: A small increase in inbound web traffic when a user opens a news site during the lunch break on a weekday
+    explanation: Incorrect. Normal browsing.
+  answer:
+  - A
+  explanation: Data loss often shows as high upload-to-download ratios, new destinations or unusual times.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0003
+  difficulty: easy
+  type: single
+  question: Why is the ratio of outbound to inbound bytes useful?
+  choices:
+  - id: A
+    text: Because the ratio shows the user's password
+    explanation: Incorrect. It does not.
+  - id: B
+    text: Most client traffic downloads more than it uploads, so a reversed ratio can indicate data leaving
+    explanation: Correct. Upload-heavy traffic stands out.
+  - id: C
+    text: Because it measures CPU usage
+    explanation: Incorrect. It does not.
+  - id: D
+    text: Because inbound and outbound byte counts are always equal for every TCP connection by protocol design
+    explanation: Incorrect. They usually differ.
+  answer:
+  - B
+  explanation: Workstations normally consume more than they send; servers that receive uploads differ, which is why per-host
+    baselines matter.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0004
+  difficulty: easy
+  type: single
+  question: Which time-based pattern can indicate data loss?
+  choices:
+  - id: A
+    text: Large transfers during business hours to the company's approved backup service, as scheduled every day
+    explanation: Incorrect. That is expected.
+  - id: B
+    text: Email traffic at 09:00
+    explanation: Incorrect. Normal.
+  - id: C
+    text: Large transfers at night from a workstation whose user is normally active only during the day
+    explanation: Correct. Activity outside normal hours stands out.
+  - id: D
+    text: No traffic during weekends
+    explanation: Incorrect. Normal for many workstations.
+  answer:
+  - C
+  explanation: Attackers often transfer data outside working hours to avoid notice.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0005
+  difficulty: easy
+  type: single
+  question: Which protocol is commonly abused to exfiltrate small amounts of data covertly?
+  choices:
+  - id: A
+    text: DNS, by encoding data in query names
+    explanation: Correct. DNS tunnelling hides data in queries.
+  - id: B
+    text: DHCP to the internal server only
+    explanation: Incorrect. Not routed to external attackers.
+  - id: C
+    text: ARP, because ARP packets are routed across the internet to external servers controlled by attackers
+    explanation: Incorrect. ARP stays on the local segment.
+  - id: D
+    text: STP
+    explanation: Incorrect. Layer 2 control protocol, not routed.
+  answer:
+  - A
+  explanation: DNS is often allowed outbound, so attackers encode data in subdomains of a domain they control.
+  references:
+  - https://attack.mitre.org/techniques/T1048/
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0006
+  difficulty: easy
+  type: single
+  question: Which data source is best suited to building traffic profiles over long periods?
+  choices:
+  - id: A
+    text: Printer logs
+    explanation: Incorrect. Not network profiles.
+  - id: B
+    text: Badge logs
+    explanation: Incorrect. Not network profiles.
+  - id: C
+    text: NetFlow or IPFIX flow records
+    explanation: Correct. Flows summarise conversations efficiently.
+  - id: D
+    text: Full packet captures kept for every connection for several years on all network links, including payloads
+    explanation: Incorrect. Too large for long-term profiling.
+  answer:
+  - C
+  explanation: Flow records are compact and keep who talked to whom, when, and how much, ideal for baselining.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0007
+  difficulty: medium
+  type: single
+  question: A SOC reviews this flow summary for a workstation. What is the most concerning observation?
+  exhibit: |
+    dest              proto  bytes_out   bytes_in   time
+    10.0.0.53         udp/53     84 KB     120 KB   all day
+    203.0.113.40      tcp/443    4.6 GB     12 MB   01:10-02:40
+    198.51.100.10     tcp/443     3 MB     210 MB   09:00-17:00
+  choices:
+  - id: A
+    text: The workstation uses TCP 443
+    explanation: Incorrect. HTTPS is normal.
+  - id: B
+    text: 210 MB downloaded from 198.51.100.10 during working hours, which is always a sign of malware installation
+    explanation: Incorrect. Normal browsing or updates.
+  - id: C
+    text: DNS traffic to the internal resolver all day
+    explanation: Incorrect. Normal.
+  - id: D
+    text: 4.6 GB sent to 203.0.113.40 at night with very little returned
+    explanation: Correct. High upload at an odd time to one destination.
+  answer:
+  - D
+  explanation: Large, upload-heavy, off-hours transfers to a single external address strongly suggest exfiltration.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO traffic characteristics are typical indicators of DNS tunnelling? (Choose two.)
+  choices:
+  - id: A
+    text: A few short queries to well-known domains
+    explanation: Incorrect. Normal behavior.
+  - id: B
+    text: Many long, high-entropy subdomains under one domain
+    explanation: Correct. Encoded data looks random.
+  - id: C
+    text: Unusually high query volume or many TXT queries from one host
+    explanation: Correct. Tunnels need many queries.
+  - id: D
+    text: Queries only to the internal resolver for internal names
+    explanation: Incorrect. Normal.
+  - id: E
+    text: DNS responses with valid A records for popular sites
+    explanation: Incorrect. Normal.
+  answer:
+  - B
+  - C
+  explanation: DNS analytics look at query length, entropy, volume, record types and unique subdomains per domain.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0009
+  difficulty: medium
+  type: single
+  question: A database server that normally talks only to app servers starts connecting to an external IP over TCP 443. Why
+    is this significant?
+  choices:
+  - id: A
+    text: Because TCP 443 is always blocked by default
+    explanation: Incorrect. Not universal.
+  - id: B
+    text: Because databases always use TCP 443 for replication with every external cloud service provider worldwide
+    explanation: Incorrect. Not normal for this server.
+  - id: C
+    text: The new destination is outside the server's normal profile and could indicate exfiltration or C2
+    explanation: Correct. Deviation from a tight baseline.
+  - id: D
+    text: It is not significant at all
+    explanation: Incorrect. It deviates from the profile.
+  answer:
+  - C
+  explanation: Servers with predictable communication patterns make anomalies easy to spot; new external destinations deserve
+    investigation.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0010
+  difficulty: medium
+  type: single
+  question: Why do attackers often compress and encrypt data before exfiltration?
+  choices:
+  - id: A
+    text: To help defenders read it
+    explanation: Incorrect. The opposite.
+  - id: B
+    text: Because networks cannot carry uncompressed files
+    explanation: Incorrect. They can.
+  - id: C
+    text: To reduce transfer size and hide content from DLP and inspection
+    explanation: Correct. Archives and encryption defeat content checks.
+  - id: D
+    text: To make the data larger so that the transfer looks like a normal software update to defenders
+    explanation: Incorrect. Compression makes it smaller.
+  answer:
+  - C
+  explanation: Encrypted archives defeat content inspection, so volume, destination and timing analysis become more important.
+  references:
+  - https://attack.mitre.org/techniques/T1560/
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0011
+  difficulty: medium
+  type: single
+  question: Which profile-based detection catches slow exfiltration over weeks?
+  choices:
+  - id: A
+    text: Comparing cumulative outbound volume per host or destination over long windows with its baseline
+    explanation: Correct. Long windows reveal slow trends.
+  - id: B
+    text: Reviewing printer logs
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Checking only inbound traffic
+    explanation: Incorrect. Exfiltration is outbound.
+  - id: D
+    text: A rule that alerts only on transfers larger than 10 GB within one minute from any host at any time
+    explanation: Incorrect. Slow transfers stay below it.
+  answer:
+  - A
+  explanation: Low-and-slow exfiltration avoids short-term thresholds; long-term aggregation and trend analysis detect it.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0012
+  difficulty: medium
+  type: single
+  question: A user's laptop uploads large files to a personal cloud storage domain that the company has not approved. Which
+    control best fits?
+  choices:
+  - id: A
+    text: Disabling DNS logging
+    explanation: Incorrect. Reduces visibility.
+  - id: B
+    text: Allowing all cloud storage domains
+    explanation: Incorrect. Increases risk.
+  - id: C
+    text: DLP and CASB policies that detect or block uploads of sensitive data to unapproved cloud services
+    explanation: Correct. Data-aware controls address this.
+  - id: D
+    text: Increasing the internet link speed so the uploads finish faster and do not slow down other users
+    explanation: Incorrect. Speed does not address loss.
+  answer:
+  - C
+  explanation: Shadow IT uploads are a common data loss path. CASB and DLP give visibility and enforcement.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0013
+  difficulty: medium
+  type: single
+  question: Which protocol pattern is a possible sign of data loss through an uncommon channel?
+  choices:
+  - id: A
+    text: Periodic HTTPS to the vendor's update server
+    explanation: Incorrect. Normal.
+  - id: B
+    text: ICMP echo packets with large, varying payloads to an external host
+    explanation: Correct. ICMP tunnelling hides data in pings.
+  - id: C
+    text: Regular NTP traffic to the company's internal time server at standard intervals
+    explanation: Incorrect. Normal behavior.
+  - id: D
+    text: LDAP to domain controllers
+    explanation: Incorrect. Normal internal traffic.
+  answer:
+  - B
+  explanation: Protocols not normally used for data, such as ICMP or DNS, can be abused. Payload size and frequency anomalies
+    reveal them.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0014
+  difficulty: medium
+  type: single
+  question: Why should profiles be per host or per group rather than one baseline for the whole network?
+  choices:
+  - id: A
+    text: Because profiles cannot be calculated per host
+    explanation: Incorrect. They can.
+  - id: B
+    text: Because a single global baseline is always more accurate for every host on the network than any individual baseline
+    explanation: Incorrect. Global baselines blur differences.
+  - id: C
+    text: Because hosts never change behavior
+    explanation: Incorrect. They do.
+  - id: D
+    text: Different systems have different normal patterns; a global baseline hides anomalies on individual hosts
+    explanation: Correct. Granular baselines are more sensitive.
+  answer:
+  - D
+  explanation: A backup server's large outbound transfers are normal; the same volume from an HR workstation is not.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0015
+  difficulty: medium
+  type: single
+  question: Which metadata from a proxy log helps detect data loss even when content is encrypted?
+  choices:
+  - id: A
+    text: The time zone setting of the server
+    explanation: Incorrect. Not relevant.
+  - id: B
+    text: The client's screen resolution
+    explanation: Incorrect. Not relevant.
+  - id: C
+    text: The color of the website's logo returned in the response, which the proxy records for each page view
+    explanation: Incorrect. Not recorded or relevant.
+  - id: D
+    text: Request method and byte counts, such as many large POST or PUT requests to one domain
+    explanation: Correct. Upload-heavy methods indicate data leaving.
+  answer:
+  - D
+  explanation: Upload volume, methods, destination categories and user identity support exfiltration detection.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0016
+  difficulty: hard
+  type: single
+  question: A SOC sees steady 2 MB uploads every 10 minutes from one host to a rarely visited domain for five days. What is
+    the best interpretation?
+  choices:
+  - id: A
+    text: A failed backup
+    explanation: Incorrect. Backups go to known destinations.
+  - id: B
+    text: Possible staged, low-and-slow exfiltration or C2; investigate the process and destination
+    explanation: Correct. Regular uploads to a rare domain are suspicious.
+  - id: C
+    text: No concern, because each transfer is small
+    explanation: Incorrect. Totals add up to about 1.4 GB.
+  - id: D
+    text: Normal operating system telemetry, because all operating systems upload 2 MB every ten minutes to random domains
+    explanation: Incorrect. Not normal for rare domains.
+  answer:
+  - B
+  explanation: Small, periodic transfers add up and may evade volume thresholds; destination rarity and regularity are strong
+    signals.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0017
+  difficulty: hard
+  type: multiple
+  question: Which statements about detecting data loss from traffic profiles are true? (Choose two.)
+  choices:
+  - id: A
+    text: Destination novelty or rarity across the organization is a useful signal
+    explanation: Correct. Rare destinations are often suspicious.
+  - id: B
+    text: Baselines must account for legitimate large transfers like backups and software distribution
+    explanation: Correct. Exclusions reduce false positives.
+  - id: C
+    text: Inbound traffic spikes are the main sign of data loss
+    explanation: Incorrect. Data loss is outbound.
+  - id: D
+    text: Profiles never need updating
+    explanation: Incorrect. Behavior changes over time.
+  - id: E
+    text: Encrypted exfiltration cannot be detected by any method
+    explanation: Incorrect. Metadata analysis can detect it.
+  answer:
+  - A
+  - B
+  explanation: Combining volume, destination, timing and protocol anomalies with business context improves detection.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0018
+  difficulty: hard
+  type: single
+  question: An analyst sees this DNS log summary. What does it suggest?
+  exhibit: |
+    host 10.20.9.14  domain: data-sync.example.org
+    queries (1 h): 9,412   unique subdomains: 9,398   avg qname length: 61
+    record types: TXT 88%  A 12%
+  choices:
+  - id: A
+    text: The host is idle
+    explanation: Incorrect. 9,412 queries is not idle.
+  - id: B
+    text: The DNS server is misconfigured and resolving too slowly
+    explanation: Incorrect. The pattern is client-driven.
+  - id: C
+    text: The host is updating its antivirus definitions through a normal content delivery network over HTTPS
+    explanation: Incorrect. The pattern is DNS, not HTTPS downloads.
+  - id: D
+    text: Data is likely being exfiltrated through DNS tunnelling
+    explanation: Correct. High volume, unique long names and TXT queries fit tunnelling.
+  answer:
+  - D
+  explanation: Block the domain, isolate the host and investigate the process generating the queries.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0019
+  difficulty: hard
+  type: single
+  question: A company wants early warning of data loss from its research servers. Which design is best?
+  choices:
+  - id: A
+    text: Monitoring only inbound traffic
+    explanation: Incorrect. Misses exfiltration.
+  - id: B
+    text: One company-wide threshold of 50 GB per day applied to all hosts, including research servers and backup systems
+    explanation: Incorrect. Too coarse.
+  - id: C
+    text: No egress filtering, relying on users to report leaks
+    explanation: Incorrect. Weak.
+  - id: D
+    text: Tight per-server traffic profiles, egress allow lists to approved destinations, and alerts on any new external destination
+      or volume spike
+    explanation: Correct. Restrictive baselines make deviations obvious.
+  answer:
+  - D
+  explanation: High-value servers benefit from default-deny egress and narrow baselines, which make exfiltration attempts
+    stand out.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0020
+  difficulty: hard
+  type: single
+  question: Exfiltration is suspected, but the attacker used the company's approved cloud file-sharing service. Which signal
+    best distinguishes misuse?
+  choices:
+  - id: A
+    text: The presence of DNS queries
+    explanation: Incorrect. Normal.
+  - id: B
+    text: Uploads by an account to a new external share or tenant, unusual volume, or access from an unusual device or location
+    explanation: Correct. Context reveals misuse of approved services.
+  - id: C
+    text: The domain name of the service, which is always malicious when used for uploads
+    explanation: Incorrect. The service is approved.
+  - id: D
+    text: The use of HTTPS
+    explanation: Incorrect. Normal.
+  answer:
+  - B
+  explanation: When attackers use trusted services, user, tenant and behavior context in CASB and SaaS logs becomes essential.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0021
+  difficulty: hard
+  type: single
+  question: Why might a sudden drop in a host's normal traffic also be a security signal?
+  choices:
+  - id: A
+    text: It may indicate that security tools or logging were disabled, or the host was rerouted to avoid monitoring
+    explanation: Correct. Missing expected traffic can be suspicious.
+  - id: B
+    text: It is never relevant
+    explanation: Incorrect. It can be relevant.
+  - id: C
+    text: Because traffic drops always increase data loss
+    explanation: Incorrect. Not necessarily.
+  - id: D
+    text: Because hosts never reduce their traffic for legitimate reasons, so any drop proves the host is compromised
+    explanation: Incorrect. Legitimate reasons exist.
+  answer:
+  - A
+  explanation: Profiles detect missing expected behavior too, such as an EDR agent that stopped sending telemetry or a proxy
+    bypass.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.9-q0022
+  difficulty: hard
+  type: single
+  question: A file server normally sends about 30 GB per night to the backup appliance at 10.5.5.20. Tonight it sent 31 GB
+    to 10.5.5.20 and 28 GB to an external address over TCP 443. Which part of the profile is the strongest data loss signal?
+  choices:
+  - id: A
+    text: The new external destination with a volume similar to a full backup
+    explanation: Correct. A backup-sized transfer to an unknown external host is anomalous.
+  - id: B
+    text: The use of TCP, because backups should only ever use UDP to reach the backup appliance on the internal network
+    explanation: Incorrect. Backups commonly use TCP.
+  - id: C
+    text: Nothing, because the total volume is within twice the normal nightly amount
+    explanation: Incorrect. The destination matters, not just the total.
+  - id: D
+    text: The 31 GB backup, because any backup that grows by even 1 GB in one night must be treated as exfiltration
+    explanation: Incorrect. Small growth is normal.
+  answer:
+  - A
+  explanation: Profiles combine volume with destination. A familiar volume to an unfamiliar external host is more suspicious
+    than a small change to a known one.
+  references:
+  - https://attack.mitre.org/tactics/TA0010/
+  - https://csrc.nist.gov/pubs/sp/800/94/final
+  source: original
