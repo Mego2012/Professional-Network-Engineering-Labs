@@ -1,0 +1,44 @@
+id: ccnacbr-lab-01-02-access-control-models-linux
+title: Access Control Models on Linux - DAC, MAC, RBAC, Rule-Based, Time-Based, ABAC and AAA
+track: security
+module: ccna-cybersecurity/01-security-concepts
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.1 Describe the CIA triad"
+  - "CCNA Cybersecurity 200-201 v1.2 — 1.6 Compare access control models (1.6.a–h)"
+objectives:
+  - "ccnacbr-200-201-v1.2:1.1"
+  - "ccnacbr-200-201-v1.2:1.6.a"
+  - "ccnacbr-200-201-v1.2:1.6.b"
+  - "ccnacbr-200-201-v1.2:1.6.c"
+  - "ccnacbr-200-201-v1.2:1.6.d"
+  - "ccnacbr-200-201-v1.2:1.6.e"
+  - "ccnacbr-200-201-v1.2:1.6.f"
+  - "ccnacbr-200-201-v1.2:1.6.g"
+  - "ccnacbr-200-201-v1.2:1.6.h"
+level: fundamentals
+requirements:
+  - "Ubuntu Server 24.04 LTS ISO (free) for SRV-AC01 and ADMIN01; any small Linux VM for CL01"
+  - "Packages from the Ubuntu archive: nftables, auditd, apparmor-utils, acl (free)"
+  - "Python 3.10+ on ADMIN01 for the ABAC policy decision point (standard library only)"
+  - "Hypervisor: VirtualBox, VMware Workstation or Hyper-V (3 GB RAM total)"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3]
+validation_status: static-review
+summary: >-
+  Implement and test one example of every access control model in the exam list on a single Ubuntu server:
+  owner-managed permissions and ACLs (DAC), an AppArmor profile that even root cannot bypass (MAC), sudo roles
+  (RBAC, nondiscretionary), an nftables source rule (rule-based), pam_time (time-based) and auditd
+  accounting, then express a finance policy as attributes in a small ABAC decision point.
+nodes:
+  - {name: SRV-AC01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Server with all access control models",
+     config: scripts/setup-access-models.sh}
+  - {name: ADMIN01, type: workstation, image: "Ubuntu Server 24.04 LTS", role: "Administrator host (allowed by rule); runs abac_pdp.py",
+     config: scripts/abac_pdp.py}
+  - {name: CL01, type: workstation, image: "Alpine Linux 3.20 or any small Linux", role: "Client not allowed by the SSH rule"}
+  - {name: LAB-SW, type: switch, image: "Hypervisor internal network / GNS3 Ethernet switch", role: "Management segment"}
+links:
+  - {a: "SRV-AC01:ens3", b: "LAB-SW:port1", subnet: "10.0.99.0/24"}
+  - {a: "ADMIN01:ens3", b: "LAB-SW:port2", subnet: "10.0.99.0/24"}
+  - {a: "CL01:eth0", b: "LAB-SW:port3", subnet: "10.0.99.0/24"}

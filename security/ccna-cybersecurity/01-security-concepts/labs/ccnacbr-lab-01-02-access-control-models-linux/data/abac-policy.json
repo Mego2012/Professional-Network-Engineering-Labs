@@ -1,0 +1,44 @@
+{
+  "name": "Finance document access (lab 01-02)",
+  "combining": "deny-overrides, default deny",
+  "rules": [
+    {
+      "id": "P1-finance-read-invoices",
+      "effect": "permit",
+      "conditions": [
+        {"attr": "subject.department", "op": "eq", "value": "finance"},
+        {"attr": "action.name", "op": "eq", "value": "read"},
+        {"attr": "resource.type", "op": "eq", "value": "invoice"},
+        {"attr": "env.network", "op": "eq", "value": "corporate"}
+      ]
+    },
+    {
+      "id": "P2-approve-payment",
+      "effect": "permit",
+      "conditions": [
+        {"attr": "subject.role", "op": "eq", "value": "payment-approver"},
+        {"attr": "action.name", "op": "eq", "value": "approve"},
+        {"attr": "resource.type", "op": "eq", "value": "payment"},
+        {"attr": "env.device_compliant", "op": "eq", "value": true},
+        {"attr": "env.hour", "op": "between", "value": [8, 18]}
+      ]
+    },
+    {
+      "id": "P3-clearance-read",
+      "effect": "permit",
+      "conditions": [
+        {"attr": "action.name", "op": "eq", "value": "read"},
+        {"attr": "subject.clearance", "op": "gte_attr", "value": "resource.level"},
+        {"attr": "env.network", "op": "eq", "value": "corporate"}
+      ]
+    },
+    {
+      "id": "D1-no-self-approval",
+      "effect": "deny",
+      "conditions": [
+        {"attr": "action.name", "op": "eq", "value": "approve"},
+        {"attr": "subject.user", "op": "eq_attr", "value": "resource.created_by"}
+      ]
+    }
+  ]
+}

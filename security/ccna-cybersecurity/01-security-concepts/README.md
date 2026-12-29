@@ -667,8 +667,8 @@ setfacl -m u:bob:r /srv/finance/report.csv; getfacl /srv/finance/report.csv     
 aa-status; aa-enforce /etc/apparmor.d/usr.local.bin.report-export                   # MAC (AppArmor)
 echo '%helpdesk ALL=(root) /usr/bin/systemctl restart nginx' > /etc/sudoers.d/helpdesk  # RBAC via group
 visudo -cf /etc/sudoers.d/helpdesk
-# /etc/security/time.conf — time-based: members of contractors may use sshd only Mon-Fri 08:00-18:00
-#   sshd;*;%contractors;Wk0800-1800
+# /etc/security/time.conf — time-based: contractor accounts carol and erin may use sshd only Mon-Fri 08:00-18:00
+#   sshd;*;carol|erin;Wk0800-1800      (needs "account required pam_time.so" in /etc/pam.d/sshd)
 ```
 
 ### Cisco IOS — AAA, rule-based and time-based access
