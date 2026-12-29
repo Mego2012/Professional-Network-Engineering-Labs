@@ -29,7 +29,7 @@ def read_conn(path: Path) -> list[dict]:
         if line.startswith("#fields"):
             fields = line.split("\t")[1:]
         elif line and not line.startswith("#"):
-            rec = dict(zip(fields, line.split("\t")))
+            rec = dict(zip(fields, line.split("\t"), strict=True))
             rec["ts"] = float(rec["ts"])
             rec["duration"] = float(rec["duration"]) if rec["duration"] not in ("-", "") else 0.0
             rec["bytes"] = int(rec["orig_bytes"]) + int(rec["resp_bytes"])

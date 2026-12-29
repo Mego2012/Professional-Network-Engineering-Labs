@@ -39,7 +39,7 @@ def business_ts(rng, day0):
 
 
 def generate(day: str, seed: int) -> list[list[str]]:
-    rng = random.Random(seed)
+    rng = random.Random(seed)  # noqa: S311 - deterministic synthetic data, not security use
     day0 = datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp()
     out = []
     for _ in range(260):   # DNS, Kerberos, LDAP to the DC
