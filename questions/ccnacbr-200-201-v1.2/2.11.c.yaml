@@ -1,0 +1,509 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.11.c
+questions:
+- id: ccnacbr-200-201-v1.2-2.11.c-q0001
+  difficulty: easy
+  type: single
+  question: What is the purpose of the key exchange in a TLS handshake?
+  choices:
+  - id: A
+    text: Letting client and server agree on shared secret keys over an untrusted network
+    explanation: Correct. Key exchange establishes session keys.
+  - id: B
+    text: Proving to the client that the certificate was issued by a trusted certificate authority in its store
+    explanation: Incorrect. That is certificate validation.
+  - id: C
+    text: Compressing application data
+    explanation: Incorrect. Not key exchange.
+  - id: D
+    text: Choosing the TCP port
+    explanation: Incorrect. Not key exchange.
+  answer:
+  - A
+  explanation: The shared secret derives the symmetric keys used to protect data.
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc8446
+  - https://www.rfc-editor.org/rfc/rfc7748
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0002
+  difficulty: easy
+  type: single
+  question: Which key exchange method provides forward secrecy?
+  choices:
+  - id: A
+    text: Static RSA key transport
+    explanation: Incorrect. The client encrypts the secret with the server's long-term key.
+  - id: B
+    text: Pre-shared keys without (EC)DHE
+    explanation: Incorrect. No forward secrecy for PSK-only modes.
+  - id: C
+    text: MD5 hashing
+    explanation: Incorrect. Not a key exchange.
+  - id: D
+    text: Ephemeral Diffie-Hellman (DHE or ECDHE)
+    explanation: Correct. New key pairs per session.
+  answer:
+  - D
+  explanation: TLS 1.3 removed static RSA key transport.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0003
+  difficulty: easy
+  type: single
+  question: In RSA key transport (TLS 1.2), how is the premaster secret delivered?
+  choices:
+  - id: A
+    text: The server sends it in cleartext before the encrypted session begins for the client to use
+    explanation: Incorrect. Never sent in cleartext.
+  - id: B
+    text: The CA generates and sends it
+    explanation: Incorrect. CAs are not involved.
+  - id: C
+    text: The client encrypts it with the server's RSA public key
+    explanation: Correct. Only the server's private key can decrypt it.
+  - id: D
+    text: It is derived from the user's password
+    explanation: Incorrect. Not in RSA key transport.
+  answer:
+  - C
+  explanation: If the server key is later stolen, recorded sessions can be decrypted.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0004
+  difficulty: easy
+  type: single
+  question: What does "ephemeral" mean in ECDHE?
+  choices:
+  - id: A
+    text: The keys are stored permanently on the server's disk so they can be reused after every reboot
+    explanation: Incorrect. That is static.
+  - id: B
+    text: A new key pair is generated for each session and discarded
+    explanation: Correct. Ephemeral keys are temporary.
+  - id: C
+    text: The keys are shared with the CA
+    explanation: Incorrect. Not shared.
+  - id: D
+    text: The keys are written into the certificate
+    explanation: Incorrect. Certificates contain long-term keys.
+  answer:
+  - B
+  explanation: Discarded keys protect past sessions even if the long-term key leaks later.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0005
+  difficulty: easy
+  type: single
+  question: Which elliptic curve is commonly used for key exchange in TLS 1.3?
+  choices:
+  - id: A
+    text: RC4
+    explanation: Incorrect. RC4 is a stream cipher.
+  - id: B
+    text: X25519
+    explanation: Correct. X25519 is widely used (RFC 7748).
+  - id: C
+    text: SHA-1
+    explanation: Incorrect. SHA-1 is a hash.
+  - id: D
+    text: DES
+    explanation: Incorrect. DES is a block cipher.
+  answer:
+  - B
+  explanation: Supported groups are offered in the supported_groups and key_share extensions.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0006
+  difficulty: easy
+  type: single
+  question: Which TLS 1.3 extension carries the client's ephemeral public key?
+  choices:
+  - id: A
+    text: key_share
+    explanation: Correct. It holds (EC)DHE public values.
+  - id: B
+    text: server_name
+    explanation: Incorrect. It carries the SNI host name.
+  - id: C
+    text: alpn
+    explanation: Incorrect. It negotiates application protocols.
+  - id: D
+    text: status_request
+    explanation: Incorrect. It requests OCSP stapling.
+  answer:
+  - A
+  explanation: Sending key shares early enables a one round-trip handshake.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. Which statement is correct?
+  exhibit: |
+    TLS 1.2 ServerHello: cipher TLS_RSA_WITH_AES_256_CBC_SHA256
+    ServerKeyExchange: (not present)
+    ClientKeyExchange: EncryptedPreMasterSecret (256 bytes)
+  choices:
+  - id: A
+    text: ECDHE key exchange is used, so past sessions are protected even if the server key is stolen
+    explanation: Incorrect. No ECDHE parameters are present.
+  - id: B
+    text: The session uses TLS 1.3
+    explanation: Incorrect. It is TLS 1.2.
+  - id: C
+    text: No key exchange occurred
+    explanation: Incorrect. The ClientKeyExchange shows one.
+  - id: D
+    text: RSA key transport without forward secrecy is used
+    explanation: Correct. No ServerKeyExchange and an encrypted premaster secret indicate RSA.
+  answer:
+  - D
+  explanation: Analysts can determine forward secrecy from handshake messages.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0008
+  difficulty: medium
+  type: single
+  question: Why can a passive observer not compute the shared secret from a Diffie-Hellman exchange?
+  choices:
+  - id: A
+    text: The public values are encrypted with AES before they are sent across the network to the peer
+    explanation: Incorrect. They are sent openly.
+  - id: B
+    text: The values are sent over a separate physical channel
+    explanation: Incorrect. Same channel.
+  - id: C
+    text: Deriving it from public values requires solving a hard math problem
+    explanation: Correct. The discrete logarithm problem protects it.
+  - id: D
+    text: The observer lacks the CA certificate
+    explanation: Incorrect. Not relevant to computing the secret.
+  answer:
+  - C
+  explanation: Without authentication, an active MITM could still substitute values.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two items authenticate a Diffie-Hellman exchange in TLS? (Choose two.)
+  choices:
+  - id: A
+    text: The server's certificate
+    explanation: Correct. It binds the server's identity to a public key.
+  - id: B
+    text: The client's IP address
+    explanation: Incorrect. Not authentication.
+  - id: C
+    text: A signature over the handshake by the server's private key
+    explanation: Correct. CertificateVerify or ServerKeyExchange signatures prevent tampering.
+  - id: D
+    text: The TCP sequence number
+    explanation: Incorrect. Not authentication.
+  - id: E
+    text: The DNS TTL
+    explanation: Incorrect. Not authentication.
+  answer:
+  - A
+  - C
+  explanation: Authentication prevents MITM substitution of DH values.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0010
+  difficulty: medium
+  type: single
+  question: What is the security impact of recording RSA key transport sessions today and stealing the server key next year?
+  choices:
+  - id: A
+    text: Nothing can be decrypted because AES keys are rotated automatically every hour inside each session
+    explanation: Incorrect. The premaster is under the RSA key.
+  - id: B
+    text: Only the handshake can be decrypted
+    explanation: Incorrect. All data can be.
+  - id: C
+    text: All recorded sessions can then be decrypted
+    explanation: Correct. Without forward secrecy, the long-term key unlocks past traffic.
+  - id: D
+    text: The certificate is automatically revoked
+    explanation: Incorrect. It is not.
+  answer:
+  - C
+  explanation: '"Harvest now, decrypt later" threats favor forward secrecy and future post-quantum key exchange.'
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0011
+  difficulty: medium
+  type: single
+  question: Which TLS 1.3 handshake mode lets resumed sessions send data in the first flight (0-RTT)?
+  choices:
+  - id: A
+    text: RSA key transport with a long-term certificate key
+    explanation: Incorrect. Removed in TLS 1.3.
+  - id: B
+    text: PSK-based resumption with early data
+    explanation: Correct. Early data uses a resumption key.
+  - id: C
+    text: Static Diffie-Hellman
+    explanation: Incorrect. Removed in TLS 1.3.
+  - id: D
+    text: Anonymous Diffie-Hellman
+    explanation: Incorrect. Not allowed.
+  answer:
+  - B
+  explanation: 0-RTT data can be replayed, so it should be limited to safe requests.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0012
+  difficulty: medium
+  type: single
+  question: What does a HelloRetryRequest in TLS 1.3 indicate?
+  choices:
+  - id: A
+    text: The server needs a key share for a different group
+    explanation: Correct. The client resends with a supported group.
+  - id: B
+    text: The server rejected the client's certificate and closed the connection permanently with an alert
+    explanation: Incorrect. That is an alert.
+  - id: C
+    text: The session was resumed
+    explanation: Incorrect. Not resumption.
+  - id: D
+    text: The client must downgrade to TLS 1.0
+    explanation: Incorrect. It does not.
+  answer:
+  - A
+  explanation: HRR adds a round trip but keeps the handshake secure.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0013
+  difficulty: medium
+  type: single
+  question: Which property of ECDHE makes it preferred over DHE in most deployments?
+  choices:
+  - id: A
+    text: ECDHE avoids the need for any certificate, so servers need no CA-signed identity at all
+    explanation: Incorrect. Authentication is still needed.
+  - id: B
+    text: ECDHE is reversible by the server
+    explanation: Incorrect. Not a property.
+  - id: C
+    text: ECDHE uses symmetric keys only
+    explanation: Incorrect. It is asymmetric.
+  - id: D
+    text: Similar security with smaller keys and faster computation
+    explanation: Correct. Elliptic curves are efficient.
+  answer:
+  - D
+  explanation: ECDHE and X25519 are default choices for modern TLS.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0014
+  difficulty: medium
+  type: single
+  question: In IPsec IKE, which component performs the key exchange?
+  choices:
+  - id: A
+    text: ESP sequence numbers that are used to number every packet after the tunnel comes up
+    explanation: Incorrect. That is anti-replay.
+  - id: B
+    text: AH integrity checks
+    explanation: Incorrect. That is authentication of packets.
+  - id: C
+    text: The GRE key field
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Diffie-Hellman groups negotiated in IKE
+    explanation: Correct. IKE uses DH to derive keys.
+  answer:
+  - D
+  explanation: Key exchange concepts apply beyond TLS, for example to IPsec and SSH.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc7296
+  - https://www.rfc-editor.org/rfc/rfc8446
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0015
+  difficulty: medium
+  type: single
+  question: Which handshake value in a packet capture tells an analyst which ECDHE group the server selected in TLS 1.3?
+  choices:
+  - id: A
+    text: The Certificate message, which is visible in cleartext in TLS 1.3 handshakes
+    explanation: Incorrect. It is encrypted in TLS 1.3.
+  - id: B
+    text: The HTTP Host header
+    explanation: Incorrect. Encrypted and unrelated.
+  - id: C
+    text: The key_share extension in the ServerHello
+    explanation: Correct. It names the selected group.
+  - id: D
+    text: The TCP window size
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: ServerHello is cleartext and reveals negotiated parameters.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. What can the analyst conclude about forward secrecy?
+  exhibit: |
+    Server A: TLS 1.3, key_share x25519
+    Server B: TLS 1.2, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+    Server C: TLS 1.2, TLS_RSA_WITH_AES_128_GCM_SHA256
+  choices:
+  - id: A
+    text: Only A provides forward secrecy because TLS 1.2 can never offer it with any cipher suite
+    explanation: Incorrect. B uses ECDHE.
+  - id: B
+    text: A and B provide forward secrecy; C does not
+    explanation: Correct. C uses RSA key transport.
+  - id: C
+    text: All three provide forward secrecy because they use AES-GCM
+    explanation: Incorrect. The cipher does not provide FS.
+  - id: D
+    text: None provide forward secrecy
+    explanation: Incorrect. A and B do.
+  answer:
+  - B
+  explanation: The key exchange method, not the cipher, determines forward secrecy.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two outcomes follow from an attacker performing an active MITM on an unauthenticated (anonymous) Diffie-Hellman
+    exchange? (Choose two.)
+  choices:
+  - id: A
+    text: The attacker cannot read any traffic because DH is secure
+    explanation: Incorrect. Unauthenticated DH is vulnerable to active MITM.
+  - id: B
+    text: The attacker can establish separate keys with each side
+    explanation: Correct. Without authentication, values can be replaced.
+  - id: C
+    text: Both sides automatically detect the attack
+    explanation: Incorrect. They cannot without authentication.
+  - id: D
+    text: The attacker can read and modify traffic between them
+    explanation: Correct. The MITM relays traffic.
+  - id: E
+    text: The session uses forward secrecy that stops the MITM
+    explanation: Incorrect. FS does not stop active MITM.
+  answer:
+  - B
+  - D
+  explanation: Authentication is essential to key exchange security.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0018
+  difficulty: hard
+  type: single
+  question: Why are post-quantum or hybrid key exchanges being introduced in TLS?
+  choices:
+  - id: A
+    text: Future quantum computers could break current DH and RSA, threatening recorded traffic
+    explanation: Correct. Hybrid exchanges protect against harvest-now attacks.
+  - id: B
+    text: Current key exchanges are too slow for gigabit networks and must be replaced for performance reasons
+    explanation: Incorrect. The motivation is security.
+  - id: C
+    text: To remove the need for certificates
+    explanation: Incorrect. Certificates are still needed.
+  - id: D
+    text: To disable symmetric encryption
+    explanation: Incorrect. Symmetric encryption remains.
+  answer:
+  - A
+  explanation: Hybrid groups combine classical ECDHE with a post-quantum KEM.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0019
+  difficulty: hard
+  type: single
+  question: An IDS team wants to decrypt internal TLS traffic passively using the server's private key. Which design choice
+    blocks this?
+  choices:
+  - id: A
+    text: Using ECDHE suites, which require per-session secrets instead
+    explanation: Correct. Passive decryption with a server key works only for RSA key transport.
+  - id: B
+    text: Using AES-256 rather than AES-128 on the server, which prevents passive decryption with any key
+    explanation: Incorrect. Cipher size is not the reason.
+  - id: C
+    text: Enabling SNI
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Using a wildcard certificate
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Inline inspection or key export is needed with forward secrecy.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0020
+  difficulty: hard
+  type: single
+  question: Which DH parameter weakness was abused by the Logjam attack?
+  choices:
+  - id: A
+    text: The use of X25519 curves that were found to leak the private key in every handshake
+    explanation: Incorrect. X25519 was not affected.
+  - id: B
+    text: The use of SHA-256
+    explanation: Incorrect. Not related.
+  - id: C
+    text: The SNI extension
+    explanation: Incorrect. Not related.
+  - id: D
+    text: Small 512-bit export-grade DH groups
+    explanation: Correct. Weak groups could be broken and forced by downgrade.
+  answer:
+  - D
+  explanation: Use strong groups (2048-bit DH or elliptic curves) and disable export suites.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0021
+  difficulty: hard
+  type: single
+  question: Which statement best explains why key exchange matters for security monitoring?
+  choices:
+  - id: A
+    text: It determines the destination IP address of the session, which sensors otherwise cannot see
+    explanation: Incorrect. IPs are visible anyway.
+  - id: B
+    text: It controls whether logs are written
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: It determines whether decryption is possible with server keys or needs session secrets
+    explanation: Correct. Forward secrecy changes decryption options.
+  - id: D
+    text: It decides whether TCP is used
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Monitoring architecture must match the key exchange in use.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.11.c-q0022
+  difficulty: medium
+  type: single
+  question: In a TLS 1.2 ECDHE handshake, which message carries the server's ephemeral public value and its signature?
+  choices:
+  - id: A
+    text: ClientKeyExchange, which also carries the server's certificate chain and the signature for the client
+    explanation: Incorrect. It carries the client's value.
+  - id: B
+    text: ServerKeyExchange
+    explanation: Correct. It contains the ECDHE parameters signed by the server.
+  - id: C
+    text: Finished
+    explanation: Incorrect. It verifies the handshake transcript.
+  - id: D
+    text: ChangeCipherSpec
+    explanation: Incorrect. It signals the switch to encryption.
+  answer:
+  - B
+  explanation: The presence of ServerKeyExchange in TLS 1.2 indicates an ephemeral key exchange.
+  references: *id001
+  source: original
