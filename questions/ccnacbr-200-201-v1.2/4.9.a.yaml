@@ -1,0 +1,557 @@
+certification: ccnacbr-200-201-v1.2
+topic: 4.9.a
+questions:
+- id: ccnacbr-200-201-v1.2-4.9.a-q0001
+  difficulty: easy
+  type: single
+  question: In the exhibit, which IP address is the internal host that needs investigation?
+  exhibit: |
+    2026-12-10T14:22:07Z  sensor=edge-ids01  sid=9012044  "LAB Possible C2 check-in (HTTP POST /gate.php)"
+      src_ip=10.113.6.41  src_port=50833  dest_ip=203.0.113.150  dest_port=80  proto=TCP
+      enrichment: dest_ip asn=AS64500 (bulletproof-hosting.example) first_seen_in_env=2026-12-10 reputation=malicious(85)
+  choices:
+  - id: A
+    text: 203.0.113.150, because the destination of an alert is always the compromised internal system
+    explanation: Incorrect. This is the external destination with a malicious reputation.
+  - id: B
+    text: 192.168.6.41
+    explanation: Incorrect. This private address does not appear in the alert.
+  - id: C
+    text: 10.113.6.1
+    explanation: Incorrect. This address is not in the alert.
+  - id: D
+    text: 10.113.6.41
+    explanation: Correct. The RFC 1918 source address initiated the suspicious check-in.
+  answer:
+  - D
+  explanation: For outbound C2 alerts, the internal source is the likely infected host; the external destination is the indicator to block and scope.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0002
+  difficulty: easy
+  type: single
+  question: Which enrichment of an IP address in an alert helps quickly judge whether the remote host is malicious?
+  choices:
+  - id: A
+    text: Threat-intelligence reputation for the address
+    explanation: Correct. Reputation feeds summarise known malicious activity linked to an address.
+  - id: B
+    text: The number of octets in the address, since malicious hosts use shorter addresses than legitimate ones
+    explanation: Incorrect. All IPv4 addresses have four octets.
+  - id: C
+    text: Whether the address is even or odd
+    explanation: Incorrect. Parity is meaningless.
+  - id: D
+    text: The TTL of the packet
+    explanation: Incorrect. TTL is not an enrichment of the address.
+  answer:
+  - A
+  explanation: 'Common enrichments: reputation, ASN/owner, geolocation, first-seen date, asset inventory.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0003
+  difficulty: easy
+  type: single
+  question: Which range is reserved for private use and should not appear as a source on packets arriving from the Internet?
+  choices:
+  - id: A
+    text: 8.8.0.0/16, which is set aside for private corporate networks by the IETF
+    explanation: Incorrect. 8.8.0.0/16 is public address space.
+  - id: B
+    text: 172.16.0.0/12
+    explanation: Correct. 172.16.0.0-172.31.255.255 is an RFC 1918 private range.
+  - id: C
+    text: 203.0.113.0/24
+    explanation: Incorrect. This is a documentation range, not private-use space.
+  - id: D
+    text: 224.0.0.0/4
+    explanation: Incorrect. This is multicast.
+  answer:
+  - B
+  explanation: Private sources arriving from outside are spoofed or misrouted and should be filtered.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0004
+  difficulty: easy
+  type: single
+  question: Why is the asset owner and role of an internal IP address important when triaging an alert?
+  choices:
+  - id: A
+    text: It reveals the attacker's identity, because asset records include the names of all attackers
+    explanation: Incorrect. Asset records describe your own systems.
+  - id: B
+    text: It changes the protocol of the alert
+    explanation: Incorrect. Context does not change protocols.
+  - id: C
+    text: It shows how critical the system is and who to contact
+    explanation: Correct. A domain controller or payment server raises the priority compared with a lab test box.
+  - id: D
+    text: It decrypts the traffic
+    explanation: Incorrect. Asset data does not decrypt anything.
+  answer:
+  - C
+  explanation: 'Enrich internal IPs with CMDB data: hostname, owner, criticality, location.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0005
+  difficulty: easy
+  type: single
+  question: Which IP address type in an alert usually indicates the traffic stayed inside the local network segment?
+  choices:
+  - id: A
+    text: A public address assigned by a regional Internet registry to an Internet service provider
+    explanation: Incorrect. Public addresses are routable on the Internet.
+  - id: B
+    text: A documentation address such as 198.51.100.5
+    explanation: Incorrect. Documentation ranges are for examples, not for local-only use.
+  - id: C
+    text: A multicast address such as 239.1.1.1 used on the Internet
+    explanation: Incorrect. Multicast scope varies; 239/8 is admin-scoped.
+  - id: D
+    text: A link-local address such as 169.254.10.20 or fe80::1
+    explanation: Correct. Link-local addresses are valid only on the local link.
+  answer:
+  - D
+  explanation: Link-local IPv4 addresses (APIPA) also hint that DHCP failed.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0006
+  difficulty: easy
+  type: single
+  question: An alert shows the same external destination IP contacted by 15 internal hosts within one hour. Why is that useful?
+  choices:
+  - id: A
+    text: It helps scope how many hosts may be affected by the same threat
+    explanation: Correct. A shared malicious destination links multiple potentially infected hosts.
+  - id: B
+    text: It proves that all 15 hosts belong to the same user account and the same department
+    explanation: Incorrect. Shared destinations do not prove common ownership.
+  - id: C
+    text: It shows the destination is a DNS server
+    explanation: Incorrect. Nothing indicates DNS.
+  - id: D
+    text: It means the alert is a false positive
+    explanation: Incorrect. Multiple hosts may make it more serious, not less.
+  answer:
+  - A
+  explanation: Pivot from indicators to find every affected asset.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0007
+  difficulty: medium
+  type: single
+  question: In the exhibit, which enrichment detail most raises the priority of the alert?
+  exhibit: |
+    2026-12-10T14:22:07Z  sensor=edge-ids01  sid=9012044  "LAB Possible C2 check-in (HTTP POST /gate.php)"
+      src_ip=10.113.6.41  src_port=50833  dest_ip=203.0.113.150  dest_port=80  proto=TCP
+      enrichment: dest_ip asn=AS64500 (bulletproof-hosting.example) first_seen_in_env=2026-12-10 reputation=malicious(85)
+  choices:
+  - id: A
+    text: The destination port is 80, which is never used by legitimate websites and therefore always malicious
+    explanation: Incorrect. Port 80 is common for legitimate web traffic.
+  - id: B
+    text: The destination has a malicious reputation and was first seen in the environment today
+    explanation: Correct. New, low-reputation infrastructure contacted by an internal host is a strong signal.
+  - id: C
+    text: The source port is 50833
+    explanation: Incorrect. Ephemeral ports carry no meaning here.
+  - id: D
+    text: The protocol is TCP
+    explanation: Incorrect. TCP is normal for HTTP.
+  answer:
+  - B
+  explanation: First-seen and reputation of remote IPs are high-value context.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0008
+  difficulty: medium
+  type: multiple
+  question: Which two actions are appropriate for the external IP in the exhibit after confirming the alert? (Choose two.)
+  exhibit: |
+    2026-12-10T14:22:07Z  sensor=edge-ids01  sid=9012044  "LAB Possible C2 check-in (HTTP POST /gate.php)"
+      src_ip=10.113.6.41  src_port=50833  dest_ip=203.0.113.150  dest_port=80  proto=TCP
+      enrichment: dest_ip asn=AS64500 (bulletproof-hosting.example) first_seen_in_env=2026-12-10 reputation=malicious(85)
+  choices:
+  - id: A
+    text: Block it at the perimeter and proxy
+    explanation: Correct. Blocking stops further C2 contact from any host.
+  - id: B
+    text: Add it to the corporate DNS server as an internal host
+    explanation: Incorrect. This makes no sense and could worsen exposure.
+  - id: C
+    text: Search logs and flows for other internal hosts that contacted it
+    explanation: Correct. Scoping finds other infected hosts.
+  - id: D
+    text: Delete the alert because blocking solves the problem
+    explanation: Incorrect. Blocking does not remove malware from the source host.
+  - id: E
+    text: Change the internal host's IP address to hide it
+    explanation: Incorrect. Re-addressing does not remediate infection.
+  answer:
+  - A
+  - C
+  explanation: Contain (block), scope (hunt), and remediate the source host.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0009
+  difficulty: medium
+  type: single
+  question: An alert lists source 192.0.2.10 for an attack on an internal web server, but that address is your firewall's PAT address. What should the analyst conclude?
+  choices:
+  - id: A
+    text: The firewall itself is compromised, because only the firewall uses that address for any traffic
+    explanation: Incorrect. Many internal hosts share the PAT address.
+  - id: B
+    text: The alert is invalid, because PAT addresses cannot appear in IDS alerts
+    explanation: Incorrect. They appear whenever the sensor sits outside the NAT point.
+  - id: C
+    text: The attack originated from an internal host behind PAT and must be traced via translation logs
+    explanation: Correct. Outbound traffic from inside appears with the PAT address; the alert is internal activity hairpinning or seen outside.
+  - id: D
+    text: The attacker is on the Internet
+    explanation: Incorrect. The address belongs to your own outbound translations.
+  answer:
+  - C
+  explanation: Map addresses to NAT boundaries and sensor placement before drawing conclusions.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0010
+  difficulty: medium
+  type: single
+  question: Why can geolocation of an IP address be misleading in attribution?
+  choices:
+  - id: A
+    text: Geolocation databases are always exact to the building, which reveals the attacker's home address
+    explanation: Incorrect. Geolocation is approximate and often wrong for mobile and cloud ranges.
+  - id: B
+    text: IPv4 addresses cannot be geolocated
+    explanation: Incorrect. They can be approximately geolocated.
+  - id: C
+    text: Only private addresses have geolocation data
+    explanation: Incorrect. Private addresses have no meaningful geolocation.
+  - id: D
+    text: Attackers route through VPNs, proxies, cloud hosts or compromised machines in other countries
+    explanation: Correct. The IP location shows the last hop, not necessarily the attacker.
+  answer:
+  - D
+  explanation: Use geolocation for anomaly detection (impossible travel), not for attribution.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0011
+  difficulty: medium
+  type: single
+  question: An alert shows source 10.113.2.15 and destination 10.113.9.200 for SMB brute force. What type of activity does the address pair indicate?
+  choices:
+  - id: A
+    text: Internal (east-west) activity, possibly lateral movement or an insider
+    explanation: Correct. Both addresses are internal, so the attack is inside the network.
+  - id: B
+    text: An inbound attack from the Internet against the company's public website
+    explanation: Incorrect. Neither address is public.
+  - id: C
+    text: Outbound C2 traffic
+    explanation: Incorrect. There is no external destination.
+  - id: D
+    text: A DNS reflection attack
+    explanation: Incorrect. The traffic is SMB between internal hosts.
+  answer:
+  - A
+  explanation: East-west alerts are high priority because they suggest an attacker already inside.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0012
+  difficulty: medium
+  type: single
+  question: 'Which IP address in an alert is most likely a sinkhole or research scanner rather than a direct attacker, given the enrichment ''owner: security research project, scans the whole IPv4 space daily''?'
+  choices:
+  - id: A
+    text: The internal host receiving the scan, because research projects always target internal hosts directly
+    explanation: Incorrect. The receiving host is the target, not the scanner.
+  - id: B
+    text: The scanner address with that ownership note
+    explanation: Correct. Known research scanners probe everything and are usually low priority, though still worth noting.
+  - id: C
+    text: The default gateway
+    explanation: Incorrect. The gateway is not described.
+  - id: D
+    text: The DNS resolver
+    explanation: Incorrect. The resolver is not described.
+  answer:
+  - B
+  explanation: Enrichment that identifies benign mass scanners helps reduce triage time.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0013
+  difficulty: medium
+  type: single
+  question: An alert's destination IP is 169.254.169.254 and the source is a cloud-hosted web server. Why should this be prioritised?
+  choices:
+  - id: A
+    text: It is a multicast address used for normal service discovery and should be ignored
+    explanation: Incorrect. It is link-local unicast for metadata.
+  - id: B
+    text: It is the address of the Internet root DNS server
+    explanation: Incorrect. Root servers have different addresses.
+  - id: C
+    text: It may indicate SSRF access to the instance metadata service, which can expose credentials
+    explanation: Correct. Requests to the metadata address from an application can leak cloud keys.
+  - id: D
+    text: It is a documentation address
+    explanation: Incorrect. Documentation ranges are 192.0.2/24, 198.51.100/24, 203.0.113/24.
+  answer:
+  - C
+  explanation: Knowing special-purpose addresses (RFC 6890) helps interpret alerts correctly.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0014
+  difficulty: medium
+  type: single
+  question: Why might an alert show a source IP from a well-known cloud provider for a brute-force attack?
+  choices:
+  - id: A
+    text: Cloud providers run brute-force tests against every customer's servers as part of their contracts
+    explanation: Incorrect. Providers do not do this.
+  - id: B
+    text: The cloud provider is the target
+    explanation: Incorrect. The source is the cloud IP.
+  - id: C
+    text: Cloud IPs are always spoofed
+    explanation: Incorrect. Brute force needs bidirectional sessions, so they are rarely spoofed.
+  - id: D
+    text: Attackers rent cloud instances or abuse compromised cloud accounts
+    explanation: Correct. Cloud IPs are cheap, disposable and often trusted, so they are popular with attackers.
+  answer:
+  - D
+  explanation: Report abuse to the provider and block narrowly; do not block whole cloud ranges blindly.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0015
+  difficulty: medium
+  type: single
+  question: How should an analyst treat an alert where the source IP is the organisation's own vulnerability scanner?
+  choices:
+  - id: A
+    text: Verify it matches the scan schedule and scope, then classify accordingly
+    explanation: Correct. Authorised scans are benign within their window and scope.
+  - id: B
+    text: Escalate immediately as a confirmed breach without checking anything about the scanner
+    explanation: Incorrect. Context must be checked first.
+  - id: C
+    text: Delete all alerts from internal addresses
+    explanation: Incorrect. Internal alerts may be real attacks.
+  - id: D
+    text: Block the scanner permanently
+    explanation: Incorrect. This breaks vulnerability management.
+  answer:
+  - A
+  explanation: Maintain a list of authorised scanner IPs and schedules for triage.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which IP should be treated as the primary indicator of compromise for scoping, and why?
+  exhibit: |
+    09:01 alert sid=9012100 src=10.113.4.22 dst=198.51.100.77:443  "LAB Suspicious TLS cert (self-signed, random CN)"
+    09:03 alert sid=9012100 src=10.113.4.35 dst=198.51.100.77:443
+    09:07 alert sid=9012100 src=10.113.5.12 dst=198.51.100.77:443
+    DNS: all three hosts resolved upd.example.biz via 10.113.0.53 shortly after opening email "Invoice Dec"
+  choices:
+  - id: A
+    text: 10.113.0.53, because every host queried the corporate DNS resolver at the same time as the C2 traffic
+    explanation: Incorrect. Everyone uses the resolver; it is not specific.
+  - id: B
+    text: 198.51.100.77, the destination contacted by several hosts after the phishing email
+    explanation: Correct. A shared, rare external destination contacted after the lure is specific to the campaign.
+  - id: C
+    text: 10.113.4.22, because it is the first host and therefore the only one infected
+    explanation: Incorrect. Other hosts also contacted the same destination.
+  - id: D
+    text: 8.8.8.8, which appears in the DNS configuration
+    explanation: Incorrect. It does not appear in the alerts.
+  answer:
+  - B
+  explanation: Good IOCs are specific to malicious activity and rare in normal traffic.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two IP-related findings suggest that an alert's external source is part of a distributed attack rather than a single attacker? (Choose two.)
+  choices:
+  - id: A
+    text: One source IP with a consistent TTL
+    explanation: Incorrect. This indicates a single host.
+  - id: B
+    text: Thousands of distinct source IPs targeting the same destination and service
+    explanation: Correct. Many sources against one target indicate a distributed attack.
+  - id: C
+    text: A source IP from the corporate VPN pool
+    explanation: Incorrect. This indicates an internal user.
+  - id: D
+    text: Source IPs spread across many unrelated ASNs and countries
+    explanation: Correct. Botnets draw from diverse networks.
+  - id: E
+    text: A single /32 repeatedly appearing in alerts
+    explanation: Incorrect. This indicates one source.
+  answer:
+  - B
+  - D
+  explanation: 'Distribution patterns guide mitigation: upstream scrubbing versus a single block.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0018
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A SIEM correlates the alert with DHCP and VPN logs. Which user and device should be investigated?
+  exhibit: |
+    Alert   2026-12-10 14:22:07  src=10.113.8.90  "LAB Credential dumping tool download"
+    DHCP    2026-12-09 08:00-18:00  10.113.8.90 -> WS-0211 (user jdoe)
+    VPN     2026-12-10 13:55-16:40  10.113.8.90 -> LT-0447 (user mlee)
+  choices:
+  - id: A
+    text: User jdoe, because jdoe held 10.113.8.90 the previous day according to the DHCP log
+    explanation: Incorrect. The lease changed before the alert time.
+  - id: B
+    text: The VPN concentrator itself
+    explanation: Incorrect. It only assigned the address.
+  - id: C
+    text: User mlee on laptop LT-0447, which held 10.113.8.90 at the alert time
+    explanation: Correct. The VPN log maps the address to the user and device at 14:22.
+  - id: D
+    text: Nobody, because dynamic addresses cannot be attributed
+    explanation: Incorrect. Time-correlated logs make attribution possible.
+  answer:
+  - C
+  explanation: Dynamic addressing requires time-accurate mapping (DHCP, VPN, NAC logs) from IP to device and user.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0019
+  difficulty: hard
+  type: single
+  question: An alert reports traffic from source 10.113.3.3 to destination 10.113.3.255 on UDP 137 with 'possible scan'. The subnet is 10.113.3.0/24. What is the most accurate assessment?
+  choices:
+  - id: A
+    text: A targeted attack against a single host at 10.113.3.255 that must be isolated immediately
+    explanation: Incorrect. In a /24 that address is the broadcast address, not a host.
+  - id: B
+    text: An outbound C2 connection
+    explanation: Incorrect. Both addresses are internal.
+  - id: C
+    text: A DNS tunnel
+    explanation: Incorrect. The port is 137 (NetBIOS), not 53.
+  - id: D
+    text: Likely benign NetBIOS name broadcast to the subnet broadcast address
+    explanation: Correct. 10.113.3.255 is the /24 broadcast address; UDP 137 broadcasts are normal Windows behaviour.
+  answer:
+  - D
+  explanation: Calculate network and broadcast addresses before assuming a destination is a host.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0020
+  difficulty: hard
+  type: single
+  question: An IDS sensor outside the firewall alerts on a destination 192.0.2.25 while an internal EDR shows the attack on 10.113.1.25. How do you confirm they are the same event?
+  choices:
+  - id: A
+    text: Check the firewall's static NAT mapping and match timestamps and ports
+    explanation: Correct. If 192.0.2.25 translates to 10.113.1.25, both views describe the same flow.
+  - id: B
+    text: Assume they are different events, because IDS and EDR never see the same traffic in any architecture
+    explanation: Incorrect. They often see the same traffic from different vantage points.
+  - id: C
+    text: Compare MAC addresses across the firewall
+    explanation: Incorrect. MACs change at each routed hop.
+  - id: D
+    text: Compare the alert severity values
+    explanation: Incorrect. Severity does not link events.
+  answer:
+  - A
+  explanation: Normalise addresses across NAT boundaries when correlating multi-source events.
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
+- id: ccnacbr-200-201-v1.2-4.9.a-q0021
+  difficulty: hard
+  type: single
+  question: Which IP-based detection is most robust against attackers changing infrastructure frequently?
+  choices:
+  - id: A
+    text: A static blocklist of IP addresses compiled once at the beginning of the year and never updated
+    explanation: Incorrect. Static lists go stale quickly.
+  - id: B
+    text: Behavioural detection that flags new, rare destinations combined with suspicious patterns, rather than fixed IP blocklists alone
+    explanation: Correct. Attackers rotate IPs cheaply; behaviour-based logic adapts.
+  - id: C
+    text: Blocking all private IP addresses inside the network
+    explanation: Incorrect. This would break internal communications.
+  - id: D
+    text: Allowing only IPv6
+    explanation: Incorrect. This does not address infrastructure rotation.
+  answer:
+  - B
+  explanation: 'IPs are low on the pyramid of pain: easy for attackers to change.'
+  references:
+  - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-201-CCNACBR-v1.2_02July2025.pdf
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://www.rfc-editor.org/rfc/rfc6890
+  source: original
