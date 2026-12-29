@@ -1,0 +1,551 @@
+certification: ccst-cybersecurity-100-160
+topic: '3.5'
+questions:
+- id: ccst-cybersecurity-100-160-3.5-q0001
+  difficulty: easy
+  type: single
+  question: Which Windows tool is used to view the Security, System and Application logs?
+  choices:
+  - id: A
+    text: Event Viewer
+    explanation: Correct. Event Viewer (eventvwr.msc) displays Windows event logs.
+  - id: B
+    text: Task Scheduler, which also stores the Security log for scheduled jobs
+    explanation: Incorrect. Task Scheduler runs tasks; it has its own history, not the Security log.
+  - id: C
+    text: Disk Cleanup
+    explanation: Incorrect. It removes temporary files.
+  - id: D
+    text: Device Manager
+    explanation: Incorrect. It manages hardware.
+  answer:
+  - A
+  explanation: The Security log holds audit events (logons, privilege use), System holds OS and driver events, and Application
+    holds program events.
+  references:
+  - https://learn.microsoft.com/en-us/shows/inside/event-viewer
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0002
+  difficulty: easy
+  type: single
+  question: Which Windows Security event ID records a failed logon attempt?
+  choices:
+  - id: A
+    text: '4720'
+    explanation: Incorrect. 4720 is "A user account was created".
+  - id: B
+    text: '1102'
+    explanation: Incorrect. 1102 is "The audit log was cleared".
+  - id: C
+    text: '4624'
+    explanation: Incorrect. 4624 is a successful logon.
+  - id: D
+    text: '4625'
+    explanation: Correct. 4625 is "An account failed to log on".
+  answer:
+  - D
+  explanation: Many 4625 events for one account suggest guessing; many accounts with one source suggest password spraying.
+  references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0003
+  difficulty: easy
+  type: single
+  question: What is syslog?
+  choices:
+  - id: A
+    text: A standard for sending log messages from devices to a central collector
+    explanation: Correct. Syslog is widely used by network devices and Unix-like systems.
+  - id: B
+    text: A Windows tool for encrypting logs on the local disk so that attackers cannot read them
+    explanation: Incorrect. Syslog is not an encryption tool.
+  - id: C
+    text: A firewall rule format
+    explanation: Incorrect. Syslog is a logging protocol.
+  - id: D
+    text: A type of malware that deletes logs
+    explanation: Incorrect. Not malware.
+  answer:
+  - A
+  explanation: Syslog (RFC 5424) defines facility and severity. Traditionally UDP 514; TLS transport (RFC 5425) adds security.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0004
+  difficulty: easy
+  type: single
+  question: Which syslog severity level number is the most severe?
+  choices:
+  - id: A
+    text: 0 (Emergency)
+    explanation: Correct. Lower numbers are more severe; 0 means the system is unusable.
+  - id: B
+    text: 5 (Notice)
+    explanation: Incorrect. Notice is normal but significant.
+  - id: C
+    text: 4 (Warning)
+    explanation: Incorrect. Warning is mid-range.
+  - id: D
+    text: 7 (Debug)
+    explanation: Incorrect. 7 is the least severe.
+  answer:
+  - A
+  explanation: Severities are 0 Emergency, 1 Alert, 2 Critical, 3 Error, 4 Warning, 5 Notice, 6 Informational, 7 Debug.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0005
+  difficulty: easy
+  type: single
+  question: Why should logs from servers and network devices be sent to a central log server?
+  choices:
+  - id: A
+    text: Central storage makes each device's local logs larger, which helps troubleshooting on that device later
+    explanation: Incorrect. Central logging does not enlarge local logs.
+  - id: B
+    text: Central copies survive tampering on the source host and can be correlated
+    explanation: Correct. Attackers often delete local logs.
+  - id: C
+    text: Central logging encrypts the devices' disks
+    explanation: Incorrect. It does not.
+  - id: D
+    text: Central logging removes the need for time synchronization
+    explanation: Incorrect. Accurate time is still needed.
+  answer:
+  - B
+  explanation: Centralization supports retention, correlation in a SIEM and protection of evidence. NTP keeps timestamps consistent.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0006
+  difficulty: easy
+  type: single
+  question: Which Linux file commonly records SSH logins and sudo use on Debian and Ubuntu systems?
+  choices:
+  - id: A
+    text: /var/log/auth.log
+    explanation: Correct. Authentication-related messages are written there.
+  - id: B
+    text: /var/www/html/index.html
+    explanation: Incorrect. That is a web page.
+  - id: C
+    text: /etc/passwd, which stores the last login time of each account
+    explanation: Incorrect. /etc/passwd defines accounts, not events.
+  - id: D
+    text: /tmp/log
+    explanation: Incorrect. Not a standard log.
+  answer:
+  - A
+  explanation: On RHEL-family systems the equivalent is /var/log/secure. journalctl queries the systemd journal.
+  references:
+  - https://man7.org/linux/man-pages/man1/journalctl.1.html
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0007
+  difficulty: medium
+  type: single
+  question: 'Exhibit: Windows Security log entries on a file server. What is the most likely activity?'
+  exhibit: |
+    Time      Event ID  Account        Source IP      Logon type
+    02:14:01  4625      administrator  203.0.113.41   3
+    02:14:01  4625      admin          203.0.113.41   3
+    02:14:02  4625      backup         203.0.113.41   3
+    02:14:02  4625      svc_sql        203.0.113.41   3
+    02:14:03  4625      test           203.0.113.41   3
+  choices:
+  - id: A
+    text: A user who forgot their own password and tried again several times over a few hours
+    explanation: Incorrect. The events span seconds and many accounts.
+  - id: B
+    text: A successful remote desktop session
+    explanation: Incorrect. 4625 events are failures, and type 3 is network logon.
+  - id: C
+    text: An automated password attack from 203.0.113.41 against several accounts
+    explanation: Correct. Rapid failures for common names from one source indicate guessing.
+  - id: D
+    text: Normal service account authentication
+    explanation: Incorrect. Many different names fail within seconds.
+  answer:
+  - C
+  explanation: Correlate with firewall logs, block the source and ask why the server accepts network logons from the internet.
+  references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0008
+  difficulty: medium
+  type: single
+  question: Which Windows event ID indicates that the Security audit log was cleared, often a sign of attacker clean-up?
+  choices:
+  - id: A
+    text: '4624'
+    explanation: Incorrect. 4624 is a successful logon.
+  - id: B
+    text: 4688, recorded every time a log file is cleared by any process
+    explanation: Incorrect. 4688 is process creation.
+  - id: C
+    text: '1102'
+    explanation: Correct. The Security log records 1102 when it is cleared.
+  - id: D
+    text: '7036'
+    explanation: Incorrect. 7036 records a service state change.
+  answer:
+  - C
+  explanation: Log clearing outside planned maintenance is a strong indicator of defense evasion. Forwarding events off-host
+    preserves the earlier entries.
+  references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102
+  - https://attack.mitre.org/techniques/T1070/001/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0009
+  difficulty: medium
+  type: single
+  question: Which Windows logon type in event 4624 indicates a Remote Desktop session?
+  choices:
+  - id: A
+    text: 3 (Network), the type used for all RDP sessions because RDP runs over the network
+    explanation: Incorrect. Type 3 is network access such as SMB shares.
+  - id: B
+    text: 10 (RemoteInteractive)
+    explanation: Correct. Type 10 is RDP or Terminal Services.
+  - id: C
+    text: 5 (Service)
+    explanation: Incorrect. Type 5 is a service starting.
+  - id: D
+    text: 2 (Interactive)
+    explanation: Incorrect. Type 2 is console logon.
+  answer:
+  - B
+  explanation: Knowing logon types helps judge whether activity is expected, for example RDP to a workstation from an unusual
+    source.
+  references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0010
+  difficulty: medium
+  type: single
+  question: 'Exhibit: auth.log lines from a Linux server. What happened?'
+  exhibit: |
+    Dec 28 03:12:44 web01 sshd[2211]: Failed password for root from 198.51.100.23 port 40122 ssh2
+    Dec 28 03:12:47 web01 sshd[2211]: Failed password for root from 198.51.100.23 port 40122 ssh2
+    Dec 28 03:13:02 web01 sshd[2214]: Accepted password for deploy from 198.51.100.23 port 40188 ssh2
+    Dec 28 03:13:10 web01 sudo:   deploy : TTY=pts/0 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash
+  choices:
+  - id: A
+    text: A cron job ran as root
+    explanation: Incorrect. The entry shows interactive sudo, not cron.
+  - id: B
+    text: The server was rebooted
+    explanation: Incorrect. No reboot is logged.
+  - id: C
+    text: After failed root attempts, the source logged in as "deploy" and opened a root shell via sudo
+    explanation: Correct. The same IP succeeded with another account and escalated.
+  - id: D
+    text: Only failed logins occurred, so there is nothing to investigate further
+    explanation: Incorrect. One login succeeded and was followed by sudo.
+  answer:
+  - C
+  explanation: Successful logins after failures from the same source are high priority. Check whether 198.51.100.23 is a known
+    admin address, and consider key-only SSH with root login disabled.
+  references:
+  - https://man7.org/linux/man-pages/man8/sshd.8.html
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0011
+  difficulty: medium
+  type: multiple
+  question: Which TWO Windows events should alert analysts to possible persistence or privilege changes? Choose two.
+  choices:
+  - id: A
+    text: 4634 - an account was logged off
+    explanation: Incorrect. Logoffs are routine.
+  - id: B
+    text: 7045 - a new service was installed
+    explanation: Correct. Attackers often install services for persistence.
+  - id: C
+    text: 6005 - the Event Log service was started
+    explanation: Incorrect. This is logged at every boot.
+  - id: D
+    text: 4732 - a member was added to a security-enabled local group
+    explanation: Correct. Adding users to Administrators is a privilege change.
+  - id: E
+    text: 4800 - the workstation was locked
+    explanation: Incorrect. Locking is routine user activity.
+  answer:
+  - B
+  - D
+  explanation: Monitor service creation, group membership changes, scheduled task creation and account creation, especially
+    outside change windows.
+  references:
+  - https://attack.mitre.org/techniques/T1543/003/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0012
+  difficulty: medium
+  type: single
+  question: Logs from three servers show the same event happening at times that differ by several minutes. What is the most
+    likely cause?
+  choices:
+  - id: A
+    text: The servers' clocks are not synchronized with a common NTP source
+    explanation: Correct. Unsynchronized clocks distort timelines.
+  - id: B
+    text: The logs were encrypted
+    explanation: Incorrect. Encryption does not alter timestamps.
+  - id: C
+    text: The event occurred three times
+    explanation: Incorrect. Clock skew is the more likely cause when it is the same event.
+  - id: D
+    text: Each server uses a different syslog severity level, which shifts the recorded time of each message
+    explanation: Incorrect. Severity does not change timestamps.
+  answer:
+  - A
+  explanation: Accurate, synchronized time (NTP, consistent time zones or UTC) is essential for correlation and forensic timelines.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0013
+  difficulty: medium
+  type: single
+  question: Which Windows log would most likely show that a disk driver reported repeated errors?
+  choices:
+  - id: A
+    text: Security log
+    explanation: Incorrect. It holds audit events.
+  - id: B
+    text: Application log, where all hardware drivers write their messages
+    explanation: Incorrect. Applications write there; drivers use System.
+  - id: C
+    text: Setup log
+    explanation: Incorrect. It records installation of updates and roles.
+  - id: D
+    text: System log
+    explanation: Correct. OS components and drivers write to the System log.
+  answer:
+  - D
+  explanation: Knowing which log holds which events speeds up triage. Event sources and IDs identify the component.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0014
+  difficulty: medium
+  type: single
+  question: 'Exhibit: a firewall syslog summary for one internal host. What anomaly should be investigated?'
+  exhibit: |
+    Host 10.4.4.18 outbound connections (last 24h)
+    Hour  Destinations  Bytes out
+    09    12            4 MB
+    13    15            6 MB
+    02    1             3.8 GB   dst 203.0.113.250:443
+  choices:
+  - id: A
+    text: Use of TCP 443
+    explanation: Incorrect. HTTPS is normal; the volume and timing are anomalous.
+  - id: B
+    text: Six megabytes at 13:00
+    explanation: Incorrect. That is typical.
+  - id: C
+    text: Twelve destinations at 09:00, which is an unusual number of sites for a business user to visit
+    explanation: Incorrect. That is normal browsing.
+  - id: D
+    text: A 3.8 GB upload to one external host at 02:00, outside work hours
+    explanation: Correct. Large off-hours uploads to one destination can indicate exfiltration.
+  answer:
+  - D
+  explanation: Anomaly detection compares activity with a baseline. Check the process responsible, the destination's reputation
+    and whether a backup or sync job explains it.
+  references:
+  - https://attack.mitre.org/techniques/T1041/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0015
+  difficulty: hard
+  type: single
+  question: 'Exhibit: Security log events on a domain workstation. What sequence do they show?'
+  exhibit: |
+    10:02:11  4624  Logon type 3   Account: CORP\helpdesk2   Source: 10.9.1.77
+    10:02:12  4672  Special privileges assigned   Account: CORP\helpdesk2
+    10:02:15  7045  Service installed  Name: WinSvcUpd  Path: C:\Users\Public\svcupd.exe
+    10:02:16  4688  New process  C:\Users\Public\svcupd.exe  Parent: services.exe
+  choices:
+  - id: A
+    text: A user locked their workstation and then returned to it a few seconds later from their desk
+    explanation: Incorrect. Locking uses other event IDs.
+  - id: B
+    text: A failed logon attempt
+    explanation: Incorrect. 4624 is successful.
+  - id: C
+    text: Remote admin logon, a service installed from a public folder and executed
+    explanation: Correct. This pattern matches remote execution with a service for persistence.
+  - id: D
+    text: A normal Windows Update installation
+    explanation: Incorrect. Updates do not install services from C:\Users\Public.
+  answer:
+  - C
+  explanation: Tools that create services remotely leave 4624/4672/7045/4688 trails. Investigate the account and the source
+    host 10.9.1.77.
+  references:
+  - https://attack.mitre.org/techniques/T1569/002/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0016
+  difficulty: hard
+  type: multiple
+  question: Which TWO configuration choices protect logs as evidence? Choose two.
+  choices:
+  - id: A
+    text: Store logs only on the source host to keep them private
+    explanation: Incorrect. Local-only logs are easy to destroy.
+  - id: B
+    text: Forward logs in near real time to a separate, access-controlled collector
+    explanation: Correct. Copies leave the host before an attacker can erase them.
+  - id: C
+    text: Disable timestamps to save space
+    explanation: Incorrect. Timestamps are essential.
+  - id: D
+    text: Restrict who can clear or change logs and alert when they do
+    explanation: Correct. Tampering becomes hard and visible.
+  - id: E
+    text: Set the log size small so old entries are overwritten quickly
+    explanation: Incorrect. Evidence is lost faster.
+  answer:
+  - B
+  - D
+  explanation: NIST SP 800-92 recommends centralized log management with integrity protection, retention policies and secure
+    transport.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0017
+  difficulty: hard
+  type: single
+  question: An analyst sees Windows event 4624 logon type 3 for a domain admin account on 40 workstations within five minutes,
+    from a server that normally makes no such connections. What is the best interpretation?
+  choices:
+  - id: A
+    text: A failed brute-force attempt
+    explanation: Incorrect. 4624 indicates success.
+  - id: B
+    text: Possible lateral movement with stolen admin credentials
+    explanation: Correct. Rapid network logons from an unusual source suggest automation by an attacker.
+  - id: C
+    text: A DNS outage
+    explanation: Incorrect. Logon events do not indicate DNS outages.
+  - id: D
+    text: Normal behavior, because domain admins are expected to log on to every workstation every day
+    explanation: Incorrect. Domain admins should rarely log on to workstations.
+  answer:
+  - B
+  explanation: Tiered admin models restrict domain admins from workstations. Investigate the source server and the account,
+    and reset credentials if compromise is confirmed.
+  references:
+  - https://attack.mitre.org/tactics/TA0008/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0018
+  difficulty: hard
+  type: single
+  question: 'Exhibit: a router syslog message. What does it indicate?'
+  exhibit: |
+    <189>Dec 28 11:22:31 R1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 198.51.100.66] [localport: 22] [Reason: Login Authentication Failed] at 11:22:31 UTC
+  choices:
+  - id: A
+    text: An interface going down
+    explanation: Incorrect. No interface event is shown.
+  - id: B
+    text: A router reboot
+    explanation: Incorrect. No reload message is shown.
+  - id: C
+    text: A successful login from 198.51.100.66 that was later dropped by the router's access list
+    explanation: Incorrect. The message states login failed.
+  - id: D
+    text: A failed SSH login as "admin" from an external address, logged at warning severity
+    explanation: Correct. PRI 189 = facility 23 (local7) x 8 + severity 5; the Cisco message level is 4 (warning).
+  answer:
+  - D
+  explanation: Syslog PRI = facility x 8 + severity. Repeated LOGIN_FAILED from external sources means management access is
+    exposed and should be restricted by ACL to management networks.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5424
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0019
+  difficulty: hard
+  type: single
+  question: A SIEM shows no logs from a critical server for the last six hours, while the server is still running. Which response
+    is most appropriate?
+  choices:
+  - id: A
+    text: Ignore it, because a server that is still running does not need to send logs to the SIEM
+    explanation: Incorrect. Missing logs are a visibility gap.
+  - id: B
+    text: 'Treat it as a possible incident: check the forwarding agent and look for tampering'
+    explanation: Correct. Loss of logging can be accidental or deliberate defense evasion.
+  - id: C
+    text: Increase the SIEM's alert threshold
+    explanation: Incorrect. Thresholds do not restore logs.
+  - id: D
+    text: Delete the server's local logs to free space
+    explanation: Incorrect. That destroys evidence.
+  answer:
+  - B
+  explanation: Monitoring for missing log sources is part of log management. Attackers disable agents or logging services
+    to hide activity.
+  references:
+  - https://attack.mitre.org/techniques/T1562/002/
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0020
+  difficulty: hard
+  type: single
+  question: Which approach best identifies anomalies in system logs?
+  choices:
+  - id: A
+    text: Delete informational logs to reduce noise
+    explanation: Incorrect. This removes important evidence.
+  - id: B
+    text: Compare current events against a baseline of normal activity for that system
+    explanation: Correct. Anomalies are deviations from expected behavior.
+  - id: C
+    text: Read every log line manually each morning, starting with the oldest entries on every server
+    explanation: Incorrect. Manual review does not scale.
+  - id: D
+    text: Alert only on events marked Error, ignoring informational events
+    explanation: Incorrect. Many attacks generate only informational events, such as 4624.
+  answer:
+  - B
+  explanation: Baselines (normal logon times, typical processes, usual traffic volume) plus SIEM correlation rules and analyst
+    review make anomaly detection practical.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
+- id: ccst-cybersecurity-100-160-3.5-q0021
+  difficulty: easy
+  type: single
+  question: Which Windows log contains events written by programs such as databases and antivirus software?
+  choices:
+  - id: A
+    text: System log, which contains only events from third-party applications
+    explanation: Incorrect. System holds OS components and drivers.
+  - id: B
+    text: Forwarded Events, which is always empty unless the device is a domain controller
+    explanation: Incorrect. It holds events collected through event subscriptions.
+  - id: C
+    text: Application log
+    explanation: Correct. Programs write their own events there.
+  - id: D
+    text: Security log
+    explanation: Incorrect. It holds audit events.
+  answer:
+  - C
+  explanation: Applications and services logs also include detailed channels such as Microsoft-Windows-Windows Defender/Operational.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  source: original
