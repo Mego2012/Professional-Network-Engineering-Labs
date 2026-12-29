@@ -1,0 +1,43 @@
+id: win-lab-06-05-02-azure-file-sync-deployment
+title: "Azure File Sync Deployment - Storage Sync Service, Server Registration, Sync Group, Cloud Tiering, Monitoring and a DFS-R Replacement Plan"
+track: windows-server
+module: 06-hybrid-and-azure/05-hybrid-storage-and-files
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "Modern AZ-802 5.1.c Configure and manage Azure File Sync; 5.1.d Monitor Azure File Sync"
+  - "Modern AZ-802 5.1.e Migrate DFS to Azure File Sync - planning part (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:5.1.c"
+  - "az-802:5.1.d"
+  - "az-802:5.1.e"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Azure subscription you own; cost drivers: Standard_LRS storage account, share data and transactions"
+  - "Storage Sync Service: per-server charge beyond the server included per service (check current pricing)"
+  - "Azure File Sync agent for Windows Server 2025 (free download from the Microsoft Download Center)"
+  - "Az PowerShell 12.x+ with Az.StorageSync; Windows Server 2025 evaluation (180-day, free) x2 (DC01, SRV-FS01 with a 20 GB NTFS data disk)"
+  - "Hypervisor: Hyper-V, VirtualBox or VMware Workstation; outbound HTTPS 443 only"
+summary: >-
+  Deploy Azure File Sync for the Projects share of SRV-FS01: Storage Sync Service, server registration with the agent,
+  sync group with cloud and server endpoints, cloud tiering with a free-space policy, tier and recall a file, read
+  telemetry events 9102/9121, create a metric alert on server online status, and write a DFS-R replacement plan.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS corp.example.com, 10.0.100.10"}
+  - name: SRV-FS01
+    type: server
+    image: "Windows Server 2025 evaluation + 20 GB data VHDX (D:, NTFS)"
+    role: "File server, Azure File Sync agent, server endpoint D:\\Projects, 10.0.100.40"
+    config: scripts/Deploy-LabFileSync.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "rg-lab-06-05-02: stlabsync<suffix>, sss-lab-06-05-02"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "LAB-SW:uplink", b: "AZURE:nat0", note: "outbound HTTPS 443 only"}
