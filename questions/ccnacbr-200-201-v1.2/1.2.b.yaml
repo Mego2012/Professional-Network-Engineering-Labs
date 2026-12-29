@@ -1,0 +1,584 @@
+certification: ccnacbr-200-201-v1.2
+topic: 1.2.b
+questions:
+- id: ccnacbr-200-201-v1.2-1.2.b-q0001
+  difficulty: easy
+  type: single
+  question: What distinguishes an agent-based protection from an agentless protection?
+  choices:
+  - id: A
+    text: Agent-based protection only works for cloud-hosted virtual machines and never for physical servers
+    explanation: Incorrect. Agents run on physical, virtual and cloud systems.
+  - id: B
+    text: Agentless protection always requires a physical appliance installed inside the server chassis
+    explanation: Incorrect. Agentless tools use remote access or APIs, not hardware inside the host.
+  - id: C
+    text: Agent-based protection runs software installed on each protected system
+    explanation: Correct. The agent lives on the host it protects.
+  - id: D
+    text: Agentless protection cannot collect any data from the protected systems
+    explanation: Incorrect. Agentless tools collect data remotely or from the network.
+  answer:
+  - C
+  explanation: Agent-based tools install software on each endpoint for deep, continuous visibility and local enforcement.
+    Agentless tools reach systems over the network, through APIs or the hypervisor, without installing software.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0002
+  difficulty: easy
+  type: single
+  question: A vulnerability scanner logs in to servers over SSH with a service account, collects package versions and logs
+    out. What type of approach is this?
+  choices:
+  - id: A
+    text: Passive network monitoring from a SPAN port
+    explanation: Incorrect. The scanner actively logs in.
+  - id: B
+    text: Agent-based endpoint detection and response with kernel sensors
+    explanation: Incorrect. No software is installed on the servers.
+  - id: C
+    text: Host-based intrusion prevention
+    explanation: Incorrect. HIPS is software that runs on the host itself.
+  - id: D
+    text: Agentless, credentialed scanning
+    explanation: Correct. Nothing is installed; the scanner uses remote credentials.
+  answer:
+  - D
+  explanation: Credentialed agentless scans collect accurate local data without installing software. They depend on network
+    reachability and on safe handling of the scanning credentials.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0003
+  difficulty: easy
+  type: single
+  question: Which device type usually needs an agentless protection approach?
+  choices:
+  - id: A
+    text: A Linux web server owned by the IT team
+    explanation: Incorrect. IT-owned servers can usually run agents.
+  - id: B
+    text: A developer's macOS workstation enrolled in device management
+    explanation: Incorrect. Managed workstations can run agents.
+  - id: C
+    text: A network printer or IP camera with closed firmware
+    explanation: Correct. Vendors rarely allow third-party agents on embedded devices.
+  - id: D
+    text: A corporate Windows laptop managed through a domain and an endpoint management suite
+    explanation: Incorrect. Managed laptops normally run agents.
+  answer:
+  - C
+  explanation: IoT, OT, printers and appliances often cannot host agents. Network monitoring, NAC profiling and agentless
+    scanning are used to cover them.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0004
+  difficulty: easy
+  type: single
+  question: Which is a typical advantage of agent-based endpoint protection?
+  choices:
+  - id: A
+    text: It never needs updates once installed
+    explanation: Incorrect. Agents and their content need regular updates.
+  - id: B
+    text: It has no impact on the endpoint's CPU or memory
+    explanation: Incorrect. Agents consume some host resources.
+  - id: C
+    text: It works on any device without installation
+    explanation: Incorrect. By definition it requires installation.
+  - id: D
+    text: It can block a malicious process locally even when the device is off the corporate network
+    explanation: Correct. The agent enforces policy wherever the device goes.
+  answer:
+  - D
+  explanation: Agents give continuous, local visibility and enforcement, including for remote and roaming users. The trade-off
+    is deployment effort, resource use and compatibility testing.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0005
+  difficulty: easy
+  type: single
+  question: A cloud security posture tool reads the cloud provider's APIs to find storage buckets that allow public access.
+    What kind of protection is this?
+  choices:
+  - id: A
+    text: Host-based intrusion prevention on each virtual machine in the tenant
+    explanation: Incorrect. HIPS is installed software on hosts.
+  - id: B
+    text: Agentless, API-based
+    explanation: Correct. It reads configuration through the provider's APIs.
+  - id: C
+    text: Agent-based, because it installs software in every storage bucket in the account
+    explanation: Incorrect. Buckets do not run agents.
+  - id: D
+    text: Inline network IPS
+    explanation: Incorrect. The tool reads configuration, not packets.
+  answer:
+  - B
+  explanation: 'Cloud security posture management is commonly agentless: it connects to provider APIs with read permissions
+    and evaluates configuration against policy.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/144/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0006
+  difficulty: easy
+  type: single
+  question: Which term describes collecting endpoint data with no permanent software, for example by running remote queries
+    through WMI or PowerShell remoting?
+  choices:
+  - id: A
+    text: Sinkholing
+    explanation: Incorrect. Sinkholing redirects malicious domains.
+  - id: B
+    text: Agentless collection
+    explanation: Correct. Data is gathered remotely using built-in OS interfaces.
+  - id: C
+    text: Out-of-band management
+    explanation: Incorrect. OOB management is a separate management network or interface.
+  - id: D
+    text: Agent-based collection
+    explanation: Incorrect. No permanent agent is involved.
+  answer:
+  - B
+  explanation: Built-in remote management interfaces allow agentless queries. They are useful for quick inventory but provide
+    only point-in-time snapshots.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0007
+  difficulty: medium
+  type: single
+  question: A SOC needs continuous process-level telemetry from 2,000 laptops, many of which work from home. Which approach
+    fits best?
+  choices:
+  - id: A
+    text: An agent-based EDR that sends events to a cloud console
+    explanation: Correct. Agents work off-network and record continuously.
+  - id: B
+    text: A network IPS at the headquarters internet edge
+    explanation: Incorrect. Home traffic does not cross the headquarters edge.
+  - id: C
+    text: SNMP polling of each laptop's interface counters
+    explanation: Incorrect. SNMP counters do not give process telemetry.
+  - id: D
+    text: A weekly agentless credentialed scan from the data center over the corporate VPN connection
+    explanation: Incorrect. Scans are periodic and miss devices that are offline or off VPN.
+  answer:
+  - A
+  explanation: Continuous, detailed visibility on mobile endpoints requires agents. Agentless methods depend on reachability
+    and give snapshots rather than a live event stream.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0008
+  difficulty: medium
+  type: single
+  question: Which is a common disadvantage of agentless scanning compared with an installed agent?
+  choices:
+  - id: A
+    text: It must be licensed per CPU core of the scanner
+    explanation: Incorrect. Licensing models vary and are not a technical limitation.
+  - id: B
+    text: It always requires a reboot of the scanned host after each scan cycle completes
+    explanation: Incorrect. Agentless scans normally do not need reboots.
+  - id: C
+    text: It only sees the device when the device is reachable at scan time
+    explanation: Correct. Offline or roaming hosts are missed between scans.
+  - id: D
+    text: It cannot read installed software versions
+    explanation: Incorrect. Credentialed scans can read versions.
+  answer:
+  - C
+  explanation: Agentless tools give point-in-time results and depend on network paths and credentials. Agents report continuously
+    and keep data when disconnected, then send it later.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0009
+  difficulty: medium
+  type: single
+  question: An organization uses hypervisor-level introspection to inspect guest virtual machine memory without software in
+    the guests. Which benefit does this agentless design give?
+  choices:
+  - id: A
+    text: Malware inside the guest cannot easily see or disable the monitoring
+    explanation: Correct. The inspection happens below the guest operating system.
+  - id: B
+    text: It also protects all physical servers that are not virtualised
+    explanation: Incorrect. Hypervisor introspection only covers virtual machines on that platform.
+  - id: C
+    text: It decrypts all network traffic between guests automatically
+    explanation: Incorrect. Memory introspection does not decrypt network sessions.
+  - id: D
+    text: It removes the need to patch guest operating systems
+    explanation: Incorrect. Patching is still required.
+  answer:
+  - A
+  explanation: Hypervisor-based (agentless) protection sits outside the guest, which makes tampering harder. It is limited
+    to supported virtual platforms and may see less context than an in-guest agent.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0010
+  difficulty: medium
+  type: multiple
+  question: Which TWO are reasons to choose agentless protection for a set of systems? (Choose two.)
+  choices:
+  - id: A
+    text: The systems are always offline and air-gapped from all networks
+    explanation: Incorrect. Agentless tools need network access to reach the systems.
+  - id: B
+    text: The team wants kernel-level visibility of every process creation
+    explanation: Incorrect. That depth needs an installed agent.
+  - id: C
+    text: The team needs to block ransomware on laptops that travel between countries
+    explanation: Incorrect. Local blocking off-network requires an agent.
+  - id: D
+    text: The systems are vendor-managed appliances where installing software would void support
+    explanation: Correct. Agents are not allowed, so agentless methods are needed.
+  - id: E
+    text: The team needs a fast inventory of a newly acquired network before agents can be rolled out
+    explanation: Correct. Agentless discovery gives quick coverage without deployment.
+  answer:
+  - D
+  - E
+  explanation: Agentless methods suit devices that cannot run agents and quick discovery. Deep, continuous, off-network protection
+    needs agents.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0011
+  difficulty: medium
+  type: single
+  question: During an incident, the attacker gains administrator rights on a server and stops the endpoint agent service.
+    Which control helps keep visibility?
+  choices:
+  - id: A
+    text: Increasing the agentless scan interval from weekly to monthly
+    explanation: Incorrect. Less frequent scanning reduces visibility.
+  - id: B
+    text: Disabling logging on the server to reduce noise
+    explanation: Incorrect. Disabling logs helps the attacker.
+  - id: C
+    text: Uninstalling the agent from all other servers in the environment to save resources
+    explanation: Incorrect. Removing agents reduces visibility.
+  - id: D
+    text: Agent tamper protection plus an alert when an agent stops checking in
+    explanation: Correct. The console flags silent agents, and tamper protection resists stopping.
+  answer:
+  - D
+  explanation: Attackers often target security agents. Tamper protection, heartbeat monitoring and independent network telemetry
+    reduce the impact of a disabled agent.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0012
+  difficulty: medium
+  type: single
+  question: A SOC console shows the following status. What should the analyst conclude first?
+  exhibit: |
+    host        agent   last_seen              policy
+    fin-ws-014  v7.2    2026-06-01T08:02:11Z   enforced
+    fin-ws-015  v7.2    2026-05-18T23:40:55Z   enforced
+    fin-ws-016  v7.2    2026-06-01T08:01:47Z   enforced
+    (current time 2026-06-01T08:05Z)
+  choices:
+  - id: A
+    text: fin-ws-015 has not reported for about two weeks and may be offline or have a disabled agent
+    explanation: Correct. A stale last_seen value is a visibility gap to investigate.
+  - id: B
+    text: fin-ws-014 and fin-ws-016 are compromised because they report too often
+    explanation: Incorrect. Regular reporting is normal agent behavior.
+  - id: C
+    text: fin-ws-015 is fully protected because its policy column says enforced
+    explanation: Incorrect. The policy value is the last known state, which may be outdated.
+  - id: D
+    text: All three hosts are healthy because they run the same agent version
+    explanation: Incorrect. Version alone does not show current reporting.
+  answer:
+  - A
+  explanation: Agent-based coverage is only as good as its check-ins. A host that stops reporting could be powered off, rebuilt
+    or tampered with, so stale agents should be followed up.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0013
+  difficulty: medium
+  type: single
+  question: Which telemetry source is agentless from the perspective of the monitored endpoints?
+  choices:
+  - id: A
+    text: NetFlow exported by the access switches
+    explanation: Correct. The switches generate flow data; the endpoints run nothing.
+  - id: B
+    text: An EDR sensor on each Linux server
+    explanation: Incorrect. EDR sensors are agents.
+  - id: C
+    text: An osquery daemon scheduled on every workstation
+    explanation: Incorrect. osquery runs as a daemon on each host.
+  - id: D
+    text: Sysmon events forwarded from each Windows host to a collector
+    explanation: Incorrect. Sysmon is software installed on each host.
+  answer:
+  - A
+  explanation: Network-derived telemetry like NetFlow, IPFIX, DNS logs and proxy logs covers endpoints without installing
+    anything on them, though it lacks process context.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc7011
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0014
+  difficulty: medium
+  type: single
+  question: Why do agentless credentialed scans introduce a security risk of their own?
+  choices:
+  - id: A
+    text: Agentless scans disable host firewalls permanently
+    explanation: Incorrect. Scans do not disable firewalls permanently.
+  - id: B
+    text: Agentless scans install a hidden agent on every host after the first scan finishes
+    explanation: Incorrect. Agentless scans do not install agents.
+  - id: C
+    text: The scanning account often has broad privileges and becomes a valuable target
+    explanation: Correct. Stealing or misusing scan credentials gives wide access.
+  - id: D
+    text: Agentless scans always send credentials in clear text
+    explanation: Incorrect. SSH and WinRM over TLS protect credentials in transit.
+  answer:
+  - C
+  explanation: Credentialed scanning needs privileged accounts. Use least privilege, vaulting, rotation and restricted logon
+    sources so the scanner's credentials do not become an attacker's tool.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0015
+  difficulty: medium
+  type: single
+  question: Which combination is typical for a well-covered enterprise?
+  choices:
+  - id: A
+    text: Agentless scanning only, because agents are always too heavy for any production system in any environment
+    explanation: Incorrect. Agents are widely used on production systems.
+  - id: B
+    text: Agents only, because every device can run an agent if the vendor is chosen well
+    explanation: Incorrect. Many embedded devices cannot run agents.
+  - id: C
+    text: Neither, because the perimeter firewall gives full coverage
+    explanation: Incorrect. The perimeter does not see internal or remote activity.
+  - id: D
+    text: Agents on managed endpoints and servers, and agentless monitoring for IoT, OT and unmanaged devices
+    explanation: Correct. Each approach covers devices the other cannot.
+  answer:
+  - D
+  explanation: 'Mature programs mix approaches: agents for depth on managed systems, agentless network and API monitoring
+    for breadth.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0016
+  difficulty: hard
+  type: single
+  question: A container platform runs short-lived containers that live for under a minute. Which approach best gives runtime
+    visibility?
+  choices:
+  - id: A
+    text: A perimeter firewall rule logging all traffic from the cluster
+    explanation: Incorrect. Firewall logs do not show process activity inside containers.
+  - id: B
+    text: A weekly agentless credentialed scan of running containers
+    explanation: Incorrect. Containers are gone long before the scan.
+  - id: C
+    text: An agent installed inside each container image after it starts, configured by hand
+    explanation: Incorrect. Manual install per short-lived container is impractical.
+  - id: D
+    text: A node-level sensor (for example eBPF-based) deployed once per host, observing all containers on it
+    explanation: Correct. One sensor per node sees every container regardless of lifetime.
+  answer:
+  - D
+  explanation: Ephemeral workloads break traditional per-host scanning. Node-level or sidecar sensors and image scanning in
+    the pipeline give coverage without per-container agents.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/190/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0017
+  difficulty: hard
+  type: single
+  question: An architect proposes replacing all endpoint agents with network detection to cut licensing costs. Which risk
+    is most significant?
+  choices:
+  - id: A
+    text: Loss of visibility into encrypted traffic content, host-internal actions and off-network devices
+    explanation: Correct. Network tools cannot see these.
+  - id: B
+    text: Network detection systems cannot record any IP addresses or ports for the traffic they analyse in real time
+    explanation: Incorrect. They record addresses and ports.
+  - id: C
+    text: Network detection systems require agents on every switch
+    explanation: Incorrect. They use SPAN, TAP or flow export.
+  - id: D
+    text: Removing agents always breaks domain logons for every user
+    explanation: Incorrect. Domain logon does not depend on security agents.
+  answer:
+  - A
+  explanation: Network detection is valuable but blind to process context, local file activity, encrypted payloads and roaming
+    devices. Removing agents creates large gaps.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0018
+  difficulty: hard
+  type: multiple
+  question: Which statements about agentless protections are true? (Choose two.)
+  choices:
+  - id: A
+    text: Their accuracy depends on reachability and on the permissions of the credentials or APIs they use
+    explanation: Correct. Missing access means missing data.
+  - id: B
+    text: They cannot be used in cloud environments
+    explanation: Incorrect. API-based agentless tools are common in cloud.
+  - id: C
+    text: They can cover systems the security team does not own or cannot modify
+    explanation: Correct. No installation is needed.
+  - id: D
+    text: They provide real-time blocking of malicious processes on the host
+    explanation: Incorrect. Blocking a process locally needs an agent.
+  - id: E
+    text: They always give more detailed data than agents
+    explanation: Incorrect. Agents usually provide richer host data.
+  answer:
+  - A
+  - C
+  explanation: Agentless tools offer breadth and easy deployment. Their limits are depth, timeliness and dependence on access
+    paths and credentials.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0019
+  difficulty: hard
+  type: single
+  question: A vulnerability report from an agentless scanner shows a server as "not vulnerable," but the server's agent reports
+    the vulnerable package installed. What is the most likely explanation?
+  choices:
+  - id: A
+    text: The server patched itself between the two reports without a change record
+    explanation: Incorrect. Possible, but the classic cause is uncredentialed scanning.
+  - id: B
+    text: The agentless scan was uncredentialed and only saw network-exposed banners
+    explanation: Correct. Unauthenticated scans miss local package details.
+  - id: C
+    text: Agentless scanners only work on Windows
+    explanation: Incorrect. Agentless scanners support many platforms.
+  - id: D
+    text: The agent is always wrong because agents cannot read package databases on the host
+    explanation: Incorrect. Agents read local package databases directly.
+  answer:
+  - B
+  explanation: Uncredentialed scans infer software versions from exposed services and miss local packages. Credentialed scans
+    or agents read the installed package list directly.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0020
+  difficulty: hard
+  type: single
+  question: A SOC wants to verify that every company laptop has a healthy EDR agent. Which data source gives an independent
+    check?
+  choices:
+  - id: A
+    text: Check the firewall rule base for EDR-related rules
+    explanation: Incorrect. Rules do not show agent health.
+  - id: B
+    text: Compare the asset inventory and DHCP or NAC records against the EDR console's list of reporting hosts
+    explanation: Correct. Devices on the network without a reporting agent show the gap.
+  - id: C
+    text: Count support tickets that mention the agent
+    explanation: Incorrect. Tickets do not measure coverage.
+  - id: D
+    text: Ask the EDR console only, because it always lists devices without agents
+    explanation: Incorrect. A console cannot report devices it has never seen.
+  answer:
+  - B
+  explanation: Agent coverage must be validated against an independent inventory. Devices present in DHCP, NAC or CMDB but
+    missing from the agent console are unprotected.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0021
+  difficulty: hard
+  type: single
+  question: Which deployment choice best balances visibility and operational risk for legacy industrial controllers that cannot
+    be patched or changed?
+  choices:
+  - id: A
+    text: Run aggressive credentialed scans every hour against the controllers
+    explanation: Incorrect. Active scans can crash fragile OT devices.
+  - id: B
+    text: Remove the controllers from monitoring because they cannot run agents
+    explanation: Incorrect. That leaves critical assets blind.
+  - id: C
+    text: Passive network monitoring with protocol-aware OT detection and strict segmentation
+    explanation: Correct. Nothing is installed and the controllers are not probed.
+  - id: D
+    text: Install a modern EDR agent on each controller using the vendor's debug interface
+    explanation: Incorrect. Unsupported changes can break safety-critical devices.
+  answer:
+  - C
+  explanation: OT devices are often fragile and unsupported for agents or active scans. Passive, protocol-aware monitoring
+    and segmentation are the standard agentless approach.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/82/r3/final
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
+- id: ccnacbr-200-201-v1.2-1.2.b-q0022
+  difficulty: hard
+  type: single
+  question: An EDR agent update causes high CPU on a database cluster. The DBA team asks to remove agents from production
+    databases. What is the best SOC response?
+  choices:
+  - id: A
+    text: Agree and remove agents from all servers in the company to avoid similar issues
+    explanation: Incorrect. Removing all agents creates broad blind spots.
+  - id: B
+    text: Work with the vendor on exclusions or tuning, and add compensating agentless or network monitoring if any host must
+      go without an agent
+    explanation: Correct. Keep visibility while fixing performance.
+  - id: C
+    text: Refuse any change and leave the cluster degraded until the next maintenance window
+    explanation: Incorrect. Ignoring business impact is not acceptable.
+  - id: D
+    text: Replace the agent with a weekly manual log review
+    explanation: Incorrect. Manual weekly review is far weaker than continuous telemetry.
+  answer:
+  - B
+  explanation: Agent-based protection has resource costs. Tuning, tested exclusions and compensating controls balance availability
+    with security visibility.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/137/final
+  - https://csrc.nist.gov/pubs/sp/800/83/r1/final
+  source: original
