@@ -1,0 +1,546 @@
+certification: ccnacbr-200-201-v1.2
+topic: 5.9.b
+questions:
+- id: ccnacbr-200-201-v1.2-5.9.b-q0001
+  difficulty: easy
+  type: single
+  question: In the 200-201 context, what does PSI (personal security information) refer to?
+  choices:
+  - id: A
+    text: A company's public security policy that is published on its website for customers
+    explanation: Incorrect. Public, not personal.
+  - id: B
+    text: Network performance statistics for each user's workstation
+    explanation: Incorrect. Not authentication data.
+  - id: C
+    text: Data that lets someone authenticate or transact as a person
+    explanation: Correct. Passwords, PINs, account numbers and similar secrets.
+  - id: D
+    text: The physical security guard roster
+    explanation: Incorrect. Not personal security information.
+  answer:
+  - C
+  explanation: Sources differ on the exact scope; the practical test is whether the data enables someone to act as the person
+    or reach their money or accounts.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0002
+  difficulty: easy
+  type: single
+  question: Which item is an example of PSI?
+  choices:
+  - id: A
+    text: A user's password hash
+    explanation: Correct. Can be cracked or replayed to authenticate.
+  - id: B
+    text: A user's favourite color stated on a public profile page
+    explanation: Incorrect. Public and not a credential, unless used as a security answer.
+  - id: C
+    text: The office floor plan
+    explanation: Incorrect. Not personal.
+  - id: D
+    text: The company logo
+    explanation: Incorrect. Not personal.
+  answer:
+  - A
+  explanation: Hashes must be protected because offline cracking can reveal passwords.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0003
+  difficulty: easy
+  type: single
+  question: Why are answers to security questions treated as PSI?
+  choices:
+  - id: A
+    text: Because they are stored in a format that cannot be read by any database administrator
+    explanation: Incorrect. Storage format is not the reason.
+  - id: B
+    text: They can be used to reset accounts
+    explanation: Correct. They act as authentication factors.
+  - id: C
+    text: Because they are public
+    explanation: Incorrect. They should not be.
+  - id: D
+    text: Because they are health data
+    explanation: Incorrect. Not health data.
+  answer:
+  - B
+  explanation: Knowledge-based answers enable account takeover.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0004
+  difficulty: easy
+  type: single
+  question: Which standard governs the protection of payment card data such as the primary account number (PAN)?
+  choices:
+  - id: A
+    text: HIPAA
+    explanation: Incorrect. Health information in the US.
+  - id: B
+    text: IEEE 802.1X
+    explanation: Incorrect. Port-based network access control.
+  - id: C
+    text: RFC 1918
+    explanation: Incorrect. Private address space.
+  - id: D
+    text: PCI DSS
+    explanation: Correct. Payment Card Industry Data Security Standard.
+  answer:
+  - D
+  explanation: Card data is PSI whatever label an organization uses, and PCI DSS applies.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0005
+  difficulty: easy
+  type: single
+  question: Which practice protects stored user passwords?
+  choices:
+  - id: A
+    text: Storing them in plain text in a protected spreadsheet
+    explanation: Incorrect. Plain text is unsafe.
+  - id: B
+    text: Base64 encoding
+    explanation: Incorrect. Reversible encoding.
+  - id: C
+    text: Unsalted MD5
+    explanation: Incorrect. Fast and easily cracked.
+  - id: D
+    text: Salted, slow password hashing (bcrypt, scrypt, Argon2)
+    explanation: Correct. Resists cracking.
+  answer:
+  - D
+  explanation: Slow, salted hashes raise the cost of offline attacks.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0006
+  difficulty: easy
+  type: single
+  question: Which of these is PSI rather than ordinary contact PII?
+  choices:
+  - id: A
+    text: A business phone number listed on the company website
+    explanation: Incorrect. Public contact data.
+  - id: B
+    text: A job title
+    explanation: Incorrect. Not a credential.
+  - id: C
+    text: A bank account number with online banking credentials
+    explanation: Correct. Enables financial access.
+  - id: D
+    text: A department name
+    explanation: Incorrect. Not personal security information.
+  answer:
+  - C
+  explanation: PSI is about access and transactions, not just identity.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0007
+  difficulty: medium
+  type: single
+  question: Refer to the exhibit. Which field is the most sensitive PSI?
+  exhibit: |
+    user_id  username   last_login            mfa_seed                     dept
+    1042     k.osei     2026-12-28T17:02Z     JBSWY3DPEHPK3PXP...          Finance
+  choices:
+  - id: A
+    text: username
+    explanation: Incorrect. Identifying, but not a secret by itself.
+  - id: B
+    text: mfa_seed
+    explanation: Correct. The TOTP seed lets an attacker generate valid MFA codes.
+  - id: C
+    text: last_login
+    explanation: Incorrect. Activity data.
+  - id: D
+    text: dept
+    explanation: Incorrect. Organizational data.
+  answer:
+  - B
+  explanation: MFA secrets, private keys and session tokens are high-value PSI.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO items are PSI that SOC tools commonly capture by mistake? (Choose two.)
+  choices:
+  - id: A
+    text: The server's uptime
+    explanation: Incorrect. Not PSI.
+  - id: B
+    text: Session cookies or bearer tokens in proxy or web logs
+    explanation: Correct. Allow session hijacking.
+  - id: C
+    text: The list of open ports
+    explanation: Incorrect. Not PSI.
+  - id: D
+    text: The firewall model
+    explanation: Incorrect. Not PSI.
+  - id: E
+    text: Passwords typed into username fields and logged as failed log-ons
+    explanation: Correct. Exposes credentials.
+  answer:
+  - B
+  - E
+  explanation: Mask or filter secrets in logging pipelines and restrict access.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0009
+  difficulty: medium
+  type: single
+  question: Why must the card verification code (CVV2/CVC2) not be stored after authorization under PCI DSS?
+  choices:
+  - id: A
+    text: It is sensitive authentication data
+    explanation: Correct. Storage after authorization is prohibited.
+  - id: B
+    text: Because it is a public number printed on the card and has no security value whatsoever
+    explanation: Incorrect. It has value.
+  - id: C
+    text: Because it is too long to store in databases
+    explanation: Incorrect. Not the reason.
+  - id: D
+    text: Because it is PHI
+    explanation: Incorrect. Not health data.
+  answer:
+  - A
+  explanation: Sensitive authentication data includes full track data, card verification codes and PINs.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0010
+  difficulty: medium
+  type: single
+  question: An attacker steals a database of unsalted password hashes. Why is this a PSI breach even without plain-text passwords?
+  choices:
+  - id: A
+    text: Because hashes can be decrypted with the server's private TLS key by anyone who has it
+    explanation: Incorrect. Hashes are not encrypted.
+  - id: B
+    text: Many hashes can be cracked quickly
+    explanation: Correct. Weak hashing exposes passwords.
+  - id: C
+    text: It is not a breach because hashes are not passwords
+    explanation: Incorrect. Cracking reveals them.
+  - id: D
+    text: Because hashes are health data
+    explanation: Incorrect. Not health data.
+  answer:
+  - B
+  explanation: Force password resets and review hashing practices.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0011
+  difficulty: medium
+  type: single
+  question: Which response is most appropriate when PSI such as passwords is exposed?
+  choices:
+  - id: A
+    text: Ask affected users to keep their passwords but watch for suspicious activity
+    explanation: Incorrect. Insufficient.
+  - id: B
+    text: Delete the logs that recorded the exposure
+    explanation: Incorrect. Destroys evidence.
+  - id: C
+    text: Publish the passwords to show transparency
+    explanation: Incorrect. Harmful.
+  - id: D
+    text: Force credential resets and revoke sessions
+    explanation: Correct. Removes the value of stolen secrets.
+  answer:
+  - D
+  explanation: Credential exposure needs immediate rotation and revocation.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0012
+  difficulty: medium
+  type: single
+  question: Why are private keys for TLS or SSH considered security-sensitive personal or system secrets?
+  choices:
+  - id: A
+    text: Because they are public keys that everyone already knows and can verify easily
+    explanation: Incorrect. Private keys are secret.
+  - id: B
+    text: Because they slow down connections
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: They allow impersonation or decryption
+    explanation: Correct. Possession equals identity.
+  - id: D
+    text: Because they contain health data
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Protect with access controls, hardware storage where possible, and rotation after exposure.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0013
+  difficulty: medium
+  type: single
+  question: Which technique reduces the PSI stored by a merchant while still allowing repeat payments?
+  choices:
+  - id: A
+    text: Tokenization of card numbers
+    explanation: Correct. Tokens replace PANs.
+  - id: B
+    text: Storing card numbers in a hidden folder on the web server
+    explanation: Incorrect. Still stored.
+  - id: C
+    text: Writing card numbers on paper
+    explanation: Incorrect. Still stored.
+  - id: D
+    text: Emailing card numbers to the finance team
+    explanation: Incorrect. Exposes them.
+  answer:
+  - A
+  explanation: Tokenization reduces scope and exposure.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0014
+  difficulty: medium
+  type: single
+  question: Why should help desk procedures avoid asking users to share their passwords?
+  choices:
+  - id: A
+    text: Passwords are PSI; sharing them breaks accountability and invites social engineering
+    explanation: Correct. No legitimate need.
+  - id: B
+    text: Because the help desk cannot type passwords into a computer quickly enough to help
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: Because passwords are public anyway
+    explanation: Incorrect. They are secret.
+  - id: D
+    text: Because help desks have no computers
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - A
+  explanation: Use resets and verified identity instead.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0015
+  difficulty: medium
+  type: single
+  question: Which control protects PSI in transit between a browser and a login page?
+  choices:
+  - id: A
+    text: HTTP with a strong password policy
+    explanation: Incorrect. No encryption.
+  - id: B
+    text: TLS with a valid certificate
+    explanation: Correct. Encrypts credentials in transit.
+  - id: C
+    text: FTP
+    explanation: Incorrect. No encryption.
+  - id: D
+    text: Telnet
+    explanation: Incorrect. No encryption.
+  answer:
+  - B
+  explanation: Strong passwords do not help if sent in clear text.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0016
+  difficulty: medium
+  type: single
+  question: A developer commits a cloud API key to a public code repository. How should this be classified and handled?
+  choices:
+  - id: A
+    text: As harmless, because deleting the commit later completely removes the key from the Internet
+    explanation: Incorrect. Copies and history persist.
+  - id: B
+    text: As PHI
+    explanation: Incorrect. Not health data.
+  - id: C
+    text: As intellectual property only
+    explanation: Incorrect. It is a credential.
+  - id: D
+    text: 'As exposed secret material: revoke and rotate the key, then review its use'
+    explanation: Correct. Rotation removes the risk.
+  answer:
+  - D
+  explanation: Secrets scanning and rapid rotation are standard responses.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0017
+  difficulty: hard
+  type: single
+  question: Refer to the exhibit. What is the most serious problem?
+  exhibit: |
+    2026-12-29T09:12:44Z app01 POST /login user=a.cho pass=Winter2026! result=fail
+  choices:
+  - id: A
+    text: The log uses UTC timestamps instead of local time
+    explanation: Incorrect. UTC is good practice.
+  - id: B
+    text: The log records failed log-ins at all
+    explanation: Incorrect. Failure logging is useful.
+  - id: C
+    text: The application logs plaintext passwords
+    explanation: Correct. Logs now contain PSI and must be purged and the logging fixed.
+  - id: D
+    text: The username is too short
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - C
+  explanation: Remove the secret from logs and backups, reset the affected passwords and fix the code.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO factors make a stolen session token as dangerous as a stolen password? (Choose two.)
+  choices:
+  - id: A
+    text: It contains the user's health records
+    explanation: Incorrect. Not inherently.
+  - id: B
+    text: It cannot expire
+    explanation: Incorrect. Tokens expire.
+  - id: C
+    text: It may bypass MFA because the session is already authenticated
+    explanation: Correct. Tokens represent completed authentication.
+  - id: D
+    text: It is always encrypted with the user's password
+    explanation: Incorrect. Not true.
+  - id: E
+    text: It can be replayed from another device until it expires or is revoked
+    explanation: Correct. Replayable.
+  answer:
+  - C
+  - E
+  explanation: Revoke sessions and bind tokens to devices where possible.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0019
+  difficulty: hard
+  type: single
+  question: Why do sources disagree about what PSI includes, and how should an analyst decide in practice?
+  choices:
+  - id: A
+    text: Because PSI is a strictly defined legal term identical in every country, so analysts must follow one list
+    explanation: Incorrect. It varies.
+  - id: B
+    text: Because PSI only covers health data
+    explanation: Incorrect. Not health data.
+  - id: C
+    text: Definitions vary; ask whether the data enables authentication or transactions
+    explanation: Correct. A functional test is reliable.
+  - id: D
+    text: Because PSI only covers public data
+    explanation: Incorrect. It covers secrets.
+  answer:
+  - C
+  explanation: Classification should follow function and the organization's data policy.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0020
+  difficulty: hard
+  type: single
+  question: An attacker dumps credentials from LSASS on a server. From a data protection view, what was compromised?
+  choices:
+  - id: A
+    text: PHI, because LSASS stores medical records
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Intellectual property, because Microsoft owns the LSASS code
+    explanation: Incorrect. Not the relevant data.
+  - id: C
+    text: Nothing, because memory data cannot be stolen
+    explanation: Incorrect. It can.
+  - id: D
+    text: 'PSI: credentials of users who logged on to that server'
+    explanation: Correct. Credential material is PSI.
+  answer:
+  - D
+  explanation: Reset affected credentials, including service and privileged accounts.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0021
+  difficulty: hard
+  type: single
+  question: Which design best reduces PSI exposure in a new customer portal?
+  choices:
+  - id: A
+    text: Storing passwords reversibly so support staff can read them to customers who forget them
+    explanation: Incorrect. Creates PSI exposure.
+  - id: B
+    text: Phishing-resistant MFA, tokenized payments and no storage of card security codes
+    explanation: Correct. Reduces stored and usable secrets.
+  - id: C
+    text: Using security questions as the only factor
+    explanation: Incorrect. Weak.
+  - id: D
+    text: Logging full request bodies, including passwords
+    explanation: Incorrect. Exposes PSI.
+  answer:
+  - B
+  explanation: Design out PSI storage and strengthen authentication.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
+- id: ccnacbr-200-201-v1.2-5.9.b-q0022
+  difficulty: hard
+  type: single
+  question: During a breach assessment, a database contains names, emails and bcrypt hashes with a high cost factor. How should
+    the PSI risk be described?
+  choices:
+  - id: A
+    text: Lower than for weak hashes, but still requiring resets because weak passwords can be cracked
+    explanation: Correct. Strong hashing reduces but does not remove risk.
+  - id: B
+    text: Zero, because bcrypt hashes can never be cracked even if the password is 'password'
+    explanation: Incorrect. Weak passwords fall quickly.
+  - id: C
+    text: Higher than plain text
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Not PSI at all
+    explanation: Incorrect. Hashes are credential material.
+  answer:
+  - A
+  explanation: Risk depends on hash strength and password quality.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/122/final
+  - https://www.pcisecuritystandards.org/document_library/
+  source: original
