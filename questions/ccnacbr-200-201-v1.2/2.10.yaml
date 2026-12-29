@@ -1,0 +1,505 @@
+certification: ccnacbr-200-201-v1.2
+topic: '2.10'
+questions:
+- id: ccnacbr-200-201-v1.2-2.10-q0001
+  difficulty: easy
+  type: single
+  question: What is the main purpose of a public key infrastructure (PKI)?
+  choices:
+  - id: A
+    text: Binding public keys to identities through certificates issued by trusted CAs
+    explanation: Correct. PKI establishes trust in public keys.
+  - id: B
+    text: Assigning private IP addresses to hosts on the internal network automatically from a pool
+    explanation: Incorrect. That is DHCP.
+  - id: C
+    text: Storing passwords in plain text
+    explanation: Incorrect. Insecure and unrelated.
+  - id: D
+    text: Routing packets between networks
+    explanation: Incorrect. That is routing.
+  answer:
+  - A
+  explanation: Certificates let parties verify identities and exchange keys securely.
+  references: &id001
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://www.rfc-editor.org/rfc/rfc8446
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0002
+  difficulty: easy
+  type: single
+  question: In asymmetric cryptography, which key is shared openly?
+  choices:
+  - id: A
+    text: The private key
+    explanation: Incorrect. The private key must stay secret.
+  - id: B
+    text: The session key
+    explanation: Incorrect. Session keys are secret and short-lived.
+  - id: C
+    text: The pre-shared key
+    explanation: Incorrect. PSKs are secret.
+  - id: D
+    text: The public key
+    explanation: Correct. Public keys are distributed freely.
+  answer:
+  - D
+  explanation: Anything encrypted with the public key can be decrypted only with the private key.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0003
+  difficulty: easy
+  type: single
+  question: Which statement about symmetric encryption is correct?
+  choices:
+  - id: A
+    text: It uses a public key for encryption and a separate private key for decryption
+    explanation: Incorrect. That is asymmetric.
+  - id: B
+    text: It is always slower than asymmetric encryption
+    explanation: Incorrect. Symmetric encryption is faster.
+  - id: C
+    text: The same key encrypts and decrypts
+    explanation: Correct. Symmetric ciphers use one shared key.
+  - id: D
+    text: It cannot encrypt large files
+    explanation: Incorrect. It is used for bulk data.
+  answer:
+  - C
+  explanation: AES is a common symmetric cipher used for bulk encryption in TLS and IPsec.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0004
+  difficulty: easy
+  type: single
+  question: Why does TLS use both asymmetric and symmetric cryptography?
+  choices:
+  - id: A
+    text: Asymmetric to compress data and symmetric to sign certificates issued by the certificate authority
+    explanation: Incorrect. Wrong roles.
+  - id: B
+    text: Asymmetric for authentication and key exchange, symmetric for fast bulk encryption
+    explanation: Correct. Each is used where it fits.
+  - id: C
+    text: Symmetric for certificates and asymmetric for bulk data
+    explanation: Incorrect. Reversed.
+  - id: D
+    text: It does not use symmetric cryptography
+    explanation: Incorrect. It does.
+  answer:
+  - B
+  explanation: This hybrid approach balances security and performance.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0005
+  difficulty: easy
+  type: single
+  question: What does a certificate authority (CA) do?
+  choices:
+  - id: A
+    text: Encrypts all traffic between a client and a server using its own private key during the session
+    explanation: Incorrect. CAs are not in the data path.
+  - id: B
+    text: Issues and signs certificates after verifying the requester
+    explanation: Correct. CAs vouch for identities.
+  - id: C
+    text: Stores users' private keys
+    explanation: Incorrect. Users keep their private keys.
+  - id: D
+    text: Assigns domain names
+    explanation: Incorrect. Registrars do that.
+  answer:
+  - B
+  explanation: Trust in a CA lets clients trust certificates it signs.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0006
+  difficulty: easy
+  type: single
+  question: Which item crosses the network during a TLS handshake?
+  choices:
+  - id: A
+    text: The server's certificate containing its public key
+    explanation: Correct. Public material is sent openly.
+  - id: B
+    text: The server's private key, so the client can verify the certificate signature
+    explanation: Incorrect. Private keys never leave the server.
+  - id: C
+    text: The CA's private key
+    explanation: Incorrect. Never shared.
+  - id: D
+    text: The user's password in cleartext
+    explanation: Incorrect. Not part of the handshake.
+  answer:
+  - A
+  explanation: Only public keys and signatures cross the network.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0007
+  difficulty: medium
+  type: single
+  question: How does widespread TLS (PKI-based encryption) affect security monitoring?
+  choices:
+  - id: A
+    text: Monitoring becomes easier because certificates contain the full content of each session for analysts
+    explanation: Incorrect. Certificates do not contain session content.
+  - id: B
+    text: IP addresses become hidden
+    explanation: Incorrect. They remain visible.
+  - id: C
+    text: Logging on servers stops
+    explanation: Incorrect. Server logs continue.
+  - id: D
+    text: Network tools lose payload visibility unless they decrypt
+    explanation: Correct. Encryption hides content from sensors.
+  answer:
+  - D
+  explanation: Analysts shift to metadata, endpoint data and decryption points.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0008
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What does it show?
+  exhibit: |
+    Certificate presented for www.example.com
+    Issuer: CN=Corp Inspection CA, O=Corp
+    Client trust store: contains "Corp Inspection CA" (deployed by GPO)
+  choices:
+  - id: A
+    text: The website www.example.com has been hacked and its real certificate replaced by attackers on the server
+    explanation: Incorrect. The issuer is the corporate CA.
+  - id: B
+    text: The certificate is self-signed by the website
+    explanation: Incorrect. The issuer is a CA.
+  - id: C
+    text: A corporate TLS inspection device is re-signing the site's certificate
+    explanation: Correct. The enterprise CA issues certificates on the fly.
+  - id: D
+    text: TLS is not in use
+    explanation: Incorrect. A certificate is presented.
+  answer:
+  - C
+  explanation: Inspection relies on clients trusting the corporate CA.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0009
+  difficulty: medium
+  type: single
+  question: What happens to the security of past TLS sessions if a server's private key is stolen and the sessions used ECDHE?
+  choices:
+  - id: A
+    text: All past sessions can be decrypted immediately by anyone who obtained the stolen private key
+    explanation: Incorrect. Not with ECDHE.
+  - id: B
+    text: The certificate automatically revokes itself
+    explanation: Incorrect. Revocation requires action.
+  - id: C
+    text: Past sessions stay protected because of forward secrecy
+    explanation: Correct. Ephemeral keys are not derivable from the long-term key.
+  - id: D
+    text: The sessions become unencrypted
+    explanation: Incorrect. Encryption remains.
+  answer:
+  - C
+  explanation: Stolen keys still allow impersonation, so revocation is needed.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0010
+  difficulty: medium
+  type: multiple
+  question: Which two items are needed for a client to trust a server certificate? (Choose two.)
+  choices:
+  - id: A
+    text: A valid chain to a trusted root CA
+    explanation: Correct. The chain must be verifiable.
+  - id: B
+    text: The server's private key
+    explanation: Incorrect. Clients never get it.
+  - id: C
+    text: A matching name and a valid validity period
+    explanation: Correct. Name and dates must be correct.
+  - id: D
+    text: The client's IP address in the certificate
+    explanation: Incorrect. Not required.
+  - id: E
+    text: A self-signed certificate on every server
+    explanation: Incorrect. Self-signed certs are not trusted by default.
+  answer:
+  - A
+  - C
+  explanation: Revocation status is also checked through CRL or OCSP.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0011
+  difficulty: medium
+  type: single
+  question: Why do attackers use certificates from free automated CAs on phishing sites?
+  choices:
+  - id: A
+    text: Free certificates disable all browser warnings about suspicious domains permanently
+    explanation: Incorrect. Browsers still warn about known phishing.
+  - id: B
+    text: HTTPS padlocks make phishing sites look trustworthy to users
+    explanation: Correct. The padlock proves encryption, not legitimacy.
+  - id: C
+    text: Free certificates hide the domain name
+    explanation: Incorrect. Domain names remain visible.
+  - id: D
+    text: Free certificates provide extended validation
+    explanation: Incorrect. They are domain-validated.
+  answer:
+  - B
+  explanation: Certificate transparency logs help defenders spot look-alike domains.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0012
+  difficulty: medium
+  type: single
+  question: What is certificate revocation used for?
+  choices:
+  - id: A
+    text: Invalidating a certificate before expiry, for example after key compromise
+    explanation: Correct. Revoked certificates must not be trusted.
+  - id: B
+    text: Extending the certificate's validity by another year without a new key pair being generated
+    explanation: Incorrect. That is renewal.
+  - id: C
+    text: Encrypting the certificate
+    explanation: Incorrect. Not revocation.
+  - id: D
+    text: Changing the server's IP address
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: CRLs and OCSP distribute revocation information.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0013
+  difficulty: medium
+  type: single
+  question: What is a key security risk of using a self-signed certificate on an internal web server?
+  choices:
+  - id: A
+    text: Self-signed certificates encrypt traffic more weakly than CA-signed certificates with the same key length
+    explanation: Incorrect. The cipher strength is the same.
+  - id: B
+    text: They cannot be used with HTTPS
+    explanation: Incorrect. They can.
+  - id: C
+    text: They reveal the private key
+    explanation: Incorrect. They do not.
+  - id: D
+    text: Users get trained to click through warnings, which helps MITM attacks
+    explanation: Correct. Habitual click-through undermines trust.
+  answer:
+  - D
+  explanation: An internal CA trusted by managed devices is better.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0014
+  difficulty: medium
+  type: single
+  question: Which property does a digital signature provide?
+  choices:
+  - id: A
+    text: Confidentiality, so that nobody except the intended recipient can read the signed content
+    explanation: Incorrect. Signing does not encrypt.
+  - id: B
+    text: Availability of the service
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Compression
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Integrity and authenticity of the signed data
+    explanation: Correct. Signatures prove origin and that data was not changed.
+  answer:
+  - D
+  explanation: The signer uses a private key; anyone with the public key can verify.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0015
+  difficulty: medium
+  type: single
+  question: Which statement about public and private keys crossing the network is correct?
+  choices:
+  - id: A
+    text: Private keys are sent during each handshake so the client can encrypt data for the server
+    explanation: Incorrect. The client uses the public key.
+  - id: B
+    text: Both keys are sent encrypted with AES
+    explanation: Incorrect. The private key is not sent at all.
+  - id: C
+    text: Public keys are sent openly; private keys should never be transmitted
+    explanation: Correct. Private keys remain with the owner.
+  - id: D
+    text: Neither key is ever sent
+    explanation: Incorrect. Public keys are sent in certificates.
+  answer:
+  - C
+  explanation: Exposure of a private key requires revocation and reissue.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit from a Zeek x509.log. What should an analyst conclude?
+  exhibit: |
+    subject: CN=update.example.org   issuer: CN=update.example.org
+    not_valid_before: 2026-11-28   not_valid_after: 2036-11-28   key: RSA 2048
+    seen with: 30 internal hosts beaconing every 60 s to 203.0.113.81:443
+  choices:
+  - id: A
+    text: A trusted public CA issued this certificate, so the traffic is legitimate update activity from the vendor
+    explanation: 'Incorrect. Subject equals issuer: self-signed.'
+  - id: B
+    text: A self-signed, 10-year certificate used by beaconing hosts suggests attacker C2
+    explanation: Correct. Self-issued long-lived certs on beaconing traffic are suspicious.
+  - id: C
+    text: The certificate is expired
+    explanation: Incorrect. It is valid until 2036.
+  - id: D
+    text: The key size proves the certificate is malicious
+    explanation: Incorrect. 2048-bit RSA is common.
+  answer:
+  - B
+  explanation: Certificate metadata is a strong signal for encrypted C2.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two impacts does TLS inspection have on PKI trust? (Choose two.)
+  choices:
+  - id: A
+    text: Server private keys must be copied to every client
+    explanation: Incorrect. Not required.
+  - id: B
+    text: Clients must trust the inspection CA, which becomes a high-value target
+    explanation: Correct. Compromise allows forging certificates.
+  - id: C
+    text: Certificate revocation stops working everywhere
+    explanation: Incorrect. It still works if the device checks it.
+  - id: D
+    text: The inspection device must validate original server certificates correctly
+    explanation: Correct. Otherwise bad certificates are hidden from users.
+  - id: E
+    text: All traffic becomes unencrypted on the internet
+    explanation: Incorrect. Traffic is re-encrypted.
+  answer:
+  - B
+  - D
+  explanation: Inspection changes who validates trust, so the proxy must be secured and audited.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0018
+  difficulty: hard
+  type: single
+  question: Why can certificate pinning reduce visibility for enterprise monitoring?
+  choices:
+  - id: A
+    text: Pinned applications reject the inspection certificate, so they are bypassed
+    explanation: Correct. Bypass removes inspection.
+  - id: B
+    text: Pinning removes encryption entirely, making traffic readable by everyone on the network path
+    explanation: Incorrect. Pinning strengthens trust checks.
+  - id: C
+    text: Pinning forces all traffic through the proxy
+    explanation: Incorrect. Not related.
+  - id: D
+    text: Pinning only affects DNS
+    explanation: Incorrect. It affects TLS.
+  answer:
+  - A
+  explanation: Bypass lists for pinned applications create known, documented blind spots.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0019
+  difficulty: hard
+  type: single
+  question: A stolen code-signing certificate was used to sign malware. What is the impact on host-based defenses?
+  choices:
+  - id: A
+    text: Signed malware may be trusted by allow lists until revoked
+    explanation: Correct. Trust decisions rely on signatures.
+  - id: B
+    text: Code signing certificates cannot be stolen because they are stored only inside the certificate authority
+    explanation: Incorrect. Private keys can be stolen from publishers.
+  - id: C
+    text: Antivirus engines ignore signatures entirely
+    explanation: Incorrect. Many use them in decisions.
+  - id: D
+    text: The malware cannot run on any Windows system
+    explanation: Incorrect. It may run more easily.
+  answer:
+  - A
+  explanation: Revocation and reputation checks limit the impact.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about Diffie-Hellman key exchange crossing the network is correct?
+  choices:
+  - id: A
+    text: The shared secret is sent in cleartext and then protected by the server's certificate afterwards
+    explanation: Incorrect. The secret is never sent.
+  - id: B
+    text: Diffie-Hellman requires both sides to share a password first
+    explanation: Incorrect. Not required.
+  - id: C
+    text: Diffie-Hellman encrypts the bulk data itself
+    explanation: Incorrect. A symmetric cipher does that.
+  - id: D
+    text: Public values are exchanged openly, yet observers cannot derive the shared secret
+    explanation: Correct. The discrete log problem protects the secret.
+  answer:
+  - D
+  explanation: Authentication (certificates) prevents MITM during the exchange.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0021
+  difficulty: hard
+  type: single
+  question: Why might security analysts watch Certificate Transparency (CT) logs?
+  choices:
+  - id: A
+    text: To decrypt TLS traffic from external sites using the certificates listed in the logs
+    explanation: Incorrect. CT does not give keys.
+  - id: B
+    text: To revoke certificates of other companies
+    explanation: Incorrect. Only CAs revoke.
+  - id: C
+    text: To detect certificates issued for look-alike or unauthorized domains
+    explanation: Correct. CT logs publish issued certificates.
+  - id: D
+    text: To store private keys safely
+    explanation: Incorrect. CT holds public data.
+  answer:
+  - C
+  explanation: CT monitoring gives early warning of phishing infrastructure.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.10-q0022
+  difficulty: medium
+  type: single
+  question: Which certificate component lets a client find out whether a certificate has been revoked?
+  choices:
+  - id: A
+    text: The subject common name of the issuing certificate authority's root certificate in the store
+    explanation: Incorrect. Names do not provide status.
+  - id: B
+    text: The CRL distribution point or OCSP responder URL
+    explanation: Correct. These extensions tell clients where to check revocation.
+  - id: C
+    text: The serial number of the client's own certificate
+    explanation: Incorrect. Not used by the server certificate check.
+  - id: D
+    text: The TLS cipher suite
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Revocation checking uses CRLs or OCSP, sometimes with OCSP stapling.
+  references: *id001
+  source: original
