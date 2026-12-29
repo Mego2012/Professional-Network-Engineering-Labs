@@ -1,0 +1,37 @@
+id: ccst-lab-01-09-aaa-troubleshooting
+title: "AAA troubleshooting: six layered faults across RADIUS ports, clients and secrets, accounting, TOTP time and a lockout loop"
+track: security
+module: 01-essential-security-principles
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 1.3 Explain access management principles (AAA, RADIUS, MFA, password policies)"
+objectives:
+  - "ccst-cybersecurity-100-160:1.3"
+scope: exam
+platforms: [gns3, eve-ng, cml, virtualbox]
+validation_status: static-review
+requirements:
+  - "The Lab 01-06 environment: Cisco IOSv 15.9 (licensed CML reference image) or IOL-XE in CML-Free, plus Ubuntu Server 24.04 AAA1 and JUMP1 (free)"
+  - "Lab 01-03 password policy (libpam-pwquality, faillock) and TOTP (libpam-google-authenticator) on AAA1 (free)"
+  - "Ubuntu Desktop 24.04 or Kali Linux (free) for WS1 with oathtool and sshpass (Ubuntu archive) for the fault injector"
+  - "One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x"
+summary: >-
+  A working AAA system is broken in six layered places: legacy RADIUS ports on R1, a mistyped RADIUS client
+  address and a one-sided secret rotation on AAA1, accounting not applied to the VTY lines, NTP disabled on the
+  MFA jump host, and a stale-credential timer that turns a never-unlock lockout policy into a denial of service.
+  The learner isolates each fault with debug, tcpdump, freeradius -X, logs and a read-only health-check script.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", role: "RADIUS client (broken config)", config: configs/broken/R1.cfg}
+  - {name: AAA1, type: server, image: "Ubuntu Server 24.04 LTS (FreeRADIUS 3.2)", role: "RADIUS + SSH 10.10.99.10", config: scripts/aaa-healthcheck.sh}
+  - {name: JUMP1, type: server, image: "Ubuntu Server 24.04 LTS", role: "MFA jump host 10.10.99.20"}
+  - {name: WS1, type: workstation, image: "Ubuntu Desktop 24.04 / Kali Linux", role: "Admin workstation 10.10.10.21", config: scripts/inject-faults.sh}
+  - {name: SW-USERS, type: switch, image: "Unmanaged switch / Ethernet switch", role: "User segment 10.10.10.0/24"}
+  - {name: SW-MGMT, type: switch, image: "Unmanaged switch / Ethernet switch", role: "Management segment 10.10.99.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "SW-USERS:port1", subnet: "10.10.10.0/24"}
+  - {a: "WS1:eth0", b: "SW-USERS:port2", subnet: "10.10.10.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "SW-MGMT:port1", subnet: "10.10.99.0/24"}
+  - {a: "AAA1:eth0", b: "SW-MGMT:port2", subnet: "10.10.99.0/24"}
+  - {a: "JUMP1:eth0", b: "SW-MGMT:port3", subnet: "10.10.99.0/24"}
