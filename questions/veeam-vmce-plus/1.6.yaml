@@ -1,0 +1,559 @@
+certification: veeam-vmce-plus
+topic: '1.6'
+questions:
+- id: veeam-vmce-plus-1.6-q0001
+  difficulty: easy
+  type: single
+  question: Which job type protects the content of SMB and NFS file shares in VBR v13?
+  choices:
+  - id: A
+    text: Object storage backup job
+    explanation: Incorrect. That job protects buckets and containers, not file shares.
+  - id: B
+    text: Replication job
+    explanation: Incorrect. Replication protects VMs.
+  - id: C
+    text: File backup job
+    explanation: Correct. File shares and file servers are protected with file backup jobs.
+  - id: D
+    text: Agent backup policy
+    explanation: Incorrect. Policies protect Veeam Agent computers.
+  answer:
+  - C
+  explanation: VBR calls file shares and object storage "unstructured data". File shares use file backup jobs; object storage
+    uses object storage backup jobs.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0002
+  difficulty: easy
+  type: multiple
+  question: Which sources count as unstructured data in VBR? (Choose two.)
+  choices:
+  - id: A
+    text: Hyper-V VM disks
+    explanation: Incorrect. VM disks are protected by image-level jobs.
+  - id: B
+    text: SMB and NFS file shares
+    explanation: Correct. File shares are unstructured data sources.
+  - id: C
+    text: Oracle RMAN channels
+    explanation: Incorrect. RMAN uses Veeam Plug-ins.
+  - id: D
+    text: Active Directory objects
+    explanation: Incorrect. AD objects are restored with Veeam Explorer.
+  - id: E
+    text: Object storage buckets such as Amazon S3
+    explanation: Correct. Object storage is also an unstructured data source.
+  answer:
+  - B
+  - E
+  explanation: Unstructured data covers SMB/NFS shares, Windows and Linux file servers, NAS filers and object storage (Amazon
+    S3, S3 compatible, Azure Blob and Azure Data Lake).
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0003
+  difficulty: easy
+  type: single
+  question: Which component sits between the file share and the repository and moves the data during a file backup job?
+  choices:
+  - id: A
+    text: Guest interaction proxy
+    explanation: Incorrect. It handles guest OS processing for VMs.
+  - id: B
+    text: General-purpose backup proxy
+    explanation: Correct. It acts as the data mover for unstructured data.
+  - id: C
+    text: Mount server of the source share
+    explanation: Incorrect. Mount servers serve restores.
+  - id: D
+    text: VMware backup proxy in hot-add mode
+    explanation: Incorrect. That proxy type is for vSphere VMs.
+  answer:
+  - B
+  explanation: For managed Windows and Linux file servers, the server itself takes the general-purpose proxy role.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0004
+  difficulty: easy
+  type: single
+  question: What does the cache repository store for file backup jobs?
+  choices:
+  - id: A
+    text: Every version of every file for the retention period
+    explanation: Incorrect. That is the backup repository.
+  - id: B
+    text: Archived file versions kept for years
+    explanation: Incorrect. That is the archive repository.
+  - id: C
+    text: A full copy of the share used for instant recovery
+    explanation: Incorrect. Instant recovery uses backups, not the cache.
+  - id: D
+    text: Temporary metadata of the backed-up data
+    explanation: Correct. The metadata lets incremental runs find changes quickly.
+  answer:
+  - D
+  explanation: The cache repository keeps track of objects that changed between sessions, reducing load on the source.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0005
+  difficulty: easy
+  type: single
+  question: Which restore option reverts only the files that changed after a chosen restore point?
+  choices:
+  - id: A
+    text: Instant file share recovery
+    explanation: Incorrect. It publishes a point-in-time state of the share.
+  - id: B
+    text: Restore of the entire file share
+    explanation: Incorrect. All files and folders are restored.
+  - id: C
+    text: Restore from the archive repository
+    explanation: Incorrect. It restores archived file versions.
+  - id: D
+    text: Rollback to a point in time
+    explanation: Correct. Only changed files are restored.
+  answer:
+  - D
+  explanation: 'Rollback suits ransomware cleanup on a share: unchanged files are left alone and changed files return to the
+    chosen state.'
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0006
+  difficulty: easy
+  type: single
+  question: Which repository role keeps older file versions for long-term retention after they leave the backup repository?
+  choices:
+  - id: A
+    text: Cache repository
+    explanation: Incorrect. It stores metadata only.
+  - id: B
+    text: Archive repository
+    explanation: Correct. Older versions can be moved there for months or years.
+  - id: C
+    text: Secondary repository
+    explanation: Incorrect. It keeps a copy of the backup repository content.
+  - id: D
+    text: Capacity tier of a SOBR
+    explanation: Incorrect. File backup jobs use an archive repository setting instead.
+  answer:
+  - B
+  explanation: By default, archiving is disabled and file versions are deleted when the backup repository retention ends.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0007
+  difficulty: medium
+  type: single
+  question: What does the backup proxy build first when a file backup session starts?
+  choices:
+  - id: A
+    text: A full image of the NAS system volume
+    explanation: Incorrect. File backup is file-level, not image-level.
+  - id: B
+    text: A CRC tree of files and folders
+    explanation: Correct. The cache compares it with the previous tree.
+  - id: C
+    text: A VSS snapshot of every client that uses the share
+    explanation: Incorrect. Clients are not snapshotted.
+  - id: D
+    text: A list of users who opened files that day
+    explanation: Incorrect. Access logs are not used to find changes.
+  answer:
+  - B
+  explanation: The proxy enumerates the share and sends a CRC tree to the cache repository, which tells the proxy which data
+    changed and must be read.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0008
+  difficulty: medium
+  type: single
+  question: In what size units does VBR write file backup data files to the target repository?
+  choices:
+  - id: A
+    text: One file per source file, mirrored 1:1
+    explanation: Incorrect. Data is packaged, not mirrored file by file.
+  - id: B
+    text: One VBK per share with daily VIB files
+    explanation: Incorrect. That is the image-level chain format.
+  - id: C
+    text: 64 MB backup data files plus metadata files
+    explanation: Correct. Data packages comprise 64 MB data files and metadata.
+  - id: D
+    text: 1 MB blocks appended to a single growing VBK file per share
+    explanation: Incorrect. Packages are 64 MB data files.
+  answer:
+  - C
+  explanation: Metadata files hold names and versions of backed-up files and where their data is stored.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0009
+  difficulty: medium
+  type: single
+  question: Where should the cache repository be placed to minimise network load?
+  choices:
+  - id: A
+    text: In the archive tier of object storage, next to old file versions
+    explanation: Incorrect. The cache must be a fast repository near the proxy.
+  - id: B
+    text: Close to the proxy, ideally on the same machine
+    explanation: Correct. The documentation recommends this placement.
+  - id: C
+    text: On the file share being backed up
+    explanation: Incorrect. The cache must be a VBR repository, not the source.
+  - id: D
+    text: On a deduplicating storage appliance
+    explanation: Incorrect. Dedupe appliances cannot take the cache role.
+  answer:
+  - B
+  explanation: The cache role is assigned to an existing backup repository when the unstructured data source is added.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0010
+  difficulty: medium
+  type: single
+  question: Which statement about instant file share recovery is correct?
+  choices:
+  - id: A
+    text: It works only for shares on Windows file servers
+    explanation: Incorrect. It supports SMB and NFS shares.
+  - id: B
+    text: Both SMB and NFS shares are published read/write
+    explanation: Incorrect. NFS publishing is read-only.
+  - id: C
+    text: It copies the full share to the original server first
+    explanation: Incorrect. It publishes the backup state without a full copy.
+  - id: D
+    text: NFS shares are read-only; SMB shares allow changes
+    explanation: Correct. SMB changes can be migrated to production.
+  answer:
+  - D
+  explanation: Instant file share recovery publishes a point-in-time state. For SMB, the share can be updated and later migrated
+    to production.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0011
+  difficulty: medium
+  type: single
+  question: How do you keep a second copy of file share backups in another repository?
+  choices:
+  - id: A
+    text: Add the share to a replication job
+    explanation: Incorrect. Replication is for VMs.
+  - id: B
+    text: Enable the capacity tier in copy mode
+    explanation: Incorrect. File backup jobs use secondary and archive settings.
+  - id: C
+    text: Create a backup copy job that selects the file backup job
+    explanation: Incorrect. Backup copy jobs do not copy file share backups.
+  - id: D
+    text: Set a secondary target in the file backup job
+    explanation: Correct. VBR creates a separate copy job automatically.
+  answer:
+  - D
+  explanation: Secondary repositories inherit retention and encryption from the primary job by default; both can be customised.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0012
+  difficulty: medium
+  type: single
+  question: What does the "Archive recent file versions" option do?
+  choices:
+  - id: A
+    text: Moves only versions older than the archive period
+    explanation: Incorrect. That describes archiving previous versions.
+  - id: B
+    text: Compresses recent versions into a ZIP archive
+    explanation: Incorrect. VBR does not create ZIP archives.
+  - id: C
+    text: Deletes recent versions from the backup repository
+    explanation: Incorrect. It copies; nothing is deleted.
+  - id: D
+    text: Copies backed-up files to the archive at once
+    explanation: Correct. They are kept per the backup repository retention.
+  answer:
+  - D
+  explanation: Copy mode keeps a duplicate in the archive repository. The Help Center notes it requires a licence and is not
+    supported in Community Edition.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0013
+  difficulty: medium
+  type: single
+  question: Which source read option gives a consistent point-in-time view of a busy NAS share without reading live files?
+  choices:
+  - id: A
+    text: Read through Instant Recovery
+    explanation: Incorrect. Instant Recovery is a restore feature.
+  - id: B
+    text: Direct read with retries
+    explanation: Incorrect. Direct reads see live, changing files.
+  - id: C
+    text: Read through the cache repository copy of the share
+    explanation: Incorrect. The cache holds metadata only.
+  - id: D
+    text: Read from a storage snapshot folder
+    explanation: Correct. The proxy reads a NAS snapshot instead of the live share.
+  answer:
+  - D
+  explanation: File backup jobs can read SMB/NFS paths directly, a storage snapshot folder, or a VSS snapshot on Windows file
+    servers (SMB under certain conditions).
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0014
+  difficulty: medium
+  type: single
+  question: Which statement about VSS snapshots as a source for file backup is correct?
+  choices:
+  - id: A
+    text: VSS reads replace the need for a cache repository
+    explanation: Incorrect. The cache is still used.
+  - id: B
+    text: VSS reads are not supported for DFS shares
+    explanation: Correct. DFS is listed as unsupported for VSS.
+  - id: C
+    text: VSS reads are supported for every SMB share
+    explanation: Incorrect. SMB VSS reads work only under certain conditions.
+  - id: D
+    text: VSS reads are required for NFS shares
+    explanation: Incorrect. NFS does not use VSS.
+  answer:
+  - B
+  explanation: The limitations list SMB VSS reads only under conditions in a Veeam KB article, and no VSS reads for DFS shares.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0015
+  difficulty: medium
+  type: single
+  question: A team wants to restore three deleted folders from last Tuesday's backup of a share. Which option fits best?
+  choices:
+  - id: A
+    text: Restore files and folders
+    explanation: Correct. Select the items and the restore point.
+  - id: B
+    text: Restore the entire file share
+    explanation: Incorrect. This rewrites all content.
+  - id: C
+    text: Instant file share recovery
+    explanation: Incorrect. Publishing the share is more than needed.
+  - id: D
+    text: Rollback to a point in time
+    explanation: Incorrect. Rollback reverts every changed file.
+  answer:
+  - A
+  explanation: Item-level restore is the least disruptive option when only a few files or folders are needed.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0016
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. A ransomware attack encrypted part of a 2 TB SMB share. Which restore option meets the requirement
+    with least data movement?
+  exhibit: |
+    Share: \\fs02.corp.example.com\Projects   2 TB, 1.4 M files
+    10:15  2.8 % of files encrypted (.lck extension)
+    Requirement: restore affected files to 09:00 state,
+                 keep unchanged files untouched
+  choices:
+  - id: A
+    text: Rollback to the 09:00 restore point
+    explanation: Correct. Only files changed after that point are restored.
+  - id: B
+    text: Instant file share recovery and migrate
+    explanation: Incorrect. Users would move to a published copy, not a fix in place.
+  - id: C
+    text: Restore each encrypted file one by one
+    explanation: Incorrect. Manual item restores would be slow and error-prone.
+  - id: D
+    text: Restore the entire share from 09:00
+    explanation: Incorrect. All 2 TB would be rewritten.
+  answer:
+  - A
+  explanation: Rollback reverts only changed files. Scan the restore point first so the attack is not brought back.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0017
+  difficulty: hard
+  type: single
+  question: An administrator selects an S3 bucket with immutability as the archive repository and enables "Archive recent
+    file versions". What should they expect?
+  choices:
+  - id: A
+    text: Immutability on the archive is ignored in copy mode
+    explanation: Incorrect. It is not ignored.
+  - id: B
+    text: The archive's immutability affects the primary's retention
+    explanation: Correct. The Help Center warns about this interaction.
+  - id: C
+    text: The primary Windows repository becomes immutable
+    explanation: Incorrect. Windows repositories do not support immutability.
+  - id: D
+    text: The job fails because archives cannot be immutable
+    explanation: Incorrect. Immutable object storage can be an archive target.
+  answer:
+  - B
+  explanation: The archive repository note explains that immutability on the archive repository changes retention behaviour
+    of the primary backup repository in copy mode.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0018
+  difficulty: hard
+  type: multiple
+  question: Which two statements about the "Archive previous file versions for" period are correct? (Choose two.)
+  choices:
+  - id: A
+    text: Versions move after the backup retention ends
+    explanation: Correct. They then stay per the archive retention.
+  - id: B
+    text: Archived versions are deleted after the backup retention
+    explanation: Incorrect. They stay for the archive period.
+  - id: C
+    text: The period counts from the creation of the backup files
+    explanation: Correct. It is not counted from the move.
+  - id: D
+    text: Archiving is enabled by default for all files
+    explanation: Incorrect. Archiving is disabled by default.
+  - id: E
+    text: The period counts from the move to the archive
+    explanation: Incorrect. The documentation states the opposite.
+  answer:
+  - A
+  - C
+  explanation: You can choose which files to archive or exclude in File Archive Settings.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0019
+  difficulty: hard
+  type: single
+  question: A file backup job is slow on every run and the proxy is busy. The share holds millions of small files. Which change
+    is most likely to help?
+  choices:
+  - id: A
+    text: Put the cache on fast storage next to the proxy and add proxies
+    explanation: Correct. Runs are bound by metadata and file count.
+  - id: B
+    text: Disable the cache repository so that the proxy writes metadata directly to the share
+    explanation: Incorrect. A cache repository is required.
+  - id: C
+    text: Use the capacity tier as the cache
+    explanation: Incorrect. The cache must be a regular repository near the proxy.
+  - id: D
+    text: Switch the job to reverse incremental
+    explanation: Incorrect. That method does not exist for file backup jobs.
+  answer:
+  - A
+  explanation: Size file backup proxies by file count as well as capacity. Splitting a very large share into several job objects
+    can also help.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about file share backups and Veeam Cloud Connect is correct?
+  choices:
+  - id: A
+    text: File share backups can target only Cloud Connect
+    explanation: Incorrect. Many repository types are supported.
+  - id: B
+    text: Cloud Connect replaces the cache repository
+    explanation: Incorrect. The cache is a local repository.
+  - id: C
+    text: File share content backup is not supported by Cloud Connect
+    explanation: Correct. The infrastructure page states this.
+  - id: D
+    text: Cloud Connect is needed for the archive repository
+    explanation: Incorrect. Archive repositories are object storage and others.
+  answer:
+  - C
+  explanation: The infrastructure note says backup of the content of file shares and object storage is not supported by Veeam
+    Cloud Connect.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0021
+  difficulty: hard
+  type: single
+  question: A secondary repository is set to copy "During the following time periods only". A copy is pending when a prohibited
+    period starts. What happens?
+  choices:
+  - id: A
+    text: It waits for the allowed period; the session does not fail
+    explanation: Correct. These periods are not a backup window.
+  - id: B
+    text: VBR deletes the pending copy
+    explanation: Incorrect. Pending data is copied later.
+  - id: C
+    text: The copy session fails and must be retried manually by an operator
+    explanation: Incorrect. The documentation says it does not cause failure.
+  - id: D
+    text: The primary job is stopped too
+    explanation: Incorrect. The primary job is not affected.
+  answer:
+  - A
+  explanation: The periods control when copying may start; unlike a backup window, they do not make the file backup copy fail.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
+- id: veeam-vmce-plus-1.6-q0022
+  difficulty: medium
+  type: single
+  question: Which statement about the default retention behaviour of a file backup job without an archive repository is correct?
+  choices:
+  - id: A
+    text: Versions are moved to the capacity tier automatically
+    explanation: Incorrect. File backup jobs use archive repositories, not automatic capacity tier moves.
+  - id: B
+    text: Versions are moved to the cache repository after retention ends
+    explanation: Incorrect. The cache holds metadata, not file versions.
+  - id: C
+    text: Versions are deleted when the backup retention ends
+    explanation: Correct. Archiving is disabled by default.
+  - id: D
+    text: Versions are kept forever unless GFS is disabled
+    explanation: Incorrect. Retention removes versions at the end of the period.
+  answer:
+  - C
+  explanation: Without an archive repository, file versions older than the backup repository retention are removed. Configure
+    archiving to keep selected versions longer.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html
+  source: original
