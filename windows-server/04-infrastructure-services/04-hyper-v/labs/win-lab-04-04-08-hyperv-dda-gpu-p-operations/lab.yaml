@@ -1,0 +1,41 @@
+id: win-lab-04-04-08-hyperv-dda-gpu-p-operations
+title: "Hyper-V DDA and GPU Partitioning Operations: Re-assignment, MMIO Sizing, Partition Counts and Migration Readiness Under Faults"
+track: windows-server
+module: 04-infrastructure-services/04-hyper-v
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 3.1.f Configure device assignment, 3.1.g Configure GPU partitioning (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:3.1.f"
+  - "az-802:3.1.g"
+scope: modern
+platforms: [hyper-v, physical]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "End state of win-lab-04-04-05 on a physical Windows Server 2025 host with a DDA-capable device and a GPU-P-capable GPU"
+  - "Optional second host HVGPU02 with the same GPU model and driver for the migration-readiness task"
+  - "Without hardware: work in desk-check mode with the evidence blocks in the README (same tickets and answer key)"
+  - "Not GNS3/CML compatible in practice (needs real PCIe hardware); topology entries are a diagram aid"
+summary: >-
+  After a maintenance window the DDA VM will not start, a re-assigned GPU fails with code 12, the device is back on the
+  host and one VDI VM lost its partition. The learner restores DDA and GPU-P, sizes MMIO from the survey, checks
+  partition counts and proves migration readiness between homogeneous hosts.
+nodes:
+  - name: HVGPU01
+    type: server
+    image: "Windows Server 2025 on physical hardware with GPU/NVMe"
+    role: "Hyper-V host 10.0.100.65"
+    config: scripts/Invoke-LabDeviceFaults.ps1
+  - {name: HVGPU02, type: server, image: "Windows Server 2025 on identical hardware (optional)", role: "Migration target 10.0.100.66"}
+  - {name: VM-GPU01, type: vm, image: "Windows Server 2025 generation 2", role: "DDA guest 10.0.100.91"}
+  - {name: VM-VDI01, type: vm, image: "Windows 11 Enterprise evaluation generation 2", role: "GPU-P guest 10.0.100.92"}
+  - {name: VM-VDI02, type: vm, image: "Windows 11 Enterprise evaluation generation 2", role: "GPU-P guest 10.0.100.93"}
+  - {name: LAB-SW, type: switch, image: "Physical switch", role: "10.0.100.0/24"}
+links:
+  - {a: "HVGPU01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HVGPU02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "VM-GPU01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24", note: "via HVGPU01 external switch"}
+  - {a: "VM-VDI01:Ethernet", b: "LAB-SW:port4", subnet: "10.0.100.0/24", note: "via HVGPU01 external switch"}
+  - {a: "VM-VDI02:Ethernet", b: "LAB-SW:port5", subnet: "10.0.100.0/24", note: "via HVGPU01 external switch"}
