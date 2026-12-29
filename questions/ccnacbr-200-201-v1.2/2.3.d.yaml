@@ -1,0 +1,509 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.3.d
+questions:
+- id: ccnacbr-200-201-v1.2-2.3.d-q0001
+  difficulty: easy
+  type: single
+  question: What does Tor provide to its users?
+  choices:
+  - id: A
+    text: Anonymity through layered encryption over multiple relays
+    explanation: Correct. Onion routing hides the link between user and destination.
+  - id: B
+    text: Faster internet access by caching popular websites
+    explanation: Incorrect. Tor is slower, not faster.
+  - id: C
+    text: Malware scanning of downloaded files
+    explanation: Incorrect. Tor does not scan files.
+  - id: D
+    text: A static public IP address for each user
+    explanation: Incorrect. Exit relays change.
+  answer:
+  - A
+  explanation: Tor wraps traffic in layers of encryption, each removed by one relay.
+  references: &id001
+  - https://support.torproject.org/about/
+  - https://attack.mitre.org/techniques/T1090/003/
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0002
+  difficulty: easy
+  type: single
+  question: What does a network sensor inside the organization see when a host uses Tor?
+  choices:
+  - id: A
+    text: The final website the user visits and the full URL
+    explanation: Incorrect. The destination is hidden inside the layers.
+  - id: B
+    text: The exit relay's address and the user's requests
+    explanation: Incorrect. Only the guard relay is visible locally.
+  - id: C
+    text: Cleartext HTTP traffic to the destination
+    explanation: Incorrect. Traffic is encrypted to the relays.
+  - id: D
+    text: Encrypted traffic to a Tor entry (guard) relay
+    explanation: Correct. The sensor sees the connection to the first relay.
+  answer:
+  - D
+  explanation: Tor removes destination visibility for local monitoring.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0003
+  difficulty: easy
+  type: single
+  question: Which Tor relay sends traffic to the final destination on the internet?
+  choices:
+  - id: A
+    text: Guard (entry) relay
+    explanation: Incorrect. The guard is the first hop.
+  - id: B
+    text: Middle relay
+    explanation: Incorrect. The middle relay passes traffic between guard and exit.
+  - id: C
+    text: Exit relay
+    explanation: Correct. The exit relay connects to the destination.
+  - id: D
+    text: Directory authority
+    explanation: Incorrect. Directory authorities publish relay information.
+  answer:
+  - C
+  explanation: A destination server sees the exit relay's address, not the user's.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0004
+  difficulty: easy
+  type: single
+  question: Why might a web server's logs show many different source IPs for one attacker using Tor?
+  choices:
+  - id: A
+    text: Tor assigns each packet a random IP address from the target's subnet
+    explanation: Incorrect. Tor does not spoof addresses that way.
+  - id: B
+    text: Traffic comes from changing exit relays
+    explanation: Correct. Circuits change exit relays over time.
+  - id: C
+    text: The web server's NAT rewrites addresses
+    explanation: Incorrect. That is unrelated.
+  - id: D
+    text: The attacker is using multiple physical computers
+    explanation: Incorrect. Tor alone explains changing addresses.
+  answer:
+  - B
+  explanation: Exit relay changes weaken IP-based attribution and blocking.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0005
+  difficulty: easy
+  type: single
+  question: Which data source helps identify Tor usage on a corporate network?
+  choices:
+  - id: A
+    text: DHCP lease logs from the local DHCP server
+    explanation: Incorrect. DHCP logs do not reveal Tor.
+  - id: B
+    text: Lists of known Tor relay addresses compared with firewall or NetFlow logs
+    explanation: Correct. Public relay lists allow matching.
+  - id: C
+    text: Printer job logs
+    explanation: Incorrect. Printer logs are unrelated.
+  - id: D
+    text: Spanning-tree logs
+    explanation: Incorrect. STP logs are unrelated.
+  answer:
+  - B
+  explanation: Many NGFWs also identify Tor by application signature.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0006
+  difficulty: easy
+  type: single
+  question: What is a Tor onion service?
+  choices:
+  - id: A
+    text: A service reachable only inside the Tor network via a .onion address
+    explanation: Correct. Onion services hide the server's location.
+  - id: B
+    text: A website that uses HTTPS with an extended validation certificate
+    explanation: Incorrect. EV certificates are unrelated.
+  - id: C
+    text: A cloud storage provider for Tor users
+    explanation: Incorrect. It is a hosting method, not a provider.
+  - id: D
+    text: A DNS server that resolves .com names
+    explanation: Incorrect. .onion is not resolved by public DNS.
+  answer:
+  - A
+  explanation: Malware C2 and criminal markets often use onion services.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0007
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What does the event show?
+  exhibit: |
+    Action: Allow  App: Tor  Src: 10.12.3.44  Dst: 198.51.100.77:9001  User: CORP\rpatel
+    Bytes out: 82 MB  Bytes in: 3 MB  Duration: 2h11m
+  choices:
+  - id: A
+    text: rpatel downloaded 82 MB through a normal HTTPS proxy service
+    explanation: Incorrect. Bytes out is upload, and the app is Tor.
+  - id: B
+    text: The host is a Tor exit relay serving other users
+    explanation: Incorrect. The connection goes to a relay on 9001; nothing shows exit service.
+  - id: C
+    text: The firewall blocked Tor and logged the attempt
+    explanation: Incorrect. Action is Allow.
+  - id: D
+    text: rpatel's host used Tor and sent much more data than it received
+    explanation: Correct. The application is Tor, and outbound bytes dominate.
+  answer:
+  - D
+  explanation: Tor plus large uploads is a strong exfiltration concern because the destination is hidden.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0008
+  difficulty: medium
+  type: single
+  question: Why is blocking Tor by IP address list alone often incomplete?
+  choices:
+  - id: A
+    text: Tor relays always use the same five IP addresses worldwide
+    explanation: Incorrect. There are thousands of relays.
+  - id: B
+    text: IP blocking does not work on any TCP traffic
+    explanation: Incorrect. IP blocking works generally.
+  - id: C
+    text: Bridge relays are unlisted, and the public list changes
+    explanation: Correct. Bridges and pluggable transports avoid simple blocking.
+  - id: D
+    text: Tor traffic uses only UDP
+    explanation: Incorrect. Tor uses TCP.
+  answer:
+  - C
+  explanation: Combining lists with application identification and endpoint controls is more effective.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0009
+  difficulty: medium
+  type: multiple
+  question: Which two statements about Tor and security monitoring are correct? (Choose two.)
+  choices:
+  - id: A
+    text: Local sensors cannot see the final destination of Tor traffic
+    explanation: Correct. Destinations are hidden by onion routing.
+  - id: B
+    text: Tor exposes the user's real IP to the destination
+    explanation: Incorrect. It hides it.
+  - id: C
+    text: Destination servers see exit relay addresses instead of the user's
+    explanation: Correct. The exit relay is the visible source.
+  - id: D
+    text: Tor traffic is unencrypted between the user and the guard relay
+    explanation: Incorrect. That segment is encrypted.
+  - id: E
+    text: Tor can only be used through a web browser
+    explanation: Incorrect. Other applications can use Tor's SOCKS proxy.
+  answer:
+  - A
+  - C
+  explanation: Tor removes visibility on both sides of the circuit.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0010
+  difficulty: medium
+  type: single
+  question: What is the visibility concern when the traffic between a Tor exit relay and a destination website uses plain
+    HTTP?
+  choices:
+  - id: A
+    text: The guard relay can see the content and the destination
+    explanation: Incorrect. The guard sees only encrypted traffic.
+  - id: B
+    text: The user's ISP can read the content
+    explanation: Incorrect. The ISP sees encrypted traffic to the guard.
+  - id: C
+    text: The exit relay operator can read and modify it
+    explanation: Correct. Traffic is decrypted at the exit.
+  - id: D
+    text: The traffic becomes invisible to the destination
+    explanation: Incorrect. The destination receives it.
+  answer:
+  - C
+  explanation: End-to-end TLS is still needed; Tor anonymizes but does not secure the last hop.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0011
+  difficulty: medium
+  type: single
+  question: A malware sample connects to a .onion address. What is the main challenge for the SOC?
+  choices:
+  - id: A
+    text: .onion addresses resolve to the company's internal DNS server
+    explanation: Incorrect. Public and internal DNS do not resolve them.
+  - id: B
+    text: The C2 server's location and IP are hidden, preventing IP blocking
+    explanation: Correct. Onion services do not expose server IPs.
+  - id: C
+    text: The malware traffic is sent in plain text and is easy to read
+    explanation: Incorrect. Traffic is encrypted.
+  - id: D
+    text: .onion addresses are always IPv6
+    explanation: Incorrect. They are not IP addresses.
+  answer:
+  - B
+  explanation: Detection focuses on Tor usage itself and host behavior.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0012
+  difficulty: medium
+  type: single
+  question: Which TCP port is commonly used by Tor relays for OR (onion router) connections?
+  choices:
+  - id: A
+    text: '9001'
+    explanation: Correct. 9001 is the common default ORPort.
+  - id: B
+    text: '23'
+    explanation: Incorrect. 23 is Telnet.
+  - id: C
+    text: '161'
+    explanation: Incorrect. 161 is SNMP.
+  - id: D
+    text: '3389'
+    explanation: Incorrect. 3389 is RDP.
+  answer:
+  - A
+  explanation: Many relays also use 443 to blend in, so port-based detection is unreliable.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0013
+  difficulty: medium
+  type: single
+  question: Which policy best fits a corporate network that has no business need for Tor?
+  choices:
+  - id: A
+    text: Allow Tor but log only the guard relay addresses for annual review by the auditors
+    explanation: Incorrect. That accepts hidden channels.
+  - id: B
+    text: Ignore Tor because it is encrypted
+    explanation: Incorrect. Encryption makes it a monitoring concern.
+  - id: C
+    text: Block all TCP traffic on port 443
+    explanation: Incorrect. That would break the web.
+  - id: D
+    text: Block Tor by application control and alert on attempts for follow-up
+    explanation: Correct. Blocking plus alerting reduces risk and finds misuse.
+  answer:
+  - D
+  explanation: Attempts to use Tor often indicate policy violations or malware.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0014
+  difficulty: medium
+  type: single
+  question: Why do some web services challenge or block connections from Tor exit relays?
+  choices:
+  - id: A
+    text: Exit relays always carry malware in every connection
+    explanation: Incorrect. Most Tor traffic is not malware.
+  - id: B
+    text: Tor exits cannot complete TLS handshakes
+    explanation: Incorrect. They can.
+  - id: C
+    text: Exit relays use private IP addresses
+    explanation: Incorrect. Exit relays have public addresses.
+  - id: D
+    text: Exit relays carry anonymous traffic often used for abuse
+    explanation: Correct. Anonymity attracts abuse such as scraping and fraud.
+  answer:
+  - D
+  explanation: Website operators weigh anonymity users against abuse risks.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0015
+  difficulty: medium
+  type: single
+  question: A firewall identifies "Tor" traffic from a server in the DMZ. What should the analyst suspect first?
+  choices:
+  - id: A
+    text: A normal operating system update that downloads packages through the Tor network
+    explanation: Incorrect. OS updates do not use Tor.
+  - id: B
+    text: A failed NTP synchronization
+    explanation: Incorrect. NTP is unrelated.
+  - id: C
+    text: Compromise or unauthorized software on the server
+    explanation: Correct. Servers should not use Tor; it suggests C2 or misuse.
+  - id: D
+    text: A misconfigured VLAN
+    explanation: Incorrect. VLANs do not create Tor traffic.
+  answer:
+  - C
+  explanation: Server-originated Tor traffic is a strong indicator of compromise.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0016
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit from a host investigation. What explains the network data?
+  exhibit: |
+    Process: C:\Users\Public\svc\tor.exe  Parent: C:\Users\Public\svc\update.exe
+    Listening: 127.0.0.1:9050
+    update.exe connections: 127.0.0.1:9050 (SOCKS) only
+    Firewall: 10.4.4.20 -> 192.0.2.140:443 app=Tor
+  choices:
+  - id: A
+    text: A user is browsing the web with Tor Browser
+    explanation: Incorrect. The parent is update.exe, not a browser.
+  - id: B
+    text: Malware is proxying its C2 through a bundled Tor client
+    explanation: Correct. update.exe talks to Tor's local SOCKS port, which connects out.
+  - id: C
+    text: Windows Update is using Tor for privacy
+    explanation: Incorrect. Windows Update does not use Tor.
+  - id: D
+    text: The firewall misidentified HTTPS as Tor
+    explanation: Incorrect. Host data confirms tor.exe.
+  answer:
+  - B
+  explanation: Correlating host and network data reveals Tor-based C2 even though the destination is hidden.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two data sources can still reveal useful information when a compromised host uses Tor? (Choose two.)
+  choices:
+  - id: A
+    text: The destination URL in NetFlow
+    explanation: Incorrect. NetFlow has no URLs, and Tor hides the destination.
+  - id: B
+    text: Endpoint telemetry showing the process and files involved
+    explanation: Correct. The host shows what launched Tor.
+  - id: C
+    text: The exit relay's logs of the victim's traffic
+    explanation: Incorrect. Defenders do not have them.
+  - id: D
+    text: Volume and timing of traffic to guard relays
+    explanation: Correct. Flow data reveals amount and schedule.
+  - id: E
+    text: DNS queries for the onion address
+    explanation: Incorrect. .onion names are resolved inside Tor, not via DNS.
+  answer:
+  - B
+  - D
+  explanation: Tor hides destinations, but host activity and traffic patterns remain observable.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0018
+  difficulty: hard
+  type: single
+  question: Why do pluggable transports such as obfs4 make Tor harder to detect?
+  choices:
+  - id: A
+    text: They disguise Tor traffic so it does not match known patterns
+    explanation: Correct. Obfuscation defeats signature-based identification.
+  - id: B
+    text: They route Tor traffic through the corporate DNS server so it looks like normal queries
+    explanation: Incorrect. That is not how obfs4 works.
+  - id: C
+    text: They disable encryption to make traffic look like HTTP
+    explanation: Incorrect. Encryption remains.
+  - id: D
+    text: They use only well-known relay addresses
+    explanation: Incorrect. They are used with unlisted bridges.
+  answer:
+  - A
+  explanation: Detection then relies on endpoint controls and anomaly analysis.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0019
+  difficulty: hard
+  type: single
+  question: An organization publishes a public website. Logs show login attempts from hundreds of Tor exit addresses. Which
+    response is most appropriate?
+  choices:
+  - id: A
+    text: Add rate limiting and MFA, and consider challenging Tor exit traffic
+    explanation: Correct. Controls that do not depend on IPs are needed.
+  - id: B
+    text: Block the hundred addresses individually, which permanently stops the attacker
+    explanation: Incorrect. The attacker will use other exits.
+  - id: C
+    text: Shut down the website
+    explanation: Incorrect. That is disproportionate.
+  - id: D
+    text: Report the attacker's real IP to law enforcement from the logs
+    explanation: Incorrect. The real IP is not in the logs.
+  answer:
+  - A
+  explanation: Anonymized attacks require account-level defenses rather than IP-based blocks.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0020
+  difficulty: hard
+  type: single
+  question: Which statement about Tor hidden services and attribution is correct?
+  choices:
+  - id: A
+    text: The server learns the client's IP, but the client does not learn the server's
+    explanation: Incorrect. Both are hidden.
+  - id: B
+    text: The client learns the server's IP from the .onion name
+    explanation: Incorrect. The name is derived from a key.
+  - id: C
+    text: Attribution is easy because .onion names are registered with ICANN
+    explanation: Incorrect. They are not registered.
+  - id: D
+    text: Neither client nor server learns the other's IP address
+    explanation: Correct. Rendezvous points hide both sides.
+  answer:
+  - D
+  explanation: Attribution of onion services relies on operational mistakes, not network data.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0021
+  difficulty: hard
+  type: single
+  question: Why might an analyst see TLS traffic to an exit-relay-like address with a self-signed certificate on TCP 443 from
+    a workstation?
+  choices:
+  - id: A
+    text: The workstation is completing a normal Microsoft 365 login over TLS
+    explanation: Incorrect. Microsoft uses publicly trusted certificates.
+  - id: B
+    text: The proxy is decrypting the traffic
+    explanation: Incorrect. Proxy decryption uses the corporate CA.
+  - id: C
+    text: The host may be connecting to a Tor relay that uses 443 to blend in
+    explanation: Correct. Relays use self-generated TLS certificates.
+  - id: D
+    text: The traffic is DNS over HTTPS to the corporate resolver
+    explanation: Incorrect. The corporate resolver would be internal.
+  answer:
+  - C
+  explanation: Unusual certificates and relay address matches help identify Tor on common ports.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.3.d-q0022
+  difficulty: hard
+  type: single
+  question: Which visibility trade-off results from an organization blocking Tor at the firewall but not on remote laptops
+    that browse off-network?
+  choices:
+  - id: A
+    text: The firewall block also stops Tor on laptops at home because policies sync to every device automatically
+    explanation: Incorrect. Firewall policies do not follow laptops.
+  - id: B
+    text: Laptops can still use Tor off-network, invisible to the corporate firewall
+    explanation: Correct. Network controls only apply on-network.
+  - id: C
+    text: Tor stops working on all devices worldwide
+    explanation: Incorrect. The block is local.
+  - id: D
+    text: Off-network laptops send Tor logs to the firewall
+    explanation: Incorrect. They do not.
+  answer:
+  - B
+  explanation: Endpoint controls or always-on VPN extend visibility beyond the perimeter.
+  references: *id001
+  source: original
