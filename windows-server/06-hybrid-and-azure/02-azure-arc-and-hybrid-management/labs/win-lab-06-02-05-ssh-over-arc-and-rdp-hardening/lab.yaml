@@ -1,0 +1,61 @@
+id: win-lab-06-02-05-ssh-over-arc-and-rdp-hardening
+title: SSH over Azure Arc and RDP Hardening - Key-Only sshd, PowerShell Remoting over SSH, WAC in the Portal, NLA by GPO and Remote Credential Guard
+track: windows-server
+module: 06-hybrid-and-azure/02-azure-arc-and-hybrid-management
+difficulty: intermediate
+estimated_time_minutes: 210
+exam_mapping:
+  - "AZ-802: Configure and manage remote Secure Shell (SSH)"
+  - "AZ-802: Configure and manage remote desktop access"
+  - "AZ-802: Deploy and manage Windows Admin Center on-premises and in the Azure portal"
+objectives:
+  - "az-802:2.1.c"
+  - "az-802:2.1.d"
+  - "az-802:2.1.a"
+scope: modern
+platforms: [hyper-v, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Lab 06-02-02 completed (sshd, keys, RDP basics) on SRV-ARC01 joined to corp.example.com"
+  - "SRV-ARC01 Arc-enabled (Lab 06-02-01 procedure) - agent 1.31 or later for SSH over Arc; WAC in the portal needs 3 GB RAM or more"
+  - "Azure subscription you own; SSH over Arc and the WAC extension have no separate charge at the time of writing"
+  - "Azure CLI with the ssh extension on CL01 or the admin PC; PowerShell 7 MSI for SRV-ARC01 and CL01"
+  - "Hyper-V or VirtualBox with DC01, SRV-ARC01 (Windows Server 2025 evaluation) and CL01 (Windows 11 evaluation); not CML-Free compatible"
+summary: >-
+  Harden sshd to key-only logons for two groups, add PowerShell 7 remoting over SSH, then reach the server from
+  outside the LAN with az ssh arc through the Arc agent without any inbound port and open Windows Admin Center from
+  the Azure portal with the dedicated RBAC role. Enforce RDP with NLA, TLS and session limits through a GPO and use
+  Remote Credential Guard, then repair four injected faults against measurable success criteria.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS, GPO S-RDP-Hardening - 10.0.100.10"
+    config: scripts/New-LabRdpHardeningGpo.ps1
+  - name: SRV-ARC01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation, CORP member, Arc-enabled"
+    os: "Windows Server 2025"
+    role: "sshd key-only + PowerShell 7 subsystem, RDP, WAC extension - 10.0.100.31"
+    config: scripts/Set-LabSshHardening.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise evaluation, CORP member, Azure CLI + ssh extension"
+    os: "Windows 11"
+    role: "Admin workstation - 10.0.100.50"
+    config: scripts/enable-ssh-over-arc.sh
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VirtualBox NAT Network"
+    role: "10.0.100.0/24, NAT gateway 10.0.100.1"
+  - name: AZURE
+    type: cloud
+    image: "Azure - rg-lab-arc, Microsoft.HybridConnectivity endpoint, WAC extension"
+    role: "Reverse tunnel for SSH and WAC; no inbound port on the LAN"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ARC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "AZURE:port0", b: "LAB-SW:port4", note: "NAT uplink - outbound 443 only"}
