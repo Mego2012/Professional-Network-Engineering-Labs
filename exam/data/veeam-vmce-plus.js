@@ -14,7 +14,176 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
   "certification": "veeam-vmce-plus",
   "duration_minutes": 60,
   "duration_source": "project",
-  "forms": [],
+  "forms": [
+   {
+    "id": "form-a",
+    "questions": [
+     "veeam-vmce-plus-1.11-q0011",
+     "veeam-vmce-plus-1.8-q0021",
+     "veeam-vmce-plus-1.5-q0022",
+     "veeam-vmce-plus-1.12-q0003",
+     "veeam-vmce-plus-1.14-q0016",
+     "veeam-vmce-plus-1.3-q0013",
+     "veeam-vmce-plus-1.12-q0001",
+     "veeam-vmce-plus-1.13-q0005",
+     "veeam-vmce-plus-1.13-q0022",
+     "veeam-vmce-plus-1.15-q0022",
+     "veeam-vmce-plus-1.12-q0013",
+     "veeam-vmce-plus-1.11-q0022",
+     "veeam-vmce-plus-1.3-q0019",
+     "veeam-vmce-plus-1.6-q0018",
+     "veeam-vmce-plus-1.5-q0015",
+     "veeam-vmce-plus-1.6-q0007",
+     "veeam-vmce-plus-1.6-q0013",
+     "veeam-vmce-plus-1.8-q0013",
+     "veeam-vmce-plus-1.7-q0018",
+     "veeam-vmce-plus-1.5-q0019",
+     "veeam-vmce-plus-1.3-q0006",
+     "veeam-vmce-plus-1.6-q0010",
+     "veeam-vmce-plus-1.11-q0016",
+     "veeam-vmce-plus-1.7-q0001",
+     "veeam-vmce-plus-1.13-q0007",
+     "veeam-vmce-plus-1.11-q0017",
+     "veeam-vmce-plus-1.2-q0012",
+     "veeam-vmce-plus-1.1-q0006",
+     "veeam-vmce-plus-1.7-q0012",
+     "veeam-vmce-plus-1.7-q0002",
+     "veeam-vmce-plus-1.5-q0011",
+     "veeam-vmce-plus-1.8-q0008",
+     "veeam-vmce-plus-1.2-q0008",
+     "veeam-vmce-plus-1.2-q0016",
+     "veeam-vmce-plus-1.8-q0010",
+     "veeam-vmce-plus-1.6-q0012",
+     "veeam-vmce-plus-1.12-q0002",
+     "veeam-vmce-plus-1.6-q0002",
+     "veeam-vmce-plus-1.6-q0003",
+     "veeam-vmce-plus-1.1-q0021",
+     "veeam-vmce-plus-1.9-q0013",
+     "veeam-vmce-plus-1.12-q0017",
+     "veeam-vmce-plus-1.13-q0008",
+     "veeam-vmce-plus-1.8-q0019",
+     "veeam-vmce-plus-1.10-q0006",
+     "veeam-vmce-plus-1.11-q0007",
+     "veeam-vmce-plus-1.10-q0008",
+     "veeam-vmce-plus-1.13-q0013",
+     "veeam-vmce-plus-1.9-q0009",
+     "veeam-vmce-plus-1.5-q0003"
+    ],
+    "title": "Mock exam A"
+   },
+   {
+    "id": "form-b",
+    "questions": [
+     "veeam-vmce-plus-1.6-q0001",
+     "veeam-vmce-plus-1.3-q0017",
+     "veeam-vmce-plus-1.12-q0010",
+     "veeam-vmce-plus-1.12-q0007",
+     "veeam-vmce-plus-1.6-q0005",
+     "veeam-vmce-plus-1.16-q0004",
+     "veeam-vmce-plus-1.3-q0005",
+     "veeam-vmce-plus-1.1-q0015",
+     "veeam-vmce-plus-1.12-q0021",
+     "veeam-vmce-plus-1.7-q0008",
+     "veeam-vmce-plus-1.16-q0013",
+     "veeam-vmce-plus-1.8-q0018",
+     "veeam-vmce-plus-1.8-q0009",
+     "veeam-vmce-plus-1.3-q0014",
+     "veeam-vmce-plus-1.10-q0022",
+     "veeam-vmce-plus-1.12-q0006",
+     "veeam-vmce-plus-1.14-q0012",
+     "veeam-vmce-plus-1.6-q0019",
+     "veeam-vmce-plus-1.9-q0018",
+     "veeam-vmce-plus-1.2-q0002",
+     "veeam-vmce-plus-1.5-q0005",
+     "veeam-vmce-plus-1.8-q0014",
+     "veeam-vmce-plus-1.16-q0019",
+     "veeam-vmce-plus-1.2-q0022",
+     "veeam-vmce-plus-1.12-q0004",
+     "veeam-vmce-plus-1.5-q0014",
+     "veeam-vmce-plus-1.9-q0006",
+     "veeam-vmce-plus-1.8-q0001",
+     "veeam-vmce-plus-1.1-q0007",
+     "veeam-vmce-plus-1.5-q0010",
+     "veeam-vmce-plus-1.12-q0018",
+     "veeam-vmce-plus-1.14-q0006",
+     "veeam-vmce-plus-1.15-q0011",
+     "veeam-vmce-plus-1.3-q0004",
+     "veeam-vmce-plus-1.14-q0021",
+     "veeam-vmce-plus-1.10-q0009",
+     "veeam-vmce-plus-1.6-q0015",
+     "veeam-vmce-plus-1.13-q0006",
+     "veeam-vmce-plus-1.11-q0004",
+     "veeam-vmce-plus-1.14-q0007",
+     "veeam-vmce-plus-1.5-q0001",
+     "veeam-vmce-plus-1.10-q0019",
+     "veeam-vmce-plus-1.3-q0001",
+     "veeam-vmce-plus-1.10-q0007",
+     "veeam-vmce-plus-1.7-q0022",
+     "veeam-vmce-plus-1.14-q0010",
+     "veeam-vmce-plus-1.1-q0004",
+     "veeam-vmce-plus-1.10-q0002",
+     "veeam-vmce-plus-1.9-q0020",
+     "veeam-vmce-plus-1.9-q0008"
+    ],
+    "title": "Mock exam B"
+   },
+   {
+    "id": "form-c",
+    "questions": [
+     "veeam-vmce-plus-1.4-q0009",
+     "veeam-vmce-plus-1.6-q0009",
+     "veeam-vmce-plus-1.3-q0012",
+     "veeam-vmce-plus-1.9-q0004",
+     "veeam-vmce-plus-1.2-q0001",
+     "veeam-vmce-plus-1.11-q0005",
+     "veeam-vmce-plus-1.14-q0009",
+     "veeam-vmce-plus-1.4-q0013",
+     "veeam-vmce-plus-1.14-q0011",
+     "veeam-vmce-plus-1.15-q0008",
+     "veeam-vmce-plus-1.7-q0005",
+     "veeam-vmce-plus-1.1-q0019",
+     "veeam-vmce-plus-1.14-q0002",
+     "veeam-vmce-plus-1.7-q0020",
+     "veeam-vmce-plus-1.9-q0021",
+     "veeam-vmce-plus-1.1-q0005",
+     "veeam-vmce-plus-1.15-q0017",
+     "veeam-vmce-plus-1.7-q0011",
+     "veeam-vmce-plus-1.16-q0003",
+     "veeam-vmce-plus-1.14-q0004",
+     "veeam-vmce-plus-1.13-q0016",
+     "veeam-vmce-plus-1.15-q0013",
+     "veeam-vmce-plus-1.10-q0001",
+     "veeam-vmce-plus-1.4-q0014",
+     "veeam-vmce-plus-1.13-q0018",
+     "veeam-vmce-plus-1.16-q0021",
+     "veeam-vmce-plus-1.10-q0020",
+     "veeam-vmce-plus-1.1-q0022",
+     "veeam-vmce-plus-1.4-q0003",
+     "veeam-vmce-plus-1.1-q0002",
+     "veeam-vmce-plus-1.13-q0014",
+     "veeam-vmce-plus-1.11-q0006",
+     "veeam-vmce-plus-1.15-q0004",
+     "veeam-vmce-plus-1.11-q0002",
+     "veeam-vmce-plus-1.6-q0022",
+     "veeam-vmce-plus-1.4-q0016",
+     "veeam-vmce-plus-1.16-q0010",
+     "veeam-vmce-plus-1.5-q0017",
+     "veeam-vmce-plus-1.16-q0005",
+     "veeam-vmce-plus-1.15-q0020",
+     "veeam-vmce-plus-1.5-q0020",
+     "veeam-vmce-plus-1.8-q0002",
+     "veeam-vmce-plus-1.4-q0006",
+     "veeam-vmce-plus-1.2-q0007",
+     "veeam-vmce-plus-1.4-q0021",
+     "veeam-vmce-plus-1.7-q0014",
+     "veeam-vmce-plus-1.14-q0003",
+     "veeam-vmce-plus-1.4-q0023",
+     "veeam-vmce-plus-1.1-q0011",
+     "veeam-vmce-plus-1.8-q0006"
+    ],
+    "title": "Mock exam C"
+   }
+  ],
   "notes": "Veeam does not publish VMCE+ exam format here; values are project-defined.",
   "passing_score": null,
   "practice_benchmark": 80,
@@ -25,38 +194,77 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
  "questions": [
   {
    "answer": [
-    "D"
+    "B"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Copies are allowed to differ in chain layout and retention.",
+     "explanation": "Incorrect. Encryption is a separate control and is not part of the 3-2-1 rule.",
      "id": "A",
-     "text": "Zero changed blocks between the primary backup and its copy"
+     "text": "Two separate encryption passwords configured for every backup job"
     },
     {
-     "explanation": "Incorrect. Repositories still need managed accounts; the digit is about verification.",
+     "explanation": "Correct. The rule asks for two media types, for example local disk and cloud.",
      "id": "B",
-     "text": "Zero administrator accounts on the backup repository servers"
+     "text": "At least two different types of media for the copies"
     },
     {
-     "explanation": "Incorrect. Snapshots on production storage are allowed; they are just not counted as a backup copy.",
+     "explanation": "Incorrect. The rule counts copies and media, not backup servers.",
      "id": "C",
-     "text": "Zero restore points kept on the production storage system"
+     "text": "Two backup servers in separate sites"
     },
     {
-     "explanation": "Correct. The 0 asks for verified restores, for example with SureBackup.",
+     "explanation": "Incorrect. Retention is configured per job and is not what the digit means.",
      "id": "D",
-     "text": "Zero errors when the backups are test-restored"
+     "text": "Two restore points kept per day"
     }
    ],
    "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "3 copies, 2 media, 1 offsite, 1 offline/air-gapped/immutable, 0 errors after recovery verification.",
+   "explanation": "The 3-2-1 rule asks for three copies of the data (production plus two backups), on two different media types, with one copy off-site.",
    "id": "veeam-vmce-plus-1.1-q0001",
-   "question": "In the Veeam 3-2-1-1-0 rule, what does the final digit 0 stand for?",
+   "question": "In the 3-2-1 rule described in the Veeam documentation, what does the \"2\" require?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_job.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The \"3\" counts copies of the data, not jobs.",
+     "id": "A",
+     "text": "The \"3\": three backup jobs"
+    },
+    {
+     "explanation": "Incorrect. Being remote does not by itself make the copy immutable or offline.",
+     "id": "B",
+     "text": "The second \"1\": one immutable copy"
+    },
+    {
+     "explanation": "Correct. A copy in another location protects against the loss of the primary site.",
+     "id": "C",
+     "text": "The \"1\": one copy kept off-site"
+    },
+    {
+     "explanation": "Incorrect. The \"0\" is an extension of the rule and refers to verified recoverability.",
+     "id": "D",
+     "text": "The \"0\": zero verification errors"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The off-site copy is the \"1\" of 3-2-1. The extended 3-2-1-1-0 version adds an offline, air-gapped or immutable copy and zero errors after recovery verification.",
+   "id": "veeam-vmce-plus-1.1-q0002",
+   "question": "A design keeps production data, one backup on a local repository and one backup copy in a remote site on object storage. Which part of the 3-2-1 rule does the remote copy satisfy?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
    ],
    "source": "original",
    "topic": "1.1",
@@ -68,74 +276,34 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Immutable backup files cannot be modified or deleted until the period ends.",
+     "explanation": "Correct. Verified restores (for example with SureBackup) prove the backups are usable.",
      "id": "A",
-     "text": "The second 1 (offline/immutable copy)"
+     "text": "Zero errors after automated recovery verification"
     },
     {
-     "explanation": "Incorrect. Media diversity needs a second medium such as object storage or tape.",
+     "explanation": "Incorrect. The design keeps a local copy for fast restores.",
      "id": "B",
-     "text": "The 2: two different types of media"
+     "text": "Zero copies kept on the production site"
     },
     {
-     "explanation": "Incorrect. Verification is done by SureBackup or health checks, not by immutability.",
+     "explanation": "Incorrect. Accounts are needed to manage repositories; the digit does not refer to them.",
      "id": "C",
-     "text": "The 0: zero errors after verification"
+     "text": "Zero administrator accounts left on the repository host after deployment"
     },
     {
-     "explanation": "Incorrect. A single hardened repository is one copy, not three.",
+     "explanation": "Incorrect. No backup design promises zero data loss; RPO is always greater than zero for backups.",
      "id": "D",
-     "text": "The 3: three copies of the data"
+     "text": "Zero data loss for every workload"
     }
    ],
    "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Immutability protects against deletion and encryption of the backup files themselves; it still needs verification and an offsite copy.",
-   "id": "veeam-vmce-plus-1.1-q0002",
-   "question": "Which digit of the 3-2-1-1-0 rule does a hardened Linux repository with immutability primarily satisfy?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.1",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. More restore points are still one copy in one place.",
-     "id": "A",
-     "text": "Increasing short-term retention from 7 to 30 days"
-    },
-    {
-     "explanation": "Incorrect. Compression changes size, not the number or location of copies.",
-     "id": "B",
-     "text": "Enabling compression level High on the backup job"
-    },
-    {
-     "explanation": "Correct. A backup copy creates the third copy and places it offsite.",
-     "id": "C",
-     "text": "A backup copy job to a repository at another site"
-    },
-    {
-     "explanation": "Incorrect. Same location and same medium; it does not add an offsite copy.",
-     "id": "D",
-     "text": "A second backup job to the same local repository"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "The backup copy job is Veeam's mechanism to create additional copies with independent retention on different storage.",
+   "explanation": "The \"0\" means the backups were tested and recovered without errors. In VBR this is delivered by SureBackup jobs, health checks and content scans.",
    "id": "veeam-vmce-plus-1.1-q0003",
-   "question": "A company keeps production data plus one backup on a local repository. Which addition moves it closest to the '3' and the first '1' of the 3-2-1 rule?",
+   "question": "In the extended 3-2-1-1-0 approach, what does the final \"0\" stand for?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
    ],
    "source": "original",
    "topic": "1.1",
@@ -147,73 +315,34 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. That is the RTO.",
+     "explanation": "Incorrect. Indexing builds a file catalog; it does not protect files from deletion.",
      "id": "A",
-     "text": "The maximum acceptable time to bring a service back online"
-    },
-    {
-     "explanation": "Correct. RPO defines how old the newest usable restore point may be.",
-     "id": "B",
-     "text": "The maximum acceptable data loss, expressed as time"
-    },
-    {
-     "explanation": "Incorrect. That is retention.",
-     "id": "C",
-     "text": "The number of restore points kept by a backup job"
-    },
-    {
-     "explanation": "Incorrect. That is a capacity metric, not an objective.",
-     "id": "D",
-     "text": "The amount of storage needed for one restore point"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "Backup or replication frequency drives RPO; the restore method drives RTO.",
-   "id": "veeam-vmce-plus-1.1-q0004",
-   "question": "What does RPO (recovery point objective) measure?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_policy_schedule.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.1",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. A copy job adds another copy; it does not start workloads.",
-     "id": "A",
-     "text": "Backup copy job"
-    },
-    {
-     "explanation": "Incorrect. Indexing speeds up file search, not service recovery.",
-     "id": "B",
      "text": "Guest file system indexing"
     },
     {
-     "explanation": "Correct. Instant Recovery starts the machine from the backup in minutes and migrates it to production later.",
-     "id": "C",
-     "text": "Instant Recovery"
+     "explanation": "Correct. Immutable files cannot be changed or deleted until the period ends.",
+     "id": "B",
+     "text": "Immutable backups on a hardened or object repository"
     },
     {
-     "explanation": "Incorrect. A health check verifies data blocks; it does not run the VM.",
+     "explanation": "Incorrect. Encrypting traffic protects data in transit, not the stored copy against deletion.",
+     "id": "C",
+     "text": "Network traffic encryption"
+    },
+    {
+     "explanation": "Incorrect. AAP makes backups consistent; it does not make them immutable.",
      "id": "D",
-     "text": "Health check for backup files"
+     "text": "Application-aware processing with transaction log truncation"
     }
    ],
    "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Instant Recovery trades performance (the repository serves the I/O) for a very short time to service.",
-   "id": "veeam-vmce-plus-1.1-q0005",
-   "question": "Which Veeam capability is designed mainly to lower RTO without building a second site, by running a VM directly from its backup file?",
+   "explanation": "Hardened (Linux) repositories, object storage with Object Lock and some deduplicating appliances support immutability, which gives the immutable copy on disk.",
+   "id": "veeam-vmce-plus-1.1-q0004",
+   "question": "Which VBR feature mainly delivers the second \"1\" (offline, air-gapped or immutable copy) of 3-2-1-1-0 on disk-based storage?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
    ],
    "source": "original",
    "topic": "1.1",
@@ -221,49 +350,198 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
   },
   {
    "answer": [
-    "A",
-    "E"
+    "D"
    ],
    "choices": [
     {
-     "explanation": "Correct. Backup files are immutable for the configured number of days.",
+     "explanation": "Incorrect. That is the recovery time objective (RTO).",
      "id": "A",
-     "text": "Hardened repository on a Linux server or Veeam Infrastructure Appliance"
+     "text": "The maximum acceptable time to restore the service"
     },
     {
-     "explanation": "Incorrect. This is a chain layout; it even prevents immutability because it merges files.",
+     "explanation": "Incorrect. RPO is a time value, not a data size.",
      "id": "B",
-     "text": "Forever forward incremental backup method"
+     "text": "The size of the latest restore point"
     },
     {
-     "explanation": "Incorrect. An SMB share offers no immutability; anyone with share rights can delete files.",
+     "explanation": "Incorrect. That is retention, not RPO.",
      "id": "C",
-     "text": "SMB share repository accessed through a gateway server"
+     "text": "The number of restore points kept in the repository"
     },
     {
-     "explanation": "Incorrect. Encryption in transit protects confidentiality, not deletion resistance.",
+     "explanation": "Correct. RPO describes how far back in time the restored data may be.",
      "id": "D",
-     "text": "Network traffic encryption between data movers"
+     "text": "The maximum acceptable data loss measured in time"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "RPO is driven by how often data is protected (backup, replication or CDP frequency). RTO is how long recovery may take.",
+   "id": "veeam-vmce-plus-1.1-q0005",
+   "question": "What is the recovery point objective (RPO) of a workload?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Scheduled backups typically give an RPO of hours or a day.",
+     "id": "A",
+     "text": "Forward incremental backup job"
     },
     {
-     "explanation": "Correct. Object Lock prevents deletion or overwrite of backup objects for the configured period.",
-     "id": "E",
-     "text": "Object storage repository with S3 Object Lock immutability"
+     "explanation": "Incorrect. Replication jobs run on a schedule; Veeam recommends them for RPOs of hours.",
+     "id": "B",
+     "text": "Snapshot-based replication job"
+    },
+    {
+     "explanation": "Incorrect. Periodic copy runs once per interval and gives an RPO of hours.",
+     "id": "C",
+     "text": "Backup copy job in periodic mode"
+    },
+    {
+     "explanation": "Correct. CDP replicates I/O continuously and gives near-zero RPO.",
+     "id": "D",
+     "text": "Continuous data protection (CDP)"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "CDP uses vSphere APIs for I/O filtering and does not create snapshots, which allows an RPO of seconds. Snapshot-based replication is recommended for RPOs of hours.",
+   "id": "veeam-vmce-plus-1.1-q0006",
+   "question": "Which Veeam technology is aimed at the lowest RPO, in the range of seconds, for VMware vSphere VMs?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Without an off-site copy, one event can remove every copy of the data.",
+     "id": "A",
+     "text": "A site-level disaster destroys production and the only backup together"
+    },
+    {
+     "explanation": "Incorrect. CBT/RCT work regardless of where the repository is.",
+     "id": "B",
+     "text": "Incremental backups can no longer use changed block tracking on the hosts"
+    },
+    {
+     "explanation": "Incorrect. Instant Recovery works from a local repository and is often fastest there.",
+     "id": "C",
+     "text": "Restores cannot use Instant Recovery"
+    },
+    {
+     "explanation": "Incorrect. Consistency depends on guest processing, not repository location.",
+     "id": "D",
+     "text": "Application-consistent backups cannot be created"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Tape that is ejected (offline) is a third option; WORM-capable storage also counts.",
-   "id": "veeam-vmce-plus-1.1-q0006",
-   "question": "Which two Veeam features address the 'offline, air-gapped or immutable' requirement of 3-2-1-1-0? (Choose two.)",
+   "explanation": "The Veeam documentation explains that the primary backup may be destroyed together with production data; a second backup in another location is needed.",
+   "id": "veeam-vmce-plus-1.1-q0007",
+   "question": "A company has one VBR repository in the same rack as the hypervisor hosts. Which risk does this design leave open that a 3-2-1 design closes?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
    ],
    "source": "original",
    "topic": "1.1",
-   "type": "multiple"
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Replication protects VMs; agents protect physical servers.",
+     "id": "A",
+     "text": "Replicas can only be created for physical servers"
+    },
+    {
+     "explanation": "Incorrect. Replica disks are stored uncompressed in native format.",
+     "id": "B",
+     "text": "Replicas are stored compressed and must be decompressed"
+    },
+    {
+     "explanation": "Incorrect. Replicas are in a ready-to-start state; that is their main benefit.",
+     "id": "C",
+     "text": "Replicas cannot be powered on without a restore first"
+    },
+    {
+     "explanation": "Correct. A replica gives fast RTO but little history and no protection from bad writes.",
+     "id": "D",
+     "text": "Replicas keep little history and copy bad writes too"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Replication minimises RTO, but long retention, immutability and verified history come from backups. Ransomware writes are replicated like any other change.",
+   "id": "veeam-vmce-plus-1.1-q0008",
+   "question": "Why does Veeam guidance treat a replica as a complement to backups rather than a replacement for them?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The product does not support deleting immutable backups before expiry.",
+     "id": "A",
+     "text": "Immutable backups cannot be deleted from VBR until the immutability period expires"
+    },
+    {
+     "explanation": "Incorrect. The documentation states immutable files cannot be deleted even with four-eyes authorization.",
+     "id": "B",
+     "text": "A second administrator can approve early deletion of immutable files with four-eyes authorization"
+    },
+    {
+     "explanation": "Incorrect. Immutability prevents change and deletion; encryption is a separate setting.",
+     "id": "C",
+     "text": "Immutability encrypts the backup files with AES-256"
+    },
+    {
+     "explanation": "Incorrect. SMB shares are not in the list of repository types that support immutability.",
+     "id": "D",
+     "text": "Immutability is available for every SMB share repository"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Immutability can be enabled for hardened repositories, object storage repositories, scale-out repositories, and supported Dell Data Domain and HPE StoreOnce appliances.",
+   "id": "veeam-vmce-plus-1.1-q0009",
+   "question": "Which statement about immutability in VBR is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
   },
   {
    "answer": [
@@ -271,229 +549,34 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. AD replication volume is unrelated to backup copy performance.",
+     "explanation": "Incorrect. Compression affects size, not recoverability evidence.",
      "id": "A",
-     "text": "Active Directory replication traffic slows backup copy jobs"
+     "text": "Enabling compression level Optimal"
     },
     {
-     "explanation": "Correct. Separation removes the shortest attack path to the backups.",
+     "explanation": "Correct. Full recoverability testing starts machines from backup and tests live applications.",
      "id": "B",
-     "text": "A compromised domain admin could log on and delete backups"
+     "text": "A SureBackup job with application tests"
     },
     {
-     "explanation": "Incorrect. Copy jobs work with domain-joined repositories as well.",
+     "explanation": "Incorrect. Indexing supports file search, not recovery testing.",
      "id": "C",
-     "text": "Backup copy jobs require a workgroup target repository"
+     "text": "Enabling guest file system indexing"
     },
     {
-     "explanation": "Incorrect. Kerberos is supported; the issue is the blast radius of a compromise.",
+     "explanation": "Incorrect. A successful job proves data was written, not that it can be restored and started.",
      "id": "D",
-     "text": "Kerberos cannot authenticate the Veeam Data Mover service"
+     "text": "The job session report showing the Success status"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Ransomware operators target backups first; credentials and management planes must not be shared with production.",
-   "id": "veeam-vmce-plus-1.1-q0007",
-   "question": "Why does Veeam recommend placing at least one backup copy outside the production Active Directory trust boundary?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.1",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Immutability must be enabled on the bucket and repository; verification is a separate test.",
-     "id": "A",
-     "text": "The second 1 (immutable) and the 0 (verified)"
-    },
-    {
-     "explanation": "Incorrect. Integrity checks are not the same as recovery verification.",
-     "id": "B",
-     "text": "Only the 0 (zero errors), because object storage checks checksums"
-    },
-    {
-     "explanation": "Incorrect. It also adds media diversity and location; three copies need the production data plus two backups.",
-     "id": "C",
-     "text": "Only the 3 (three copies of data)"
-    },
-    {
-     "explanation": "Correct. Object storage is a different medium than block storage and is in another location.",
-     "id": "D",
-     "text": "The 2 (different media) and the first 1 (offsite)"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Enable Object Lock on the bucket before adding it to cover the immutable '1' as well, and run SureBackup for the '0'.",
-   "id": "veeam-vmce-plus-1.1-q0008",
-   "question": "A backup copy job copies a hypervisor backup to object storage in another region. Which 3-2-1-1-0 digits are addressed by that copy alone?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.1",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. Replica failover gives minutes of RTO; the replication interval sets the RPO; backups keep history.",
-     "id": "A",
-     "text": "Replication every 15 minutes plus a daily backup job"
-    },
-    {
-     "explanation": "Incorrect. A nightly backup has an RPO of up to 24 hours.",
-     "id": "B",
-     "text": "Nightly backup with Instant Recovery on failure"
-    },
-    {
-     "explanation": "Incorrect. The RPO would be up to a week.",
-     "id": "C",
-     "text": "Weekly active full backup with SureBackup verification"
-    },
-    {
-     "explanation": "Incorrect. CDP relies on the vSphere I/O filter and is not available for Hyper-V.",
-     "id": "D",
-     "text": "Continuous data protection with I/O filters on the Hyper-V hosts"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Hyper-V has no CDP; the best Hyper-V RPO is frequent replication. Keep backups for history and immutability.",
-   "id": "veeam-vmce-plus-1.1-q0009",
-   "question": "An application owner states: 'we can lose at most 15 minutes of data, and the service must be back within 30 minutes'. Which combination meets this on a Hyper-V platform?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_infrastructure.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.1",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Replicas run on the same hypervisor type, typically in a DR site.",
-     "id": "A",
-     "text": "Replica VMs are not supported on the same hypervisor as the source"
-    },
-    {
-     "explanation": "Incorrect. Traffic can be encrypted between data movers.",
-     "id": "B",
-     "text": "Replication traffic is always sent unencrypted across the WAN"
-    },
-    {
-     "explanation": "Correct. Replicas keep only a few points and follow source changes, including malicious ones.",
-     "id": "C",
-     "text": "Ransomware writes reach the replica within minutes too"
-    },
-    {
-     "explanation": "Incorrect. Replicas are ready-to-run VMs.",
-     "id": "D",
-     "text": "Replicas cannot be started without restoring them from a backup first"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Use replicas for low RTO and backups (with immutability and a copy) for history and malware resilience.",
+   "explanation": "SureBackup in Full recoverability testing mode runs machines in an isolated environment directly from backup and performs heartbeat, ping and application tests.",
    "id": "veeam-vmce-plus-1.1-q0010",
-   "question": "Which statement best describes why replicas or CDP alone are not a complete data protection strategy?",
+   "question": "An auditor asks for proof that the backups of a business application are recoverable, not only that the jobs succeeded. Which VBR capability provides this evidence?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_infrastructure.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.1",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Malware detection flags suspicious points but does not prove recoverability.",
-     "id": "A",
-     "text": "Enabling inline entropy analysis on all backup jobs"
-    },
-    {
-     "explanation": "Incorrect. Documentation is not a verification test.",
-     "id": "B",
-     "text": "Keeping a printed copy of the job schedule"
-    },
-    {
-     "explanation": "Incorrect. Notifications report job status, not restore success.",
-     "id": "C",
-     "text": "Setting job notifications to send only on failure"
-    },
-    {
-     "explanation": "Correct. SureBackup boots the backups, runs tests and records results.",
-     "id": "D",
-     "text": "Scheduled SureBackup jobs and their session reports"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "SureBackup can also run in 'backup verification and content scan only' mode when a virtual lab is not needed.",
-   "id": "veeam-vmce-plus-1.1-q0011",
-   "question": "Which practice most directly turns the '0' of 3-2-1-1-0 into evidence an auditor can review?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_job.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.1",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. Restores and Instant Recovery read from the repository; proximity and speed matter.",
-     "id": "A",
-     "text": "Fast operational restores and Instant Recovery"
-    },
-    {
-     "explanation": "Incorrect. Copy jobs read from the source repository regardless of distance.",
-     "id": "B",
-     "text": "Backup copy jobs cannot read from remote repositories"
-    },
-    {
-     "explanation": "Incorrect. GFS can be configured on backup copy jobs too.",
-     "id": "C",
-     "text": "GFS retention is only possible on the primary repository"
-    },
-    {
-     "explanation": "Incorrect. Hardened repositories can be primary targets.",
-     "id": "D",
-     "text": "Hardened repositories cannot be used as backup job targets"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Typical design: fast primary for operational recovery, immutable/offsite copy for resilience.",
-   "id": "veeam-vmce-plus-1.1-q0012",
-   "question": "A design keeps primary backups on a fast local repository for 14 days and a backup copy on a hardened repository for 30 days with GFS. What is the main reason for keeping the primary close to production?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
    ],
    "source": "original",
    "topic": "1.1",
@@ -506,39 +589,39 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Inventory data is not a strategy decision.",
+     "explanation": "Incorrect. SMB shares are the most exposed repository type and are not immutable.",
      "id": "A",
-     "text": "The serial number of each backup server"
+     "text": "Store all backups on SMB shares for easy access"
     },
     {
-     "explanation": "Correct. This is the 3-2-1-1-0 part of the design.",
+     "explanation": "Correct. Stolen production credentials then do not give control over backups.",
      "id": "B",
-     "text": "Number, location and immutability of copies"
+     "text": "Isolate the backup server and protect its accounts with MFA"
     },
     {
-     "explanation": "Incorrect. Irrelevant to recoverability.",
+     "explanation": "Incorrect. Sharing the production domain gives an attacker a path to the backup server.",
      "id": "C",
-     "text": "The colour scheme of the console"
+     "text": "Join the backup server to the production domain for single sign-on"
     },
     {
-     "explanation": "Correct. Targets decide backup frequency and restore method.",
+     "explanation": "Correct. An attacker with backup admin rights cannot delete immutable or air-gapped copies.",
      "id": "D",
-     "text": "Agreed RPO and RTO targets"
+     "text": "Keep at least one copy on immutable or offline storage"
     },
     {
-     "explanation": "Incorrect. Compression is a job setting, not a strategy element.",
+     "explanation": "Incorrect. Encryption protects confidentiality and does not stop recovery when keys are managed.",
      "id": "E",
-     "text": "The default compression level of each proxy"
+     "text": "Disable backup encryption to speed up restores"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Strategy maps business requirements (RPO/RTO, retention, compliance) to technical controls (copies, media, immutability, verification).",
-   "id": "veeam-vmce-plus-1.1-q0013",
-   "question": "Which two items belong in a written data protection strategy for each workload tier? (Choose two.)",
+   "explanation": "Ransomware operators look for the backup console and repositories first. Immutable/offline copies plus a hardened, isolated backup server with MFA limit what they can destroy.",
+   "id": "veeam-vmce-plus-1.1-q0011",
+   "question": "Which two items belong to a Veeam-aligned protection strategy against ransomware that targets backups? (Choose two.)",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
    ],
    "source": "original",
    "topic": "1.1",
@@ -546,79 +629,38 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
   },
   {
    "answer": [
-    "B"
+    "C"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Encryption protects confidentiality but encrypted files can still be deleted.",
+     "explanation": "Incorrect. Instant Recovery is a restore method, not a retention policy.",
      "id": "A",
-     "text": "Backup file encryption with a password stored on the server"
+     "text": "Instant Recovery with a long cache"
     },
     {
-     "explanation": "Correct. Files are locked on the repository host, which the backup server cannot override.",
+     "explanation": "Incorrect. Short-term retention for years would keep every daily point and waste space.",
      "id": "B",
-     "text": "Immutability on a hardened repository"
+     "text": "Short-term retention of 2,555 days on the primary backup job"
     },
     {
-     "explanation": "Incorrect. Alerts arrive after the fact and do not block deletion.",
+     "explanation": "Correct. GFS keeps selected fulls for weeks, months or years.",
      "id": "C",
-     "text": "Email notifications on job failure"
+     "text": "GFS flags on full backups"
     },
     {
-     "explanation": "Incorrect. Veeam notes four-eyes cannot protect a compromised backup server.",
+     "explanation": "Incorrect. Replica restore points are snapshots or checkpoints and are not meant for years of history.",
      "id": "D",
-     "text": "Four-eyes authorization alone on the compromised backup server"
+     "text": "Replication with 2,555 restore points"
     }
    ],
-   "difficulty": "hard",
+   "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Defense in depth: immutability where the backup server holds no credentials (hardened repository, Object Lock) survives a compromised management plane.",
-   "id": "veeam-vmce-plus-1.1-q0014",
-   "question": "A ransomware actor gains Veeam Backup Administrator rights on a Windows backup server. Which control still prevents deletion of the latest backups?",
+   "explanation": "Long-term (GFS) retention marks existing full backups with W, M or Y flags. They are kept for the configured period without creating special new files.",
+   "id": "veeam-vmce-plus-1.1-q0012",
+   "question": "A team must decide how long backup copies are needed for compliance (seven years for month-end data). Which VBR mechanism is designed for this?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/four_eyes_authorization.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.1",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. A point written after infection is immutable but not clean.",
-     "id": "A",
-     "text": "Immutability also preserves already infected data"
-    },
-    {
-     "explanation": "Incorrect. Integrity checks still run.",
-     "id": "B",
-     "text": "Immutability disables CRC checks on backup files"
-    },
-    {
-     "explanation": "Incorrect. Immutable files cannot be deleted before expiry.",
-     "id": "C",
-     "text": "Immutable files are automatically deleted after the first restore"
-    },
-    {
-     "explanation": "Incorrect. Hardened repositories use normal VBK/VIB files.",
-     "id": "D",
-     "text": "Restores from immutable storage need a different file format"
-    }
-   ],
-   "difficulty": "hard",
-   "domain": "1.0",
-   "explanation": "Combine immutability with SureBackup, secure restore and malware detection to find the last clean point.",
-   "id": "veeam-vmce-plus-1.1-q0015",
-   "question": "Why does Veeam advise that immutable storage still needs recovery verification and malware scanning?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_job.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
    ],
    "source": "original",
    "topic": "1.1",
@@ -630,34 +672,73 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Both the hardened repository and vaulted tape satisfy that digit.",
+     "explanation": "Incorrect. That is replication (or replication from backup), not backup copy.",
      "id": "A",
-     "text": "There is no immutable or offline copy in the design"
+     "text": "It converts backups into running replicas at the DR site"
     },
     {
-     "explanation": "Incorrect. Disk and tape are two different media.",
+     "explanation": "Incorrect. Backup copy reads from the source repository and does not touch production.",
      "id": "B",
-     "text": "Only one type of media is used"
+     "text": "It reads data from production VMs a second time"
     },
     {
-     "explanation": "Correct. Nothing tests that backups restore; add SureBackup or scheduled restore tests.",
+     "explanation": "Correct. Backup copy implements the extra copies and off-site parts of 3-2-1.",
      "id": "C",
-     "text": "No recovery verification, so the '0' is not met"
+     "text": "It copies backups to other repositories with separate retention"
     },
     {
-     "explanation": "Incorrect. Vaulted tape is offsite.",
+     "explanation": "Incorrect. A backup copy is a copy; the source chain stays.",
      "id": "D",
-     "text": "There is no offsite copy anywhere in the design"
+     "text": "It moves the primary backup chain to the target and then deletes the source chain"
     }
    ],
-   "difficulty": "hard",
+   "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Every digit should map to a concrete control; verification is the one most often missing.",
-   "id": "veeam-vmce-plus-1.1-q0016",
-   "question": "A 3-2-1-1-0 design uses: production on SAN, primary backup on a hardened repository in the same room, and tape exported weekly to a vault. Which gap remains?",
+   "explanation": "Backup copy reads blocks from the source repository and writes them in the same format to a target repository. It needs no new VM or VSS snapshots.",
+   "id": "veeam-vmce-plus-1.1-q0013",
+   "question": "Which statement best describes the role of the backup copy job in a data protection strategy?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_job.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SureBackup does not depend on configuration backups.",
+     "id": "A",
+     "text": "The configuration backup is required for SureBackup to run"
+    },
+    {
+     "explanation": "Incorrect. It holds configuration and metadata, not the backup data itself.",
+     "id": "B",
+     "text": "The configuration backup contains all VM data"
+    },
+    {
+     "explanation": "Correct. The configuration database holds jobs, infrastructure and restore point metadata.",
+     "id": "C",
+     "text": "Rebuilding all jobs and settings by hand after server loss would take too long"
+    },
+    {
+     "explanation": "Incorrect. It protects settings only; data copies are still needed.",
+     "id": "D",
+     "text": "The configuration backup replaces the need for backup copy jobs to a second site"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Losing the backup server does not destroy the backups, but rebuilding it quickly requires the configuration backup, which Veeam recommends taking regularly.",
+   "id": "veeam-vmce-plus-1.1-q0014",
+   "question": "A CFO asks why the backup administrators also need a tested configuration backup of the backup server. What is the strongest reason?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
    ],
    "source": "original",
    "topic": "1.1",
@@ -669,74 +750,34 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Snapshot space use depends on change rate.",
+     "explanation": "Incorrect. CDP is available only for VMware vSphere, not Hyper-V.",
      "id": "A",
-     "text": "Snapshots always consume twice the space of a full backup"
+     "text": "CDP policy plus backups"
     },
     {
-     "explanation": "Correct. Array compromise or firmware failure can take out production and snapshots together.",
+     "explanation": "Correct. Replicas give fast failover; backups provide history.",
      "id": "B",
-     "text": "Snapshots share the array's failure domain and admin plane"
+     "text": "Hourly VM replication to a DR host plus regular backups"
     },
     {
-     "explanation": "Incorrect. Veeam supports storage snapshot integration for supported arrays.",
+     "explanation": "Incorrect. Archive tier restores need preparation and give very long RTOs.",
      "id": "C",
-     "text": "Veeam cannot integrate with array snapshots at all"
+     "text": "Monthly GFS backups to the archive tier"
     },
     {
-     "explanation": "Incorrect. Arrays commonly take snapshots far more often.",
+     "explanation": "Incorrect. A full restore takes hours and daily backups give an RPO of a day.",
      "id": "D",
-     "text": "Snapshots cannot be taken more than once per day on any array"
+     "text": "Daily backup with full VM restore"
     }
    ],
-   "difficulty": "hard",
+   "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Snapshots are excellent for very low RPO, but a separate backup copy on different media and admin plane is still required.",
-   "id": "veeam-vmce-plus-1.1-q0017",
-   "question": "A storage team proposes to replace backups with array snapshots replicated to a second array. From a data protection strategy point of view, what is the strongest objection?",
+   "explanation": "Replication keeps a ready-to-start VM at the target, giving an RTO of minutes; backups add retention and immutability.",
+   "id": "veeam-vmce-plus-1.1-q0015",
+   "question": "Which combination best matches a workload that needs an RTO of minutes with full performance and an RPO of about one hour, on Hyper-V?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.1",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Veeam ONE monitors and reports; it does not move backup data.",
-     "id": "A",
-     "text": "Veeam ONE"
-    },
-    {
-     "explanation": "Incorrect. Enterprise Manager is a web layer that federates backup servers.",
-     "id": "B",
-     "text": "Veeam Backup Enterprise Manager"
-    },
-    {
-     "explanation": "Incorrect. Orchestrator automates and documents recovery plans on top of VBR.",
-     "id": "C",
-     "text": "Veeam Recovery Orchestrator"
-    },
-    {
-     "explanation": "Correct. VBR is the core data protection engine; other products build on it.",
-     "id": "D",
-     "text": "Veeam Backup & Replication"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "VMCE+ covers VBR, Veeam ONE and Veeam Recovery Orchestrator together.",
-   "id": "veeam-vmce-plus-1.1-q0018",
-   "question": "Which Veeam Data Platform component is the core engine that performs backup, replication and restore?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html?ver=13",
-    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
    ],
    "source": "original",
    "topic": "1.1",
@@ -748,162 +789,830 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. It orchestrates replica, CDP and restore plans and produces documentation.",
+     "explanation": "Correct. Most restores are day-to-day and benefit from a fast, nearby repository.",
      "id": "A",
-     "text": "Veeam Recovery Orchestrator"
+     "text": "Fast day-to-day restores and Instant Recovery"
     },
     {
-     "explanation": "Incorrect. Business View categorizes objects for monitoring and reporting.",
+     "explanation": "Incorrect. Backup copy jobs read from repositories in any location reachable by the data movers.",
      "id": "B",
+     "text": "Backup copy jobs cannot read source backups from repositories located in another site"
+    },
+    {
+     "explanation": "Incorrect. Backup copies have the same format and can be used for restores.",
+     "id": "C",
+     "text": "Off-site copies cannot be restored directly"
+    },
+    {
+     "explanation": "Incorrect. Object storage also supports immutability.",
+     "id": "D",
+     "text": "Immutability works only on local disks"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The primary copy serves RTO; the secondary copies serve resilience. Instant Recovery performance depends on repository speed.",
+   "id": "veeam-vmce-plus-1.1-q0016",
+   "question": "What is the main reason to keep the primary backup repository close to the production workloads, even when an off-site copy exists?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Consistency is a job setting and not a 3-2-1-1-0 digit.",
+     "id": "A",
+     "text": "Application-consistent processing"
+    },
+    {
+     "explanation": "Incorrect. The rule counts copies of data, not jobs.",
+     "id": "B",
+     "text": "Three backup jobs per VM"
+    },
+    {
+     "explanation": "Correct. Immutability protects against deletion but not against losing the site.",
+     "id": "C",
+     "text": "An off-site copy on a second media type"
+    },
+    {
+     "explanation": "Incorrect. The hardened repository already provides immutability.",
+     "id": "D",
+     "text": "An immutable copy"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "One immutable copy in the same room covers the second \"1\" but not the \"2\" (media) or the first \"1\" (off-site). A backup copy to object storage or a remote site closes the gap.",
+   "id": "veeam-vmce-plus-1.1-q0017",
+   "question": "A design uses a hardened repository with 30-day immutability as the only backup, in the same data centre as production. Which part of 3-2-1-1-0 is still missing?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Single-use credentials are not stored in VBR.",
+     "id": "A",
+     "text": "Stolen repository credentials taken from VBR"
+    },
+    {
+     "explanation": "Correct. Root on the host can bypass the protection; physical and console access must be controlled.",
+     "id": "B",
+     "text": "An attacker with root access to the repository host console"
+    },
+    {
+     "explanation": "Incorrect. Retention cannot remove files that are still immutable.",
+     "id": "C",
+     "text": "An administrator who reduces retention in the job"
+    },
+    {
+     "explanation": "Incorrect. The backup server cannot delete immutable files before expiry.",
+     "id": "D",
+     "text": "A compromised backup server that sends deletion requests for backup files during the immutability period"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The hardened repository protects against remote and backup-server-level attacks. Root access on the host, hardware destruction or already-infected data need other controls.",
+   "id": "veeam-vmce-plus-1.1-q0018",
+   "question": "Which threat is NOT mitigated by a correctly built hardened repository with immutability?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. CDP gives the RPO; immutable backups keep protected history.",
+     "id": "A",
+     "text": "A CDP policy for the VM plus backups to an immutable repository"
+    },
+    {
+     "explanation": "Incorrect. Backup jobs are not designed to run at that frequency.",
+     "id": "B",
+     "text": "A backup job every 15 seconds to a hardened repository"
+    },
+    {
+     "explanation": "Incorrect. CDP replicas are not immutable backups and replicate malicious writes.",
+     "id": "C",
+     "text": "A CDP policy with long-term restore points kept for 90 days"
+    },
+    {
+     "explanation": "Incorrect. Hourly replication cannot meet a 15-second RPO.",
+     "id": "D",
+     "text": "An hourly replication job with 90 restore points"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Each technology covers a different requirement. CDP gives near-zero RPO, and backups on immutable storage give tamper-proof history.",
+   "id": "veeam-vmce-plus-1.1-q0019",
+   "question": "A company wants an RPO of 15 seconds for a vSphere database VM and must also keep 90 days of history that ransomware cannot alter. Which design meets both?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A second copy on the same repository adds no resilience.",
+     "id": "A",
+     "text": "Add a second backup job to REPO-HQ"
+    },
+    {
+     "explanation": "Incorrect. Indexing helps file search but does not change the protection level.",
+     "id": "B",
+     "text": "Enable guest indexing on all VMs"
+    },
+    {
+     "explanation": "Incorrect. Longer retention does not add a site, media type or immutability.",
+     "id": "C",
+     "text": "Increase BJ-ALL retention to 60 days and BCJ-1 retention to 365 days"
+    },
+    {
+     "explanation": "Correct. This adds off-site, immutable and verified copies in one change set.",
+     "id": "D",
+     "text": "Copy off-site to immutable object storage and add SureBackup"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "Workload: 120 Hyper-V VMs, site HQ only\nJob BJ-ALL  -> REPO-HQ (Windows ReFS, same site)   retention 14 days\nCopy  BCJ-1 -> NAS-HQ  (SMB share, same site)      retention 30 days\nSureBackup  -> none\n",
+   "explanation": "The current copies are all on site and none are immutable or verified. An off-site immutable copy covers the \"1\" and \"1\", and SureBackup provides the \"0\".",
+   "id": "veeam-vmce-plus-1.1-q0020",
+   "question": "Refer to the exhibit. Which change best aligns this design with 3-2-1-1-0?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. This proves the workloads start and their applications respond.",
+     "id": "A",
+     "text": "SureBackup Full recoverability testing boots machines in a virtual lab and runs tests"
+    },
+    {
+     "explanation": "Incorrect. A successful backup session does not prove the data can be restored.",
+     "id": "B",
+     "text": "A job that ends with the Success status proves zero restore errors"
+    },
+    {
+     "explanation": "Incorrect. Immutability prevents deletion; it does not test recoverability.",
+     "id": "C",
+     "text": "Enabling immutability proves restores will succeed"
+    },
+    {
+     "explanation": "Incorrect. Replication does not include automatic recoverability testing.",
+     "id": "D",
+     "text": "Replication automatically verifies every restore point"
+    },
+    {
+     "explanation": "Correct. This mode verifies backup integrity and scans for malware or unwanted data.",
+     "id": "E",
+     "text": "SureBackup Backup verification and content scan only checks integrity and content without a virtual lab"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The two SureBackup modes are the VBR tools for verified recoverability. The content-scan mode does not need a virtual lab or application group.",
+   "id": "veeam-vmce-plus-1.1-q0021",
+   "question": "Which two statements correctly describe how the \"0\" of 3-2-1-1-0 can be produced in VBR v13? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Frequency does not help if the target is lost with the server.",
+     "id": "A",
+     "text": "Switch the configuration backup schedule to hourly"
+    },
+    {
+     "explanation": "Correct. Losing the host would otherwise remove the server and its recovery data together.",
+     "id": "B",
+     "text": "Target a separate immutable or off-site repository"
+    },
+    {
+     "explanation": "Incorrect. Veeam advises against backing up or replicating the backup server with its own jobs; use configuration backup.",
+     "id": "C",
+     "text": "Protect the backup server with an hourly VM replication job to a second Hyper-V host in the same room"
+    },
+    {
+     "explanation": "Incorrect. Encryption is needed to include credentials; removing it weakens recovery.",
+     "id": "D",
+     "text": "Disable encryption for the configuration backup"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "A configuration backup on the backup server's own disk is lost with that server. Veeam warns about local targets and recommends a separate repository.",
+   "id": "veeam-vmce-plus-1.1-q0022",
+   "question": "A design review finds that the backup server, its configuration backup target and the only repository are on the same Windows host. What is the most important improvement?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.1",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It restores data; it does not run jobs.",
+     "id": "A",
+     "text": "Restore Operator"
+    },
+    {
+     "explanation": "Incorrect. It has read-only access.",
+     "id": "B",
+     "text": "Backup Viewer"
+    },
+    {
+     "explanation": "Correct. It can start and stop jobs, export and copy backups and create VeeamZIP backups.",
+     "id": "C",
+     "text": "Backup Operator"
+    },
+    {
+     "explanation": "Incorrect. It manages credentials, the analyzer and approvals.",
+     "id": "D",
+     "text": "Security Administrator"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Several roles can be assigned to one user, for example Backup Operator plus Restore Operator.",
+   "id": "veeam-vmce-plus-1.10-q0001",
+   "question": "Which default VBR role can start and stop existing jobs but not change the infrastructure?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Apps supporting RFC 4226 and RFC 6238 work.",
+     "id": "A",
+     "text": "A one-time password from an authenticator app"
+    },
+    {
+     "explanation": "Incorrect. VBR MFA uses OTP codes.",
+     "id": "B",
+     "text": "A smart card certificate"
+    },
+    {
+     "explanation": "Incorrect. SMS is not used.",
+     "id": "C",
+     "text": "An SMS code sent by Veeam"
+    },
+    {
+     "explanation": "Incorrect. Push notifications are not supported.",
+     "id": "D",
+     "text": "A push notification approved in a Veeam mobile app"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Each login after setup needs a 6-digit code from the authenticator application. Clocks must be in sync with UTC.",
+   "id": "veeam-vmce-plus-1.10-q0002",
+   "question": "Which second factor does VBR MFA use for console and web UI logins?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Examples include deleting backups.",
+     "id": "A",
+     "text": "A second administrator must approve sensitive operations"
+    },
+    {
+     "explanation": "Incorrect. It is unrelated to storage.",
+     "id": "B",
+     "text": "Every job needs two repositories"
+    },
+    {
+     "explanation": "Incorrect. It is unrelated to restore points.",
+     "id": "C",
+     "text": "Restores need two restore points"
+    },
+    {
+     "explanation": "Incorrect. That would be MFA, not four-eyes.",
+     "id": "D",
+     "text": "Two different passwords are needed for every console login"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Approvers need the Backup Administrator or Security Administrator role. Requests not processed in time (7 days by default) are rejected.",
+   "id": "veeam-vmce-plus-1.10-q0003",
+   "question": "What does four-eyes authorization add to VBR?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It groups VMs by business attributes.",
+     "id": "A",
      "text": "Veeam ONE Business View"
     },
     {
-     "explanation": "Incorrect. The agent protects individual computers.",
-     "id": "C",
-     "text": "Veeam Agent for Microsoft Windows"
+     "explanation": "Incorrect. It scans backups, not server settings.",
+     "id": "B",
+     "text": "SureBackup content scan"
     },
     {
-     "explanation": "Incorrect. Validator checks backup file integrity.",
+     "explanation": "Incorrect. This is not a VBR tool.",
+     "id": "C",
+     "text": "Best Practices Analyzer for Exchange"
+    },
+    {
+     "explanation": "Correct. It reports Passed or Not implemented per parameter.",
      "id": "D",
-     "text": "Veeam Backup Validator"
+     "text": "Security & Compliance Analyzer"
     }
    ],
-   "difficulty": "medium",
+   "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Orchestration and automated plan testing support audit evidence for RTO/RPO.",
-   "id": "veeam-vmce-plus-1.1-q0019",
-   "question": "Which Veeam product in the VMCE+ scope turns DR plans into tested, documented workflows with readiness checks and reports?",
+   "explanation": "Run the analyzer regularly, especially after significant changes to the backup infrastructure.",
+   "id": "veeam-vmce-plus-1.10-q0004",
+   "question": "Which built-in VBR tool checks the backup server configuration against security best practices?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vro/"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.1",
+   "topic": "1.10",
    "type": "single"
   },
   {
    "answer": [
-    "C"
+    "B"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Veeam ONE does not run backup jobs.",
+     "explanation": "Incorrect. RC4 is not used.",
      "id": "A",
-     "text": "Running backup jobs when the backup server is offline"
+     "text": "RC4 stream cipher"
     },
     {
-     "explanation": "Incorrect. Veeam ONE does not store backups.",
+     "explanation": "Correct. The documentation names 256-bit AES with a 256-bit key.",
      "id": "B",
-     "text": "Storing the primary backup chain"
+     "text": "AES-256 in CBC mode"
     },
     {
-     "explanation": "Correct. Monitoring shows where the strategy is not met.",
+     "explanation": "Incorrect. DES is not used.",
      "id": "C",
-     "text": "RPO and protected/unprotected VM reporting with alarms"
+     "text": "DES in ECB mode"
     },
     {
-     "explanation": "Incorrect. Mounting is done by VBR mount servers.",
+     "explanation": "Incorrect. Hashing is not encryption.",
      "id": "D",
-     "text": "Mounting restore points for file-level restore"
+     "text": "MD5 hashing"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The secret key is derived from the password with 600,000 HMAC-SHA256 iterations and a 512-bit salt.",
+   "id": "veeam-vmce-plus-1.10-q0005",
+   "question": "Which algorithm does VBR use to encrypt data encryption keys with password-based secret keys?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Veeam recommends disabling SMB 1.0.",
+     "id": "A",
+     "text": "Enable SMB 1.0 for compatibility"
+    },
+    {
+     "explanation": "Correct. It limits exposure of backup traffic.",
+     "id": "B",
+     "text": "Use an isolated network between components"
+    },
+    {
+     "explanation": "Incorrect. Open only the ports in use.",
+     "id": "C",
+     "text": "Open all ports between sites"
+    },
+    {
+     "explanation": "Incorrect. Disable TLS 1.0 and 1.1 if not needed.",
+     "id": "D",
+     "text": "Keep TLS 1.0 enabled on all servers for older clients"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Segment the network, open only needed ports and disable outdated protocols such as SSL 2.0/3.0 and LLMNR/NetBIOS broadcasts.",
+   "id": "veeam-vmce-plus-1.10-q0006",
+   "question": "Which security recommendation does Veeam give for the network that carries backup traffic?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Approvers should keep MFA.",
+     "id": "A",
+     "text": "Accounts of administrators who approve four-eyes authorization requests"
+    },
+    {
+     "explanation": "Correct. Non-interactive connections do not support MFA.",
+     "id": "B",
+     "text": "Service accounts for REST API, Enterprise Manager and Veeam ONE"
+    },
+    {
+     "explanation": "Incorrect. Interactive admins should keep MFA.",
+     "id": "C",
+     "text": "All Backup Administrator accounts"
+    },
+    {
+     "explanation": "Incorrect. The web UI supports MFA.",
+     "id": "D",
+     "text": "Accounts that use the web UI"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Visibility closes the loop: unprotected workloads and RPO violations must be noticed.",
-   "id": "veeam-vmce-plus-1.1-q0020",
-   "question": "Which Veeam ONE function contributes most to a data protection strategy rather than to job execution?",
+   "explanation": "MFA is not supported for PowerShell or non-interactive connections. Use dedicated service accounts with the least privilege.",
+   "id": "veeam-vmce-plus-1.10-q0007",
+   "question": "Which accounts must have MFA disabled so that they keep working with VBR?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.1",
+   "topic": "1.10",
    "type": "single"
   },
   {
    "answer": [
     "B",
-    "E"
+    "C"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Daily fulls would waste capacity and load production.",
+     "explanation": "Incorrect. Job starts are not protected.",
      "id": "A",
-     "text": "Active full backup every day for 7 years"
+     "text": "Starting a backup job manually"
     },
     {
-     "explanation": "Correct. GFS fulls carry long-term retention.",
+     "explanation": "Correct. User changes are protected.",
      "id": "B",
-     "text": "GFS monthly flags kept for 84 months on the job or a backup copy"
+     "text": "Adding or deleting users and groups"
     },
     {
-     "explanation": "Incorrect. Replica points are snapshots/checkpoints and are not meant for years of history.",
+     "explanation": "Correct. Deleting backups needs a second approver.",
      "id": "C",
-     "text": "Replica restore points set to 2555"
+     "text": "Deleting backup files from disk"
     },
     {
-     "explanation": "Incorrect. Long chains and heavy I/O; no GFS separation.",
+     "explanation": "Incorrect. Viewing is never protected.",
      "id": "D",
-     "text": "Reverse incremental with 2555 restore points"
+     "text": "Viewing session logs"
     },
     {
-     "explanation": "Correct. Short-term retention keeps the daily operational points.",
+     "explanation": "Incorrect. Restores are not on the list.",
      "id": "E",
-     "text": "Short-term retention of 14 days on the job"
+     "text": "Running a file-level restore"
     }
    ],
-   "difficulty": "hard",
+   "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "84 months = 7 years. Long-term GFS points can be moved to the archive tier of a SOBR to reduce cost.",
-   "id": "veeam-vmce-plus-1.1-q0021",
-   "question": "An organisation must keep monthly backups for 7 years while keeping daily points for 14 days. Which two Veeam settings implement this cost-effectively? (Choose two.)",
+   "explanation": "The list also includes removing repositories, MFA changes, auto logoff changes, and disabling or reducing immutability.",
+   "id": "veeam-vmce-plus-1.10-q0008",
+   "question": "Which operations require approval when four-eyes authorization is enabled? (Choose two.)",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/gfs_retention_policy.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository_sobr.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.1",
+   "topic": "1.10",
    "type": "multiple"
   },
   {
    "answer": [
-    "D"
+    "A"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Neither depends on the other for encryption.",
+     "explanation": "Correct. Delete operations through PowerShell, REST and EM are blocked.",
      "id": "A",
-     "text": "The hardened repository encrypts data that the object copy decrypts"
+     "text": "The deletion is not allowed"
     },
     {
-     "explanation": "Incorrect. Licensing is per instance, not per repository.",
+     "explanation": "Incorrect. There is no recycle bin.",
      "id": "B",
-     "text": "Veeam licensing requires two repositories per protected workload"
+     "text": "The backups move to the recycle bin"
     },
     {
-     "explanation": "Incorrect. They are independent features.",
+     "explanation": "Incorrect. Delete requests come from the console or web UI.",
      "id": "C",
-     "text": "Object Lock only works when a hardened repository also exists"
+     "text": "A request is sent to a second admin"
     },
     {
-     "explanation": "Correct. Two independent immutable copies cover ransomware and site disasters.",
+     "explanation": "Incorrect. Delete is blocked.",
      "id": "D",
-     "text": "Each copy covers a different failure domain"
+     "text": "The deletion runs with a warning"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Four-eyes also restricts edit, rename and delete operations in the Files view.",
+   "id": "veeam-vmce-plus-1.10-q0009",
+   "question": "With four-eyes authorization enabled, what happens if an administrator tries to delete backups with PowerShell?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The two controls work together.",
+     "id": "A",
+     "text": "It replaces the need for MFA"
+    },
+    {
+     "explanation": "Correct. Follow security guidelines as well.",
+     "id": "B",
+     "text": "It cannot protect a compromised backup server"
+    },
+    {
+     "explanation": "Incorrect. Another user must approve.",
+     "id": "C",
+     "text": "It works with one administrator"
+    },
+    {
+     "explanation": "Incorrect. Immutable files cannot be deleted.",
+     "id": "D",
+     "text": "It makes immutable files deletable after approval"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Four-eyes protects against accidental or single-account actions, not against an attacker who controls the server itself.",
+   "id": "veeam-vmce-plus-1.10-q0010",
+   "question": "Which statement about four-eyes authorization limits is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Only Backup Administrators manage MFA.",
+     "id": "A",
+     "text": "It can change MFA settings"
+    },
+    {
+     "explanation": "Correct. This could be used for privilege escalation.",
+     "id": "B",
+     "text": "It can restore malicious files from any backup"
+    },
+    {
+     "explanation": "Incorrect. It cannot remove repositories.",
+     "id": "C",
+     "text": "It can delete repositories and the backups stored in them"
+    },
+    {
+     "explanation": "Incorrect. It does not edit jobs.",
+     "id": "D",
+     "text": "It can edit job schedules"
     }
    ],
    "difficulty": "hard",
    "domain": "1.0",
-   "explanation": "Resilience comes from independence: different location, medium and administrative control.",
-   "id": "veeam-vmce-plus-1.1-q0022",
-   "question": "A CFO asks why the design includes both a hardened repository and an offsite object storage copy with Object Lock. What is the best concise answer?",
+   "explanation": "The role can overwrite VMs, disks and files and migrate Instant Recovery VMs to production.",
+   "id": "veeam-vmce-plus-1.10-q0011",
+   "question": "Why should the Restore Operator role be assigned with caution?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository_sobr.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.1",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It has no console access.",
+     "id": "A",
+     "text": "REST API requests that manage malware detection events"
+    },
+    {
+     "explanation": "Incorrect. That is for Backup or Security Administrators.",
+     "id": "B",
+     "text": "Approving four-eyes requests"
+    },
+    {
+     "explanation": "Incorrect. Key management is in Enterprise Manager.",
+     "id": "C",
+     "text": "Managing Enterprise Manager keysets and password recovery requests"
+    },
+    {
+     "explanation": "Incorrect. SureBackup is run by administrators or operators.",
+     "id": "D",
+     "text": "Running SureBackup jobs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Because these users use only the REST API, MFA must be disabled for the account.",
+   "id": "veeam-vmce-plus-1.10-q0012",
+   "question": "What is the Incident API Operator role used for?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. No default key is used.",
+     "id": "A",
+     "text": "They are encrypted with a default key"
+    },
+    {
+     "explanation": "Incorrect. VBR does not send credentials to Veeam.",
+     "id": "B",
+     "text": "They are uploaded to Veeam"
+    },
+    {
+     "explanation": "Incorrect. VBR does not write them unencrypted.",
+     "id": "C",
+     "text": "They are stored in clear text"
+    },
+    {
+     "explanation": "Correct. You must re-enter them after a restore.",
+     "id": "D",
+     "text": "They are not included in the backup"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Credentials, encryption keys and certificates are only in encrypted configuration backups. With passwords in the Password Manager, the job does not start until encryption is enabled.",
+   "id": "veeam-vmce-plus-1.10-q0013",
+   "question": "What happens to stored credentials when a configuration backup is not encrypted?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A hint is not a recovery method.",
+     "id": "A",
+     "text": "The password hint field alone"
+    },
+    {
+     "explanation": "Incorrect. Veeam has no back door.",
+     "id": "B",
+     "text": "A support ticket that asks Veeam to decrypt"
+    },
+    {
+     "explanation": "Correct. It uses Enterprise Manager keys.",
+     "id": "C",
+     "text": "Password loss protection in Enterprise Manager"
+    },
+    {
+     "explanation": "Incorrect. It does not recover passwords.",
+     "id": "D",
+     "text": "Four-eyes authorization"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Password loss protection requires a paid licence, and the backup server must be connected to one Enterprise Manager.",
+   "id": "veeam-vmce-plus-1.10-q0014",
+   "question": "Which option protects encrypted backups if the encryption password is forgotten?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
    "type": "single"
   },
   {
@@ -912,467 +1621,155 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Shared privileged accounts contradict zero trust.",
+     "explanation": "Incorrect. Separation from production identity is safer.",
      "id": "A",
-     "text": "All backup components should share one domain admin account for simplicity"
+     "text": "Join the appliance to the production Active Directory domain for central control"
     },
     {
-     "explanation": "Correct. Separation limits the impact of a single compromised component.",
+     "explanation": "Correct. It adds approval for sensitive changes.",
      "id": "B",
-     "text": "Backup software and backup storage should be segmented into separate resilience zones"
+     "text": "Set up a Security Officer account at initial configuration"
     },
     {
-     "explanation": "Incorrect. MFA protects logons; immutability protects the data itself.",
+     "explanation": "Incorrect. Shared accounts remove accountability.",
      "id": "C",
-     "text": "Immutability is unnecessary when MFA is enabled"
+     "text": "Share one admin account across the team"
     },
     {
-     "explanation": "Incorrect. That puts backups in the same failure domain.",
+     "explanation": "Incorrect. Root access should be limited.",
      "id": "D",
-     "text": "Backup data should stay on the production storage array to reduce latency"
+     "text": "Enable SSH root login for audits"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Least privilege, segmentation, immutability and verification together reduce the blast radius of an attack.",
-   "id": "veeam-vmce-plus-1.1-q0023",
-   "question": "Which statement about Veeam's 'zero trust' approach to data resilience is accurate?",
+   "explanation": "The Security Officer cannot be added later without reinstalling if skipped at setup, so plan it from the start.",
+   "id": "veeam-vmce-plus-1.10-q0015",
+   "question": "What does Veeam recommend for appliance deployments to protect against a malicious system administrator?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.1",
+   "topic": "1.10",
    "type": "single"
   },
   {
    "answer": [
-    "B"
+    "D"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Longer immutability still leaves a single onsite backup copy.",
+     "explanation": "Incorrect. NTP provides time.",
      "id": "A",
-     "text": "Increase the hardened repository immutability to 30 days"
+     "text": "An NTP server"
     },
     {
-     "explanation": "Correct. Without a copy there are only two copies, one medium and nothing offsite.",
+     "explanation": "Incorrect. Syslog receives events.",
      "id": "B",
-     "text": "Add a backup copy to another site or object storage"
+     "text": "A syslog server"
     },
     {
-     "explanation": "Incorrect. More frequent tests do not create the missing copy.",
+     "explanation": "Incorrect. RADIUS handles network authentication.",
      "id": "C",
-     "text": "Change SureBackup from weekly to daily for both workloads"
+     "text": "A RADIUS server"
     },
     {
-     "explanation": "Incorrect. That removes immutability and adds nothing offsite.",
+     "explanation": "Correct. KMS keys are asymmetric and managed externally.",
      "id": "D",
-     "text": "Replace the hardened repository with an SMB share at HQ"
+     "text": "A KMS server"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "The design has immutability and verification but lacks the third copy, the second medium and the offsite copy.",
-   "id": "veeam-vmce-plus-1.1-q0024",
-   "question": "Review the protection design below. Which change is needed to satisfy the 3-2-1-1-0 rule?\n```\nWorkload   Primary backup             Copy                         Verification\nERP-DB01   Hardened repo (HQ, 14 d)   none                         SureBackup weekly\nFS01       Hardened repo (HQ, 14 d)   none                         SureBackup weekly\n```",
+   "explanation": "KMS keys can be used for job-level encryption of backup, backup copy, agent, file and log jobs. Configuration backups do not support KMS keys.",
+   "id": "veeam-vmce-plus-1.10-q0016",
+   "question": "Which external system can generate and rotate keys for VBR backup encryption instead of passwords?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.1",
+   "topic": "1.10",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This removes protection everywhere.",
+     "id": "A",
+     "text": "Disable MFA for all users"
+    },
+    {
+     "explanation": "Incorrect. That would leak the secret.",
+     "id": "B",
+     "text": "Store the OTP secret in the script"
+    },
+    {
+     "explanation": "Incorrect. Interactive admins should keep MFA.",
+     "id": "C",
+     "text": "Keep using an interactive administrator account and type the code each time the task runs"
+    },
+    {
+     "explanation": "Correct. Narrow its role too.",
+     "id": "D",
+     "text": "Disable MFA for a dedicated service account with the least role"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "PS> Connect-VBRServer -Server vbr01 -Credential (Get-Credential)\nConnect-VBRServer : Failed to connect. MFA is required for this account.\nAccount: VBR01\\svc-report  Role: Backup Administrator\n",
+   "explanation": "MFA is not supported for PowerShell. Use a service account excluded from MFA, and give it only the role the script needs instead of Backup Administrator.",
+   "id": "veeam-vmce-plus-1.10-q0017",
+   "question": "Refer to the exhibit. An automation script stopped working after MFA was enabled. What is the correct fix?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
+   ],
+   "source": "original",
+   "topic": "1.10",
    "type": "scenario"
   },
   {
    "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. A mount server mounts backup content for restores.",
-     "id": "A",
-     "text": "Mount server"
-    },
-    {
-     "explanation": "Incorrect. A gateway server hosts a Data Mover for repositories that cannot run one.",
-     "id": "B",
-     "text": "Gateway server"
-    },
-    {
-     "explanation": "Correct. The backup server is the configuration, administration and management core.",
-     "id": "C",
-     "text": "Backup server"
-    },
-    {
-     "explanation": "Incorrect. A proxy is a data mover that processes job data.",
-     "id": "D",
-     "text": "Backup proxy"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "Losing the backup server does not destroy backups; it is recovered from a configuration backup.",
-   "id": "veeam-vmce-plus-1.2-q0001",
-   "question": "Which Veeam Backup & Replication component coordinates jobs, schedules tasks and stores settings in the configuration database?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. The proxy is the source-side data mover in the data path.",
-     "id": "A",
-     "text": "Backup proxy"
-    },
-    {
-     "explanation": "Incorrect. It deploys runtime components into guests; it does not move disk data.",
-     "id": "B",
-     "text": "Guest interaction proxy"
-    },
-    {
-     "explanation": "Incorrect. WAN accelerators sit between data movers for WAN copy and replication traffic.",
-     "id": "C",
-     "text": "WAN accelerator"
-    },
-    {
-     "explanation": "Incorrect. Data processing is offloaded to proxies, although the backup server can host the proxy role in small setups.",
-     "id": "D",
-     "text": "Backup server only, without any helper role"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "Proxies are sized by concurrent tasks; one task typically processes one VM disk.",
-   "id": "veeam-vmce-plus-1.2-q0002",
-   "question": "Which component reads VM data from the hypervisor, compresses and deduplicates it and sends it to the repository?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
     "D"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The appliance runs the Data Mover locally.",
+     "explanation": "Incorrect. That gives attackers a direct path.",
      "id": "A",
-     "text": "Hardened repositories on a Veeam Infrastructure Appliance"
+     "text": "Grant Domain Admins the Backup Administrator role"
     },
     {
-     "explanation": "Incorrect. A Windows repository runs its own Data Mover.",
+     "explanation": "Incorrect. One leaked password opens everything.",
      "id": "B",
-     "text": "Windows servers with local ReFS volumes"
+     "text": "Use one shared domain account for all Veeam services"
     },
     {
-     "explanation": "Incorrect. A Linux repository runs its own Data Mover.",
+     "explanation": "Incorrect. MFA blocks stolen credential use.",
      "id": "C",
-     "text": "Linux servers with XFS volumes"
+     "text": "Disable MFA so domain logins work"
     },
     {
-     "explanation": "Correct. The gateway hosts the target Data Mover for these repositories.",
+     "explanation": "Correct. Use a workgroup or separate management domain.",
      "id": "D",
-     "text": "SMB shares, deduplicating appliances and object storage"
+     "text": "Keep the backup server out of the production domain"
     }
    ],
-   "difficulty": "easy",
+   "difficulty": "hard",
    "domain": "1.0",
-   "explanation": "Help Center lists shared folders, Dell Data Domain, HPE StoreOnce and object storage as gateway cases.",
-   "id": "veeam-vmce-plus-1.2-q0003",
-   "question": "Which repository types require a gateway server because they cannot host a Veeam Data Mover themselves?",
+   "explanation": "Combined with MFA, least privilege and immutable copies, isolation limits damage from an AD compromise.",
+   "id": "veeam-vmce-plus-1.10-q0018",
+   "question": "An organisation wants the backup server out of reach of an attacker who controls production Active Directory. Which design is recommended?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/gateway_server.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. The cache repository holds metadata for file share backups.",
-     "id": "A",
-     "text": "Cache repository"
-    },
-    {
-     "explanation": "Correct. Backup content is mounted to the mount server before files or items are copied.",
-     "id": "B",
-     "text": "Mount server"
-    },
-    {
-     "explanation": "Incorrect. Log shipping servers move database transaction logs.",
-     "id": "C",
-     "text": "Log shipping server"
-    },
-    {
-     "explanation": "Incorrect. A tape server controls tape devices.",
-     "id": "D",
-     "text": "Tape server"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "Place the mount server in the same site as the repository so restore traffic stays local.",
-   "id": "veeam-vmce-plus-1.2-q0004",
-   "question": "Which component is required for guest OS file restore, application item restore and Instant Recovery because it mounts backup content?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/mount_server.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. MySQL is not a supported configuration database.",
-     "id": "A",
-     "text": "MySQL Community Server"
-    },
-    {
-     "explanation": "Incorrect. The configuration database is a full DBMS instance.",
-     "id": "B",
-     "text": "SQLite embedded in the backup service"
-    },
-    {
-     "explanation": "Correct. PostgreSQL is installed by default for new installations; Microsoft SQL Server remains supported.",
-     "id": "C",
-     "text": "PostgreSQL"
-    },
-    {
-     "explanation": "Incorrect. SQL Server Express was the default in older versions and has a 10 GB limit.",
-     "id": "D",
-     "text": "Microsoft SQL Server Express"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "The database stores infrastructure, job, session and restore point metadata — not backup data.",
-   "id": "veeam-vmce-plus-1.2-q0005",
-   "question": "Since Veeam Backup & Replication v12, which database engine does a new installation use for the configuration database by default?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. It deploys the runtime or agent components into the guest on behalf of the backup server.",
-     "id": "A",
-     "text": "A guest interaction proxy that can reach the guest"
-    },
-    {
-     "explanation": "Incorrect. A separate backup server is an unnecessary second management plane.",
-     "id": "B",
-     "text": "A second backup server installed inside the DMZ network"
-    },
-    {
-     "explanation": "Incorrect. WAN accelerators optimise data transfer; they do not interact with the guest OS.",
-     "id": "C",
-     "text": "A WAN accelerator pair between the DMZ and the core network"
-    },
-    {
-     "explanation": "Incorrect. A gateway bridges repositories, not guest processing.",
-     "id": "D",
-     "text": "A gateway server for the repository in the core network"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Guest interaction proxies are used for AAP, guest indexing and transaction log processing.",
-   "id": "veeam-vmce-plus-1.2-q0006",
-   "question": "A VM is in a DMZ that the backup server cannot reach directly, but application-aware processing is required. Which component solves this?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_interaction_proxy.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Mount servers are used for restores.",
-     "id": "A",
-     "text": "The mount server of the target repository"
-    },
-    {
-     "explanation": "Incorrect. The source side stores digests used for deduplication.",
-     "id": "B",
-     "text": "The source WAN accelerator"
-    },
-    {
-     "explanation": "Incorrect. The database stores metadata, not cached data blocks.",
-     "id": "C",
-     "text": "The configuration database"
-    },
-    {
-     "explanation": "Correct. The target accelerator stores global cache data in its VeeamWAN folder.",
-     "id": "D",
-     "text": "The target WAN accelerator"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "WAN accelerators are deployed in pairs; global cache is not used when both run in high bandwidth mode.",
-   "id": "veeam-vmce-plus-1.2-q0007",
-   "question": "Which component holds the global cache on the target side of a WAN-accelerated backup copy?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/wan_accelerator.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. The backup server is not the Hyper-V source data mover in this sense.",
-     "id": "A",
-     "text": "The backup server reading VHDX files over SMB"
-    },
-    {
-     "explanation": "Correct. Simple to deploy, but backup processing consumes host resources.",
-     "id": "B",
-     "text": "The Hyper-V host itself acting as the data mover"
-    },
-    {
-     "explanation": "Incorrect. Hot-add is a VMware transport mode.",
-     "id": "C",
-     "text": "A VM on the host that hot-adds disks of other VMs"
-    },
-    {
-     "explanation": "Incorrect. That is an off-host proxy.",
-     "id": "D",
-     "text": "A dedicated Windows server that reads a hardware snapshot"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Off-host proxies offload hosts by reading volume shadow copies of the CSV or SMB3 storage.",
-   "id": "veeam-vmce-plus-1.2-q0008",
-   "question": "In a Hyper-V environment, what is an on-host backup proxy?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/vbr_hyperv_ports.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Hot-add proxies process VM disks.",
-     "id": "A",
-     "text": "A VMware backup proxy in hot-add mode"
-    },
-    {
-     "explanation": "Incorrect. It handles guest OS interaction for VMs.",
-     "id": "B",
-     "text": "A guest interaction proxy"
-    },
-    {
-     "explanation": "Incorrect. CDP proxies move continuous replication data for vSphere.",
-     "id": "C",
-     "text": "A CDP proxy"
-    },
-    {
-     "explanation": "Correct. General-purpose proxies move data between unstructured sources and repositories.",
-     "id": "D",
-     "text": "A general-purpose backup proxy"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "By default the backup server holds the general-purpose proxy role; add dedicated proxies close to the source.",
-   "id": "veeam-vmce-plus-1.2-q0009",
-   "question": "Which component transfers file share data in an unstructured data backup job?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy_general.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Connections and tasks are different concepts.",
-     "id": "A",
-     "text": "One TCP connection between two data movers"
-    },
-    {
-     "explanation": "Correct. Proxies and repositories have maximum concurrent task limits.",
-     "id": "B",
-     "text": "Processing of one VM disk"
-    },
-    {
-     "explanation": "Incorrect. Restore points are results, not scheduling units.",
-     "id": "C",
-     "text": "One restore point on the repository"
-    },
-    {
-     "explanation": "Incorrect. A job contains many tasks.",
-     "id": "D",
-     "text": "Processing of one complete backup job"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Jobs wait for free task slots on proxies and repositories ('waiting for resources').",
-   "id": "veeam-vmce-plus-1.2-q0010",
-   "question": "What is a 'task' in Veeam resource scheduling for VM backups?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
+   "topic": "1.10",
    "type": "single"
   },
   {
@@ -1382,81 +1779,81 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Files are copied from the mounted backup content.",
+     "explanation": "Correct. Only user accounts are supported.",
      "id": "A",
-     "text": "Guest OS file restore"
+     "text": "MFA cannot be enabled for user groups"
     },
     {
-     "explanation": "Incorrect. The configuration backup is exported from the database to a BCO file.",
+     "explanation": "Incorrect. MFA is not supported for PowerShell.",
      "id": "B",
-     "text": "Configuration backup"
+     "text": "PowerShell logons prompt for an OTP"
     },
     {
-     "explanation": "Incorrect. Copy jobs move data between data movers without mounting.",
+     "explanation": "Incorrect. EM uses MFA only through SAML.",
      "id": "C",
-     "text": "Backup copy in immediate mode"
+     "text": "Enterprise Manager supports native MFA"
     },
     {
-     "explanation": "Correct. The backup content is mounted so it can be scanned before restore.",
+     "explanation": "Correct. Other roles cannot change MFA.",
      "id": "D",
-     "text": "Secure restore"
+     "text": "Only Backup Administrators can manage MFA"
     },
     {
-     "explanation": "Incorrect. Adding hosts installs services; no mount is needed.",
+     "explanation": "Incorrect. Only OTP codes are supported.",
      "id": "E",
-     "text": "Adding a Hyper-V host to the inventory"
+     "text": "Push approvals are supported"
     }
    ],
-   "difficulty": "medium",
+   "difficulty": "hard",
    "domain": "1.0",
-   "explanation": "Mount servers also serve Instant Recovery, Instant Disk Recovery, Scan Backup and application item restore.",
-   "id": "veeam-vmce-plus-1.2-q0011",
-   "question": "Which two operations require a mount server according to the v13 Help Center? (Choose two.)",
+   "explanation": "To enable MFA, remove groups from the user list, leave specific users and select the MFA option.",
+   "id": "veeam-vmce-plus-1.10-q0019",
+   "question": "Which two statements about MFA on VBR are correct? (Choose two.)",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/mount_server.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.2",
+   "topic": "1.10",
    "type": "multiple"
   },
   {
    "answer": [
-    "A"
+    "C"
    ],
    "choices": [
     {
-     "explanation": "Correct. TCP 6160 is the Installer Service port.",
+     "explanation": "Incorrect. The check exists for Linux servers.",
      "id": "A",
-     "text": "Veeam Installer Service"
+     "text": "Ignore it; Linux servers do not support Secure Boot"
     },
     {
-     "explanation": "Incorrect. That service runs on the backup server.",
+     "explanation": "Incorrect. Unnecessary; the setting can be fixed.",
      "id": "B",
-     "text": "Veeam Backup Service"
+     "text": "Reinstall VBR on Windows to pass the item"
     },
     {
-     "explanation": "Incorrect. The Data Mover listens on TCP 6162.",
+     "explanation": "Correct. Unimplemented items need review.",
      "id": "C",
-     "text": "Veeam Data Mover Service"
+     "text": "Enable UEFI Secure Boot or exclude the item with a reason"
     },
     {
-     "explanation": "Incorrect. That service uses TCP 6163 on Hyper-V hosts.",
+     "explanation": "Incorrect. The firewall should stay enabled.",
      "id": "D",
-     "text": "Veeam Hyper-V Integration Service"
+     "text": "Disable the firewall so the analyzer can scan"
     }
    ],
-   "difficulty": "medium",
+   "difficulty": "hard",
    "domain": "1.0",
-   "explanation": "6160 installer, 6162 data mover, 6163 Hyper-V integration — check the Ports section for your build.",
-   "id": "veeam-vmce-plus-1.2-q0012",
-   "question": "Which service is deployed on Windows managed servers to install and upgrade other Veeam components, listening on TCP 6160?",
+   "explanation": "Secure Boot reduces the risk of rootkits. The analyzer allows excluding parameters that do not apply.",
+   "id": "veeam-vmce-plus-1.10-q0020",
+   "question": "A Security & Compliance Analyzer item on a Linux backup server shows \"Not implemented\" for \"Secure Boot should be enabled\". What should the team do?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/vbr_ports.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.2",
+   "topic": "1.10",
    "type": "single"
   },
   {
@@ -1465,115 +1862,76 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. 5432 is the PostgreSQL port.",
+     "explanation": "Incorrect. The literal remains in plain text.",
      "id": "A",
-     "text": "TCP 5432"
+     "text": "Use ConvertTo-SecureString -AsPlainText on a literal"
     },
     {
-     "explanation": "Incorrect. 10443 is the Host Management console on appliances.",
+     "explanation": "Incorrect. Plain text secrets leak.",
      "id": "B",
-     "text": "TCP 10443"
+     "text": "Put it in a variable at the top of the script"
     },
     {
-     "explanation": "Correct. The range 2500–3300 is used for failover if 6162 is unavailable.",
+     "explanation": "Correct. Never store it in plain text.",
      "id": "C",
-     "text": "TCP 6162"
+     "text": "Read it with Read-Host -AsSecureString or a vault"
     },
     {
-     "explanation": "Incorrect. 9419 is used by REST clients for Swagger.",
+     "explanation": "Incorrect. Files are easily copied.",
      "id": "D",
-     "text": "TCP 9419"
+     "text": "Save it in a text file next to the script"
     }
    ],
-   "difficulty": "medium",
+   "difficulty": "hard",
    "domain": "1.0",
-   "explanation": "Older designs opened 2500–3300 for all data mover traffic; v13 tables list 6162 first.",
-   "id": "veeam-vmce-plus-1.2-q0013",
-   "question": "According to the v13 port tables, which port do backup proxies, repositories, gateway and mount servers use to reach the backup server's data mover, with 2500–3300 as failover?",
+   "explanation": "Secrets should come from a prompt or a secret store such as Microsoft.PowerShell.SecretManagement.",
+   "id": "veeam-vmce-plus-1.10-q0021",
+   "question": "Which approach correctly protects an encryption password used in a PowerShell job script?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/vbr_backup_server_ports.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.2",
+   "topic": "1.10",
    "type": "single"
   },
   {
    "answer": [
-    "A"
+    "C"
    ],
    "choices": [
     {
-     "explanation": "Correct. It stores the .vcache metadata that speeds up incremental runs.",
+     "explanation": "Incorrect. That needs Backup or Security Administrator.",
      "id": "A",
-     "text": "Cache repository for unstructured data backups"
+     "text": "Approving four-eyes requests"
     },
     {
-     "explanation": "Incorrect. The capacity tier is object storage.",
+     "explanation": "Incorrect. That is the Backup Operator.",
      "id": "B",
-     "text": "Capacity tier extent of a SOBR"
+     "text": "Starting and stopping jobs and exporting backups"
     },
     {
-     "explanation": "Incorrect. Archive repositories hold long-term versions in object storage.",
+     "explanation": "Correct. It cannot start or change jobs.",
      "id": "C",
-     "text": "Archive repository for file versions"
+     "text": "Read-only view of jobs and session details"
     },
     {
-     "explanation": "Incorrect. Configuration backups go to any repository not on the backup server.",
+     "explanation": "Incorrect. That is the Restore Operator.",
      "id": "D",
-     "text": "Configuration backup target"
+     "text": "Restoring files from backups"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Cache repository placement and file system affect how fast file share increments run.",
-   "id": "veeam-vmce-plus-1.2-q0014",
-   "question": "Which repository role should be kept close to the general-purpose proxy and, per Veeam guidance, not be placed on ReFS?",
+   "explanation": "Custom roles can also be created to give tailored permissions and access scopes.",
+   "id": "veeam-vmce-plus-1.10-q0022",
+   "question": "What does the Backup Viewer role allow?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/cache_repo.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/security_guidelines.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configure_roles.html"
    ],
    "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. It writes to tape devices.",
-     "id": "A",
-     "text": "Tape server"
-    },
-    {
-     "explanation": "Incorrect. It optimises WAN transfer for copy and replication.",
-     "id": "B",
-     "text": "WAN accelerator"
-    },
-    {
-     "explanation": "Incorrect. Gateways bridge repositories that cannot run Data Movers.",
-     "id": "C",
-     "text": "Gateway server"
-    },
-    {
-     "explanation": "Correct. Log shipping servers handle SQL logs, PostgreSQL WAL and Oracle archive logs.",
-     "id": "D",
-     "text": "Log shipping server"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Log backups enable point-in-time restores with Veeam Explorer.",
-   "id": "veeam-vmce-plus-1.2-q0015",
-   "question": "Which component sends Microsoft SQL Server transaction log backups and Oracle archive logs to the repository?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/log_shipping_server.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
+   "topic": "1.10",
    "type": "single"
   },
   {
@@ -1582,1474 +1940,160 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The database location does not affect mount traffic.",
+     "explanation": "Incorrect. It mounts disks; it does not manage detection.",
      "id": "A",
-     "text": "Move the configuration database to the remote site"
+     "text": "Veeam Mount Service"
     },
     {
-     "explanation": "Correct. Mounting near the repository keeps restore traffic local.",
+     "explanation": "Correct. It restarts daily at 12:00 AM and starts a new session.",
      "id": "B",
-     "text": "Assign the mount server role to a remote-site server"
+     "text": "Veeam Data Analyzer Service"
     },
     {
-     "explanation": "Incorrect. WAN acceleration is for copy and replication jobs, not file-level restore.",
+     "explanation": "Incorrect. It serves service providers.",
      "id": "C",
-     "text": "Enable a WAN accelerator pair for restore traffic"
+     "text": "Veeam Cloud Connect Service"
     },
     {
-     "explanation": "Incorrect. A Linux repository runs its own Data Mover; no gateway is needed.",
+     "explanation": "Incorrect. It deploys components to managed servers.",
      "id": "D",
-     "text": "Add a gateway server for the XFS repository"
+     "text": "Veeam Installer Service"
     }
    ],
-   "difficulty": "hard",
+   "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Help Center: locate the mount server in the same site as the repository to avoid cross-site traffic.",
-   "id": "veeam-vmce-plus-1.2-q0016",
-   "question": "A remote office has a Linux XFS repository and a slow WAN to HQ, where the backup server and its default mount server run. File-level restores from that repository are slow. What should be changed?",
+   "explanation": "The Data Analyzer Service checks for updates to the list of suspicious files and indicators, sends daily reports and starts scans when new data appears.",
+   "id": "veeam-vmce-plus-1.11-q0001",
+   "question": "Which VBR service manages malware detection and runs detection sessions?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/mount_server.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
    ],
    "source": "original",
-   "topic": "1.2",
+   "topic": "1.11",
    "type": "single"
   },
   {
    "answer": [
-    "C"
+    "B"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The console never talks to the database directly.",
+     "explanation": "Incorrect. VBR does not use this status.",
      "id": "A",
-     "text": "TCP 5432 on the database host"
+     "text": "Quarantined"
     },
     {
-     "explanation": "Incorrect. 6160 is the Installer Service.",
+     "explanation": "Correct. These methods mark workloads as Suspicious.",
      "id": "B",
-     "text": "TCP 6160 on the backup server"
+     "text": "Suspicious"
     },
     {
-     "explanation": "Correct. v13 lists TCP 443 from the console, web UI and Host Management PCs.",
+     "explanation": "Incorrect. Infected is set by signature or rule-based scans.",
      "id": "C",
-     "text": "TCP 443 on the backup server"
+     "text": "Infected"
     },
     {
-     "explanation": "Incorrect. 2049 is NFS for vPower.",
+     "explanation": "Incorrect. VBR does not delete flagged backups.",
      "id": "D",
-     "text": "TCP 2049 on the mount server"
+     "text": "Deleted"
     }
    ],
-   "difficulty": "hard",
+   "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Older versions used TCP 9392 for the console; always build rules from the Ports page of your exact build.",
-   "id": "veeam-vmce-plus-1.2-q0017",
-   "question": "Where does a Veeam Backup & Replication console on an admin PC connect in v13, according to the backup server port table?",
+   "explanation": "A signature-based scan can follow and either confirm the finding (Infected) or allow you to mark the point as Clean.",
+   "id": "veeam-vmce-plus-1.11-q0002",
+   "question": "Which malware status does VBR assign to a workload after inline entropy analysis or file system activity analysis finds signs of malware?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/vbr_backup_server_ports.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
    ],
    "source": "original",
-   "topic": "1.2",
+   "topic": "1.11",
    "type": "single"
   },
   {
    "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. All configuration and session data are read continuously.",
-     "id": "A",
-     "text": "It is only needed while a backup job is running"
-    },
-    {
-     "explanation": "Incorrect. It can be local or remote and should not share fate with backups.",
-     "id": "B",
-     "text": "It must run on the same disk as the default repository"
-    },
-    {
-     "explanation": "Correct. Backups can be re-imported or the DB restored from a configuration backup.",
-     "id": "C",
-     "text": "It holds metadata; losing it does not delete backups"
-    },
-    {
-     "explanation": "Incorrect. Deduplication data lives in the backup files, not the DB.",
-     "id": "D",
-     "text": "It stores a copy of every backup block for deduplication"
-    }
-   ],
-   "difficulty": "hard",
-   "domain": "1.0",
-   "explanation": "Protect it with an encrypted configuration backup to a repository not on the backup server.",
-   "id": "veeam-vmce-plus-1.2-q0018",
-   "question": "Which statement about the configuration database is correct?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/export_vbr_config.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D",
+    "C",
     "E"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Supported as an infrastructure server role.",
+     "explanation": "Incorrect. SNMP is a notification channel.",
      "id": "A",
-     "text": "VMware backup proxy"
+     "text": "SNMP trap analysis"
     },
     {
-     "explanation": "Incorrect. A dedicated hardened repository layout exists for the appliance.",
+     "explanation": "Incorrect. This is not a scan engine.",
      "id": "B",
-     "text": "Hardened repository"
+     "text": "Windows Event Forwarding"
     },
     {
-     "explanation": "Incorrect. Supported on the appliance.",
+     "explanation": "Correct. It is Veeam's signature-based engine.",
      "id": "C",
-     "text": "Mount server"
+     "text": "Veeam Threat Hunter"
     },
     {
-     "explanation": "Correct. Off-host proxy is a Windows role not offered on the appliance.",
+     "explanation": "Incorrect. It is a reporting feature.",
      "id": "D",
-     "text": "Off-host backup proxy for Hyper-V"
+     "text": "Veeam ONE Business View"
     },
     {
-     "explanation": "Correct. Tape server is not allowed on the appliance.",
+     "explanation": "Correct. YARA is a rule-based engine.",
      "id": "E",
-     "text": "Tape server"
+     "text": "YARA rules"
     }
    ],
-   "difficulty": "hard",
+   "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "NDMP server is the third role not allowed on a VIA.",
-   "id": "veeam-vmce-plus-1.2-q0019",
-   "question": "Which two roles may NOT be assigned to a Veeam Infrastructure Appliance? (Choose two.)",
+   "explanation": "Scan Backup can use Veeam Threat Hunter, third-party antivirus software or YARA.",
+   "id": "veeam-vmce-plus-1.11-q0003",
+   "question": "Which engines can Scan Backup use to check restore points? (Choose two.)",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/adding_via.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
    ],
    "source": "original",
-   "topic": "1.2",
+   "topic": "1.11",
    "type": "multiple"
   },
   {
    "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. SNMP is used for traps only.",
-     "id": "A",
-     "text": "An SNMP write interface for job changes"
-    },
-    {
-     "explanation": "Correct. v13 adds a web UI; Help Center documents 'Using Console' and 'Using Web UI' variants.",
-     "id": "B",
-     "text": "A web UI served by the backup server"
-    },
-    {
-     "explanation": "Incorrect. Jobs are not configured by file upload.",
-     "id": "C",
-     "text": "An FTP server for uploading job files"
-    },
-    {
-     "explanation": "Incorrect. No Telnet interface exists.",
-     "id": "D",
-     "text": "A Telnet command line on TCP 23"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "The PowerShell module and the REST API remain available for automation.",
-   "id": "veeam-vmce-plus-1.2-q0020",
-   "question": "Which interface does Veeam Backup & Replication v13 offer in addition to the Windows console for daily administration?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/vbr_backup_server_ports.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Credential errors produce guest processing failures, not resource waits.",
-     "id": "A",
-     "text": "The guest interaction proxy credentials"
-    },
-    {
-     "explanation": "Incorrect. Only two of eight repository slots are used.",
-     "id": "B",
-     "text": "The repository LNX-REPO01 task limit"
-    },
-    {
-     "explanation": "Incorrect. Nothing in the log points to the database.",
-     "id": "C",
-     "text": "The configuration database connection pool"
-    },
-    {
-     "explanation": "Correct. All four proxy slots are busy while the repository still has free slots.",
-     "id": "D",
-     "text": "The on-host proxy HV01 task limit"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Raise the proxy's concurrent tasks if CPU/RAM allow, or add another proxy.",
-   "id": "veeam-vmce-plus-1.2-q0021",
-   "question": "A backup job shows the following line repeatedly. Which component is the bottleneck to investigate first?\n```\n22:05:13  Waiting for backup infrastructure resources availability\n22:05:13  Proxy HV01 (onhost): 4 of 4 tasks in use\n22:05:13  Repository LNX-REPO01: 2 of 8 tasks in use\n```",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "scenario"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. It routes and masquerades traffic between the backup server and isolated VMs.",
-     "id": "A",
-     "text": "The virtual lab proxy appliance with masquerade networking"
-    },
-    {
-     "explanation": "Incorrect. WAN accelerators do not route lab traffic.",
-     "id": "B",
-     "text": "A WAN accelerator inside the isolated network"
-    },
-    {
-     "explanation": "Incorrect. The lab uses the same backup server and database.",
-     "id": "C",
-     "text": "A second configuration database for the lab"
-    },
-    {
-     "explanation": "Incorrect. Gateway servers bridge repositories, not lab networks.",
-     "id": "D",
-     "text": "A gateway server on the production network segment"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Isolated VMs keep production IPs; the proxy appliance translates masquerade addresses.",
-   "id": "veeam-vmce-plus-1.2-q0022",
-   "question": "Which component is the right choice to give an isolated SureBackup virtual lab connectivity on Hyper-V while preventing IP conflicts with production?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_job.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Encryption does not replace component deployment ports.",
-     "id": "A",
-     "text": "Enable network traffic encryption on the job"
-    },
-    {
-     "explanation": "Correct. Help Center notes 445/135/137/139 are not required with the Deployment Kit.",
-     "id": "B",
-     "text": "Install the Veeam Deployment Kit on that server"
-    },
-    {
-     "explanation": "Incorrect. Name resolution does not change port needs.",
-     "id": "C",
-     "text": "Use a DNS alias for the repository server"
-    },
-    {
-     "explanation": "Incorrect. Gateways still need managed-server ports.",
-     "id": "D",
-     "text": "Switch the repository to a gateway-only configuration"
-    }
-   ],
-   "difficulty": "hard",
-   "domain": "1.0",
-   "explanation": "The Deployment Kit lets you install Veeam components locally and pair with certificates.",
-   "id": "veeam-vmce-plus-1.2-q0023",
-   "question": "A security review wants to remove TCP 445 and 135 between the backup server and a Windows repository. Which v13 option makes those deployment ports unnecessary?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/vbr_ports.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.2",
-   "type": "single"
-  },
-  {
-   "answer": [
     "C"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. You cannot add third-party software or build it from your own distribution.",
+     "explanation": "Incorrect. Compression is a job setting.",
      "id": "A",
-     "text": "Ubuntu LTS with the Veeam repository added manually"
-    },
-    {
-     "explanation": "Incorrect. The appliance is not BSD-based.",
-     "id": "B",
-     "text": "FreeBSD with ZFS as the repository file system"
-    },
-    {
-     "explanation": "Correct. Veeam installs and updates the OS; you do not manage packages yourself.",
-     "id": "C",
-     "text": "Veeam JeOS, a Rocky Linux-based OS managed by Veeam"
-    },
-    {
-     "explanation": "Incorrect. The appliance is Linux-based; Windows remains a separate installation option.",
-     "id": "D",
-     "text": "Windows Server Core with a hardened image"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "Third-party software cannot be installed on the appliance, and it cannot be protected by third-party backup tools.",
-   "id": "veeam-vmce-plus-1.3-q0001",
-   "question": "On which operating system base is the Veeam Software Appliance built?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux_byb.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. 8443 is not the Host Management port.",
-     "id": "A",
-     "text": "8443"
-    },
-    {
-     "explanation": "Incorrect. 9419 is used by REST clients for Swagger.",
-     "id": "B",
-     "text": "9419"
-    },
-    {
-     "explanation": "Incorrect. 6160 is the Veeam Installer Service.",
-     "id": "C",
-     "text": "6160"
-    },
-    {
-     "explanation": "Correct. Example: https://vbr01.corp.example.com:10443.",
-     "id": "D",
-     "text": "10443"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "The backup server web UI and console use TCP 443; Host Management uses 10443.",
-   "id": "veeam-vmce-plus-1.3-q0002",
-   "question": "On which TCP port is the Veeam Host Management web UI of a Veeam Software Appliance reached?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_access.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. No such default account is created on the appliance.",
-     "id": "A",
-     "text": "administrator"
-    },
-    {
-     "explanation": "Correct. veeamadmin administers network, time, updates, users and maintenance.",
-     "id": "B",
-     "text": "veeamadmin"
-    },
-    {
-     "explanation": "Incorrect. Root is not used for daily administration.",
-     "id": "C",
-     "text": "root"
-    },
-    {
-     "explanation": "Incorrect. veeamso is the Security Officer account.",
-     "id": "D",
-     "text": "veeamso"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "veeamso exists only if a Security Officer was configured in the initial configuration wizard.",
-   "id": "veeam-vmce-plus-1.3-q0003",
-   "question": "What is the default Host Administrator account created during Veeam appliance installation?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_access.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. Accounts are locked after three failed logon attempts.",
-     "id": "A",
-     "text": "3"
-    },
-    {
-     "explanation": "Incorrect. Not the documented value.",
-     "id": "B",
-     "text": "5"
-    },
-    {
-     "explanation": "Incorrect. Not the documented value.",
-     "id": "C",
-     "text": "10"
-    },
-    {
-     "explanation": "Incorrect. Locking is enforced to slow brute-force attempts.",
-     "id": "D",
-     "text": "Accounts are never locked"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "Resetting a locked user is one of the requests a Security Officer approves.",
-   "id": "veeam-vmce-plus-1.3-q0004",
-   "question": "After how many failed logon attempts are Veeam appliance Host Management accounts locked?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_access.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Used by standalone agents and plug-ins; no interactive logon.",
-     "id": "A",
-     "text": "Service Account"
-    },
-    {
-     "explanation": "Incorrect. The Host Administrator submits these requests.",
-     "id": "B",
-     "text": "Host Administrator"
-    },
-    {
-     "explanation": "Correct. The Security Officer approves or declines Host Administrator requests.",
-     "id": "C",
-     "text": "Security Officer"
-    },
-    {
-     "explanation": "Incorrect. A read-only Veeam Backup & Replication role.",
-     "id": "D",
-     "text": "Backup Viewer"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "The Security Officer has no access to the TUI; it works in the Host Management web UI only.",
-   "id": "veeam-vmce-plus-1.3-q0005",
-   "question": "Which role can approve requests such as enabling SSH or disabling backup infrastructure lockdown on the appliance?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_so_manage_auth_requests.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B",
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. A local preference, not a protected request.",
-     "id": "A",
-     "text": "Change the TUI keyboard layout"
-    },
-    {
-     "explanation": "Correct. Root access is granted only after approval.",
-     "id": "B",
-     "text": "Grant temporary root shell access"
-    },
-    {
-     "explanation": "Incorrect. A Host Administrator can create and download it.",
-     "id": "C",
-     "text": "Download a support bundle"
-    },
-    {
-     "explanation": "Correct. Configuration restore, including migration from Windows, needs approval.",
-     "id": "D",
-     "text": "Restore the backup server configuration"
-    },
-    {
-     "explanation": "Incorrect. A per-user preference.",
-     "id": "E",
-     "text": "Change the web UI display language"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Other approval requests: stop a Veeam service, import configuration files, change domain membership, add a trusted certificate, FIPS mode.",
-   "id": "veeam-vmce-plus-1.3-q0006",
-   "question": "Which two requests require Security Officer approval on a Veeam Software Appliance? (Choose two.)",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_so_manage_auth_requests.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "multiple"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. Disabling lockdown is an approval request.",
-     "id": "A",
-     "text": "Lockdown stays on until the Security Officer approves"
-    },
-    {
-     "explanation": "Incorrect. A revoke request is the supported path.",
-     "id": "B",
-     "text": "Lockdown can only be disabled by reinstalling"
-    },
-    {
-     "explanation": "Incorrect. Immediate disable applies only without a Security Officer.",
-     "id": "C",
-     "text": "Lockdown is disabled immediately and an event is logged"
-    },
-    {
-     "explanation": "Incorrect. No restart is required.",
-     "id": "D",
-     "text": "The backup server restarts to reload the policy"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Enabling lockdown is immediate; disabling it is protected by the Security Officer.",
-   "id": "veeam-vmce-plus-1.3-q0007",
-   "question": "A Host Administrator enables backup infrastructure lockdown and later clicks Revoke. A Security Officer is configured. What happens?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_configure_lockdown.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Restores continue normally.",
-     "id": "A",
-     "text": "Restores performed by Restore Operators"
-    },
-    {
-     "explanation": "Correct. It blocks attackers from adding compromised servers.",
-     "id": "B",
-     "text": "Adding new Windows and Linux managed servers"
-    },
-    {
-     "explanation": "Incorrect. Job scheduling is unaffected.",
-     "id": "C",
-     "text": "Starting backup jobs outside the backup window"
-    },
-    {
-     "explanation": "Incorrect. Job settings are not covered by lockdown.",
-     "id": "D",
-     "text": "Changes to job retention settings"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Install any agents needed for remote data collection before enabling lockdown.",
-   "id": "veeam-vmce-plus-1.3-q0008",
-   "question": "What does backup infrastructure lockdown restrict?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_configure_lockdown.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Far below the documented minimum.",
-     "id": "A",
-     "text": "2 vCPU, 4 GB RAM and one disk of 60 GB"
-    },
-    {
-     "explanation": "Incorrect. Below the documented appliance minimum.",
-     "id": "B",
-     "text": "4 vCPU, 8 GB RAM and a single disk of at least 100 GB"
-    },
-    {
-     "explanation": "Incorrect. Possible for large sites but not the minimum.",
-     "id": "C",
-     "text": "16 vCPU, 64 GB RAM and four disks of 1 TB"
-    },
-    {
-     "explanation": "Correct. 6 vCPU is acceptable only up to 5 workloads; 20 GB RAM is recommended.",
-     "id": "D",
-     "text": "8 vCPU, 16 GB RAM and two disks of at least 240 GB"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Disk 1 holds JeOS, VBR, the configuration database and the Instant Recovery cache; disk 2 holds catalogs and backups.",
-   "id": "veeam-vmce-plus-1.3-q0009",
-   "question": "Which minimum hardware does the v13 Help Center list for a Veeam Software Appliance in general deployments?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/system_requirements_backup_server.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Unrelated to appliance logs.",
-     "id": "A",
-     "text": "Enterprise Manager, Configuration, Licensing"
-    },
-    {
-     "explanation": "Incorrect. Root shell needs approval and is not the supported method.",
-     "id": "B",
-     "text": "TUI root shell, by archiving /var/log with tar manually"
-    },
-    {
-     "explanation": "Incorrect. Veeam ONE does not create appliance support bundles.",
-     "id": "C",
-     "text": "Veeam ONE Client, Alarms view"
-    },
-    {
-     "explanation": "Correct. Select configuration database, application and appliance logs, then download.",
-     "id": "D",
-     "text": "Host Management web UI, Logs and Services, Logs tab"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "The console Export Logs wizard is the alternative for Veeam Backup & Replication logs.",
-   "id": "veeam-vmce-plus-1.3-q0010",
-   "question": "Where does a Host Administrator create a support bundle on the Veeam Software Appliance?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Access is time-based.",
-     "id": "A",
-     "text": "Until the next appliance reboot, then it expires"
-    },
-    {
-     "explanation": "Correct. The Security Officer can revoke it earlier by declining the request.",
-     "id": "B",
-     "text": "8 hours from the first shell start"
-    },
-    {
-     "explanation": "Incorrect. Activity timeouts do not revoke the grant.",
-     "id": "C",
-     "text": "15 minutes of inactivity"
-    },
-    {
-     "explanation": "Incorrect. Only appliances without a Security Officer give permanent access.",
-     "id": "D",
-     "text": "Permanently, once approved"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Root shell is available only on the local or virtual console, never through SSH.",
-   "id": "veeam-vmce-plus-1.3-q0011",
-   "question": "A Host Administrator gets approved TUI root shell access. How long does the access last?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_root_shell_access.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. It is a separate account with its own password and MFA.",
-     "id": "A",
-     "text": "It shares the password of veeamadmin"
-    },
-    {
-     "explanation": "Incorrect. It is not a backup operator.",
-     "id": "B",
-     "text": "It can run backup jobs in the backup console"
-    },
-    {
-     "explanation": "Correct. It has no access to the TUI.",
-     "id": "C",
-     "text": "It can log on only to the Host Management web UI"
-    },
-    {
-     "explanation": "Incorrect. It exists only if configured in the initial wizard.",
-     "id": "D",
-     "text": "It is created automatically on every appliance and can be skipped later"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Skipping the Security Officer at setup cannot be undone without reinstalling the appliance.",
-   "id": "veeam-vmce-plus-1.3-q0012",
-   "question": "Which statement about the Security Officer account is correct?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_configure_users.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. It authenticates agents/plug-ins and does not require password rotation.",
-     "id": "A",
-     "text": "Service Account"
-    },
-    {
-     "explanation": "Incorrect. Users are console users for backup and restore.",
-     "id": "B",
-     "text": "User"
-    },
-    {
-     "explanation": "Incorrect. Approves requests in the web UI.",
-     "id": "C",
-     "text": "Security Officer"
-    },
-    {
-     "explanation": "Incorrect. Administers the appliance interactively.",
-     "id": "D",
-     "text": "Host Administrator"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Use the User role for console users when the appliance is not domain-joined.",
-   "id": "veeam-vmce-plus-1.3-q0013",
-   "question": "Which account type on the appliance provides credentials for standalone agents and plug-ins and cannot log on interactively?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_configure_users.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. No automatic reinstall occurs.",
-     "id": "A",
-     "text": "The appliance reinstalls itself from the ISO"
-    },
-    {
-     "explanation": "Correct. Immutability depends on trusted time.",
-     "id": "B",
-     "text": "Services stop until it is reset in the TUI"
-    },
-    {
-     "explanation": "Incorrect. Immutability is never released by a clock event.",
-     "id": "C",
-     "text": "All immutable backups are unlocked"
-    },
-    {
-     "explanation": "Incorrect. No silent correction is made.",
-     "id": "D",
-     "text": "The clock is silently corrected from time.nist.gov again"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Reset is in the TUI: Host configuration > Reset time shift protection. Use reliable internal NTP sources.",
-   "id": "veeam-vmce-plus-1.3-q0014",
-   "question": "What happens when the appliance detects a large jump of the system clock (time shift protection)?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_reset_time_shift.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. Restore them on a new appliance with Security Officer approval.",
-     "id": "A",
-     "text": "Encrypted configuration backups"
-    },
-    {
-     "explanation": "Incorrect. Not supported for backing up or restoring the appliance.",
-     "id": "B",
-     "text": "A second appliance backing it up with a VM job"
-    },
-    {
-     "explanation": "Incorrect. Help Center states the appliance cannot be protected by Veeam Agent for Linux.",
-     "id": "C",
-     "text": "Veeam Agent for Linux installed on the appliance"
-    },
-    {
-     "explanation": "Incorrect. Third-party software cannot be installed or used for backup.",
-     "id": "D",
-     "text": "A third-party file-level backup agent"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "The High Availability cluster feature can further reduce appliance downtime.",
-   "id": "veeam-vmce-plus-1.3-q0015",
-   "question": "Which method is supported for protecting the Veeam Software Appliance itself?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux_byb.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/export_vbr_config.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Moving platforms is a migration, not an in-place upgrade.",
-     "id": "A",
-     "text": "The Windows server can be upgraded in place to the appliance"
-    },
-    {
-     "explanation": "Incorrect. Encryption is recommended and keeps stored credentials.",
-     "id": "B",
-     "text": "Only unencrypted configuration backups can be imported"
-    },
-    {
-     "explanation": "Correct. Configuration restore, including migration, is an approval request.",
-     "id": "C",
-     "text": "Restore needs Security Officer approval on the appliance"
-    },
-    {
-     "explanation": "Incorrect. The source jobs must not keep writing to the same backups.",
-     "id": "D",
-     "text": "Jobs keep running on both servers after migration"
-    }
-   ],
-   "difficulty": "hard",
-   "domain": "1.0",
-   "explanation": "Use the Migration Tool or a configuration restore via Host Management; same build on both sides.",
-   "id": "veeam-vmce-plus-1.3-q0016",
-   "question": "An engineer must move from a Windows-based backup server to a Veeam Software Appliance. Which statement is correct?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_so_manage_auth_requests.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Not required.",
-     "id": "A",
-     "text": "The appliance is reinstalled in domain mode"
-    },
-    {
-     "explanation": "Incorrect. Domain join is done in Host Management.",
-     "id": "B",
-     "text": "SSH is enabled for the domain join script"
-    },
-    {
-     "explanation": "Incorrect. Lockdown is unrelated to domain membership.",
-     "id": "C",
-     "text": "Lockdown is disabled for 24 hours"
-    },
-    {
-     "explanation": "Correct. Changing domain membership is a protected request.",
-     "id": "D",
-     "text": "The Security Officer approves the change"
-    }
-   ],
-   "difficulty": "hard",
-   "domain": "1.0",
-   "explanation": "Note that trusted domain authentication is not supported on the appliance.",
-   "id": "veeam-vmce-plus-1.3-q0017",
-   "question": "The appliance must be joined to a domain. What must happen first if a Security Officer is configured?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_so_manage_auth_requests.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux_byb.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. Timezone is a Host Administrator setting, not an approval request.",
-     "id": "A",
-     "text": "Change timezone to Europe/Berlin"
-    },
-    {
-     "explanation": "Incorrect. Adding trusted certificates is an approval request.",
-     "id": "B",
-     "text": "Add trusted certificate"
-    },
-    {
-     "explanation": "Incorrect. Stopping a Veeam service is an approval request.",
-     "id": "C",
-     "text": "Stop service VeeamBackupSvc on this host"
-    },
-    {
-     "explanation": "Incorrect. Enabling SSH is an approval request.",
-     "id": "D",
-     "text": "Enable SSH for remote troubleshooting"
-    }
-   ],
-   "difficulty": "hard",
-   "domain": "1.0",
-   "explanation": "Know the protected list: SSH, stop service, root access, locked user reset, config import, domain, SO add, HA, lockdown off, certificates, network storage, FIPS, config restore.",
-   "id": "veeam-vmce-plus-1.3-q0018",
-   "question": "A Host Administrator sees the requests below in Host Management. Which one can the Security Officer NOT process from this list because it is not an approval request?\n```\nRequest                                   Status\nEnable SSH for remote troubleshooting    Pending\nAdd trusted certificate                   Pending\nStop service VeeamBackupSvc on this host Pending\nChange timezone to Europe/Berlin          ?\n```",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_so_manage_auth_requests.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_change_timezone.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "scenario"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. SSD is preferred.",
-     "id": "A",
-     "text": "An HDD to save SSD endurance"
-    },
-    {
-     "explanation": "Incorrect. Selection is by type and size.",
-     "id": "B",
-     "text": "The disk with the lowest SCSI ID regardless of size"
-    },
-    {
-     "explanation": "Incorrect. The larger disk is used for data.",
-     "id": "C",
-     "text": "Always the largest disk"
-    },
-    {
-     "explanation": "Correct. Disk selection logic prefers SSD and the smaller disk for the system.",
-     "id": "D",
-     "text": "The SSD over an HDD, and the smaller of the two"
-    }
-   ],
-   "difficulty": "hard",
-   "domain": "1.0",
-   "explanation": "Disk 1 also holds the configuration database and Instant Recovery cache, so SSD matters.",
-   "id": "veeam-vmce-plus-1.3-q0019",
-   "question": "Which disk does the Veeam Software Appliance automatically select for the operating system when two disks are present?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/system_requirements_backup_server.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Storage-level modes are not listed for the appliance.",
-     "id": "A",
-     "text": "Direct SAN access and Direct NFS access"
-    },
-    {
-     "explanation": "Correct. Hot-add must be enabled in Host Management.",
-     "id": "B",
-     "text": "Network and Virtual Appliance (hot-add)"
-    },
-    {
-     "explanation": "Incorrect. Not listed for the appliance.",
-     "id": "C",
-     "text": "Direct NFS only"
-    },
-    {
-     "explanation": "Incorrect. It supports two transport modes.",
-     "id": "D",
-     "text": "None; it cannot act as a VMware proxy"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Virtual Appliance mode is enabled under Managing Virtual Appliance Mode in Host Management.",
-   "id": "veeam-vmce-plus-1.3-q0020",
-   "question": "Which transport modes does the Veeam Software Appliance support as a VMware backup proxy?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux_byb.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. FIPS mode does not permit third-party software.",
-     "id": "A",
-     "text": "Allowed if FIPS mode is enabled first"
-    },
-    {
-     "explanation": "Incorrect. Root access is for troubleshooting only.",
-     "id": "B",
-     "text": "Allowed after the Security Officer approves root access"
-    },
-    {
-     "explanation": "Correct. The appliance is a Veeam-managed image.",
-     "id": "C",
-     "text": "Not possible: third-party software cannot be installed"
-    },
-    {
-     "explanation": "Incorrect. Disk location does not change the rule.",
-     "id": "D",
-     "text": "Allowed only on the second data disk"
-    }
-   ],
-   "difficulty": "hard",
-   "domain": "1.0",
-   "explanation": "Hardening comes from the managed OS, lockdown, MFA and Security Officer controls rather than extra agents.",
-   "id": "veeam-vmce-plus-1.3-q0021",
-   "question": "A company wants to install an EDR agent from its security vendor on the Veeam Software Appliance. What is the supported position?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux_byb.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Lockdown blocks adding new managed servers; disabling it is a Security Officer approval request.",
-   "id": "veeam-vmce-plus-1.3-q0022",
-   "model_answer": "1. Sign in to Veeam Host Management (https://<appliance>:10443) as a Host Administrator (veeamadmin) with MFA.\n2. Open Backup Infrastructure in the management pane.\n3. In Backup Infrastructure Lockdown click Submit Request - lockdown is enabled immediately.\n4. Install any agents needed for remote data collection before enabling it.\n5. To disable: click Revoke. Because a Security Officer exists, the request waits until veeamso signs in to the web UI, opens Overview and approves it.\n6. Verify in the console that adding a new Windows/Linux managed server is blocked while lockdown is on.",
-   "question": "Describe the steps to enable backup infrastructure lockdown on a Veeam Software Appliance and explain how it is later disabled when a Security Officer exists.",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_configure_lockdown.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "config-task"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Veeam ONE does not configure appliances.",
-     "id": "A",
-     "text": "Only through Veeam ONE Client"
-    },
-    {
-     "explanation": "Incorrect. Enterprise Manager does not deploy the appliance.",
-     "id": "B",
-     "text": "In Enterprise Manager, Configuration view"
-    },
-    {
-     "explanation": "Incorrect. SSH is disabled by default.",
-     "id": "C",
-     "text": "Only through an SSH session as root"
-    },
-    {
-     "explanation": "Correct. Both initial configuration paths are documented.",
-     "id": "D",
-     "text": "In the web UI or the text-based UI (TUI)"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "Initial configuration sets host users, MFA, the optional Security Officer, network and time settings.",
-   "id": "veeam-vmce-plus-1.3-q0023",
-   "question": "Where is the initial configuration of a freshly installed Veeam Software Appliance performed?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux_initial_config.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.3",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Not the default.",
-     "id": "A",
-     "text": "30 days"
-    },
-    {
-     "explanation": "Correct. Help Center: by default restore points for the last 7 days are kept.",
-     "id": "B",
-     "text": "7 days"
-    },
-    {
-     "explanation": "Incorrect. Long-term retention uses GFS.",
-     "id": "C",
-     "text": "1 year"
-    },
-    {
-     "explanation": "Incorrect. Point-based retention is deprecated for new jobs in v13.",
-     "id": "D",
-     "text": "14 restore points"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "In v13 new jobs use days only; at least 3 restore points are always kept.",
-   "id": "veeam-vmce-plus-1.4-q0001",
-   "question": "In Veeam Backup & Replication v13, what is the default short-term retention for a new backup job?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/retention_policy.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.4",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "D"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Backup metadata file.",
-     "id": "A",
-     "text": ".vbm"
-    },
-    {
-     "explanation": "Incorrect. Reverse incremental rollback file.",
-     "id": "B",
-     "text": ".vrb"
-    },
-    {
-     "explanation": "Incorrect. Forward incremental file.",
-     "id": "C",
-     "text": ".vib"
-    },
-    {
-     "explanation": "Correct. A .vbk contains a full image of the machine at that point.",
-     "id": "D",
-     "text": ".vbk"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": ".vlb files hold transaction log backups.",
-   "id": "veeam-vmce-plus-1.4-q0002",
-   "question": "Which file extension represents a full backup in a Veeam backup chain?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/retention_policy.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.4",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. The copy has its own retention and target.",
-     "id": "A",
-     "text": "Copy existing backups to other storage"
-    },
-    {
-     "explanation": "Incorrect. A copy job copies; the source chain stays.",
-     "id": "B",
-     "text": "Move backups and delete them from the source repository"
-    },
-    {
-     "explanation": "Incorrect. That is a replication job.",
-     "id": "C",
-     "text": "Replicate VMs to a standby host in a ready-to-run state"
+     "text": "Compress backups for long-term storage"
     },
     {
      "explanation": "Incorrect. That is SureBackup.",
+     "id": "B",
+     "text": "Check that a VM boots in a lab"
+    },
+    {
+     "explanation": "Correct. It can also search for sensitive data.",
+     "id": "C",
+     "text": "Find the last clean restore point"
+    },
+    {
+     "explanation": "Incorrect. That is backup copy.",
      "id": "D",
-     "text": "Verify that backups boot in an isolated lab"
+     "text": "Copy backups to a second site"
     }
    ],
    "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Backup copy jobs are the standard way to meet the 3 and the offsite 1 of 3-2-1.",
-   "id": "veeam-vmce-plus-1.4-q0003",
-   "question": "What is the main purpose of a backup copy job?",
+   "explanation": "Scan Backup helps after an attack, including when the date of the attack is unknown.",
+   "id": "veeam-vmce-plus-1.11-q0004",
+   "question": "What is the main purpose of the Scan Backup feature?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
    ],
    "source": "original",
-   "topic": "1.4",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Not a backup copy mode.",
-     "id": "A",
-     "text": "Scheduled synthetic copy"
-    },
-    {
-     "explanation": "Incorrect. Periodic mode copies the latest point on a schedule.",
-     "id": "B",
-     "text": "Periodic copy"
-    },
-    {
-     "explanation": "Correct. Immediate (mirroring) mode follows source jobs and can include log backups.",
-     "id": "C",
-     "text": "Immediate copy"
-    },
-    {
-     "explanation": "Incorrect. Not a backup copy mode.",
-     "id": "D",
-     "text": "Reverse copy"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "Periodic copy suits low-bandwidth links or GFS-only archive copies.",
-   "id": "veeam-vmce-plus-1.4-q0004",
-   "question": "Which backup copy mode copies each new restore point as soon as it appears in the source repository?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.4",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Not the default.",
-     "id": "A",
-     "text": "None"
-    },
-    {
-     "explanation": "Correct. Optimal balances size and proxy CPU.",
-     "id": "B",
-     "text": "Optimal"
-    },
-    {
-     "explanation": "Incorrect. Highest CPU cost; not the default.",
-     "id": "C",
-     "text": "Extreme"
-    },
-    {
-     "explanation": "Incorrect. Higher levels cost more proxy CPU.",
-     "id": "D",
-     "text": "High"
-    }
-   ],
-   "difficulty": "easy",
-   "domain": "1.0",
-   "explanation": "Storage optimization default is a 1 MB block size; a new block size takes effect after the next active full.",
-   "id": "veeam-vmce-plus-1.4-q0005",
-   "question": "What is the default compression level of a new backup job?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_storage_hv.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.4",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "A"
-   ],
-   "choices": [
-    {
-     "explanation": "Correct. Immediate copy can copy log backups when enabled in job settings.",
-     "id": "A",
-     "text": "Include transaction log backups"
-    },
-    {
-     "explanation": "Incorrect. Periodic copy only copies the latest restore point on a schedule.",
-     "id": "B",
-     "text": "Periodic copy mode with a 15-minute interval"
-    },
-    {
-     "explanation": "Incorrect. Indexing is for file search.",
-     "id": "C",
-     "text": "Guest file system indexing on the source job"
-    },
-    {
-     "explanation": "Incorrect. GFS does not affect log backup copying.",
-     "id": "D",
-     "text": "GFS yearly retention on the backup copy job"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Transaction log copy is only supported in immediate mode.",
-   "id": "veeam-vmce-plus-1.4-q0006",
-   "question": "Which backup copy job setting must be enabled so that log backups of SQL Server databases are also copied in immediate copy mode?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.4",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Transforms the full on every run; not supported.",
-     "id": "A",
-     "text": "Reverse incremental"
-    },
-    {
-     "explanation": "Incorrect. Merges into the full are impossible on immutable files.",
-     "id": "B",
-     "text": "Forever forward incremental without fulls"
-    },
-    {
-     "explanation": "Correct. Immutable files cannot be merged or transformed.",
-     "id": "C",
-     "text": "Forward incremental with periodic fulls"
-    },
-    {
-     "explanation": "Incorrect. Immutability starts when files are written.",
-     "id": "D",
-     "text": "Any method, because immutability starts after retention"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Plan capacity for multiple full chains; fast clone on XFS keeps synthetic fulls small.",
-   "id": "veeam-vmce-plus-1.4-q0007",
-   "question": "A backup job targets a hardened repository. Which backup method is required?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.4",
+   "topic": "1.11",
    "type": "single"
   },
   {
@@ -3058,76 +2102,37 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. No reinstall is needed.",
+     "explanation": "Incorrect. Veeam ONE does not mount backups.",
      "id": "A",
-     "text": "It requires reinstalling the Veeam Data Mover"
+     "text": "On the Veeam ONE server"
     },
     {
-     "explanation": "Incorrect. Rescans do not change block size.",
+     "explanation": "Incorrect. Scans use backups, not production.",
      "id": "B",
-     "text": "It is applied only when the repository is rescanned"
+     "text": "On the production VM"
     },
     {
-     "explanation": "Incorrect. Block size is unrelated to encryption.",
+     "explanation": "Incorrect. EM is not used for scans.",
      "id": "C",
-     "text": "It needs a new encryption password"
+     "text": "On the Enterprise Manager server"
     },
     {
-     "explanation": "Correct. Existing chains keep their block size.",
+     "explanation": "Correct. The Veeam Mount Service mounts the disks there.",
      "id": "D",
-     "text": "It applies only after the next active full"
+     "text": "On the mount server"
     }
    ],
-   "difficulty": "medium",
+   "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Larger blocks (4 MB) reduce metadata for large-scale or object storage targets; default is 1 MB.",
-   "id": "veeam-vmce-plus-1.4-q0008",
-   "question": "Why does changing the storage optimization block size on an existing job not take effect immediately?",
+   "explanation": "On Windows the path is C:\\VeeamFLR\\<machinename>; on Linux, /tmp/Veeam.Mount.FS/<UUID>.",
+   "id": "veeam-vmce-plus-1.11-q0005",
+   "question": "Where does VBR mount machine disks for a YARA or Threat Hunter scan?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_storage_hv.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
    ],
    "source": "original",
-   "topic": "1.4",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Intervals are counted from midnight.",
-     "id": "A",
-     "text": "From the moment the job was created"
-    },
-    {
-     "explanation": "Incorrect. Not used for scheduling.",
-     "id": "B",
-     "text": "From the backup server boot time"
-    },
-    {
-     "explanation": "Correct. Runs at 12:00 AM, 4:00 AM, 8:00 AM and so on.",
-     "id": "C",
-     "text": "From 12:00 AM"
-    },
-    {
-     "explanation": "Incorrect. That describes 'Continuously'.",
-     "id": "D",
-     "text": "From the end of the previous session"
-    }
-   ],
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "With permitted hours, the job runs immediately when the denied interval ends, then on schedule.",
-   "id": "veeam-vmce-plus-1.4-q0009",
-   "question": "A job is set to 'Periodically every 4 hours'. When does Veeam Backup & Replication start counting the interval?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_schedule_hv.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.4",
+   "topic": "1.11",
    "type": "single"
   },
   {
@@ -3136,83 +2141,1395 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Retries are independent of the schedule type.",
+     "explanation": "Incorrect. No client pop-ups are sent.",
      "id": "A",
-     "text": "'Daily at this time'; it disables automatic retries"
+     "text": "Desktop pop-ups on every client"
     },
     {
-     "explanation": "Correct. A long or failed job pushes back every job after it.",
+     "explanation": "Correct. They are an optional notification method.",
      "id": "B",
-     "text": "'After this job'; a delayed job delays the whole chain"
+     "text": "SNMP traps"
     },
     {
-     "explanation": "Incorrect. Continuous scheduling restarts the same job only.",
+     "explanation": "Incorrect. No fax option exists.",
      "id": "C",
-     "text": "'Continuously'; it blocks all other jobs on the server"
+     "text": "Fax to the security team"
     },
     {
-     "explanation": "Incorrect. Monthly schedules still follow retention.",
+     "explanation": "Incorrect. SMS is not a built-in channel.",
      "id": "D",
-     "text": "'Monthly at this time'; it ignores retention settings"
+     "text": "SMS to the backup administrator"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Immediate reports are consolidated if several events occur within 10 seconds.",
+   "id": "veeam-vmce-plus-1.11-q0006",
+   "question": "Besides email reports, which channel can VBR use for malware detection notifications?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is the Incident API.",
+     "id": "A",
+     "text": "It calls an external EDR API"
+    },
+    {
+     "explanation": "Incorrect. That is Scan Backup or Secure Restore.",
+     "id": "B",
+     "text": "It mounts the backup and runs antivirus"
+    },
+    {
+     "explanation": "Incorrect. It examines block data, not logs.",
+     "id": "C",
+     "text": "It reads Windows event logs inside the guest through the runtime process"
+    },
+    {
+     "explanation": "Correct. Indexes are compared between points.",
+     "id": "D",
+     "text": "It analyses data block metadata and saves a ransomware index"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Prefer start times plus resource scheduling over long chains.",
-   "id": "veeam-vmce-plus-1.4-q0010",
-   "question": "Which schedule option chains a job so it runs after another job finishes, and what is its drawback?",
+   "explanation": "RIDX files per disk record encrypted data, file types, onion addresses and ransomware notes; the Data Analyzer compares them with earlier points.",
+   "id": "veeam-vmce-plus-1.11-q0007",
+   "question": "How does inline entropy analysis work during a backup job?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_schedule_hv.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
    ],
    "source": "original",
-   "topic": "1.4",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The windows are 25 hours and 30 days.",
+     "id": "A",
+     "text": "The latest point from the previous week"
+    },
+    {
+     "explanation": "Incorrect. No reference image is used.",
+     "id": "B",
+     "text": "A clean reference image that the administrator uploads for each machine"
+    },
+    {
+     "explanation": "Incorrect. Comparison uses recent points.",
+     "id": "C",
+     "text": "The first full backup ever created"
+    },
+    {
+     "explanation": "Correct. If none, the nearest point within 30 days.",
+     "id": "D",
+     "text": "The earliest point created in the last 25 hours"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "If no previous RIDX file exists, a full disk read creates one; the first RIDX is used as a baseline and not analysed.",
+   "id": "veeam-vmce-plus-1.11-q0008",
+   "question": "In inline scan, which restore point is a new point compared with?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is a monitoring metric.",
+     "id": "A",
+     "text": "CPU spikes on the host"
+    },
+    {
+     "explanation": "Incorrect. Logon events are not indexing data.",
+     "id": "B",
+     "text": "Failed logons in Active Directory"
+    },
+    {
+     "explanation": "Incorrect. Hardware changes are not in the index.",
+     "id": "C",
+     "text": "Changes to the VM hardware version"
+    },
+    {
+     "explanation": "Correct. Mass deletes and renames are signs of attack.",
+     "id": "D",
+     "text": "Many deleted files or extension changes"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "It also checks indicators of compromise and marks workloads as Suspicious, which can trigger a signature-based scan.",
+   "id": "veeam-vmce-plus-1.11-q0009",
+   "question": "Which pattern in indexing data does file system activity analysis treat as a sign of malware?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Points are never deleted.",
+     "id": "A",
+     "text": "Deletes Suspicious restore points"
+    },
+    {
+     "explanation": "Incorrect. Data is not uploaded.",
+     "id": "B",
+     "text": "Sends a copy of the restore point to Veeam Support for analysis"
+    },
+    {
+     "explanation": "Incorrect. Jobs are not disabled.",
+     "id": "C",
+     "text": "Disables the backup job"
+    },
+    {
+     "explanation": "Correct. Results confirm or clear the event.",
+     "id": "D",
+     "text": "Starts a Scan Backup on Suspicious points automatically"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "If malware is found, the point is marked Infected; if not, an Informative event is created and the point can be marked Clean.",
+   "id": "veeam-vmce-plus-1.11-q0010",
+   "question": "What does the option \"Perform signature-based scan when malware event appears\" do?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The status carries forward.",
+     "id": "A",
+     "text": "They are marked Suspicious until the workload is marked clean"
+    },
+    {
+     "explanation": "Incorrect. There is no quarantine move.",
+     "id": "B",
+     "text": "They are moved to a separate quarantine repository until reviewed"
+    },
+    {
+     "explanation": "Incorrect. Backups continue.",
+     "id": "C",
+     "text": "They are not created; the job stops"
+    },
+    {
+     "explanation": "Incorrect. Status does not reset automatically.",
+     "id": "D",
+     "text": "They are marked Clean"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Backup copy and tape jobs that include the workload are also marked until an administrator changes the status.",
+   "id": "veeam-vmce-plus-1.11-q0011",
+   "question": "What happens to later restore points of a workload marked Suspicious?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It can trigger a quick backup.",
+     "id": "A",
+     "text": "Security tools to report malware events to VBR"
+    },
+    {
+     "explanation": "Incorrect. That is a different API.",
+     "id": "B",
+     "text": "Tenants to manage Cloud Connect"
+    },
+    {
+     "explanation": "Incorrect. Support cases use the Veeam portal.",
+     "id": "C",
+     "text": "Users to open support cases"
+    },
+    {
+     "explanation": "Incorrect. VBR does not update endpoints.",
+     "id": "D",
+     "text": "VBR to push new antivirus signatures to protected endpoints"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Quick backup on external events is supported for vSphere and Hyper-V VMs and Veeam Agent for Windows and Linux.",
+   "id": "veeam-vmce-plus-1.11-q0012",
+   "question": "What does the Veeam Incident API allow?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
    "type": "single"
   },
   {
    "answer": [
     "A",
-    "E"
+    "C"
    ],
    "choices": [
     {
-     "explanation": "Correct. Copies choose their own target and transport.",
+     "explanation": "Correct. For example with network adapters disconnected.",
      "id": "A",
-     "text": "Target repository and data path (direct or WAN accelerator)"
+     "text": "The machine is restored with restrictions"
     },
     {
-     "explanation": "Incorrect. Copies read existing backups, not hypervisors.",
+     "explanation": "Incorrect. Files are not emailed.",
      "id": "B",
-     "text": "The hypervisor snapshot method"
+     "text": "The infected files are emailed to the admin"
     },
     {
-     "explanation": "Incorrect. Guest processing belongs to the source backup job.",
+     "explanation": "Correct. One option is to stop the restore.",
      "id": "C",
-     "text": "The guest processing credentials of the source VMs"
+     "text": "The restore is aborted"
     },
     {
-     "explanation": "Incorrect. CBT/RCT is used by the source job.",
+     "explanation": "Incorrect. Production is not changed.",
      "id": "D",
-     "text": "The change block tracking mode of the source job"
+     "text": "The production VM is shut down"
     },
     {
-     "explanation": "Correct. Copies have their own retention.",
+     "explanation": "Incorrect. Backups are not modified.",
      "id": "E",
-     "text": "Short-term retention and GFS on the target"
+     "text": "The backup file is cleaned and restored"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "A backup copy is a different storage and retention policy for the same restore points.",
-   "id": "veeam-vmce-plus-1.4-q0011",
-   "question": "Which two settings are configured on the backup copy job itself, independent of the source job? (Choose two.)",
+   "explanation": "VBR also creates a malware detection event and marks the objects as Infected.",
+   "id": "veeam-vmce-plus-1.11-q0013",
+   "question": "What are the Secure Restore outcomes when malware is found? (Choose two.)",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_gfs.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
    ],
    "source": "original",
-   "topic": "1.4",
+   "topic": "1.11",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It manages tape tasks.",
+     "id": "A",
+     "text": "Tape Operator"
+    },
+    {
+     "explanation": "Correct. Other roles can only view events and statuses.",
+     "id": "B",
+     "text": "Backup Administrator"
+    },
+    {
+     "explanation": "Incorrect. It has read-only access.",
+     "id": "C",
+     "text": "Backup Viewer"
+    },
+    {
+     "explanation": "Incorrect. It restores data only.",
+     "id": "D",
+     "text": "Restore Operator"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Users with other roles can view malware detection events and Suspicious or Infected workloads.",
+   "id": "veeam-vmce-plus-1.11-q0014",
+   "question": "Which role has full access to malware detection functions in VBR?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. There is a stated limit.",
+     "id": "A",
+     "text": "Unlimited"
+    },
+    {
+     "explanation": "Incorrect. The limit is lower.",
+     "id": "B",
+     "text": "Ten"
+    },
+    {
+     "explanation": "Correct. This limit applies to proactive scans.",
+     "id": "C",
+     "text": "Five"
+    },
+    {
+     "explanation": "Incorrect. The limit is higher.",
+     "id": "D",
+     "text": "One"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "For machine backups, the mount server must support the guest file system to scan properly.",
+   "id": "veeam-vmce-plus-1.11-q0015",
+   "question": "How many signature-based scan sessions can run at the same time per mount server?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Then restore from it.",
+     "id": "A",
+     "text": "Scan earlier points to find the last clean one"
+    },
+    {
+     "explanation": "Incorrect. That ignores the evidence.",
+     "id": "B",
+     "text": "Mark FS02 as clean and restore the 12-18 point to the original location"
+    },
+    {
+     "explanation": "Incorrect. That could bring back malware.",
+     "id": "C",
+     "text": "Restore 12-18 with network on"
+    },
+    {
+     "explanation": "Incorrect. Deleting removes the clean points too.",
+     "id": "D",
+     "text": "Delete all FS02 backups"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "Malware detection event  2026-12-18 02:14\n  Workload: FS02   Method: File system activity analysis\n  Detail: Bulk file renaming (.lck), ransom note README_RESTORE.txt\n  Status: Suspicious\nRestore points: 12-18 (Suspicious), 12-17, 12-16, 12-15\n",
+   "explanation": "Use Scan Backup in last-clean-point mode or Secure Restore to confirm a clean point before recovery.",
+   "id": "veeam-vmce-plus-1.11-q0016",
+   "question": "Refer to the exhibit. What is the best next step?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. No event is created.",
+     "id": "A",
+     "text": "Disks cannot be mounted; the session ends with Warning"
+    },
+    {
+     "explanation": "Incorrect. Job encryption differs from guest encryption.",
+     "id": "B",
+     "text": "VBR decrypts the disks with the job password"
+    },
+    {
+     "explanation": "Incorrect. It is not marked clean.",
+     "id": "C",
+     "text": "The point is marked Clean automatically"
+    },
+    {
+     "explanation": "Incorrect. No event is created.",
+     "id": "D",
+     "text": "The point is marked Infected"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "A KB article explains how to exclude machines with encrypted disks from the signature scan scope.",
+   "id": "veeam-vmce-plus-1.11-q0017",
+   "question": "A restore point contains BitLocker-encrypted disks. What happens during a proactive signature-based scan?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Backups are not changed.",
+     "id": "A",
+     "text": "Matches are deleted from the backup"
+    },
+    {
+     "explanation": "Incorrect. The rule still runs.",
+     "id": "B",
+     "text": "The rule is ignored"
+    },
+    {
+     "explanation": "Correct. The tag suppresses events.",
+     "id": "C",
+     "text": "No event is created; the session ends with Warning"
+    },
+    {
+     "explanation": "Incorrect. No event or Infected mark is created.",
+     "id": "D",
+     "text": "The workload is marked Infected silently, without an event in the console"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Rules for sensitive data searches end with Failed (found) or Success (not found) without creating events.",
+   "id": "veeam-vmce-plus-1.11-q0018",
+   "question": "A YARA rule carries the SuppressMalwareDetectionNotification tag. What happens when it matches during Scan Backup?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. No attack happened.",
+     "id": "A",
+     "text": "Restore all VMs to the day before"
+    },
+    {
+     "explanation": "Incorrect. Clean data would be lost.",
+     "id": "B",
+     "text": "Delete the flagged restore points"
+    },
+    {
+     "explanation": "Correct. A false positive can be cleared.",
+     "id": "C",
+     "text": "Investigate, then mark the points as clean"
+    },
+    {
+     "explanation": "Incorrect. That removes protection.",
+     "id": "D",
+     "text": "Disable all malware detection methods permanently on the backup server"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Legitimate mass changes such as enabling encryption at rest can look like ransomware. Exclusions can be set for affected workloads.",
+   "id": "veeam-vmce-plus-1.11-q0019",
+   "question": "After a large planned data migration, many restore points are flagged Suspicious by inline scan. What should the administrator do?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That happens on new installs.",
+     "id": "A",
+     "text": "Veeam Threat Hunter replaces it as the default engine"
+    },
+    {
+     "explanation": "Incorrect. An engine is selected.",
+     "id": "B",
+     "text": "No engine; scans are disabled"
+    },
+    {
+     "explanation": "Correct. Kept for backwards compatibility.",
+     "id": "C",
+     "text": "Third-party antivirus stays default"
+    },
+    {
+     "explanation": "Incorrect. YARA is not the default engine.",
+     "id": "D",
+     "text": "YARA becomes the default"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The Threat Hunter service is installed on mount servers after the upgrade; new installations default to Threat Hunter.",
+   "id": "veeam-vmce-plus-1.11-q0020",
+   "question": "After upgrading to VBR 13.0.1 or later, which default scan engine is set?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Encrypted backups are not supported.",
+     "id": "A",
+     "text": "Encrypted file share backups are decrypted"
+    },
+    {
+     "explanation": "Correct. Consistent, non-GFS backups only.",
+     "id": "B",
+     "text": "The backup must be from 13.1+ and not encrypted"
+    },
+    {
+     "explanation": "Incorrect. GFS backups are not supported.",
+     "id": "C",
+     "text": "GFS file share backups are scanned first"
+    },
+    {
+     "explanation": "Incorrect. The backup must be from 13.1 or later.",
+     "id": "D",
+     "text": "Any file share backup since v10 can be scanned"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "For file share and object storage backups, VBR publishes the backup as a file share instead of mounting disks.",
+   "id": "veeam-vmce-plus-1.11-q0021",
+   "question": "Which statement about Scan Backup for file share backups is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is automatic.",
+     "id": "A",
+     "text": "Only when a Security Officer asks"
+    },
+    {
+     "explanation": "Correct. It covers the last 24 hours.",
+     "id": "B",
+     "text": "When the session restarts at 12:00 AM"
+    },
+    {
+     "explanation": "Incorrect. That would be per job, not daily.",
+     "id": "C",
+     "text": "At the end of every backup job"
+    },
+    {
+     "explanation": "Incorrect. It is daily.",
+     "id": "D",
+     "text": "Only on the first day of each month, as a monthly summary"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "A report is also sent when the service is restarted manually.",
+   "id": "veeam-vmce-plus-1.11-q0022",
+   "question": "When does the Data Analyzer Service send the daily malware report?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/malware_detection_methods.html"
+   ],
+   "source": "original",
+   "topic": "1.11",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It copies disk files; it does not start a VM from backup.",
+     "id": "A",
+     "text": "Virtual disk restore attached to a powered-off VM"
+    },
+    {
+     "explanation": "Correct. The workload runs from the backup with limited I/O performance.",
+     "id": "B",
+     "text": "Instant Recovery"
+    },
+    {
+     "explanation": "Incorrect. It copies all VM data to production storage first.",
+     "id": "C",
+     "text": "Entire VM restore to a new location on another host"
+    },
+    {
+     "explanation": "Incorrect. It restores files and folders, not a running VM.",
+     "id": "D",
+     "text": "Guest OS file restore through a helper appliance"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Instant Recovery creates a \"temporary spare\". Migrate it to production for full performance or stop publishing it.",
+   "id": "veeam-vmce-plus-1.12-q0001",
+   "question": "Which restore type starts a VM directly from the compressed and deduplicated backup file in minutes?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is entire VM restore.",
+     "id": "A",
+     "text": "It is copied in full to production storage before the boot"
+    },
+    {
+     "explanation": "Incorrect. The backup is kept.",
+     "id": "B",
+     "text": "It is deleted once the VM boots, to free repository space"
+    },
+    {
+     "explanation": "Incorrect. The image is never modified.",
+     "id": "C",
+     "text": "It is modified in place with every write from the running VM"
+    },
+    {
+     "explanation": "Correct. Changes go to redo logs or a redirect datastore.",
+     "id": "D",
+     "text": "It stays read-only"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Changes are discarded when the VM is removed, or merged when it is migrated to production.",
+   "id": "veeam-vmce-plus-1.12-q0002",
+   "question": "During Instant Recovery, what happens to the backup file while the VM is running?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SharePoint Explorer does not restore AD objects.",
+     "id": "A",
+     "text": "Veeam Explorer for Microsoft SharePoint with the AD connector"
+    },
+    {
+     "explanation": "Incorrect. That restores the whole DC, not one object.",
+     "id": "B",
+     "text": "Instant Recovery of the domain controller into production"
+    },
+    {
+     "explanation": "Incorrect. Copying database files is not an item restore.",
+     "id": "C",
+     "text": "Guest file restore of the NTDS folder copied onto the live DC"
+    },
+    {
+     "explanation": "Correct. It restores objects and attributes.",
+     "id": "D",
+     "text": "Veeam Explorer for Microsoft Active Directory"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Veeam Explorers come with VBR at no extra licence; the feature set depends on the installed edition.",
+   "id": "veeam-vmce-plus-1.12-q0003",
+   "question": "Which tool restores a single deleted Active Directory user from an image-level backup of a domain controller?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That starts a VM, which is unnecessary.",
+     "id": "A",
+     "text": "Instant Recovery followed by a manual copy from the running VM"
+    },
+    {
+     "explanation": "Incorrect. That extracts the whole VM image.",
+     "id": "B",
+     "text": "Entire VM restore to a new location, then copy"
+    },
+    {
+     "explanation": "Correct. Files are restored directly from the image-level backup.",
+     "id": "C",
+     "text": "Guest OS file restore"
+    },
+    {
+     "explanation": "Incorrect. SureBackup verifies backups.",
+     "id": "D",
+     "text": "SureBackup in Full recoverability testing mode"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Guest file restore works from backups, replicas and storage snapshots; files can go to the original or a new location.",
+   "id": "veeam-vmce-plus-1.12-q0004",
+   "question": "Which restore option lets a user copy a few documents back from a Windows VM backup without starting the VM?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The VM is moved off the repository-backed datastore.",
+     "id": "A",
+     "text": "Migrate to production"
+    },
+    {
+     "explanation": "Incorrect. That reverts a replica after failover.",
+     "id": "B",
+     "text": "Undo failover"
+    },
+    {
+     "explanation": "Incorrect. That finalizes replica failback.",
+     "id": "C",
+     "text": "Commit failback"
+    },
+    {
+     "explanation": "Incorrect. That removes the recovered VM and discards changes.",
+     "id": "D",
+     "text": "Stop publishing"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Do not leave VMs running from backups for long; the repository serves production I/O until migration.",
+   "id": "veeam-vmce-plus-1.12-q0005",
+   "question": "Which restore option finalizes Instant Recovery so the VM runs with full performance on production storage?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. No automatic export is made.",
+     "id": "A",
+     "text": "Exports it to a new backup before overwriting"
+    },
+    {
+     "explanation": "Incorrect. The original VM is deleted.",
+     "id": "B",
+     "text": "Renames it with a _old suffix and keeps it running"
+    },
+    {
+     "explanation": "Incorrect. No replica is created.",
+     "id": "C",
+     "text": "Converts it into a replica at the DR site"
+    },
+    {
+     "explanation": "Correct. The VM keeps its original identifiers.",
+     "id": "D",
+     "text": "Powers it off and deletes it before the restore"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Because original identifiers are kept, jobs that process the VM do not need to be updated.",
+   "id": "veeam-vmce-plus-1.12-q0006",
+   "question": "When restoring an entire Hyper-V VM to its original location, what does VBR do with the existing VM?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Only changed blocks are restored.",
+     "id": "A",
+     "text": "After a guest OS problem, such as an application error"
+    },
+    {
+     "explanation": "Incorrect. Not after power loss.",
+     "id": "B",
+     "text": "After a host power loss"
+    },
+    {
+     "explanation": "Incorrect. Not for storage-level problems.",
+     "id": "C",
+     "text": "After a datastore failure"
+    },
+    {
+     "explanation": "Incorrect. It is for original location restores.",
+     "id": "D",
+     "text": "For restores to a new host in another cluster"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Quick rollback uses CBT to find blocks that differ, which reduces restore time and production impact.",
+   "id": "veeam-vmce-plus-1.12-q0007",
+   "question": "When does Veeam recommend enabling quick rollback for an entire VM restore?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It publishes disks to a running VM.",
+     "id": "A",
+     "text": "Instant Disk Recovery"
+    },
+    {
+     "explanation": "Incorrect. It restores files, not disks.",
+     "id": "B",
+     "text": "Guest file restore of the whole volume to the original path"
+    },
+    {
+     "explanation": "Incorrect. It needs the VM turned off.",
+     "id": "C",
+     "text": "Virtual Disk Restore, which copies the disk file back while the VM is off"
+    },
+    {
+     "explanation": "Incorrect. This replaces the whole VM.",
+     "id": "D",
+     "text": "Entire VM restore to the original location with quick rollback"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Instant Disk Recovery must be finalized by migrating the disks (Quick Migration) or stopping publishing.",
+   "id": "veeam-vmce-plus-1.12-q0008",
+   "question": "A VM disk must be restored while the target VM stays powered on. Which method fits?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It starts the VM from backup.",
+     "id": "A",
+     "text": "Instant Recovery with a redirect datastore"
+    },
+    {
+     "explanation": "Correct. It can remove personal or sensitive data first.",
+     "id": "B",
+     "text": "Staged restore"
+    },
+    {
+     "explanation": "Incorrect. It restores changed blocks only.",
+     "id": "C",
+     "text": "Quick rollback with changed block tracking"
+    },
+    {
+     "explanation": "Incorrect. It scans disks; it does not run custom scripts.",
+     "id": "D",
+     "text": "Secure restore with antivirus"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Staged restore needs a virtual lab; scripts reside on the backup server and VMs are restored with Quick Migration.",
+   "id": "veeam-vmce-plus-1.12-q0009",
+   "question": "Which restore mode runs a script on a VM in a virtual lab before the VM is restored to production?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It does not replicate.",
+     "id": "A",
+     "text": "It replicates restored files to a second site for DR"
+    },
+    {
+     "explanation": "Correct. It is a small Linux VM.",
+     "id": "B",
+     "text": "It mounts non-Windows file systems for restore"
+    },
+    {
+     "explanation": "Incorrect. It does not encrypt.",
+     "id": "C",
+     "text": "It encrypts files before restore"
+    },
+    {
+     "explanation": "Incorrect. Scans use mount servers.",
+     "id": "D",
+     "text": "It scans files with YARA rules"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Other options are a mount server, a helper host or the original host, which is recommended for performance.",
+   "id": "veeam-vmce-plus-1.12-q0010",
+   "question": "What is the role of the helper appliance in guest file restore?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Quick rollback is a restore option.",
+     "id": "A",
+     "text": "The VM was backed up with quick rollback enabled"
+    },
+    {
+     "explanation": "Correct. Logs allow point-in-time recovery.",
+     "id": "B",
+     "text": "Periodic transaction log backup was enabled in the job"
+    },
+    {
+     "explanation": "Incorrect. Compression is unrelated to point-in-time restore.",
+     "id": "C",
+     "text": "The job used Dedupe-friendly compression"
+    },
+    {
+     "explanation": "Incorrect. Storage type is unrelated.",
+     "id": "D",
+     "text": "The backup was stored on a hardened repository"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Veeam Explorer for SQL Server then replays logs to the chosen time or transaction.",
+   "id": "veeam-vmce-plus-1.12-q0011",
+   "question": "Which requirement must be met to restore a SQL Server database to a specific time between two image backups?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. They can be recovered to virtual platforms too.",
+     "id": "A",
+     "text": "Agent backups can only be restored to the same hardware"
+    },
+    {
+     "explanation": "Incorrect. Agent backups are already Veeam backups.",
+     "id": "B",
+     "text": "Agent backups need conversion to VBK files before any restore"
+    },
+    {
+     "explanation": "Correct. Physical servers can be recovered as VMs.",
+     "id": "C",
+     "text": "Agent backups can be started as VMs with Instant Recovery"
+    },
+    {
+     "explanation": "Incorrect. Windows agent backups are supported too.",
+     "id": "D",
+     "text": "Only Linux agent backups support Instant Recovery"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Instant Recovery supports backups from Veeam Agent for Microsoft Windows and Linux, as well as VM and cloud backups.",
+   "id": "veeam-vmce-plus-1.12-q0012",
+   "question": "Which statement about Instant Recovery support for agent backups is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. No such Explorer exists.",
+     "id": "A",
+     "text": "Veeam Explorer for Cisco IOS"
+    },
+    {
+     "explanation": "Incorrect. No such Explorer exists.",
+     "id": "B",
+     "text": "Veeam Explorer for VMware vCenter"
+    },
+    {
+     "explanation": "Correct. It restores Oracle databases and items.",
+     "id": "C",
+     "text": "Veeam Explorer for Oracle"
+    },
+    {
+     "explanation": "Incorrect. No such Explorer exists.",
+     "id": "D",
+     "text": "Veeam Explorer for DHCP"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The list also includes Exchange, SharePoint, SQL Server, Active Directory, PostgreSQL, SAP HANA and MongoDB, among others.",
+   "id": "veeam-vmce-plus-1.12-q0013",
+   "question": "Which of these is a Veeam Explorer included with VBR?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Quick rollback is for VMs in the original location.",
+     "id": "A",
+     "text": "Quick rollback of the changed blocks only"
+    },
+    {
+     "explanation": "Incorrect. That restores AD items, not a server.",
+     "id": "B",
+     "text": "Restore with Veeam Explorer for Active Directory"
+    },
+    {
+     "explanation": "Correct. The entire machine image is restored.",
+     "id": "C",
+     "text": "Bare-metal recovery from recovery media"
+    },
+    {
+     "explanation": "Incorrect. Physical servers are not replicated by VBR.",
+     "id": "D",
+     "text": "Planned failover to its replica"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Test recovery media drivers in advance. Instant Recovery to a VM is another option for a fast temporary recovery.",
+   "id": "veeam-vmce-plus-1.12-q0014",
+   "question": "A physical server suffered a disk controller failure and is replaced with new hardware. How is it recovered from its Veeam Agent backup?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Plug-in backups are restored with the application's tools.",
+     "id": "A",
+     "text": "Use RMAN or Veeam Explorer for Oracle"
+    },
+    {
+     "explanation": "Incorrect. Plug-in backups are database-level.",
+     "id": "B",
+     "text": "Use entire VM restore of the Oracle VM"
+    },
+    {
+     "explanation": "Incorrect. Datafiles are not stored as guest files.",
+     "id": "C",
+     "text": "Use guest file restore of the datafiles"
+    },
+    {
+     "explanation": "Incorrect. Plug-in backups are not VM images.",
+     "id": "D",
+     "text": "Use Instant Recovery of the database server"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "RMAN uses the plug-in's SBT_TAPE channel to restore and recover; Veeam Explorer for Oracle is a GUI alternative.",
+   "id": "veeam-vmce-plus-1.12-q0015",
+   "question": "Which statement about restoring an Oracle database from Veeam Plug-in for Oracle RMAN backups is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It checks integrity, not performance.",
+     "id": "A",
+     "text": "Run a health check on the backup chain"
+    },
+    {
+     "explanation": "Incorrect. Quick rollback applies to entire VM restore.",
+     "id": "B",
+     "text": "Enable quick rollback on the running VM"
+    },
+    {
+     "explanation": "Incorrect. Retention does not affect performance.",
+     "id": "C",
+     "text": "Increase GFS retention on the backup job to keep more fulls"
+    },
+    {
+     "explanation": "Correct. Dedupe storage is slow for random reads.",
+     "id": "D",
+     "text": "Redirect writes to fast storage and migrate soon"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "Instant Recovery: APP01 -> HV01\nBackup repository: DEDUPE-APPLIANCE-01 (deduplicating storage)\nRedo/write cache: on repository server\nUsers report: 30 s page loads\n",
+   "explanation": "Performance depends on repository speed. Use fast block storage for Instant Recovery and migrate the VM to production quickly.",
+   "id": "veeam-vmce-plus-1.12-q0016",
+   "question": "Refer to the exhibit. An Instant Recovery VM is very slow. What is the most effective improvement?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Malware is checked before data returns.",
+     "id": "A",
+     "text": "Secure Restore with a clean point found by Scan Backup"
+    },
+    {
+     "explanation": "Incorrect. Quick rollback assumes a healthy VM.",
+     "id": "B",
+     "text": "Entire VM restore of the latest point with quick rollback"
+    },
+    {
+     "explanation": "Incorrect. It still restores unverified data.",
+     "id": "C",
+     "text": "Guest file restore of the whole C: drive"
+    },
+    {
+     "explanation": "Incorrect. It may bring back infected data.",
+     "id": "D",
+     "text": "Instant Recovery of the latest point with network on"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Secure Restore scans the mounted disks and can abort or restore with network adapters disconnected.",
+   "id": "veeam-vmce-plus-1.12-q0017",
+   "question": "A ransomware attack hit APP01 three days ago. Which restore approach reduces the risk of restoring malware?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It is selected in the Restore Mode step.",
+     "id": "A",
+     "text": "Staged restore is one of the restore modes"
+    },
+    {
+     "explanation": "Correct. VBR restores VM disks in parallel.",
+     "id": "B",
+     "text": "Disks of a multi-disk VM are restored in parallel"
+    },
+    {
+     "explanation": "Incorrect. Entire VM restore fully extracts the image.",
+     "id": "C",
+     "text": "The VM image is not extracted to production storage"
+    },
+    {
+     "explanation": "Incorrect. Any restore point can be chosen.",
+     "id": "D",
+     "text": "It can only restore the latest restore point"
+    },
+    {
+     "explanation": "Incorrect. You must choose to preserve UUIDs when supported.",
+     "id": "E",
+     "text": "Restoring to a new location keeps the original VM ID automatically"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Entire VM restore copies data to production storage, registers the VM and optionally powers it on.",
+   "id": "veeam-vmce-plus-1.12-q0018",
+   "question": "Which two statements about entire VM restore are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
    "type": "multiple"
   },
   {
@@ -3221,37 +3538,118 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The job is terminated, not paused.",
+     "explanation": "Incorrect. Replication is within one platform.",
      "id": "A",
-     "text": "Pauses the job and resumes it the next night"
+     "text": "Replica failover to Hyper-V"
     },
     {
-     "explanation": "Incorrect. No conversion occurs.",
+     "explanation": "Incorrect. Quick rollback needs the original VM.",
      "id": "B",
-     "text": "Converts the session to an active full the next day"
+     "text": "Quick rollback to the Hyper-V host"
     },
     {
-     "explanation": "Incorrect. Throttling is a separate global rule.",
+     "explanation": "Incorrect. It restores files only.",
      "id": "C",
-     "text": "Lowers the job's network throttling outside the window"
+     "text": "Guest file restore to a Hyper-V share"
     },
     {
-     "explanation": "Correct. Prevents backups overlapping production hours.",
+     "explanation": "Correct. Cross-platform Instant Recovery is supported.",
      "id": "D",
-     "text": "Stops a job that exceeds the allowed hours"
+     "text": "Instant Recovery to Microsoft Hyper-V"
     }
    ],
-   "difficulty": "medium",
+   "difficulty": "hard",
    "domain": "1.0",
-   "explanation": "Combine with sensible start times and enough proxy/repository capacity.",
-   "id": "veeam-vmce-plus-1.4-q0012",
-   "question": "What does the backup window option 'Terminate the job outside of the allowed backup window' do?",
+   "explanation": "VBR can instantly recover VM and agent backups from other platforms as Hyper-V VMs.",
+   "id": "veeam-vmce-plus-1.12-q0019",
+   "question": "A vSphere VM backup must be started on a Hyper-V host because the vSphere cluster is down. Which option supports this?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_schedule_hv.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
    ],
    "source": "original",
-   "topic": "1.4",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. vPower NFS is needed for IR.",
+     "id": "A",
+     "text": "Disable the vPower NFS service"
+    },
+    {
+     "explanation": "Incorrect. The method does not affect IR writes.",
+     "id": "B",
+     "text": "Convert the backup to reverse incremental"
+    },
+    {
+     "explanation": "Correct. A snapshot puts changes there.",
+     "id": "C",
+     "text": "Redirect VM changes to a datastore near the host"
+    },
+    {
+     "explanation": "Incorrect. Indexing is unrelated.",
+     "id": "D",
+     "text": "Turn on guest file indexing"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "By default changes go to redo logs on the vPower NFS server; redirecting them to a production datastore improves I/O.",
+   "id": "veeam-vmce-plus-1.12-q0020",
+   "question": "During Instant Recovery to vSphere, how can you improve write performance for the recovered VM?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Original location is supported.",
+     "id": "A",
+     "text": "Files can be restored only to a new location"
+    },
+    {
+     "explanation": "Incorrect. Several mount options exist.",
+     "id": "B",
+     "text": "Only the Linux helper appliance can be used to mount Windows file systems"
+    },
+    {
+     "explanation": "Correct. Old v12 services must be removed first.",
+     "id": "C",
+     "text": "VBR installs the Installer Service and Transport on the workload"
+    },
+    {
+     "explanation": "Incorrect. Components are installed for network restore.",
+     "id": "D",
+     "text": "No components are ever installed on the workload"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "If these services were installed by version 12 or earlier, remove them before performing the recovery.",
+   "id": "veeam-vmce-plus-1.12-q0021",
+   "question": "Which statement about guest file restore from Windows VMs over the network in v13 is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.12",
    "type": "single"
   },
   {
@@ -3260,37 +3658,77 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. Point-based retention is deprecated in v13.",
+     "explanation": "Correct. Replicas are a supported source.",
      "id": "A",
-     "text": "Deprecated; upgraded jobs keep working"
+     "text": "Guest OS file restore from the replica"
     },
     {
-     "explanation": "Incorrect. Days are the v13 retention type.",
+     "explanation": "Incorrect. It makes the replica production.",
      "id": "B",
-     "text": "It is the only retention type available"
+     "text": "Permanent failover of the replica"
     },
     {
-     "explanation": "Incorrect. GFS is separate long-term retention.",
+     "explanation": "Incorrect. It moves the workload.",
      "id": "C",
-     "text": "It is enabled automatically when GFS is used"
+     "text": "Planned failover with the source on"
     },
     {
-     "explanation": "Incorrect. Object storage targets use days as well.",
+     "explanation": "Incorrect. It discards replica changes.",
      "id": "D",
-     "text": "It is required for jobs targeting object storage"
+     "text": "Undo failover on the replica"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "With daily retention, at least 3 restore points are always kept even after long job pauses.",
-   "id": "veeam-vmce-plus-1.4-q0013",
-   "question": "Which v13 statement about point-based retention ('restore points') in backup jobs is correct?",
+   "explanation": "Guest file restore can use backups, replicas and storage snapshots as sources.",
+   "id": "veeam-vmce-plus-1.12-q0022",
+   "question": "An administrator needs a few files from a replica restore point without failing over. Which option fits?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/retention_policy.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/full_recovery_hv.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/guest_file_recovery.html"
    ],
    "source": "original",
-   "topic": "1.4",
+   "topic": "1.12",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Plug-ins do not convert databases.",
+     "id": "A",
+     "text": "Convert databases into VMs for Instant Recovery"
+    },
+    {
+     "explanation": "Incorrect. The plug-ins integrate with native tools rather than replacing them.",
+     "id": "B",
+     "text": "Replace the database engine's own backup tools with image-level VM backups"
+    },
+    {
+     "explanation": "Correct. DBAs keep their own tools.",
+     "id": "C",
+     "text": "Send native database backups to Veeam repositories"
+    },
+    {
+     "explanation": "Incorrect. That is a monitoring task, not the plug-ins' role.",
+     "id": "D",
+     "text": "Monitor database performance from the Veeam ONE console"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The plug-ins let tools such as RMAN, SAP HANA backint or SQL Server native backup write to Veeam storage with Veeam retention, encryption and copies.",
+   "id": "veeam-vmce-plus-1.13-q0001",
+   "question": "What is the purpose of the Veeam Plug-ins for Enterprise Applications?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
    "type": "single"
   },
   {
@@ -3299,194 +3737,115 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. The application day is ignored, so points live longer.",
+     "explanation": "Incorrect. Data Pump makes logical exports, not RMAN backups.",
      "id": "A",
-     "text": "On the 6th day"
+     "text": "Oracle Data Pump export utility"
     },
     {
-     "explanation": "Incorrect. Points are kept for 7 days and removed on the 8th.",
+     "explanation": "Incorrect. Agents do not use the RMAN plug-in.",
      "id": "B",
-     "text": "On the 7th day"
+     "text": "Veeam Agent for Linux in file-level mode"
     },
     {
-     "explanation": "Incorrect. Retention is time-based.",
+     "explanation": "Incorrect. RMAN is the engine that uses the plug-in.",
      "id": "C",
-     "text": "Only when disk space runs low"
+     "text": "Oracle Enterprise Manager Cloud Control only"
     },
     {
-     "explanation": "Correct. Help Center: restore points are kept N+1 days; with 6, retention applies on day 8.",
+     "explanation": "Correct. All backup and restore operations can run in the RMAN console.",
      "id": "D",
-     "text": "On the 8th day"
+     "text": "Oracle RMAN"
     }
    ],
-   "difficulty": "hard",
+   "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Forward incremental chains can keep points even longer because chains are removed as a whole.",
-   "id": "veeam-vmce-plus-1.4-q0014",
-   "question": "A daily job keeps 6 days of retention. On which day after a restore point is created does Veeam apply the retention policy to it?",
+   "explanation": "After configuration, RMAN's default device type changes from DISK to SBT_TAPE, handing media management to the plug-in.",
+   "id": "veeam-vmce-plus-1.13-q0002",
+   "question": "Which Oracle tool performs backup and restore when Veeam Plug-in for Oracle RMAN is used?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/retention_policy.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
    ],
    "source": "original",
-   "topic": "1.4",
+   "topic": "1.13",
    "type": "single"
   },
   {
    "answer": [
-    "C"
+    "D"
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Veeam keeps a minimum of three points.",
+     "explanation": "Incorrect. That is the Oracle RMAN plug-in.",
      "id": "A",
-     "text": "Only the newly created point"
+     "text": "Oracle RMAN SBT_TAPE channel"
     },
     {
-     "explanation": "Incorrect. A new incremental point is created normally.",
+     "explanation": "Incorrect. That is used for application-aware processing.",
      "id": "B",
-     "text": "None until a new active full is created"
+     "text": "Microsoft VSS writer for SQL Server"
     },
     {
-     "explanation": "Correct. The minimum retained restore points value is 3.",
+     "explanation": "Incorrect. That is the SAP on Oracle plug-in.",
      "id": "C",
-     "text": "At least 3 restore points"
+     "text": "SAP BR*Tools for Oracle databases"
     },
     {
-     "explanation": "Incorrect. Old points exceed retention and are removed down to the minimum.",
+     "explanation": "Correct. The plug-in acts as a backint backup tool.",
      "id": "D",
-     "text": "All points from before the pause, untouched"
+     "text": "SAP HANA backint"
     }
    ],
-   "difficulty": "hard",
+   "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "The minimum can be changed with a registry value or configuration file only with Veeam support guidance.",
-   "id": "veeam-vmce-plus-1.4-q0015",
-   "question": "A job stopped for 10 days with 7-day retention is restarted. How many restore points remain after the first new session?",
+   "explanation": "SAP HANA Studio or SQL commands start backups that the plug-in sends to a Veeam repository.",
+   "id": "veeam-vmce-plus-1.13-q0003",
+   "question": "Which interface does Veeam Plug-in for SAP HANA integrate with?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/retention_policy.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
    ],
    "source": "original",
-   "topic": "1.4",
+   "topic": "1.13",
    "type": "single"
   },
   {
    "answer": [
-    "A"
+    "D"
    ],
    "choices": [
     {
-     "explanation": "Correct. Copies existing backups; source and production are not touched again.",
+     "explanation": "Incorrect. No such enterprise application plug-in exists.",
      "id": "A",
-     "text": "Backup copy job to REPO-DR with monthly GFS (12)"
+     "text": "Veeam Plug-in for Cisco UCS Manager"
     },
     {
-     "explanation": "Incorrect. Reads production again and sends fulls over the WAN.",
+     "explanation": "Incorrect. Exchange is protected with image backups and Veeam Explorer.",
      "id": "B",
-     "text": "Second backup job from production to REPO-DR monthly"
+     "text": "Veeam Plug-in for Microsoft Exchange"
     },
     {
-     "explanation": "Incorrect. Replica points are snapshots, not monthly fulls.",
+     "explanation": "Incorrect. vCenter is protected as a VM, not by an application plug-in.",
      "id": "C",
-     "text": "Replication job to DR with 12 restore points"
+     "text": "Veeam Plug-in for VMware vCenter"
     },
     {
-     "explanation": "Incorrect. Keeps more points but nothing at DR.",
+     "explanation": "Correct. Db2 is one of the supported enterprise applications.",
      "id": "D",
-     "text": "Raise BJ-APP retention to 365 days"
+     "text": "Veeam Plug-in for IBM Db2"
     }
    ],
-   "difficulty": "hard",
+   "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Add a backup copy window or WAN accelerators if the link is busy during business hours.",
-   "id": "veeam-vmce-plus-1.4-q0016",
-   "question": "Review the requirement and current job. Which change fulfils it with the least production impact?\n```\nRequirement: keep 14 daily points locally; 12 monthly fulls at DR site\nCurrent   : BJ-APP  -> REPO-HQ (14 days), no other jobs\nLink      : HQ-DR 100 Mbit/s, busy during business hours\n```",
+   "explanation": "The enterprise application plug-ins cover Oracle RMAN, SAP HANA, SAP on Oracle, Microsoft SQL Server, IBM Db2 and SAP MaxDB.",
+   "id": "veeam-vmce-plus-1.13-q0004",
+   "question": "Which of these is a Veeam Plug-in for Enterprise Applications?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy.html?ver=13",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_gfs.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
    ],
    "source": "original",
-   "topic": "1.4",
-   "type": "scenario"
-  },
-  {
-   "answer": [
-    "B"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. Space problems produce explicit errors.",
-     "id": "A",
-     "text": "The target repository is out of free space"
-    },
-    {
-     "explanation": "Correct. Periodic copy waits for a new source point in its interval.",
-     "id": "B",
-     "text": "A normal idle state between intervals"
-    },
-    {
-     "explanation": "Incorrect. Cache problems produce errors in the data path.",
-     "id": "C",
-     "text": "The WAN accelerator cache is corrupted"
-    },
-    {
-     "explanation": "Incorrect. Key problems fail the job with an error.",
-     "id": "D",
-     "text": "The copy job lost its encryption key"
-    }
-   ],
-   "difficulty": "hard",
-   "domain": "1.0",
-   "explanation": "Use immediate mode if each source point must be copied as soon as it exists.",
-   "id": "veeam-vmce-plus-1.4-q0017",
-   "question": "A backup copy job in periodic mode shows 'Waiting for new restore point'. What does this usually mean?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.4",
-   "type": "single"
-  },
-  {
-   "answer": [
-    "C"
-   ],
-   "choices": [
-    {
-     "explanation": "Incorrect. VMs recreate the swap file at boot anyway.",
-     "id": "A",
-     "text": "Restored VMs would fail to boot with pagefile data"
-    },
-    {
-     "explanation": "Incorrect. Not the documented reason.",
-     "id": "B",
-     "text": "Swap files contain credentials that must not be stored"
-    },
-    {
-     "explanation": "Correct. Excluding them shortens jobs and shrinks increments.",
-     "id": "C",
-     "text": "Swap file blocks change a lot and inflate increments"
-    },
-    {
-     "explanation": "Incorrect. Reading is possible; it is a size optimisation.",
-     "id": "D",
-     "text": "Hyper-V cannot read pagefile.sys during checkpoints"
-    }
-   ],
-   "difficulty": "hard",
-   "domain": "1.0",
-   "explanation": "Deleted file blocks (BitLooker) are also excluded by default on NTFS guests.",
-   "id": "veeam-vmce-plus-1.4-q0018",
-   "question": "Why is 'Exclude swap file blocks' enabled by default in backup job storage settings?",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_storage_hv.html?ver=13"
-   ],
-   "source": "original",
-   "topic": "1.4",
+   "topic": "1.13",
    "type": "single"
   },
   {
@@ -3495,53 +3854,38 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Correct. The newest point is always a full; transforms cost repository I/O.",
+     "explanation": "Correct. The plug-in takes control of media management.",
      "id": "A",
-     "text": "Reverse incremental"
+     "text": "SBT_TAPE"
     },
     {
-     "explanation": "Incorrect. Merges happen at the oldest end.",
+     "explanation": "Incorrect. DISK is the native default before configuration.",
      "id": "B",
-     "text": "Forever forward incremental"
+     "text": "DISK"
     },
     {
-     "explanation": "Incorrect. Every run reads everything from production.",
+     "explanation": "Incorrect. ASM is storage management, not an RMAN device type.",
      "id": "C",
-     "text": "Active full every day"
+     "text": "ASM"
     },
     {
-     "explanation": "Incorrect. Increments are written once; the latest point needs the chain.",
+     "explanation": "Incorrect. FRA is a disk location, not a device type.",
      "id": "D",
-     "text": "Forward incremental with weekly synthetic full"
+     "text": "FRA"
     }
    ],
-   "difficulty": "medium",
+   "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Reverse incremental and forever forward incremental cannot be used on immutable storage.",
-   "id": "veeam-vmce-plus-1.4-q0019",
-   "question": "Which backup chain layout gives the fastest restore of the latest point but causes about three I/O operations per changed block on the repository?",
+   "explanation": "Oracle DBAs keep running RMAN commands while data goes to Veeam repositories.",
+   "id": "veeam-vmce-plus-1.13-q0005",
+   "question": "Which Oracle RMAN device type does the Veeam plug-in configure as the default?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/retention_policy.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
    ],
    "source": "original",
-   "topic": "1.4",
+   "topic": "1.13",
    "type": "single"
-  },
-  {
-   "difficulty": "medium",
-   "domain": "1.0",
-   "explanation": "Use Get-Credential for the connection; schedules are set with Set-VBRJobSchedule and enabled with Enable-VBRJobSchedule.",
-   "id": "veeam-vmce-plus-1.4-q0020",
-   "model_answer": "Import-Module Veeam.Backup.PowerShell\nConnect-VBRServer -Server 'vbr01.corp.example.com' -Credential (Get-Credential -Message 'VBR console account')\n$vms  = Find-VBRHvEntity -Name 'WEB01','WEB02'\n$repo = Get-VBRBackupRepository -Name 'REPO-HQ'\n$job  = Add-VBRHvBackupJob -Name 'BJ-HV-WEB' -Entity $vms -BackupRepository $repo -Description 'Web tier'\nSet-VBRJobSchedule -Job $job -Daily -At '21:30' | Out-Null\nEnable-VBRJobSchedule -Job $job | Out-Null\nGet-VBRJob -Name 'BJ-HV-WEB' | Select-Object Name, IsScheduleEnabled\nDisconnect-VBRServer",
-   "question": "Write the PowerShell to create a Hyper-V backup job 'BJ-HV-WEB' for VMs WEB01 and WEB02 to repository 'REPO-HQ', scheduled daily at 21:30, without storing any password in the script.",
-   "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/powershell/"
-   ],
-   "source": "original",
-   "topic": "1.4",
-   "type": "config-task"
   },
   {
    "answer": [
@@ -3549,37 +3893,37 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. A malware detection feature.",
+     "explanation": "Incorrect. These are console and REST API ports.",
      "id": "A",
-     "text": "Inline entropy analysis"
+     "text": "9392 and 9419"
     },
     {
-     "explanation": "Correct. Source and target accelerators deduplicate and cache data.",
+     "explanation": "Correct. These are the default control ports.",
      "id": "B",
-     "text": "WAN accelerators on both sites"
+     "text": "10006 and 443"
     },
     {
-     "explanation": "Incorrect. A health check feature.",
+     "explanation": "Incorrect. These bound the data mover range.",
      "id": "C",
-     "text": "Storage-level corruption guard"
+     "text": "2500 and 3300"
     },
     {
-     "explanation": "Incorrect. Guest consistency feature.",
+     "explanation": "Incorrect. These are common Oracle listener ports.",
      "id": "D",
-     "text": "Application-aware processing"
+     "text": "1521 and 1522"
     }
    ],
-   "difficulty": "medium",
+   "difficulty": "easy",
    "domain": "1.0",
-   "explanation": "Configure the data path on the backup copy job: direct or through WAN accelerators.",
-   "id": "veeam-vmce-plus-1.4-q0021",
-   "question": "A backup copy job must use a slow WAN link efficiently. Which feature reduces the amount of data sent by deduplicating against a global cache?",
+   "explanation": "Data goes directly from the database server to the repository or gateway on TCP 6162, bypassing the backup server.",
+   "id": "veeam-vmce-plus-1.13-q0006",
+   "question": "In standalone mode, which TCP ports does the database server with Veeam Plug-in for Oracle RMAN use to reach the backup server?",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/wan_accelerator.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
    ],
    "source": "original",
-   "topic": "1.4",
+   "topic": "1.13",
    "type": "single"
   },
   {
@@ -3589,43 +3933,10345 @@ window.ACADEMY_BANKS["veeam-vmce-plus"] = {
    ],
    "choices": [
     {
-     "explanation": "Incorrect. Configured at the Storage step.",
+     "explanation": "Incorrect. It is used in standalone mode.",
      "id": "A",
-     "text": "Target repository and retention"
+     "text": "Veeam Plug-in for IBM Db2"
     },
     {
-     "explanation": "Incorrect. Configured at the Schedule step.",
+     "explanation": "Incorrect. It is used in standalone mode.",
      "id": "B",
-     "text": "Automatic retry and backup window"
+     "text": "Veeam Plug-in for SAP MaxDB"
     },
     {
-     "explanation": "Correct. VSS-based consistency and log handling.",
+     "explanation": "Correct. It is supported for managed mode.",
      "id": "C",
-     "text": "Application-aware processing settings"
+     "text": "Veeam Plug-in for Microsoft SQL Server"
     },
     {
-     "explanation": "Correct. Used to deploy runtime components inside the guest.",
+     "explanation": "Correct. It is supported for managed mode.",
      "id": "D",
-     "text": "Guest OS credentials"
+     "text": "Veeam Plug-in for Oracle RMAN"
     },
     {
-     "explanation": "Incorrect. Configured at the Virtual Machines step.",
+     "explanation": "Incorrect. This is not an enterprise application plug-in.",
      "id": "E",
-     "text": "The list of VMs to process"
+     "text": "Veeam Plug-in for Kasten K10"
     }
    ],
    "difficulty": "medium",
    "domain": "1.0",
-   "explanation": "Guest file system indexing is also enabled at the Guest Processing step.",
-   "id": "veeam-vmce-plus-1.4-q0022",
-   "question": "Which two items does the backup job wizard capture at the Guest Processing step? (Choose two.)",
+   "explanation": "Managed mode covers SAP HANA, Oracle RMAN, SAP on Oracle and Microsoft SQL Server.",
+   "id": "veeam-vmce-plus-1.13-q0007",
+   "question": "Which plug-ins can VBR discover, deploy and manage centrally with application backup policies? (Choose two.)",
    "references": [
-    "https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf",
-    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_vss_indexing_hv.html?ver=13"
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. WAN acceleration is not required.",
+     "id": "A",
+     "text": "Through a WAN accelerator in every case"
+    },
+    {
+     "explanation": "Incorrect. Enterprise Manager is not in the data path.",
+     "id": "B",
+     "text": "Through Enterprise Manager on TCP 9443"
+    },
+    {
+     "explanation": "Correct. It bypasses the backup server.",
+     "id": "C",
+     "text": "Directly to the repository or gateway on TCP 6162"
+    },
+    {
+     "explanation": "Incorrect. 10006 is used for control traffic.",
+     "id": "D",
+     "text": "Through the backup server on TCP 10006 first, then to the repository"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Size the network between database servers and repositories accordingly; the backup server handles control only.",
+   "id": "veeam-vmce-plus-1.13-q0008",
+   "question": "In standalone mode, which path does plug-in backup data take?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. RMAN catalog design is a DBA task.",
+     "id": "A",
+     "text": "The RMAN catalog schema used by each database"
+    },
+    {
+     "explanation": "Correct. Settings apply at computer, system or database level.",
+     "id": "B",
+     "text": "Schedule, retention and log backup settings"
+    },
+    {
+     "explanation": "Incorrect. Plug-ins do not take VM snapshots.",
+     "id": "C",
+     "text": "The VM snapshot method used for each database host"
+    },
+    {
+     "explanation": "Incorrect. That is configured in Users and Roles.",
+     "id": "D",
+     "text": "Which VBR console users may log in"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Computers are discovered through protection groups and the plug-in is deployed from VBR.",
+   "id": "veeam-vmce-plus-1.13-q0009",
+   "question": "What does an application backup policy define in managed mode?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Plug-in backups are listed for immediate copy.",
+     "id": "A",
+     "text": "Only SQL Server plug-in backups, in periodic copy mode"
+    },
+    {
+     "explanation": "Correct. Enterprise plug-in backups are in the immediate list.",
+     "id": "B",
+     "text": "Plug-in backups, in immediate copy mode"
+    },
+    {
+     "explanation": "Incorrect. The mode listed is immediate copy.",
+     "id": "C",
+     "text": "Only backups made by managed plug-ins, in periodic mode"
+    },
+    {
+     "explanation": "Incorrect. Backup copy supports them.",
+     "id": "D",
+     "text": "None; plug-in backups cannot be copied by VBR jobs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Backup copy jobs for enterprise application backups follow the source points as they appear.",
+   "id": "veeam-vmce-plus-1.13-q0010",
+   "question": "Which plug-in backups can be copied by a backup copy job?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It grants access to a specific backup.",
+     "id": "A",
+     "text": "A recovery token for that backup"
+    },
+    {
+     "explanation": "Incorrect. Licensing does not grant backup access.",
+     "id": "B",
+     "text": "A new licence key for the target server"
+    },
+    {
+     "explanation": "Incorrect. Sharing admin passwords is not the method.",
+     "id": "C",
+     "text": "The repository server's local administrator password"
+    },
+    {
+     "explanation": "Incorrect. The database is not used for this.",
+     "id": "D",
+     "text": "A copy of the configuration database"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Recovery tokens allow secure restore of a database by users who are not the backup owner.",
+   "id": "veeam-vmce-plus-1.13-q0011",
+   "question": "A DBA needs to restore an Oracle database from a backup owned by another server's plug-in. What can the Backup Administrator provide?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Licensing is per installed instance.",
+     "id": "A",
+     "text": "Each database on a protected server needs its own licence instance"
+    },
+    {
+     "explanation": "Incorrect. Protected instances consume licences.",
+     "id": "B",
+     "text": "Plug-ins never consume licence instances"
+    },
+    {
+     "explanation": "Incorrect. Assignment is done by the administrator.",
+     "id": "C",
+     "text": "Licences are assigned only by Veeam Support"
+    },
+    {
+     "explanation": "Correct. This is done in the License window.",
+     "id": "D",
+     "text": "Admins can assign or revoke instances per installed plug-in"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The \"Allow unlicensed agents to consume instances\" option controls automatic consumption.",
+   "id": "veeam-vmce-plus-1.13-q0012",
+   "question": "Which statement about plug-in licensing is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It uses RMAN directly.",
+     "id": "A",
+     "text": "Veeam Plug-in for Oracle RMAN"
+    },
+    {
+     "explanation": "Correct. It works with BR*Tools.",
+     "id": "B",
+     "text": "Veeam Plug-in for SAP on Oracle"
+    },
+    {
+     "explanation": "Incorrect. It uses the backint interface.",
+     "id": "C",
+     "text": "Veeam Plug-in for SAP HANA"
+    },
+    {
+     "explanation": "Incorrect. It protects MaxDB databases.",
+     "id": "D",
+     "text": "Veeam Plug-in for SAP MaxDB"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "SAP systems running on Oracle use BR*Tools; the plug-in plugs Veeam storage into that workflow.",
+   "id": "veeam-vmce-plus-1.13-q0013",
+   "question": "Which plug-in integrates with SAP BR*Tools (BRBACKUP, BRARCHIVE)?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Restores are self-service.",
+     "id": "A",
+     "text": "Only by Veeam Support"
+    },
+    {
+     "explanation": "Incorrect. Plug-in backups are not VM images.",
+     "id": "B",
+     "text": "With Instant Recovery of the Oracle host from the plug-in backup"
+    },
+    {
+     "explanation": "Correct. Both can use plug-in backups.",
+     "id": "C",
+     "text": "With RMAN, or with Veeam Explorer for Oracle"
+    },
+    {
+     "explanation": "Incorrect. Datafiles are not stored as files.",
+     "id": "D",
+     "text": "With guest file restore of datafiles"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "RMAN RESTORE and RECOVER commands read from the plug-in channel; point-in-time recovery uses SET UNTIL.",
+   "id": "veeam-vmce-plus-1.13-q0014",
+   "question": "How are Veeam Plug-in for Oracle RMAN backups restored?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. VBR offers MongoDB backup.",
+     "id": "A",
+     "text": "MongoDB can only be protected by agent file-level backups of its data path"
+    },
+    {
+     "explanation": "Incorrect. RMAN is for Oracle.",
+     "id": "B",
+     "text": "MongoDB uses Veeam Plug-in for Oracle RMAN"
+    },
+    {
+     "explanation": "Correct. Backups go to Veeam repositories.",
+     "id": "C",
+     "text": "VBR offers MongoDB Backup with application backup policies"
+    },
+    {
+     "explanation": "Incorrect. Backint is SAP HANA-specific.",
+     "id": "D",
+     "text": "MongoDB uses the SAP HANA backint plug-in"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "MongoDB Backup appears among the backup types supported by backup copy and Veeam Explorer for MongoDB.",
+   "id": "veeam-vmce-plus-1.13-q0015",
+   "question": "Which statement about protecting MongoDB in VBR v13 is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Listener issues give other errors.",
+     "id": "A",
+     "text": "The Oracle listener port is blocked"
+    },
+    {
+     "explanation": "Incorrect. SBT_TAPE is an API, not a tape drive.",
+     "id": "B",
+     "text": "SBT_TAPE needs a physical tape drive attached to the database server"
+    },
+    {
+     "explanation": "Incorrect. Immutability does not stop library loading.",
+     "id": "C",
+     "text": "The repository is immutable"
+    },
+    {
+     "explanation": "Correct. Upgrade plug-ins with VBR.",
+     "id": "D",
+     "text": "The plug-in is older than the backup server supports"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "RMAN> BACKUP DATABASE PLUS ARCHIVELOG;\nORA-19554: error allocating device, device type: SBT_TAPE\nORA-27211: Failed to load Media Management Library\nPlug-in version: 12.3   Backup server: 13.1\n",
+   "explanation": "VBR 13.1 supports plug-ins from version 13 only; also check the SBT_LIBRARY path in CONFIGURE CHANNEL.",
+   "id": "veeam-vmce-plus-1.13-q0016",
+   "question": "Refer to the exhibit. RMAN fails right after a VBR upgrade. What is the most likely cause?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Db2 is not in managed mode.",
+     "id": "A",
+     "text": "Managed mode for Oracle, standalone for Db2"
+    },
+    {
+     "explanation": "Incorrect. Loses native database consistency.",
+     "id": "B",
+     "text": "Image backup of both VMs with no plug-ins"
+    },
+    {
+     "explanation": "Incorrect. This reverses the supported modes.",
+     "id": "C",
+     "text": "Standalone for Oracle, managed for Db2"
+    },
+    {
+     "explanation": "Incorrect. Db2 cannot be managed centrally.",
+     "id": "D",
+     "text": "Managed mode for both through one protection group"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Use the plug-in configuration tools on Db2 servers and protection groups with policies for Oracle.",
+   "id": "veeam-vmce-plus-1.13-q0017",
+   "question": "A team wants central schedules and retention for Oracle and also protects IBM Db2. Which design fits?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B",
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It supports several OSes.",
+     "id": "A",
+     "text": "It only runs on Windows"
+    },
+    {
+     "explanation": "Correct. The backup server does not schedule them.",
+     "id": "B",
+     "text": "RMAN scripts or DBA schedulers start backups"
+    },
+    {
+     "explanation": "Incorrect. Data goes directly to the repository.",
+     "id": "C",
+     "text": "It sends data through the backup server"
+    },
+    {
+     "explanation": "Correct. For example OracleRMANConfigTool --wizard.",
+     "id": "D",
+     "text": "It is configured with the plug-in config tool"
+    },
+    {
+     "explanation": "Incorrect. That is managed mode.",
+     "id": "E",
+     "text": "VBR deploys it through a protection group"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Standalone mode keeps control with the DBA while storing backups in Veeam repositories.",
+   "id": "veeam-vmce-plus-1.13-q0018",
+   "question": "Which two statements about the standalone Oracle RMAN plug-in are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "C",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. RMAN runs the backups.",
+     "id": "A",
+     "text": "It requires Oracle Enterprise Manager to run backups"
+    },
+    {
+     "explanation": "Incorrect. RMAN is still used.",
+     "id": "B",
+     "text": "It replaces RMAN with a Veeam scheduler"
+    },
+    {
+     "explanation": "Correct. Original RMAN settings are saved first.",
+     "id": "C",
+     "text": "A configuration wizard changes RMAN settings"
+    },
+    {
+     "explanation": "Incorrect. Backups go to Veeam repositories.",
+     "id": "D",
+     "text": "It stores backups only in the Oracle FRA"
+    },
+    {
+     "explanation": "Correct. Data is compressed and sent to the repository.",
+     "id": "E",
+     "text": "The plug-in compresses backups before transfer"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "On Windows the Veeam RMAN Configuration Wizard creates the plug-in configuration; on Linux and Unix the OracleRMANConfigTool does the same.",
+   "id": "veeam-vmce-plus-1.13-q0019",
+   "question": "Which statements about Veeam Plug-in for Oracle RMAN on Windows are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Device type does not affect licensing.",
+     "id": "A",
+     "text": "Switch the plug-ins to SBT_TAPE device type"
+    },
+    {
+     "explanation": "Incorrect. Discovery is not the licence control.",
+     "id": "B",
+     "text": "Remove the plug-in protection group from the console"
+    },
+    {
+     "explanation": "Correct. Then assign instances manually.",
+     "id": "C",
+     "text": "Clear \"Allow unlicensed agents to consume instances\""
+    },
+    {
+     "explanation": "Incorrect. Backups would fail instead.",
+     "id": "D",
+     "text": "Disable the Veeam Data Mover service on the repository"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Instances can be assigned or revoked per installed plug-in in the License window, Instances tab.",
+   "id": "veeam-vmce-plus-1.13-q0020",
+   "question": "A Veeam administrator does not want new database servers with plug-ins to consume licences automatically. What should they change?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Native consistency and logs remain.",
+     "id": "A",
+     "text": "DBAs keep backint control with Veeam storage"
+    },
+    {
+     "explanation": "Incorrect. Large in-memory databases favour native tools.",
+     "id": "B",
+     "text": "VM snapshots are faster for large memory systems"
+    },
+    {
+     "explanation": "Incorrect. Log backups remain part of the process.",
+     "id": "C",
+     "text": "Plug-ins remove the need for log backups"
+    },
+    {
+     "explanation": "Incorrect. Protected instances consume licences.",
+     "id": "D",
+     "text": "Plug-ins avoid licence consumption"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The plug-in combines the database's native backup interface with Veeam retention, immutability and backup copy.",
+   "id": "veeam-vmce-plus-1.13-q0021",
+   "question": "Why would an organisation choose a Veeam Plug-in over application-aware VM backups for a large SAP HANA system?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It can work with plug-in backups.",
+     "id": "A",
+     "text": "Veeam Explorer for Microsoft SQL Server"
+    },
+    {
+     "explanation": "Incorrect. It restores AD objects.",
+     "id": "B",
+     "text": "Veeam Explorer for Active Directory"
+    },
+    {
+     "explanation": "Incorrect. It restores mailbox items.",
+     "id": "C",
+     "text": "Veeam Explorer for Microsoft Exchange"
+    },
+    {
+     "explanation": "Incorrect. It reports; it does not restore.",
+     "id": "D",
+     "text": "Veeam ONE Reporter"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Plug-in backups can also be restored with SQL Server native tools such as SSMS.",
+   "id": "veeam-vmce-plus-1.13-q0022",
+   "question": "Which Veeam component restores SQL Server databases from Veeam Plug-in for Microsoft SQL Server backups using a GUI?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/plugins_managed_overview.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/configuring_rman_plugin.html"
+   ],
+   "source": "original",
+   "topic": "1.13",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It monitors VBR, Veeam Backup for Microsoft 365, vSphere and Hyper-V.",
+     "id": "A",
+     "text": "Veeam ONE"
+    },
+    {
+     "explanation": "Incorrect. It protects Windows machines.",
+     "id": "B",
+     "text": "Veeam Agent for Microsoft Windows"
+    },
+    {
+     "explanation": "Incorrect. It manages backup servers and self-service restore.",
+     "id": "C",
+     "text": "Veeam Enterprise Manager"
+    },
+    {
+     "explanation": "Incorrect. It automates and documents recovery plans.",
+     "id": "D",
+     "text": "Veeam Recovery Orchestrator"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Veeam ONE adds alarms, dashboards and reports, including data protection, capacity and change tracking.",
+   "id": "veeam-vmce-plus-1.14-q0001",
+   "question": "Which Veeam product gives real-time monitoring, alarms and reports for VBR and virtual infrastructure?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. EM is not needed for email.",
+     "id": "A",
+     "text": "An Enterprise Manager connection"
+    },
+    {
+     "explanation": "Incorrect. SNMP is for traps.",
+     "id": "B",
+     "text": "An SNMP service on the backup server"
+    },
+    {
+     "explanation": "Correct. Job settings use the global mail server.",
+     "id": "C",
+     "text": "Global email notification settings"
+    },
+    {
+     "explanation": "Incorrect. Syslog is a separate channel.",
+     "id": "D",
+     "text": "A syslog server under Event Forwarding"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "In Options > Email Settings, enable notifications and configure the mail server and send settings.",
+   "id": "veeam-vmce-plus-1.14-q0002",
+   "question": "What must be configured before a backup job can send email notifications?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Each event contains an RFC 5424 syslog message.",
+     "id": "A",
+     "text": "RFC 5424"
+    },
+    {
+     "explanation": "Incorrect. It defines TOTP.",
+     "id": "B",
+     "text": "RFC 6238"
+    },
+    {
+     "explanation": "Incorrect. That is the older BSD syslog format.",
+     "id": "C",
+     "text": "RFC 3164"
+    },
+    {
+     "explanation": "Incorrect. It defines private IPv4 address space.",
+     "id": "D",
+     "text": "RFC 1918"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The timestamp follows RFC 3339. All events written to Windows Event Log are also sent to the syslog server.",
+   "id": "veeam-vmce-plus-1.14-q0003",
+   "question": "Which RFC defines the message format that VBR uses for syslog events?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. v3 is not listed.",
+     "id": "A",
+     "text": "Versions 2 and 3"
+    },
+    {
+     "explanation": "Incorrect. v2 is supported too.",
+     "id": "B",
+     "text": "Version 1 only"
+    },
+    {
+     "explanation": "Incorrect. v3 is not listed.",
+     "id": "C",
+     "text": "Version 3 only"
+    },
+    {
+     "explanation": "Correct. Including v2c and v2p.",
+     "id": "D",
+     "text": "Versions 1 and 2"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Traps can be sent to up to 5 destinations. Import VeeamBackup.mib into the receiving system.",
+   "id": "veeam-vmce-plus-1.14-q0004",
+   "question": "Which SNMP versions does VBR support for traps?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Otherwise every retry sends an email.",
+     "id": "A",
+     "text": "Suppress notifications until the last retry"
+    },
+    {
+     "explanation": "Incorrect. It changes subject and conditions.",
+     "id": "B",
+     "text": "Use custom notification settings"
+    },
+    {
+     "explanation": "Incorrect. It controls which results send email.",
+     "id": "C",
+     "text": "Notify on warning"
+    },
+    {
+     "explanation": "Incorrect. It is for VM attributes.",
+     "id": "D",
+     "text": "Append to the existing attribute value"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Notify on success, warning and error choose which results generate email.",
+   "id": "veeam-vmce-plus-1.14-q0005",
+   "question": "Which job email option sends only one notification with the final result when a job retries?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Reporting is in the Web Client.",
+     "id": "A",
+     "text": "Veeam ONE Reporter Server"
+    },
+    {
+     "explanation": "Incorrect. It collects data from backup servers.",
+     "id": "B",
+     "text": "Veeam ONE Agent"
+    },
+    {
+     "explanation": "Incorrect. It is not a component name.",
+     "id": "C",
+     "text": "Veeam ONE Business Service"
+    },
+    {
+     "explanation": "Correct. It is used to manage alarms and analyse performance.",
+     "id": "D",
+     "text": "Veeam ONE Client"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The Web Client provides dashboards and reports; the Client handles monitoring and alarms.",
+   "id": "veeam-vmce-plus-1.14-q0006",
+   "question": "Which Veeam ONE component is the primary tool for monitoring alarms and performance?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Only one server; a paid licence is needed.",
+     "id": "A",
+     "text": "Unlimited servers, Community Edition"
+    },
+    {
+     "explanation": "Incorrect. The requirement is one server and a paid licence.",
+     "id": "B",
+     "text": "Two servers, an Enterprise Plus licence only"
+    },
+    {
+     "explanation": "Incorrect. Only one server is allowed.",
+     "id": "C",
+     "text": "Up to five servers, any licence"
+    },
+    {
+     "explanation": "Correct. Both limits are stated.",
+     "id": "D",
+     "text": "One server, with a paid licence"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Syslog is configured in Options > Event Forwarding.",
+   "id": "veeam-vmce-plus-1.14-q0007",
+   "question": "How many syslog servers can be added in VBR, and what licence is needed?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. These are not syslog ports.",
+     "id": "A",
+     "text": "TCP 9392 and UDP 9393"
+    },
+    {
+     "explanation": "Incorrect. 443 is HTTPS.",
+     "id": "B",
+     "text": "TCP 443 only"
+    },
+    {
+     "explanation": "Correct. These are the defaults.",
+     "id": "C",
+     "text": "TCP/UDP 514 and TLS 6514"
+    },
+    {
+     "explanation": "Incorrect. 162 is the SNMP trap port.",
+     "id": "D",
+     "text": "UDP 162 only"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The server field takes an FQDN or IPv4 address; IPv6 is not accepted there.",
+   "id": "veeam-vmce-plus-1.14-q0008",
+   "question": "Which transports and default ports can VBR use to send syslog events?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. No such notification exists.",
+     "id": "A",
+     "text": "An hourly CPU usage report for proxies"
+    },
+    {
+     "explanation": "Incorrect. VBR does not send that to Veeam.",
+     "id": "B",
+     "text": "A weekly licence usage summary to Veeam"
+    },
+    {
+     "explanation": "Correct. It starts 14 days before expiry.",
+     "id": "C",
+     "text": "Support contract expiration in every email"
+    },
+    {
+     "explanation": "Incorrect. No such notification exists.",
+     "id": "D",
+     "text": "A daily list of failed logons"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "You can disable the expiration notice on the Notifications tab in Options.",
+   "id": "veeam-vmce-plus-1.14-q0009",
+   "question": "Which global notification does VBR send by default to recipients configured in global settings?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is unrelated.",
+     "id": "A",
+     "text": "The configuration database from growing beyond its limit"
+    },
+    {
+     "explanation": "Incorrect. Immutability is unrelated.",
+     "id": "B",
+     "text": "Hardened repository immutability"
+    },
+    {
+     "explanation": "Incorrect. Repository space has a warning setting.",
+     "id": "C",
+     "text": "Backup repositories from overfilling"
+    },
+    {
+     "explanation": "Correct. Jobs stop before snapshots are taken.",
+     "id": "D",
+     "text": "Production datastores from filling with snapshots"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "VBR also terminates jobs if free datastore space is below 2 GB.",
+   "id": "veeam-vmce-plus-1.14-q0010",
+   "question": "What does the \"Skip VMs when free disk is below N %\" option protect?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Not a listed method.",
+     "id": "A",
+     "text": "Kerberos delegation to Exchange"
+    },
+    {
+     "explanation": "Correct. Recommended for secure environments.",
+     "id": "B",
+     "text": "Microsoft 365 OAuth 2.0"
+    },
+    {
+     "explanation": "Incorrect. Not a listed method.",
+     "id": "C",
+     "text": "Mutual TLS with client certificates"
+    },
+    {
+     "explanation": "Incorrect. Not used for email.",
+     "id": "D",
+     "text": "SAML assertion from an IdP"
+    },
+    {
+     "explanation": "Correct. Still supported, but less secure.",
+     "id": "E",
+     "text": "SMTP basic authentication"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Google Gmail OAuth 2.0 is also supported. Implicit TLS over port 465 is not supported.",
+   "id": "veeam-vmce-plus-1.14-q0011",
+   "question": "Which authentication methods can VBR use for global email notifications? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A session report shows one session.",
+     "id": "A",
+     "text": "Only the latest session's list of processed VMs and their status"
+    },
+    {
+     "explanation": "Incorrect. That is not included.",
+     "id": "B",
+     "text": "The guest OS event log"
+    },
+    {
+     "explanation": "Incorrect. That is a Veeam ONE report.",
+     "id": "C",
+     "text": "Repository free space trends"
+    },
+    {
+     "explanation": "Correct. It is the job history.",
+     "id": "D",
+     "text": "All sessions of the job in the configuration database"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Select the job in Home > Jobs and click Report; a session report covers a single session.",
+   "id": "veeam-vmce-plus-1.14-q0012",
+   "question": "What does the job report show?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is part of VBR malware detection.",
+     "id": "A",
+     "text": "Data Analyzer"
+    },
+    {
+     "explanation": "Correct. Alarms and reports can use these groups.",
+     "id": "B",
+     "text": "Business View"
+    },
+    {
+     "explanation": "Incorrect. They are used in SureBackup.",
+     "id": "C",
+     "text": "Application groups"
+    },
+    {
+     "explanation": "Incorrect. They are used for agents in VBR.",
+     "id": "D",
+     "text": "Protection groups"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Business View groups infrastructure from a business perspective for monitoring and reporting.",
+   "id": "veeam-vmce-plus-1.14-q0013",
+   "question": "Which Veeam ONE feature groups workloads by business unit, purpose or SLA?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is not written.",
+     "id": "A",
+     "text": "The repository's free space"
+    },
+    {
+     "explanation": "Incorrect. It is not written.",
+     "id": "B",
+     "text": "The list of guest files"
+    },
+    {
+     "explanation": "Correct. The default is the Notes field.",
+     "id": "C",
+     "text": "Backup time, server name and backup path"
+    },
+    {
+     "explanation": "Incorrect. Secrets are never written.",
+     "id": "D",
+     "text": "The job's encryption password, so restores can find it"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Select Append to keep user-added values; custom attributes need ESXi hosts managed by vCenter.",
+   "id": "veeam-vmce-plus-1.14-q0014",
+   "question": "What can a VBR backup job write to a vSphere VM attribute after a successful backup?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The file comes with the VBR console.",
+     "id": "A",
+     "text": "On the Veeam ONE server only"
+    },
+    {
+     "explanation": "Correct. Import it into the SNMP receiver.",
+     "id": "B",
+     "text": "VeeamBackup.mib in the console folder"
+    },
+    {
+     "explanation": "Incorrect. It is not there.",
+     "id": "C",
+     "text": "In the Enterprise Manager web UI under Configuration"
+    },
+    {
+     "explanation": "Incorrect. It is not a log file.",
+     "id": "D",
+     "text": "In the hardened repository logs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The remote console stores the file in <vbr_installation_folder>\\Console\\.",
+   "id": "veeam-vmce-plus-1.14-q0015",
+   "question": "Where can administrators find the MIB file that describes VBR SNMP traps?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. VBR sends them itself.",
+     "id": "A",
+     "text": "Only through Veeam ONE"
+    },
+    {
+     "explanation": "Correct. Events within 10 s are grouped.",
+     "id": "B",
+     "text": "Daily summary plus immediate reports"
+    },
+    {
+     "explanation": "Incorrect. Reports are daily and immediate.",
+     "id": "C",
+     "text": "Only a weekly digest every Monday"
+    },
+    {
+     "explanation": "Incorrect. They are tied to malware events.",
+     "id": "D",
+     "text": "Only when the job finishes with Failed"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Configure recipients in Malware Detection > Notifications.",
+   "id": "veeam-vmce-plus-1.14-q0016",
+   "question": "How does VBR send malware detection email reports?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. 514 is for TCP and UDP.",
+     "id": "A",
+     "text": "The TLS port should be 6514"
+    },
+    {
+     "explanation": "Incorrect. VBR uses RFC 5424.",
+     "id": "B",
+     "text": "The SIEM needs RFC 3164 messages"
+    },
+    {
+     "explanation": "Incorrect. TCP, UDP and TLS are supported.",
+     "id": "C",
+     "text": "VBR only supports UDP syslog"
+    },
+    {
+     "explanation": "Incorrect. It is unrelated.",
+     "id": "D",
+     "text": "Syslog needs SNMP v3"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "VBR: Options > Event Forwarding > Syslog servers\n  Server: siem01.corp.example.com   Transport: TLS   Port: 514\nSIEM listener: TLS on 6514, UDP on 514\n",
+   "explanation": "Match the transport and port on both sides; VBR shows an error if the server is unreachable during setup.",
+   "id": "veeam-vmce-plus-1.14-q0017",
+   "question": "Refer to the exhibit. The SIEM receives no events after syslog was configured. What is the most likely issue?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Syslog does not send email.",
+     "id": "A",
+     "text": "Syslog forwarding is enabled"
+    },
+    {
+     "explanation": "Incorrect. It reduces emails.",
+     "id": "B",
+     "text": "Suppress notifications until the last retry is enabled for the job"
+    },
+    {
+     "explanation": "Correct. Same subject sends one email.",
+     "id": "C",
+     "text": "Job and global settings use different subjects for one recipient"
+    },
+    {
+     "explanation": "Incorrect. SNMP does not send email.",
+     "id": "D",
+     "text": "SNMP traps are also enabled"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Remove the duplicate recipient or align the subject settings.",
+   "id": "veeam-vmce-plus-1.14-q0018",
+   "question": "A team receives two emails for every job result. What is the likely reason?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Implicit TLS is not supported.",
+     "id": "A",
+     "text": "Reports use Implicit TLS on 465"
+    },
+    {
+     "explanation": "Incorrect. Email works in HA clusters.",
+     "id": "B",
+     "text": "HA clusters cannot send email"
+    },
+    {
+     "explanation": "Incorrect. VBR sends them itself.",
+     "id": "C",
+     "text": "Reports are relayed through a Veeam-hosted cloud mail service"
+    },
+    {
+     "explanation": "Correct. Not from the cluster IP.",
+     "id": "D",
+     "text": "Reports come from the primary node's own IP"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Allow both node IP addresses in mail filters.",
+   "id": "veeam-vmce-plus-1.14-q0019",
+   "question": "A backup server is deployed in an HA cluster. Why might email reports be blocked by the mail filter?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C",
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. You must enable them per job.",
+     "id": "A",
+     "text": "Jobs send traps by default"
+    },
+    {
+     "explanation": "Incorrect. The limit is 5.",
+     "id": "B",
+     "text": "Traps go to unlimited destinations"
+    },
+    {
+     "explanation": "Correct. Both are supported.",
+     "id": "C",
+     "text": "They work on Windows and on the Linux-based appliance"
+    },
+    {
+     "explanation": "Correct. The source adapter cannot be chosen.",
+     "id": "D",
+     "text": "Traps are sent from the first available adapter"
+    },
+    {
+     "explanation": "Incorrect. v3 is not listed.",
+     "id": "E",
+     "text": "SNMP v3 encryption is used"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Configure global SNMP settings, the SNMP service, and per-job or protection group settings.",
+   "id": "veeam-vmce-plus-1.14-q0020",
+   "question": "Which two statements about SNMP traps in VBR v13 are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. They test recoverability.",
+     "id": "A",
+     "text": "SureBackup reports"
+    },
+    {
+     "explanation": "Correct. Alerts for data protection issues.",
+     "id": "B",
+     "text": "Veeam ONE alarms"
+    },
+    {
+     "explanation": "Incorrect. No built-in RPO logic.",
+     "id": "C",
+     "text": "Syslog from one server only"
+    },
+    {
+     "explanation": "Incorrect. No cross-server view.",
+     "id": "D",
+     "text": "VBR job email per job only"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Veeam ONE collects real-time statistics from backup servers and raises alarms when a problem can cause data loss.",
+   "id": "veeam-vmce-plus-1.14-q0021",
+   "question": "An organisation wants to be alerted when backup infrastructure risks data loss, such as RPO breaches across many backup servers. Which tool is designed for this?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It counts objects with Warning or Failed status.",
+     "id": "A",
+     "text": "%Issues%"
+    },
+    {
+     "explanation": "Incorrect. It shows the job result.",
+     "id": "B",
+     "text": "%JobResult%"
+    },
+    {
+     "explanation": "Incorrect. It shows completion time.",
+     "id": "C",
+     "text": "%Time%"
+    },
+    {
+     "explanation": "Incorrect. It counts all objects.",
+     "id": "D",
+     "text": "%ObjectCount%"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Other subject variables are %JobName%, %JobResult%, %ObjectCount% and %Time%.",
+   "id": "veeam-vmce-plus-1.14-q0022",
+   "question": "Which variable can be used in a custom job email subject to show the number of objects with warnings or failures?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_job_advanced_notify_vm.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/syslog_servers.html",
+    "https://helpcenter.veeam.com/docs/one/userguide/about_one.html"
+   ],
+   "source": "original",
+   "topic": "1.14",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It also handles reporting and licences.",
+     "id": "A",
+     "text": "Managing several backup servers from one web console"
+    },
+    {
+     "explanation": "Incorrect. Veeam ONE does that.",
+     "id": "B",
+     "text": "Monitoring hypervisor performance and raising alarms on thresholds"
+    },
+    {
+     "explanation": "Incorrect. Data movers do that.",
+     "id": "C",
+     "text": "Moving data between proxies and repositories"
+    },
+    {
+     "explanation": "Incorrect. It is not a repository.",
+     "id": "D",
+     "text": "Storing backup files for remote offices"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Enterprise Manager centralises jobs, reporting, search, 1-Click restores, licences, delegated restore and key management.",
+   "id": "veeam-vmce-plus-1.15-q0001",
+   "question": "What is Veeam Backup Enterprise Manager mainly used for?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is a VBR console role.",
+     "id": "A",
+     "text": "Backup Viewer"
+    },
+    {
+     "explanation": "Correct. It is assigned initially to local administrators and the installer.",
+     "id": "B",
+     "text": "Portal Administrator"
+    },
+    {
+     "explanation": "Incorrect. It restores objects in its restore scope.",
+     "id": "C",
+     "text": "Restore Operator"
+    },
+    {
+     "explanation": "Incorrect. It has no access to Configuration.",
+     "id": "D",
+     "text": "Portal User"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Portal Administrators assign roles in Configuration > Roles.",
+   "id": "veeam-vmce-plus-1.15-q0002",
+   "question": "Which Enterprise Manager role has full access to all operations, including Configuration?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is the Data Mover port.",
+     "id": "A",
+     "text": "6162"
+    },
+    {
+     "explanation": "Incorrect. It is the VBR console port.",
+     "id": "B",
+     "text": "9392"
+    },
+    {
+     "explanation": "Correct. It can be changed during installation.",
+     "id": "C",
+     "text": "9443"
+    },
+    {
+     "explanation": "Incorrect. It is the Host Management web UI port.",
+     "id": "D",
+     "text": "10443"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "HTTP uses 9080 by default. Self-service portals also use these ports from the browser.",
+   "id": "veeam-vmce-plus-1.15-q0003",
+   "question": "What is the default HTTPS port of the Enterprise Manager website?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is not the portal path.",
+     "id": "A",
+     "text": "/console/files"
+    },
+    {
+     "explanation": "Incorrect. It is not the portal path.",
+     "id": "B",
+     "text": "/api/selfservice"
+    },
+    {
+     "explanation": "Correct. For example https://em.corp.example.com/selfrestore.",
+     "id": "C",
+     "text": "/selfrestore"
+    },
+    {
+     "explanation": "Incorrect. It is not the portal path.",
+     "id": "D",
+     "text": "/vbr/restore"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Users log in with DOMAIN\\USERNAME and see machines where they are local administrators.",
+   "id": "veeam-vmce-plus-1.15-q0004",
+   "question": "Which URL path opens the Self-Service File Restore Portal?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Files can be restored from the web UI.",
+     "id": "A",
+     "text": "1-Click guest OS file restore"
+    },
+    {
+     "explanation": "Correct. Application item restore is included.",
+     "id": "B",
+     "text": "Microsoft SQL Server database restore"
+    },
+    {
+     "explanation": "Incorrect. Recovery media is used.",
+     "id": "C",
+     "text": "Bare-metal recovery of servers"
+    },
+    {
+     "explanation": "Incorrect. Replica failover is a VBR task.",
+     "id": "D",
+     "text": "Planned failover of replicas"
+    },
+    {
+     "explanation": "Incorrect. CDP is set up in VBR.",
+     "id": "E",
+     "text": "CDP policy creation"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Enterprise Manager also supports 1-Click VM restore, Exchange and Oracle item restore and unstructured data restore.",
+   "id": "veeam-vmce-plus-1.15-q0005",
+   "question": "Which recovery operations can be run from Enterprise Manager? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is not supported for the website.",
+     "id": "A",
+     "text": "RADIUS"
+    },
+    {
+     "explanation": "Incorrect. It is used for network devices.",
+     "id": "B",
+     "text": "TACACS+"
+    },
+    {
+     "explanation": "Correct. IdPs such as AD FS, Entra ID or Okta can be used.",
+     "id": "C",
+     "text": "SAML 2.0"
+    },
+    {
+     "explanation": "Incorrect. SAML is used for SSO.",
+     "id": "D",
+     "text": "Kerberos only"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "SSO works for the Enterprise Manager website and the vSphere Self-Service Backup Portal.",
+   "id": "veeam-vmce-plus-1.15-q0006",
+   "question": "Which authentication standard can Enterprise Manager use for single sign-on?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is a list of objects.",
+     "id": "A",
+     "text": "The repositories and storage where restored backups are kept"
+    },
+    {
+     "explanation": "Incorrect. It is not a schedule.",
+     "id": "B",
+     "text": "The time window for restores"
+    },
+    {
+     "explanation": "Incorrect. It is not retention.",
+     "id": "C",
+     "text": "The retention period for restore points"
+    },
+    {
+     "explanation": "Correct. For example, DBAs see DB servers only.",
+     "id": "D",
+     "text": "Objects a Portal User or Restore Operator can recover"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Portal Administrators set the scope and which restore operations are delegated.",
+   "id": "veeam-vmce-plus-1.15-q0007",
+   "question": "What is the restore scope in Enterprise Manager?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. EM must be equal or newer.",
+     "id": "A",
+     "text": "The backup server must always be newer than Enterprise Manager"
+    },
+    {
+     "explanation": "Incorrect. EM supports 12.3 and later.",
+     "id": "B",
+     "text": "EM can only manage v13.1 servers"
+    },
+    {
+     "explanation": "Incorrect. Different versions can work.",
+     "id": "C",
+     "text": "Both must have the exact same build"
+    },
+    {
+     "explanation": "Correct. Upgrade EM first.",
+     "id": "D",
+     "text": "EM must be the same or newer than the server"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "With different versions, some features such as editing jobs of earlier versions may not be available.",
+   "id": "veeam-vmce-plus-1.15-q0008",
+   "question": "Which version rule applies when adding a backup server to Enterprise Manager?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The response returns to the same server.",
+     "id": "A",
+     "text": "Uses EM's private key to answer a VBR request"
+    },
+    {
+     "explanation": "Incorrect. Passwords are not stored this way.",
+     "id": "B",
+     "text": "Reads the password from SQL"
+    },
+    {
+     "explanation": "Incorrect. No brute force is used.",
+     "id": "C",
+     "text": "Brute-forces the lost password with a GPU cracking service"
+    },
+    {
+     "explanation": "Incorrect. Veeam has no master key.",
+     "id": "D",
+     "text": "Asks Veeam Support for a master key"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "In VBR, create a request; in EM, use Configuration > Key Management > Password Recovery; import the response into the Enterprise Keys Restore wizard.",
+   "id": "veeam-vmce-plus-1.15-q0009",
+   "question": "How does EM decrypt a backup when the encryption password is lost?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The default is shorter.",
+     "id": "A",
+     "text": "6 months"
+    },
+    {
+     "explanation": "Incorrect. A retention period is set.",
+     "id": "B",
+     "text": "Unlimited"
+    },
+    {
+     "explanation": "Incorrect. The default is longer.",
+     "id": "C",
+     "text": "1 week"
+    },
+    {
+     "explanation": "Correct. Auto-generation can create a new keyset.",
+     "id": "D",
+     "text": "4 weeks"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Shorter key lifetimes reduce the amount of data protected by one key.",
+   "id": "veeam-vmce-plus-1.15-q0010",
+   "question": "What is the default retention period for Enterprise Manager keysets?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. They cannot be resolved.",
+     "id": "A",
+     "text": "Users of untrusted domains"
+    },
+    {
+     "explanation": "Correct. No EM role is needed.",
+     "id": "B",
+     "text": "Domain users who are local admins of the machine"
+    },
+    {
+     "explanation": "Incorrect. Local accounts are not supported.",
+     "id": "C",
+     "text": "Any local user account created on the Enterprise Manager server"
+    },
+    {
+     "explanation": "Incorrect. Regular users can use it.",
+     "id": "D",
+     "text": "Only Portal Administrators"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Users see only points created after they became local administrators.",
+   "id": "veeam-vmce-plus-1.15-q0011",
+   "question": "Who can use the Self-Service File Restore Portal?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Indexing is needed.",
+     "id": "A",
+     "text": "It works with indexing disabled"
+    },
+    {
+     "explanation": "Correct. Use the main UI for Linux.",
+     "id": "B",
+     "text": "It restores only from Windows machines"
+    },
+    {
+     "explanation": "Incorrect. It needs Enterprise Plus.",
+     "id": "C",
+     "text": "It works for any edition"
+    },
+    {
+     "explanation": "Incorrect. Snapshots are not supported.",
+     "id": "D",
+     "text": "It restores from storage snapshots"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The portal requires the Enterprise Plus edition and guest file system indexing in the backup job.",
+   "id": "veeam-vmce-plus-1.15-q0012",
+   "question": "Which statement about the Self-Service File Restore Portal is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is for the vSphere Client plug-in.",
+     "id": "A",
+     "text": "vSphere Role"
+    },
+    {
+     "explanation": "Incorrect. Local or AD groups use a password.",
+     "id": "B",
+     "text": "Group"
+    },
+    {
+     "explanation": "Correct. IdP users sign in with SSO.",
+     "id": "C",
+     "text": "External User"
+    },
+    {
+     "explanation": "Incorrect. Local or AD users use a password.",
+     "id": "D",
+     "text": "User"
+    },
+    {
+     "explanation": "Correct. IdP groups sign in with SSO.",
+     "id": "E",
+     "text": "External Group"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The SAML response must contain the user's UPN in NameID with Persistent type.",
+   "id": "veeam-vmce-plus-1.15-q0013",
+   "question": "Which Enterprise Manager account types use single sign-on? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Data collection fails after switchover.",
+     "id": "A",
+     "text": "By the primary node's IP"
+    },
+    {
+     "explanation": "Correct. EM follows switchovers.",
+     "id": "B",
+     "text": "By the cluster virtual IP or DNS name"
+    },
+    {
+     "explanation": "Incorrect. They can be added.",
+     "id": "C",
+     "text": "HA clusters cannot be added"
+    },
+    {
+     "explanation": "Incorrect. Use the cluster address.",
+     "id": "D",
+     "text": "Add each cluster node as a separate backup server entry"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "If a server joins a cluster later, re-add it using the cluster address.",
+   "id": "veeam-vmce-plus-1.15-q0014",
+   "question": "How should a backup server in an HA cluster be added to Enterprise Manager?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The interval is shorter.",
+     "id": "A",
+     "text": "It runs once a day at midnight, during the backup window"
+    },
+    {
+     "explanation": "Incorrect. It collects metadata.",
+     "id": "B",
+     "text": "It copies backups to EM"
+    },
+    {
+     "explanation": "Incorrect. It runs on a schedule.",
+     "id": "C",
+     "text": "It runs only on restore"
+    },
+    {
+     "explanation": "Correct. It can be run manually.",
+     "id": "D",
+     "text": "It runs every 15 minutes by default"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "New restore points may not appear in self-service until data is collected.",
+   "id": "veeam-vmce-plus-1.15-q0015",
+   "question": "Which statement about EM data collection is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Enable it and run the job.",
+     "id": "A",
+     "text": "Guest file indexing is off in the job"
+    },
+    {
+     "explanation": "Incorrect. Data was just collected.",
+     "id": "B",
+     "text": "EM data must be collected every minute"
+    },
+    {
+     "explanation": "Incorrect. It does not block file restore.",
+     "id": "C",
+     "text": "Application-aware processing must be off"
+    },
+    {
+     "explanation": "Incorrect. Not needed for self-service.",
+     "id": "D",
+     "text": "jdoe needs Portal Administrator"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "Backup job: Job-FS01 (VM FS01, Windows Server)\n  Guest processing: Application-aware ON, Guest file system indexing OFF\nUser CORP\\jdoe: local Administrators group on FS01 since 2026-11-01\nEnterprise Manager: backup server added, last data collection 5 min ago\n",
+   "explanation": "The portal relies on the guest file index from the backup job.",
+   "id": "veeam-vmce-plus-1.15-q0016",
+   "question": "Refer to the exhibit. A self-service user cannot see files from FS01. What is the likely cause?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Windows servers are supported if domain-joined.",
+     "id": "A",
+     "text": "Linux EM only manages Linux backup servers"
+    },
+    {
+     "explanation": "Incorrect. EM must be equal or newer.",
+     "id": "B",
+     "text": "The Windows backup server must run a newer version than EM"
+    },
+    {
+     "explanation": "Correct. Workgroup servers cannot be added.",
+     "id": "C",
+     "text": "Linux EM uses Kerberos, which needs domain accounts"
+    },
+    {
+     "explanation": "Incorrect. 9443 is EM's own website.",
+     "id": "D",
+     "text": "Port 9443 is blocked on the backup server"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Windows-based EM can fall back to NTLM for workgroup servers.",
+   "id": "veeam-vmce-plus-1.15-q0017",
+   "question": "A Linux-based Enterprise Manager cannot add a Windows backup server in a workgroup. Why?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Removing the server deletes the key.",
+     "id": "A",
+     "text": "The server and its public key must still be in EM"
+    },
+    {
+     "explanation": "Incorrect. KMS is not used for config backups.",
+     "id": "B",
+     "text": "The configuration backup must be encrypted with a KMS server key"
+    },
+    {
+     "explanation": "Incorrect. Removal deletes the key.",
+     "id": "C",
+     "text": "The backup server must be removed first"
+    },
+    {
+     "explanation": "Incorrect. That replaces the key.",
+     "id": "D",
+     "text": "A new config database must be created"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "A new configuration database creates a new public key that replaces the old one.",
+   "id": "veeam-vmce-plus-1.15-q0018",
+   "question": "An organisation wants to serve password recovery for encrypted configuration backups. What must be true?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Remove and add again.",
+     "id": "A",
+     "text": "Point the old Windows entry at the appliance"
+    },
+    {
+     "explanation": "Incorrect. Clones must not be added.",
+     "id": "B",
+     "text": "Add cloned servers to compare configs"
+    },
+    {
+     "explanation": "Correct. Do not edit the old entry.",
+     "id": "C",
+     "text": "Re-add servers migrated to the appliance"
+    },
+    {
+     "explanation": "Incorrect. It causes conflicts.",
+     "id": "D",
+     "text": "Add servers that share a config database"
+    },
+    {
+     "explanation": "Correct. Do not add to several.",
+     "id": "E",
+     "text": "Add each server to only one EM instance"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Follow the migration guidance in the VBR User Guide to avoid conflicts with the same configuration database.",
+   "id": "veeam-vmce-plus-1.15-q0019",
+   "question": "Which two practices are recommended when adding backup servers to Enterprise Manager? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. No native MFA option exists.",
+     "id": "A",
+     "text": "Enable MFA under EM Configuration"
+    },
+    {
+     "explanation": "Incorrect. It is a VBR REST role.",
+     "id": "B",
+     "text": "Assign the Incident API Operator role to every portal user"
+    },
+    {
+     "explanation": "Correct. EM relies on the IdP.",
+     "id": "C",
+     "text": "Use SAML SSO with an IdP that enforces MFA"
+    },
+    {
+     "explanation": "Incorrect. It does not extend to EM.",
+     "id": "D",
+     "text": "Use VBR console MFA for EM"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Users must be added as External User or External Group accounts in EM.",
+   "id": "veeam-vmce-plus-1.15-q0020",
+   "question": "A team wants MFA for Enterprise Manager web logins. Which approach is supported?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It follows retention.",
+     "id": "A",
+     "text": "It runs only when a password is lost"
+    },
+    {
+     "explanation": "Correct. It is pushed to servers at the next sync.",
+     "id": "B",
+     "text": "EM creates a new keyset when one expires"
+    },
+    {
+     "explanation": "Incorrect. It follows the key retention period.",
+     "id": "C",
+     "text": "It runs only once, at installation"
+    },
+    {
+     "explanation": "Incorrect. EM generates them.",
+     "id": "D",
+     "text": "Each backup server generates its own Enterprise Manager keyset"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Without auto-generation, an email notifies the administrator when the retention period ends.",
+   "id": "veeam-vmce-plus-1.15-q0021",
+   "question": "Which statement about EM key auto-generation is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It approves sensitive operations.",
+     "id": "A",
+     "text": "Four-eyes authorization in VBR"
+    },
+    {
+     "explanation": "Incorrect. It gives console access.",
+     "id": "B",
+     "text": "A VBR custom role with full console access"
+    },
+    {
+     "explanation": "Incorrect. It supports Windows machines only.",
+     "id": "C",
+     "text": "The Self-Service File Restore Portal for Linux"
+    },
+    {
+     "explanation": "Correct. Portal Users or Restore Operators get limited objects.",
+     "id": "D",
+     "text": "Delegated restore with a restore scope"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The Portal Administrator sets the restore scope and allowed restore operations for each account.",
+   "id": "veeam-vmce-plus-1.15-q0022",
+   "question": "Which Enterprise Manager capability lets a DBA team restore only their database servers without VBR console access?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/em/introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/em_about_accounts_and_roles.html",
+    "https://helpcenter.veeam.com/docs/vbr/em/adding_backup_server.html"
+   ],
+   "source": "original",
+   "topic": "1.15",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It rescans agents.",
+     "id": "A",
+     "text": "Inventory > Protection Groups > Rescan"
+    },
+    {
+     "explanation": "Incorrect. It creates a job report.",
+     "id": "B",
+     "text": "Home > Jobs > Report"
+    },
+    {
+     "explanation": "Correct. The wizard collects logs into a zip.",
+     "id": "C",
+     "text": "Main menu > Help > Support Information"
+    },
+    {
+     "explanation": "Incorrect. It configures syslog.",
+     "id": "D",
+     "text": "Main menu > Options > Event Forwarding"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Choose the scope, date range and destination folder, then provide the zip file to Veeam Support.",
+   "id": "veeam-vmce-plus-1.16-q0001",
+   "question": "Where do you start the Export Logs wizard in the VBR console?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That makes the bundle very large.",
+     "id": "A",
+     "text": "Collect the last 365 days"
+    },
+    {
+     "explanation": "Correct. N is days since the issue began.",
+     "id": "B",
+     "text": "Collect logs for the last N+1 days"
+    },
+    {
+     "explanation": "Incorrect. Existing logs are needed.",
+     "id": "C",
+     "text": "Collect only logs after the next failure"
+    },
+    {
+     "explanation": "Incorrect. Older logs may hold the cause.",
+     "id": "D",
+     "text": "Collect only today's logs"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "For example, for an issue about 5 or 6 days ago, enter 7.",
+   "id": "veeam-vmce-plus-1.16-q0002",
+   "question": "For the date range in the Export Logs wizard, what does KB1832 recommend?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The files remain.",
+     "id": "A",
+     "text": "Renaming deletes the logs"
+    },
+    {
+     "explanation": "Correct. That can delay the case.",
+     "id": "B",
+     "text": "It hinders Support's log-parsing tools"
+    },
+    {
+     "explanation": "Incorrect. The concern is parsing tools.",
+     "id": "C",
+     "text": "Renamed bundles are rejected by the portal"
+    },
+    {
+     "explanation": "Incorrect. It is not licence-signed.",
+     "id": "D",
+     "text": "The bundle is signed with your licence"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Do not rename the file, place it inside another zip or split it into pieces.",
+   "id": "veeam-vmce-plus-1.16-q0003",
+   "question": "Why should you not rename or re-zip the log bundle before uploading it?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is not the log folder.",
+     "id": "A",
+     "text": "C:\\Windows\\Temp\\Veeam"
+    },
+    {
+     "explanation": "Incorrect. It is a mount point folder.",
+     "id": "B",
+     "text": "C:\\VeeamFLR"
+    },
+    {
+     "explanation": "Correct. KB1832 uses C:\\ProgramData\\Veeam\\Backup.",
+     "id": "C",
+     "text": "%ProgramData%\\Veeam\\Backup"
+    },
+    {
+     "explanation": "Incorrect. Program files hold binaries.",
+     "id": "D",
+     "text": "%ProgramFiles%\\Veeam\\Backup and Replication\\Logs"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The registry value LogDirectory can change the location.",
+   "id": "veeam-vmce-plus-1.16-q0004",
+   "question": "What is the default log folder on a Windows-based backup server?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It must be purchased for all sockets.",
+     "id": "A",
+     "text": "Production Support"
+    },
+    {
+     "explanation": "Incorrect. It is a higher-tier offering.",
+     "id": "B",
+     "text": "Premier Support"
+    },
+    {
+     "explanation": "Correct. Support is during business hours.",
+     "id": "C",
+     "text": "Basic Support"
+    },
+    {
+     "explanation": "Incorrect. It is forum-based.",
+     "id": "D",
+     "text": "Community Support"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Production Support provides 24/7 service for critical issues.",
+   "id": "veeam-vmce-plus-1.16-q0005",
+   "question": "Which Veeam support programme is included for one year with a product licence purchase?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. No response goals apply.",
+     "id": "A",
+     "text": "Best-effort email, no phone support"
+    },
+    {
+     "explanation": "Incorrect. That is Premier.",
+     "id": "B",
+     "text": "A dedicated Support Account Manager"
+    },
+    {
+     "explanation": "Incorrect. Not provided for free licences.",
+     "id": "C",
+     "text": "Business-hours phone support"
+    },
+    {
+     "explanation": "Incorrect. That is for Production Sev1.",
+     "id": "D",
+     "text": "24/7 phone support with 1-hour response"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Free licence users can also use the Veeam community forums.",
+   "id": "veeam-vmce-plus-1.16-q0006",
+   "question": "Which support is provided for Community Edition and other free licences?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is the Production Severity 2 target.",
+     "id": "A",
+     "text": "3 hours"
+    },
+    {
+     "explanation": "Correct. Premier is 30 minutes; Basic is 2 business hours.",
+     "id": "B",
+     "text": "1 hour"
+    },
+    {
+     "explanation": "Incorrect. That is the Basic Severity 2 target.",
+     "id": "C",
+     "text": "8 business hours"
+    },
+    {
+     "explanation": "Incorrect. That is the Premier target.",
+     "id": "D",
+     "text": "30 minutes"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Severity 1 covers missing production data that must be restored urgently or loss of control over backup tasks.",
+   "id": "veeam-vmce-plus-1.16-q0007",
+   "question": "What is the target initial response for a Severity 1 case under Production Support?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Secondary task failure.",
+     "id": "A",
+     "text": "Backup copy failures with primary backups working"
+    },
+    {
+     "explanation": "Incorrect. Severity 4.",
+     "id": "B",
+     "text": "A documentation typo"
+    },
+    {
+     "explanation": "Incorrect. Severity 1.",
+     "id": "C",
+     "text": "Production data lost, restore failing"
+    },
+    {
+     "explanation": "Incorrect. Severity 1.",
+     "id": "D",
+     "text": "All backup and replication jobs failing across the whole environment"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Severity 3 includes limited primary failures, secondary task failures and failed recovery verification.",
+   "id": "veeam-vmce-plus-1.16-q0008",
+   "question": "Which situation best matches Severity 3 in the Veeam support policy?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The portal is the entry point.",
+     "id": "A",
+     "text": "Email the log bundle directly to the regional account manager"
+    },
+    {
+     "explanation": "Incorrect. Forums are not part of the case flow.",
+     "id": "B",
+     "text": "Post the issue in the forums"
+    },
+    {
+     "explanation": "Incorrect. That is not required.",
+     "id": "C",
+     "text": "Uninstall and reinstall VBR"
+    },
+    {
+     "explanation": "Correct. Calls are routed to a specialist.",
+     "id": "D",
+     "text": "Open a case in the Customer Portal first"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Phone support needs a paid maintenance contract or an evaluation licence.",
+   "id": "veeam-vmce-plus-1.16-q0009",
+   "question": "What must be done before phone support can be used for a case?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Choose what to include.",
+     "id": "A",
+     "text": "Logs and Services > Logs > Create support bundle"
+    },
+    {
+     "explanation": "Incorrect. EM does not collect appliance logs.",
+     "id": "B",
+     "text": "Export from Enterprise Manager"
+    },
+    {
+     "explanation": "Incorrect. The admin creates the bundle.",
+     "id": "C",
+     "text": "Ask the Security Officer to approve and email the appliance logs"
+    },
+    {
+     "explanation": "Incorrect. Root access is restricted.",
+     "id": "D",
+     "text": "SSH as root and tar /etc"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Options include the configuration database, application logs and appliance logs; remove the archive after download.",
+   "id": "veeam-vmce-plus-1.16-q0010",
+   "question": "How do you collect logs from a Veeam Software Appliance through Host Management?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Retry is limited to failures.",
+     "id": "A",
+     "text": "Runs a new full backup for all 40 VMs"
+    },
+    {
+     "explanation": "Incorrect. Retry is not restore.",
+     "id": "B",
+     "text": "Restores the 3 VMs from the last point"
+    },
+    {
+     "explanation": "Incorrect. Retry does not delete points.",
+     "id": "C",
+     "text": "Deletes the failed restore point"
+    },
+    {
+     "explanation": "Correct. Successful VMs are not processed again.",
+     "id": "D",
+     "text": "Processes only the failed workloads"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Retry for individual workloads requires per-machine backups with separate metadata files.",
+   "id": "veeam-vmce-plus-1.16-q0011",
+   "question": "A job failed for 3 of 40 VMs. What does Retry do?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It covers all DBs on that instance.",
+     "id": "A",
+     "text": "Collect local PostgreSQL instance logs"
+    },
+    {
+     "explanation": "Incorrect. Not part of VBR logs.",
+     "id": "B",
+     "text": "Export Veeam ONE alarms"
+    },
+    {
+     "explanation": "Incorrect. Not a wizard option.",
+     "id": "C",
+     "text": "Include guest OS event logs"
+    },
+    {
+     "explanation": "Incorrect. Not this option name.",
+     "id": "D",
+     "text": "Collect Microsoft SQL Server error logs only, without job logs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "When exporting from a remote console, logs are copied to the console machine and include console logs.",
+   "id": "veeam-vmce-plus-1.16-q0012",
+   "question": "Which option in the Export Logs wizard adds database logs for Support?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Not enough.",
+     "id": "A",
+     "text": "Only Windows event logs"
+    },
+    {
+     "explanation": "Incorrect. Not enough data.",
+     "id": "B",
+     "text": "Only the console machine's logs"
+    },
+    {
+     "explanation": "Correct. KB4463 adds detail.",
+     "id": "C",
+     "text": "Logs for the related servers or the SOBR"
+    },
+    {
+     "explanation": "Incorrect. Not relevant.",
+     "id": "D",
+     "text": "Logs for the most recent restore job, which is unrelated"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Since 12.3 you can use Export logs for these objects > Scale-Out Backup Repository.",
+   "id": "veeam-vmce-plus-1.16-q0013",
+   "question": "A capacity tier offload failed. Which scope does KB1832 suggest?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Not related.",
+     "id": "A",
+     "text": "Syslog forwarding is on"
+    },
+    {
+     "explanation": "Correct. The Updater cannot get updates.",
+     "id": "B",
+     "text": "An expired licence"
+    },
+    {
+     "explanation": "Incorrect. Not related to updates.",
+     "id": "C",
+     "text": "An unencrypted configuration backup"
+    },
+    {
+     "explanation": "Incorrect. Not related.",
+     "id": "D",
+     "text": "Too many SureBackup jobs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Check the licence and network access to the Veeam update repository; review Updater logs on the appliance.",
+   "id": "veeam-vmce-plus-1.16-q0014",
+   "question": "Which Veeam Updater issue prevents a Veeam Software Appliance from receiving updates?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Misuse slows handling.",
+     "id": "A",
+     "text": "Always pick Severity 1 for speed"
+    },
+    {
+     "explanation": "Incorrect. The customer sets it first.",
+     "id": "B",
+     "text": "Veeam always sets it alone"
+    },
+    {
+     "explanation": "Incorrect. Targets depend on it.",
+     "id": "C",
+     "text": "Severity has no effect on the target response time"
+    },
+    {
+     "explanation": "Correct. Choose the level by business impact.",
+     "id": "D",
+     "text": "Wrong severity hinders case handling"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Severity 1 is worked around the clock for Production and Premier if a technical resource is available.",
+   "id": "veeam-vmce-plus-1.16-q0015",
+   "question": "Which statement about severity selection is correct?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Error is about the repository.",
+     "id": "A",
+     "text": "The SQL Server service inside the protected VM is stopped"
+    },
+    {
+     "explanation": "Incorrect. A licence error would differ.",
+     "id": "B",
+     "text": "The licence has expired"
+    },
+    {
+     "explanation": "Correct. Data Mover uses 6162.",
+     "id": "C",
+     "text": "A firewall blocks TCP 6162 to the repository"
+    },
+    {
+     "explanation": "Incorrect. Connection errors are network issues.",
+     "id": "D",
+     "text": "The backup chain is corrupt"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "Job: BJ-SQL01   Result: Failed\nError: Failed to connect to vbr-repo01.corp.example.com:6162\nProxy: vbr-px01  Repository: vbr-repo01 (Linux)\nOther jobs to vbr-repo01: Failed since firewall change 12-20\n",
+   "explanation": "Also check the 2500-3300 data transfer range. Test with Test-NetConnection or nc from the proxy.",
+   "id": "veeam-vmce-plus-1.16-q0016",
+   "question": "Refer to the exhibit. What is the most likely cause?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is Basic Sev1.",
+     "id": "A",
+     "text": "2 business hours"
+    },
+    {
+     "explanation": "Incorrect. That is Production Sev2.",
+     "id": "B",
+     "text": "3 hours"
+    },
+    {
+     "explanation": "Incorrect. That is Premier.",
+     "id": "C",
+     "text": "30 minutes"
+    },
+    {
+     "explanation": "Correct. Basic targets use business hours.",
+     "id": "D",
+     "text": "8 business hours"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Sev3 Basic is 12 business hours and Sev4 Basic is 24 business hours.",
+   "id": "veeam-vmce-plus-1.16-q0017",
+   "question": "A Severity 2 case is opened under Basic Support. What is the target initial response?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Not the guidance.",
+     "id": "A",
+     "text": "Email the PostgreSQL data files"
+    },
+    {
+     "explanation": "Incorrect. It can destroy evidence.",
+     "id": "B",
+     "text": "Reinstall VBR to get the wizard"
+    },
+    {
+     "explanation": "Incorrect. Not needed to collect logs.",
+     "id": "C",
+     "text": "Restore the configuration database to a new server first"
+    },
+    {
+     "explanation": "Correct. It copies logs from the past days.",
+     "id": "D",
+     "text": "Run the KB's script to zip recent log folders"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The script collects the main log folder, user logs and setup logs into a zip.",
+   "id": "veeam-vmce-plus-1.16-q0018",
+   "question": "The VBR console is unavailable and logs must be sent to Support. What does KB1832 suggest?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It is parsed by support tools.",
+     "id": "A",
+     "text": "The unmodified log bundle"
+    },
+    {
+     "explanation": "Correct. It helps find entries.",
+     "id": "B",
+     "text": "Exact error text and time of the issue"
+    },
+    {
+     "explanation": "Incorrect. Never share passwords.",
+     "id": "C",
+     "text": "Admin passwords for remote access"
+    },
+    {
+     "explanation": "Incorrect. Never paste licences in text.",
+     "id": "D",
+     "text": "Licence key file contents in the case text"
+    },
+    {
+     "explanation": "Incorrect. It hinders parsing.",
+     "id": "E",
+     "text": "A renamed and split log archive"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Attach files as described in KB4162 and keep credentials out of case text.",
+   "id": "veeam-vmce-plus-1.16-q0019",
+   "question": "Which two items are useful to send with a support case? (Choose two.)",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Only new logs go to the new one.",
+     "id": "A",
+     "text": "Archived in the old directory"
+    },
+    {
+     "explanation": "Incorrect. They are not moved.",
+     "id": "B",
+     "text": "Moved automatically to the new directory"
+    },
+    {
+     "explanation": "Incorrect. They are not uploaded.",
+     "id": "C",
+     "text": "Sent to Veeam"
+    },
+    {
+     "explanation": "Incorrect. They are kept.",
+     "id": "D",
+     "text": "Deleted"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Plan disk space for both locations until old logs are no longer needed.",
+   "id": "veeam-vmce-plus-1.16-q0020",
+   "question": "After a Host Management log directory change, where are existing appliance logs?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The console is not the issue.",
+     "id": "A",
+     "text": "Reinstall the console"
+    },
+    {
+     "explanation": "Correct. Restores need the transport.",
+     "id": "B",
+     "text": "Check the host and Data Mover service"
+    },
+    {
+     "explanation": "Incorrect. It does not cause failures.",
+     "id": "C",
+     "text": "Turn off immutability on the repository so restores can write"
+    },
+    {
+     "explanation": "Incorrect. Restores need the existing data.",
+     "id": "D",
+     "text": "Run a new full backup"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Rescan the server in the console after fixing connectivity, then retry the restore.",
+   "id": "veeam-vmce-plus-1.16-q0021",
+   "question": "An offline Linux repository causes restores to fail. Which check comes first?",
+   "references": [
+    "https://www.veeam.com/kb1832",
+    "https://www.veeam.com/legal/support-policy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_manage_logs.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Logs are not in the admin home.",
+     "id": "A",
+     "text": "/home/veeamadmin/logs"
+    },
+    {
+     "explanation": "Correct. It is the default VBR log location on Linux.",
+     "id": "B",
+     "text": "/var/log/VeeamBackup"
+    },
+    {
+     "explanation": "Incorrect. It is not the log folder.",
+     "id": "C",
+     "text": "/opt/veeam/backup/tmp"
+    },
+    {
+     "explanation": "Incorrect. /etc holds configuration.",
+     "id": "D",
+     "text": "/etc/veeam/logs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "A clean 13.1 install writes backup service logs to /var/lib/veeam/VeeamBackupLogFolder instead. Updater logs are under /var/log/veeam.",
+   "id": "veeam-vmce-plus-1.16-q0022",
+   "question": "Which directory is the documented VBR log location on a Linux-based backup server (upgraded installs)?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/logging.html"
+   ],
+   "source": "original",
+   "topic": "1.16",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It is the core component that manages jobs, infrastructure and restore operations.",
+     "id": "A",
+     "text": "The backup server"
+    },
+    {
+     "explanation": "Incorrect. The proxy moves data; it does not schedule or coordinate jobs.",
+     "id": "B",
+     "text": "The backup proxy"
+    },
+    {
+     "explanation": "Incorrect. The mount server mounts restore points; it does not run the scheduler.",
+     "id": "C",
+     "text": "The mount server"
+    },
+    {
+     "explanation": "Incorrect. A gateway runs a data mover for storage that cannot host Veeam components.",
+     "id": "D",
+     "text": "The gateway server in front of a network share"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The backup server is the control plane of VBR. It keeps infrastructure, jobs, sessions and restore point metadata in the configuration database.",
+   "id": "veeam-vmce-plus-1.2-q0001",
+   "question": "Which VBR component runs the scheduler and coordinates jobs, and stores its settings in the configuration database?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The proxy is the data mover on the source side of the data path.",
+     "id": "A",
+     "text": "Backup proxy"
+    },
+    {
+     "explanation": "Incorrect. The database stores configuration, not backup data streams.",
+     "id": "B",
+     "text": "Configuration database"
+    },
+    {
+     "explanation": "Incorrect. Veeam ONE monitors; it is not in the backup data path.",
+     "id": "C",
+     "text": "Veeam ONE collection service gathering monitoring data"
+    },
+    {
+     "explanation": "Incorrect. Enterprise Manager is a management and reporting layer.",
+     "id": "D",
+     "text": "Enterprise Manager"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The backup proxy sits between the source and the backup repository and does the heavy data processing so the backup server is not in the data path.",
+   "id": "veeam-vmce-plus-1.2-q0002",
+   "question": "Which component retrieves VM data from the source, processes it (compression, deduplication, encryption) and sends it to the target?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The cache speeds up WAN transfers; it is not the backup store.",
+     "id": "A",
+     "text": "WAN accelerator"
+    },
+    {
+     "explanation": "Incorrect. It mounts restore points for restores; it does not keep backups.",
+     "id": "B",
+     "text": "Mount server"
+    },
+    {
+     "explanation": "Correct. A backup repository is the storage location for backup data.",
+     "id": "C",
+     "text": "Backup repository"
+    },
+    {
+     "explanation": "Incorrect. It deploys the runtime process into guests; it stores no backups.",
+     "id": "D",
+     "text": "Guest interaction proxy"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Repositories can be Windows or Linux servers, hardened repositories, network shares, deduplicating appliances or object storage.",
+   "id": "veeam-vmce-plus-1.2-q0003",
+   "question": "Which component stores backup files, VM copies and replica metadata?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A tape server writes to tape devices only.",
+     "id": "A",
+     "text": "Tape server"
+    },
+    {
+     "explanation": "Incorrect. The mount server serves restores, not data writes for shares.",
+     "id": "B",
+     "text": "Mount server"
+    },
+    {
+     "explanation": "Incorrect. It handles guest processing, not storage access.",
+     "id": "C",
+     "text": "Guest interaction proxy in the DMZ"
+    },
+    {
+     "explanation": "Correct. The gateway bridges the backup server and storage that cannot host Veeam components.",
+     "id": "D",
+     "text": "Gateway server"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Gateway servers are used for SMB and NFS shares, deduplicating appliances and object storage. Veeam can select a gateway automatically.",
+   "id": "veeam-vmce-plus-1.2-q0004",
+   "question": "A backup repository is an SMB share on a NAS that cannot run Veeam services. Which component runs the Veeam data mover on its behalf?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The database holds metadata only.",
+     "id": "A",
+     "text": "Configuration database"
+    },
+    {
+     "explanation": "Incorrect. The proxy is used for backup and some restores, not for file-level mounting.",
+     "id": "B",
+     "text": "Backup proxy"
+    },
+    {
+     "explanation": "Correct. The Veeam Mount Service on this server mounts restore point disks.",
+     "id": "C",
+     "text": "Mount server"
+    },
+    {
+     "explanation": "Incorrect. The gateway handles writes to special storage; mounting is done elsewhere.",
+     "id": "D",
+     "text": "Gateway server"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "A mount server is associated with each repository. It is used for file-level restore, Instant Recovery and malware scans that need mounted disks.",
+   "id": "veeam-vmce-plus-1.2-q0005",
+   "question": "Which component mounts disks from a restore point so that guest files can be browsed during file-level restore?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. TCP 9419 is the VBR REST API port.",
+     "id": "A",
+     "text": "'9419'"
+    },
+    {
+     "explanation": "Correct. TCP 9392 is used by the console to reach the Veeam Backup Service.",
+     "id": "B",
+     "text": "'9392'"
+    },
+    {
+     "explanation": "Incorrect. TCP 6162 is used by the Veeam Data Mover service.",
+     "id": "C",
+     "text": "'6162'"
+    },
+    {
+     "explanation": "Incorrect. TCP 9443 is the default Enterprise Manager web UI port.",
+     "id": "D",
+     "text": "'9443'"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Remote consoles use TCP 9392. Build firewall rules from the Used Ports section of the Help Center for your exact version.",
+   "id": "veeam-vmce-plus-1.2-q0006",
+   "question": "On a Windows-based backup server, the VBR console on an administrator workstation connects to which TCP port of the backup server by default?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Task slots on proxies and repositories are consumed per disk.",
+     "id": "A",
+     "text": "One VM disk processed by the job"
+    },
+    {
+     "explanation": "Incorrect. Restore points are results; tasks are units of concurrent processing.",
+     "id": "B",
+     "text": "One restore point written per day for each job"
+    },
+    {
+     "explanation": "Incorrect. Hosts are sources, not task units.",
+     "id": "C",
+     "text": "One hypervisor host"
+    },
+    {
+     "explanation": "Incorrect. A job usually creates many tasks, one per disk.",
+     "id": "D",
+     "text": "One backup job, no matter how many VMs it contains"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Proxies and repositories have a maximum concurrent tasks setting. When slots are busy, jobs wait for resources.",
+   "id": "veeam-vmce-plus-1.2-q0007",
+   "question": "What does VBR count as one task when it sizes backup proxies and repositories for VM backup?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Database size does not create waiting-for-resources states in this way.",
+     "id": "A",
+     "text": "The configuration database transaction log size on the backup server"
+    },
+    {
+     "explanation": "Correct. Too few repository task slots leave proxy streams waiting.",
+     "id": "B",
+     "text": "The repository task limit"
+    },
+    {
+     "explanation": "Incorrect. Credential count has no effect on task scheduling.",
+     "id": "C",
+     "text": "The number of guest credentials stored in the Credentials Manager"
+    },
+    {
+     "explanation": "Incorrect. Licensing does not throttle task slots.",
+     "id": "D",
+     "text": "The Enterprise Manager licence"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "VBR resource scheduling allocates proxy and repository slots together. If the repository's maximum concurrent tasks is low, proxies stay idle.",
+   "id": "veeam-vmce-plus-1.2-q0008",
+   "question": "Many jobs stay in the \"waiting for resources\" state while the proxies show free CPU. Which component is most likely limiting throughput?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. On-host mode works for local, CSV and SMB3 storage.",
+     "id": "A",
+     "text": "On-host proxies can be used only with SMB3 storage"
+    },
+    {
+     "explanation": "Incorrect. It is the off-host mode that relies on transportable snapshots.",
+     "id": "B",
+     "text": "On-host backups need a hardware VSS provider on every host while off-host does not"
+    },
+    {
+     "explanation": "Incorrect. Off-host proxies are separate Windows servers, not guest agents.",
+     "id": "C",
+     "text": "Off-host proxies run inside each guest OS as an agent"
+    },
+    {
+     "explanation": "Correct. On-host uses the Hyper-V host itself; off-host moves the load to a dedicated server.",
+     "id": "D",
+     "text": "Off-host uses a separate server reading a storage snapshot"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "On-host is simple and uses host resources. Off-host offloads hosts but requires compatible storage and a transportable snapshot.",
+   "id": "veeam-vmce-plus-1.2-q0009",
+   "question": "In a Hyper-V environment, what is the difference between an on-host and an off-host backup proxy?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The database is not involved in guest interaction.",
+     "id": "A",
+     "text": "A second configuration database instance dedicated to the branch"
+    },
+    {
+     "explanation": "Incorrect. Enterprise Manager does not interact with guest OSes.",
+     "id": "B",
+     "text": "An Enterprise Manager server"
+    },
+    {
+     "explanation": "Incorrect. Tape does not handle guest processing.",
+     "id": "C",
+     "text": "A tape server"
+    },
+    {
+     "explanation": "Correct. It deploys the runtime process into guests it can reach.",
+     "id": "D",
+     "text": "A guest interaction proxy"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The guest interaction proxy performs guest OS processing (application-aware processing, indexing) for VMs it can reach when the backup server cannot.",
+   "id": "veeam-vmce-plus-1.2-q0010",
+   "question": "A branch VM network cannot be reached from the backup server, but a Windows server in the branch can reach the guests. Which component should be placed there for application-aware processing?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Tape is an offline medium, not a WAN optimisation method.",
+     "id": "A",
+     "text": "A tape server and a tape library at the remote site"
+    },
+    {
+     "explanation": "Correct. WAN acceleration uses global caching and deduplication between a pair.",
+     "id": "B",
+     "text": "Source and target WAN accelerators"
+    },
+    {
+     "explanation": "Incorrect. These roles do not perform WAN optimisation.",
+     "id": "C",
+     "text": "A gateway server and a guest interaction proxy in the remote site"
+    },
+    {
+     "explanation": "Incorrect. Mount servers serve restores, not WAN optimisation.",
+     "id": "D",
+     "text": "A pair of mount servers"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "WAN accelerators are deployed as a pair (source and target). They are used by backup copy and replication jobs.",
+   "id": "veeam-vmce-plus-1.2-q0011",
+   "question": "Which component pair is used to reduce traffic for backup copy and replication over a slow WAN link?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SQLite is not used for the VBR configuration database.",
+     "id": "A",
+     "text": "SQLite"
+    },
+    {
+     "explanation": "Incorrect. SQL Server is still supported but is no longer the default for new installs.",
+     "id": "B",
+     "text": "SQL Server Express"
+    },
+    {
+     "explanation": "Correct. PostgreSQL became the default for new installations in v12.",
+     "id": "C",
+     "text": "PostgreSQL"
+    },
+    {
+     "explanation": "Incorrect. MySQL is not a supported configuration database.",
+     "id": "D",
+     "text": "MySQL"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The configuration database holds configuration and metadata only. Upgraded installations may keep SQL Server until migrated.",
+   "id": "veeam-vmce-plus-1.2-q0012",
+   "question": "Which database engine does a new Windows installation of VBR v12 or v13 use by default for the configuration database?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Backup files live in repositories, not on the server.",
+     "id": "A",
+     "text": "Backups in the repositories stay usable; the configuration is restored to a rebuilt server from a configuration backup"
+    },
+    {
+     "explanation": "Incorrect. A new server can import backups or restore the configuration.",
+     "id": "B",
+     "text": "Backups can be read only by a server with the same hostname and IP"
+    },
+    {
+     "explanation": "Incorrect. Keys are restored from encrypted configuration backups or Enterprise Manager.",
+     "id": "C",
+     "text": "Restores require Veeam Support to regenerate the encryption keys"
+    },
+    {
+     "explanation": "Incorrect. Backups and their metadata files remain in the repositories.",
+     "id": "D",
+     "text": "All backups are lost because the catalog is stored only on the server"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The backup server can be reinstalled and its configuration restored from a configuration backup, after which repositories are rescanned.",
+   "id": "veeam-vmce-plus-1.2-q0013",
+   "question": "Which statement about losing the backup server is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The backup server pushes components through the installer service.",
+     "id": "A",
+     "text": "Veeam Installer Service (TCP 6160), pushed over the admin share and RPC"
+    },
+    {
+     "explanation": "Incorrect. Veeam ONE is a separate monitoring product.",
+     "id": "B",
+     "text": "Veeam ONE Reporter service installed on the monitoring server"
+    },
+    {
+     "explanation": "Incorrect. Enterprise Manager does not deploy managed server components.",
+     "id": "C",
+     "text": "Enterprise Manager REST API over TCP 9398 on the backup server"
+    },
+    {
+     "explanation": "Incorrect. The Data Analyzer Service is used for malware detection.",
+     "id": "D",
+     "text": "Veeam Data Analyzer Service started on the remote server by the console"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "When a Windows server is added, VBR uses the admin share and RPC to install the Veeam Installer Service, which then installs other components such as the Data Mover.",
+   "id": "veeam-vmce-plus-1.2-q0014",
+   "question": "Which VBR component is required to deploy Veeam components to a Windows server being added as a managed server?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The database does not mount disks.",
+     "id": "A",
+     "text": "A second configuration database in the branch"
+    },
+    {
+     "explanation": "Incorrect. Tape servers are not used for file-level mounts.",
+     "id": "B",
+     "text": "A tape server in each branch for staging restores"
+    },
+    {
+     "explanation": "Incorrect. WAN accelerators do not mount restore points.",
+     "id": "C",
+     "text": "A WAN accelerator on the backup server, which mounts disks for all sites"
+    },
+    {
+     "explanation": "Correct. Mounting near the data avoids long-distance traffic.",
+     "id": "D",
+     "text": "A mount server near that repository"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Each repository is associated with a mount server. Placing it close to the repository keeps restore and scan traffic local.",
+   "id": "veeam-vmce-plus-1.2-q0015",
+   "question": "Which repository role is placed on a server so that malware scans and file-level restores do not need to send mounted data across the WAN from a remote repository?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The REST API is a management interface, not a data channel.",
+     "id": "A",
+     "text": "The REST API port 9419 is closed between the proxy and the repository"
+    },
+    {
+     "explanation": "Incorrect. The console port is used by remote consoles, not by data movers.",
+     "id": "B",
+     "text": "The console port 9392 is closed between the backup server and the proxy"
+    },
+    {
+     "explanation": "Correct. Data movers use TCP 2500-3300 by default for data channels.",
+     "id": "C",
+     "text": "The data transfer port range is blocked"
+    },
+    {
+     "explanation": "Incorrect. SSH is used for deployment on Linux; data uses the Data Mover ports.",
+     "id": "D",
+     "text": "SSH TCP 22 is closed"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "VBR01 -> PRX01  TCP 6160 open, TCP 6162 open\nPRX01 -> REPO01 TCP 6162 open\nPRX01 -> REPO01 TCP 2500-3300 blocked by firewall\nJob log: Failed to connect to target agent\n",
+   "explanation": "Component deployment uses 6160/6162, but data flows between data movers over the dynamic range TCP 2500-3300. That range must be open between proxy and repository.",
+   "id": "veeam-vmce-plus-1.2-q0016",
+   "question": "Refer to the exhibit. Backup data transfer fails although components installed successfully. What is the most likely cause?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Configuration backup works for any deployment type.",
+     "id": "A",
+     "text": "An all-in-one server cannot be protected by configuration backup jobs"
+    },
+    {
+     "explanation": "Correct. One server failure stops jobs and removes the local backups together.",
+     "id": "B",
+     "text": "It becomes a single point of failure for both the control plane and the backup data it stores locally"
+    },
+    {
+     "explanation": "Incorrect. AAP works in all-in-one deployments.",
+     "id": "C",
+     "text": "All-in-one installations cannot use application-aware processing on Windows guests"
+    },
+    {
+     "explanation": "Incorrect. Licensing is not tied to deployment layout.",
+     "id": "D",
+     "text": "All-in-one deployments are not licensed for more than one hypervisor host"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Distributed deployments place proxies and repositories near the data and separate failure domains. All-in-one suits labs and very small sites.",
+   "id": "veeam-vmce-plus-1.2-q0017",
+   "question": "Why does Veeam guidance recommend not installing every role on one all-in-one server beyond small or lab deployments?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Guest processing does not select the transport mode.",
+     "id": "A",
+     "text": "Network mode is always preferred when application-aware processing is on"
+    },
+    {
+     "explanation": "Incorrect. CBT is compatible with all transport modes.",
+     "id": "B",
+     "text": "Hot-add is not supported for VMs that have changed block tracking enabled"
+    },
+    {
+     "explanation": "Incorrect. Repository type does not choose the source transport mode.",
+     "id": "C",
+     "text": "The repository is a hardened Linux repository, which forces NBD"
+    },
+    {
+     "explanation": "Correct. Hot-add needs a proxy VM with access to the VM's datastore.",
+     "id": "D",
+     "text": "The proxy VM cannot reach the source datastore"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Automatic selection tries Direct storage access, then Virtual appliance (hot-add), then Network mode. If the proxy cannot hot-add the disks, it falls back to NBD.",
+   "id": "veeam-vmce-plus-1.2-q0018",
+   "question": "A vSphere backup job is expected to use hot-add but the session shows Network (NBD) mode. Which explanation is most likely?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Automatic selection is available; a specific server can also be set.",
+     "id": "A",
+     "text": "VBR can select a gateway automatically"
+    },
+    {
+     "explanation": "Incorrect. Gateways move data; they do not host the configuration database.",
+     "id": "B",
+     "text": "It stores the configuration database for the repository"
+    },
+    {
+     "explanation": "Correct. These targets cannot run Veeam data movers themselves.",
+     "id": "C",
+     "text": "It is used for SMB shares, NFS shares and object storage"
+    },
+    {
+     "explanation": "Incorrect. Windows repositories run their own data mover.",
+     "id": "D",
+     "text": "It is required for every Windows repository with local disks"
+    },
+    {
+     "explanation": "Incorrect. Any suitable managed server can act as a gateway.",
+     "id": "E",
+     "text": "It must be the backup server itself"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "A gateway server bridges the backup server and storage without Veeam components. It can be chosen automatically or assigned per repository.",
+   "id": "veeam-vmce-plus-1.2-q0019",
+   "question": "Which two statements about the gateway server are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The Enterprise Manager REST API is a separate, older API.",
+     "id": "A",
+     "text": "It is available only through Enterprise Manager on TCP 9398"
+    },
+    {
+     "explanation": "Incorrect. The console port is not the REST API.",
+     "id": "B",
+     "text": "It listens on TCP 9392 and uses the same session as the console without tokens"
+    },
+    {
+     "explanation": "Incorrect. MFA is not supported for REST API non-interactive connections; use service accounts.",
+     "id": "C",
+     "text": "It supports MFA codes in every non-interactive request"
+    },
+    {
+     "explanation": "Correct. Clients get an OAuth2 token and must send the API version header.",
+     "id": "D",
+     "text": "It listens on TCP 9419 and needs x-api-version"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The VBR REST API uses HTTPS on TCP 9419 with OAuth 2.0 bearer tokens. MFA must be disabled for service accounts that use it.",
+   "id": "veeam-vmce-plus-1.2-q0020",
+   "question": "Which statement about the VBR REST API on the backup server is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A configuration backup is still needed to recover from server loss.",
+     "id": "A",
+     "text": "It replaces the need for a configuration backup job because it is transactional"
+    },
+    {
+     "explanation": "Correct. Backup data lives in repositories; the database describes it.",
+     "id": "B",
+     "text": "It holds infrastructure, job and restore point metadata while backup data stays in repositories"
+    },
+    {
+     "explanation": "Incorrect. Backup blocks are stored in backup files in repositories.",
+     "id": "C",
+     "text": "It stores the backup blocks of each restore point for deduplication"
+    },
+    {
+     "explanation": "Incorrect. The database is local to the backup server or remote; it does not need to be on the repository.",
+     "id": "D",
+     "text": "It must run on the repository server to keep metadata next to data"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The configuration database can be local or remote. It must be protected with the configuration backup job, ideally encrypted and on a separate repository.",
+   "id": "veeam-vmce-plus-1.2-q0021",
+   "question": "An architect must explain where PostgreSQL fits in a v13 Windows deployment. Which statement is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The tape server connects to tape devices and writes backup data.",
+     "id": "A",
+     "text": "Tape server"
+    },
+    {
+     "explanation": "Incorrect. Gateways handle shares and object storage, not tape.",
+     "id": "B",
+     "text": "Gateway server"
+    },
+    {
+     "explanation": "Incorrect. WAN accelerators optimise WAN transfers only.",
+     "id": "C",
+     "text": "WAN accelerator"
+    },
+    {
+     "explanation": "Incorrect. Mount servers do not write to tape.",
+     "id": "D",
+     "text": "Mount server"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Tape is a classic air-gapped medium. Tape servers are optional components managed by the backup server.",
+   "id": "veeam-vmce-plus-1.2-q0022",
+   "question": "Which VBR role writes backups to tape devices for an offline copy?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_server.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_proxy.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_repository.html"
+   ],
+   "source": "original",
+   "topic": "1.2",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It is deployed from Veeam media and runs VBR on Veeam JeOS.",
+     "id": "A",
+     "text": "A Linux-based backup server image with a Veeam-managed OS"
+    },
+    {
+     "explanation": "Incorrect. It is software deployed on a server or VM.",
+     "id": "B",
+     "text": "A hardware deduplication array sold by Veeam"
+    },
+    {
+     "explanation": "Incorrect. The appliance is Linux-based, not Windows.",
+     "id": "C",
+     "text": "A Windows Server 2025 template with VBR and SQL Server preinstalled"
+    },
+    {
+     "explanation": "Incorrect. It is a full backup server deployment option.",
+     "id": "D",
+     "text": "A browser plug-in for the VBR web UI"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Veeam JeOS, the operating system of the appliance, is built on Rocky Linux. Veeam manages the OS and its updates.",
+   "id": "veeam-vmce-plus-1.3-q0001",
+   "question": "What is the Veeam Software Appliance in VBR v13?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Container images are not a documented method for the appliance.",
+     "id": "A",
+     "text": "A Docker container image"
+    },
+    {
+     "explanation": "Incorrect. PowerShell modules do not install the appliance.",
+     "id": "B",
+     "text": "A PowerShell module from PSGallery"
+    },
+    {
+     "explanation": "Incorrect. MSI-based setup is the Windows installation, not the appliance.",
+     "id": "C",
+     "text": "An MSI package on Windows Server"
+    },
+    {
+     "explanation": "Correct. ISO installation is one of the documented methods; OVA, a Hyper-V template and Microsoft Marketplace are the others.",
+     "id": "D",
+     "text": "An ISO image"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The appliance can be installed from ISO, OVA or a Hyper-V template, or deployed from Microsoft Marketplace.",
+   "id": "veeam-vmce-plus-1.3-q0002",
+   "question": "Which of these is a documented installation source for the Veeam Software Appliance?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The appliance does not run Windows.",
+     "id": "A",
+     "text": "The Windows Server Manager console"
+    },
+    {
+     "explanation": "Correct. It has a web UI and a text-based UI (TUI) for appliance settings.",
+     "id": "B",
+     "text": "Veeam Host Management"
+    },
+    {
+     "explanation": "Incorrect. Veeam ONE monitors; it does not configure appliance OS settings.",
+     "id": "C",
+     "text": "Veeam ONE Client on a monitoring server"
+    },
+    {
+     "explanation": "Incorrect. Enterprise Manager federates backup servers; it does not manage the appliance OS.",
+     "id": "D",
+     "text": "The Enterprise Manager Configuration tab"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Veeam Host Management configures backup servers and other components deployed from Veeam Software Appliance and Veeam Infrastructure Appliance.",
+   "id": "veeam-vmce-plus-1.3-q0003",
+   "question": "Which component do you use to configure the appliance OS (network, time, updates, logs) on a Veeam Software Appliance?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. There is no veeamroot account.",
+     "id": "A",
+     "text": "veeamadmin and veeamroot"
+    },
+    {
+     "explanation": "Incorrect. These are not the appliance default account names.",
+     "id": "B",
+     "text": "admin and auditor"
+    },
+    {
+     "explanation": "Incorrect. Users do not get an unrestricted root login on the appliance.",
+     "id": "C",
+     "text": "root and administrator"
+    },
+    {
+     "explanation": "Correct. veeamadmin is the Host Administrator; veeamso is the Security Officer.",
+     "id": "D",
+     "text": "veeamadmin and veeamso"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "veeamso exists only if the Security Officer was configured in the Initial Configuration wizard; it can log in only to the Host Management web UI.",
+   "id": "veeam-vmce-plus-1.3-q0004",
+   "question": "Which two default accounts are created on a Veeam appliance when all accounts are configured during installation?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The example is https://<appliance>:10443.",
+     "id": "A",
+     "text": "'10443'"
+    },
+    {
+     "explanation": "Incorrect. 6162 is the Veeam Data Mover port.",
+     "id": "B",
+     "text": "'6162'"
+    },
+    {
+     "explanation": "Incorrect. 9392 is the remote console port of the backup server.",
+     "id": "C",
+     "text": "'9392'"
+    },
+    {
+     "explanation": "Incorrect. 9443 is the Enterprise Manager web UI port.",
+     "id": "D",
+     "text": "'9443'"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Host Management is reached in a browser on the appliance FQDN or IP and port 10443.",
+   "id": "veeam-vmce-plus-1.3-q0005",
+   "question": "In the Help Center example URL for the Veeam Host Management web UI, which port is used?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Unlocking is done in the appliance, not by Veeam Support.",
+     "id": "A",
+     "text": "The password expires and must be changed by Veeam Support"
+    },
+    {
+     "explanation": "Incorrect. Failed logins do not restart the appliance.",
+     "id": "B",
+     "text": "The appliance reboots into maintenance mode"
+    },
+    {
+     "explanation": "Incorrect. MFA settings are not changed by failed logins.",
+     "id": "C",
+     "text": "MFA is disabled for that account"
+    },
+    {
+     "explanation": "Correct. The documentation states accounts lock after three failed attempts.",
+     "id": "D",
+     "text": "The account is locked"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Locked users can be unlocked as described in the Unlocking Users section; resets that need approval involve the Security Officer.",
+   "id": "veeam-vmce-plus-1.3-q0006",
+   "question": "What happens after three failed login attempts on a Veeam Host Management account?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. You cannot log in to the TUI over SSH.",
+     "id": "A",
+     "text": "It is reached only from a physical or virtual remote console"
+    },
+    {
+     "explanation": "Incorrect. Some tasks are available only in the web UI, others only in the TUI.",
+     "id": "B",
+     "text": "It replaces the web UI for every appliance task once initial setup is complete"
+    },
+    {
+     "explanation": "Incorrect. The Security Officer works only in the web UI.",
+     "id": "C",
+     "text": "The Security Officer uses it to approve requests"
+    },
+    {
+     "explanation": "Incorrect. SSH access to the TUI is not supported.",
+     "id": "D",
+     "text": "It is available over SSH on port 22 by default"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The TUI is a local console interface used for tasks such as network setup, time shift reset and root shell access requests.",
+   "id": "veeam-vmce-plus-1.3-q0007",
+   "question": "Which statement about the Veeam Host Management TUI is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. VBR roles do not grant OS root access.",
+     "id": "A",
+     "text": "Enable root in the VBR console under Users and Roles"
+    },
+    {
+     "explanation": "Incorrect. Root shell is local only and veeamadmin has no root password.",
+     "id": "B",
+     "text": "Log in over SSH as root with the veeamadmin password"
+    },
+    {
+     "explanation": "Incorrect. This bypasses the supported process and is not the documented method.",
+     "id": "C",
+     "text": "Boot the appliance from the installation ISO into single-user mode and reset root"
+    },
+    {
+     "explanation": "Correct. Approved access lasts 8 hours from the first use of the shell.",
+     "id": "D",
+     "text": "Request shell access, which the Security Officer must approve"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Without a Security Officer, Host Administrators have permanent TUI root shell access; with one, each session needs an approved request.",
+   "id": "veeam-vmce-plus-1.3-q0008",
+   "question": "A Host Administrator on an appliance with a Security Officer needs a root shell for troubleshooting. What is the correct process?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It reduces the risk of attaching compromised servers.",
+     "id": "A",
+     "text": "Adding new Windows and Linux managed servers"
+    },
+    {
+     "explanation": "Incorrect. Retention changes are not what lockdown controls.",
+     "id": "B",
+     "text": "Changing the job retention setting"
+    },
+    {
+     "explanation": "Incorrect. Lockdown does not affect restores.",
+     "id": "C",
+     "text": "Restoring files to the original location"
+    },
+    {
+     "explanation": "Incorrect. Lockdown does not schedule jobs.",
+     "id": "D",
+     "text": "Running backup jobs outside a defined window"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Lockdown is enabled immediately by a Host Administrator. Disabling it (Revoke) requires Security Officer approval when a Security Officer is configured.",
+   "id": "veeam-vmce-plus-1.3-q0009",
+   "question": "What does backup infrastructure lockdown restrict on a Veeam Software Appliance?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Enterprise Manager does not deliver appliance OS updates.",
+     "id": "A",
+     "text": "Enterprise Manager pushes updates to the appliances"
+    },
+    {
+     "explanation": "Correct. Results are saved in the service database on the appliance.",
+     "id": "B",
+     "text": "Veeam Updater queries repository.veeam.com every 12 hours"
+    },
+    {
+     "explanation": "Incorrect. The appliance does not use Windows Update.",
+     "id": "C",
+     "text": "Windows Update downloads cumulative packages on Patch Tuesday each month"
+    },
+    {
+     "explanation": "Incorrect. Updates are managed by Veeam Updater, not manual RPM uploads.",
+     "id": "D",
+     "text": "The administrator uploads RPM files through SSH"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "VBR also asks Veeam Updater to check during rescans, licence installation, manual checks and component upgrades.",
+   "id": "veeam-vmce-plus-1.3-q0010",
+   "question": "How does the appliance learn about available updates?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. There is no such alternative repository.",
+     "id": "A",
+     "text": "Updates continue from a community mirror until the licence is renewed"
+    },
+    {
+     "explanation": "Correct. A valid licence is required for updates.",
+     "id": "B",
+     "text": "Update operations fail and the Updater UI is unavailable"
+    },
+    {
+     "explanation": "Incorrect. No grace period is described for updates.",
+     "id": "C",
+     "text": "Updates continue for 30 days"
+    },
+    {
+     "explanation": "Incorrect. The documentation does not describe a security-only mode.",
+     "id": "D",
+     "text": "Only security updates are installed"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The update page states that if the licence has expired or is not valid, update operations fail and the Veeam Updater UI is unavailable.",
+   "id": "veeam-vmce-plus-1.3-q0011",
+   "question": "An appliance's licence has expired. What is the documented effect on updates?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Enterprise Manager does not configure appliances.",
+     "id": "A",
+     "text": "Enterprise Manager's appliance discovery wizard"
+    },
+    {
+     "explanation": "Incorrect. The console needs the appliance to be configured first.",
+     "id": "B",
+     "text": "The VBR console connected over TCP 9392"
+    },
+    {
+     "explanation": "Correct. The TUI is meant for networks without DHCP or browser access.",
+     "id": "C",
+     "text": "The text-based UI on the appliance console"
+    },
+    {
+     "explanation": "Incorrect. The web UI needs network access from a browser.",
+     "id": "D",
+     "text": "The web UI with MFA, which assigns an address automatically"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Initial configuration can use the web UI (default, MFA mandatory for the host administrator), the TUI, or an answer file through cloud-init for unattended installs.",
+   "id": "veeam-vmce-plus-1.3-q0012",
+   "question": "Which initial configuration method should you choose when there is no DHCP server in the appliance network?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is far below the documented minimum.",
+     "id": "A",
+     "text": "2 vCPUs and 4 GB RAM"
+    },
+    {
+     "explanation": "Incorrect. This does not meet the documented minimum.",
+     "id": "B",
+     "text": "4 vCPUs and 8 GB RAM"
+    },
+    {
+     "explanation": "Correct. 20 GB RAM is recommended, plus 500 MB per concurrent job.",
+     "id": "C",
+     "text": "8 vCPUs and 16 GB RAM"
+    },
+    {
+     "explanation": "Incorrect. This is more than the minimum; it is not the documented value.",
+     "id": "D",
+     "text": "16 vCPUs and 64 GB RAM"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "For small environments with up to 5 workloads, 6 vCPUs and 16 GB RAM are sufficient. Two disks of at least 240 GB each are needed.",
+   "id": "veeam-vmce-plus-1.3-q0013",
+   "question": "What is the minimum CPU and memory for a Veeam Software Appliance backup server outside very small environments?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Disk 1 holds the OS, VBR, database and cache; Disk 2 holds catalogs and backups.",
+     "id": "A",
+     "text": "Two disks of at least 240 GB each are needed"
+    },
+    {
+     "explanation": "Incorrect. Extra disks are joined with Disk 2 into one LVM spanned volume.",
+     "id": "B",
+     "text": "Extra disks are ignored and must be added later as separate repositories"
+    },
+    {
+     "explanation": "Incorrect. During deployment only local disks and hardware RAID are supported.",
+     "id": "C",
+     "text": "Disks must be presented over iSCSI during deployment"
+    },
+    {
+     "explanation": "Incorrect. The documentation requires two disks with larger minimums.",
+     "id": "D",
+     "text": "A single 60 GB disk is enough for all roles"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The appliance automatically chooses an SSD over an HDD and the smaller disk for the system. FC and iSCSI can be added after deployment.",
+   "id": "veeam-vmce-plus-1.3-q0014",
+   "question": "Which statement about the disks of a Veeam Software Appliance is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is neither needed nor the documented process.",
+     "id": "A",
+     "text": "TUI root shell, then a tar archive of the whole file system copied over SCP"
+    },
+    {
+     "explanation": "Correct. The bundle can include the configuration database, application and appliance logs.",
+     "id": "B",
+     "text": "Host Management web UI, Logs and Services, Create support bundle"
+    },
+    {
+     "explanation": "Incorrect. Audit reports are not support bundles.",
+     "id": "C",
+     "text": "Enterprise Manager, Reports, Audit export"
+    },
+    {
+     "explanation": "Incorrect. Copying folders manually is not the documented bundle method.",
+     "id": "D",
+     "text": "VBR console, Files view, copy /var/log"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "After the archive is ready you download it and attach it to the support case. You can then remove it from the server.",
+   "id": "veeam-vmce-plus-1.3-q0015",
+   "question": "Where does a Host Administrator create a support bundle on the appliance?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Notifications are configured in VBR, not at first Security Officer login.",
+     "id": "A",
+     "text": "The SMTP server for job notifications"
+    },
+    {
+     "explanation": "Incorrect. Repository settings are configured in VBR.",
+     "id": "B",
+     "text": "The immutability period of the default repository"
+    },
+    {
+     "explanation": "Incorrect. Network settings belong to the Host Administrator.",
+     "id": "C",
+     "text": "A new IP address for the appliance"
+    },
+    {
+     "explanation": "Correct. The Security Officer password must meet the 15-character policy.",
+     "id": "D",
+     "text": "A new password of at least 15 characters"
+    },
+    {
+     "explanation": "Correct. It adds protection for sensitive data in encrypted configuration backups.",
+     "id": "E",
+     "text": "A configuration backup passphrase"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "At first login the Security Officer sets a new password, configures MFA (unless disabled), saves a recovery token and sets the configuration backup passphrase.",
+   "id": "veeam-vmce-plus-1.3-q0016",
+   "question": "A Security Officer logs in to Host Management for the first time. Which items must be set during this first login? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Restore is enabled after the Security Officer approves.",
+     "id": "A",
+     "text": "Starting a configuration restore in Host Management"
+    },
+    {
+     "explanation": "Incorrect. Enabling lockdown takes effect immediately.",
+     "id": "B",
+     "text": "Enabling backup infrastructure lockdown"
+    },
+    {
+     "explanation": "Correct. Revoking lockdown waits for approval.",
+     "id": "C",
+     "text": "Disabling backup infrastructure lockdown"
+    },
+    {
+     "explanation": "Incorrect. Viewing status is a normal Host Administrator task.",
+     "id": "D",
+     "text": "Viewing the appliance overview page"
+    },
+    {
+     "explanation": "Incorrect. Normal job runs need no approval.",
+     "id": "E",
+     "text": "Running a scheduled backup job"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Security-sensitive changes such as revoking lockdown, root shell access and configuration restore are approved by the Security Officer.",
+   "id": "veeam-vmce-plus-1.3-q0017",
+   "question": "Which two operations require Security Officer approval on an appliance that has a Security Officer configured? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. NTP settings for the appliance are in Host Management, and the block remains.",
+     "id": "A",
+     "text": "Change the NTP server in the VBR console"
+    },
+    {
+     "explanation": "Correct. This returns the appliance to normal operation.",
+     "id": "B",
+     "text": "Use Reset time shift protection in the TUI Host configuration menu"
+    },
+    {
+     "explanation": "Incorrect. Changing immutability does not clear the time shift block.",
+     "id": "C",
+     "text": "Disable immutability in the repository settings and re-enable it"
+    },
+    {
+     "explanation": "Incorrect. Lock files must not be removed; this is not the documented fix.",
+     "id": "D",
+     "text": "Delete the .veeam.N.lock files from the backup folder"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "Job session warning:\n  Retention is blocked: time shift detected on the repository.\nRepository was powered off for 3 days during a site move.\n",
+   "explanation": "If the repository is shut down for more than 24 hours, retention is blocked. On Veeam appliances, the reset is done in the Host Management TUI.",
+   "id": "veeam-vmce-plus-1.3-q0018",
+   "question": "Refer to the exhibit. Retention stopped on an appliance hardened repository. What must the administrator do?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. If the source had a Security Officer, the target needs the passphrase.",
+     "id": "A",
+     "text": "The Security Officer passphrase is not needed on the target"
+    },
+    {
+     "explanation": "Incorrect. On the appliance, a request is submitted in Host Management first.",
+     "id": "B",
+     "text": "The restore runs in the VBR console without any request"
+    },
+    {
+     "explanation": "Correct. Unencrypted configuration backups are not supported for this restore.",
+     "id": "C",
+     "text": "The configuration backup must be encrypted"
+    },
+    {
+     "explanation": "Incorrect. A v13 backup server restores configuration backups created with v13 only.",
+     "id": "D",
+     "text": "Any v12 configuration backup can be restored directly"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Restores on the appliance are started from Host Management, Backup Infrastructure, Configuration Restore. A Security Officer approves when configured.",
+   "id": "veeam-vmce-plus-1.3-q0019",
+   "question": "An administrator wants to restore a configuration backup onto a new Veeam Software Appliance. Which statement is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SSH is not involved in remote resets.",
+     "id": "A",
+     "text": "The appliance must have SSH enabled for at least one account"
+    },
+    {
+     "explanation": "Incorrect. The documented process uses the Security Officer, not Veeam Support.",
+     "id": "B",
+     "text": "Veeam Support must first issue a one-time reset code bound to the appliance serial number"
+    },
+    {
+     "explanation": "Incorrect. Domain membership is not a condition.",
+     "id": "C",
+     "text": "The appliance must be joined to an Active Directory domain"
+    },
+    {
+     "explanation": "Correct. Both conditions are listed in the documentation.",
+     "id": "D",
+     "text": "A Security Officer exists and remote resets are enabled in Password Policies"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The Security Officer approves or declines remote password reset requests in the Host Management web UI.",
+   "id": "veeam-vmce-plus-1.3-q0020",
+   "question": "A Host Administrator forgot their password and clicks \"Forgot password?\" on the Host Management login page. Which conditions must be met for a remote reset?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. With a Security Officer, root access requires approval.",
+     "id": "A",
+     "text": "It allows the Host Administrator to have root in the TUI by default"
+    },
+    {
+     "explanation": "Correct. Sensitive actions need a second person.",
+     "id": "B",
+     "text": "One stolen admin account cannot make security-sensitive changes alone"
+    },
+    {
+     "explanation": "Incorrect. Domain membership is a separate setting.",
+     "id": "C",
+     "text": "It is required for the appliance to join Active Directory"
+    },
+    {
+     "explanation": "Incorrect. The Security Officer approves requests; it does not run jobs.",
+     "id": "D",
+     "text": "It lets the Security Officer run backup jobs while admins watch"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The Security Officer acts as a second control for actions such as root access, revoking lockdown and configuration restore.",
+   "id": "veeam-vmce-plus-1.3-q0021",
+   "question": "Why does the appliance design separate the Host Administrator and Security Officer roles?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. MFA is supported and enforced for appliance accounts.",
+     "id": "A",
+     "text": "MFA can never be enabled on Linux-based backup servers"
+    },
+    {
+     "explanation": "Incorrect. MFA uses TOTP codes from an authenticator application.",
+     "id": "B",
+     "text": "MFA requires an external RADIUS server"
+    },
+    {
+     "explanation": "Incorrect. The host administrator also uses MFA.",
+     "id": "C",
+     "text": "MFA is available only for the Security Officer account"
+    },
+    {
+     "explanation": "Correct. The TUI method allows configuring MFA later.",
+     "id": "D",
+     "text": "MFA for the host administrator is mandatory in the web UI method"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "If MFA for veeamadmin was skipped during installation, the user is prompted at first Host Management login and cannot access VBR until it is configured.",
+   "id": "veeam-vmce-plus-1.3-q0022",
+   "question": "Which Help Center statement about MFA on a Veeam Software Appliance initial configuration is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html"
+   ],
+   "source": "original",
+   "topic": "1.3",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. VBK files contain a full backup.",
+     "id": "A",
+     "text": "'.vbk'"
+    },
+    {
+     "explanation": "Incorrect. VRB files are reverse incremental rollbacks.",
+     "id": "B",
+     "text": "'.vrb'"
+    },
+    {
+     "explanation": "Incorrect. VIB files are forward incremental backups.",
+     "id": "C",
+     "text": "'.vib'"
+    },
+    {
+     "explanation": "Incorrect. VBM files hold backup metadata.",
+     "id": "D",
+     "text": "'.vbm'"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "A forward incremental chain is a VBK followed by VIB files. Reverse incremental chains use VRB files that precede the full.",
+   "id": "veeam-vmce-plus-1.4-q0001",
+   "question": "Which file extension does VBR use for a full backup file?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That describes an active full, and compression still applies.",
+     "id": "A",
+     "text": "It reads every block from the source VM again but skips compression"
+    },
+    {
+     "explanation": "Incorrect. VRB files belong to reverse incremental chains.",
+     "id": "B",
+     "text": "It is stored as a VRB file in front of the newest full backup"
+    },
+    {
+     "explanation": "Incorrect. That is an incremental backup, not a full.",
+     "id": "C",
+     "text": "It contains only the blocks changed since the last incremental backup"
+    },
+    {
+     "explanation": "Correct. No source data is read, so production load and network use are lower.",
+     "id": "D",
+     "text": "It is built from data already in the repository instead of reading the source"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "In terms of data, a synthetic full is identical to a regular full and resets the backup chain. Fast clone makes it cheap on ReFS and XFS.",
+   "id": "veeam-vmce-plus-1.4-q0002",
+   "question": "How does a synthetic full backup differ from an active full backup?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This method also keeps several full backups.",
+     "id": "A",
+     "text": "Forward incremental with monthly active fulls"
+    },
+    {
+     "explanation": "Incorrect. This method keeps several fulls and removes whole chains.",
+     "id": "B",
+     "text": "Forward incremental with weekly synthetic fulls"
+    },
+    {
+     "explanation": "Incorrect. This is a copy mode, not a primary backup method.",
+     "id": "C",
+     "text": "Backup copy in periodic mode"
+    },
+    {
+     "explanation": "Correct. FFI injects the oldest VIB into the VBK to meet retention.",
+     "id": "D",
+     "text": "Forever forward incremental"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "FFI saves space but creates daily merge I/O, and it is not usable with immutable storage because files are modified.",
+   "id": "veeam-vmce-plus-1.4-q0003",
+   "question": "Which backup method keeps one full backup and merges the oldest increment into it when retention is exceeded?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This is not a VBR backup copy mode name.",
+     "id": "A",
+     "text": "Mirror sync"
+    },
+    {
+     "explanation": "Incorrect. There is no such mode; prohibited hours are a window setting.",
+     "id": "B",
+     "text": "Prohibited copy"
+    },
+    {
+     "explanation": "Correct. Immediate copy follows the source jobs and can include log backups.",
+     "id": "C",
+     "text": "Immediate copy"
+    },
+    {
+     "explanation": "Incorrect. Periodic copy copies the latest point on a schedule.",
+     "id": "D",
+     "text": "Periodic copy"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Immediate copy mirrors new restore points; periodic copy copies the latest restore point according to the job schedule.",
+   "id": "veeam-vmce-plus-1.4-q0004",
+   "question": "In which backup copy mode does VBR copy restore points as soon as they appear in the source repository?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A retry targets failed workloads only.",
+     "id": "A",
+     "text": "The whole job runs again from the first VM"
+    },
+    {
+     "explanation": "Incorrect. A retry does not change the backup method.",
+     "id": "B",
+     "text": "The job switches to active full for all VMs"
+    },
+    {
+     "explanation": "Correct. Successful workloads are not processed a second time.",
+     "id": "C",
+     "text": "Only failed workloads are processed again"
+    },
+    {
+     "explanation": "Incorrect. Retries run automatically when enabled.",
+     "id": "D",
+     "text": "The job is disabled until an administrator reviews it"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "A retry restarts the operation only for failed workloads, so it takes less time than a full job run.",
+   "id": "veeam-vmce-plus-1.4-q0005",
+   "question": "What is the effect of the job option to retry failed items automatically?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. No special new files are created; existing fulls are flagged.",
+     "id": "A",
+     "text": "GFS creates a separate archive file format for every flagged point"
+    },
+    {
+     "explanation": "Incorrect. GFS keeps selected fulls, not daily increments.",
+     "id": "B",
+     "text": "GFS keeps every daily increment for the number of years set"
+    },
+    {
+     "explanation": "Incorrect. GFS does not apply to reverse incremental chains.",
+     "id": "C",
+     "text": "GFS can be used only with reverse incremental chains"
+    },
+    {
+     "explanation": "Correct. Flagged fulls are kept for the configured period.",
+     "id": "D",
+     "text": "GFS assigns weekly, monthly or yearly flags to full backups"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "When a GFS flag is set, short-term retention ignores that full until the flag is removed at the end of its period.",
+   "id": "veeam-vmce-plus-1.4-q0006",
+   "question": "Which statement about GFS retention is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Hardened repositories need periodic fulls; reverse incremental is not supported there.",
+     "id": "A",
+     "text": "It is the default method for jobs targeting a hardened repository"
+    },
+    {
+     "explanation": "Correct. Older jobs that already use it continue to work.",
+     "id": "B",
+     "text": "It is deprecated and cannot be selected for new jobs"
+    },
+    {
+     "explanation": "Incorrect. The method is deprecated, not licence-gated.",
+     "id": "C",
+     "text": "It must be enabled in the licence before it appears"
+    },
+    {
+     "explanation": "Incorrect. Object storage does not enable reverse incremental.",
+     "id": "D",
+     "text": "It is available only when the job targets object storage"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The v13 Help Center lists reverse incremental as deprecated. Forward incremental and forever forward incremental remain.",
+   "id": "veeam-vmce-plus-1.4-q0007",
+   "question": "In VBR v13, an administrator creating a new backup job looks for the reverse incremental method. What will they find?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It runs on a schedule once enabled.",
+     "id": "A",
+     "text": "Only when an administrator starts it from the console"
+    },
+    {
+     "explanation": "Incorrect. It runs on a schedule, not after every session.",
+     "id": "B",
+     "text": "After every backup job session, on the newest increment"
+    },
+    {
+     "explanation": "Incorrect. That is not the default schedule.",
+     "id": "C",
+     "text": "At midnight on the first day of each quarter"
+    },
+    {
+     "explanation": "Correct. The schedule can be changed to other days, weekly or monthly.",
+     "id": "D",
+     "text": "At 5:00 on the last Saturday of every month"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The health check performs CRC checks for metadata and hash checks for data blocks of the latest restore point.",
+   "id": "veeam-vmce-plus-1.4-q0008",
+   "question": "By default, when does the backup job health check run once it is enabled?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The health check examines backup files, not the source.",
+     "id": "A",
+     "text": "That the source VM disks have no file system errors"
+    },
+    {
+     "explanation": "Correct. It checks metadata CRC and data block hashes of the latest point.",
+     "id": "B",
+     "text": "The latest restore point, using CRC and hash values"
+    },
+    {
+     "explanation": "Incorrect. That is SureBackup, not the health check.",
+     "id": "C",
+     "text": "That the VM boots and its applications respond in a lab"
+    },
+    {
+     "explanation": "Incorrect. Only the latest restore point is verified.",
+     "id": "D",
+     "text": "Every restore point in the chain, from oldest to newest"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "If corruption is found on regular repositories, VBR can repair it. Linux immutable repositories do not support repair; an active full is needed.",
+   "id": "veeam-vmce-plus-1.4-q0009",
+   "question": "What does the backup job health check verify?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Data transfer stops when prohibited hours start.",
+     "id": "A",
+     "text": "It continues until finished, ignoring the window"
+    },
+    {
+     "explanation": "Correct. The untransferred points are copied when the window opens.",
+     "id": "B",
+     "text": "It is stopped with the Failed status and resumes later"
+    },
+    {
+     "explanation": "Incorrect. Missing points are copied when the window opens.",
+     "id": "C",
+     "text": "It deletes the partially copied restore point"
+    },
+    {
+     "explanation": "Incorrect. The mode does not change.",
+     "id": "D",
+     "text": "It switches to periodic mode automatically"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "During prohibited hours only data transfer stops; transformation processes on the target continue.",
+   "id": "veeam-vmce-plus-1.4-q0010",
+   "question": "A backup copy job is set with prohibited hours from 08:00 to 18:00 in immediate copy mode. What happens to a session still transferring data at 08:00?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. VBR always copies the most recent points.",
+     "id": "A",
+     "text": "It copies every restore point that exists in the source repository"
+    },
+    {
+     "explanation": "Correct. Older existing points in the source are not copied first.",
+     "id": "B",
+     "text": "It copies the most recent complete restore point"
+    },
+    {
+     "explanation": "Incorrect. The first run takes the latest complete point.",
+     "id": "C",
+     "text": "It copies the oldest restore point and works forward"
+    },
+    {
+     "explanation": "Incorrect. Imported backups are not copied.",
+     "id": "D",
+     "text": "It copies restore points from imported backups as well"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "VBR does not copy incomplete points, points locked by transformations, points from imported backups or points already copied by the same job.",
+   "id": "veeam-vmce-plus-1.4-q0011",
+   "question": "Which statement about the first run of a backup copy job is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. No automatic new repository is used.",
+     "id": "A",
+     "text": "It copies them into a new chain on another repository automatically"
+    },
+    {
+     "explanation": "Incorrect. No conversion is performed.",
+     "id": "B",
+     "text": "It converts the new points to the old block size during the copy"
+    },
+    {
+     "explanation": "Correct. Points with a different block size are not copied.",
+     "id": "C",
+     "text": "It skips them until an active full is created for the copy"
+    },
+    {
+     "explanation": "Incorrect. Block size changes stop the copy of new points.",
+     "id": "D",
+     "text": "It copies them normally; block size does not matter"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The job reports that the restore point is in a backup file with a different block size. Create an active full for the backup copy job.",
+   "id": "veeam-vmce-plus-1.4-q0012",
+   "question": "An administrator changed the storage optimization (block size) of the source backup job. What does the backup copy job do with the new restore points?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Later VIB files depend on the new full.",
+     "id": "A",
+     "text": "They reset the backup chain for later increments"
+    },
+    {
+     "explanation": "Incorrect. If both are scheduled on one day, the synthetic full is not created.",
+     "id": "B",
+     "text": "They are created even when an active full is scheduled the same day"
+    },
+    {
+     "explanation": "Incorrect. For object storage, synthetic fulls need the GFS policy.",
+     "id": "C",
+     "text": "They are created on object storage without GFS"
+    },
+    {
+     "explanation": "Incorrect. No snapshot is needed; data comes from the repository.",
+     "id": "D",
+     "text": "They need a new VM snapshot to complete"
+    },
+    {
+     "explanation": "Correct. They are synthesized from existing backup files.",
+     "id": "E",
+     "text": "They do not read data from the source datastore"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Synthetic fulls reduce production and network load. On object storage targets, GFS must be enabled to include them.",
+   "id": "veeam-vmce-plus-1.4-q0013",
+   "question": "Which two statements about synthetic full backups are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
    ],
    "source": "original",
    "topic": "1.4",
    "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. This level uses the RLE algorithm to keep data dedupe-friendly.",
+     "id": "A",
+     "text": "Dedupe-friendly"
+    },
+    {
+     "explanation": "Incorrect. Extreme uses most CPU and is not aimed at dedupe appliances.",
+     "id": "B",
+     "text": "Extreme"
+    },
+    {
+     "explanation": "Incorrect. Optimal is the general-purpose default, not the dedupe-specific recommendation.",
+     "id": "C",
+     "text": "Optimal"
+    },
+    {
+     "explanation": "Incorrect. High compression makes data less suitable for appliance deduplication.",
+     "id": "D",
+     "text": "High"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "None is recommended when the storage does its own compression and deduplication; Dedupe-friendly suits some appliances and external WAN accelerators.",
+   "id": "veeam-vmce-plus-1.4-q0014",
+   "question": "Which compression level does Veeam recommend for some deduplicating storage appliances and external WAN accelerators?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Encryption does not change retention.",
+     "id": "A",
+     "text": "VBR keeps double retention whenever encryption is enabled"
+    },
+    {
+     "explanation": "Incorrect. Retention is not tied to health checks.",
+     "id": "B",
+     "text": "Retention is applied only after a successful health check"
+    },
+    {
+     "explanation": "Incorrect. Retention counts restore points, including increments.",
+     "id": "C",
+     "text": "Retention counts only full backup files"
+    },
+    {
+     "explanation": "Correct. A chain is deleted only when the newer chain meets retention.",
+     "id": "D",
+     "text": "Old increments depend on their full, so whole chains are removed"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Just before an old chain is removed, two chains exist. Size the repository for this peak.",
+   "id": "veeam-vmce-plus-1.4-q0015",
+   "question": "Why might a forward incremental job keep more restore points on disk than the retention setting?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Backup copy jobs do not copy file share backups.",
+     "id": "A",
+     "text": "A backup copy job in immediate mode"
+    },
+    {
+     "explanation": "Incorrect. SureBackup verifies backups; it does not copy them.",
+     "id": "B",
+     "text": "A SureBackup content scan job"
+    },
+    {
+     "explanation": "Correct. The Help Center states a backup copy job is not used for file share backups.",
+     "id": "C",
+     "text": "The file backup job with a secondary target"
+    },
+    {
+     "explanation": "Incorrect. Replication is for VMs, not file share backups.",
+     "id": "D",
+     "text": "A replication job to the DR site"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "To copy file share backups, configure the secondary target in the file backup job instead of a backup copy job.",
+   "id": "veeam-vmce-plus-1.4-q0016",
+   "question": "Which job type is used to copy file share backups to a second repository?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The old chain stays until the new one has 7 points.",
+     "id": "A",
+     "text": "Up to 13, two chains"
+    },
+    {
+     "explanation": "Incorrect. The old chain stays until it is no longer needed.",
+     "id": "B",
+     "text": "Exactly 1, because synthetic fulls replace the chain"
+    },
+    {
+     "explanation": "Incorrect. Forward incremental retention removes whole chains.",
+     "id": "C",
+     "text": "Exactly 7, because retention is strict"
+    },
+    {
+     "explanation": "Incorrect. Fast clone saves space but retention still applies.",
+     "id": "D",
+     "text": "Unlimited, because fast clone disables retention"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "Job: BJ-APP  method: forward incremental\nRetention: 7 restore points (daily)\nSynthetic full: every Sunday\nRepository: ReFS (fast clone), no GFS\n",
+   "explanation": "The old chain (full plus 6 increments) cannot be removed until the new chain alone meets 7 points, so 13 or so points may exist at the peak.",
+   "id": "veeam-vmce-plus-1.4-q0017",
+   "question": "Refer to the exhibit. How many restore points can exist on disk just before the oldest chain is deleted?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. AAP is not related to the backup method.",
+     "id": "A",
+     "text": "Application-aware processing is disabled"
+    },
+    {
+     "explanation": "Incorrect. Compression is independent of the method.",
+     "id": "B",
+     "text": "Backups are stored without compression"
+    },
+    {
+     "explanation": "Correct. Use forward incremental with periodic fulls instead.",
+     "id": "C",
+     "text": "Merges fail because immutable files cannot be changed"
+    },
+    {
+     "explanation": "Incorrect. VBR does not switch to a deprecated method.",
+     "id": "D",
+     "text": "The job switches to reverse incremental automatically"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "FFI modifies the full backup file during merges, which immutability forbids. Periodic synthetic or active fulls are required.",
+   "id": "veeam-vmce-plus-1.4-q0018",
+   "question": "A job targets a hardened repository and uses forever forward incremental. Which problem should the administrator expect?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. They are supported in both modes.",
+     "id": "A",
+     "text": "Veeam Agent for Windows backups"
+    },
+    {
+     "explanation": "Incorrect. They are supported in both modes.",
+     "id": "B",
+     "text": "VMware vSphere VM backups"
+    },
+    {
+     "explanation": "Correct. Plug-in backups are listed under immediate copy only.",
+     "id": "C",
+     "text": "Veeam Plug-in for Microsoft SQL Server backups"
+    },
+    {
+     "explanation": "Incorrect. They are supported in both modes.",
+     "id": "D",
+     "text": "Hyper-V VM backups"
+    },
+    {
+     "explanation": "Correct. Plug-in backups are listed under immediate copy only.",
+     "id": "E",
+     "text": "Veeam Plug-in for Oracle RMAN backups"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Backups from Veeam Plug-ins for Enterprise Applications appear in the immediate copy list. VM and agent backups appear in both lists.",
+   "id": "veeam-vmce-plus-1.4-q0019",
+   "question": "Which two backup types can be copied in immediate copy mode but not in periodic copy mode, according to the v13 backup copy modes page? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. VBR creates a synthetic full instead.",
+     "id": "A",
+     "text": "The monthly flag is skipped until an active full is scheduled"
+    },
+    {
+     "explanation": "Incorrect. GFS flags are assigned only to full backups.",
+     "id": "B",
+     "text": "VBR flags the most recent increment as monthly"
+    },
+    {
+     "explanation": "Correct. This is the documented behaviour for object storage repositories.",
+     "id": "C",
+     "text": "VBR generates a synthetic full and assigns the flag"
+    },
+    {
+     "explanation": "Incorrect. The documented behaviour is to synthesize a full.",
+     "id": "D",
+     "text": "The job fails with a GFS configuration error"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "For object storage, GFS flags go to matching active fulls; if none exists, VBR synthesizes a full and flags it.",
+   "id": "veeam-vmce-plus-1.4-q0020",
+   "question": "A backup copy job targets object storage with GFS monthly retention, but no active fulls are scheduled. What happens when a monthly flag is due?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Job scope is independent of chaining.",
+     "id": "A",
+     "text": "Chained jobs are limited to one VM each"
+    },
+    {
+     "explanation": "Incorrect. Guest processing works for chained jobs.",
+     "id": "B",
+     "text": "Chained jobs cannot use application-aware processing"
+    },
+    {
+     "explanation": "Incorrect. SOBR works with chained jobs.",
+     "id": "C",
+     "text": "Chained jobs cannot target a scale-out backup repository"
+    },
+    {
+     "explanation": "Correct. Chaining makes the whole sequence depend on each job.",
+     "id": "D",
+     "text": "Delays in one job delay every later job"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Scheduled start times plus resource scheduling are usually more resilient. Chaining can also stop synthetic fulls when the initial job does not run on the scheduled day.",
+   "id": "veeam-vmce-plus-1.4-q0021",
+   "question": "A team chains five backup jobs with \"After this job\". The second job often runs long. What is the main drawback of this design?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. VBR does not convert chains to a deprecated method.",
+     "id": "A",
+     "text": "VBR converts the chain to reverse incremental to keep the flag"
+    },
+    {
+     "explanation": "Correct. VBR cannot merge increments into a flagged full.",
+     "id": "B",
+     "text": "A flagged full cannot take merges, so short-term retention stops applying"
+    },
+    {
+     "explanation": "Incorrect. Flags are only assigned to full backups.",
+     "id": "C",
+     "text": "The GFS flag is moved to the oldest increment after each merge"
+    },
+    {
+     "explanation": "Incorrect. GFS applies to FFI only when fulls are created periodically.",
+     "id": "D",
+     "text": "GFS flags apply to FFI chains without any periodic full backups"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The GFS limitations state that a flagged full in an active chain blocks merges. For FFI, create fulls periodically, manually or with scripts.",
+   "id": "veeam-vmce-plus-1.4-q0022",
+   "question": "Which statement about GFS flags on an active forever forward incremental chain is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The VBM file describes the backup and its restore points.",
+     "id": "A",
+     "text": "'.vbm'"
+    },
+    {
+     "explanation": "Incorrect. VIB files hold incremental data.",
+     "id": "B",
+     "text": "'.vib'"
+    },
+    {
+     "explanation": "Incorrect. VRB files hold reverse incremental data.",
+     "id": "C",
+     "text": "'.vrb'"
+    },
+    {
+     "explanation": "Incorrect. VLB files hold transaction log backups.",
+     "id": "D",
+     "text": "'.vlb'"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Backup files (VBK, VIB, VRB) hold data; VBM files hold metadata. VLB files store log backups for SQL Server and Oracle.",
+   "id": "veeam-vmce-plus-1.4-q0023",
+   "question": "Which file holds a backup chain's metadata and can be rebuilt if lost?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_methods.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/backup_copy_modes.html"
+   ],
+   "source": "original",
+   "topic": "1.4",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Protection group settings control discovery and agent deployment.",
+     "id": "A",
+     "text": "A protection group"
+    },
+    {
+     "explanation": "Incorrect. Application groups are used by SureBackup.",
+     "id": "B",
+     "text": "An application group"
+    },
+    {
+     "explanation": "Incorrect. Failover plans start replicas in order.",
+     "id": "C",
+     "text": "A failover plan"
+    },
+    {
+     "explanation": "Incorrect. Virtual labs are isolated environments for SureBackup.",
+     "id": "D",
+     "text": "A virtual lab"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Computers are organized into protection groups. VBR rescans them, discovers computers and installs or upgrades Veeam Agents.",
+   "id": "veeam-vmce-plus-1.5-q0001",
+   "question": "Which object does VBR use to organize computers so that it can discover them and deploy Veeam Agents?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. A backup copy copies existing backups.",
+     "id": "A",
+     "text": "Backup copy job in periodic mode"
+    },
+    {
+     "explanation": "Correct. It is intended for computers with a permanent connection.",
+     "id": "B",
+     "text": "Backup job managed by the backup server"
+    },
+    {
+     "explanation": "Incorrect. SureBackup verifies backups; it does not back up agents.",
+     "id": "C",
+     "text": "SureBackup job in content scan mode"
+    },
+    {
+     "explanation": "Incorrect. Policies suit computers with limited connection.",
+     "id": "D",
+     "text": "Backup policy managed by Veeam Agent"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Backup jobs managed by the backup server are scheduled and started by VBR. Backup policies are templates applied to agents that run jobs themselves.",
+   "id": "veeam-vmce-plus-1.5-q0002",
+   "question": "Which Veeam Agent job type runs on the backup server like a regular VM backup job and suits always-connected servers and failover clusters?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. New members of included containers are discovered automatically.",
+     "id": "A",
+     "text": "Microsoft Active Directory objects"
+    },
+    {
+     "explanation": "Incorrect. Computers are added one by one by the administrator.",
+     "id": "B",
+     "text": "Individual computers"
+    },
+    {
+     "explanation": "Incorrect. This predefined group only filters unmanaged agents.",
+     "id": "C",
+     "text": "Unmanaged"
+    },
+    {
+     "explanation": "Incorrect. This predefined group holds computers added directly to jobs.",
+     "id": "D",
+     "text": "Manually Added"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "AD-based groups can include domains, containers, OUs, groups, computers or failover clusters, with exclusions for child objects.",
+   "id": "veeam-vmce-plus-1.5-q0003",
+   "question": "Which protection group type is dynamic and picks up new computers added to an Active Directory organizational unit?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It backs up selected volumes only.",
+     "id": "A",
+     "text": "Volume-level backup"
+    },
+    {
+     "explanation": "Incorrect. It backs up selected files and folders only.",
+     "id": "B",
+     "text": "File-level backup"
+    },
+    {
+     "explanation": "Correct. It backs up the full image for recovery at any level.",
+     "id": "C",
+     "text": "Entire machine backup"
+    },
+    {
+     "explanation": "Incorrect. This is not one of the agent backup modes.",
+     "id": "D",
+     "text": "Application-only backup"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Deleted, temporary and page files are excluded automatically from entire machine and volume-level images.",
+   "id": "veeam-vmce-plus-1.5-q0004",
+   "question": "Which Veeam Agent backup mode captures the whole computer image for bare-metal recovery?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. SureBackup is optional verification.",
+     "id": "A",
+     "text": "A SureBackup job must run before any agent restore"
+    },
+    {
+     "explanation": "Incorrect. Bare-metal recovery restores directly to hardware.",
+     "id": "B",
+     "text": "The server must first be converted into a Hyper-V VM by the backup server"
+    },
+    {
+     "explanation": "Correct. Recovery media is used for bare-metal recovery.",
+     "id": "C",
+     "text": "The server boots from Veeam recovery media to restore the image"
+    },
+    {
+     "explanation": "Incorrect. Entire machine backups can be restored to bare metal.",
+     "id": "D",
+     "text": "Only files and folders can be restored from an agent backup"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Create and test the recovery media before an incident; drivers for the target hardware must be included.",
+   "id": "veeam-vmce-plus-1.5-q0005",
+   "question": "Which statement about restoring an entire physical server from a Veeam Agent backup is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Linux, Unix and Mac agents can also be managed.",
+     "id": "A",
+     "text": "Only Veeam Agent for Microsoft Windows"
+    },
+    {
+     "explanation": "Correct. These five agents are listed in the agent management overview.",
+     "id": "B",
+     "text": "Windows, Linux, IBM AIX, Oracle Solaris and Mac agents"
+    },
+    {
+     "explanation": "Incorrect. Unix agents are also managed from VBR.",
+     "id": "C",
+     "text": "Windows and Linux agents only, as Unix needs a separate server"
+    },
+    {
+     "explanation": "Incorrect. Agent management is not based on SNMP.",
+     "id": "D",
+     "text": "Any agent that supports SNMP traps from the console"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Veeam Agent for IBM AIX and Veeam Agent for Oracle Solaris are collectively called Veeam Agent for Unix in the documentation.",
+   "id": "veeam-vmce-plus-1.5-q0006",
+   "question": "Which Veeam Agents can VBR deploy and manage?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Replication protects VMs, not laptops.",
+     "id": "A",
+     "text": "A replication job to a DR host"
+    },
+    {
+     "explanation": "Correct. Agents run their own jobs when the laptop is online.",
+     "id": "B",
+     "text": "A backup policy managed by Veeam Agent"
+    },
+    {
+     "explanation": "Incorrect. Laptops are physical computers, not VMs.",
+     "id": "C",
+     "text": "A VM backup job using on-host proxies"
+    },
+    {
+     "explanation": "Incorrect. Jobs managed by the server need permanent connectivity.",
+     "id": "D",
+     "text": "A backup job managed by the backup server with hourly retries"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The backup policy is a template applied to each Veeam Agent. The agent runs the job itself, which suits computers with limited connection.",
+   "id": "veeam-vmce-plus-1.5-q0007",
+   "question": "A company has 300 laptops that are often offline. Which approach does Veeam documentation recommend?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Agents are installed with external tools.",
+     "id": "A",
+     "text": "VBR deploys agents to its members over the admin share"
+    },
+    {
+     "explanation": "Incorrect. Backup jobs cannot process these members.",
+     "id": "B",
+     "text": "Its members can be added only to backup jobs managed by the server"
+    },
+    {
+     "explanation": "Incorrect. That describes the CSV-based protection group.",
+     "id": "C",
+     "text": "It is populated from a CSV file at each rescan"
+    },
+    {
+     "explanation": "Correct. This is stated in the jobs and policies section.",
+     "id": "D",
+     "text": "Its members can be processed only by backup policies"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The group starts empty. Agents installed with external tools connect with an XML configuration file and then appear as members.",
+   "id": "veeam-vmce-plus-1.5-q0008",
+   "question": "Which statement about the protection group for pre-installed Veeam Agents is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The database is not exposed in agent setup files.",
+     "id": "A",
+     "text": "They include the configuration database connection string"
+    },
+    {
+     "explanation": "Incorrect. Licence files are not part of the setup files.",
+     "id": "B",
+     "text": "They contain the licence file for the backup server"
+    },
+    {
+     "explanation": "Incorrect. The documented concern is the certificate, not a password.",
+     "id": "C",
+     "text": "They contain the backup encryption password in clear text"
+    },
+    {
+     "explanation": "Correct. Any computer with it can connect for the first time.",
+     "id": "D",
+     "text": "They contain a shared protection group certificate"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "After the first connection, VBR replaces the shared certificate with a unique TLS certificate per computer.",
+   "id": "veeam-vmce-plus-1.5-q0009",
+   "question": "Why must setup files of a protection group for pre-installed agents be stored and shared securely?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. This needs an AD domain.",
+     "id": "A",
+     "text": "Microsoft Active Directory objects"
+    },
+    {
+     "explanation": "Incorrect. This is a predefined filter for outdated agents.",
+     "id": "B",
+     "text": "Out of Date"
+    },
+    {
+     "explanation": "Correct. Computers are added directly by name or address.",
+     "id": "C",
+     "text": "Individual computers"
+    },
+    {
+     "explanation": "Incorrect. This is for cloud workloads, not small on-premises sites.",
+     "id": "D",
+     "text": "Cloud machines"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "VBR connects to computers in this group with credentials or certificate-based authentication.",
+   "id": "veeam-vmce-plus-1.5-q0010",
+   "question": "Which protection group type is recommended for small environments without Active Directory?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Page files are excluded.",
+     "id": "A",
+     "text": "Entire machine backup also includes page files"
+    },
+    {
+     "explanation": "Correct. Create a new job to switch modes.",
+     "id": "B",
+     "text": "It cannot be changed after the backup job is created"
+    },
+    {
+     "explanation": "Incorrect. Volume-level is recommended for whole volumes.",
+     "id": "C",
+     "text": "File-level mode is the fastest for whole volumes"
+    },
+    {
+     "explanation": "Incorrect. The documentation forbids changing it.",
+     "id": "D",
+     "text": "It can be changed at any time and the chain is converted"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Plan the mode in advance. For full volumes or large data, volume-level backup is faster than file-level.",
+   "id": "veeam-vmce-plus-1.5-q0011",
+   "question": "Which statement about the agent backup mode is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The limit is one for local, share or Veeam repository targets.",
+     "id": "A",
+     "text": "Two"
+    },
+    {
+     "explanation": "Correct. A workstation can be in one such policy, plus unlimited Cloud Connect policies.",
+     "id": "B",
+     "text": "One"
+    },
+    {
+     "explanation": "Incorrect. Workstations are processed by backup policies.",
+     "id": "C",
+     "text": "None, workstations use jobs only"
+    },
+    {
+     "explanation": "Incorrect. Unlimited applies only to Cloud Connect targets.",
+     "id": "D",
+     "text": "Unlimited"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "A computer cannot be in a backup job and a backup policy at the same time. Server-type computers can be in several jobs or several policies.",
+   "id": "veeam-vmce-plus-1.5-q0012",
+   "question": "How many backup policies targeting a Veeam backup repository can include the same computer of the Workstation type?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Only computers of the job OS type are processed.",
+     "id": "A",
+     "text": "Windows computers are excluded automatically"
+    },
+    {
+     "explanation": "Incorrect. Groups are not split.",
+     "id": "B",
+     "text": "VBR splits the group into two new groups"
+    },
+    {
+     "explanation": "Incorrect. Other OS types are excluded.",
+     "id": "C",
+     "text": "Windows computers are backed up with Linux settings"
+    },
+    {
+     "explanation": "Incorrect. Mixed groups are allowed.",
+     "id": "D",
+     "text": "The job fails because the group is mixed"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "VBR excludes computers of another OS type from the job and processes only those running the job's OS.",
+   "id": "veeam-vmce-plus-1.5-q0013",
+   "question": "A protection group contains Windows and Linux computers and is added to a Linux agent backup job. What happens?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The policy is the only approach for Unix.",
+     "id": "A",
+     "text": "They are protected only through backup jobs managed by the server"
+    },
+    {
+     "explanation": "Incorrect. VBR deploys them from its own console.",
+     "id": "B",
+     "text": "They are deployed only through Enterprise Manager"
+    },
+    {
+     "explanation": "Incorrect. Unix agents can target Veeam repositories.",
+     "id": "C",
+     "text": "They cannot write to Veeam repositories"
+    },
+    {
+     "explanation": "Correct. These agents do not support jobs managed by the backup server.",
+     "id": "D",
+     "text": "They are protected only through backup policies"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "For Unix computers the backup policy is the only supported approach.",
+   "id": "veeam-vmce-plus-1.5-q0014",
+   "question": "Which statement about Veeam Agent for Oracle Solaris and IBM AIX in VBR is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. VBR displays them but cannot manage them.",
+     "id": "A",
+     "text": "Agents configured locally that write to a VBR repository"
+    },
+    {
+     "explanation": "Incorrect. Those appear in the Out of Date group.",
+     "id": "B",
+     "text": "Computers with an outdated agent version"
+    },
+    {
+     "explanation": "Incorrect. Failed rescans are shown in session logs.",
+     "id": "C",
+     "text": "Computers that failed the last rescan"
+    },
+    {
+     "explanation": "Incorrect. Those appear in Manually Added.",
+     "id": "D",
+     "text": "Computers added to jobs without a protection group"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Unmanaged computers can be moved to a user-created protection group, after which VBR manages their agents.",
+   "id": "veeam-vmce-plus-1.5-q0015",
+   "question": "In the VBR inventory, what does the predefined Unmanaged protection group show?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Failover clusters can be added only to AD-based groups.",
+     "id": "A",
+     "text": "An individual computers group listing both node names and the cluster name"
+    },
+    {
+     "explanation": "Incorrect. The failover cluster job does not offer file-level mode.",
+     "id": "B",
+     "text": "A pre-installed agents group with file-level mode"
+    },
+    {
+     "explanation": "Incorrect. Clusters use backup jobs managed by the server.",
+     "id": "C",
+     "text": "A backup policy managed by the agent on each node"
+    },
+    {
+     "explanation": "Correct. A cluster can be added only to an AD objects group.",
+     "id": "D",
+     "text": "An AD-based protection group with a failover cluster job"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The documentation notes that a failover cluster can only be added to a protection group of Active Directory objects, and file-level backup is not available with the failover cluster job option.",
+   "id": "veeam-vmce-plus-1.5-q0016",
+   "question": "A Windows file server cluster must be protected with Veeam Agent. Which configuration is valid?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Policy runs are started by the agent schedule.",
+     "id": "A",
+     "text": "The backup server starts each policy run"
+    },
+    {
+     "explanation": "Incorrect. Policies are for Veeam Agent computers.",
+     "id": "B",
+     "text": "Policies are only for VMs on Hyper-V"
+    },
+    {
+     "explanation": "Incorrect. Policies can target local storage or shares.",
+     "id": "C",
+     "text": "Policies cannot target local storage"
+    },
+    {
+     "explanation": "Correct. VBR uploads the policy XML during discovery.",
+     "id": "D",
+     "text": "Settings are pushed to agents as an XML file"
+    },
+    {
+     "explanation": "Correct. The agent runs the job like a locally configured one.",
+     "id": "E",
+     "text": "The agent performs the job management and data processing"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Policies are saved in the VBR database and as XML. On Windows, VBR uses the agent Configurator; on Linux and Unix, the agent CLI.",
+   "id": "veeam-vmce-plus-1.5-q0017",
+   "question": "Which two statements about agent backup policies are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Push installation needs TCP 445 and RPC.",
+     "id": "A",
+     "text": "Admin share and RPC access to the computer"
+    },
+    {
+     "explanation": "Incorrect. SureBackup is not involved.",
+     "id": "B",
+     "text": "The SureBackup virtual lab routing table"
+    },
+    {
+     "explanation": "Incorrect. Veeam ONE is not used for deployment.",
+     "id": "C",
+     "text": "The licence edition of Veeam ONE"
+    },
+    {
+     "explanation": "Incorrect. Repository settings do not affect deployment.",
+     "id": "D",
+     "text": "The immutability period of the target repository"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "Protection group: PG-SERVERS (individual computers)\nRescan session: srv-phy01.corp.example.com\n  Discovery: OK (resolved 10.0.30.21)\n  Installing Veeam Agent... Failed:\n    The network path was not found\n",
+   "explanation": "The error during push installation points to blocked SMB/RPC, disabled admin shares or wrong credentials. Fix firewall rules or use pre-installed agents.",
+   "id": "veeam-vmce-plus-1.5-q0018",
+   "question": "Refer to the exhibit. Agent deployment fails for one computer. What should be checked first?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The rule prevents the combination.",
+     "id": "A",
+     "text": "The job takes priority and the policy pauses"
+    },
+    {
+     "explanation": "Correct. A computer cannot be in a job and a policy at once.",
+     "id": "B",
+     "text": "This is not allowed; one computer cannot be in both"
+    },
+    {
+     "explanation": "Incorrect. The combination is not allowed.",
+     "id": "C",
+     "text": "Both run and write to separate chains"
+    },
+    {
+     "explanation": "Incorrect. No automatic conversion takes place.",
+     "id": "D",
+     "text": "The policy is converted into a job"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The documentation states that the same computer cannot be included in a backup job and a backup policy simultaneously.",
+   "id": "veeam-vmce-plus-1.5-q0019",
+   "question": "A laptop is in a backup policy that targets a Veeam repository. The administrator also adds it to a backup job managed by the server. What happens?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Enterprise Manager does not deploy agents.",
+     "id": "A",
+     "text": "Add computers to Manually Added and push from Enterprise Manager"
+    },
+    {
+     "explanation": "Incorrect. Locally configured agents appear as Unmanaged.",
+     "id": "B",
+     "text": "Install agents in free mode, then rescan an individual computers protection group daily"
+    },
+    {
+     "explanation": "Incorrect. This still relies on push deployment from VBR.",
+     "id": "C",
+     "text": "Create an AD objects group and disable discovery"
+    },
+    {
+     "explanation": "Correct. Agents then appear as members.",
+     "id": "D",
+     "text": "Create a pre-installed agents group, distribute setup files, connect agents"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "VBR generates setup files with an XML configuration file for the pre-installed agents group. Agents are installed with external tools and then connect.",
+   "id": "veeam-vmce-plus-1.5-q0020",
+   "question": "An administrator wants agents installed by a software distribution tool because push from the backup server is blocked by policy. What is the correct sequence?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Indexing does not help bare-metal recovery.",
+     "id": "A",
+     "text": "Enable guest file indexing in the agent job"
+    },
+    {
+     "explanation": "Incorrect. The system volume is needed for recovery.",
+     "id": "B",
+     "text": "Exclude the system volume to reduce the backup size and restore only data volumes"
+    },
+    {
+     "explanation": "Incorrect. File-level mode is not for whole-machine recovery.",
+     "id": "C",
+     "text": "Switch the job to file-level backup mode"
+    },
+    {
+     "explanation": "Correct. Bare-metal restores depend on drivers.",
+     "id": "D",
+     "text": "Create and test recovery media with the right drivers"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Test the recovery media on representative hardware so storage and network drivers are available when needed.",
+   "id": "veeam-vmce-plus-1.5-q0021",
+   "question": "A server's entire-machine backup must be restorable on different hardware after a disaster. Which preparation matters most?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Repository rescans are a different task.",
+     "id": "A",
+     "text": "It rescans repositories for imported backups"
+    },
+    {
+     "explanation": "Incorrect. That is the health check.",
+     "id": "B",
+     "text": "It verifies backups of the group with a CRC check"
+    },
+    {
+     "explanation": "Correct. It applies deployment settings to new computers.",
+     "id": "C",
+     "text": "It discovers computers and updates membership"
+    },
+    {
+     "explanation": "Incorrect. Licensing is not the purpose of the rescan job.",
+     "id": "D",
+     "text": "It reapplies the licence to all agents daily"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Protection groups are rescanned on a schedule to discover new computers and install or upgrade Veeam Agents according to the group settings.",
+   "id": "veeam-vmce-plus-1.5-q0022",
+   "question": "What does the rescan job of a protection group do?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_introduction.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/agents_job_mode.html"
+   ],
+   "source": "original",
+   "topic": "1.5",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That job protects buckets and containers, not file shares.",
+     "id": "A",
+     "text": "Object storage backup job"
+    },
+    {
+     "explanation": "Incorrect. Replication protects VMs.",
+     "id": "B",
+     "text": "Replication job"
+    },
+    {
+     "explanation": "Correct. File shares and file servers are protected with file backup jobs.",
+     "id": "C",
+     "text": "File backup job"
+    },
+    {
+     "explanation": "Incorrect. Policies protect Veeam Agent computers.",
+     "id": "D",
+     "text": "Agent backup policy"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "VBR calls file shares and object storage \"unstructured data\". File shares use file backup jobs; object storage uses object storage backup jobs.",
+   "id": "veeam-vmce-plus-1.6-q0001",
+   "question": "Which job type protects the content of SMB and NFS file shares in VBR v13?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. VM disks are protected by image-level jobs.",
+     "id": "A",
+     "text": "Hyper-V VM disks"
+    },
+    {
+     "explanation": "Correct. File shares are unstructured data sources.",
+     "id": "B",
+     "text": "SMB and NFS file shares"
+    },
+    {
+     "explanation": "Incorrect. RMAN uses Veeam Plug-ins.",
+     "id": "C",
+     "text": "Oracle RMAN channels"
+    },
+    {
+     "explanation": "Incorrect. AD objects are restored with Veeam Explorer.",
+     "id": "D",
+     "text": "Active Directory objects"
+    },
+    {
+     "explanation": "Correct. Object storage is also an unstructured data source.",
+     "id": "E",
+     "text": "Object storage buckets such as Amazon S3"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Unstructured data covers SMB/NFS shares, Windows and Linux file servers, NAS filers and object storage (Amazon S3, S3 compatible, Azure Blob and Azure Data Lake).",
+   "id": "veeam-vmce-plus-1.6-q0002",
+   "question": "Which sources count as unstructured data in VBR? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It handles guest OS processing for VMs.",
+     "id": "A",
+     "text": "Guest interaction proxy"
+    },
+    {
+     "explanation": "Correct. It acts as the data mover for unstructured data.",
+     "id": "B",
+     "text": "General-purpose backup proxy"
+    },
+    {
+     "explanation": "Incorrect. Mount servers serve restores.",
+     "id": "C",
+     "text": "Mount server of the source share"
+    },
+    {
+     "explanation": "Incorrect. That proxy type is for vSphere VMs.",
+     "id": "D",
+     "text": "VMware backup proxy in hot-add mode"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "For managed Windows and Linux file servers, the server itself takes the general-purpose proxy role.",
+   "id": "veeam-vmce-plus-1.6-q0003",
+   "question": "Which component sits between the file share and the repository and moves the data during a file backup job?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is the backup repository.",
+     "id": "A",
+     "text": "Every version of every file for the retention period"
+    },
+    {
+     "explanation": "Incorrect. That is the archive repository.",
+     "id": "B",
+     "text": "Archived file versions kept for years"
+    },
+    {
+     "explanation": "Incorrect. Instant recovery uses backups, not the cache.",
+     "id": "C",
+     "text": "A full copy of the share used for instant recovery"
+    },
+    {
+     "explanation": "Correct. The metadata lets incremental runs find changes quickly.",
+     "id": "D",
+     "text": "Temporary metadata of the backed-up data"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The cache repository keeps track of objects that changed between sessions, reducing load on the source.",
+   "id": "veeam-vmce-plus-1.6-q0004",
+   "question": "What does the cache repository store for file backup jobs?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It publishes a point-in-time state of the share.",
+     "id": "A",
+     "text": "Instant file share recovery"
+    },
+    {
+     "explanation": "Incorrect. All files and folders are restored.",
+     "id": "B",
+     "text": "Restore of the entire file share"
+    },
+    {
+     "explanation": "Incorrect. It restores archived file versions.",
+     "id": "C",
+     "text": "Restore from the archive repository"
+    },
+    {
+     "explanation": "Correct. Only changed files are restored.",
+     "id": "D",
+     "text": "Rollback to a point in time"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Rollback suits ransomware cleanup on a share: unchanged files are left alone and changed files return to the chosen state.",
+   "id": "veeam-vmce-plus-1.6-q0005",
+   "question": "Which restore option reverts only the files that changed after a chosen restore point?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It stores metadata only.",
+     "id": "A",
+     "text": "Cache repository"
+    },
+    {
+     "explanation": "Correct. Older versions can be moved there for months or years.",
+     "id": "B",
+     "text": "Archive repository"
+    },
+    {
+     "explanation": "Incorrect. It keeps a copy of the backup repository content.",
+     "id": "C",
+     "text": "Secondary repository"
+    },
+    {
+     "explanation": "Incorrect. File backup jobs use an archive repository setting instead.",
+     "id": "D",
+     "text": "Capacity tier of a SOBR"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "By default, archiving is disabled and file versions are deleted when the backup repository retention ends.",
+   "id": "veeam-vmce-plus-1.6-q0006",
+   "question": "Which repository role keeps older file versions for long-term retention after they leave the backup repository?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. File backup is file-level, not image-level.",
+     "id": "A",
+     "text": "A full image of the NAS system volume"
+    },
+    {
+     "explanation": "Correct. The cache compares it with the previous tree.",
+     "id": "B",
+     "text": "A CRC tree of files and folders"
+    },
+    {
+     "explanation": "Incorrect. Clients are not snapshotted.",
+     "id": "C",
+     "text": "A VSS snapshot of every client that uses the share"
+    },
+    {
+     "explanation": "Incorrect. Access logs are not used to find changes.",
+     "id": "D",
+     "text": "A list of users who opened files that day"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The proxy enumerates the share and sends a CRC tree to the cache repository, which tells the proxy which data changed and must be read.",
+   "id": "veeam-vmce-plus-1.6-q0007",
+   "question": "What does the backup proxy build first when a file backup session starts?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Data is packaged, not mirrored file by file.",
+     "id": "A",
+     "text": "One file per source file, mirrored 1:1"
+    },
+    {
+     "explanation": "Incorrect. That is the image-level chain format.",
+     "id": "B",
+     "text": "One VBK per share with daily VIB files"
+    },
+    {
+     "explanation": "Correct. Data packages comprise 64 MB data files and metadata.",
+     "id": "C",
+     "text": "64 MB backup data files plus metadata files"
+    },
+    {
+     "explanation": "Incorrect. Packages are 64 MB data files.",
+     "id": "D",
+     "text": "1 MB blocks appended to a single growing VBK file per share"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Metadata files hold names and versions of backed-up files and where their data is stored.",
+   "id": "veeam-vmce-plus-1.6-q0008",
+   "question": "In what size units does VBR write file backup data files to the target repository?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The cache must be a fast repository near the proxy.",
+     "id": "A",
+     "text": "In the archive tier of object storage, next to old file versions"
+    },
+    {
+     "explanation": "Correct. The documentation recommends this placement.",
+     "id": "B",
+     "text": "Close to the proxy, ideally on the same machine"
+    },
+    {
+     "explanation": "Incorrect. The cache must be a VBR repository, not the source.",
+     "id": "C",
+     "text": "On the file share being backed up"
+    },
+    {
+     "explanation": "Incorrect. Dedupe appliances cannot take the cache role.",
+     "id": "D",
+     "text": "On a deduplicating storage appliance"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The cache role is assigned to an existing backup repository when the unstructured data source is added.",
+   "id": "veeam-vmce-plus-1.6-q0009",
+   "question": "Where should the cache repository be placed to minimise network load?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It supports SMB and NFS shares.",
+     "id": "A",
+     "text": "It works only for shares on Windows file servers"
+    },
+    {
+     "explanation": "Incorrect. NFS publishing is read-only.",
+     "id": "B",
+     "text": "Both SMB and NFS shares are published read/write"
+    },
+    {
+     "explanation": "Incorrect. It publishes the backup state without a full copy.",
+     "id": "C",
+     "text": "It copies the full share to the original server first"
+    },
+    {
+     "explanation": "Correct. SMB changes can be migrated to production.",
+     "id": "D",
+     "text": "NFS shares are read-only; SMB shares allow changes"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Instant file share recovery publishes a point-in-time state. For SMB, the share can be updated and later migrated to production.",
+   "id": "veeam-vmce-plus-1.6-q0010",
+   "question": "Which statement about instant file share recovery is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Replication is for VMs.",
+     "id": "A",
+     "text": "Add the share to a replication job"
+    },
+    {
+     "explanation": "Incorrect. File backup jobs use secondary and archive settings.",
+     "id": "B",
+     "text": "Enable the capacity tier in copy mode"
+    },
+    {
+     "explanation": "Incorrect. Backup copy jobs do not copy file share backups.",
+     "id": "C",
+     "text": "Create a backup copy job that selects the file backup job"
+    },
+    {
+     "explanation": "Correct. VBR creates a separate copy job automatically.",
+     "id": "D",
+     "text": "Set a secondary target in the file backup job"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Secondary repositories inherit retention and encryption from the primary job by default; both can be customised.",
+   "id": "veeam-vmce-plus-1.6-q0011",
+   "question": "How do you keep a second copy of file share backups in another repository?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That describes archiving previous versions.",
+     "id": "A",
+     "text": "Moves only versions older than the archive period"
+    },
+    {
+     "explanation": "Incorrect. VBR does not create ZIP archives.",
+     "id": "B",
+     "text": "Compresses recent versions into a ZIP archive"
+    },
+    {
+     "explanation": "Incorrect. It copies; nothing is deleted.",
+     "id": "C",
+     "text": "Deletes recent versions from the backup repository"
+    },
+    {
+     "explanation": "Correct. They are kept per the backup repository retention.",
+     "id": "D",
+     "text": "Copies backed-up files to the archive at once"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Copy mode keeps a duplicate in the archive repository. The Help Center notes it requires a licence and is not supported in Community Edition.",
+   "id": "veeam-vmce-plus-1.6-q0012",
+   "question": "What does the \"Archive recent file versions\" option do?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Instant Recovery is a restore feature.",
+     "id": "A",
+     "text": "Read through Instant Recovery"
+    },
+    {
+     "explanation": "Incorrect. Direct reads see live, changing files.",
+     "id": "B",
+     "text": "Direct read with retries"
+    },
+    {
+     "explanation": "Incorrect. The cache holds metadata only.",
+     "id": "C",
+     "text": "Read through the cache repository copy of the share"
+    },
+    {
+     "explanation": "Correct. The proxy reads a NAS snapshot instead of the live share.",
+     "id": "D",
+     "text": "Read from a storage snapshot folder"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "File backup jobs can read SMB/NFS paths directly, a storage snapshot folder, or a VSS snapshot on Windows file servers (SMB under certain conditions).",
+   "id": "veeam-vmce-plus-1.6-q0013",
+   "question": "Which source read option gives a consistent point-in-time view of a busy NAS share without reading live files?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The cache is still used.",
+     "id": "A",
+     "text": "VSS reads replace the need for a cache repository"
+    },
+    {
+     "explanation": "Correct. DFS is listed as unsupported for VSS.",
+     "id": "B",
+     "text": "VSS reads are not supported for DFS shares"
+    },
+    {
+     "explanation": "Incorrect. SMB VSS reads work only under certain conditions.",
+     "id": "C",
+     "text": "VSS reads are supported for every SMB share"
+    },
+    {
+     "explanation": "Incorrect. NFS does not use VSS.",
+     "id": "D",
+     "text": "VSS reads are required for NFS shares"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The limitations list SMB VSS reads only under conditions in a Veeam KB article, and no VSS reads for DFS shares.",
+   "id": "veeam-vmce-plus-1.6-q0014",
+   "question": "Which statement about VSS snapshots as a source for file backup is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Select the items and the restore point.",
+     "id": "A",
+     "text": "Restore files and folders"
+    },
+    {
+     "explanation": "Incorrect. This rewrites all content.",
+     "id": "B",
+     "text": "Restore the entire file share"
+    },
+    {
+     "explanation": "Incorrect. Publishing the share is more than needed.",
+     "id": "C",
+     "text": "Instant file share recovery"
+    },
+    {
+     "explanation": "Incorrect. Rollback reverts every changed file.",
+     "id": "D",
+     "text": "Rollback to a point in time"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Item-level restore is the least disruptive option when only a few files or folders are needed.",
+   "id": "veeam-vmce-plus-1.6-q0015",
+   "question": "A team wants to restore three deleted folders from last Tuesday's backup of a share. Which option fits best?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Only files changed after that point are restored.",
+     "id": "A",
+     "text": "Rollback to the 09:00 restore point"
+    },
+    {
+     "explanation": "Incorrect. Users would move to a published copy, not a fix in place.",
+     "id": "B",
+     "text": "Instant file share recovery and migrate"
+    },
+    {
+     "explanation": "Incorrect. Manual item restores would be slow and error-prone.",
+     "id": "C",
+     "text": "Restore each encrypted file one by one"
+    },
+    {
+     "explanation": "Incorrect. All 2 TB would be rewritten.",
+     "id": "D",
+     "text": "Restore the entire share from 09:00"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "Share: \\\\fs02.corp.example.com\\Projects   2 TB, 1.4 M files\n10:15  2.8 % of files encrypted (.lck extension)\nRequirement: restore affected files to 09:00 state,\n             keep unchanged files untouched\n",
+   "explanation": "Rollback reverts only changed files. Scan the restore point first so the attack is not brought back.",
+   "id": "veeam-vmce-plus-1.6-q0016",
+   "question": "Refer to the exhibit. A ransomware attack encrypted part of a 2 TB SMB share. Which restore option meets the requirement with least data movement?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is not ignored.",
+     "id": "A",
+     "text": "Immutability on the archive is ignored in copy mode"
+    },
+    {
+     "explanation": "Correct. The Help Center warns about this interaction.",
+     "id": "B",
+     "text": "The archive's immutability affects the primary's retention"
+    },
+    {
+     "explanation": "Incorrect. Windows repositories do not support immutability.",
+     "id": "C",
+     "text": "The primary Windows repository becomes immutable"
+    },
+    {
+     "explanation": "Incorrect. Immutable object storage can be an archive target.",
+     "id": "D",
+     "text": "The job fails because archives cannot be immutable"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The archive repository note explains that immutability on the archive repository changes retention behaviour of the primary backup repository in copy mode.",
+   "id": "veeam-vmce-plus-1.6-q0017",
+   "question": "An administrator selects an S3 bucket with immutability as the archive repository and enables \"Archive recent file versions\". What should they expect?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A",
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. They then stay per the archive retention.",
+     "id": "A",
+     "text": "Versions move after the backup retention ends"
+    },
+    {
+     "explanation": "Incorrect. They stay for the archive period.",
+     "id": "B",
+     "text": "Archived versions are deleted after the backup retention"
+    },
+    {
+     "explanation": "Correct. It is not counted from the move.",
+     "id": "C",
+     "text": "The period counts from the creation of the backup files"
+    },
+    {
+     "explanation": "Incorrect. Archiving is disabled by default.",
+     "id": "D",
+     "text": "Archiving is enabled by default for all files"
+    },
+    {
+     "explanation": "Incorrect. The documentation states the opposite.",
+     "id": "E",
+     "text": "The period counts from the move to the archive"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "You can choose which files to archive or exclude in File Archive Settings.",
+   "id": "veeam-vmce-plus-1.6-q0018",
+   "question": "Which two statements about the \"Archive previous file versions for\" period are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Runs are bound by metadata and file count.",
+     "id": "A",
+     "text": "Put the cache on fast storage next to the proxy and add proxies"
+    },
+    {
+     "explanation": "Incorrect. A cache repository is required.",
+     "id": "B",
+     "text": "Disable the cache repository so that the proxy writes metadata directly to the share"
+    },
+    {
+     "explanation": "Incorrect. The cache must be a regular repository near the proxy.",
+     "id": "C",
+     "text": "Use the capacity tier as the cache"
+    },
+    {
+     "explanation": "Incorrect. That method does not exist for file backup jobs.",
+     "id": "D",
+     "text": "Switch the job to reverse incremental"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Size file backup proxies by file count as well as capacity. Splitting a very large share into several job objects can also help.",
+   "id": "veeam-vmce-plus-1.6-q0019",
+   "question": "A file backup job is slow on every run and the proxy is busy. The share holds millions of small files. Which change is most likely to help?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Many repository types are supported.",
+     "id": "A",
+     "text": "File share backups can target only Cloud Connect"
+    },
+    {
+     "explanation": "Incorrect. The cache is a local repository.",
+     "id": "B",
+     "text": "Cloud Connect replaces the cache repository"
+    },
+    {
+     "explanation": "Correct. The infrastructure page states this.",
+     "id": "C",
+     "text": "File share content backup is not supported by Cloud Connect"
+    },
+    {
+     "explanation": "Incorrect. Archive repositories are object storage and others.",
+     "id": "D",
+     "text": "Cloud Connect is needed for the archive repository"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The infrastructure note says backup of the content of file shares and object storage is not supported by Veeam Cloud Connect.",
+   "id": "veeam-vmce-plus-1.6-q0020",
+   "question": "Which statement about file share backups and Veeam Cloud Connect is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. These periods are not a backup window.",
+     "id": "A",
+     "text": "It waits for the allowed period; the session does not fail"
+    },
+    {
+     "explanation": "Incorrect. Pending data is copied later.",
+     "id": "B",
+     "text": "VBR deletes the pending copy"
+    },
+    {
+     "explanation": "Incorrect. The documentation says it does not cause failure.",
+     "id": "C",
+     "text": "The copy session fails and must be retried manually by an operator"
+    },
+    {
+     "explanation": "Incorrect. The primary job is not affected.",
+     "id": "D",
+     "text": "The primary job is stopped too"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The periods control when copying may start; unlike a backup window, they do not make the file backup copy fail.",
+   "id": "veeam-vmce-plus-1.6-q0021",
+   "question": "A secondary repository is set to copy \"During the following time periods only\". A copy is pending when a prohibited period starts. What happens?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. File backup jobs use archive repositories, not automatic capacity tier moves.",
+     "id": "A",
+     "text": "Versions are moved to the capacity tier automatically"
+    },
+    {
+     "explanation": "Incorrect. The cache holds metadata, not file versions.",
+     "id": "B",
+     "text": "Versions are moved to the cache repository after retention ends"
+    },
+    {
+     "explanation": "Correct. Archiving is disabled by default.",
+     "id": "C",
+     "text": "Versions are deleted when the backup retention ends"
+    },
+    {
+     "explanation": "Incorrect. Retention removes versions at the end of the period.",
+     "id": "D",
+     "text": "Versions are kept forever unless GFS is disabled"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Without an archive repository, file versions older than the backup repository retention are removed. Configure archiving to keep selected versions longer.",
+   "id": "veeam-vmce-plus-1.6-q0022",
+   "question": "Which statement about the default retention behaviour of a file backup job without an archive repository is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/unstructured_data_backup_infrastructure.html"
+   ],
+   "source": "original",
+   "topic": "1.6",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. VBK files are backups, not replicas.",
+     "id": "A",
+     "text": "As a compressed VBK file in a repository"
+    },
+    {
+     "explanation": "Incorrect. Replicas are not archives.",
+     "id": "B",
+     "text": "As a ZIP archive of the VM folder"
+    },
+    {
+     "explanation": "Correct. Replica disks are stored uncompressed, ready to start.",
+     "id": "C",
+     "text": "As a VM in the native hypervisor format"
+    },
+    {
+     "explanation": "Incorrect. Replicas live on hypervisor hosts.",
+     "id": "D",
+     "text": "As a deduplicated object in object storage"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Replication creates an exact copy of the VM in native format and keeps it in sync. This gives a minimal RTO because the replica is ready to start.",
+   "id": "veeam-vmce-plus-1.7-q0001",
+   "question": "In what format does VBR store a VM replica on the target host?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Changed block tracking finds the changes.",
+     "id": "A",
+     "text": "It copies only blocks changed since the last run"
+    },
+    {
+     "explanation": "Incorrect. Only the first run is full.",
+     "id": "B",
+     "text": "It copies the whole VM again on every run"
+    },
+    {
+     "explanation": "Incorrect. That is not how normal replication works.",
+     "id": "C",
+     "text": "It restores the latest backup file over the replica disks each night"
+    },
+    {
+     "explanation": "Incorrect. That is CDP, not snapshot-based replication.",
+     "id": "D",
+     "text": "It mirrors every write in real time"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Subsequent replication cycles are incremental. VBR also filters zero blocks, swap blocks and excluded files, and compresses traffic.",
+   "id": "veeam-vmce-plus-1.7-q0002",
+   "question": "After the first full run, how does a snapshot-based replication job keep the replica current?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Replica points are not stored in repositories.",
+     "id": "A",
+     "text": "As VIB files in the backup repository"
+    },
+    {
+     "explanation": "Incorrect. The CDP journal applies to CDP replicas on vSphere.",
+     "id": "B",
+     "text": "In the CDP journal on the target datastore"
+    },
+    {
+     "explanation": "Incorrect. The database holds metadata, not VM states.",
+     "id": "C",
+     "text": "In the configuration database"
+    },
+    {
+     "explanation": "Correct. The failover rolls the replica to the selected checkpoint.",
+     "id": "D",
+     "text": "As checkpoints of the replica VM"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "On vSphere the replica restore points are snapshots; on Hyper-V they are checkpoints. The number of points to keep is limited by the job.",
+   "id": "veeam-vmce-plus-1.7-q0003",
+   "question": "On a Hyper-V replica, where are replica restore points kept?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Seeding is an initial-sync method.",
+     "id": "A",
+     "text": "Replica seeding"
+    },
+    {
+     "explanation": "Correct. Failover must be finalized by undo, failback or permanent failover.",
+     "id": "B",
+     "text": "Failover"
+    },
+    {
+     "explanation": "Incorrect. It is an option that speeds up failback.",
+     "id": "C",
+     "text": "Quick rollback"
+    },
+    {
+     "explanation": "Incorrect. This is the last step after failback.",
+     "id": "D",
+     "text": "Commit failback"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "During failover, changes on the replica are not reflected on the source VM. Replication for that VM stops until the replica is back in the Ready state.",
+   "id": "veeam-vmce-plus-1.7-q0004",
+   "question": "Which operation shifts the workload to the replica, keeping changes on the replica, as an intermediate step that must be finalized later?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Linux guests are not supported for re-IP.",
+     "id": "A",
+     "text": "They work for every guest OS that has VMware Tools"
+    },
+    {
+     "explanation": "Incorrect. They apply only when failover is run from VBR.",
+     "id": "B",
+     "text": "They are applied when a replica is powered on manually"
+    },
+    {
+     "explanation": "Incorrect. Re-IP changes the replica during failover.",
+     "id": "C",
+     "text": "They change the IP of the source VM before replication"
+    },
+    {
+     "explanation": "Correct. The re-IP step applies only to Windows guests.",
+     "id": "D",
+     "text": "They work only for Microsoft Windows VMs"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Re-IP rules map production IPs to DR IPs. They take effect during failover performed with Veeam Backup & Replication.",
+   "id": "veeam-vmce-plus-1.7-q0005",
+   "question": "Which statement about re-IP rules for replicas is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. CDP intercepts I/O through VAIO.",
+     "id": "A",
+     "text": "Continuous data protection (CDP)"
+    },
+    {
+     "explanation": "Incorrect. Seeding is an initial-sync method.",
+     "id": "B",
+     "text": "Replica seeding"
+    },
+    {
+     "explanation": "Incorrect. It reads from backup files.",
+     "id": "C",
+     "text": "Replication from backup"
+    },
+    {
+     "explanation": "Incorrect. It is a failover method, not a replication engine.",
+     "id": "D",
+     "text": "Planned failover"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Because CDP is always on and creates no snapshots, it reaches a near-zero RPO.",
+   "id": "veeam-vmce-plus-1.7-q0006",
+   "question": "Which Veeam replication technology uses vSphere APIs for I/O filtering and does not create snapshots?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That is permanent failover.",
+     "id": "A",
+     "text": "Makes the replica the new production VM"
+    },
+    {
+     "explanation": "Incorrect. Undo keeps the replica.",
+     "id": "B",
+     "text": "Deletes the replica and its restore points"
+    },
+    {
+     "explanation": "Incorrect. That is failback.",
+     "id": "C",
+     "text": "Copies all replica changes back to the source VM and then switches users"
+    },
+    {
+     "explanation": "Correct. Replication resumes afterwards.",
+     "id": "D",
+     "text": "Discards changes made on the replica and returns it to Ready"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Undo is used after tests or when the source recovered without the need to keep replica changes.",
+   "id": "veeam-vmce-plus-1.7-q0007",
+   "question": "What does undo failover do?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. The replica becomes production.",
+     "id": "A",
+     "text": "Replica points are removed and the source is excluded from the job"
+    },
+    {
+     "explanation": "Incorrect. That is undo failover.",
+     "id": "B",
+     "text": "The replica is reverted to its last snapshot"
+    },
+    {
+     "explanation": "Incorrect. That is failback.",
+     "id": "C",
+     "text": "The source VM is updated with all replica changes"
+    },
+    {
+     "explanation": "Incorrect. No reverse job is created automatically.",
+     "id": "D",
+     "text": "A new replication job is created automatically in the other direction"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "VBR commits the differencing disks, removes the replica from the replica list and adds the source VM to the job's exclusions. Other jobs are not changed.",
+   "id": "veeam-vmce-plus-1.7-q0008",
+   "question": "What happens during permanent failover?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. No restore point is chosen.",
+     "id": "A",
+     "text": "It syncs, powers off the source, syncs again, then fails over"
+    },
+    {
+     "explanation": "Incorrect. It always reads from production during planned failover.",
+     "id": "B",
+     "text": "It reads data from the backup chain whenever the replication job uses a backup source"
+    },
+    {
+     "explanation": "Incorrect. It always uses the current state.",
+     "id": "C",
+     "text": "It asks the operator to pick the restore point to start"
+    },
+    {
+     "explanation": "Incorrect. The source VM is powered off.",
+     "id": "D",
+     "text": "It leaves the source VM running for a live test"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "VBR creates two helper restore points during planned failover and keeps them. It is meant for planned maintenance or migration.",
+   "id": "veeam-vmce-plus-1.7-q0009",
+   "question": "Which statement about planned failover is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It reads the latest restore point every time.",
+     "id": "A",
+     "text": "Replica from backup reads production after the first run"
+    },
+    {
+     "explanation": "Incorrect. Neither depends on CDP.",
+     "id": "B",
+     "text": "Seeding needs CDP; replica from backup needs snapshots"
+    },
+    {
+     "explanation": "Correct. Replica from backup always reads from backups.",
+     "id": "C",
+     "text": "Seeding uses a backup only on the first run"
+    },
+    {
+     "explanation": "Incorrect. They behave differently after the first run.",
+     "id": "D",
+     "text": "They are two names for the same feature"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Seeding avoids sending the first full over the WAN. Replica from backup removes the need for a second snapshot of production on every run.",
+   "id": "veeam-vmce-plus-1.7-q0010",
+   "question": "What is the difference between replica seeding and replica from backup?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Only differences are then transferred.",
+     "id": "A",
+     "text": "It uses an existing VM at the DR site as the replica"
+    },
+    {
+     "explanation": "Incorrect. That is an Enterprise Manager feature.",
+     "id": "B",
+     "text": "It maps users to restore scopes"
+    },
+    {
+     "explanation": "Incorrect. That is a storage setting.",
+     "id": "C",
+     "text": "It maps the replica disks to a different storage policy"
+    },
+    {
+     "explanation": "Incorrect. That is network mapping.",
+     "id": "D",
+     "text": "It maps production networks to DR networks"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Replica mapping is useful when a replica or restored copy already exists at the DR site, for example after a seeding or reconfiguration.",
+   "id": "veeam-vmce-plus-1.7-q0011",
+   "question": "What is the purpose of replica mapping in a replication job?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. WAN acceleration is a separate setting.",
+     "id": "A",
+     "text": "Assigns WAN accelerators to the job"
+    },
+    {
+     "explanation": "Incorrect. VBR does not build VPNs.",
+     "id": "B",
+     "text": "Creates VPN tunnels between the sites"
+    },
+    {
+     "explanation": "Correct. It maps source networks to target networks.",
+     "id": "C",
+     "text": "Connects replica NICs to the right DR networks"
+    },
+    {
+     "explanation": "Incorrect. That is re-IP.",
+     "id": "D",
+     "text": "Changes the IP address settings inside the Windows guest OS during failover"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Without network mapping, replicas may be attached to the wrong or no virtual network at the DR site.",
+   "id": "veeam-vmce-plus-1.7-q0012",
+   "question": "What does network mapping do in a replication job?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Older states need long-term restore points.",
+     "id": "A",
+     "text": "It keeps short-term points for at most 168 hours"
+    },
+    {
+     "explanation": "Incorrect. The maximum is 7 days.",
+     "id": "B",
+     "text": "It keeps short-term points for one year"
+    },
+    {
+     "explanation": "Incorrect. CDP is for vSphere.",
+     "id": "C",
+     "text": "It is replicated to Hyper-V hosts as checkpoints"
+    },
+    {
+     "explanation": "Incorrect. Data is on the target datastore.",
+     "id": "D",
+     "text": "It is stored in the backup repository as VIB files"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Long-term restore points let you recover a CDP replica to a state hours or days ago.",
+   "id": "veeam-vmce-plus-1.7-q0013",
+   "question": "Which statement about the CDP short-term journal is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. CDP proxies move and process the data.",
+     "id": "A",
+     "text": "None, the I/O filter sends data directly"
+    },
+    {
+     "explanation": "Incorrect. More proxies improve performance but are not required.",
+     "id": "B",
+     "text": "Four, two per site"
+    },
+    {
+     "explanation": "Correct. One in production, one in the DR site.",
+     "id": "C",
+     "text": "Two, a source and a target proxy"
+    },
+    {
+     "explanation": "Incorrect. Source and target proxies are needed.",
+     "id": "D",
+     "text": "One, installed on the backup server"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "For best performance, use a proxy only as a source or only as a target.",
+   "id": "veeam-vmce-plus-1.7-q0014",
+   "question": "How many CDP proxies are needed at minimum for one CDP policy?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The plan runs with the limit applied.",
+     "id": "A",
+     "text": "It refuses to run the plan"
+    },
+    {
+     "explanation": "Correct. Ten is the simultaneous limit.",
+     "id": "B",
+     "text": "First 10 at once, then one by one as each finishes"
+    },
+    {
+     "explanation": "Incorrect. The plan limits concurrent starts to 10.",
+     "id": "C",
+     "text": "All 14 at the same time"
+    },
+    {
+     "explanation": "Incorrect. Up to 10 can start together.",
+     "id": "D",
+     "text": "One at a time in list order, waiting for each heartbeat before the next"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The limit reduces the workload on the infrastructure when large groups fail over.",
+   "id": "veeam-vmce-plus-1.7-q0015",
+   "question": "A failover plan contains 14 VMs set to start at the same time. How does VBR start them?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. CBT is reset and the next run reads the whole VM.",
+     "id": "A",
+     "text": "It makes the next replication run incremental"
+    },
+    {
+     "explanation": "Incorrect. Direct SAN cannot be used for quick rollback.",
+     "id": "B",
+     "text": "It works with the Direct SAN transport mode"
+    },
+    {
+     "explanation": "Correct. The documentation recommends it for guest-level problems.",
+     "id": "C",
+     "text": "It suits failures in the guest OS, not storage or hardware faults"
+    },
+    {
+     "explanation": "Incorrect. The option is ignored for ESXi 7.0 and later.",
+     "id": "D",
+     "text": "It is applied for ESXi 7.0 and later hosts"
+    },
+    {
+     "explanation": "Correct. This is a listed requirement.",
+     "id": "E",
+     "text": "It works only when failing back to the source VM in its original location"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Quick rollback queries CBT to calculate digests only for changed sectors. The replica must be created with the Use changed block tracking data option.",
+   "id": "veeam-vmce-plus-1.7-q0016",
+   "question": "Which two statements about quick rollback during failback are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Manual power-on skips re-IP.",
+     "id": "A",
+     "text": "Re-IP requires the replica to be powered on manually"
+    },
+    {
+     "explanation": "Incorrect. Network mapping and re-IP work together.",
+     "id": "B",
+     "text": "Network mapping must be removed for re-IP to work"
+    },
+    {
+     "explanation": "Incorrect. The mask does not select which IPs match.",
+     "id": "C",
+     "text": "The subnet mask must be 255.255.0.0 for re-IP"
+    },
+    {
+     "explanation": "Correct. Ranges need an asterisk, such as 10.0.100.*.",
+     "id": "D",
+     "text": "The rule uses 0 instead of an asterisk"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "Replication job RJ-APP   source HQ 10.0.100.0/24  -> DR 10.1.100.0/24\nRe-IP rule: source 10.0.100.0  mask 255.255.255.0\n            target 10.1.100.0  mask 255.255.255.0  gw 10.1.100.1\nFailover result: APP01 replica IP 10.0.100.51 (unchanged)\n",
+   "explanation": "In VBR, 10.0.100.0 is a single address, not a range. The asterisk matches one octet; rules match by octet only, not by mask.",
+   "id": "veeam-vmce-plus-1.7-q0017",
+   "question": "Refer to the exhibit. Replicas start at the DR site with HQ addresses. What is the cause?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Replicas are not immutable.",
+     "id": "A",
+     "text": "The replica becomes immutable for seven days and cannot be failed back"
+    },
+    {
+     "explanation": "Incorrect. No conversion happens.",
+     "id": "B",
+     "text": "The replica is converted into a backup file"
+    },
+    {
+     "explanation": "Incorrect. VBR does not delete sources.",
+     "id": "C",
+     "text": "The source VM is deleted automatically"
+    },
+    {
+     "explanation": "Correct. VBR warns against manual power-on.",
+     "id": "D",
+     "text": "Replication can break and re-IP is not applied"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Use VBR to perform failover operations. Manual power-on may disrupt replication or lose data, and re-IP rules only apply to VBR failover.",
+   "id": "veeam-vmce-plus-1.7-q0018",
+   "question": "An engineer powers on a Hyper-V replica in Hyper-V Manager during a test instead of using VBR. Which risk follows?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is a standard failback option.",
+     "id": "A",
+     "text": "It requires a CDP policy"
+    },
+    {
+     "explanation": "Incorrect. Only the first two failback options transfer differences.",
+     "id": "B",
+     "text": "Only changed blocks are transferred, like to the source VM"
+    },
+    {
+     "explanation": "Incorrect. It moves more data and takes longer.",
+     "id": "C",
+     "text": "It is faster than failback to the source VM"
+    },
+    {
+     "explanation": "Correct. No existing VM can be used as a base.",
+     "id": "D",
+     "text": "All VM data, including disks and configuration, is transferred"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Failback to the source VM or an already recovered VM transfers only differences. Use the third option when neither is available.",
+   "id": "veeam-vmce-plus-1.7-q0019",
+   "question": "Which statement about failback to a VM recovered from a replica to a new location is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Disks are processed sequentially.",
+     "id": "A",
+     "text": "It processes all disks in parallel"
+    },
+    {
+     "explanation": "Correct. Backups must come from jobs on the same backup server.",
+     "id": "B",
+     "text": "It cannot use imported backups"
+    },
+    {
+     "explanation": "Incorrect. It ignores tiers other than the performance tier.",
+     "id": "C",
+     "text": "It reads backups from the capacity tier first"
+    },
+    {
+     "explanation": "Incorrect. Source jobs must create new points.",
+     "id": "D",
+     "text": "It works without new restore points in the source"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The source backup or backup copy jobs must be configured on the same backup server and must run periodically.",
+   "id": "veeam-vmce-plus-1.7-q0020",
+   "question": "A Hyper-V replication job reads from backups (\"replica from backup\"). Which constraint applies?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Failback keeps the replica until commit.",
+     "id": "A",
+     "text": "The replica is deleted and the source is restored from backup"
+    },
+    {
+     "explanation": "Incorrect. Switching happens after synchronization.",
+     "id": "B",
+     "text": "VBR switches users to the source immediately"
+    },
+    {
+     "explanation": "Correct. A protective snapshot of the replica is taken.",
+     "id": "C",
+     "text": "The source is powered off and the differences are sent to it"
+    },
+    {
+     "explanation": "Incorrect. The production VM is powered off first.",
+     "id": "D",
+     "text": "The source VM keeps running and receives changes live"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "VBR creates a working failback snapshot on the production VM, a protective snapshot on the replica, calculates differences and transfers them. The replica moves to Ready to switch.",
+   "id": "veeam-vmce-plus-1.7-q0021",
+   "question": "What happens during the first phase of failback to the source VM?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Replicas are powered off until failover.",
+     "id": "A",
+     "text": "Install the backup server on the replica VM"
+    },
+    {
+     "explanation": "Incorrect. Losing HQ would remove failover control.",
+     "id": "B",
+     "text": "Run the backup server only at HQ, next to the sources"
+    },
+    {
+     "explanation": "Correct. A server lost with HQ cannot fail over.",
+     "id": "C",
+     "text": "Keep a backup server at the DR site to run failover"
+    },
+    {
+     "explanation": "Incorrect. Veeam advises configuration backup for the backup server.",
+     "id": "D",
+     "text": "Replicate the backup server with its own replication job"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Place the backup server that owns replication at the DR site, or keep a standby with configuration backups there.",
+   "id": "veeam-vmce-plus-1.7-q0022",
+   "question": "Which statement about the backup server in a replication design is a good practice?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html"
+   ],
+   "source": "original",
+   "topic": "1.7",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Weekly needs do not call for replicas.",
+     "id": "A",
+     "text": "An RPO of several weeks"
+    },
+    {
+     "explanation": "Incorrect. That is the CDP use case.",
+     "id": "B",
+     "text": "An RPO of seconds"
+    },
+    {
+     "explanation": "Correct. For seconds, Veeam points to CDP.",
+     "id": "C",
+     "text": "An RPO of hours"
+    },
+    {
+     "explanation": "Incorrect. No method gives zero for all cases.",
+     "id": "D",
+     "text": "An RPO of zero for any workload"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The replication page recommends replication for RPOs of hours and CDP when an RPO of seconds is needed.",
+   "id": "veeam-vmce-plus-1.8-q0001",
+   "question": "For which RPO does Veeam recommend snapshot-based VM replication?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The CDP journal keeps at most 7 days.",
+     "id": "A",
+     "text": "CDP with a long journal"
+    },
+    {
+     "explanation": "Incorrect. Replica points are limited and costly.",
+     "id": "B",
+     "text": "Replication with many snapshots"
+    },
+    {
+     "explanation": "Incorrect. Plans orchestrate replicas; they keep no history.",
+     "id": "C",
+     "text": "Failover plans"
+    },
+    {
+     "explanation": "Correct. Backups are designed for long history.",
+     "id": "D",
+     "text": "Backups with GFS retention"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "GFS flags keep weekly, monthly and yearly fulls without creating special new files.",
+   "id": "veeam-vmce-plus-1.8-q0002",
+   "question": "Which protection method is the right choice when the main need is to keep many months of history?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Replicas are started by failover.",
+     "id": "A",
+     "text": "They are restored by Instant Recovery"
+    },
+    {
+     "explanation": "Incorrect. Testing does not lower RTO.",
+     "id": "B",
+     "text": "They are tested by SureBackup automatically"
+    },
+    {
+     "explanation": "Correct. Failover starts them directly.",
+     "id": "C",
+     "text": "They are in a ready-to-start state"
+    },
+    {
+     "explanation": "Incorrect. Replicas are not stored in repositories.",
+     "id": "D",
+     "text": "They are stored compressed in the repository"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Both CDP and snapshot-based replicas keep a VM ready on the DR host, so starting it takes minutes or less.",
+   "id": "veeam-vmce-plus-1.8-q0003",
+   "question": "Why do CDP replicas and VM replicas give a low RTO?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Hyper-V uses snapshot-based replication.",
+     "id": "A",
+     "text": "Microsoft Hyper-V"
+    },
+    {
+     "explanation": "Correct. CDP uses vSphere APIs for I/O filtering.",
+     "id": "B",
+     "text": "VMware vSphere"
+    },
+    {
+     "explanation": "Incorrect. File servers use file backup jobs.",
+     "id": "C",
+     "text": "Linux file servers"
+    },
+    {
+     "explanation": "Incorrect. Agents create backups.",
+     "id": "D",
+     "text": "Physical Windows servers with agents"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "For Hyper-V, frequent replication gives the best RPO; CDP is a vSphere feature (VMware Cloud Director is also covered by CDP for VCD).",
+   "id": "veeam-vmce-plus-1.8-q0004",
+   "question": "Which hypervisor platform supports Veeam CDP in VBR?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Seeding prepares a replica.",
+     "id": "A",
+     "text": "Replica seeding"
+    },
+    {
+     "explanation": "Incorrect. Planned failover needs a replica.",
+     "id": "B",
+     "text": "Planned failover"
+    },
+    {
+     "explanation": "Incorrect. It copies backups; it does not start VMs.",
+     "id": "C",
+     "text": "Backup copy job"
+    },
+    {
+     "explanation": "Correct. The VM is started directly from the backup.",
+     "id": "D",
+     "text": "Instant Recovery"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Instant Recovery gives an RTO of minutes with performance limited by the repository until the VM is migrated to production.",
+   "id": "veeam-vmce-plus-1.8-q0005",
+   "question": "Which method gives a fast restart of a failed VM from a backup without a second site or replica?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Immutable storage protects backup history.",
+     "id": "A",
+     "text": "Backups support immutability; replicas do not"
+    },
+    {
+     "explanation": "Incorrect. Replica points are limited.",
+     "id": "B",
+     "text": "Replicas keep unlimited restore points"
+    },
+    {
+     "explanation": "Incorrect. Replicas are ordinary VMs on the target.",
+     "id": "C",
+     "text": "Replicas are immutable on Hyper-V hosts"
+    },
+    {
+     "explanation": "Incorrect. Replicas start faster.",
+     "id": "D",
+     "text": "Backups always start faster than replicas after a site failure"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Backups on hardened repositories, object storage with Object Lock and some appliances can be made immutable.",
+   "id": "veeam-vmce-plus-1.8-q0006",
+   "question": "Which statement about a backup compared with a replica is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The RPO would be up to one hour.",
+     "id": "A",
+     "text": "Hourly replication"
+    },
+    {
+     "explanation": "Incorrect. The RPO would be up to one day.",
+     "id": "B",
+     "text": "Daily backup plus Instant Recovery"
+    },
+    {
+     "explanation": "Incorrect. Copies do not give a seconds-level RPO.",
+     "id": "C",
+     "text": "Backup copy to object storage"
+    },
+    {
+     "explanation": "Correct. It gives an RPO of seconds and a ready replica.",
+     "id": "D",
+     "text": "A CDP policy to the DR site"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Keep backups as well so you have immutable history; CDP replicates bad writes as quickly as good ones.",
+   "id": "veeam-vmce-plus-1.8-q0007",
+   "question": "A payment database on vSphere can lose at most 15 seconds of data and must be running at the DR site within minutes. Which method meets these targets?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Failover gives a quick RTO; backups add history.",
+     "id": "A",
+     "text": "Replication every hour plus backups"
+    },
+    {
+     "explanation": "Incorrect. CDP is not available for Hyper-V.",
+     "id": "B",
+     "text": "CDP policy"
+    },
+    {
+     "explanation": "Incorrect. Restoring a large VM can take hours.",
+     "id": "C",
+     "text": "Daily backup with a full VM restore to the DR host"
+    },
+    {
+     "explanation": "Incorrect. Archive restores take hours to prepare.",
+     "id": "D",
+     "text": "Archive tier copies"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The replica gives full performance on DR hardware immediately, unlike Instant Recovery from a repository.",
+   "id": "veeam-vmce-plus-1.8-q0008",
+   "question": "A Hyper-V application must be back within 30 minutes with full performance after site loss; losing up to two hours of data is acceptable. Which choice fits best?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. VBR does not delete replicas on detection.",
+     "id": "A",
+     "text": "Replicas are deleted when malware is found"
+    },
+    {
+     "explanation": "Incorrect. Failover remains possible.",
+     "id": "B",
+     "text": "Replicas cannot be failed over during an attack"
+    },
+    {
+     "explanation": "Incorrect. Replicas are full VMs.",
+     "id": "C",
+     "text": "Replicas only store application logs"
+    },
+    {
+     "explanation": "Correct. The next run copies the damage.",
+     "id": "D",
+     "text": "Encrypted blocks are replicated like any change"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Only a limited number of replica points exist, so clean history may roll out quickly. Immutable backups provide older clean points.",
+   "id": "veeam-vmce-plus-1.8-q0009",
+   "question": "Why is a replica alone not enough protection against ransomware that encrypts VM disks?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Archive restores are slow and infrequent.",
+     "id": "A",
+     "text": "Monthly archive tier backups"
+    },
+    {
+     "explanation": "Correct. The VM starts from backup in minutes.",
+     "id": "B",
+     "text": "Backups on fast local storage with Instant Recovery"
+    },
+    {
+     "explanation": "Incorrect. There is no second site.",
+     "id": "C",
+     "text": "CDP to a second site"
+    },
+    {
+     "explanation": "Incorrect. The replica would share the failure.",
+     "id": "D",
+     "text": "Replication to a second VM on the same host that failed"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Instant Recovery needs no replica, but the repository must be fast enough to serve production I/O until migration.",
+   "id": "veeam-vmce-plus-1.8-q0010",
+   "question": "A small company has one site, no DR hardware and needs the file server back in under an hour after a VM failure. Which approach fits?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Keep backups for protected history.",
+     "id": "A",
+     "text": "They extend replica history but are not immutable backups"
+    },
+    {
+     "explanation": "Incorrect. Retention is configured in the policy.",
+     "id": "B",
+     "text": "They are kept for years by default"
+    },
+    {
+     "explanation": "Incorrect. They are part of the replica, not off-site copies.",
+     "id": "C",
+     "text": "They replace the need for backup copy jobs"
+    },
+    {
+     "explanation": "Incorrect. They are on the target datastore.",
+     "id": "D",
+     "text": "They are stored as immutable files on a hardened repository"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Long-term points let you go back hours or days, but they live on the replica side and share its risks.",
+   "id": "veeam-vmce-plus-1.8-q0011",
+   "question": "Which statement correctly compares CDP long-term restore points with backups?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Replication suits short RTOs.",
+     "id": "A",
+     "text": "A tier-1 app with an RTO of minutes"
+    },
+    {
+     "explanation": "Incorrect. That is a retention need.",
+     "id": "B",
+     "text": "A file share kept seven years"
+    },
+    {
+     "explanation": "Incorrect. A long RTO is acceptable.",
+     "id": "C",
+     "text": "An archive server read once per year"
+    },
+    {
+     "explanation": "Incorrect. It needs neither backups nor replicas.",
+     "id": "D",
+     "text": "A test VM rebuilt from scripts"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Match cost to business need. Replicas cost DR compute and storage; reserve them for workloads that need fast failover.",
+   "id": "veeam-vmce-plus-1.8-q0012",
+   "question": "Which workload is the best candidate for VM replication rather than backup only?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. CDP reads I/O continuously.",
+     "id": "A",
+     "text": "CDP policy"
+    },
+    {
+     "explanation": "Correct. It uses the existing backup chain as the source.",
+     "id": "B",
+     "text": "Replica from backup"
+    },
+    {
+     "explanation": "Incorrect. It is a failover method.",
+     "id": "C",
+     "text": "Planned failover"
+    },
+    {
+     "explanation": "Incorrect. Seeding uses a backup only on the first run.",
+     "id": "D",
+     "text": "Replica seeding"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Replica from backup creates only one snapshot and transfers VM data only once, reducing load on production.",
+   "id": "veeam-vmce-plus-1.8-q0013",
+   "question": "Which method avoids reading production storage twice when the same VMs are both backed up and replicated?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Changes since the last run would be lost.",
+     "id": "A",
+     "text": "Failover to the latest restore point"
+    },
+    {
+     "explanation": "Incorrect. It is used after a failover to finalize it.",
+     "id": "B",
+     "text": "Permanent failover"
+    },
+    {
+     "explanation": "Correct. It syncs, shuts down the source and syncs again.",
+     "id": "C",
+     "text": "Planned failover"
+    },
+    {
+     "explanation": "Incorrect. Data since the backup would be lost.",
+     "id": "D",
+     "text": "Instant Recovery from the last backup"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Planned failover is designed to move the current workload; it does not ask for a restore point.",
+   "id": "veeam-vmce-plus-1.8-q0014",
+   "question": "A team plans maintenance on the production cluster this weekend and wants no data loss when moving VMs to the DR replicas. Which operation should they use?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Only changed sectors are compared.",
+     "id": "A",
+     "text": "After a problem inside the guest OS of the replica"
+    },
+    {
+     "explanation": "Incorrect. Not for hardware or storage problems.",
+     "id": "B",
+     "text": "After a storage array failure at the production site corrupted the VM disks"
+    },
+    {
+     "explanation": "Incorrect. It requires the original location.",
+     "id": "C",
+     "text": "When failing back to a new location"
+    },
+    {
+     "explanation": "Incorrect. Not after power loss either.",
+     "id": "D",
+     "text": "After a power loss at the production site"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Quick rollback reduces failback time by using CBT data. It is ignored for ESXi 7.0 and later hosts.",
+   "id": "veeam-vmce-plus-1.8-q0015",
+   "question": "When does Veeam recommend using quick rollback during failback?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. CDP is not available for Hyper-V and does not give years of history.",
+     "id": "A",
+     "text": "All three on CDP with long-term points"
+    },
+    {
+     "explanation": "Incorrect. DB01 and WEB02 would miss their RPO or RTO.",
+     "id": "B",
+     "text": "All three on daily backups only"
+    },
+    {
+     "explanation": "Incorrect. The RPO and platform rules are broken.",
+     "id": "C",
+     "text": "DB01 hourly replication, WEB02 CDP, FILE03 replication"
+    },
+    {
+     "explanation": "Correct. Each method fits its targets.",
+     "id": "D",
+     "text": "DB01 CDP+backup, WEB02 replication+backup, FILE03 backup with GFS"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "VM        Platform  RPO target   RTO target  History needed\nDB01      vSphere   10 s         15 min      90 days\nWEB02     Hyper-V   1 h          30 min      30 days\nFILE03    Hyper-V   24 h         4 h         7 years\n",
+   "explanation": "CDP covers the seconds-level RPO on vSphere, replication covers the minutes-level RTO on Hyper-V, and backups with GFS cover long retention.",
+   "id": "veeam-vmce-plus-1.8-q0016",
+   "question": "Refer to the exhibit. Which protection method should each VM use?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "C",
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. No conversion happens.",
+     "id": "A",
+     "text": "Test failover converts the replica into a backup"
+    },
+    {
+     "explanation": "Incorrect. It remains powered on.",
+     "id": "B",
+     "text": "The source VM is powered off during a test failover"
+    },
+    {
+     "explanation": "Correct. Avoid conflicts with the running source.",
+     "id": "C",
+     "text": "Isolate the replica if source and replica share a network"
+    },
+    {
+     "explanation": "Correct. The replica returns to Ready.",
+     "id": "D",
+     "text": "Undo failover discards changes made during the test"
+    },
+    {
+     "explanation": "Incorrect. Replication for the VM pauses until the replica is Ready.",
+     "id": "E",
+     "text": "Replication continues during the test"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "VBR stops replication for the VM while its replica is in the Failover state. Plan network isolation for tests.",
+   "id": "veeam-vmce-plus-1.8-q0017",
+   "question": "Which two statements about using replicas for DR testing are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Plans do not protect data.",
+     "id": "A",
+     "text": "A second failover plan for the same replicas"
+    },
+    {
+     "explanation": "Correct. Replicas share the DR hosts' fate.",
+     "id": "B",
+     "text": "An immutable backup copy outside the DR hypervisor domain"
+    },
+    {
+     "explanation": "Incorrect. They are lost if the hosts are wiped.",
+     "id": "C",
+     "text": "Twice as many replica restore points kept on the same DR hosts"
+    },
+    {
+     "explanation": "Incorrect. It adds RPO, not isolation.",
+     "id": "D",
+     "text": "CDP to the same DR cluster"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Replicas and CDP improve RTO and RPO but not resilience to destructive attacks. Immutable or offline backups do.",
+   "id": "veeam-vmce-plus-1.8-q0018",
+   "question": "A design must survive ransomware that also deletes data on the DR hypervisors. Which addition is most important beyond replication?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. CDP is guest OS-independent.",
+     "id": "A",
+     "text": "CDP only works with Windows guests"
+    },
+    {
+     "explanation": "Correct. Veeam recommends at least 100 Mbps.",
+     "id": "B",
+     "text": "The network must carry the full write rate"
+    },
+    {
+     "explanation": "Incorrect. It works at the I/O level.",
+     "id": "C",
+     "text": "CDP requires application-aware processing"
+    },
+    {
+     "explanation": "Incorrect. CDP targets datastores, not repositories.",
+     "id": "D",
+     "text": "CDP needs a hardened repository at both sites"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Slower networks cannot handle the generated disk traffic without interruption; 10 Gbps and MTU 9000 perform best.",
+   "id": "veeam-vmce-plus-1.8-q0019",
+   "question": "A vSphere VM writes heavily and the WAN between sites is 50 Mbps. Which consideration matters most before choosing CDP?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Restoring 40 VMs takes hours.",
+     "id": "A",
+     "text": "Full restore of all VMs from backup"
+    },
+    {
+     "explanation": "Incorrect. Copies do not start VMs.",
+     "id": "B",
+     "text": "Backup copy jobs to object storage"
+    },
+    {
+     "explanation": "Correct. Dependencies start first, then the rest.",
+     "id": "C",
+     "text": "Replicas with an ordered failover plan"
+    },
+    {
+     "explanation": "Incorrect. Repository I/O becomes the limit.",
+     "id": "D",
+     "text": "Instant Recovery of all 40 VMs at once"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Failover plans start replicas in order with delays; up to 10 VMs start simultaneously.",
+   "id": "veeam-vmce-plus-1.8-q0020",
+   "question": "An RTO of five minutes is required for 40 interdependent VMs. Which combination supports this best?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It is for planned events.",
+     "id": "A",
+     "text": "Planned failover lowers RPO for unplanned events"
+    },
+    {
+     "explanation": "Incorrect. CDP is a vSphere feature.",
+     "id": "B",
+     "text": "CDP gives seconds-level RPO on Hyper-V 2022"
+    },
+    {
+     "explanation": "Correct. CDP is not available for Hyper-V.",
+     "id": "C",
+     "text": "Frequent replication gives the lowest RPO"
+    },
+    {
+     "explanation": "Incorrect. Copies follow backups, not live writes.",
+     "id": "D",
+     "text": "Backup copy in immediate mode gives zero RPO"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Plan Hyper-V RPO through replication frequency and backup schedules.",
+   "id": "veeam-vmce-plus-1.8-q0021",
+   "question": "Which statement about RPO for Hyper-V workloads in VBR is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. Performance depends on repository speed.",
+     "id": "A",
+     "text": "It needs no DR host replica, but runs from the repository"
+    },
+    {
+     "explanation": "Incorrect. Instant Recovery works from backups.",
+     "id": "B",
+     "text": "It requires CDP on vSphere"
+    },
+    {
+     "explanation": "Incorrect. The replica runs on normal VM storage.",
+     "id": "C",
+     "text": "It gives better performance than a replica"
+    },
+    {
+     "explanation": "Incorrect. Migrate to production finalizes it.",
+     "id": "D",
+     "text": "It cannot be finalized"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Instant Recovery trades performance for not needing a replica. Migrate to production soon after starting the VM.",
+   "id": "veeam-vmce-plus-1.8-q0022",
+   "question": "Which statement about Instant Recovery compared with replica failover is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/cdp_replication.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/instant_recovery.html"
+   ],
+   "source": "original",
+   "topic": "1.8",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Failover plans start replicas in production DR.",
+     "id": "A",
+     "text": "A failover plan"
+    },
+    {
+     "explanation": "Incorrect. Protection groups organize agent computers.",
+     "id": "B",
+     "text": "A protection group"
+    },
+    {
+     "explanation": "Correct. It is fenced off from production and mirrors its networks.",
+     "id": "C",
+     "text": "A virtual lab"
+    },
+    {
+     "explanation": "Incorrect. SOBR is storage, not a test environment.",
+     "id": "D",
+     "text": "A scale-out repository"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "The virtual lab is also used for On-Demand Sandbox and staged restore.",
+   "id": "veeam-vmce-plus-1.9-q0001",
+   "question": "In which isolated environment does SureBackup start machines for Full recoverability testing?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Linked jobs define what is verified.",
+     "id": "A",
+     "text": "The backup repositories to verify"
+    },
+    {
+     "explanation": "Correct. For example a DC, DNS and DHCP server.",
+     "id": "B",
+     "text": "Machines the verified machine depends on"
+    },
+    {
+     "explanation": "Incorrect. YARA rules are scan settings.",
+     "id": "C",
+     "text": "The YARA rules used for scanning"
+    },
+    {
+     "explanation": "Incorrect. That is an Enterprise Manager restore scope.",
+     "id": "D",
+     "text": "The list of users allowed to restore from the backups"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Application group machines start first, in boot priority order, and are tested before the verified machine starts.",
+   "id": "veeam-vmce-plus-1.9-q0002",
+   "question": "What does the application group provide in a SureBackup job?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C",
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. No such test exists.",
+     "id": "A",
+     "text": "Disk defragmentation test"
+    },
+    {
+     "explanation": "Incorrect. No such test exists.",
+     "id": "B",
+     "text": "Patch level test"
+    },
+    {
+     "explanation": "Correct. It checks network response.",
+     "id": "C",
+     "text": "Ping test"
+    },
+    {
+     "explanation": "Correct. It checks that the guest is running.",
+     "id": "D",
+     "text": "Heartbeat test"
+    },
+    {
+     "explanation": "Incorrect. No such test exists.",
+     "id": "E",
+     "text": "Licence compliance test"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "SureBackup runs heartbeat, ping and application tests, and can validate backup files with a CRC check after the tests.",
+   "id": "veeam-vmce-plus-1.9-q0003",
+   "question": "Which predefined tests can SureBackup run against a machine in Full recoverability testing? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Below the documented minimum.",
+     "id": "A",
+     "text": "3 days"
+    },
+    {
+     "explanation": "Incorrect. Below the documented minimum.",
+     "id": "B",
+     "text": "1 day"
+    },
+    {
+     "explanation": "Incorrect. Not the minimum value.",
+     "id": "C",
+     "text": "30 days"
+    },
+    {
+     "explanation": "Correct. The period ranges from 7 to 9999 days.",
+     "id": "D",
+     "text": "7 days"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Immutability on the hardened repository is set per repository, from 7 to 9999 days.",
+   "id": "veeam-vmce-plus-1.9-q0004",
+   "question": "For how long, at minimum, can a hardened repository make backup files immutable?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The database is not used for VM writes.",
+     "id": "A",
+     "text": "To the configuration database"
+    },
+    {
+     "explanation": "Incorrect. The lab is isolated from production.",
+     "id": "B",
+     "text": "To the production VM's disks"
+    },
+    {
+     "explanation": "Incorrect. The backup remains read-only.",
+     "id": "C",
+     "text": "Into the backup file itself"
+    },
+    {
+     "explanation": "Correct. The backup stays read-only and redo logs are removed afterwards.",
+     "id": "D",
+     "text": "To redo log files"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "Redo logs are stored on the datastore selected in the virtual lab settings.",
+   "id": "veeam-vmce-plus-1.9-q0005",
+   "question": "Where are changes written while a machine runs from backup in a SureBackup virtual lab?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. That mode boots machines.",
+     "id": "A",
+     "text": "Full recoverability testing with an empty application group"
+    },
+    {
+     "explanation": "Correct. No virtual lab or application group is needed.",
+     "id": "B",
+     "text": "Backup verification and content scan only"
+    },
+    {
+     "explanation": "Incorrect. It runs scripts before restore.",
+     "id": "C",
+     "text": "Staged restore"
+    },
+    {
+     "explanation": "Incorrect. It is a restore type.",
+     "id": "D",
+     "text": "Instant Recovery"
+    }
+   ],
+   "difficulty": "easy",
+   "domain": "1.0",
+   "explanation": "This mode performs a CRC check and optional antivirus and YARA scans for the machines in linked jobs.",
+   "id": "veeam-vmce-plus-1.9-q0006",
+   "question": "Which SureBackup mode checks backup integrity and scans content without starting machines?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It acts as a NAT gateway.",
+     "id": "A",
+     "text": "Routes and translates traffic into the lab"
+    },
+    {
+     "explanation": "Incorrect. It does not replicate.",
+     "id": "B",
+     "text": "Replicates the lab VMs to the DR site for later failover"
+    },
+    {
+     "explanation": "Incorrect. Scans run on the mount server.",
+     "id": "C",
+     "text": "Runs the YARA engine for scans"
+    },
+    {
+     "explanation": "Incorrect. Redo logs are on a datastore.",
+     "id": "D",
+     "text": "Stores redo logs of the lab VMs"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Without the proxy appliance, machines start in the lab but tests must be done manually from the console.",
+   "id": "veeam-vmce-plus-1.9-q0007",
+   "question": "What does the SureBackup proxy appliance do?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Production is not redirected.",
+     "id": "A",
+     "text": "Production DNS records must point to the lab during each test"
+    },
+    {
+     "explanation": "Incorrect. Lab VMs keep their production IPs.",
+     "id": "B",
+     "text": "Lab VMs get new random IPs at boot"
+    },
+    {
+     "explanation": "Correct. The proxy translates masquerade IPs.",
+     "id": "C",
+     "text": "Lab VMs keep production IPs, so they need entry points"
+    },
+    {
+     "explanation": "Incorrect. Masquerading is address translation.",
+     "id": "D",
+     "text": "Masquerade IPs encrypt lab traffic"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "VBR adds non-persistent static routes on the backup server for the masquerade networks, pointing to the proxy appliance.",
+   "id": "veeam-vmce-plus-1.9-q0008",
+   "question": "Why does a virtual lab use masquerade IP addresses?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. It stops because the group is incomplete.",
+     "id": "A",
+     "text": "The job starts verified machines anyway"
+    },
+    {
+     "explanation": "Correct. Application group machines are required.",
+     "id": "B",
+     "text": "The whole job fails"
+    },
+    {
+     "explanation": "Incorrect. It does not search further back.",
+     "id": "C",
+     "text": "The job retries with the previous week"
+    },
+    {
+     "explanation": "Incorrect. Missing application group points fail the job.",
+     "id": "D",
+     "text": "Only that machine is skipped"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "For verified machines, a missing point fails only that machine's verification and the job continues.",
+   "id": "veeam-vmce-plus-1.9-q0009",
+   "question": "A SureBackup job fails before any verified machine starts because an application group VM has no valid restore point. What is the documented behaviour?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Not the default.",
+     "id": "A",
+     "text": "Eleven"
+    },
+    {
+     "explanation": "Incorrect. The default is higher.",
+     "id": "B",
+     "text": "One"
+    },
+    {
+     "explanation": "Correct. The number can be increased.",
+     "id": "C",
+     "text": "Three"
+    },
+    {
+     "explanation": "Incorrect. Not the default.",
+     "id": "D",
+     "text": "Ten"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Raising the number puts more load on the host where the virtual lab runs.",
+   "id": "veeam-vmce-plus-1.9-q0010",
+   "question": "By default, how many machines does a SureBackup job start and test at the same time?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Neither is failed for this reason.",
+     "id": "A",
+     "text": "It fails both jobs"
+    },
+    {
+     "explanation": "Incorrect. Backup jobs are not stopped.",
+     "id": "B",
+     "text": "It stops the backup job"
+    },
+    {
+     "explanation": "Correct. The backup file is locked during backup.",
+     "id": "C",
+     "text": "It waits until the backup job finishes"
+    },
+    {
+     "explanation": "Incorrect. Incomplete points are not used.",
+     "id": "D",
+     "text": "It verifies the incomplete restore point"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "You can chain the jobs or set a timeout for the SureBackup job to avoid overlap.",
+   "id": "veeam-vmce-plus-1.9-q0011",
+   "question": "A SureBackup job overlaps with its linked backup job. What does VBR do?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. All files in the active chain are extended.",
+     "id": "A",
+     "text": "From the last restore point in the active chain"
+    },
+    {
+     "explanation": "Incorrect. The active chain is extended together.",
+     "id": "B",
+     "text": "From the creation date of each file separately"
+    },
+    {
+     "explanation": "Incorrect. Not a per-chain calculation.",
+     "id": "C",
+     "text": "From the date the repository was added"
+    },
+    {
+     "explanation": "Incorrect. Increments are covered too.",
+     "id": "D",
+     "text": "From the next synthetic full only"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Example from the Help Center - last increment on 14 January plus 10 days means all files in the chain stay immutable until 24 January.",
+   "id": "veeam-vmce-plus-1.9-q0012",
+   "question": "How does the immutability period on a hardened repository count for an active forward incremental chain?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. It runs with root as a child of the Data Mover.",
+     "id": "A",
+     "text": "Veeam Immutability Service (veeamimmureposvc)"
+    },
+    {
+     "explanation": "Incorrect. The Data Mover runs as a non-root user.",
+     "id": "B",
+     "text": "Veeam Data Mover (veeamtransport) as root"
+    },
+    {
+     "explanation": "Incorrect. It deploys and updates services.",
+     "id": "C",
+     "text": "Veeam Installer Service on TCP 6160"
+    },
+    {
+     "explanation": "Incorrect. No cron job manages immutability.",
+     "id": "D",
+     "text": "The Linux cron daemon"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "The Immutability Service checks attributes every 20 minutes and also performs time shift detection.",
+   "id": "veeam-vmce-plus-1.9-q0013",
+   "question": "Which service on a manually built hardened repository sets and removes the immutable attribute?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Object Lock depends on versioning.",
+     "id": "A",
+     "text": "Versioning must be disabled"
+    },
+    {
+     "explanation": "Incorrect. Region placement is a design choice.",
+     "id": "B",
+     "text": "The bucket must be in the same region as the backup server"
+    },
+    {
+     "explanation": "Correct. Prepare it before adding the repository.",
+     "id": "C",
+     "text": "The bucket must support Object Lock"
+    },
+    {
+     "explanation": "Incorrect. Public access is unrelated and unsafe.",
+     "id": "D",
+     "text": "The bucket must use public access"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "Immutable object storage prevents manual removal, retention removal, provider tools and even provider support from deleting data.",
+   "id": "veeam-vmce-plus-1.9-q0014",
+   "question": "Which object storage requirement must be met before Veeam can use it as an immutable repository?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "C"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The setting is unchanged.",
+     "id": "A",
+     "text": "The repository disables immutability"
+    },
+    {
+     "explanation": "Incorrect. Existing immutable files keep it.",
+     "id": "B",
+     "text": "The whole chain loses immutability"
+    },
+    {
+     "explanation": "Correct. It is set in later runs when possible.",
+     "id": "C",
+     "text": "The immutability flag is not set for that run"
+    },
+    {
+     "explanation": "Incorrect. The flag is set when the session completes.",
+     "id": "D",
+     "text": "The partial files are made immutable at once, even if incomplete"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "If the next run creates a new full, files from the failed run are not made immutable automatically; Set-VBRImmutability can set the flag manually.",
+   "id": "veeam-vmce-plus-1.9-q0015",
+   "question": "What happens if a backup session to a hardened repository fails because of a network outage?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Values are time shifts, not periods.",
+     "id": "A",
+     "text": "The immutability period is set to 2 days, below the 7-day minimum"
+    },
+    {
+     "explanation": "Correct. moveTime exceeds 86400 seconds.",
+     "id": "B",
+     "text": "A time shift over 24 hours blocked retention"
+    },
+    {
+     "explanation": "Incorrect. The file shows time values, not capacity.",
+     "id": "C",
+     "text": "The repository is full and cannot write"
+    },
+    {
+     "explanation": "Incorrect. hwTime is present and accelerationTime is 0.",
+     "id": "D",
+     "text": "The hardware clock failed and RTC is off"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "exhibit": "$ cat /etc/veeam/immureposvc/timeLog\nsystemTime=1767225600\nmoveTime=172800\nhwTime=1767225600\naccelerationTime=0\n",
+   "explanation": "If moveTime or accelerationTime exceeds 86400 seconds, retention is blocked. On a manual Linux server, an administrator with root resolves it; on appliances use the TUI reset.",
+   "id": "veeam-vmce-plus-1.9-q0016",
+   "question": "Refer to the exhibit. Retention has stopped on a manually built hardened repository. What does the output indicate?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "scenario"
+  },
+  {
+   "answer": [
+    "B",
+    "E"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. The setting is edited in place.",
+     "id": "A",
+     "text": "The change needs a new repository"
+    },
+    {
+     "explanation": "Correct. Reducing the period is a protected operation.",
+     "id": "B",
+     "text": "Four-eyes approval can be required for the change"
+    },
+    {
+     "explanation": "Incorrect. Existing locks remain.",
+     "id": "C",
+     "text": "All files become mutable at once"
+    },
+    {
+     "explanation": "Incorrect. Deletion is governed by retention.",
+     "id": "D",
+     "text": "The change deletes older restore points"
+    },
+    {
+     "explanation": "Correct. Decreasing does not shorten locks already set.",
+     "id": "E",
+     "text": "Files already immutable keep their current expiry"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "When four-eyes authorization is enabled, disabling immutability or reducing the period on a Linux or hardened repository needs approval.",
+   "id": "veeam-vmce-plus-1.9-q0017",
+   "question": "Which two statements about decreasing the immutability period on a hardened repository are correct? (Choose two.)",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "multiple"
+  },
+  {
+   "answer": [
+    "A"
+   ],
+   "choices": [
+    {
+     "explanation": "Correct. SSH cannot be used.",
+     "id": "A",
+     "text": "It must use certificate-based authentication"
+    },
+    {
+     "explanation": "Incorrect. Appliance-based repositories use certificates.",
+     "id": "B",
+     "text": "It must use single-use SSH credentials"
+    },
+    {
+     "explanation": "Incorrect. It cannot be domain-joined by default.",
+     "id": "C",
+     "text": "It must be joined to the production domain"
+    },
+    {
+     "explanation": "Incorrect. Tape is not an allowed role.",
+     "id": "D",
+     "text": "It can run any role, including tape server"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Veeam also recommends disabling the Host Management web UI on appliance-based hardened repositories to reduce the attack surface.",
+   "id": "veeam-vmce-plus-1.9-q0018",
+   "question": "A Veeam Hardened Repository was deployed from the Veeam Infrastructure Appliance ISO. Which statement is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Storage tier is unrelated.",
+     "id": "A",
+     "text": "Move APP01 to the capacity tier"
+    },
+    {
+     "explanation": "Incorrect. Immutability does not affect tests.",
+     "id": "B",
+     "text": "Increase the immutability period"
+    },
+    {
+     "explanation": "Incorrect. Validation runs after tests.",
+     "id": "C",
+     "text": "Disable the backup file validation step in the SureBackup job"
+    },
+    {
+     "explanation": "Correct. Dependencies must start first.",
+     "id": "D",
+     "text": "Add the domain controller to the application group"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Typical application groups include at least a DC, DNS and DHCP server so that verified machines behave as in production.",
+   "id": "veeam-vmce-plus-1.9-q0019",
+   "question": "A SureBackup job reports that the application test on APP01 fails, while heartbeat and ping pass. APP01 needs Active Directory to start its service. What is the most likely fix?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Immutable files cannot be deleted.",
+     "id": "A",
+     "text": "VBR deletes the corrupted chain"
+    },
+    {
+     "explanation": "Incorrect. Immutable repositories do not support repair.",
+     "id": "B",
+     "text": "VBR repairs the damaged blocks in place from the previous full"
+    },
+    {
+     "explanation": "Incorrect. The method is not changed.",
+     "id": "C",
+     "text": "VBR switches the job to FFI"
+    },
+    {
+     "explanation": "Correct. The point is marked corrupted.",
+     "id": "D",
+     "text": "Repair is not supported; run an active full"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "The health check limitation notes that Linux immutable repositories do not support repair.",
+   "id": "veeam-vmce-plus-1.9-q0020",
+   "question": "Which statement about a hardened repository health check that finds corruption is correct?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "D"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Immutable files cannot be changed.",
+     "id": "A",
+     "text": "Scans remove malware from immutable files"
+    },
+    {
+     "explanation": "Incorrect. The flag is set by the repository.",
+     "id": "B",
+     "text": "Scans are required before the repository can set the immutable flag"
+    },
+    {
+     "explanation": "Incorrect. Scans do not change locks.",
+     "id": "C",
+     "text": "Scans extend the immutability period"
+    },
+    {
+     "explanation": "Correct. Scans find malware stored in backups.",
+     "id": "D",
+     "text": "Immutability protects files but not their cleanliness"
+    }
+   ],
+   "difficulty": "hard",
+   "domain": "1.0",
+   "explanation": "Immutable backups can still contain infected data written before detection. Scanning helps find the last clean restore point.",
+   "id": "veeam-vmce-plus-1.9-q0021",
+   "question": "Why is SureBackup with a content scan useful in combination with immutable repositories?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
+  },
+  {
+   "answer": [
+    "B"
+   ],
+   "choices": [
+    {
+     "explanation": "Incorrect. Clients need manual routes.",
+     "id": "A",
+     "text": "They are added on every client"
+    },
+    {
+     "explanation": "Correct. The routes are non-persistent.",
+     "id": "B",
+     "text": "They are removed when the lab is powered off"
+    },
+    {
+     "explanation": "Incorrect. They are removed automatically.",
+     "id": "C",
+     "text": "They stay in the routing table until an administrator deletes them"
+    },
+    {
+     "explanation": "Incorrect. Routing is not done with DNS.",
+     "id": "D",
+     "text": "They are written to DNS"
+    }
+   ],
+   "difficulty": "medium",
+   "domain": "1.0",
+   "explanation": "To let users reach lab VMs, add static routes to their machines manually (static IP mapping).",
+   "id": "veeam-vmce-plus-1.9-q0022",
+   "question": "What happens to the static routes that VBR adds on the backup server for a virtual lab?",
+   "references": [
+    "https://helpcenter.veeam.com/docs/vbr/userguide/surebackup_hiw.html",
+    "https://helpcenter.veeam.com/docs/vbr/userguide/hardened_repository_immutability.html"
+   ],
+   "source": "original",
+   "topic": "1.9",
+   "type": "single"
   }
  ],
  "status": "current",

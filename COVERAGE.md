@@ -8,11 +8,11 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
-| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 49 | 115 | 33 | 0 | 92 | 2533 | **28.7%** | 0 of 92 labs emulator-tested |
+| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 62 | 74 | 115 | 44 | 0 | 110 | 2533 | **38.3%** | 0 of 110 labs emulator-tested |
 | [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 97 | 97 | 97 | 0 | 120 | 1968 | **100.0%** | 0 of 120 labs emulator-tested |
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 52 | 52 | 52 | 52 | 0 | 108 | 1060 | **100.0%** | 0 of 108 labs emulator-tested |
 | [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 0 | 0 | 0 | 0 | 161 | 0 | 0 | **0.0%** | - |
-| [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 0 | 14 | 0 | 0 | 5 | 26 | 0 | **0.0%** | 0 of 26 labs emulator-tested |
+| [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 14 | 18 | 23 | 14 | 0 | 37 | 542 | **60.9%** | 0 of 37 labs emulator-tested |
 | [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 0 | 0 | 0 | 0 | 201 | 0 | 0 | **0.0%** | - |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 45 | 45 | 45 | 45 | 0 | 59 | 1007 | **100.0%** | 0 of 59 labs emulator-tested |
 | [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 47 | 47 | 47 | 47 | 0 | 111 | 1041 | **100.0%** | 0 of 111 labs emulator-tested |
@@ -21,7 +21,7 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [Kaspersky Security Center administration (no public exam blueprint)](#kaspersky-ksc) | none published | KSC 15.1 (Windows) / 16.x (Linux) | no-public-exam | 12 | 12 | 12 | 12 | 12 | 0 | 18 | 264 | **100.0%** | 0 of 18 labs emulator-tested |
 | [CCNP Security (core exam)](#scor-350-701-v20) | 350-701 SCOR | 2.0 | current | 47 | 0 | 0 | 0 | 0 | 47 | 0 | 0 | **0.0%** | - |
 | [Sophos Network Support Certification (Sophos Firewall)](#sophos-firewall-network-support) | Sophos Firewall support certification exam | current | current | 21 | 0 | 0 | 0 | 0 | 21 | 0 | 0 | **0.0%** | - |
-| [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 16 | 16 | 16 | 4 | 4 | 0 | 22 | 92 | **25.0%** | 0 of 22 labs emulator-tested |
+| [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 16 | 16 | 16 | 16 | 16 | 0 | 22 | 353 | **100.0%** | 0 of 22 labs emulator-tested |
 
 Legend: ✅ complete · 🟡 partial (the State column lists what is missing: theory, labs, questions) · ❌ nothing yet · ⛔ retired
 
@@ -318,17 +318,17 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 |---|---|---|---|---|
 | **1.1.a (1.1)** Deploy and manage domain controllers locally | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 4 (FIA) | 22 | ✅ |
 | **1.1.b (1.1)** Deploy and manage domain controllers in Azure | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **1.1.c (1.1)** Deploy Read-Only Domain Controllers (RODCs) | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 2 (IA) | 22 | 🟡 needs labs |
-| **1.1.d (1.1)** Manage account security on an RODC | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 2 (IA) | 23 | 🟡 needs labs |
-| **1.1.e (1.1)** Manage and troubleshoot Flexible Single-Master Operations (FSMO) roles | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FA) | 22 | 🟡 needs labs |
-| **1.2.a (1.2)** Configure domain and forest trust relationships | [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 2 (IA) | 22 | 🟡 needs labs |
+| **1.1.c (1.1)** Deploy Read-Only Domain Controllers (RODCs) | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.1.d (1.1)** Manage account security on an RODC | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md) | 3 (FIA) | 23 | ✅ |
+| **1.1.e (1.1)** Manage and troubleshoot Flexible Single-Master Operations (FSMO) roles | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.2.a (1.2)** Configure domain and forest trust relationships | [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 3 (FIA) | 22 | ✅ |
 | **1.2.b (1.2)** Configure and manage AD DS sites | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 5 (FIA) | 22 | ✅ |
 | **1.2.c (1.2)** Configure and manage AD DS replication | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 3 (FIA) | 22 | ✅ |
-| **1.3.a (1.3)** Create and manage AD DS users and groups | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 2 (FI) | 23 | 🟡 needs labs |
-| **1.3.b (1.3)** Manage users and groups in multi-domain or multi-forest environments | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 2 (IA) | 22 | 🟡 needs labs |
-| **1.3.c (1.3)** Select and manage service accounts | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 2 (FI) | 22 | 🟡 needs labs |
-| **1.4.a (1.4)** Implement Group Policy | [03-group-policy](windows-server/02-active-directory/03-group-policy/README.md) | 4 (FIA) | 22 | ✅ |
-| **1.4.b (1.4)** Implement Group Policy preferences | [03-group-policy](windows-server/02-active-directory/03-group-policy/README.md) | 1 (I) | 22 | 🟡 needs labs |
+| **1.3.a (1.3)** Create and manage AD DS users and groups | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 3 (FIA) | 23 | ✅ |
+| **1.3.b (1.3)** Manage users and groups in multi-domain or multi-forest environments | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.c (1.3)** Select and manage service accounts | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.4.a (1.4)** Implement Group Policy | [03-group-policy](windows-server/02-active-directory/03-group-policy/README.md) | 5 (FIA) | 22 | ✅ |
+| **1.4.b (1.4)** Implement Group Policy preferences | [03-group-policy](windows-server/02-active-directory/03-group-policy/README.md) | 3 (FIA) | 22 | ✅ |
 
 ### 2.0 Manage Windows Server instances and workloads in a hybrid environment
 
@@ -336,53 +336,53 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 |---|---|---|---|---|
 | **2.1.a (2.1)** Deploy and manage Windows Admin Center on-premises and in the Azure portal | [01-installation-and-deployment](windows-server/01-fundamentals/01-installation-and-deployment/README.md) | 3 (FI) | 22 | 🟡 needs labs |
 | **2.1.b (2.1)** Configure remote management by using PowerShell, including double-hop and Just Enough Administration (JEA) | [02-powershell-administration](windows-server/01-fundamentals/02-powershell-administration/README.md) | 7 (FIA) | 22 | ✅ |
-| **2.1.c (2.1)** Configure and manage remote Secure Shell (SSH) | — | 0 | 23 | 🟡 needs theory, labs |
-| **2.1.d (2.1)** Configure and manage remote desktop access | — | 1 (F) | 22 | 🟡 needs theory, labs |
+| **2.1.c (2.1)** Configure and manage remote Secure Shell (SSH) | — | 2 (FI) | 23 | 🟡 needs theory, labs |
+| **2.1.d (2.1)** Configure and manage remote desktop access | — | 3 (FI) | 22 | 🟡 needs theory, labs |
 | **2.2.a (2.2)** Implement Azure Arc–enabled Windows Server instances | — | 2 (FI) | 22 | 🟡 needs theory, labs |
 | **2.2.b (2.2)** Implement device configuration by using Azure Arc | — | 2 (FI) | 22 | 🟡 needs theory, labs |
-| **2.2.c (2.2)** Deploy Azure services with virtual machine (VM) extensions on non–Azure machines | — | 2 (FI) | 22 | 🟡 needs theory, labs |
-| **2.2.d (2.2)** Manage updates by using Azure Update Manager | — | 1 (F) | 22 | 🟡 needs theory, labs |
-| **2.2.e (2.2)** Create and run Azure Automation runbooks | — | 1 (F) | 22 | 🟡 needs theory, labs |
+| **2.2.c (2.2)** Deploy Azure services with virtual machine (VM) extensions on non–Azure machines | — | 3 (FI) | 22 | 🟡 needs theory, labs |
+| **2.2.d (2.2)** Manage updates by using Azure Update Manager | — | 3 (FI) | 22 | 🟡 needs theory, labs |
+| **2.2.e (2.2)** Create and run Azure Automation runbooks | — | 2 (FI) | 22 | 🟡 needs theory, labs |
 
 ### 3.0 Manage VMs
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
 | **3.1.a (3.1)** Enable Enhanced Session Mode | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **3.1.b (3.1)** Manage VMs remotely by using PowerShell, PowerShell Direct, and SSH Direct for Linux guests | — | 4 (FIA) | 22 | 🟡 needs theory |
+| **3.1.b (3.1)** Manage VMs remotely by using PowerShell, PowerShell Direct, and SSH Direct for Linux guests | — | 3 (FIA) | 22 | 🟡 needs theory |
 | **3.1.c (3.1)** Enable nested virtualization | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | 4 (FIA) | 22 | ✅ |
 | **3.1.d (3.1)** Configure VM memory settings | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | 3 (FIA) | 22 | ✅ |
 | **3.1.e (3.1)** Configure integration services | — | 3 (FIA) | 22 | 🟡 needs theory |
 | **3.1.f (3.1)** Configure device assignment | — | 3 (FIA) | 22 | 🟡 needs theory |
 | **3.1.g (3.1)** Configure GPU partitioning | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **3.1.h (3.1)** Manage VM checkpoints | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | 5 (FIA) | 22 | ✅ |
+| **3.1.h (3.1)** Manage VM checkpoints | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | 4 (FIA) | 22 | ✅ |
 | **3.1.i (3.1)** Implement high availability for Hyper-V VMs | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md), [05-failover-clustering](windows-server/04-infrastructure-services/05-failover-clustering/README.md) | 3 (FIA) | 22 | ✅ |
 | **3.1.j (3.1)** Manage Hyper-V virtual hard disks | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | 3 (FIA) | 22 | ✅ |
-| **3.1.k (3.1)** Configure Hyper-V network adapter | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | 4 (FIA) | 22 | ✅ |
+| **3.1.k (3.1)** Configure Hyper-V network adapter | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | 3 (FIA) | 22 | ✅ |
 | **3.1.l (3.1)** Configure network interface card (NIC) teaming on the Hyper-V host and VM | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | 3 (FIA) | 22 | ✅ |
 | **3.1.m (3.1)** Configure Hyper-V Virtual Switch | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | 4 (FIA) | 22 | ✅ |
 | **3.1.n (3.1)** Configure Hyper-V Replica | [04-hyper-v](windows-server/04-infrastructure-services/04-hyper-v/README.md) | 3 (FIA) | 22 | ✅ |
-| **3.2.a (3.2)** Manage storage for Windows Server VMs in Azure | — | 0 | 22 | 🟡 needs theory, labs |
-| **3.2.b (3.2)** Manage capacity, including resizing and VM scale sets | — | 0 | 22 | 🟡 needs theory, labs |
-| **3.2.c (3.2)** Manage availability sets and zones | — | 0 | 22 | 🟡 needs theory, labs |
-| **3.2.d (3.2)** Manage just-in-time (JIT) VM access and Azure Bastion | — | 0 | 22 | 🟡 needs theory, labs |
-| **3.2.e (3.2)** Manage Azure Virtual Machines network configuration | — | 0 | 22 | 🟡 needs theory, labs |
+| **3.2.a (3.2)** Manage storage for Windows Server VMs in Azure | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **3.2.b (3.2)** Manage capacity, including resizing and VM scale sets | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **3.2.c (3.2)** Manage availability sets and zones | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **3.2.d (3.2)** Manage just-in-time (JIT) VM access and Azure Bastion | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **3.2.e (3.2)** Manage Azure Virtual Machines network configuration | — | 3 (FIA) | 22 | 🟡 needs theory |
 
 ### 4.0 Implement and manage an on-premises and hybrid networking infrastructure
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
 | **4.1.a (4.1)** Integrate domain name system (DNS) with AD DS | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 6 (FIA) | 22 | ✅ |
-| **4.1.b (4.1)** Create and manage DNS zones and records | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 6 (FIA) | 22 | ✅ |
-| **4.1.c (4.1)** Configure DNS forwarding and conditional forwarding | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 7 (FIA) | 22 | ✅ |
-| **4.1.d (4.1)** Configure DNS name resolution in a hybrid environment | — | 0 | 22 | 🟡 needs theory, labs |
-| **4.1.e (4.1)** Implement DNS policies | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 3 (FIA) | 22 | ✅ |
-| **4.1.f (4.1)** Implement DNS security extensions (DNSSEC) | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.b (4.1)** Create and manage DNS zones and records | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.1.c (4.1)** Configure DNS forwarding and conditional forwarding | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md), [05-trusts-and-dns-integration](windows-server/02-active-directory/05-trusts-and-dns-integration/README.md) | 6 (FIA) | 22 | ✅ |
+| **4.1.d (4.1)** Configure DNS name resolution in a hybrid environment | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **4.1.e (4.1)** Implement DNS policies | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 2 (FI) | 22 | 🟡 needs labs |
+| **4.1.f (4.1)** Implement DNS security extensions (DNSSEC) | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 2 (FA) | 22 | 🟡 needs labs |
 | **4.2.a (4.2)** Implement and configure the Dynamic Host Configuration Protocol (DHCP) server role | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 3 (FIA) | 22 | ✅ |
-| **4.2.b (4.2)** Troubleshoot IP addressing in hybrid environments | — | 0 | 22 | 🟡 needs theory, labs |
-| **4.2.c (4.2)** Create and manage DHCP scopes | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 3 (FI) | 22 | 🟡 needs labs |
-| **4.2.d (4.2)** Create IP reservations | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 4 (FIA) | 22 | ✅ |
-| **4.2.e (4.2)** Implement high availability for DHCP | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.2.b (4.2)** Troubleshoot IP addressing in hybrid environments | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **4.2.c (4.2)** Create and manage DHCP scopes | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 2 (FI) | 22 | 🟡 needs labs |
+| **4.2.d (4.2)** Create IP reservations | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.2.e (4.2)** Implement high availability for DHCP | [02-dhcp-and-ipam](windows-server/03-network-services/02-dhcp-and-ipam/README.md) | 2 (FA) | 22 | 🟡 needs labs |
 
 ### 5.0 Manage storage and file services
 
@@ -394,39 +394,39 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **5.1.d (5.1)** Monitor Azure File Sync | — | 3 (FIA) | 22 | 🟡 needs theory |
 | **5.1.e (5.1)** Migrate Distributed File System (DFS) to Azure File Sync | — | 3 (FIA) | 22 | 🟡 needs theory |
 | **5.1.f (5.1)** Migrate from file shares to Azure Files | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **5.2.a (5.2)** Configure access to Windows Server file shares | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FA) | 22 | 🟡 needs labs |
-| **5.2.b (5.2)** Configure File Server Resource Manager (FSRM) | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 2 (FI) | 22 | 🟡 needs labs |
+| **5.2.a (5.2)** Configure access to Windows Server file shares | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 4 (FIA) | 22 | ✅ |
+| **5.2.b (5.2)** Configure File Server Resource Manager (FSRM) | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.2.c (5.2)** Implement and configure DFS | [02-dfs-namespaces-and-replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.2.d (5.2)** Configure Server Message Block (SMB) over QUIC | — | 4 (FIA) | 22 | 🟡 needs theory |
-| **5.2.e (5.2)** Configure SMB settings and management | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 7 (FIA) | 22 | ✅ |
-| **5.3.a (5.3)** Configure disks and volumes | — | 2 (FI) | 22 | 🟡 needs theory, labs |
-| **5.3.b (5.3)** Configure and manage Storage Spaces | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 (F) | 22 | 🟡 needs labs |
-| **5.3.c (5.3)** Implement and manage Storage Spaces Direct | — | 0 | 22 | 🟡 needs theory, labs |
-| **5.3.d (5.3)** Configure and manage Storage Replica | — | 0 | 22 | 🟡 needs theory, labs |
-| **5.3.e (5.3)** Configure Data Deduplication | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 1 (F) | 22 | 🟡 needs labs |
-| **5.3.f (5.3)** Configure SMB direct (SMB over Remote Direct Memory Access [RDMA]) | — | 0 | 22 | 🟡 needs theory, labs |
-| **5.3.g (5.3)** Configure Storage QoS | — | 1 (I) | 22 | 🟡 needs theory, labs |
-| **5.3.h (5.3)** Select and configure file systems, including NTFS and ReFS | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FI) | 22 | 🟡 needs labs |
+| **5.2.e (5.2)** Configure SMB settings and management | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 5 (FIA) | 22 | ✅ |
+| **5.3.a (5.3)** Configure disks and volumes | — | 4 (FIA) | 22 | 🟡 needs theory |
+| **5.3.b (5.3)** Configure and manage Storage Spaces | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.3.c (5.3)** Implement and manage Storage Spaces Direct | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **5.3.d (5.3)** Configure and manage Storage Replica | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **5.3.e (5.3)** Configure Data Deduplication | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.3.f (5.3)** Configure SMB direct (SMB over Remote Direct Memory Access [RDMA]) | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **5.3.g (5.3)** Configure Storage QoS | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **5.3.h (5.3)** Select and configure file systems, including NTFS and ReFS | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 4 (FIA) | 22 | ✅ |
 | **5.3.i (5.3)** Configure and manage iSCSI | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 3 (FIA) | 22 | ✅ |
-| **5.3.j (5.3)** Manage BitLocker Drive Encryption | — | 4 (FIA) | 22 | 🟡 needs theory |
-| **5.3.k (5.3)** Manage and recover encrypted volumes | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **5.3.j (5.3)** Manage BitLocker Drive Encryption | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **5.3.k (5.3)** Manage and recover encrypted volumes | — | 4 (FIA) | 22 | 🟡 needs theory |
 
 ### 6.0 Secure Windows Server infrastructure
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **6.1.a (6.1)** Configure and manage exploit protection | — | 1 (A) | 22 | 🟡 needs theory, labs |
-| **6.1.b (6.1)** Configure and manage Application Control for Windows | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 0 | 22 | 🟡 needs labs |
-| **6.1.c (6.1)** Configure and manage Credential Guard | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 1 (I) | 22 | 🟡 needs labs |
-| **6.1.d (6.1)** Configure Microsoft Defender SmartScreen | — | 0 | 22 | 🟡 needs theory, labs |
+| **6.1.a (6.1)** Configure and manage exploit protection | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **6.1.b (6.1)** Configure and manage Application Control for Windows | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
+| **6.1.c (6.1)** Configure and manage Credential Guard | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
+| **6.1.d (6.1)** Configure Microsoft Defender SmartScreen | — | 3 (FIA) | 22 | 🟡 needs theory |
 | **6.1.e (6.1)** Implement operating system security by using Group Policies | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 8 (FIA) | 22 | ✅ |
-| **6.1.f (6.1)** Manage Windows Server security baseline by using OSConfig | — | 1 (A) | 22 | 🟡 needs theory, labs |
+| **6.1.f (6.1)** Manage Windows Server security baseline by using OSConfig | — | 2 (FA) | 22 | 🟡 needs theory, labs |
 | **6.1.g (6.1)** Implement Windows Local Administrator Password Solution | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 1 (F) | 22 | 🟡 needs labs |
-| **6.1.h (6.1)** Configure and manage Defender for Servers | — | 1 (F) | 22 | 🟡 needs theory, labs |
+| **6.1.h (6.1)** Configure and manage Defender for Servers | — | 0 | 22 | 🟡 needs theory, labs |
 | **6.1.i (6.1)** Manage Windows Firewall, including connection security rules | [04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.2.a (6.2)** Configure password policies | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 2 (IA) | 22 | 🟡 needs labs |
-| **6.2.b (6.2)** Implement Microsoft Entra Password Protection for AD DS | — | 2 (FI) | 22 | 🟡 needs theory, labs |
-| **6.2.c (6.2)** Manage protected users | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 3 (FIA) | 22 | ✅ |
+| **6.2.b (6.2)** Implement Microsoft Entra Password Protection for AD DS | — | 0 | 22 | 🟡 needs theory, labs |
+| **6.2.c (6.2)** Manage protected users | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 2 (FA) | 22 | 🟡 needs labs |
 | **6.2.d (6.2)** Harden domain controllers | — | 1 (I) | 22 | 🟡 needs theory, labs |
 | **6.2.e (6.2)** Restrict access to domain controllers | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 1 (I) | 22 | 🟡 needs labs |
 | **6.2.f (6.2)** Configure security options for user accounts | — | 2 (I) | 22 | 🟡 needs theory, labs |
@@ -888,49 +888,49 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/CCST
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1** Define essential security principles: Vulnerabilities, threats, exploits, and risks; attack vectors; hardening; defense-in-depth; confidentiality, integrity, and availability (CIA); types of attackers; reasons for attacks; code of ethics | — | 4 (FIA) | 0 | 🟡 needs theory, questions |
-| **1.2** Explain common threats and vulnerabilities: Malware, ransomware, denial of service, botnets, social engineering attacks (tailgating, spear phishing, phishing, vishing, smishing, etc.), physical attacks, man in the middle, IoT vulnerabilities, insider threats, Advanced Persistent Threat (APT) | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
-| **1.3** Explain access management principles: Authentication, authorization, and accounting (AAA); RADIUS; multifactor authentication (MFA); password policies | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
-| **1.4** Explain encryption methods and applications: Types of encryption, hashing, certificates, public key infrastructure (PKI); strong vs. weak encryption algorithms; states of data and appropriate encryption (data in transit, data at rest, data in use); protocols that use encryption | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.1** Define essential security principles: Vulnerabilities, threats, exploits, and risks; attack vectors; hardening; defense-in-depth; confidentiality, integrity, and availability (CIA); types of attackers; reasons for attacks; code of ethics | — | 4 (FIA) | 25 | 🟡 needs theory |
+| **1.2** Explain common threats and vulnerabilities: Malware, ransomware, denial of service, botnets, social engineering attacks (tailgating, spear phishing, phishing, vishing, smishing, etc.), physical attacks, man in the middle, IoT vulnerabilities, insider threats, Advanced Persistent Threat (APT) | — | 3 (FIA) | 25 | 🟡 needs theory |
+| **1.3** Explain access management principles: Authentication, authorization, and accounting (AAA); RADIUS; multifactor authentication (MFA); password policies | — | 3 (FIA) | 25 | 🟡 needs theory |
+| **1.4** Explain encryption methods and applications: Types of encryption, hashing, certificates, public key infrastructure (PKI); strong vs. weak encryption algorithms; states of data and appropriate encryption (data in transit, data at rest, data in use); protocols that use encryption | — | 3 (FIA) | 25 | 🟡 needs theory |
 
 ### 2.0 Basic Network Security Concepts
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1** Describe TCP/IP protocol vulnerabilities: TCP, UDP, HTTP, ARP, ICMP, DHCP, DNS | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.2** Explain how network addresses impact network security: IPv4 and IPv6 addresses, MAC addresses, network segmentation, CIDR notation, NAT, public vs. private networks | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.3** Describe network infrastructure and technologies: Network security architecture, DMZ, virtualization, cloud, honeypot, proxy server, IDS, IPS | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.4** Set up a secure wireless SoHo network: MAC address filtering, encryption standards and protocols, SSID | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.5** Implement secure access technologies: ACL, firewall, VPN, NAC | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1** Describe TCP/IP protocol vulnerabilities: TCP, UDP, HTTP, ARP, ICMP, DHCP, DNS | — | 2 (FI) | 22 | 🟡 needs theory, labs |
+| **2.2** Explain how network addresses impact network security: IPv4 and IPv6 addresses, MAC addresses, network segmentation, CIDR notation, NAT, public vs. private networks | — | 2 (FI) | 22 | 🟡 needs theory, labs |
+| **2.3** Describe network infrastructure and technologies: Network security architecture, DMZ, virtualization, cloud, honeypot, proxy server, IDS, IPS | — | 2 (FI) | 22 | 🟡 needs theory, labs |
+| **2.4** Set up a secure wireless SoHo network: MAC address filtering, encryption standards and protocols, SSID | — | 2 (FI) | 22 | 🟡 needs theory, labs |
+| **2.5** Implement secure access technologies: ACL, firewall, VPN, NAC | — | 2 (FI) | 22 | 🟡 needs theory, labs |
 
 ### 3.0 Endpoint Security Concepts
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1** Describe operating system security concepts: Windows, macOS, and Linux; security features, including Windows Defender and host-based firewalls; CLI and PowerShell; file and directory permissions; privilege escalation | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
-| **3.2** Demonstrate familiarity with appropriate endpoint tools that gather security assessment information: netstat, nslookup, tcpdump | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
-| **3.3** Verify that endpoint systems meet security policies and standards: Hardware inventory (asset management), software inventory, program deployment, data backups, regulatory compliance (PCI DSS, HIPAA, GDPR), BYOD (device management, data encryption, app distribution, configuration management) | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
-| **3.4** Implement software and hardware updates: Windows Update, application updates, device drivers, firmware, patching | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
-| **3.5** Interpret system logs: Event Viewer, audit logs, system and application logs, syslog, identification of anomalies | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
-| **3.6** Demonstrate familiarity with malware removal: Scanning systems, reviewing scan logs, malware remediation | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **3.1** Describe operating system security concepts: Windows, macOS, and Linux; security features, including Windows Defender and host-based firewalls; CLI and PowerShell; file and directory permissions; privilege escalation | [03-endpoint-security](security/ccst-cybersecurity/03-endpoint-security/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.2** Demonstrate familiarity with appropriate endpoint tools that gather security assessment information: netstat, nslookup, tcpdump | [03-endpoint-security](security/ccst-cybersecurity/03-endpoint-security/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.3** Verify that endpoint systems meet security policies and standards: Hardware inventory (asset management), software inventory, program deployment, data backups, regulatory compliance (PCI DSS, HIPAA, GDPR), BYOD (device management, data encryption, app distribution, configuration management) | [03-endpoint-security](security/ccst-cybersecurity/03-endpoint-security/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4** Implement software and hardware updates: Windows Update, application updates, device drivers, firmware, patching | [03-endpoint-security](security/ccst-cybersecurity/03-endpoint-security/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.5** Interpret system logs: Event Viewer, audit logs, system and application logs, syslog, identification of anomalies | [03-endpoint-security](security/ccst-cybersecurity/03-endpoint-security/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.6** Demonstrate familiarity with malware removal: Scanning systems, reviewing scan logs, malware remediation | [03-endpoint-security](security/ccst-cybersecurity/03-endpoint-security/README.md) | 3 (FIA) | 22 | ✅ |
 
 ### 4.0 Vulnerability Assessment and Risk Management
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1** Explain vulnerability management: Vulnerability identification, management, and mitigation; active and passive reconnaissance; testing (port scanning, automation) | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
-| **4.2** Use threat intelligence techniques to identify potential network vulnerabilities: Uses and limitations of vulnerability databases; industry-standard tools used to assess vulnerabilities and make recommendations, policies, and reports; Common Vulnerabilities and Exposures (CVEs), cybersecurity reports, cybersecurity news, subscription services, and collective intelligence; ad hoc and automated threat intelligence; the importance of updating documentation and other forms of communication proactively before, during, and after cybersecurity incidents; how to secure, share and update documentation | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
-| **4.3** Explain risk management: Vulnerability vs. risk, ranking risks, approaches to risk management, risk mitigation strategies, levels of risk (low, medium, high, extremely high), risks associated with specific types of data and data classifications, security assessments of IT systems (information security, change management, computer operations, information assurance) | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
-| **4.4** Explain the importance of disaster recovery and business continuity planning: Natural and human-caused disasters, features of disaster recovery plans (DRP) and business continuity plans (BCP), backup, disaster recovery controls (detective, preventive, and corrective) | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **4.1** Explain vulnerability management: Vulnerability identification, management, and mitigation; active and passive reconnaissance; testing (port scanning, automation) | [04-vulnerability-and-risk-management](security/ccst-cybersecurity/04-vulnerability-and-risk-management/README.md) | 3 (FIA) | 25 | ✅ |
+| **4.2** Use threat intelligence techniques to identify potential network vulnerabilities: Uses and limitations of vulnerability databases; industry-standard tools used to assess vulnerabilities and make recommendations, policies, and reports; Common Vulnerabilities and Exposures (CVEs), cybersecurity reports, cybersecurity news, subscription services, and collective intelligence; ad hoc and automated threat intelligence; the importance of updating documentation and other forms of communication proactively before, during, and after cybersecurity incidents; how to secure, share and update documentation | [04-vulnerability-and-risk-management](security/ccst-cybersecurity/04-vulnerability-and-risk-management/README.md) | 3 (FIA) | 25 | ✅ |
+| **4.3** Explain risk management: Vulnerability vs. risk, ranking risks, approaches to risk management, risk mitigation strategies, levels of risk (low, medium, high, extremely high), risks associated with specific types of data and data classifications, security assessments of IT systems (information security, change management, computer operations, information assurance) | [04-vulnerability-and-risk-management](security/ccst-cybersecurity/04-vulnerability-and-risk-management/README.md) | 3 (FIA) | 25 | ✅ |
+| **4.4** Explain the importance of disaster recovery and business continuity planning: Natural and human-caused disasters, features of disaster recovery plans (DRP) and business continuity plans (BCP), backup, disaster recovery controls (detective, preventive, and corrective) | [04-vulnerability-and-risk-management](security/ccst-cybersecurity/04-vulnerability-and-risk-management/README.md) | 3 (FIA) | 25 | ✅ |
 
 ### 5.0 Incident Handling
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1** Monitor security events and know when escalation is required: Role of SIEM and SOAR, monitoring network data to identify security incidents (packet captures, various log file entries, etc.), identifying suspicious events as they occur | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2** Explain digital forensics and attack attribution processes: Cyber Kill Chain, MITRE ATT&CK Matrix, and Diamond Model; Tactics, Techniques, and Procedures (TTP); sources of evidence (artifacts); evidence handling (preserving digital evidence, chain of custody) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3** Explain the impact of compliance frameworks on incident handling: Compliance frameworks (GDPR, HIPAA, PCI-DSS, FERPA, FISMA), reporting and notification requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4** Describe the elements of cybersecurity incident response: Policy, plan, and procedure elements; incident response lifecycle stages (NIST Special Publication 800-61 sections 2.3, 3.1-3.4) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1** Monitor security events and know when escalation is required: Role of SIEM and SOAR, monitoring network data to identify security incidents (packet captures, various log file entries, etc.), identifying suspicious events as they occur | [05-incident-handling](security/ccst-cybersecurity/05-incident-handling/README.md) | 4 (FIA) | 25 | ✅ |
+| **5.2** Explain digital forensics and attack attribution processes: Cyber Kill Chain, MITRE ATT&CK Matrix, and Diamond Model; Tactics, Techniques, and Procedures (TTP); sources of evidence (artifacts); evidence handling (preserving digital evidence, chain of custody) | [05-incident-handling](security/ccst-cybersecurity/05-incident-handling/README.md) | 3 (FIA) | 25 | ✅ |
+| **5.3** Explain the impact of compliance frameworks on incident handling: Compliance frameworks (GDPR, HIPAA, PCI-DSS, FERPA, FISMA), reporting and notification requirements | [05-incident-handling](security/ccst-cybersecurity/05-incident-handling/README.md) | 3 (FIA) | 25 | ✅ |
+| **5.4** Describe the elements of cybersecurity incident response: Policy, plan, and procedure elements; incident response lifecycle stages (NIST Special Publication 800-61 sections 2.3, 3.1-3.4) | [05-incident-handling](security/ccst-cybersecurity/05-incident-handling/README.md) | 4 (FIA) | 25 | ✅ |
 
 <a id="comptia-security-plus-sy0-801"></a>
 
@@ -1556,20 +1556,20 @@ Status: **current** · Source: [https://www.veeam.com/veeam_vmce_on-demand_cours
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1** Articulate Veeam's data protection strategy | [02-repositories-and-immutability](veeam/02-repositories-and-immutability/README.md), [05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | 4 (FIA) | 24 | ✅ |
-| **1.2** Explain the role of each of Veeam's core components | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 4 (FIA) | 23 | ✅ |
-| **1.3** Configure and manage the Veeam Software Appliance | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 3 (FIA) | 23 | ✅ |
-| **1.4** Given a scenario, configure a backup job and backup copy job | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | 6 (FIA) | 22 | ✅ |
-| **1.5** Protect physical servers with Veeam agents | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.6** Configure unstructured data backup jobs (NAS/SMB shares, etc) | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.7** Describe Veeam's replication capabilities | [05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.8** Determine appropriate use case for backups, replicas and continuous data protection | [05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.9** Ensure backup recoverability by leveraging SureBackup and immutable repositories | [02-repositories-and-immutability](veeam/02-repositories-and-immutability/README.md), [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **1.10** Describe Veeam security concepts and how to implement within the product | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md), [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 7 (FIA) | 0 | 🟡 needs questions |
-| **1.11** Configure malware detection and explain how to remediate | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.12** Given a scenario, recover data from backups for VMs, agents and applications | [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
-| **1.13** Articulate the enterprise products Veeam has developed plug-ins for | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md), [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.14** Describe how to monitoring, reporting and alerting function | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.15** Implement the enterprise manager | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md), [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **1.16** Explain how to perform basic troubleshooting procedures and how to work with support | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
+| **1.1** Articulate Veeam's data protection strategy | [02-repositories-and-immutability](veeam/02-repositories-and-immutability/README.md), [05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.2** Explain the role of each of Veeam's core components | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.3** Configure and manage the Veeam Software Appliance | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.4** Given a scenario, configure a backup job and backup copy job | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | 6 (FIA) | 23 | ✅ |
+| **1.5** Protect physical servers with Veeam agents | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.6** Configure unstructured data backup jobs (NAS/SMB shares, etc) | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.7** Describe Veeam's replication capabilities | [05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.8** Determine appropriate use case for backups, replicas and continuous data protection | [05-replication-and-disaster-recovery](veeam/05-replication-and-disaster-recovery/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.9** Ensure backup recoverability by leveraging SureBackup and immutable repositories | [02-repositories-and-immutability](veeam/02-repositories-and-immutability/README.md), [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.10** Describe Veeam security concepts and how to implement within the product | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md), [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 7 (FIA) | 22 | ✅ |
+| **1.11** Configure malware detection and explain how to remediate | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.12** Given a scenario, recover data from backups for VMs, agents and applications | [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 5 (FIA) | 22 | ✅ |
+| **1.13** Articulate the enterprise products Veeam has developed plug-ins for | [03-backup-jobs-and-agents](veeam/03-backup-jobs-and-agents/README.md), [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.14** Describe how to monitoring, reporting and alerting function | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.15** Implement the enterprise manager | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md), [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.16** Explain how to perform basic troubleshooting procedures and how to work with support | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 5 (FIA) | 22 | ✅ |
 
