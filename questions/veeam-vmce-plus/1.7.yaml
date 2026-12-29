@@ -1,0 +1,555 @@
+certification: veeam-vmce-plus
+topic: '1.7'
+questions:
+- id: veeam-vmce-plus-1.7-q0001
+  difficulty: easy
+  type: single
+  question: In what format does VBR store a VM replica on the target host?
+  choices:
+  - id: A
+    text: As a compressed VBK file in a repository
+    explanation: Incorrect. VBK files are backups, not replicas.
+  - id: B
+    text: As a ZIP archive of the VM folder
+    explanation: Incorrect. Replicas are not archives.
+  - id: C
+    text: As a VM in the native hypervisor format
+    explanation: Correct. Replica disks are stored uncompressed, ready to start.
+  - id: D
+    text: As a deduplicated object in object storage
+    explanation: Incorrect. Replicas live on hypervisor hosts.
+  answer:
+  - C
+  explanation: Replication creates an exact copy of the VM in native format and keeps it in sync. This gives a minimal RTO
+    because the replica is ready to start.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0002
+  difficulty: easy
+  type: single
+  question: After the first full run, how does a snapshot-based replication job keep the replica current?
+  choices:
+  - id: A
+    text: It copies only blocks changed since the last run
+    explanation: Correct. Changed block tracking finds the changes.
+  - id: B
+    text: It copies the whole VM again on every run
+    explanation: Incorrect. Only the first run is full.
+  - id: C
+    text: It restores the latest backup file over the replica disks each night
+    explanation: Incorrect. That is not how normal replication works.
+  - id: D
+    text: It mirrors every write in real time
+    explanation: Incorrect. That is CDP, not snapshot-based replication.
+  answer:
+  - A
+  explanation: Subsequent replication cycles are incremental. VBR also filters zero blocks, swap blocks and excluded files,
+    and compresses traffic.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0003
+  difficulty: easy
+  type: single
+  question: On a Hyper-V replica, where are replica restore points kept?
+  choices:
+  - id: A
+    text: As VIB files in the backup repository
+    explanation: Incorrect. Replica points are not stored in repositories.
+  - id: B
+    text: In the CDP journal on the target datastore
+    explanation: Incorrect. The CDP journal applies to CDP replicas on vSphere.
+  - id: C
+    text: In the configuration database
+    explanation: Incorrect. The database holds metadata, not VM states.
+  - id: D
+    text: As checkpoints of the replica VM
+    explanation: Correct. The failover rolls the replica to the selected checkpoint.
+  answer:
+  - D
+  explanation: On vSphere the replica restore points are snapshots; on Hyper-V they are checkpoints. The number of points
+    to keep is limited by the job.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0004
+  difficulty: easy
+  type: single
+  question: Which operation shifts the workload to the replica, keeping changes on the replica, as an intermediate step that
+    must be finalized later?
+  choices:
+  - id: A
+    text: Replica seeding
+    explanation: Incorrect. Seeding is an initial-sync method.
+  - id: B
+    text: Failover
+    explanation: Correct. Failover must be finalized by undo, failback or permanent failover.
+  - id: C
+    text: Quick rollback
+    explanation: Incorrect. It is an option that speeds up failback.
+  - id: D
+    text: Commit failback
+    explanation: Incorrect. This is the last step after failback.
+  answer:
+  - B
+  explanation: During failover, changes on the replica are not reflected on the source VM. Replication for that VM stops until
+    the replica is back in the Ready state.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0005
+  difficulty: easy
+  type: single
+  question: Which statement about re-IP rules for replicas is correct?
+  choices:
+  - id: A
+    text: They work for every guest OS that has VMware Tools
+    explanation: Incorrect. Linux guests are not supported for re-IP.
+  - id: B
+    text: They are applied when a replica is powered on manually
+    explanation: Incorrect. They apply only when failover is run from VBR.
+  - id: C
+    text: They change the IP of the source VM before replication
+    explanation: Incorrect. Re-IP changes the replica during failover.
+  - id: D
+    text: They work only for Microsoft Windows VMs
+    explanation: Correct. The re-IP step applies only to Windows guests.
+  answer:
+  - D
+  explanation: Re-IP rules map production IPs to DR IPs. They take effect during failover performed with Veeam Backup & Replication.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0006
+  difficulty: easy
+  type: single
+  question: Which Veeam replication technology uses vSphere APIs for I/O filtering and does not create snapshots?
+  choices:
+  - id: A
+    text: Continuous data protection (CDP)
+    explanation: Correct. CDP intercepts I/O through VAIO.
+  - id: B
+    text: Replica seeding
+    explanation: Incorrect. Seeding is an initial-sync method.
+  - id: C
+    text: Replication from backup
+    explanation: Incorrect. It reads from backup files.
+  - id: D
+    text: Planned failover
+    explanation: Incorrect. It is a failover method, not a replication engine.
+  answer:
+  - A
+  explanation: Because CDP is always on and creates no snapshots, it reaches a near-zero RPO.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0007
+  difficulty: medium
+  type: single
+  question: What does undo failover do?
+  choices:
+  - id: A
+    text: Makes the replica the new production VM
+    explanation: Incorrect. That is permanent failover.
+  - id: B
+    text: Deletes the replica and its restore points
+    explanation: Incorrect. Undo keeps the replica.
+  - id: C
+    text: Copies all replica changes back to the source VM and then switches users
+    explanation: Incorrect. That is failback.
+  - id: D
+    text: Discards changes made on the replica and returns it to Ready
+    explanation: Correct. Replication resumes afterwards.
+  answer:
+  - D
+  explanation: Undo is used after tests or when the source recovered without the need to keep replica changes.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0008
+  difficulty: medium
+  type: single
+  question: What happens during permanent failover?
+  choices:
+  - id: A
+    text: Replica points are removed and the source is excluded from the job
+    explanation: Correct. The replica becomes production.
+  - id: B
+    text: The replica is reverted to its last snapshot
+    explanation: Incorrect. That is undo failover.
+  - id: C
+    text: The source VM is updated with all replica changes
+    explanation: Incorrect. That is failback.
+  - id: D
+    text: A new replication job is created automatically in the other direction
+    explanation: Incorrect. No reverse job is created automatically.
+  answer:
+  - A
+  explanation: VBR commits the differencing disks, removes the replica from the replica list and adds the source VM to the
+    job's exclusions. Other jobs are not changed.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0009
+  difficulty: medium
+  type: single
+  question: Which statement about planned failover is correct?
+  choices:
+  - id: A
+    text: It syncs, powers off the source, syncs again, then fails over
+    explanation: Correct. No restore point is chosen.
+  - id: B
+    text: It reads data from the backup chain whenever the replication job uses a backup source
+    explanation: Incorrect. It always reads from production during planned failover.
+  - id: C
+    text: It asks the operator to pick the restore point to start
+    explanation: Incorrect. It always uses the current state.
+  - id: D
+    text: It leaves the source VM running for a live test
+    explanation: Incorrect. The source VM is powered off.
+  answer:
+  - A
+  explanation: VBR creates two helper restore points during planned failover and keeps them. It is meant for planned maintenance
+    or migration.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0010
+  difficulty: medium
+  type: single
+  question: What is the difference between replica seeding and replica from backup?
+  choices:
+  - id: A
+    text: Replica from backup reads production after the first run
+    explanation: Incorrect. It reads the latest restore point every time.
+  - id: B
+    text: Seeding needs CDP; replica from backup needs snapshots
+    explanation: Incorrect. Neither depends on CDP.
+  - id: C
+    text: Seeding uses a backup only on the first run
+    explanation: Correct. Replica from backup always reads from backups.
+  - id: D
+    text: They are two names for the same feature
+    explanation: Incorrect. They behave differently after the first run.
+  answer:
+  - C
+  explanation: Seeding avoids sending the first full over the WAN. Replica from backup removes the need for a second snapshot
+    of production on every run.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0011
+  difficulty: medium
+  type: single
+  question: What is the purpose of replica mapping in a replication job?
+  choices:
+  - id: A
+    text: It uses an existing VM at the DR site as the replica
+    explanation: Correct. Only differences are then transferred.
+  - id: B
+    text: It maps users to restore scopes
+    explanation: Incorrect. That is an Enterprise Manager feature.
+  - id: C
+    text: It maps the replica disks to a different storage policy
+    explanation: Incorrect. That is a storage setting.
+  - id: D
+    text: It maps production networks to DR networks
+    explanation: Incorrect. That is network mapping.
+  answer:
+  - A
+  explanation: Replica mapping is useful when a replica or restored copy already exists at the DR site, for example after
+    a seeding or reconfiguration.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0012
+  difficulty: medium
+  type: single
+  question: What does network mapping do in a replication job?
+  choices:
+  - id: A
+    text: Assigns WAN accelerators to the job
+    explanation: Incorrect. WAN acceleration is a separate setting.
+  - id: B
+    text: Creates VPN tunnels between the sites
+    explanation: Incorrect. VBR does not build VPNs.
+  - id: C
+    text: Connects replica NICs to the right DR networks
+    explanation: Correct. It maps source networks to target networks.
+  - id: D
+    text: Changes the IP address settings inside the Windows guest OS during failover
+    explanation: Incorrect. That is re-IP.
+  answer:
+  - C
+  explanation: Without network mapping, replicas may be attached to the wrong or no virtual network at the DR site.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0013
+  difficulty: medium
+  type: single
+  question: Which statement about the CDP short-term journal is correct?
+  choices:
+  - id: A
+    text: It keeps short-term points for at most 168 hours
+    explanation: Correct. Older states need long-term restore points.
+  - id: B
+    text: It keeps short-term points for one year
+    explanation: Incorrect. The maximum is 7 days.
+  - id: C
+    text: It is replicated to Hyper-V hosts as checkpoints
+    explanation: Incorrect. CDP is for vSphere.
+  - id: D
+    text: It is stored in the backup repository as VIB files
+    explanation: Incorrect. Data is on the target datastore.
+  answer:
+  - A
+  explanation: Long-term restore points let you recover a CDP replica to a state hours or days ago.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0014
+  difficulty: medium
+  type: single
+  question: How many CDP proxies are needed at minimum for one CDP policy?
+  choices:
+  - id: A
+    text: None, the I/O filter sends data directly
+    explanation: Incorrect. CDP proxies move and process the data.
+  - id: B
+    text: Four, two per site
+    explanation: Incorrect. More proxies improve performance but are not required.
+  - id: C
+    text: Two, a source and a target proxy
+    explanation: Correct. One in production, one in the DR site.
+  - id: D
+    text: One, installed on the backup server
+    explanation: Incorrect. Source and target proxies are needed.
+  answer:
+  - C
+  explanation: For best performance, use a proxy only as a source or only as a target.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0015
+  difficulty: medium
+  type: single
+  question: A failover plan contains 14 VMs set to start at the same time. How does VBR start them?
+  choices:
+  - id: A
+    text: It refuses to run the plan
+    explanation: Incorrect. The plan runs with the limit applied.
+  - id: B
+    text: First 10 at once, then one by one as each finishes
+    explanation: Correct. Ten is the simultaneous limit.
+  - id: C
+    text: All 14 at the same time
+    explanation: Incorrect. The plan limits concurrent starts to 10.
+  - id: D
+    text: One at a time in list order, waiting for each heartbeat before the next
+    explanation: Incorrect. Up to 10 can start together.
+  answer:
+  - B
+  explanation: The limit reduces the workload on the infrastructure when large groups fail over.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0016
+  difficulty: hard
+  type: multiple
+  question: Which two statements about quick rollback during failback are correct? (Choose two.)
+  choices:
+  - id: A
+    text: It makes the next replication run incremental
+    explanation: Incorrect. CBT is reset and the next run reads the whole VM.
+  - id: B
+    text: It works with the Direct SAN transport mode
+    explanation: Incorrect. Direct SAN cannot be used for quick rollback.
+  - id: C
+    text: It suits failures in the guest OS, not storage or hardware faults
+    explanation: Correct. The documentation recommends it for guest-level problems.
+  - id: D
+    text: It is applied for ESXi 7.0 and later hosts
+    explanation: Incorrect. The option is ignored for ESXi 7.0 and later.
+  - id: E
+    text: It works only when failing back to the source VM in its original location
+    explanation: Correct. This is a listed requirement.
+  answer:
+  - C
+  - E
+  explanation: Quick rollback queries CBT to calculate digests only for changed sectors. The replica must be created with
+    the Use changed block tracking data option.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0017
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. Replicas start at the DR site with HQ addresses. What is the cause?
+  exhibit: |
+    Replication job RJ-APP   source HQ 10.0.100.0/24  -> DR 10.1.100.0/24
+    Re-IP rule: source 10.0.100.0  mask 255.255.255.0
+                target 10.1.100.0  mask 255.255.255.0  gw 10.1.100.1
+    Failover result: APP01 replica IP 10.0.100.51 (unchanged)
+  choices:
+  - id: A
+    text: Re-IP requires the replica to be powered on manually
+    explanation: Incorrect. Manual power-on skips re-IP.
+  - id: B
+    text: Network mapping must be removed for re-IP to work
+    explanation: Incorrect. Network mapping and re-IP work together.
+  - id: C
+    text: The subnet mask must be 255.255.0.0 for re-IP
+    explanation: Incorrect. The mask does not select which IPs match.
+  - id: D
+    text: The rule uses 0 instead of an asterisk
+    explanation: Correct. Ranges need an asterisk, such as 10.0.100.*.
+  answer:
+  - D
+  explanation: In VBR, 10.0.100.0 is a single address, not a range. The asterisk matches one octet; rules match by octet only,
+    not by mask.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0018
+  difficulty: hard
+  type: single
+  question: An engineer powers on a Hyper-V replica in Hyper-V Manager during a test instead of using VBR. Which risk follows?
+  choices:
+  - id: A
+    text: The replica becomes immutable for seven days and cannot be failed back
+    explanation: Incorrect. Replicas are not immutable.
+  - id: B
+    text: The replica is converted into a backup file
+    explanation: Incorrect. No conversion happens.
+  - id: C
+    text: The source VM is deleted automatically
+    explanation: Incorrect. VBR does not delete sources.
+  - id: D
+    text: Replication can break and re-IP is not applied
+    explanation: Correct. VBR warns against manual power-on.
+  answer:
+  - D
+  explanation: Use VBR to perform failover operations. Manual power-on may disrupt replication or lose data, and re-IP rules
+    only apply to VBR failover.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0019
+  difficulty: hard
+  type: single
+  question: Which statement about failback to a VM recovered from a replica to a new location is correct?
+  choices:
+  - id: A
+    text: It requires a CDP policy
+    explanation: Incorrect. It is a standard failback option.
+  - id: B
+    text: Only changed blocks are transferred, like to the source VM
+    explanation: Incorrect. Only the first two failback options transfer differences.
+  - id: C
+    text: It is faster than failback to the source VM
+    explanation: Incorrect. It moves more data and takes longer.
+  - id: D
+    text: All VM data, including disks and configuration, is transferred
+    explanation: Correct. No existing VM can be used as a base.
+  answer:
+  - D
+  explanation: Failback to the source VM or an already recovered VM transfers only differences. Use the third option when
+    neither is available.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0020
+  difficulty: hard
+  type: single
+  question: A Hyper-V replication job reads from backups ("replica from backup"). Which constraint applies?
+  choices:
+  - id: A
+    text: It processes all disks in parallel
+    explanation: Incorrect. Disks are processed sequentially.
+  - id: B
+    text: It cannot use imported backups
+    explanation: Correct. Backups must come from jobs on the same backup server.
+  - id: C
+    text: It reads backups from the capacity tier first
+    explanation: Incorrect. It ignores tiers other than the performance tier.
+  - id: D
+    text: It works without new restore points in the source
+    explanation: Incorrect. Source jobs must create new points.
+  answer:
+  - B
+  explanation: The source backup or backup copy jobs must be configured on the same backup server and must run periodically.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0021
+  difficulty: hard
+  type: single
+  question: What happens during the first phase of failback to the source VM?
+  choices:
+  - id: A
+    text: The replica is deleted and the source is restored from backup
+    explanation: Incorrect. Failback keeps the replica until commit.
+  - id: B
+    text: VBR switches users to the source immediately
+    explanation: Incorrect. Switching happens after synchronization.
+  - id: C
+    text: The source is powered off and the differences are sent to it
+    explanation: Correct. A protective snapshot of the replica is taken.
+  - id: D
+    text: The source VM keeps running and receives changes live
+    explanation: Incorrect. The production VM is powered off first.
+  answer:
+  - C
+  explanation: VBR creates a working failback snapshot on the production VM, a protective snapshot on the replica, calculates
+    differences and transfers them. The replica moves to Ready to switch.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
+- id: veeam-vmce-plus-1.7-q0022
+  difficulty: medium
+  type: single
+  question: Which statement about the backup server in a replication design is a good practice?
+  choices:
+  - id: A
+    text: Install the backup server on the replica VM
+    explanation: Incorrect. Replicas are powered off until failover.
+  - id: B
+    text: Run the backup server only at HQ, next to the sources
+    explanation: Incorrect. Losing HQ would remove failover control.
+  - id: C
+    text: Keep a backup server at the DR site to run failover
+    explanation: Correct. A server lost with HQ cannot fail over.
+  - id: D
+    text: Replicate the backup server with its own replication job
+    explanation: Incorrect. Veeam advises configuration backup for the backup server.
+  answer:
+  - C
+  explanation: Place the backup server that owns replication at the DR site, or keep a standby with configuration backups
+    there.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/replication.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/failover_failback_hv.html
+  source: original
