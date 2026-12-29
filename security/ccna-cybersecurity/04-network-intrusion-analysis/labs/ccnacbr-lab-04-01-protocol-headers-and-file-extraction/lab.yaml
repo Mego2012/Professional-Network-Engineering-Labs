@@ -1,0 +1,55 @@
+id: ccnacbr-lab-04-01-protocol-headers-and-file-extraction
+title: "Protocol headers on the wire and file extraction from TCP streams with Wireshark/tshark"
+track: security
+module: 04-network-intrusion-analysis
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2: 4.6 Extract files from a TCP stream when given a PCAP file and Wireshark"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.7 Identify key elements in an intrusion from a given PCAP file"
+  - "CCNA Cybersecurity 200-201 v1.2: 4.8 Interpret the fields in protocol headers as related to intrusion analysis"
+objectives:
+  - "ccnacbr-200-201-v1.2:4.6"
+  - "ccnacbr-200-201-v1.2:4.7.a"
+  - "ccnacbr-200-201-v1.2:4.7.b"
+  - "ccnacbr-200-201-v1.2:4.7.c"
+  - "ccnacbr-200-201-v1.2:4.7.d"
+  - "ccnacbr-200-201-v1.2:4.7.e"
+  - "ccnacbr-200-201-v1.2:4.7.f"
+  - "ccnacbr-200-201-v1.2:4.8.a"
+  - "ccnacbr-200-201-v1.2:4.8.b"
+  - "ccnacbr-200-201-v1.2:4.8.c"
+  - "ccnacbr-200-201-v1.2:4.8.d"
+  - "ccnacbr-200-201-v1.2:4.8.e"
+  - "ccnacbr-200-201-v1.2:4.8.f"
+  - "ccnacbr-200-201-v1.2:4.8.g"
+  - "ccnacbr-200-201-v1.2:4.8.h"
+  - "ccnacbr-200-201-v1.2:4.8.i"
+  - "ccnacbr-200-201-v1.2:4.8.j"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Hypervisor: VirtualBox 7.x (free), Hyper-V, KVM or VMware Workstation; GNS3 2.2 optional"
+  - "Ubuntu Desktop 24.04 LTS (free) with Wireshark/tshark 4.x, python3-venv and scapy 2.5+ (pip, free)"
+  - "Ubuntu Server 24.04 LTS (free) for the optional live-capture task (python3 -m http.server)"
+summary: >-
+  Generate a synthetic, benign baseline capture (ARP, ICMP, ICMPv6/ND, DNS, HTTP/1.1, h2c, TLS with SNI/ALPN,
+  SMTP, POP3, IMAP), read every protocol header that matters for intrusion analysis, identify the five-tuple and
+  payload of each conversation, and extract files from TCP streams three ways (Export Objects, manual reassembly,
+  MIME decoding) with matching SHA-256 hashes.
+nodes:
+  - name: ANALYST1
+    type: workstation
+    image: "Ubuntu Desktop 24.04 (Wireshark, tshark, python3 + scapy)"
+    role: "Analyst workstation, 10.0.10.21; generates and dissects the PCAP"
+    config: scripts/gen_baseline_pcap.py
+  - name: SRV1
+    type: server
+    image: "Ubuntu Server 24.04 LTS"
+    role: "Optional live-capture file server (python3 -m http.server 8000), 10.0.10.80"
+  - {name: LAB-NET, type: switch, image: "VirtualBox internal network (labnet)", role: "Isolated segment 10.0.10.0/24"}
+links:
+  - {a: "ANALYST1:eth0", b: "LAB-NET:port1", subnet: "10.0.10.0/24"}
+  - {a: "SRV1:eth0", b: "LAB-NET:port2", subnet: "10.0.10.0/24"}
