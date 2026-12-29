@@ -1,0 +1,43 @@
+id: win-lab-06-02-03-first-automation-runbook
+title: First Azure Automation Runbook - Managed Identity, Test Pane, Publish, Schedule, Parameters and Job Streams
+track: windows-server
+module: 06-hybrid-and-azure/02-azure-arc-and-hybrid-management
+difficulty: beginner
+estimated_time_minutes: 90
+exam_mapping:
+  - "AZ-802: Create and run Azure Automation runbooks"
+objectives:
+  - "az-802:2.2.e"
+scope: modern
+platforms: [hyper-v, virtualbox]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Azure subscription you own; Automation includes a monthly free allowance of job minutes, this lab uses a few minutes"
+  - "Owner (or Contributor + User Access Administrator) on the lab resource group to assign a role to the managed identity"
+  - "Az PowerShell (Az.Accounts, Az.Resources, Az.Automation) on the admin PC, or Azure Cloud Shell"
+  - "No server needed; optional local admin VM on Hyper-V or VirtualBox if you do not want to install Az on your PC"
+  - "Not CML-Free compatible: no network devices involved"
+summary: >-
+  Create an Automation account with a system-assigned managed identity, grant it Reader on a resource group, then
+  write a parameterised PowerShell runbook that reports resources missing an Owner tag, run it in the Test pane, publish
+  it, start it with parameters, link it to a schedule and read the Output, Warning, Error and Verbose streams of each job.
+nodes:
+  - name: ADMIN-PC
+    type: workstation
+    image: "Your PC or a Windows 11 evaluation VM with PowerShell 7 and Az, or Azure Cloud Shell in a browser"
+    os: "Windows 11"
+    role: "Runs scripts/New-LabAutomationAccount.ps1 and scripts/Start-LabRunbookDemo.ps1"
+    config: scripts/New-LabAutomationAccount.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V default switch / VirtualBox NAT - Internet access only"
+    role: "Outbound HTTPS to Azure"
+  - name: AZURE
+    type: cloud
+    image: "Azure Automation account aa-lab-ops in rg-lab-automation (learner subscription)"
+    role: "Cloud sandbox runs the runbook with the account's managed identity"
+    config: scripts/Get-LabTagReport.runbook.ps1
+links:
+  - {a: "ADMIN-PC:Ethernet", b: "LAB-SW:port1", subnet: "Host NAT (DHCP)"}
+  - {a: "AZURE:port0", b: "LAB-SW:port2", note: "Internet uplink - HTTPS 443"}
