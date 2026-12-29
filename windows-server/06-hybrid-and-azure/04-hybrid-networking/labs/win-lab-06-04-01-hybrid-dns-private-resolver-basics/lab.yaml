@@ -1,0 +1,44 @@
+id: win-lab-06-04-01-hybrid-dns-private-resolver-basics
+title: "Hybrid DNS and Addressing Basics: Address Plan, Private DNS Zone, DNS Private Resolver and Conditional Forwarders"
+track: windows-server
+module: 06-hybrid-and-azure/04-hybrid-networking
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 4.1.d Configure DNS name resolution in a hybrid environment (confirm on learn.microsoft.com)"
+  - "Modern AZ-802 4.2.b Troubleshoot IP addressing in hybrid environments"
+objectives:
+  - "az-802:4.1.d"
+  - "az-802:4.2.b"
+scope: modern
+platforms: [physical]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Azure subscription you own; Contributor on the lab resource group"
+  - "PowerShell 7.2+ with Az (Az.Network, Az.PrivateDns, Az.DnsResolver, Az.Compute) and the Bicep CLI"
+  - "Windows Server 2025 Datacenter Marketplace image for DC01 and vm-az01 (licence in the VM price)"
+  - "Cost drivers: two Standard_B2s_v2 VMs while running, DNS Private Resolver inbound + outbound endpoints and ruleset (hourly), peering traffic"
+  - "Cloud lab: the 'on-premises' site is a peered VNet; the GNS3/CML topology is only a diagram aid"
+summary: >-
+  A peered VNet simulates on-premises HQ with DC01 as DNS. The learner checks reserved addresses and overlap rules,
+  enables private-zone auto-registration, builds a DNS Private Resolver (inbound 10.20.252.4, outbound + ruleset for
+  corp.example.com) and a conditional forwarder on DC01, then proves resolution in both directions.
+nodes:
+  - name: AZURE
+    type: cloud
+    image: "Azure region"
+    role: "rg-lab-0604-01; private zone azure.corp.example.com; resolver dnspr-hub (in 10.20.252.4, out-hub), ruleset rs-hub"
+  - {name: VNET-HUB, type: switch, image: "Azure virtual network", role: "vnet-hub 10.20.0.0/16"}
+  - {name: VNET-ONPREM, type: switch, image: "Azure virtual network (simulated HQ)", role: "vnet-onprem 10.0.0.0/16, custom DNS 10.0.100.10"}
+  - {name: DC01, type: server, image: "Windows Server 2025 Datacenter", role: "Simulated on-premises DNS 10.0.100.10", config: scripts/Set-LabOnPremDns.ps1}
+  - {name: vm-az01, type: vm, image: "Windows Server 2025 Datacenter", role: "Azure workload 10.20.1.10", config: scripts/main.bicep}
+  - {name: INET, type: switch, image: "Unmanaged switch (represents the Internet / Azure front end)", role: "Joins ADMIN and the VNet uplink"}
+  - {name: ADMIN, type: workstation, image: "PowerShell 7 + Az", role: "Learner workstation"}
+links:
+  - {a: "DC01:nic-dc01", b: "VNET-ONPREM:snet-hq-servers", subnet: "10.0.100.0/24"}
+  - {a: "vm-az01:nic-vm-az01", b: "VNET-HUB:snet-servers", subnet: "10.20.1.0/24"}
+  - {a: "VNET-ONPREM:peer", b: "VNET-HUB:peer", note: "VNet peering standing in for the site-to-site link"}
+  - {a: "VNET-HUB:uplink", b: "INET:port1"}
+  - {a: "ADMIN:eth0", b: "INET:port2", note: "HTTPS to Azure Resource Manager"}
+  - {a: "INET:uplink", b: "AZURE:nat0", note: "Emulator NAT cloud standing in for the Internet path to Azure"}
