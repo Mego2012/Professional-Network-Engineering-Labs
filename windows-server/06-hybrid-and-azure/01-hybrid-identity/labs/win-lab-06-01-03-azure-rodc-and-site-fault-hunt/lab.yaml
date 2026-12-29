@@ -1,0 +1,72 @@
+id: win-lab-06-01-03-azure-rodc-and-site-fault-hunt
+title: Azure Perimeter RODC with a Workload PRP, then a Multi-Fault Hunt - Subnet Mapping, Blocked RPC, PRP Deny and Disk Caching
+track: windows-server
+module: 06-hybrid-and-azure/01-hybrid-identity
+difficulty: expert
+estimated_time_minutes: 300
+exam_mapping:
+  - "AZ-802: Deploy and manage DCs in Azure; deploy RODCs; manage account security on an RODC"
+  - "AZ-802: Configure and manage AD DS sites (confirm the current skills outline on learn.microsoft.com)"
+objectives:
+  - "az-802:1.1.b"
+  - "az-802:1.1.c"
+  - "az-802:1.1.d"
+  - "az-802:1.2.b"
+scope: modern
+platforms: [hyper-v, virtualbox]
+validation_status: static-review
+level: advanced
+requirements:
+  - "Environment of Lab 06-01-02 (rg-lab-azdc-hybrid with DC01, AZ-DC1, peered VNets)"
+  - "Azure subscription you own; about USD 3-5 per 5-hour session (five Standard_B2s VMs), then delete the resource group"
+  - "Az PowerShell modules Az.Accounts, Az.Network, Az.Compute (PowerShell 7.4+) or Azure Cloud Shell"
+  - "Windows Server 2025 Datacenter Azure Edition marketplace image (RODC and web server)"
+  - "Not CML-Free compatible: Cisco CML ships no Windows images"
+summary: >-
+  Add a perimeter subnet and AD site Azure-DMZ, stage AZ-RODC1 with a Password Replication Policy that allows only
+  the web workload (service account and computer account), prepopulate it, and prove the workload survives loss of
+  the writable DCs. Then a fault script injects four faults at once - wrong subnet-to-site mapping, an NSG rule that
+  blocks RPC dynamic ports, a service account moved into a PRP-denied group and a data disk with write caching -
+  that the learner must find with Azure and AD evidence and fix against measurable success criteria.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Datacenter Azure Edition (Azure VM) - simulated HQ, from Lab 06-01-02"
+    os: "Windows Server 2025"
+    role: "Writable DC, site HQ - 10.0.100.10"
+    config: scripts/New-LabAzureRodcStaging.ps1
+  - name: AZ-DC1
+    type: server
+    image: "Windows Server 2025 Datacenter Azure Edition (Azure VM) - from Lab 06-01-02"
+    os: "Windows Server 2025"
+    role: "Writable DC, site Azure-WEU - 10.50.1.4"
+  - name: AZ-RODC1
+    type: server
+    image: "Windows Server 2025 Datacenter Azure Edition (Azure VM Standard_B2s)"
+    os: "Windows Server 2025"
+    role: "RODC/read-only DNS/GC, site Azure-DMZ - 10.50.3.4, data disk caching None"
+  - name: AZ-WEB1
+    type: server
+    image: "Windows Server 2025 Datacenter Azure Edition (Azure VM Standard_B2s) with IIS"
+    os: "Windows Server 2025"
+    role: "Perimeter web server, app pool runs as CORP\\svc-web - 10.50.3.10"
+  - name: HQ-VNET
+    type: switch
+    image: "Azure virtual network vnet-hq-sim 10.0.0.0/16 (vswitch equivalent)"
+    role: "snet-hq 10.0.100.0/24"
+  - name: AZ-VNET
+    type: switch
+    image: "Azure virtual network vnet-corp-azure 10.50.0.0/16 (vswitch equivalent)"
+    role: "snet-identity 10.50.1.0/24, snet-perimeter 10.50.3.0/24 (nsg-perimeter)"
+  - name: AZURE
+    type: cloud
+    image: "Azure control plane - Resource Manager and Run Command (learner subscription)"
+    role: "Deployment and fault injection (scripts/Deploy-LabAzurePerimeter.ps1, Invoke-LabRodcFaultHunt.ps1)"
+    config: scripts/Deploy-LabAzurePerimeter.ps1
+links:
+  - {a: "DC01:Ethernet", b: "HQ-VNET:port1", subnet: "10.0.100.0/24"}
+  - {a: "AZ-DC1:Ethernet", b: "AZ-VNET:port1", subnet: "10.50.1.0/24"}
+  - {a: "AZ-RODC1:Ethernet", b: "AZ-VNET:port2", subnet: "10.50.3.0/24"}
+  - {a: "AZ-WEB1:Ethernet", b: "AZ-VNET:port3", subnet: "10.50.3.0/24"}
+  - {a: "HQ-VNET:port2", b: "AZ-VNET:port4", note: "VNet peering - stands in for VPN/ExpressRoute"}
+  - {a: "AZURE:port0", b: "AZ-VNET:port5", note: "Control plane / Run Command - not a data-plane cable"}
