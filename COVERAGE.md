@@ -8,10 +8,10 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
-| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 82 | 109 | 115 | 82 | 0 | 128 | 2533 | **71.3%** | 0 of 128 labs emulator-tested |
+| [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 115 | 115 | 115 | 115 | 0 | 134 | 2533 | **100.0%** | 0 of 134 labs emulator-tested |
 | [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 97 | 97 | 97 | 0 | 120 | 1968 | **100.0%** | 0 of 120 labs emulator-tested |
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 52 | 52 | 52 | 52 | 0 | 108 | 1060 | **100.0%** | 0 of 108 labs emulator-tested |
-| [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 0 | 0 | 0 | 0 | 161 | 0 | 0 | **0.0%** | - |
+| [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 0 | 0 | 0 | 0 | 117 | 4 | 0 | **0.0%** | 0 of 4 labs emulator-tested |
 | [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 23 | 23 | 23 | 23 | 0 | 42 | 542 | **100.0%** | 0 of 42 labs emulator-tested |
 | [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 0 | 0 | 0 | 0 | 201 | 0 | 0 | **0.0%** | - |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 45 | 45 | 45 | 45 | 0 | 59 | 1007 | **100.0%** | 0 of 59 labs emulator-tested |
@@ -388,49 +388,49 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1.a (5.1)** Create and manage Azure file shares | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **5.1.b (5.1)** Manage permissions for Azure file shares | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **5.1.c (5.1)** Configure and manage Azure File Sync | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **5.1.d (5.1)** Monitor Azure File Sync | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **5.1.e (5.1)** Migrate Distributed File System (DFS) to Azure File Sync | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **5.1.f (5.1)** Migrate from file shares to Azure Files | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **5.1.a (5.1)** Create and manage Azure file shares | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.b (5.1)** Manage permissions for Azure file shares | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.c (5.1)** Configure and manage Azure File Sync | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.d (5.1)** Monitor Azure File Sync | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.e (5.1)** Migrate Distributed File System (DFS) to Azure File Sync | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.f (5.1)** Migrate from file shares to Azure Files | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.2.a (5.2)** Configure access to Windows Server file shares | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 4 (FIA) | 22 | ✅ |
 | **5.2.b (5.2)** Configure File Server Resource Manager (FSRM) | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.2.c (5.2)** Implement and configure DFS | [02-dfs-namespaces-and-replication](windows-server/04-infrastructure-services/02-dfs-namespaces-and-replication/README.md) | 3 (FIA) | 22 | ✅ |
-| **5.2.d (5.2)** Configure Server Message Block (SMB) over QUIC | — | 4 (FIA) | 22 | 🟡 needs theory |
+| **5.2.d (5.2)** Configure Server Message Block (SMB) over QUIC | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 4 (FIA) | 22 | ✅ |
 | **5.2.e (5.2)** Configure SMB settings and management | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 5 (FIA) | 22 | ✅ |
-| **5.3.a (5.3)** Configure disks and volumes | — | 4 (FIA) | 22 | 🟡 needs theory |
+| **5.3.a (5.3)** Configure disks and volumes | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 4 (FIA) | 22 | ✅ |
 | **5.3.b (5.3)** Configure and manage Storage Spaces | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FIA) | 22 | ✅ |
-| **5.3.c (5.3)** Implement and manage Storage Spaces Direct | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **5.3.d (5.3)** Configure and manage Storage Replica | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **5.3.c (5.3)** Implement and manage Storage Spaces Direct | [05-failover-clustering](windows-server/04-infrastructure-services/05-failover-clustering/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.3.d (5.3)** Configure and manage Storage Replica | [05-failover-clustering](windows-server/04-infrastructure-services/05-failover-clustering/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.3.e (5.3)** Configure Data Deduplication | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 3 (FIA) | 22 | ✅ |
-| **5.3.f (5.3)** Configure SMB direct (SMB over Remote Direct Memory Access [RDMA]) | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **5.3.g (5.3)** Configure Storage QoS | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **5.3.f (5.3)** Configure SMB direct (SMB over Remote Direct Memory Access [RDMA]) | [05-failover-clustering](windows-server/04-infrastructure-services/05-failover-clustering/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.3.g (5.3)** Configure Storage QoS | [05-failover-clustering](windows-server/04-infrastructure-services/05-failover-clustering/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.3.h (5.3)** Select and configure file systems, including NTFS and ReFS | [01-file-storage-and-permissions](windows-server/04-infrastructure-services/01-file-storage-and-permissions/README.md) | 4 (FIA) | 22 | ✅ |
 | **5.3.i (5.3)** Configure and manage iSCSI | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 3 (FIA) | 22 | ✅ |
-| **5.3.j (5.3)** Manage BitLocker Drive Encryption | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **5.3.k (5.3)** Manage and recover encrypted volumes | — | 4 (FIA) | 22 | 🟡 needs theory |
+| **5.3.j (5.3)** Manage BitLocker Drive Encryption | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.3.k (5.3)** Manage and recover encrypted volumes | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 4 (FIA) | 22 | ✅ |
 
 ### 6.0 Secure Windows Server infrastructure
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **6.1.a (6.1)** Configure and manage exploit protection | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **6.1.a (6.1)** Configure and manage exploit protection | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.1.b (6.1)** Configure and manage Application Control for Windows | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.1.c (6.1)** Configure and manage Credential Guard | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
-| **6.1.d (6.1)** Configure Microsoft Defender SmartScreen | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **6.1.d (6.1)** Configure Microsoft Defender SmartScreen | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.1.e (6.1)** Implement operating system security by using Group Policies | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 8 (FIA) | 22 | ✅ |
-| **6.1.f (6.1)** Manage Windows Server security baseline by using OSConfig | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **6.1.f (6.1)** Manage Windows Server security baseline by using OSConfig | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.1.g (6.1)** Implement Windows Local Administrator Password Solution | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
-| **6.1.h (6.1)** Configure and manage Defender for Servers | — | 0 | 22 | 🟡 needs theory, labs |
+| **6.1.h (6.1)** Configure and manage Defender for Servers | [06-hybrid-security-and-monitoring](windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.1.i (6.1)** Manage Windows Firewall, including connection security rules | [04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.2.a (6.2)** Configure password policies | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 3 (FIA) | 22 | ✅ |
-| **6.2.b (6.2)** Implement Microsoft Entra Password Protection for AD DS | — | 0 | 22 | 🟡 needs theory, labs |
+| **6.2.b (6.2)** Implement Microsoft Entra Password Protection for AD DS | [06-hybrid-security-and-monitoring](windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.2.c (6.2)** Manage protected users | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 3 (FIA) | 22 | ✅ |
-| **6.2.d (6.2)** Harden domain controllers | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **6.2.d (6.2)** Harden domain controllers | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.2.e (6.2)** Restrict access to domain controllers | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
-| **6.2.f (6.2)** Configure security options for user accounts | — | 4 (FIA) | 22 | 🟡 needs theory |
-| **6.2.g (6.2)** Configure security options for built-in administrative groups | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **6.2.f (6.2)** Configure security options for user accounts | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 4 (FIA) | 22 | ✅ |
+| **6.2.g (6.2)** Configure security options for built-in administrative groups | [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.2.h (6.2)** Manage AD delegation | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md) | 3 (FIA) | 22 | ✅ |
 | **6.2.i (6.2)** Manage authentication protocols and methods for AD DS | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md), [01-hardening-and-security-policies](windows-server/05-security-and-troubleshooting/01-hardening-and-security-policies/README.md) | 6 (FIA) | 22 | ✅ |
 
@@ -438,21 +438,21 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **7.1.a (7.1)** Monitor by using Performance Monitor | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **7.1.b (7.1)** Create and configure data collector sets | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **7.1.c (7.1)** Monitor servers and configure alerts by using Windows Admin Center | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **7.1.d (7.1)** Analyze by using the System Insights feature of Windows Server | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **7.1.a (7.1)** Monitor by using Performance Monitor | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 3 (FIA) | 22 | ✅ |
+| **7.1.b (7.1)** Create and configure data collector sets | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 3 (FIA) | 22 | ✅ |
+| **7.1.c (7.1)** Monitor servers and configure alerts by using Windows Admin Center | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 3 (FIA) | 22 | ✅ |
+| **7.1.d (7.1)** Analyze by using the System Insights feature of Windows Server | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 3 (FIA) | 22 | ✅ |
 | **7.1.e (7.1)** Manage event logs | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 13 (FIA) | 22 | ✅ |
-| **7.1.f (7.1)** Configure data collection rules for Azure Monitor | — | 0 | 22 | 🟡 needs theory, labs |
-| **7.1.g (7.1)** Create alerts | — | 1 (I) | 22 | 🟡 needs theory, labs |
-| **7.1.h (7.1)** Monitor Azure Virtual Machines performance by using VM Insights | — | 0 | 22 | 🟡 needs theory, labs |
+| **7.1.f (7.1)** Configure data collection rules for Azure Monitor | [06-hybrid-security-and-monitoring](windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **7.1.g (7.1)** Create alerts | [06-hybrid-security-and-monitoring](windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **7.1.h (7.1)** Monitor Azure Virtual Machines performance by using VM Insights | [06-hybrid-security-and-monitoring](windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
 | **7.2.a (7.2)** Troubleshoot connectivity issues | [04-windows-firewall](windows-server/03-network-services/04-windows-firewall/README.md) | 9 (FIA) | 22 | ✅ |
 | **7.2.b (7.2)** Troubleshoot name resolution | [01-dns-server](windows-server/03-network-services/01-dns-server/README.md) | 6 (FIA) | 22 | ✅ |
 | **7.2.c (7.2)** Troubleshoot Windows Update | [06-backup-and-wsus](windows-server/04-infrastructure-services/06-backup-and-wsus/README.md) | 3 (FIA) | 22 | ✅ |
 | **7.2.d (7.2)** Troubleshoot Time service | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md), [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 5 (FIA) | 22 | ✅ |
-| **7.2.e (7.2)** Troubleshoot performance issues | — | 3 (FIA) | 22 | 🟡 needs theory |
-| **7.2.f (7.2)** Troubleshoot VM and Azure Arc extension issues | — | 0 | 22 | 🟡 needs theory, labs |
-| **7.2.g (7.2)** Troubleshoot disk encryption issues | — | 3 (FIA) | 22 | 🟡 needs theory |
+| **7.2.e (7.2)** Troubleshoot performance issues | [04-auditing-and-event-logs](windows-server/05-security-and-troubleshooting/04-auditing-and-event-logs/README.md) | 3 (FIA) | 22 | ✅ |
+| **7.2.f (7.2)** Troubleshoot VM and Azure Arc extension issues | [06-hybrid-security-and-monitoring](windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **7.2.g (7.2)** Troubleshoot disk encryption issues | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 3 (FIA) | 22 | ✅ |
 | **7.2.h (7.2)** Troubleshoot storage issues | [03-iscsi-storage](windows-server/04-infrastructure-services/03-iscsi-storage/README.md) | 6 (FIA) | 22 | ✅ |
 | **7.3.a (7.3)** Restore objects from AD Recycle Bin | [02-ous-users-and-groups](windows-server/02-active-directory/02-ous-users-and-groups/README.md), [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 4 (FIA) | 22 | ✅ |
 | **7.3.b (7.3)** Recover AD database by using Directory Services Restore Mode | [05-backup-and-disaster-recovery](windows-server/05-security-and-troubleshooting/05-backup-and-disaster-recovery/README.md) | 3 (FIA) | 22 | ✅ |
@@ -460,7 +460,7 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **7.3.d (7.3)** Troubleshoot AD replication | [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 4 (FIA) | 22 | ✅ |
 | **7.3.e (7.3)** Troubleshoot on-premises AD | [01-adds-deployment](windows-server/02-active-directory/01-adds-deployment/README.md), [04-fsmo-and-replication](windows-server/02-active-directory/04-fsmo-and-replication/README.md) | 6 (FIA) | 22 | ✅ |
 | **7.3.f (7.3)** Troubleshoot Kerberos and authentication issues | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 5 (FIA) | 22 | ✅ |
-| **7.3.g (7.3)** Troubleshoot secure channel and computer account trust issues | — | 5 (FIA) | 22 | 🟡 needs theory |
+| **7.3.g (7.3)** Troubleshoot secure channel and computer account trust issues | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 5 (FIA) | 22 | ✅ |
 
 <a id="ccna-200-301-v11"></a>
 
@@ -739,13 +739,13 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
 | **2.1** Compare attack surface and vulnerability | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.a (2.2)** TCP dump | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.b (2.2)** NetFlow | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.c (2.2)** Next-gen firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.d (2.2)** Traditional stateful firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.e (2.2)** Application visibility and control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.f (2.2)** Web content filtering | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.g (2.2)** Email content filtering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** TCP dump | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.2.b (2.2)** NetFlow | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.2.c (2.2)** Next-gen firewall | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.2.d (2.2)** Traditional stateful firewall | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.2.e (2.2)** Application visibility and control | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.2.f (2.2)** Web content filtering | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.2.g (2.2)** Email content filtering | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
 | **2.3.a (2.3)** Access control list | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.3.b (2.3)** NAT/PAT | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.3.c (2.3)** Tunneling | — | 0 | 0 | ❌ needs theory, labs, questions |
@@ -754,12 +754,12 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **2.3.f (2.3)** P2P | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.3.g (2.3)** Encapsulation | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.3.h (2.3)** Load balancing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.a (2.4)** Full packet capture | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.b (2.4)** Session data | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.c (2.4)** Transaction data | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.d (2.4)** Statistical data | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.e (2.4)** Metadata | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.f (2.4)** Alert data | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Full packet capture | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.4.b (2.4)** Session data | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.4.c (2.4)** Transaction data | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.4.d (2.4)** Statistical data | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.4.e (2.4)** Metadata | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.4.f (2.4)** Alert data | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
 | **2.5** Describe network attacks, such as protocol-based, denial of service, distributed denial of service, and man-in-the-middle | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.6** Describe web application attacks, such as SQL injection, command injections, and cross-site scripting | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.7** Describe social engineering attacks (manual and generative AI) | — | 0 | 0 | ❌ needs theory, labs, questions |
@@ -811,23 +811,23 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **4.3** Compare deep packet inspection with packet filtering and stateful firewall operation | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **4.4** Compare inline traffic interrogation and taps or traffic monitoring | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **4.5** Compare the characteristics of data obtained from taps or traffic monitoring and transactional data (NetFlow) in the analysis of network traffic | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.6** Extract files from a TCP stream when given a PCAP file and Wireshark | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.a (4.7)** Source address | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.b (4.7)** Destination address | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.c (4.7)** Source port | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.d (4.7)** Destination port | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.e (4.7)** Protocols | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.f (4.7)** Payloads | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.a (4.8)** Ethernet frame | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.b (4.8)** IPv4 | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.c (4.8)** IPv6 | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.d (4.8)** TCP | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.e (4.8)** UDP | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.f (4.8)** ICMP | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.g (4.8)** DNS | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.h (4.8)** SMTP/POP3/IMAP | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.i (4.8)** HTTP/HTTPS/HTTP2 | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.j (4.8)** ARP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6** Extract files from a TCP stream when given a PCAP file and Wireshark | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.7.a (4.7)** Source address | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.7.b (4.7)** Destination address | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.7.c (4.7)** Source port | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.7.d (4.7)** Destination port | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.7.e (4.7)** Protocols | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.7.f (4.7)** Payloads | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.8.a (4.8)** Ethernet frame | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.8.b (4.8)** IPv4 | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.8.c (4.8)** IPv6 | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.8.d (4.8)** TCP | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.8.e (4.8)** UDP | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.8.f (4.8)** ICMP | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.8.g (4.8)** DNS | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.8.h (4.8)** SMTP/POP3/IMAP | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.8.i (4.8)** HTTP/HTTPS/HTTP2 | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **4.8.j (4.8)** ARP | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
 | **4.9.a (4.9)** IP address (source / destination) | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **4.9.b (4.9)** Client and server port identity | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **4.9.c (4.9)** Process (file or registry) | — | 0 | 0 | ❌ needs theory, labs, questions |
@@ -840,11 +840,11 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1.a (5.1)** Asset management | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.b (5.1)** Configuration management | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.c (5.1)** Mobile device management | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.d (5.1)** Patch management | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.e (5.1)** Vulnerability management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.a (5.1)** Asset management | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.1.b (5.1)** Configuration management | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.1.c (5.1)** Mobile device management | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.1.d (5.1)** Patch management | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.1.e (5.1)** Vulnerability management | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
 | **5.2** Describe the elements in an incident response plan as stated in NIST.SP800-61 | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.3** Apply the incident handling process such as NIST.SP800-61 to an event | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.4.a (5.4)** Preparation | — | 0 | 0 | ❌ needs theory, labs, questions |
@@ -859,15 +859,15 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **5.6.b (5.6)** Data integrity | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.6.c (5.6)** Data preservation | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.6.d (5.6)** Volatile data collection | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.7.a (5.7)** Total throughput | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.7.b (5.7)** Session duration | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.7.c (5.7)** Ports used | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.7.d (5.7)** Critical asset address space | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.8.a (5.8)** Listening ports | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.8.b (5.8)** Logged in users/service accounts | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.8.c (5.8)** Running processes | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.8.d (5.8)** Running tasks | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.8.e (5.8)** Applications | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7.a (5.7)** Total throughput | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.7.b (5.7)** Session duration | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.7.c (5.7)** Ports used | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.7.d (5.7)** Critical asset address space | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.8.a (5.8)** Listening ports | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.8.b (5.8)** Logged in users/service accounts | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.8.c (5.8)** Running processes | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.8.d (5.8)** Running tasks | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.8.e (5.8)** Applications | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
 | **5.9.a (5.9)** PII | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.9.b (5.9)** PSI | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.9.c (5.9)** PHI | — | 0 | 0 | ❌ needs theory, labs, questions |
