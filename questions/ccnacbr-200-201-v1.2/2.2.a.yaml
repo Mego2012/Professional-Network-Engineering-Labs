@@ -1,0 +1,523 @@
+certification: ccnacbr-200-201-v1.2
+topic: 2.2.a
+questions:
+- id: ccnacbr-200-201-v1.2-2.2.a-q0001
+  difficulty: easy
+  type: single
+  question: What type of data does tcpdump provide when it captures with a full snap length?
+  choices:
+  - id: A
+    text: Complete packets, including headers and payload
+    explanation: Correct. With a full snap length, tcpdump records entire frames, headers and payload.
+  - id: B
+    text: Only flow summaries with byte and packet counters per conversation
+    explanation: Incorrect. Flow summaries are NetFlow/IPFIX data, not packet capture.
+  - id: C
+    text: Firewall policy hit counts aggregated per rule
+    explanation: Incorrect. Hit counts come from firewall management, not tcpdump.
+  - id: D
+    text: Application names identified by deep packet inspection engines
+    explanation: Incorrect. tcpdump decodes protocols but does not classify applications like AVC.
+  answer:
+  - A
+  explanation: tcpdump uses libpcap to capture packets. Saved with -w, the result is a pcap file that holds the actual frames,
+    which is the richest form of network data.
+  references: &id001
+  - https://www.tcpdump.org/manpages/tcpdump.1.html
+  - https://www.tcpdump.org/manpages/pcap-filter.7.html
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0002
+  difficulty: easy
+  type: single
+  question: Which tcpdump option writes captured packets to a file for later analysis?
+  choices:
+  - id: A
+    text: -r
+    explanation: Incorrect. -r reads packets from an existing file.
+  - id: B
+    text: -n
+    explanation: Incorrect. -n disables name resolution.
+  - id: C
+    text: -i
+    explanation: Incorrect. -i selects the capture interface.
+  - id: D
+    text: -w
+    explanation: Correct. -w writes raw packets to a pcap file.
+  answer:
+  - D
+  explanation: Use tcpdump -w file.pcap to save, and tcpdump -r file.pcap or Wireshark to analyze later.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0003
+  difficulty: easy
+  type: single
+  question: Which tcpdump option stops it from converting IP addresses into host names?
+  choices:
+  - id: A
+    text: -v
+    explanation: Incorrect. -v increases decode verbosity.
+  - id: B
+    text: -c
+    explanation: Incorrect. -c stops after a number of packets.
+  - id: C
+    text: -n
+    explanation: Correct. -n prints numeric addresses and avoids DNS lookups.
+  - id: D
+    text: -A
+    explanation: Incorrect. -A prints the payload in ASCII.
+  answer:
+  - C
+  explanation: Avoiding name resolution keeps output accurate and prevents the capture host from generating extra DNS traffic.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0004
+  difficulty: easy
+  type: single
+  question: What is the default file format produced by tcpdump -w?
+  choices:
+  - id: A
+    text: NetFlow version 9 export records
+    explanation: Incorrect. NetFlow is a flow-export protocol, not a capture file.
+  - id: B
+    text: pcap (libpcap format)
+    explanation: Correct. tcpdump writes the classic libpcap file format.
+  - id: C
+    text: Syslog text with one line per packet
+    explanation: Incorrect. tcpdump -w does not write syslog.
+  - id: D
+    text: JSON documents indexed for a SIEM
+    explanation: Incorrect. tcpdump does not produce JSON files with -w.
+  answer:
+  - B
+  explanation: The pcap format is read by tcpdump, Wireshark, Zeek, Suricata and many other tools.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0005
+  difficulty: easy
+  type: single
+  question: Which data element is visible in a tcpdump capture of unencrypted HTTP but not in a NetFlow record of the same
+    session?
+  choices:
+  - id: A
+    text: The source and destination IP addresses
+    explanation: Incorrect. Both data types record addresses.
+  - id: B
+    text: The requested URL path and HTTP headers
+    explanation: Correct. Payload such as the URL is only in packets; NetFlow keeps header fields and counters.
+  - id: C
+    text: The destination TCP port number
+    explanation: Incorrect. NetFlow records ports.
+  - id: D
+    text: The number of bytes transferred in the flow
+    explanation: Incorrect. NetFlow records byte counts.
+  answer:
+  - B
+  explanation: Packet capture includes payload; flow data summarizes conversations without content.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0006
+  difficulty: easy
+  type: single
+  question: Which tcpdump option prints packet payload in both hexadecimal and ASCII?
+  choices:
+  - id: A
+    text: -X
+    explanation: Correct. -X prints headers and data in hex and ASCII.
+  - id: B
+    text: -e
+    explanation: Incorrect. -e prints the link-level header.
+  - id: C
+    text: -q
+    explanation: Incorrect. -q prints less protocol information.
+  - id: D
+    text: -t
+    explanation: Incorrect. -t omits timestamps.
+  answer:
+  - A
+  explanation: -X (or -XX including the link header) shows the payload bytes, useful for reading cleartext protocols.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0007
+  difficulty: medium
+  type: single
+  question: Which tcpdump command captures only DNS traffic on interface eth0 without name resolution?
+  choices:
+  - id: A
+    text: tcpdump -i eth0 -n proto dns
+    explanation: Incorrect. dns is not a valid pcap-filter primitive.
+  - id: B
+    text: tcpdump -r eth0 -n port 53
+    explanation: Incorrect. -r reads a file; it does not select an interface.
+  - id: C
+    text: tcpdump -i eth0 -w port 53
+    explanation: Incorrect. -w expects a file name, so port would be taken as the output file.
+  - id: D
+    text: tcpdump -i eth0 -n port 53
+    explanation: Correct. The pcap filter port 53 matches UDP and TCP DNS; -n avoids lookups.
+  answer:
+  - D
+  explanation: pcap-filter expressions use primitives such as host, net, port and proto keywords like tcp or udp.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0008
+  difficulty: medium
+  type: single
+  question: Which capture filter matches traffic to or from host 192.0.2.10 except SSH?
+  choices:
+  - id: A
+    text: host 192.0.2.10 && port !22
+    explanation: Incorrect. Negation must precede the primitive; port !22 is invalid syntax.
+  - id: B
+    text: ip.addr == 192.0.2.10 && !ssh
+    explanation: Incorrect. That is Wireshark display filter syntax, not a tcpdump capture filter.
+  - id: C
+    text: host 192.0.2.10 and not port 22
+    explanation: Correct. Combining host with not port 22 excludes SSH sessions.
+  - id: D
+    text: src 192.0.2.10 or not tcp 22
+    explanation: Incorrect. The syntax is wrong and src limits to one direction.
+  answer:
+  - C
+  explanation: Capture filters (BPF/pcap-filter) differ from Wireshark display filters. Analysts often exclude their own SSH
+    session when capturing remotely.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0009
+  difficulty: medium
+  type: single
+  question: An analyst runs tcpdump with -s 96. What is the effect on the collected data?
+  choices:
+  - id: A
+    text: tcpdump captures only 96 packets and then exits
+    explanation: Incorrect. Packet count is -c, not -s.
+  - id: B
+    text: The capture runs for 96 seconds and then rotates the file
+    explanation: Incorrect. Time-based rotation uses -G.
+  - id: C
+    text: Each packet is truncated to 96 bytes, so most payload is lost
+    explanation: Correct. The snap length limits bytes saved per packet.
+  - id: D
+    text: Only packets larger than 96 bytes are recorded in the output
+    explanation: Incorrect. Snap length truncates; it does not filter by size.
+  answer:
+  - C
+  explanation: A small snap length saves disk and privacy but keeps mostly headers; full analysis needs a larger value (current
+    versions default to 262144 bytes).
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0010
+  difficulty: medium
+  type: single
+  question: A SOC wants to keep a rolling capture of the last 24 hours on a sensor without filling its disk. Which tcpdump
+    options support this?
+  choices:
+  - id: A
+    text: -c and -n to limit packets and disable DNS lookups
+    explanation: Incorrect. -c stops capture completely; it does not rotate.
+  - id: B
+    text: -C and -W to rotate a fixed number of files of fixed size
+    explanation: Correct. -C sets the file size and -W the number of files in the ring buffer.
+  - id: C
+    text: -A and -X to print payload in readable form on screen
+    explanation: Incorrect. Output formatting does not manage disk use.
+  - id: D
+    text: -e and -v to add link-layer and verbose protocol detail
+    explanation: Incorrect. These add detail but not rotation.
+  answer:
+  - B
+  explanation: Ring-buffer capture is a common way to keep recent full packet data for investigations within a storage budget.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0011
+  difficulty: medium
+  type: single
+  question: Which type of information can an analyst obtain from a pcap of a TLS 1.3 session without the session keys?
+  choices:
+  - id: A
+    text: IP addresses, ports, timing and the SNI in the ClientHello
+    explanation: Correct. Without keys, payload is encrypted, but headers and the cleartext handshake parts remain visible.
+  - id: B
+    text: The full HTTP request including cookies, the URL and the response body
+    explanation: Incorrect. Application data is encrypted under TLS.
+  - id: C
+    text: The server's private key, which is carried inside the handshake messages
+    explanation: Incorrect. Private keys are never transmitted.
+  - id: D
+    text: The user's password, because TLS 1.3 sends credentials before encryption starts
+    explanation: Incorrect. Credentials travel inside encrypted application data.
+  answer:
+  - A
+  explanation: 'Encryption limits pcap to metadata: endpoints, sizes, timing and handshake fields such as SNI (unless Encrypted
+    Client Hello is used).'
+  references:
+  - https://www.tcpdump.org/manpages/tcpdump.1.html
+  - https://www.rfc-editor.org/rfc/rfc8446
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0012
+  difficulty: medium
+  type: scenario
+  question: Review the exhibit. What does the output show?
+  exhibit: |
+    10:42:01.118 IP 10.1.1.25.51544 > 198.51.100.7.443: Flags [S], seq 2904411, win 64240, length 0
+    10:42:01.142 IP 198.51.100.7.443 > 10.1.1.25.51544: Flags [S.], seq 81122, ack 2904412, win 65535, length 0
+    10:42:01.142 IP 10.1.1.25.51544 > 198.51.100.7.443: Flags [.], ack 1, win 502, length 0
+  choices:
+  - id: A
+    text: A SYN flood from 198.51.100.7 against port 51544 on the internal host 10.1.1.25
+    explanation: Incorrect. Only one handshake is shown, initiated by 10.1.1.25.
+  - id: B
+    text: A TCP reset that refuses the connection to port 443
+    explanation: Incorrect. A reset would show Flags [R].
+  - id: C
+    text: A UDP exchange using QUIC on port 443
+    explanation: Incorrect. The flags and seq/ack fields are TCP.
+  - id: D
+    text: A completed TCP three-way handshake from 10.1.1.25 to port 443
+    explanation: Correct. SYN, SYN-ACK and ACK complete the handshake.
+  answer:
+  - D
+  explanation: In tcpdump, [S] is SYN, [S.] is SYN-ACK and [.] is ACK. The client used ephemeral port 51544.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0013
+  difficulty: medium
+  type: single
+  question: Which flag notation in tcpdump output indicates a TCP reset?
+  choices:
+  - id: A
+    text: '[F.]'
+    explanation: Incorrect. F marks FIN, here with ACK.
+  - id: B
+    text: '[P.]'
+    explanation: Incorrect. P marks PSH with ACK.
+  - id: C
+    text: '[S]'
+    explanation: Incorrect. S marks SYN.
+  - id: D
+    text: '[R]'
+    explanation: Correct. R marks RST.
+  answer:
+  - D
+  explanation: 'tcpdump flag letters: S SYN, F FIN, P PSH, R RST, U URG, and "." for ACK.'
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0014
+  difficulty: medium
+  type: single
+  question: Why might a SOC prefer tcpdump over Wireshark on a remote Linux sensor?
+  choices:
+  - id: A
+    text: It decrypts TLS traffic automatically without any keys
+    explanation: Incorrect. Neither tool decrypts TLS without keys.
+  - id: B
+    text: It produces NetFlow records that a SIEM can index directly
+    explanation: Incorrect. tcpdump captures packets, not flows.
+  - id: C
+    text: It is a lightweight command-line tool that runs without a GUI
+    explanation: Correct. tcpdump suits headless servers and can save pcap for later GUI analysis.
+  - id: D
+    text: It blocks malicious packets inline while it captures them
+    explanation: Incorrect. tcpdump is passive; it does not block.
+  answer:
+  - C
+  explanation: A common workflow is capture with tcpdump on the sensor, then copy the pcap and analyze it in Wireshark.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0015
+  difficulty: medium
+  type: single
+  question: Which tcpdump filter captures only TCP SYN packets that are not SYN-ACK?
+  choices:
+  - id: A
+    text: '''tcp[tcpflags] == tcp-ack'''
+    explanation: Incorrect. That matches pure ACK packets.
+  - id: B
+    text: '''tcp[tcpflags] & (tcp-syn|tcp-ack) == tcp-syn'''
+    explanation: Correct. The mask isolates SYN and ACK bits and requires SYN alone.
+  - id: C
+    text: '''tcp port syn and not ack'''
+    explanation: Incorrect. syn is not a valid port value or primitive.
+  - id: D
+    text: '''tcp.flags.syn == 1 && tcp.flags.ack == 0'''
+    explanation: Incorrect. That is Wireshark display filter syntax.
+  answer:
+  - B
+  explanation: Byte-offset and tcpflags expressions let tcpdump isolate connection attempts, useful for spotting scans.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0016
+  difficulty: medium
+  type: multiple
+  question: Which statements about tcpdump data are correct? (Choose two.)
+  choices:
+  - id: A
+    text: A pcap file preserves packet timestamps for timeline reconstruction
+    explanation: Correct. Every packet record carries a capture timestamp.
+  - id: B
+    text: tcpdump stores only the first packet of each conversation
+    explanation: Incorrect. It stores every packet that matches the filter.
+  - id: C
+    text: Payload content can support extraction of transferred files from cleartext protocols
+    explanation: Correct. Full payload allows file carving from HTTP, FTP and SMB.
+  - id: D
+    text: A pcap file is smaller than a NetFlow record of the same traffic
+    explanation: Incorrect. Full capture is far larger than flow records.
+  - id: E
+    text: tcpdump output includes the application name assigned by NBAR
+    explanation: Incorrect. NBAR classification happens on Cisco devices, not in tcpdump.
+  answer:
+  - A
+  - C
+  explanation: Full packet capture provides precise timing and content at the cost of storage.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0017
+  difficulty: hard
+  type: scenario
+  question: Review the exhibit. What is the most likely explanation?
+  exhibit: |
+    03:12:44.001 IP 203.0.113.50.40001 > 10.0.5.20.22: Flags [S], seq 1, win 1024, length 0
+    03:12:44.002 IP 203.0.113.50.40001 > 10.0.5.20.23: Flags [S], seq 1, win 1024, length 0
+    03:12:44.002 IP 203.0.113.50.40001 > 10.0.5.20.25: Flags [S], seq 1, win 1024, length 0
+    03:12:44.003 IP 10.0.5.20.22 > 203.0.113.50.40001: Flags [S.], seq 7711, ack 2, win 29200, length 0
+    03:12:44.003 IP 203.0.113.50.40001 > 10.0.5.20.22: Flags [R], seq 2, win 0, length 0
+    03:12:44.003 IP 10.0.5.20.23 > 203.0.113.50.40001: Flags [R.], seq 0, ack 2, win 0, length 0
+  choices:
+  - id: A
+    text: A SYN scan found port 22 open and port 23 closed
+    explanation: Correct. Open ports answer SYN-ACK and the scanner resets; closed ports answer RST-ACK.
+  - id: B
+    text: A brute-force attack on SSH that successfully logged in to 10.0.5.20
+    explanation: Incorrect. No handshake completed and no data was exchanged.
+  - id: C
+    text: A normal mail delivery to port 25 that finished successfully
+    explanation: Incorrect. Port 25 never answered, and no SMTP data appears.
+  - id: D
+    text: A DDoS from many sources against port 22 on host 10.0.5.20
+    explanation: Incorrect. All packets come from one source.
+  answer:
+  - A
+  explanation: Half-open (SYN) scans send SYN and reset after a SYN-ACK. The same source port and small window are typical
+    of scanning tools.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0018
+  difficulty: hard
+  type: single
+  question: An analyst must prove which file a host downloaded over plain HTTP last night. Only NetFlow and a tcpdump ring
+    buffer covering the period are available. Which source is best and why?
+  choices:
+  - id: A
+    text: The tcpdump pcap, because the HTTP payload can be reconstructed and hashed
+    explanation: Correct. Only packet data contains the file bytes needed for hashing and analysis.
+  - id: B
+    text: NetFlow, because its byte counters exactly identify the file name and its type
+    explanation: Incorrect. Byte counts suggest size but not identity.
+  - id: C
+    text: Either source, because both carry the same URL and content fields
+    explanation: Incorrect. NetFlow has no payload.
+  - id: D
+    text: Neither, because HTTP downloads are never visible on the wire
+    explanation: Incorrect. Cleartext HTTP payload is fully visible in packets.
+  answer:
+  - A
+  explanation: Full packet capture is the only network source that can recover content. Flow data supports scoping and timing.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0019
+  difficulty: hard
+  type: single
+  question: A tcpdump capture taken on a server shows TCP segments of 64,000 bytes, larger than the 1,500-byte MTU. What is
+    the most likely cause?
+  choices:
+  - id: A
+    text: The attacker is sending jumbo frames that bypass the MTU on every router in the path
+    explanation: Incorrect. Routers would drop or fragment oversized packets.
+  - id: B
+    text: tcpdump merges consecutive packets automatically to save disk space
+    explanation: Incorrect. tcpdump does not merge packets.
+  - id: C
+    text: The snap length was set too large, which makes the packets appear bigger
+    explanation: Incorrect. Snap length only truncates.
+  - id: D
+    text: TCP segmentation offload, so the capture sees data before the NIC splits it
+    explanation: Correct. With TSO/GSO, the kernel hands large segments to the NIC and libpcap sees them first.
+  answer:
+  - D
+  explanation: Capturing on the host itself is affected by NIC offloads. Capturing on a SPAN or tap shows the real on-wire
+    packets.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0020
+  difficulty: hard
+  type: multiple
+  question: Which pair of capture points gives tcpdump visibility of traffic between two hosts on the same switch VLAN when
+    the analyst's sensor is on a different port? (Choose two.)
+  choices:
+  - id: A
+    text: Running tcpdump in promiscuous mode on the sensor's normal access port
+    explanation: Incorrect. A switch forwards unicast only to the destination port, so promiscuous mode alone does not help.
+  - id: B
+    text: A SPAN (port mirroring) session copying the hosts' ports to the sensor port
+    explanation: Correct. SPAN sends copies of the traffic to the sensor.
+  - id: C
+    text: Enabling -n on the sensor so it can see other hosts
+    explanation: Incorrect. -n only disables name resolution.
+  - id: D
+    text: A network TAP inline on one host's link connected to the sensor
+    explanation: Correct. A TAP passively copies the traffic of the link.
+  - id: E
+    text: Increasing the snap length to 262144 bytes
+    explanation: Incorrect. Snap length affects bytes per packet, not which packets arrive.
+  answer:
+  - B
+  - D
+  explanation: Switches isolate unicast traffic; capture requires SPAN/RSPAN/ERSPAN or a TAP to deliver copies to the sensor.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0021
+  difficulty: hard
+  type: single
+  question: 'A tcpdump output line reads: "IP 10.2.2.2 > 10.3.3.3: ICMP echo request, id 1, seq 7, length 1480". Hundreds
+    appear per second, and the payload repeats the same bytes. What should the analyst investigate first?'
+  choices:
+  - id: A
+    text: A normal traceroute run by an administrator on the 10.3.3.3 server to test path MTU
+    explanation: Incorrect. Traceroute uses few probes with increasing TTL.
+  - id: B
+    text: An ARP spoofing attack, because ICMP is a layer 2 protocol
+    explanation: Incorrect. ICMP is layer 3; ARP spoofing looks different.
+  - id: C
+    text: Possible ICMP tunneling or a ping flood from 10.2.2.2
+    explanation: Correct. Large, frequent echo requests can carry tunneled data or be a flood.
+  - id: D
+    text: DNS exfiltration, because echo requests carry DNS queries
+    explanation: Incorrect. Echo requests are not DNS queries.
+  answer:
+  - C
+  explanation: tcpdump reveals packet size, rate and payload, which helps distinguish normal ping from flooding or covert
+    channels; repeated identical bytes favor a flood, varied data favors tunneling.
+  references: *id001
+  source: original
+- id: ccnacbr-200-201-v1.2-2.2.a-q0022
+  difficulty: hard
+  type: single
+  question: Why does a pcap captured on a Linux host with "tcpdump -i any" lack Ethernet MAC addresses?
+  choices:
+  - id: A
+    text: tcpdump always strips MAC addresses to protect privacy unless -X is set
+    explanation: Incorrect. There is no such default.
+  - id: B
+    text: The "any" device uses a cooked link-layer header without the real MAC header
+    explanation: Correct. Linux SLL/SLL2 headers replace the Ethernet header for the any pseudo-device.
+  - id: C
+    text: MAC addresses are encrypted by the kernel before libpcap sees them
+    explanation: Incorrect. The kernel does not encrypt MACs.
+  - id: D
+    text: Ethernet frames never carry MAC addresses on virtual interfaces
+    explanation: Incorrect. Virtual Ethernet interfaces still use MAC addresses.
+  answer:
+  - B
+  explanation: Capture on a specific interface (-i eth0) when link-layer details such as MAC addresses matter.
+  references: *id001
+  source: original
