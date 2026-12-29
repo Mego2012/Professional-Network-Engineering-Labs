@@ -1,0 +1,566 @@
+certification: veeam-vmce-plus
+topic: '1.3'
+questions:
+- id: veeam-vmce-plus-1.3-q0001
+  difficulty: easy
+  type: single
+  question: What is the Veeam Software Appliance in VBR v13?
+  choices:
+  - id: A
+    text: A Linux-based backup server image with a Veeam-managed OS
+    explanation: Correct. It is deployed from Veeam media and runs VBR on Veeam JeOS.
+  - id: B
+    text: A hardware deduplication array sold by Veeam
+    explanation: Incorrect. It is software deployed on a server or VM.
+  - id: C
+    text: A Windows Server 2025 template with VBR and SQL Server preinstalled
+    explanation: Incorrect. The appliance is Linux-based, not Windows.
+  - id: D
+    text: A browser plug-in for the VBR web UI
+    explanation: Incorrect. It is a full backup server deployment option.
+  answer:
+  - A
+  explanation: Veeam JeOS, the operating system of the appliance, is built on Rocky Linux. Veeam manages the OS and its updates.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0002
+  difficulty: easy
+  type: single
+  question: Which of these is a documented installation source for the Veeam Software Appliance?
+  choices:
+  - id: A
+    text: A Docker container image
+    explanation: Incorrect. Container images are not a documented method for the appliance.
+  - id: B
+    text: A PowerShell module from PSGallery
+    explanation: Incorrect. PowerShell modules do not install the appliance.
+  - id: C
+    text: An MSI package on Windows Server
+    explanation: Incorrect. MSI-based setup is the Windows installation, not the appliance.
+  - id: D
+    text: An ISO image
+    explanation: Correct. ISO installation is one of the documented methods; OVA, a Hyper-V template and Microsoft Marketplace
+      are the others.
+  answer:
+  - D
+  explanation: The appliance can be installed from ISO, OVA or a Hyper-V template, or deployed from Microsoft Marketplace.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0003
+  difficulty: easy
+  type: single
+  question: Which component do you use to configure the appliance OS (network, time, updates, logs) on a Veeam Software Appliance?
+  choices:
+  - id: A
+    text: The Windows Server Manager console
+    explanation: Incorrect. The appliance does not run Windows.
+  - id: B
+    text: Veeam Host Management
+    explanation: Correct. It has a web UI and a text-based UI (TUI) for appliance settings.
+  - id: C
+    text: Veeam ONE Client on a monitoring server
+    explanation: Incorrect. Veeam ONE monitors; it does not configure appliance OS settings.
+  - id: D
+    text: The Enterprise Manager Configuration tab
+    explanation: Incorrect. Enterprise Manager federates backup servers; it does not manage the appliance OS.
+  answer:
+  - B
+  explanation: Veeam Host Management configures backup servers and other components deployed from Veeam Software Appliance
+    and Veeam Infrastructure Appliance.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0004
+  difficulty: easy
+  type: single
+  question: Which two default accounts are created on a Veeam appliance when all accounts are configured during installation?
+  choices:
+  - id: A
+    text: veeamadmin and veeamroot
+    explanation: Incorrect. There is no veeamroot account.
+  - id: B
+    text: admin and auditor
+    explanation: Incorrect. These are not the appliance default account names.
+  - id: C
+    text: root and administrator
+    explanation: Incorrect. Users do not get an unrestricted root login on the appliance.
+  - id: D
+    text: veeamadmin and veeamso
+    explanation: Correct. veeamadmin is the Host Administrator; veeamso is the Security Officer.
+  answer:
+  - D
+  explanation: veeamso exists only if the Security Officer was configured in the Initial Configuration wizard; it can log
+    in only to the Host Management web UI.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0005
+  difficulty: easy
+  type: single
+  question: In the Help Center example URL for the Veeam Host Management web UI, which port is used?
+  choices:
+  - id: A
+    text: '''10443'''
+    explanation: Correct. The example is https://<appliance>:10443.
+  - id: B
+    text: '''6162'''
+    explanation: Incorrect. 6162 is the Veeam Data Mover port.
+  - id: C
+    text: '''9392'''
+    explanation: Incorrect. 9392 is the remote console port of the backup server.
+  - id: D
+    text: '''9443'''
+    explanation: Incorrect. 9443 is the Enterprise Manager web UI port.
+  answer:
+  - A
+  explanation: Host Management is reached in a browser on the appliance FQDN or IP and port 10443.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0006
+  difficulty: easy
+  type: single
+  question: What happens after three failed login attempts on a Veeam Host Management account?
+  choices:
+  - id: A
+    text: The password expires and must be changed by Veeam Support
+    explanation: Incorrect. Unlocking is done in the appliance, not by Veeam Support.
+  - id: B
+    text: The appliance reboots into maintenance mode
+    explanation: Incorrect. Failed logins do not restart the appliance.
+  - id: C
+    text: MFA is disabled for that account
+    explanation: Incorrect. MFA settings are not changed by failed logins.
+  - id: D
+    text: The account is locked
+    explanation: Correct. The documentation states accounts lock after three failed attempts.
+  answer:
+  - D
+  explanation: Locked users can be unlocked as described in the Unlocking Users section; resets that need approval involve
+    the Security Officer.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0007
+  difficulty: medium
+  type: single
+  question: Which statement about the Veeam Host Management TUI is correct?
+  choices:
+  - id: A
+    text: It is reached only from a physical or virtual remote console
+    explanation: Correct. You cannot log in to the TUI over SSH.
+  - id: B
+    text: It replaces the web UI for every appliance task once initial setup is complete
+    explanation: Incorrect. Some tasks are available only in the web UI, others only in the TUI.
+  - id: C
+    text: The Security Officer uses it to approve requests
+    explanation: Incorrect. The Security Officer works only in the web UI.
+  - id: D
+    text: It is available over SSH on port 22 by default
+    explanation: Incorrect. SSH access to the TUI is not supported.
+  answer:
+  - A
+  explanation: The TUI is a local console interface used for tasks such as network setup, time shift reset and root shell
+    access requests.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0008
+  difficulty: medium
+  type: single
+  question: A Host Administrator on an appliance with a Security Officer needs a root shell for troubleshooting. What is the
+    correct process?
+  choices:
+  - id: A
+    text: Enable root in the VBR console under Users and Roles
+    explanation: Incorrect. VBR roles do not grant OS root access.
+  - id: B
+    text: Log in over SSH as root with the veeamadmin password
+    explanation: Incorrect. Root shell is local only and veeamadmin has no root password.
+  - id: C
+    text: Boot the appliance from the installation ISO into single-user mode and reset root
+    explanation: Incorrect. This bypasses the supported process and is not the documented method.
+  - id: D
+    text: Request shell access, which the Security Officer must approve
+    explanation: Correct. Approved access lasts 8 hours from the first use of the shell.
+  answer:
+  - D
+  explanation: Without a Security Officer, Host Administrators have permanent TUI root shell access; with one, each session
+    needs an approved request.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0009
+  difficulty: medium
+  type: single
+  question: What does backup infrastructure lockdown restrict on a Veeam Software Appliance?
+  choices:
+  - id: A
+    text: Adding new Windows and Linux managed servers
+    explanation: Correct. It reduces the risk of attaching compromised servers.
+  - id: B
+    text: Changing the job retention setting
+    explanation: Incorrect. Retention changes are not what lockdown controls.
+  - id: C
+    text: Restoring files to the original location
+    explanation: Incorrect. Lockdown does not affect restores.
+  - id: D
+    text: Running backup jobs outside a defined window
+    explanation: Incorrect. Lockdown does not schedule jobs.
+  answer:
+  - A
+  explanation: Lockdown is enabled immediately by a Host Administrator. Disabling it (Revoke) requires Security Officer approval
+    when a Security Officer is configured.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0010
+  difficulty: medium
+  type: single
+  question: How does the appliance learn about available updates?
+  choices:
+  - id: A
+    text: Enterprise Manager pushes updates to the appliances
+    explanation: Incorrect. Enterprise Manager does not deliver appliance OS updates.
+  - id: B
+    text: Veeam Updater queries repository.veeam.com every 12 hours
+    explanation: Correct. Results are saved in the service database on the appliance.
+  - id: C
+    text: Windows Update downloads cumulative packages on Patch Tuesday each month
+    explanation: Incorrect. The appliance does not use Windows Update.
+  - id: D
+    text: The administrator uploads RPM files through SSH
+    explanation: Incorrect. Updates are managed by Veeam Updater, not manual RPM uploads.
+  answer:
+  - B
+  explanation: VBR also asks Veeam Updater to check during rescans, licence installation, manual checks and component upgrades.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0011
+  difficulty: medium
+  type: single
+  question: An appliance's licence has expired. What is the documented effect on updates?
+  choices:
+  - id: A
+    text: Updates continue from a community mirror until the licence is renewed
+    explanation: Incorrect. There is no such alternative repository.
+  - id: B
+    text: Update operations fail and the Updater UI is unavailable
+    explanation: Correct. A valid licence is required for updates.
+  - id: C
+    text: Updates continue for 30 days
+    explanation: Incorrect. No grace period is described for updates.
+  - id: D
+    text: Only security updates are installed
+    explanation: Incorrect. The documentation does not describe a security-only mode.
+  answer:
+  - B
+  explanation: The update page states that if the licence has expired or is not valid, update operations fail and the Veeam
+    Updater UI is unavailable.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0012
+  difficulty: medium
+  type: single
+  question: Which initial configuration method should you choose when there is no DHCP server in the appliance network?
+  choices:
+  - id: A
+    text: Enterprise Manager's appliance discovery wizard
+    explanation: Incorrect. Enterprise Manager does not configure appliances.
+  - id: B
+    text: The VBR console connected over TCP 9392
+    explanation: Incorrect. The console needs the appliance to be configured first.
+  - id: C
+    text: The text-based UI on the appliance console
+    explanation: Correct. The TUI is meant for networks without DHCP or browser access.
+  - id: D
+    text: The web UI with MFA, which assigns an address automatically
+    explanation: Incorrect. The web UI needs network access from a browser.
+  answer:
+  - C
+  explanation: Initial configuration can use the web UI (default, MFA mandatory for the host administrator), the TUI, or an
+    answer file through cloud-init for unattended installs.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0013
+  difficulty: medium
+  type: single
+  question: What is the minimum CPU and memory for a Veeam Software Appliance backup server outside very small environments?
+  choices:
+  - id: A
+    text: 2 vCPUs and 4 GB RAM
+    explanation: Incorrect. This is far below the documented minimum.
+  - id: B
+    text: 4 vCPUs and 8 GB RAM
+    explanation: Incorrect. This does not meet the documented minimum.
+  - id: C
+    text: 8 vCPUs and 16 GB RAM
+    explanation: Correct. 20 GB RAM is recommended, plus 500 MB per concurrent job.
+  - id: D
+    text: 16 vCPUs and 64 GB RAM
+    explanation: Incorrect. This is more than the minimum; it is not the documented value.
+  answer:
+  - C
+  explanation: For small environments with up to 5 workloads, 6 vCPUs and 16 GB RAM are sufficient. Two disks of at least
+    240 GB each are needed.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0014
+  difficulty: medium
+  type: single
+  question: Which statement about the disks of a Veeam Software Appliance is correct?
+  choices:
+  - id: A
+    text: Two disks of at least 240 GB each are needed
+    explanation: Correct. Disk 1 holds the OS, VBR, database and cache; Disk 2 holds catalogs and backups.
+  - id: B
+    text: Extra disks are ignored and must be added later as separate repositories
+    explanation: Incorrect. Extra disks are joined with Disk 2 into one LVM spanned volume.
+  - id: C
+    text: Disks must be presented over iSCSI during deployment
+    explanation: Incorrect. During deployment only local disks and hardware RAID are supported.
+  - id: D
+    text: A single 60 GB disk is enough for all roles
+    explanation: Incorrect. The documentation requires two disks with larger minimums.
+  answer:
+  - A
+  explanation: The appliance automatically chooses an SSD over an HDD and the smaller disk for the system. FC and iSCSI can
+    be added after deployment.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0015
+  difficulty: medium
+  type: single
+  question: Where does a Host Administrator create a support bundle on the appliance?
+  choices:
+  - id: A
+    text: TUI root shell, then a tar archive of the whole file system copied over SCP
+    explanation: Incorrect. This is neither needed nor the documented process.
+  - id: B
+    text: Host Management web UI, Logs and Services, Create support bundle
+    explanation: Correct. The bundle can include the configuration database, application and appliance logs.
+  - id: C
+    text: Enterprise Manager, Reports, Audit export
+    explanation: Incorrect. Audit reports are not support bundles.
+  - id: D
+    text: VBR console, Files view, copy /var/log
+    explanation: Incorrect. Copying folders manually is not the documented bundle method.
+  answer:
+  - B
+  explanation: After the archive is ready you download it and attach it to the support case. You can then remove it from the
+    server.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0016
+  difficulty: hard
+  type: multiple
+  question: A Security Officer logs in to Host Management for the first time. Which items must be set during this first login?
+    (Choose two.)
+  choices:
+  - id: A
+    text: The SMTP server for job notifications
+    explanation: Incorrect. Notifications are configured in VBR, not at first Security Officer login.
+  - id: B
+    text: The immutability period of the default repository
+    explanation: Incorrect. Repository settings are configured in VBR.
+  - id: C
+    text: A new IP address for the appliance
+    explanation: Incorrect. Network settings belong to the Host Administrator.
+  - id: D
+    text: A new password of at least 15 characters
+    explanation: Correct. The Security Officer password must meet the 15-character policy.
+  - id: E
+    text: A configuration backup passphrase
+    explanation: Correct. It adds protection for sensitive data in encrypted configuration backups.
+  answer:
+  - D
+  - E
+  explanation: At first login the Security Officer sets a new password, configures MFA (unless disabled), saves a recovery
+    token and sets the configuration backup passphrase.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two operations require Security Officer approval on an appliance that has a Security Officer configured?
+    (Choose two.)
+  choices:
+  - id: A
+    text: Starting a configuration restore in Host Management
+    explanation: Correct. Restore is enabled after the Security Officer approves.
+  - id: B
+    text: Enabling backup infrastructure lockdown
+    explanation: Incorrect. Enabling lockdown takes effect immediately.
+  - id: C
+    text: Disabling backup infrastructure lockdown
+    explanation: Correct. Revoking lockdown waits for approval.
+  - id: D
+    text: Viewing the appliance overview page
+    explanation: Incorrect. Viewing status is a normal Host Administrator task.
+  - id: E
+    text: Running a scheduled backup job
+    explanation: Incorrect. Normal job runs need no approval.
+  answer:
+  - A
+  - C
+  explanation: Security-sensitive changes such as revoking lockdown, root shell access and configuration restore are approved
+    by the Security Officer.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0018
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. Retention stopped on an appliance hardened repository. What must the administrator do?
+  exhibit: |
+    Job session warning:
+      Retention is blocked: time shift detected on the repository.
+    Repository was powered off for 3 days during a site move.
+  choices:
+  - id: A
+    text: Change the NTP server in the VBR console
+    explanation: Incorrect. NTP settings for the appliance are in Host Management, and the block remains.
+  - id: B
+    text: Use Reset time shift protection in the TUI Host configuration menu
+    explanation: Correct. This returns the appliance to normal operation.
+  - id: C
+    text: Disable immutability in the repository settings and re-enable it
+    explanation: Incorrect. Changing immutability does not clear the time shift block.
+  - id: D
+    text: Delete the .veeam.N.lock files from the backup folder
+    explanation: Incorrect. Lock files must not be removed; this is not the documented fix.
+  answer:
+  - B
+  explanation: If the repository is shut down for more than 24 hours, retention is blocked. On Veeam appliances, the reset
+    is done in the Host Management TUI.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0019
+  difficulty: hard
+  type: single
+  question: An administrator wants to restore a configuration backup onto a new Veeam Software Appliance. Which statement
+    is correct?
+  choices:
+  - id: A
+    text: The Security Officer passphrase is not needed on the target
+    explanation: Incorrect. If the source had a Security Officer, the target needs the passphrase.
+  - id: B
+    text: The restore runs in the VBR console without any request
+    explanation: Incorrect. On the appliance, a request is submitted in Host Management first.
+  - id: C
+    text: The configuration backup must be encrypted
+    explanation: Correct. Unencrypted configuration backups are not supported for this restore.
+  - id: D
+    text: Any v12 configuration backup can be restored directly
+    explanation: Incorrect. A v13 backup server restores configuration backups created with v13 only.
+  answer:
+  - C
+  explanation: Restores on the appliance are started from Host Management, Backup Infrastructure, Configuration Restore. A
+    Security Officer approves when configured.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0020
+  difficulty: hard
+  type: single
+  question: A Host Administrator forgot their password and clicks "Forgot password?" on the Host Management login page. Which
+    conditions must be met for a remote reset?
+  choices:
+  - id: A
+    text: The appliance must have SSH enabled for at least one account
+    explanation: Incorrect. SSH is not involved in remote resets.
+  - id: B
+    text: Veeam Support must first issue a one-time reset code bound to the appliance serial number
+    explanation: Incorrect. The documented process uses the Security Officer, not Veeam Support.
+  - id: C
+    text: The appliance must be joined to an Active Directory domain
+    explanation: Incorrect. Domain membership is not a condition.
+  - id: D
+    text: A Security Officer exists and remote resets are enabled in Password Policies
+    explanation: Correct. Both conditions are listed in the documentation.
+  answer:
+  - D
+  explanation: The Security Officer approves or declines remote password reset requests in the Host Management web UI.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0021
+  difficulty: hard
+  type: single
+  question: Why does the appliance design separate the Host Administrator and Security Officer roles?
+  choices:
+  - id: A
+    text: It allows the Host Administrator to have root in the TUI by default
+    explanation: Incorrect. With a Security Officer, root access requires approval.
+  - id: B
+    text: One stolen admin account cannot make security-sensitive changes alone
+    explanation: Correct. Sensitive actions need a second person.
+  - id: C
+    text: It is required for the appliance to join Active Directory
+    explanation: Incorrect. Domain membership is a separate setting.
+  - id: D
+    text: It lets the Security Officer run backup jobs while admins watch
+    explanation: Incorrect. The Security Officer approves requests; it does not run jobs.
+  answer:
+  - B
+  explanation: The Security Officer acts as a second control for actions such as root access, revoking lockdown and configuration
+    restore.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
+- id: veeam-vmce-plus-1.3-q0022
+  difficulty: medium
+  type: single
+  question: Which Help Center statement about MFA on a Veeam Software Appliance initial configuration is correct?
+  choices:
+  - id: A
+    text: MFA can never be enabled on Linux-based backup servers
+    explanation: Incorrect. MFA is supported and enforced for appliance accounts.
+  - id: B
+    text: MFA requires an external RADIUS server
+    explanation: Incorrect. MFA uses TOTP codes from an authenticator application.
+  - id: C
+    text: MFA is available only for the Security Officer account
+    explanation: Incorrect. The host administrator also uses MFA.
+  - id: D
+    text: MFA for the host administrator is mandatory in the web UI method
+    explanation: Correct. The TUI method allows configuring MFA later.
+  answer:
+  - D
+  explanation: If MFA for veeamadmin was skipped during installation, the user is prompted at first Host Management login
+    and cannot access VBR until it is configured.
+  references:
+  - https://helpcenter.veeam.com/docs/vbr/userguide/deployment_linux.html
+  - https://helpcenter.veeam.com/docs/vbr/userguide/hmc_about.html
+  source: original
