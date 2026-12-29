@@ -1,0 +1,45 @@
+id: secplus-lab-02-09-network-endpoint-attack-detection
+title: "Network, remote access, IoT/OT, wireless and endpoint attack detection with Suricata, tshark and endpoint events, plus a broken rule set"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.3 Describe threat vectors and sources (network, remote access, endpoint, USB, IoT, OT, signal)"
+  - "CompTIA Security+ SY0-801: 2.4.o Wireless and low-powered communications"
+  - "CompTIA Security+ SY0-801: 2.5 Given a scenario, analyze indicators of malicious activity"
+objectives:
+  - "comptia-security-plus-sy0-801:2.3.f"
+  - "comptia-security-plus-sy0-801:2.3.g"
+  - "comptia-security-plus-sy0-801:2.3.h"
+  - "comptia-security-plus-sy0-801:2.3.j"
+  - "comptia-security-plus-sy0-801:2.3.l"
+  - "comptia-security-plus-sy0-801:2.3.m"
+  - "comptia-security-plus-sy0-801:2.3.o"
+  - "comptia-security-plus-sy0-801:2.4.o"
+  - "comptia-security-plus-sy0-801:2.5.a"
+  - "comptia-security-plus-sy0-801:2.5.c"
+  - "comptia-security-plus-sy0-801:2.5.e"
+  - "comptia-security-plus-sy0-801:2.5.g"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+requirements:
+  - "Ubuntu Server 24.04 (free) with Suricata 7.x, tshark, jq, Python 3 + scapy"
+  - "Optional: Kali Linux (free) with tcpreplay to replay lan.pcap onto a mirrored lab segment"
+summary: >-
+  Generate a LAN capture (ARP spoofing, rogue DHCP, spoofed DNS, RDP brute force, VNC, SSHv1 downgrade, Telnet to
+  infrastructure, Modbus coil write, cleartext MQTT to the Internet, SMB worm fan-out, EICAR download, password
+  spraying, beacon) and an 802.11 capture (evil-twin beacon, deauthentication flood); detect them with Suricata rules
+  and tshark, correlate with endpoint events (malicious USB, LOLBins), and repair a handed-over rule set with six
+  planted faults.
+nodes:
+  - {name: SENSOR, type: server, image: "Ubuntu Server 24.04 (Suricata 7, tshark, jq, scapy)", role: "IDS 10.2.99.50; eth1 mirror/replay, no IP",
+     config: rules/lab.rules}
+  - {name: KALI, type: workstation, image: "Kali Linux (tcpreplay) - optional", role: "Replay host 10.2.10.70"}
+  - {name: SW1, type: switch, image: "GNS3 Ethernet switch / hypervisor internal network", role: "Lab segment with mirrored port"}
+links:
+  - {a: "SENSOR:eth0", b: "SW1:port1", subnet: "10.2.99.0/24"}
+  - {a: "SENSOR:eth1", b: "SW1:port2", note: "mirror/replay interface, no IP"}
+  - {a: "KALI:eth0", b: "SW1:port3", subnet: "10.2.10.0/24"}

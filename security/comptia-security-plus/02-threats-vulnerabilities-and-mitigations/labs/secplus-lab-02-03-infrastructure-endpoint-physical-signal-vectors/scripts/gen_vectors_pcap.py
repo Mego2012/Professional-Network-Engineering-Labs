@@ -42,7 +42,7 @@ def main() -> None:
                      IP(src=src, dst=dst) / TCP(sport=sp, dport=dp, flags="A", seq=1001, ack=5001),
                      IP(src=src, dst=dst) / TCP(sport=sp, dport=dp, flags="PA", seq=1001, ack=5001) / Raw(payload)]
     for i, p in enumerate(pkts):
-        p.time = 1797926400 + i * 0.5      # 2026-12-21 00:00:00 UTC
+        p.time = 1797811200 + i * 0.5      # 2026-12-21 00:00:00 UTC
     wrpcap(out, pkts)
     print(f"wrote {len(pkts)} packets / {len(FLOWS)} flows to {out}")
 
