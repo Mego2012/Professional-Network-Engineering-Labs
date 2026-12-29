@@ -1,0 +1,42 @@
+id: win-lab-06-06-04-dcr-design-and-vm-insights-operations
+title: "DCR Design and VM Insights Operations - Role-Based DCRs, XPath Cost Control, Policy Association, VM Insights for Arc and Four Tickets"
+track: windows-server
+module: 06-hybrid-and-azure/06-hybrid-security-and-monitoring
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 7.1.f Configure data collection rules for Azure Monitor; 7.1.h VM insights"
+  - "Confirm current objective wording on learn.microsoft.com"
+objectives:
+  - "az-802:7.1.f"
+  - "az-802:7.1.h"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "End state of lab 06-06-02 (workspace law-lab-06-06, AMA on SRV01 and VM-AZ01); DC01 and SRV02 onboarded to Azure Arc"
+  - "Azure subscription you own; cost drivers: Log Analytics ingestion (watch the Usage table), Azure Policy remediation is free"
+  - "Az PowerShell 12.x+ with Az.Monitor and Az.PolicyInsights"
+summary: >-
+  Replace the single basic DCR with role-based rules for domain controllers and file servers (XPath for the events that
+  matter, counters per role), associate them at scale with Azure Policy using tags, estimate and verify ingestion cost
+  with the Usage table, operate VM insights across Azure and Arc machines and close four tickets.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation + Azure Connected Machine agent", role: "DC, Arc, tag role=dc, 10.0.100.10"}
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 evaluation + Azure Connected Machine agent"
+    role: "File server, Arc, tag role=fileserver, 10.0.100.20"
+    config: scripts/New-LabRoleDcrs.ps1
+  - {name: SRV02, type: server, image: "Windows Server 2025 evaluation + Azure Connected Machine agent", role: "File server, Arc, 10.0.100.21"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "rg-lab-06-06-02 workspace, dcr-role-dc, dcr-role-fileserver, policy assignments, VM-AZ01"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "SRV02:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "LAB-SW:uplink", b: "AZURE:nat0", note: "outbound HTTPS 443 only"}
