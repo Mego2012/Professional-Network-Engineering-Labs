@@ -1,0 +1,39 @@
+{
+  "location": "westeurope",
+  "properties": {
+    "description": "win-lab-06-06-02: errors from System/Application and four core counters",
+    "dataSources": {
+      "windowsEventLogs": [
+        {
+          "name": "errorsAndCritical",
+          "streams": ["Microsoft-Event"],
+          "xPathQueries": [
+            "System!*[System[(Level=1 or Level=2)]]",
+            "Application!*[System[(Level=1 or Level=2)]]"
+          ]
+        }
+      ],
+      "performanceCounters": [
+        {
+          "name": "corePerf",
+          "streams": ["Microsoft-Perf"],
+          "samplingFrequencyInSeconds": 60,
+          "counterSpecifiers": [
+            "\\Processor(_Total)\\% Processor Time",
+            "\\Memory\\Available MBytes",
+            "\\LogicalDisk(_Total)\\% Free Space",
+            "\\Network Interface(*)\\Bytes Total/sec"
+          ]
+        }
+      ]
+    },
+    "destinations": {
+      "logAnalytics": [
+        { "name": "law", "workspaceResourceId": "WORKSPACE_RESOURCE_ID" }
+      ]
+    },
+    "dataFlows": [
+      { "streams": ["Microsoft-Event", "Microsoft-Perf"], "destinations": ["law"] }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+id: win-lab-06-06-02-ama-dcr-alerts-and-vm-insights
+title: "Azure Monitor Basics for Hybrid Servers - AMA, a Data Collection Rule with XPath, Heartbeat and CPU Alerts, VM Insights and Extension Checks"
+track: windows-server
+module: 06-hybrid-and-azure/06-hybrid-security-and-monitoring
+difficulty: beginner
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 7.1.f data collection rules; 7.1.g create alerts; 7.1.h VM insights"
+  - "Modern AZ-802 7.2.f troubleshoot VM and Azure Arc extension issues (confirm on learn.microsoft.com)"
+objectives:
+  - "az-802:7.1.f"
+  - "az-802:7.1.g"
+  - "az-802:7.1.h"
+  - "az-802:7.2.f"
+scope: modern
+platforms: [hyper-v, virtualbox, vmware-workstation]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Azure subscription you own; cost drivers: Log Analytics ingestion (a few hundred MB), one B2s VM, alert rules"
+  - "Windows Server 2025 evaluation (180-day, free) x2 - DC01 and SRV01 (Azure Arc-enabled, from lab 06-02-01)"
+  - "Az PowerShell 12.x+ including Az.Monitor, Az.OperationalInsights and Az.ConnectedMachine"
+summary: >-
+  Create a Log Analytics workspace and a data collection rule that collects System and Application errors (XPath)
+  and four performance counters, install the Azure Monitor Agent on an Arc-enabled server and an Azure VM and associate
+  the rule, build a heartbeat log alert and a CPU metric alert with an action group, enable VM insights and read
+  extension status and logs on both machine types.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS corp.example.com, 10.0.100.10"}
+  - name: SRV01
+    type: server
+    image: "Windows Server 2025 evaluation + Azure Connected Machine agent"
+    role: "Arc-enabled server with AMA, 10.0.100.20"
+    config: scripts/New-LabMonitoring.ps1
+  - {name: LAB-SW, type: switch, image: "Hyper-V external virtual switch", role: "10.0.100.0/24 with NAT"}
+  - name: AZURE
+    type: cloud
+    image: "Emulator NAT cloud to Microsoft Azure (learner subscription)"
+    role: "rg-lab-06-06-02: law-lab-06-06, dcr-windows-basic, VM-AZ01 (B2s, 10.6.1.4)"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "LAB-SW:uplink", b: "AZURE:nat0", note: "outbound HTTPS 443 only"}
