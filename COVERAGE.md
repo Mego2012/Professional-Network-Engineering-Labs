@@ -11,7 +11,7 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 115 | 115 | 115 | 115 | 0 | 134 | 2533 | **100.0%** | 0 of 134 labs emulator-tested |
 | [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 97 | 97 | 97 | 0 | 120 | 1968 | **100.0%** | 0 of 120 labs emulator-tested |
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 52 | 52 | 52 | 52 | 0 | 108 | 1060 | **100.0%** | 0 of 108 labs emulator-tested |
-| [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 0 | 0 | 0 | 0 | 117 | 4 | 0 | **0.0%** | 0 of 4 labs emulator-tested |
+| [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 161 | 161 | 161 | 161 | 0 | 57 | 3543 | **100.0%** | 0 of 57 labs emulator-tested |
 | [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 23 | 23 | 23 | 23 | 0 | 42 | 542 | **100.0%** | 0 of 42 labs emulator-tested |
 | [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 0 | 0 | 0 | 0 | 201 | 0 | 0 | **0.0%** | - |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 45 | 45 | 45 | 45 | 0 | 59 | 1007 | **100.0%** | 0 of 59 labs emulator-tested |
@@ -693,187 +693,187 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1** Describe the CIA triad | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2.a (1.2)** Network, endpoint, and application security systems | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2.b (1.2)** Agentless and agent-based protections | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2.c (1.2)** Legacy antivirus and antimalware | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2.d (1.2)** SIEM, SOAR, and log management | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2.e (1.2)** Container and virtual environments | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2.f (1.2)** Cloud security deployments | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.a (1.3)** Threat intelligence (TI) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.b (1.3)** Threat hunting | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.c (1.3)** Malware analysis | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.d (1.3)** Threat actor | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.e (1.3)** Run book automation (RBA) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.f (1.3)** Reverse engineering | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.g (1.3)** Sliding window anomaly detection | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.h (1.3)** Threat modeling | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.i (1.3)** DevSecOps | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.4.a (1.4)** Risk (risk scoring/risk weighting, risk reduction, risk assessment) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.4.b (1.4)** Threat | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.4.c (1.4)** Vulnerability | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.4.d (1.4)** Exploit | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.5** Describe the principles of the defense-in-depth strategy | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.6.a (1.6)** Discretionary access control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.6.b (1.6)** Mandatory access control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.6.c (1.6)** Nondiscretionary access control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.6.d (1.6)** Authentication, authorization, accounting | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.6.e (1.6)** Rule-based access control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.6.f (1.6)** Time-based access control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.6.g (1.6)** Role-based access control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.6.h (1.6)** Attribute-based access control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.7.a (1.7)** Attack vector | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.7.b (1.7)** Attack complexity | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.7.c (1.7)** Privileges required | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.7.d (1.7)** User interaction | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.7.e (1.7)** Scope | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.7.f (1.7)** Temporal metrics | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.7.g (1.7)** Environmental metrics | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.8** Identify the challenges of data visibility (network, host, and cloud) in detection | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.9** Identify potential data loss from traffic profiles | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.10** Interpret the 5-tuple approach to isolate a compromised host in a grouped set of logs | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.11** Compare rule-based detection vs. behavioral and statistical detection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1** Describe the CIA triad | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 5 (FIA) | 22 | ✅ |
+| **1.2.a (1.2)** Network, endpoint, and application security systems | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.2.b (1.2)** Agentless and agent-based protections | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.2.c (1.2)** Legacy antivirus and antimalware | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.2.d (1.2)** SIEM, SOAR, and log management | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.2.e (1.2)** Container and virtual environments | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.2.f (1.2)** Cloud security deployments | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.a (1.3)** Threat intelligence (TI) | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.b (1.3)** Threat hunting | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.c (1.3)** Malware analysis | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.d (1.3)** Threat actor | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.e (1.3)** Run book automation (RBA) | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.f (1.3)** Reverse engineering | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.g (1.3)** Sliding window anomaly detection | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.3.h (1.3)** Threat modeling | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.i (1.3)** DevSecOps | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.4.a (1.4)** Risk (risk scoring/risk weighting, risk reduction, risk assessment) | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.4.b (1.4)** Threat | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.4.c (1.4)** Vulnerability | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.4.d (1.4)** Exploit | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.5** Describe the principles of the defense-in-depth strategy | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.6.a (1.6)** Discretionary access control | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.6.b (1.6)** Mandatory access control | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.6.c (1.6)** Nondiscretionary access control | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.6.d (1.6)** Authentication, authorization, accounting | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.6.e (1.6)** Rule-based access control | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.6.f (1.6)** Time-based access control | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.6.g (1.6)** Role-based access control | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.6.h (1.6)** Attribute-based access control | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.7.a (1.7)** Attack vector | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.7.b (1.7)** Attack complexity | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.7.c (1.7)** Privileges required | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.7.d (1.7)** User interaction | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.7.e (1.7)** Scope | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.7.f (1.7)** Temporal metrics | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.7.g (1.7)** Environmental metrics | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.8** Identify the challenges of data visibility (network, host, and cloud) in detection | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.9** Identify potential data loss from traffic profiles | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.10** Interpret the 5-tuple approach to isolate a compromised host in a grouped set of logs | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.11** Compare rule-based detection vs. behavioral and statistical detection | [01-security-concepts](security/ccna-cybersecurity/01-security-concepts/README.md) | 4 (FIA) | 22 | ✅ |
 
 ### 2.0 Security Monitoring
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1** Compare attack surface and vulnerability | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.a (2.2)** TCP dump | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.2.b (2.2)** NetFlow | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.2.c (2.2)** Next-gen firewall | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.2.d (2.2)** Traditional stateful firewall | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.2.e (2.2)** Application visibility and control | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.2.f (2.2)** Web content filtering | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.2.g (2.2)** Email content filtering | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.3.a (2.3)** Access control list | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.b (2.3)** NAT/PAT | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.c (2.3)** Tunneling | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.d (2.3)** TOR | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.e (2.3)** Encryption | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.f (2.3)** P2P | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.g (2.3)** Encapsulation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.h (2.3)** Load balancing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.a (2.4)** Full packet capture | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.4.b (2.4)** Session data | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.4.c (2.4)** Transaction data | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.4.d (2.4)** Statistical data | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.4.e (2.4)** Metadata | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.4.f (2.4)** Alert data | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **2.5** Describe network attacks, such as protocol-based, denial of service, distributed denial of service, and man-in-the-middle | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6** Describe web application attacks, such as SQL injection, command injections, and cross-site scripting | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.7** Describe social engineering attacks (manual and generative AI) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.8** Describe endpoint-based attacks, such as buffer overflows, command and control (C2), malware, and ransomware | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.9** Describe evasion and obfuscation techniques, such as tunneling, encryption, and proxies | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.10** Describe the impact of certificates on security (includes PKI, public/private crossing the network, asymmetric/symmetric) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.11.a (2.11)** Cipher-suite | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.11.b (2.11)** X.509 certificates | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.11.c (2.11)** Key exchange | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.11.d (2.11)** Protocol version | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.11.e (2.11)** PKCS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1** Compare attack surface and vulnerability | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.2.a (2.2)** TCP dump | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.2.b (2.2)** NetFlow | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.2.c (2.2)** Next-gen firewall | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.2.d (2.2)** Traditional stateful firewall | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.2.e (2.2)** Application visibility and control | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.2.f (2.2)** Web content filtering | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 5 (FIA) | 22 | ✅ |
+| **2.2.g (2.2)** Email content filtering | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 5 (FIA) | 22 | ✅ |
+| **2.3.a (2.3)** Access control list | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.b (2.3)** NAT/PAT | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.c (2.3)** Tunneling | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.d (2.3)** TOR | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.e (2.3)** Encryption | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.3.f (2.3)** P2P | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.g (2.3)** Encapsulation | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.h (2.3)** Load balancing | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.a (2.4)** Full packet capture | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.4.b (2.4)** Session data | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.4.c (2.4)** Transaction data | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.4.d (2.4)** Statistical data | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.4.e (2.4)** Metadata | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.4.f (2.4)** Alert data | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 5 (FIA) | 22 | ✅ |
+| **2.5** Describe network attacks, such as protocol-based, denial of service, distributed denial of service, and man-in-the-middle | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.6** Describe web application attacks, such as SQL injection, command injections, and cross-site scripting | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.7** Describe social engineering attacks (manual and generative AI) | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.8** Describe endpoint-based attacks, such as buffer overflows, command and control (C2), malware, and ransomware | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 4 (FIA) | 22 | ✅ |
+| **2.9** Describe evasion and obfuscation techniques, such as tunneling, encryption, and proxies | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.10** Describe the impact of certificates on security (includes PKI, public/private crossing the network, asymmetric/symmetric) | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.11.a (2.11)** Cipher-suite | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.11.b (2.11)** X.509 certificates | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.11.c (2.11)** Key exchange | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.11.d (2.11)** Protocol version | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.11.e (2.11)** PKCS | [02-security-monitoring](security/ccna-cybersecurity/02-security-monitoring/README.md) | 3 (FIA) | 22 | ✅ |
 
 ### 3.0 Host-Based Analysis
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1.a (3.1)** Host-based intrusion detection | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.1.b (3.1)** Antimalware and antivirus | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.1.c (3.1)** Host-based firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.2** Identify components of an operating system (such as Windows and Linux) in a given scenario | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.a (3.3)** Assets | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.b (3.3)** Threat actor | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.c (3.3)** Indicators of compromise | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.d (3.3)** Indicators of attack | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.e (3.3)** Chain of custody | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.a (3.4)** Best evidence | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.b (3.4)** Corroborative evidence | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.c (3.4)** Indirect evidence | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.5** Interpret operating system, SIEM, SOAR platform, application, or command line logs to identify an event | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.7.a (3.6)** Hashes | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.7.b (3.6)** URLs | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.7.c (3.6)** Systems, events, and networking | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.a (3.1)** Host-based intrusion detection | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.1.b (3.1)** Antimalware and antivirus | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **3.1.c (3.1)** Host-based firewall | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.2** Identify components of an operating system (such as Windows and Linux) in a given scenario | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **3.3.a (3.3)** Assets | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.3.b (3.3)** Threat actor | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.3.c (3.3)** Indicators of compromise | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 5 (FIA) | 22 | ✅ |
+| **3.3.d (3.3)** Indicators of attack | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 5 (FIA) | 22 | ✅ |
+| **3.3.e (3.3)** Chain of custody | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.a (3.4)** Best evidence | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 5 (FIA) | 22 | ✅ |
+| **3.4.b (3.4)** Corroborative evidence | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 5 (FIA) | 22 | ✅ |
+| **3.4.c (3.4)** Indirect evidence | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 5 (FIA) | 22 | ✅ |
+| **3.5** Interpret operating system, SIEM, SOAR platform, application, or command line logs to identify an event | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 7 (FIA) | 22 | ✅ |
+| **3.7.a (3.6)** Hashes | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.7.b (3.6)** URLs | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.7.c (3.6)** Systems, events, and networking | [03-host-based-analysis](security/ccna-cybersecurity/03-host-based-analysis/README.md) | 3 (FIA) | 22 | ✅ |
 
 ### 4.0 Network Intrusion Analysis
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1.a (4.1)** IDS/IPS | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.b (4.1)** Firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.c (4.1)** Network application control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.d (4.1)** Proxy logs | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.e (4.1)** Antivirus | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.f (4.1)** Transaction data (NetFlow) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.a (4.2)** False positive | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.b (4.2)** False negative | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.c (4.2)** True positive | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.d (4.2)** True negative | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.e (4.2)** Benign | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.3** Compare deep packet inspection with packet filtering and stateful firewall operation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4** Compare inline traffic interrogation and taps or traffic monitoring | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5** Compare the characteristics of data obtained from taps or traffic monitoring and transactional data (NetFlow) in the analysis of network traffic | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.6** Extract files from a TCP stream when given a PCAP file and Wireshark | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.7.a (4.7)** Source address | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.7.b (4.7)** Destination address | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.7.c (4.7)** Source port | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.7.d (4.7)** Destination port | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.7.e (4.7)** Protocols | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.7.f (4.7)** Payloads | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.8.a (4.8)** Ethernet frame | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.8.b (4.8)** IPv4 | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.8.c (4.8)** IPv6 | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.8.d (4.8)** TCP | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.8.e (4.8)** UDP | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.8.f (4.8)** ICMP | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.8.g (4.8)** DNS | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.8.h (4.8)** SMTP/POP3/IMAP | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.8.i (4.8)** HTTP/HTTPS/HTTP2 | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.8.j (4.8)** ARP | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **4.9.a (4.9)** IP address (source / destination) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.9.b (4.9)** Client and server port identity | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.9.c (4.9)** Process (file or registry) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.9.d (4.9)** System (API calls) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.9.e (4.9)** Hashes | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.9.f (4.9)** URI / URL | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.10** Interpret basic regular expressions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.a (4.1)** IDS/IPS | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 5 (FIA) | 23 | ✅ |
+| **4.1.b (4.1)** Firewall | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 6 (FIA) | 22 | ✅ |
+| **4.1.c (4.1)** Network application control | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 5 (FIA) | 22 | ✅ |
+| **4.1.d (4.1)** Proxy logs | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.e (4.1)** Antivirus | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.1.f (4.1)** Transaction data (NetFlow) | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 6 (FIA) | 22 | ✅ |
+| **4.2.a (4.2)** False positive | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.2.b (4.2)** False negative | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.2.c (4.2)** True positive | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.2.d (4.2)** True negative | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.2.e (4.2)** Benign | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.3** Compare deep packet inspection with packet filtering and stateful firewall operation | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.4** Compare inline traffic interrogation and taps or traffic monitoring | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.5** Compare the characteristics of data obtained from taps or traffic monitoring and transactional data (NetFlow) in the analysis of network traffic | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.6** Extract files from a TCP stream when given a PCAP file and Wireshark | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.7.a (4.7)** Source address | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.7.b (4.7)** Destination address | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.7.c (4.7)** Source port | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.7.d (4.7)** Destination port | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.7.e (4.7)** Protocols | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.7.f (4.7)** Payloads | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.8.a (4.8)** Ethernet frame | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.8.b (4.8)** IPv4 | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.8.c (4.8)** IPv6 | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.8.d (4.8)** TCP | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.8.e (4.8)** UDP | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.8.f (4.8)** ICMP | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.8.g (4.8)** DNS | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.8.h (4.8)** SMTP/POP3/IMAP | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.8.i (4.8)** HTTP/HTTPS/HTTP2 | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.8.j (4.8)** ARP | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.9.a (4.9)** IP address (source / destination) | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.9.b (4.9)** Client and server port identity | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.9.c (4.9)** Process (file or registry) | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.9.d (4.9)** System (API calls) | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.9.e (4.9)** Hashes | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.9.f (4.9)** URI / URL | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.10** Interpret basic regular expressions | [04-network-intrusion-analysis](security/ccna-cybersecurity/04-network-intrusion-analysis/README.md) | 5 (FIA) | 22 | ✅ |
 
 ### 5.0 Security Policies and Procedures
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1.a (5.1)** Asset management | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.1.b (5.1)** Configuration management | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.1.c (5.1)** Mobile device management | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.1.d (5.1)** Patch management | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.1.e (5.1)** Vulnerability management | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.2** Describe the elements in an incident response plan as stated in NIST.SP800-61 | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3** Apply the incident handling process such as NIST.SP800-61 to an event | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4.a (5.4)** Preparation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4.b (5.4)** Detection and analysis | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4.c (5.4)** Containment, eradication, and recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4.d (5.4)** Post-incident analysis (lessons learned) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.a (5.5)** Preparation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.b (5.5)** Detection and analysis | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.c (5.5)** Containment, eradication, and recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.d (5.5)** Post-incident analysis (lessons learned) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.6.a (5.6)** Evidence collection order | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.6.b (5.6)** Data integrity | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.6.c (5.6)** Data preservation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.6.d (5.6)** Volatile data collection | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.7.a (5.7)** Total throughput | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.7.b (5.7)** Session duration | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.7.c (5.7)** Ports used | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.7.d (5.7)** Critical asset address space | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.8.a (5.8)** Listening ports | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.8.b (5.8)** Logged in users/service accounts | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.8.c (5.8)** Running processes | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.8.d (5.8)** Running tasks | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.8.e (5.8)** Applications | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.9.a (5.9)** PII | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.9.b (5.9)** PSI | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.9.c (5.9)** PHI | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.9.d (5.9)** Intellectual property | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.10** Classify intrusion events into categories as defined by security models, such as Cyber Kill Chain Model and Diamond Model of Intrusion | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.11** Describe the relationship of SOC metrics to scope analysis (time to detect, time to contain, time to respond, time to control) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.a (5.1)** Asset management | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.b (5.1)** Configuration management | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.c (5.1)** Mobile device management | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.d (5.1)** Patch management | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.e (5.1)** Vulnerability management | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.2** Describe the elements in an incident response plan as stated in NIST.SP800-61 | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.3** Apply the incident handling process such as NIST.SP800-61 to an event | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 4 (FIA) | 22 | ✅ |
+| **5.4.a (5.4)** Preparation | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.4.b (5.4)** Detection and analysis | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.4.c (5.4)** Containment, eradication, and recovery | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.4.d (5.4)** Post-incident analysis (lessons learned) | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.5.a (5.5)** Preparation | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.5.b (5.5)** Detection and analysis | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.5.c (5.5)** Containment, eradication, and recovery | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.5.d (5.5)** Post-incident analysis (lessons learned) | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.6.a (5.6)** Evidence collection order | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.6.b (5.6)** Data integrity | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.6.c (5.6)** Data preservation | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.6.d (5.6)** Volatile data collection | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.7.a (5.7)** Total throughput | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.7.b (5.7)** Session duration | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.7.c (5.7)** Ports used | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.7.d (5.7)** Critical asset address space | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.8.a (5.8)** Listening ports | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.8.b (5.8)** Logged in users/service accounts | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.8.c (5.8)** Running processes | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.8.d (5.8)** Running tasks | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.8.e (5.8)** Applications | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.9.a (5.9)** PII | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.9.b (5.9)** PSI | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.9.c (5.9)** PHI | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.9.d (5.9)** Intellectual property | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.10** Classify intrusion events into categories as defined by security models, such as Cyber Kill Chain Model and Diamond Model of Intrusion | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.11** Describe the relationship of SOC metrics to scope analysis (time to detect, time to contain, time to respond, time to control) | [05-security-policies-and-procedures](security/ccna-cybersecurity/05-security-policies-and-procedures/README.md) | 3 (FIA) | 22 | ✅ |
 
 <a id="ccst-cybersecurity-100-160"></a>
 
