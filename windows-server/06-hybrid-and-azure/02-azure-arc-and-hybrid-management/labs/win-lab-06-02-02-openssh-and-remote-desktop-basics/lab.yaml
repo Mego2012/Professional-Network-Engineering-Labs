@@ -1,0 +1,53 @@
+id: win-lab-06-02-02-openssh-and-remote-desktop-basics
+title: OpenSSH and Remote Desktop Basics on Windows Server 2025 - Keys, Default Shell, NLA and Scoped Firewall Rules
+track: windows-server
+module: 06-hybrid-and-azure/02-azure-arc-and-hybrid-management
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "AZ-802: Configure and manage remote Secure Shell (SSH)"
+  - "AZ-802: Configure and manage remote desktop access"
+objectives:
+  - "az-802:2.1.c"
+  - "az-802:2.1.d"
+scope: modern
+platforms: [gns3, hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: fundamentals
+requirements:
+  - "Windows Server 2025 evaluation (180 days) for DC01 and SRV-MGT01"
+  - "Windows 11 Enterprise evaluation (90 days) for CL01 (built-in OpenSSH client and mstsc)"
+  - "Domain corp.example.com from win-lab-02-01 (or any lab forest)"
+  - "Hyper-V, VMware Workstation Pro (free) or VirtualBox (free); about 10 GB RAM; no Azure subscription needed"
+  - "Not CML-Free compatible in practice: Cisco CML ships no Windows images"
+summary: >-
+  Enable the preinstalled OpenSSH server on Windows Server 2025, restrict it to the management subnet and the
+  OpenSSH Users group, set PowerShell as the default shell and log on with an Ed25519 key as a standard user and as an
+  administrator (administrators_authorized_keys with the correct ACL). Then enable Remote Desktop with NLA, grant a
+  support group through Remote Desktop Users instead of Administrators and read the RDP logon events.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS - 10.0.100.10"
+  - name: SRV-MGT01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation, CORP member"
+    os: "Windows Server 2025"
+    role: "Managed server, sshd + RDP - 10.0.100.32"
+    config: scripts/Enable-LabRemoteAccess.ps1
+  - name: CL01
+    type: workstation
+    image: "Windows 11 Enterprise 24H2/25H2 (evaluation), CORP member"
+    os: "Windows 11"
+    role: "Admin workstation with ssh, ssh-keygen, mstsc - 10.0.100.50"
+    config: scripts/Test-LabRemoteAccess.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch / VMware VMnet / VirtualBox internal network"
+    role: "10.0.100.0/24, gateway 10.0.100.1"
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-MGT01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
