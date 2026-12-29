@@ -1,0 +1,53 @@
+id: win-lab-06-02-06-hybrid-runbook-worker-operations
+title: Hybrid Runbook Worker Operations - Extension-Based Worker on an Arc Server, Credential Assets, Webhooks and an Update Manager Pre-Event
+track: windows-server
+module: 06-hybrid-and-azure/02-azure-arc-and-hybrid-management
+difficulty: intermediate
+estimated_time_minutes: 210
+exam_mapping:
+  - "AZ-802: Create and run Azure Automation runbooks"
+  - "AZ-802: Deploy Azure services with VM extensions on non-Azure machines"
+  - "AZ-802: Manage updates by using Azure Update Manager (pre/post events)"
+objectives:
+  - "az-802:2.2.e"
+  - "az-802:2.2.c"
+  - "az-802:2.2.d"
+scope: modern
+platforms: [hyper-v, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Azure subscription you own; Automation job minutes and hybrid worker usage may be billed beyond free allowances - small for one lab day"
+  - "Automation account aa-lab-ops from win-lab-06-02-03 (or create it with that lab's script)"
+  - "SRV-ARC01 domain-joined and Arc-enabled (win-lab-06-02-01 procedure); DC01 with RSAT AD module on SRV-ARC01"
+  - "Az PowerShell (Az.Automation, Az.ConnectedMachine) on the admin PC; Hyper-V or VirtualBox with Windows Server 2025 evaluation VMs"
+  - "Not CML-Free compatible: no Windows images"
+summary: >-
+  Turn an Arc-enabled server into an extension-based Hybrid Runbook Worker, run a runbook that restarts an allow-listed
+  service locally and reads Active Directory with a credential asset, expose it through an expiring webhook, wire it as
+  a pre-maintenance event of an Update Manager schedule, then fix four injected faults with measurable success criteria.
+nodes:
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 - DC from win-lab-02-01"
+    os: "Windows Server 2025"
+    role: "DC/DNS, account svc-aa-reader for the credential asset - 10.0.100.10"
+  - name: SRV-ARC01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation, CORP member, Arc-enabled"
+    os: "Windows Server 2025"
+    role: "Hybrid Runbook Worker (HybridWorkerForWindows extension), RSAT-AD-PowerShell - 10.0.100.31"
+    config: scripts/Restart-LabServiceOnWorker.runbook.ps1
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V internal vSwitch with NAT / VirtualBox NAT Network"
+    role: "10.0.100.0/24, NAT gateway 10.0.100.1"
+  - name: AZURE
+    type: cloud
+    image: "Azure - aa-lab-ops (hybrid worker group hwg-lab), webhook, maintenance configuration"
+    role: "Jobs queued to the worker over outbound 443"
+    config: scripts/New-LabHybridWorkerGroup.ps1
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-ARC01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "AZURE:port0", b: "LAB-SW:port3", note: "NAT uplink - outbound 443 only"}
