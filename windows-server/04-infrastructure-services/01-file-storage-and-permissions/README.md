@@ -13,6 +13,7 @@
 - Use FSRM for quotas (hard/soft, templates, auto-apply), file screens and storage reports.
 - Build resilient storage with Storage Spaces (simple, mirror, parity; thin provisioning; tiers) and choose NTFS vs ReFS.
 - Enable and monitor Data Deduplication.
+- Configure disks and volumes: MBR/GPT, basic vs dynamic, partitions, mount points, extend/shrink, VHD(X) attach, sector sizes and allocation unit size (AZ-802 5.3.a).
 - Harden SMB (disable SMB1, signing, encryption, SMB over QUIC awareness).
 
 ## Exam Mapping
@@ -21,6 +22,7 @@
 |---|---|---|
 | Legacy — MCSA 70-740 (retired 2021-01-31) | Implement storage solutions: disks and volumes, Storage Spaces, data deduplication; 70-742 / 70-740 share/NTFS permissions | Historical mapping |
 | Modern — AZ-802 *Windows Server Administrator Associate* | Manage storage and file services: configure file shares, SMB, NTFS/ReFS, Storage Spaces, deduplication, FSRM; hybrid file services (Azure File Sync) | Confirm current objective wording on learn.microsoft.com |
+| Modern — AZ-802 5.2.a, 5.2.b, 5.3.a, 5.3.b, 5.3.e, 5.3.h | Share access, FSRM, disks and volumes, Storage Spaces, deduplication, NTFS/ReFS | Labs 04-01-04 (intermediate) and 04-01-05 (advanced) add day-2 and incident practice |
 
 ## Key Concepts
 
@@ -80,6 +82,24 @@ The **Effective Access** tab (Advanced Security Settings) evaluates a user or co
 
 FSRM quotas are measured on the **physical size on disk** of files below the path, by folder, independently of the user; NTFS disk quotas (legacy) are per user per volume.
 
+### Disks, partitions and volumes (AZ-802 5.3.a)
+
+| Decision | Options | Guidance |
+|---|---|---|
+| Partition style | **GPT** (128 partitions, > 2 TiB, CRC-protected header copies) · MBR (4 primary, 2 TiB limit) | GPT for every data disk; MBR only for legacy BIOS boot disks |
+| Disk type | **Basic** · Dynamic (deprecated for new designs) | Use basic disks; resiliency comes from Storage Spaces, not dynamic-disk RAID |
+| Disk state | Online/Offline, read-only; SAN policy (`Get-StorageSetting`) decides whether new shared disks come online | `Set-Disk -IsOffline $false -IsReadOnly $false` |
+| Allocation unit size | 4 KB default; 64 KB for Hyper-V/SQL/backup volumes (fewer, larger clusters) | Chosen at format time only |
+| Sector size | 512n / 512e / 4Kn | Storage Replica and some apps need matching logical sector sizes |
+| Access paths | Drive letter or **mount point** (empty NTFS/ReFS folder) | Mount points avoid running out of letters and keep paths stable |
+| Size changes | `Resize-Partition` (extend online into contiguous free space; shrink limited by unmovable files) | Extend after growing the VHDX/LUN; `Update-HostStorageCache` / `Update-Disk` to see the new size |
+| Virtual disks | VHD (2 TB), **VHDX** (64 TB, 4K-aware, resilient metadata) — `Mount-VHD` / `Mount-DiskImage`, `New-VHD` | Attach for data exchange or test volumes |
+
+Common workflow: `Get-Disk` → `Initialize-Disk -PartitionStyle GPT` → `New-Partition -UseMaximumSize -AssignDriveLetter`
+(or `Add-PartitionAccessPath -AccessPath E:\Mounts\Data`) → `Format-Volume -FileSystem ReFS -AllocationUnitSize 65536`.
+Diagnostics: `Get-Volume` (*HealthStatus*), `Repair-Volume -Scan / -SpotFix` (NTFS), `chkdsk`, `Get-PhysicalDisk`
+reliability counters (`Get-StorageReliabilityCounter`).
+
 ### Storage Spaces
 
 | Resiliency | Min disks | Tolerates | Capacity efficiency |
@@ -108,6 +128,13 @@ Pool → virtual disk (fixed or thin, optionally tiered SSD/HDD) → partition �
 ### Data Deduplication
 
 Variable-size chunking (32–128 KB) with compression; optimized files become reparse points pointing to a chunk store in `System Volume Information`. Usage types: **Default** (general file server), **HyperV** (VDI), **Backup** (virtualized backup targets). Jobs: Optimization, GarbageCollection, Scrubbing, Unoptimization. Not for system/boot volumes, or files that change constantly (running VMs outside VDI, SQL data files).
+
+Dedup settings worth knowing: `Set-DedupVolume -MinimumFileAgeDays` (files younger than this are skipped — `0` for
+labs), `-ExcludeFolder` / `-ExcludeFileType`, `-OptimizeInUseFiles` and `-OptimizePartialFiles` (HyperV usage);
+schedules with `Get-DedupSchedule` / `New-DedupSchedule` (background optimisation runs at low priority, throughput
+jobs on a schedule); status with `Get-DedupStatus` (*SavedSpace*, *OptimizedFilesCount*, *InPolicyFilesCount*) and the
+`Microsoft-Windows-Deduplication/Operational` log. If the chunk store fills the volume, run **GarbageCollection** after
+deleting data; `Start-DedupJob -Type Unoptimization` needs enough free space to rehydrate every file.
 
 ## Configuration Reference
 
@@ -262,6 +289,22 @@ Permissions are granted once to domain local resource groups; role membership ch
 
 </details>
 
+**Q10.** You extended a VHDX from 100 GB to 150 GB on the host, but `Get-Volume` in the guest still shows 100 GB. What two steps are missing?
+
+<details><summary>Answer</summary>
+
+Rescan so Windows sees the larger disk (`Update-HostStorageCache` or `Update-Disk`), then extend the partition into the new space with `Resize-Partition -Size (Get-PartitionSupportedSize ...).SizeMax`.
+
+</details>
+
+**Q11.** Deduplication is enabled on a new volume full of fresh files but `Get-DedupStatus` shows no savings after the optimisation job. Why?
+
+<details><summary>Answer</summary>
+
+Files younger than `MinimumFileAgeDays` (default 3) are not in policy. Lower it (for example 0 in a lab) or wait; then run `Start-DedupJob -Type Optimization`.
+
+</details>
+
 ## Labs
 
 | Lab | Level | Purpose |
@@ -269,6 +312,8 @@ Permissions are granted once to domain local resource groups; role membership ch
 | [win-lab-04-01-ntfs-fsrm-abe](labs/win-lab-04-01-ntfs-fsrm-abe/README.md) | Fundamentals | Mirrored ReFS Storage Space, AGDLP NTFS permissions, encrypted ABE shares, FSRM quotas and file screens, deduplication |
 | [win-lab-04-01-02-disks-fsrm-classification-smb-quic](labs/win-lab-04-01-02-disks-fsrm-classification-smb-quic/README.md) | Intermediate | Disks/volumes and mount points, FSRM classification + file management task + reports, shadow copies, SMB hardening and SMB over QUIC through an IOSv edge |
 | [win-lab-04-01-03-access-denied-hunt-acl-smb-audit](labs/win-lab-04-01-03-access-denied-hunt-acl-smb-audit/README.md) | Advanced | Six-fault access-denied hunt: protected ACL, orphaned owner, broken AGDLP chain, share layer, SMB encryption vs legacy client, file-access auditing |
+| [win-lab-04-01-04-storage-spaces-dedup-and-share-access](labs/win-lab-04-01-04-storage-spaces-dedup-and-share-access/README.md) | Intermediate | Tiered mirror and thin parity Storage Spaces, pool growth, dedup tuning and schedules, share access (permissions, ABE, caching, hidden shares) with four tickets |
+| [win-lab-04-01-05-file-server-capacity-incident](labs/win-lab-04-01-05-file-server-capacity-incident/README.md) | Advanced | Capacity incident: failed pool disk, exhausted thin pool, dedup chunk store and GC, FSRM hard-quota blocks, wrong file system/allocation unit for a VHDX volume, mount-point loss |
 
 Related: [DFS Namespaces and Replication](../02-dfs-namespaces-and-replication/README.md), [OUs, users and groups](../../02-active-directory/02-ous-users-and-groups/README.md).
 
@@ -287,3 +332,8 @@ Related: [DFS Namespaces and Replication](../02-dfs-namespaces-and-replication/R
 **ABE** يخفي المجلدات التي لا يملك المستخدم صلاحية قراءتها. **FSRM** يوفر حصص تخزين (hard تمنع الكتابة وsoft للمراقبة فقط) وقوالب وauto-apply للمجلدات الشخصية، وfile screens لمنع أنواع ملفات مثل الصوت والفيديو والملفات التنفيذية.
 
 **Storage Spaces** يجمع الأقراص في pool وينشئ أقراصاً افتراضية mirror أو parity، و**ReFS** مناسب لملفات Hyper-V والنسخ الاحتياطي بفضل block cloning وintegrity streams. **Data Deduplication** يوفر المساحة بتقسيم الملفات إلى أجزاء مشتركة. يجب تعطيل SMB1 وتفعيل التوقيع والتشفير في SMB.
+
+**الأقراص والحجوم (5.3.a):** نستخدم GPT والأقراص الأساسية (basic) لكل أقراص البيانات، ونختار حجم وحدة التخصيص عند التهيئة
+(64 KB لملفات Hyper-V والنسخ الاحتياطي)، ونستعمل نقاط التحميل (mount points) بدلاً من الأحرف عند الحاجة، ونوسّع الحجم بعد
+تكبير القرص الافتراضي بالأمر `Resize-Partition`. ولإزالة التكرار نضبط `MinimumFileAgeDays` والاستثناءات والجداول، ونشغّل
+GarbageCollection بعد حذف البيانات لاستعادة المساحة.

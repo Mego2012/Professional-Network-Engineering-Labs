@@ -1,0 +1,41 @@
+id: win-lab-04-01-04-storage-spaces-dedup-and-share-access
+title: "Storage Spaces, Deduplication and Share Access in Operation - Tiered Mirror, Thin Parity, Pool Growth, Dedup Tuning and Four Tickets"
+track: windows-server
+module: 04-infrastructure-services/01-file-storage-and-permissions
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "Modern AZ-802 5.2.a Configure access to Windows Server file shares; 5.3.b Configure and manage Storage Spaces"
+  - "Modern AZ-802 5.3.e Configure Data Deduplication; 5.3.a Configure disks and volumes (confirm on learn.microsoft.com)"
+  - "Legacy MCSA 70-740 (retired 2021-01-31): Storage Spaces, deduplication"
+objectives:
+  - "az-802:5.2.a"
+  - "az-802:5.3.a"
+  - "az-802:5.3.b"
+  - "az-802:5.3.e"
+scope: modern
+platforms: [hyper-v, vmware-workstation, virtualbox]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) x2 (DC01, SRV-FS02) and Windows 11 Enterprise evaluation (CL01)"
+  - "Six 10 GB VHDX for SRV-FS02 (two tagged SSD, three HDD, one spare for pool growth)"
+  - "Hypervisor: Hyper-V, VMware Workstation or VirtualBox"
+summary: >-
+  On a standalone file server build a pool with media types, a fixed tiered mirror space for active projects and a thin
+  parity space for archives, grow the pool, tune deduplication (usage type, file age, exclusions, schedules) and publish
+  shares with ABE, caching and hidden admin shares; then close four tickets about dedup savings, a full thin pool, share
+  access and offline caching against measurable criteria.
+nodes:
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "DC, DNS, 10.0.100.10"}
+  - name: SRV-FS02
+    type: server
+    image: "Windows Server 2025 evaluation + 6 x 10 GB VHDX"
+    role: "File server, pool Pool1, Projects (tiered mirror) and Archive (thin parity), 10.0.100.41"
+    config: scripts/New-LabTieredSpaces.ps1
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Client, 10.0.100.50"}
+  - {name: LAB-SW, type: switch, image: "Hyper-V private virtual switch", role: "10.0.100.0/24"}
+links:
+  - {a: "DC01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV-FS02:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "CL01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
