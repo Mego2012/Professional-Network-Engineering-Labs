@@ -1,0 +1,51 @@
+id: win-lab-06-04-02-rras-s2s-vpn-hybrid-dns
+title: "Windows Server RRAS Site-to-Site VPN to Azure with Hybrid DNS, Domain Join and Private Endpoint Resolution"
+track: windows-server
+module: 06-hybrid-and-azure/04-hybrid-networking
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "Modern AZ-802 4.1.d Configure DNS name resolution in a hybrid environment (confirm on learn.microsoft.com)"
+  - "Modern AZ-802 4.2.b Troubleshoot IP addressing in hybrid environments"
+objectives:
+  - "az-802:4.1.d"
+  - "az-802:4.2.b"
+scope: modern
+platforms: [hyper-v, physical]
+validation_status: static-review
+level: intermediate
+requirements:
+  - "Windows Server 2025 evaluation (180-day, free) for DC01 (AD DS + DNS), EDGE01 (RRAS, two NICs) and SRV01 on a Hyper-V host"
+  - "A public IPv4 address for EDGE01, or a router that forwards UDP 500 and 4500 to EDGE01's WAN NIC (Azure supports NAT traversal)"
+  - "Azure subscription you own; Az PowerShell (Az.Network, Az.DnsResolver, Az.Compute) and Bicep CLI on the workstation"
+  - "Cost drivers: VPN gateway VpnGw1AZ (hourly from creation, 30-45 min to deploy) + zone-redundant public IP, resolver endpoints, one VM, storage"
+  - "GNS3/CML can host the on-premises Windows VMs only with bring-your-own Windows images; Hyper-V is the reference platform"
+summary: >-
+  EDGE01 builds an IKEv2 tunnel to an Azure VPN gateway with a matching IPsec policy; the local network gateway and RRAS
+  routes carry 10.0.0.0/16 and 10.20.0.0/16. DC01 forwards Azure names and blob.core.windows.net to the resolver
+  inbound endpoint, the ruleset forwards corp.example.com to DC01, vm-az01 joins the domain over the VPN and SRV01
+  reaches a storage account through its private endpoint. Four injected faults with an answer key.
+nodes:
+  - name: AZURE
+    type: cloud
+    image: "Azure region"
+    role: "rg-lab-0604-02: vnet-hub, vgw-hub, lng-hq, cn-hq, dnspr-hub, rs-hub, storage + private endpoint 10.20.2.x"
+  - {name: VNET-HUB, type: switch, image: "Azure virtual network", role: "vnet-hub 10.20.0.0/16"}
+  - name: vm-az01
+    type: vm
+    image: "Windows Server 2025 Datacenter (Marketplace)"
+    role: "10.20.1.10, joined to corp.example.com"
+    config: scripts/azure-hub.bicep
+  - {name: HQ-SW, type: switch, image: "Hyper-V private/internal switch LAB-HQ", role: "HQ server LAN 10.0.100.0/24"}
+  - {name: DC01, type: server, image: "Windows Server 2025 evaluation", role: "AD DS + DNS 10.0.100.10", config: scripts/Set-LabHqDnsForwarders.ps1}
+  - {name: SRV01, type: server, image: "Windows Server 2025 evaluation", role: "Member server 10.0.100.20, gateway 10.0.100.1"}
+  - {name: EDGE01, type: server, image: "Windows Server 2025 evaluation (RRAS)", role: "LAN 10.0.100.1, WAN 203.0.113.10", config: scripts/Set-LabEdgeRras.ps1}
+  - {name: INET, type: switch, image: "Unmanaged switch (represents the Internet)", role: "EDGE01 WAN and the Azure front end"}
+links:
+  - {a: "DC01:Ethernet", b: "HQ-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "SRV01:Ethernet", b: "HQ-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "EDGE01:LAN", b: "HQ-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "EDGE01:WAN", b: "INET:port1", subnet: "203.0.113.0/24", note: "Public side; IKEv2 UDP 500/4500 to vgw-hub"}
+  - {a: "vm-az01:nic-vm-az01", b: "VNET-HUB:snet-servers", subnet: "10.20.1.0/24"}
+  - {a: "VNET-HUB:GatewaySubnet", b: "INET:port2", note: "vgw-hub public IP (shown as 198.51.100.30)"}
+  - {a: "INET:uplink", b: "AZURE:nat0", note: "Emulator NAT cloud standing in for the Internet path to Azure"}
