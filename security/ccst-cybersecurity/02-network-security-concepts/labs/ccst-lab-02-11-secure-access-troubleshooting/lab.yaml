@@ -1,0 +1,38 @@
+id: ccst-lab-02-11-secure-access-troubleshooting
+title: "Secure access troubleshooting: six layered faults across routing, NAT, ACL order, wildcards, stateless return traffic, IPv6 and IKEv2"
+track: security
+module: 02-network-security-concepts
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.2 Explain how network addresses impact network security (NAT, IPv4/IPv6, CIDR)"
+  - "CCST Cybersecurity 100-160: 2.5 Implement secure access technologies (ACL, firewall, VPN)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.2"
+  - "ccst-cybersecurity-100-160:2.5"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference image, licensed) or IOL-XE in CML-Free (free, 5 nodes) with IKEv2/IPsec"
+  - "Ubuntu Server 24.04 LTS (free) for SRV1 with nginx and openssh-server"
+  - "Ubuntu 24.04 or Alpine Linux (free) for PC-BR with netcat-openbsd, curl and traceroute"
+  - "One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x"
+summary: >-
+  Start from broken HQ and branch router configurations and restore a written acceptance matrix with a test script:
+  a route that sends VPN traffic unencrypted through PAT, an IKEv2 DH-group mismatch, a broad deny above specific
+  permits, server replies blocked by a stateless ACL written in the wrong direction, a non-contiguous wildcard on the
+  VTY access list, and a missing IPv6 filter that exposes SSH from the Internet.
+nodes:
+  - {name: HQ-R1, type: router, image: "IOSv 15.9", role: "HQ edge, VPN, server ACLs", config: configs/final/HQ-R1.cfg}
+  - {name: BR-R1, type: router, image: "IOSv 15.9", role: "Branch edge, VPN, PAT", config: configs/final/BR-R1.cfg}
+  - {name: ISP, type: isp, image: "IOSv 15.9", role: "Provider and Internet host", config: configs/final/ISP.cfg}
+  - {name: SRV1, type: server, image: "Ubuntu Server 24.04 LTS", role: "HQ server 10.1.20.10"}
+  - {name: PC-BR, type: workstation, image: "Ubuntu 24.04 / Alpine Linux", role: "Branch admin 10.2.10.40", config: scripts/test-matrix.sh}
+links:
+  - {a: "PC-BR:eth0", b: "BR-R1:GigabitEthernet0/0", subnet: "10.2.10.0/24"}
+  - {a: "BR-R1:GigabitEthernet0/1", b: "ISP:GigabitEthernet0/1", subnet: "203.0.113.4/30"}
+  - {a: "ISP:GigabitEthernet0/0", b: "HQ-R1:GigabitEthernet0/1", subnet: "203.0.113.0/30"}
+  - {a: "HQ-R1:GigabitEthernet0/2", b: "SRV1:eth0", subnet: "10.1.20.0/24"}
+  - {a: "BR-R1:Tunnel0", b: "HQ-R1:Tunnel0", subnet: "10.255.0.0/30", note: "IKEv2/IPsec VTI over the ISP"}
