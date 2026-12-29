@@ -1,0 +1,36 @@
+id: ccst-lab-02-05-acl-firewall-vpn-basics
+title: "ACL, firewall and VPN basics: standard and extended ACLs, a ufw host firewall and an IKEv2 site-to-site IPsec tunnel"
+track: security
+module: 02-network-security-concepts
+level: fundamentals
+difficulty: beginner
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCST Cybersecurity 100-160: 2.5 Implement secure access technologies (ACL, firewall, VPN, NAC)"
+objectives:
+  - "ccst-cybersecurity-100-160:2.5"
+scope: exam
+platforms: [gns3, eve-ng, cml]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 (CML reference image, licensed) or IOL-XE in CML-Free (free, 5-node limit) for HQ-R1, BR-R1 and ISP"
+  - "Ubuntu Server 24.04 LTS (free) for SRV1 with nginx and ufw"
+  - "Ubuntu 24.04 or Alpine Linux (free) for PC1 with curl and openssh-client"
+  - "One emulator: GNS3 2.2 (free), EVE-NG Community (free) or Cisco CML 2.x"
+summary: >-
+  Connect a branch and a head office with an IKEv2 (AES-256, SHA-256, group 19) IPsec routed tunnel, prove with a
+  capture that only ESP crosses the Internet, admit only IKE/ESP at each WAN edge, control branch users with an
+  extended ACL near the source and router management with a standard ACL near the destination, and add a ufw
+  default-deny host firewall on the server as a second layer.
+nodes:
+  - {name: HQ-R1, type: router, image: "IOSv 15.9", role: "HQ edge and VPN peer", config: configs/final/HQ-R1.cfg}
+  - {name: BR-R1, type: router, image: "IOSv 15.9", role: "Branch edge and VPN peer", config: configs/final/BR-R1.cfg}
+  - {name: ISP, type: isp, image: "IOSv 15.9", role: "Simulated Internet", config: configs/final/ISP.cfg}
+  - {name: SRV1, type: server, image: "Ubuntu Server 24.04 LTS", role: "HQ server 10.0.120.10", config: scripts/srv1-ufw.sh}
+  - {name: PC1, type: workstation, image: "Ubuntu 24.04 / Alpine Linux", role: "Branch user 10.1.10.21"}
+links:
+  - {a: "PC1:eth0", b: "BR-R1:GigabitEthernet0/0", subnet: "10.1.10.0/24"}
+  - {a: "BR-R1:GigabitEthernet0/1", b: "ISP:GigabitEthernet0/1", subnet: "198.51.100.0/30"}
+  - {a: "ISP:GigabitEthernet0/0", b: "HQ-R1:GigabitEthernet0/1", subnet: "203.0.113.0/30"}
+  - {a: "HQ-R1:GigabitEthernet0/0", b: "SRV1:eth0", subnet: "10.0.120.0/24"}
+  - {a: "BR-R1:Tunnel0", b: "HQ-R1:Tunnel0", subnet: "10.255.0.0/30", note: "IKEv2 IPsec VTI"}
