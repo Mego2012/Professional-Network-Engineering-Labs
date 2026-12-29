@@ -1,0 +1,32 @@
+id: ccnacbr-lab-05-03-protected-data-identification
+title: Identifying Protected Data - PII, PSI, PHI and Intellectual Property on a File Share
+track: security
+module: ccna-cybersecurity/05-security-policies-and-procedures
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNA Cybersecurity 200-201 v1.2 — 5.9 Identify protected data in a network (PII, PSI, PHI, intellectual property)"
+objectives:
+  - "ccnacbr-200-201-v1.2:5.9.a"
+  - "ccnacbr-200-201-v1.2:5.9.b"
+  - "ccnacbr-200-201-v1.2:5.9.c"
+  - "ccnacbr-200-201-v1.2:5.9.d"
+level: fundamentals
+requirements:
+  - "Analyst VM with Python 3.10+ (standard library only)"
+  - "Optional: Ubuntu Server 24.04 (free) with Samba to serve the synthetic share over SMB"
+scope: exam
+platforms: [virtualbox, vmware-workstation, hyper-v, gns3, cml]
+validation_status: static-review
+summary: >-
+  Classify a synthetic clinic file share by hand, then with a small data-discovery scanner that uses
+  pattern detectors, validators (Luhn, never-issued SSN ranges) and context rules (health data linked to a
+  person = PHI); tune false positives and negatives and assign handling labels.
+nodes:
+  - {name: SOC01, type: workstation, image: "Ubuntu 24.04 LTS desktop", role: "Analyst running data_discovery.py",
+     config: scripts/data_discovery.py}
+  - {name: FS01, type: server, image: "Ubuntu Server 24.04 LTS with Samba", role: "Optional SMB file server holding data/share"}
+  - {name: LAB-NET, type: switch, image: "Hypervisor internal network", role: "Isolated lab segment"}
+links:
+  - {a: "SOC01:ens3", b: "LAB-NET:port1", subnet: "172.20.99.0/24"}
+  - {a: "FS01:ens3", b: "LAB-NET:port2", subnet: "172.20.99.0/24"}
