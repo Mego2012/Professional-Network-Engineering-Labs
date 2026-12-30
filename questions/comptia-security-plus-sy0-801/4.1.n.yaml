@@ -1,0 +1,580 @@
+certification: comptia-security-plus-sy0-801
+topic: 4.1.n
+questions:
+- id: comptia-security-plus-sy0-801-4.1.n-q0001
+  difficulty: easy
+  type: single
+  question: What does secrets scanning in a code repository look for?
+  choices:
+  - id: A
+    text: Credentials such as API keys, passwords, tokens and private keys committed to code
+    explanation: Correct. These should never be stored in source control.
+  - id: B
+    text: Unused CSS styles in web projects
+    explanation: Incorrect. That is front-end optimization.
+  - id: C
+    text: Spelling mistakes in code comments and documentation files that reduce readability
+    explanation: Incorrect. That is linting, not secrets scanning.
+  - id: D
+    text: Duplicate files in the repository
+    explanation: Incorrect. That is deduplication.
+  answer:
+  - A
+  explanation: Secrets scanning finds sensitive credentials in code, configuration and history so they can be revoked before
+    attackers use them.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0002
+  difficulty: easy
+  type: single
+  question: A developer accidentally commits a cloud access key to a public repository. What is the most important first action?
+  choices:
+  - id: A
+    text: Make the repository private and keep the key
+    explanation: Incorrect. The key may already be harvested.
+  - id: B
+    text: Revoke and rotate the key immediately
+    explanation: Correct. Assume it is compromised; bots scan public repos within minutes.
+  - id: C
+    text: Delete the commit and assume the key is safe because the repository history has been rewritten
+    explanation: Incorrect. Copies may already exist.
+  - id: D
+    text: Rename the repository so attackers cannot find it
+    explanation: Incorrect. Renaming does not invalidate the key.
+  answer:
+  - B
+  explanation: 'Exposed secrets must be treated as compromised: revoke, rotate, review usage logs, then clean history.'
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0003
+  difficulty: easy
+  type: single
+  question: Why are secrets in Git history a problem even after they are removed in a later commit?
+  choices:
+  - id: A
+    text: Git encrypts old commits, so the secret becomes stronger over time and harder to rotate
+    explanation: Incorrect. Git does not encrypt history.
+  - id: B
+    text: Git deletes history after 30 days
+    explanation: Incorrect. It does not.
+  - id: C
+    text: Earlier commits still contain the secret and anyone with a clone can retrieve it
+    explanation: Correct. Git keeps full history.
+  - id: D
+    text: Later commits overwrite earlier ones automatically
+    explanation: Incorrect. History is preserved.
+  answer:
+  - C
+  explanation: Removing a secret from the latest version does not erase it from history or existing clones; rotation is the
+    real fix.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0004
+  difficulty: easy
+  type: single
+  question: Where is the best place to store application secrets instead of source code?
+  choices:
+  - id: A
+    text: Commit messages
+    explanation: Incorrect. Part of history.
+  - id: B
+    text: The README file
+    explanation: Incorrect. Readable by everyone.
+  - id: C
+    text: A text file named "secrets.txt" in the same repository but in a hidden folder
+    explanation: Incorrect. Still in source control.
+  - id: D
+    text: A dedicated secrets manager or vault with access control and auditing
+    explanation: Correct. Centralized, audited storage.
+  answer:
+  - D
+  explanation: Secrets managers provide encryption, access policies, rotation and audit logs, and applications retrieve secrets
+    at runtime.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0005
+  difficulty: easy
+  type: single
+  question: When is a pre-commit secrets scan most useful?
+  choices:
+  - id: A
+    text: It catches secrets on the developer's machine before they reach the shared repository
+    explanation: Correct. Prevention at the earliest point.
+  - id: B
+    text: It rotates keys automatically in all cloud accounts
+    explanation: Incorrect. Scans detect; rotation is separate.
+  - id: C
+    text: It runs only after code is deployed to production and customers report problems
+    explanation: Incorrect. Too late.
+  - id: D
+    text: It replaces server-side scanning entirely
+    explanation: Incorrect. Server-side scanning is still needed for bypasses.
+  answer:
+  - A
+  explanation: Pre-commit hooks stop many leaks early, while server-side and CI scanning catch anything that slips through.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0006
+  difficulty: easy
+  type: single
+  question: Which file is a common source of leaked secrets in repositories?
+  choices:
+  - id: A
+    text: .gitattributes
+    explanation: Incorrect. Defines Git attribute handling.
+  - id: B
+    text: .env files holding environment variables
+    explanation: Correct. .env files often contain credentials and should be ignored.
+  - id: C
+    text: LICENSE files that describe how the code may be used by others
+    explanation: Incorrect. Licenses do not contain secrets.
+  - id: D
+    text: CHANGELOG.md
+    explanation: Incorrect. Describes changes.
+  answer:
+  - B
+  explanation: Adding .env and similar files to .gitignore and providing sample files with dummy values prevents common leaks.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0007
+  difficulty: medium
+  type: multiple
+  question: Which two methods do secrets scanners commonly use to detect credentials? Choose two.
+  choices:
+  - id: A
+    text: Regular expressions for known token formats, such as provider key prefixes
+    explanation: Correct. Pattern matching finds structured keys.
+  - id: B
+    text: Counting commits per developer
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Entropy analysis to find random-looking high-entropy strings
+    explanation: Correct. Random strings often indicate secrets.
+  - id: D
+    text: Measuring code coverage of unit tests
+    explanation: Incorrect. Unrelated to secrets.
+  - id: E
+    text: Checking whether files have Windows line endings
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  - C
+  explanation: Pattern rules give precise detection for known formats, while entropy checks find generic secrets with more
+    false positives.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0008
+  difficulty: medium
+  type: single
+  question: A secrets scanner flags "password = CHANGE_ME_LAB_ONLY" in a lab configuration file. What is the appropriate handling?
+  choices:
+  - id: A
+    text: Disable the scanner for the entire repository because dummy values cause false positives
+    explanation: Incorrect. Removes protection for real secrets.
+  - id: B
+    text: Rotate every production password in the company
+    explanation: Incorrect. Unnecessary for a dummy value.
+  - id: C
+    text: Confirm it is a documented dummy value and allow-list that pattern with justification
+    explanation: Correct. Known dummy values can be excluded precisely.
+  - id: D
+    text: Delete the lab file without review
+    explanation: Incorrect. Loses legitimate content.
+  answer:
+  - C
+  explanation: Precise allow-listing of known dummy values reduces noise while keeping detection for real credentials.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0009
+  difficulty: medium
+  type: single
+  question: Review the exhibit from a CI pipeline. What should the pipeline do?
+  exhibit: |
+    [secrets-scan] scanning 148 files ...
+    FINDING  rule=private-key  file=deploy/ssh/id_ed25519  line=1
+      -----BEGIN OPENSSH PRIVATE KEY-----
+    FINDING  rule=generic-api-key  file=tests/fixtures/sample.json  line=12  entropy=3.1
+    2 findings (1 high, 1 low)
+  choices:
+  - id: A
+    text: Ignore both findings because the scanner reported only two issues
+    explanation: Incorrect. Count does not determine risk.
+  - id: B
+    text: Delete the CI pipeline to prevent further findings
+    explanation: Incorrect. Removes a control.
+  - id: C
+    text: Pass the build because test fixtures commonly contain sample data and the private key is only used for deployment
+    explanation: Incorrect. Private keys must not be in code.
+  - id: D
+    text: Fail the build, revoke the private key, and review the low finding as a possible fixture
+    explanation: Correct. A committed private key is a real exposure.
+  answer:
+  - D
+  explanation: High-confidence findings such as private keys should block merges; low-entropy generic matches need triage.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0010
+  difficulty: medium
+  type: single
+  question: Why should secrets scanning also cover container images and infrastructure-as-code files?
+  choices:
+  - id: A
+    text: Secrets can be baked into image layers, Terraform variables or Helm values
+    explanation: Correct. Leaks occur beyond application code.
+  - id: B
+    text: IaC files are always encrypted by default
+    explanation: Incorrect. They are usually plain text.
+  - id: C
+    text: Container images cannot contain files, so scanning them only checks the image name
+    explanation: Incorrect. Images contain file systems.
+  - id: D
+    text: Scanners only work on compiled binaries
+    explanation: Incorrect. They work on text and images.
+  answer:
+  - A
+  explanation: Secrets leak through Dockerfiles, image layers and IaC variables; scanning all artifacts reduces exposure.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0011
+  difficulty: medium
+  type: single
+  question: What is "push protection" in a repository platform?
+  choices:
+  - id: A
+    text: Preventing force-pushes to protected branches
+    explanation: Incorrect. That is branch protection.
+  - id: B
+    text: Blocking a push that contains a detected secret until it is removed or bypassed with justification
+    explanation: Correct. Stops leaks before they land.
+  - id: C
+    text: Limiting pushes to business hours
+    explanation: Incorrect. Not the feature.
+  - id: D
+    text: Encrypting pushes with TLS so attackers cannot read code in transit over the internet
+    explanation: Incorrect. That is transport security.
+  answer:
+  - B
+  explanation: Push protection integrates secrets detection into the push so leaks are stopped at the server boundary.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0012
+  difficulty: medium
+  type: single
+  question: A secret is found in a private repository accessible to 300 developers. Is rotation necessary?
+  choices:
+  - id: A
+    text: Only if a customer complains
+    explanation: Incorrect. Reactive and unsafe.
+  - id: B
+    text: No, as long as the secret is removed in the next commit
+    explanation: Incorrect. History still contains it.
+  - id: C
+    text: Yes; many people, tools and clones can access it, so treat it as exposed
+    explanation: Correct. Wide access means exposure.
+  - id: D
+    text: No, because private repositories are encrypted and only the repository owner can read file contents
+    explanation: Incorrect. Many users and integrations can read private repos.
+  answer:
+  - C
+  explanation: Private repositories still expose secrets to many people, CI systems and integrations; rotation is the safe
+    response.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0013
+  difficulty: medium
+  type: single
+  question: Which practice reduces the impact if a secret leaks despite scanning?
+  choices:
+  - id: A
+    text: Never rotating secrets to avoid outages
+    explanation: Incorrect. Increases exposure.
+  - id: B
+    text: Using one long-lived administrator key for all applications so it is easier to track
+    explanation: Incorrect. Increases blast radius.
+  - id: C
+    text: Sharing secrets in chat instead of code
+    explanation: Incorrect. Chat is also a leak channel.
+  - id: D
+    text: Short-lived, least-privilege credentials with automatic rotation
+    explanation: Correct. Limited lifetime and scope reduce damage.
+  answer:
+  - D
+  explanation: Short-lived tokens, workload identities and scoped permissions limit what an attacker can do with leaked credentials.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0014
+  difficulty: medium
+  type: single
+  question: Which tool type removes secrets from Git history after rotation?
+  choices:
+  - id: A
+    text: History rewriting tools that purge files or strings
+    explanation: Correct. They rewrite commits to remove data.
+  - id: B
+    text: A secrets scanner configured in report-only mode for future commits on the main branch
+    explanation: Incorrect. Reporting does not rewrite history.
+  - id: C
+    text: Branch protection rules
+    explanation: Incorrect. They control merges.
+  - id: D
+    text: A code formatter
+    explanation: Incorrect. Formatting does not remove history.
+  answer:
+  - A
+  explanation: History rewriting is a cleanup step after rotation; collaborators must re-clone and forks may still hold the
+    data.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0015
+  difficulty: hard
+  type: single
+  question: An organization wants to scan 900 existing repositories for leaked secrets. Which approach is most effective?
+  choices:
+  - id: A
+    text: Ask developers to self-report any secrets they remember committing
+    explanation: Incorrect. Memory is unreliable.
+  - id: B
+    text: Scan full history across all repositories, prioritize valid high-privilege findings, rotate and track to closure
+    explanation: Correct. Systematic, risk-based remediation.
+  - id: C
+    text: Scan only the main branch of the ten most popular repositories and assume the rest are clean
+    explanation: Incorrect. Leaves most exposure unknown.
+  - id: D
+    text: Make all repositories public to crowdsource detection
+    explanation: Incorrect. Creates massive exposure.
+  answer:
+  - B
+  explanation: Historical scanning with validity checks and ownership-based remediation turns a large backlog into manageable
+    risk reduction.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0016
+  difficulty: hard
+  type: single
+  question: Some scanners test whether a found credential is still valid by calling the provider's API. What is the benefit
+    and caution?
+  choices:
+  - id: A
+    text: It removes the need to review access logs
+    explanation: Incorrect. Logs still show misuse.
+  - id: B
+    text: It proves the secret was never used by attackers
+    explanation: Incorrect. Validity says nothing about prior misuse.
+  - id: C
+    text: It prioritizes live secrets, but validation must be read-only and authorized
+    explanation: Correct. Validity checks focus effort; actions must not cause harm.
+  - id: D
+    text: It allows the scanner to rotate keys automatically for every provider without any configuration
+    explanation: Incorrect. Rotation is separate.
+  answer:
+  - C
+  explanation: Validity checks reduce noise from expired keys, but they must use non-destructive calls approved by the organization.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0017
+  difficulty: hard
+  type: multiple
+  question: Which two controls together best prevent and detect secrets in code? Choose two.
+  choices:
+  - id: A
+    text: Storing secrets in base64 so scanners cannot read them
+    explanation: Incorrect. Encoding is not protection and evades detection.
+  - id: B
+    text: Pre-commit hooks plus server-side push protection
+    explanation: Correct. Layered prevention at client and server.
+  - id: C
+    text: Allowing all developers to bypass push protection without reason
+    explanation: Incorrect. Weakens the control.
+  - id: D
+    text: Scheduled full-history scanning of repos and artifacts
+    explanation: Correct. Detects leaks that bypassed earlier controls.
+  - id: E
+    text: Disabling CI logs to hide accidental secret output
+    explanation: Incorrect. Hides evidence instead of fixing leaks.
+  answer:
+  - B
+  - D
+  explanation: Defense in depth for secrets combines prevention at commit and push with continuous detection across history
+    and build artifacts.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0018
+  difficulty: hard
+  type: single
+  question: A build log prints an API token because a script echoes environment variables. What is the best remediation?
+  choices:
+  - id: A
+    text: Delete the build log and keep using the token because logs are only visible to the build team
+    explanation: Incorrect. Logs may be widely visible and retained.
+  - id: B
+    text: Base64-encode the token before printing it
+    explanation: Incorrect. Encoding is easily reversed.
+  - id: C
+    text: Increase log retention to keep evidence
+    explanation: Incorrect. Retaining exposed secrets increases risk.
+  - id: D
+    text: Rotate the token, mask secrets in CI output, fix the script and limit log access
+    explanation: Correct. Addresses exposure and root cause.
+  answer:
+  - D
+  explanation: CI logs are a common leak path; secret masking and careful scripting prevent recurrence.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0019
+  difficulty: hard
+  type: single
+  question: Why is base64-encoding a password in a configuration file not an acceptable substitute for secrets management?
+  choices:
+  - id: A
+    text: Base64 is reversible encoding, so anyone with the file decodes it instantly
+    explanation: Correct. Encoding is not encryption.
+  - id: B
+    text: Base64 makes passwords longer, which violates most password policies and causes login failures
+    explanation: Incorrect. Length is not the issue.
+  - id: C
+    text: Base64 automatically uploads data to the internet
+    explanation: Incorrect. It does not.
+  - id: D
+    text: Base64 is only supported on Linux
+    explanation: Incorrect. It is universal.
+  answer:
+  - A
+  explanation: Encoding hides secrets from casual reading only; proper protection requires a secrets manager or encryption
+    with protected keys.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0020
+  difficulty: hard
+  type: single
+  question: A secrets scan finds a database connection string with a password in a 5-year-old commit. The password was changed
+    3 years ago. What is the appropriate action?
+  choices:
+  - id: A
+    text: Publish the password to show it is no longer used
+    explanation: Incorrect. Encourages reuse attacks.
+  - id: B
+    text: Verify it is invalid, check whether the old password was reused, record the finding and clean up if needed
+    explanation: Correct. Confirm risk before closing.
+  - id: C
+    text: Ignore it because anything older than one year cannot be a security issue under any circumstances
+    explanation: Incorrect. Reused passwords can still be valid.
+  - id: D
+    text: Shut down the database immediately
+    explanation: Incorrect. Disproportionate without evidence.
+  answer:
+  - B
+  explanation: Old findings need verification for reuse and documentation; many breaches involve recycled credentials.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0021
+  difficulty: easy
+  type: single
+  question: Which entry belongs in .gitignore to reduce secrets leaks?
+  choices:
+  - id: A
+    text: src/
+    explanation: Incorrect. Source code should be committed.
+  - id: B
+    text: README.md
+    explanation: Incorrect. Documentation should be committed.
+  - id: C
+    text: .env
+    explanation: Correct. Keeps local environment files out of commits.
+  - id: D
+    text: LICENSE
+    explanation: Incorrect. License files should be committed.
+  answer:
+  - C
+  explanation: Ignoring local secret-bearing files prevents accidental commits; .env.example with dummy values documents required
+    variables.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-4.1.n-q0022
+  difficulty: medium
+  type: single
+  question: What does "workload identity" (e.g., cloud-assigned identities for CI jobs) achieve for secrets risk?
+  choices:
+  - id: A
+    text: It disables authentication for CI jobs
+    explanation: Incorrect. Authentication still occurs.
+  - id: B
+    text: It encrypts the repository with the CI provider's key
+    explanation: Incorrect. Not the purpose.
+  - id: C
+    text: It stores static keys more safely by embedding them in the job definition file in the repository
+    explanation: Incorrect. Still static secrets in code.
+  - id: D
+    text: Short-lived credentials are issued at runtime, so no static keys are stored in repositories
+    explanation: Correct. Removes long-lived secrets.
+  answer:
+  - D
+  explanation: Federated workload identities eliminate many static secrets, reducing what scanners must find and what attackers
+    can steal.
+  references:
+  - https://www.comptia.org/en-us/certifications/security/v8/
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
