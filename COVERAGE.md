@@ -33,13 +33,16 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [GitHub Advanced Security](#gh-500) | GH-500 | current (skills as of July 2026) | current | 70 | 0 | 0 | 0 | 0 | 70 | 0 | 0 | **0.0%** | - |
 | [GitHub Foundations](#gh-900) | GH-900 | current (skills as of January 2026) | current | 36 | 0 | 0 | 0 | 0 | 36 | 0 | 0 | **0.0%** | - |
 | [Kaspersky Security Center administration (no public exam blueprint)](#kaspersky-ksc) | none published | KSC 15.1 (Windows) / 16.x (Linux) | no-public-exam | 12 | 12 | 12 | 12 | 12 | 0 | 18 | 264 | **100.0%** | 0 of 18 labs emulator-tested |
+| [Nutanix Certified Professional - Multicloud Infrastructure 7 (NCP-MCI 7)](#nutanix-ncp-mci-75) | NCP-MCI 7.5 | 7.5 (AOS 7.5, AHV 11.0, Prism Central pc.7.5) | current | 79 | 0 | 0 | 0 | 0 | 79 | 0 | 0 | **0.0%** | - |
 | [Red Hat Certified Advanced System Administrator in Ansible (counts towards Red Hat Certified Engineer in Ansible; formerly the RHCE exam)](#redhat-ex294) | EX294 | current (objectives based on the most recent Red Hat product version; version not named on the page) | current | 56 | 0 | 0 | 0 | 0 | 56 | 0 | 0 | **0.0%** | - |
 | [Red Hat Certified System Administrator (RHCSA)](#redhat-rhcsa-ex200-rhel10) | EX200 | Red Hat Enterprise Linux 10 | current | 62 | 0 | 0 | 0 | 0 | 62 | 0 | 0 | **0.0%** | - |
-| [CCNP Security (core exam)](#scor-350-701-v20) | 350-701 SCOR | 2.0 | current | 47 | 0 | 0 | 0 | 0 | 47 | 0 | 0 | **0.0%** | - |
+| [CCNP Security (core exam)](#scor-350-701-v20) | 350-701 SCOR | 2.0 | current | 47 | 0 | 15 | 0 | 0 | 20 | 24 | 0 | **0.0%** | 0 of 24 labs emulator-tested |
 | [CCNP Security (concentration) / Cisco Certified Specialist - Securing Networks with Cisco Firewalls](#sncf-300-710-v12) | 300-710 SNCF | 1.2 | current | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | **0.0%** | - |
 | [Sophos Network Support Certification (Sophos Firewall)](#sophos-firewall-network-support) | Sophos Firewall support certification exam | current | current | 21 | 0 | 0 | 0 | 0 | 21 | 0 | 0 | **0.0%** | - |
-| [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 16 | 16 | 16 | 16 | 16 | 0 | 22 | 353 | **100.0%** | 0 of 22 labs emulator-tested |
+| [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 28 | 28 | 28 | 16 | 16 | 0 | 25 | 353 | **57.1%** | 0 of 25 labs emulator-tested |
 | [VMCSE (Veeam Certified Security Expert)](#veeam-vmcse) | VMCSE | Veeam Data Platform Enterprise Data Security course (course description 08262026) | upcoming | 21 | 4 | 0 | 0 | 0 | 17 | 0 | 0 | **0.0%** | - |
+| [VMware Certified Professional - VMware Cloud Foundation Administrator (VCP-VCF Administrator)](#vmware-vcp-vcf-admin-2v0-1725) | 2V0-17.25 | VMware Cloud Foundation 9.0 (exam guide November 2026) | current | 63 | 0 | 0 | 0 | 0 | 63 | 0 | 0 | **0.0%** | - |
+| [VMware Certified Professional - VMware vSphere Foundation Administrator (VCP-VVF Administrator)](#vmware-vcp-vvf-admin-2v0-1625) | 2V0-16.25 | VMware vSphere Foundation 9.0 (exam guide November 2026) | current | 49 | 0 | 0 | 0 | 0 | 49 | 0 | 0 | **0.0%** | - |
 
 Legend: ✅ complete · 🟡 partial (the State column lists what is missing: theory, labs, questions) · ❌ nothing yet · ⛔ retired
 
@@ -2961,6 +2964,114 @@ Status: **no-public-exam** · Source: [https://support.kaspersky.com/KSC/15.1/en
 | **1.11** Monitoring: dashboards, events, notifications, reports and SIEM export | [06-monitoring-reporting-and-maintenance](kaspersky/06-monitoring-reporting-and-maintenance/README.md) | 3 (FIA) | 22 | ✅ |
 | **1.12** Maintenance: Administration Server backup and restore, upgrade, troubleshooting of connectivity | [06-monitoring-reporting-and-maintenance](kaspersky/06-monitoring-reporting-and-maintenance/README.md), [02-discovery-and-agent-deployment](kaspersky/02-discovery-and-agent-deployment/README.md) | 7 (FIA) | 22 | ✅ |
 
+<a id="nutanix-ncp-mci-75"></a>
+
+## Nutanix Certified Professional - Multicloud Infrastructure 7 (NCP-MCI 7) — NCP-MCI 7.5 (7.5 (AOS 7.5, AHV 11.0, Prism Central pc.7.5))
+
+Status: **current** · Source: [https://www.nutanix.com/content/dam/nutanix/en/resources/datasheets/ds-ebg-ncp-mci.pdf](https://www.nutanix.com/content/dam/nutanix/en/resources/datasheets/ds-ebg-ncp-mci.pdf) (retrieved 2026-12-30) · Registry: [certifications/nutanix-ncp-mci-7.5.yaml](certifications/nutanix-ncp-mci-7.5.yaml)
+
+> Recommended training named in the guide: Nutanix Enterprise Cloud Administration (ECA), Nutanix Quickstart for Virtualization Professionals (NQVP) and the NCP-MCI Exam Prep workshop. Labs can run on Nutanix Community Edition (free, named in the guide's resources); its hardware needs and feature gaps must be stated in each lab. Recertification per the guide: renew, pass an equivalent NCP-level exam in another track, or pass NCM-MCI.
+
+
+### 1.0 Section 1 - Manage Clusters in a Multicloud Environment
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Gather required configuration details | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Differentiate between deployment methods | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Select CVM size based on required features | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.d (1.1)** Configure required services | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.e (1.1)** Perform Node Imaging | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Given scenario define Prism Central deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Select Prism Central size based on required features | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Scale Prism Central | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** Enable features within Prism Central | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.e (1.2)** Demonstrate understanding of Policy Engine applications | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.a (1.3)** Given a scenario, configure virtual switch(es) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Given a scenario, deploy a virtual subnet | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** Choose a VPC configuration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.d (1.3)** Configure Flow Load Balancing and Traffic Mirroring | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.a (1.4)** Given a scenario, address storage shortage options | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.b (1.4)** Determine appropriate use case for storage resiliency | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.c (1.4)** Determine when to use Reserved Capacity/Reserved Space | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.d (1.4)** Determine current storage configuration and utilization | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.e (1.4)** Apply data resiliency | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.f (1.4)** Explain integration with external storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.a (1.5)** Troubleshoot AOS/Prism Central Security Issues, including: Hardening using nCLI; Disablement of SSH/Bash; Filesystem Whitelists; Implement SSL Certificates; Nutanix firewall requirements; Explain Cluster Lockdown Mode | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.b (1.5)** Describe Encryption Options | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.c (1.5)** Implement Network Segmentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.d (1.5)** Configure Prism Central IAM, RBAC, and System Accounts | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Section 2 - Manage Workloads in a Multicloud Environment
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Update VM Configurations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Update VM policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Perform VM Migration within clusters and between clusters | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.d (2.1)** Update NGT | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.e (2.1)** Explain use of Guest Customization Profiles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.f (2.1)** Clone/restore VM from snapshots/recovery points | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.g (2.1)** Explain VM Agent usage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Identify storage savings use cases | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Define storage policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Define container storage type | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.d (2.2)** Define image management policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Given a scenario select the appropriate vDisk type | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** Change VM storage to match workload requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Perform vDisk live migration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** Manage Volume Group | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Install VirtIO | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.b (2.4)** Identify VM migration scenarios | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.c (2.4)** Describe VM migration methods | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.d (2.4)** Identify supported source and target platforms | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.e (2.4)** Describe Nutanix tools used for VM conversion | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.a (2.5)** Enable vTPM and/or Secure Boot on a VM | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.b (2.5)** Given a scenario, configure VM level encryption via a storage policy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.c (2.5)** Given a scenario, apply a microsegmentation policy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.d (2.5)** Analyze environment using capabilities of Security Central | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.e (2.5)** Create approval policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Section 3 - Perform DR and Data Protection in a Multicloud Environment
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** Describe supported backup types and backup locations: Describe PCBR Continuous Backup; Describe PCBR Point-in-Time Backup | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Describe PC Instance migration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** Identify post restore requirements/recommendations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.d (3.1)** Describe PCBR recovery process | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.a (3.2)** Configure in adherence with asynchronous and near-sync requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.b (3.2)** Configure in adherence with CCLM and OD-CCLM requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.c (3.2)** Use categories and policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.d (3.2)** Configure in adherence with Syncrep and Metro requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.e (3.2)** Configure in adherence with disaster recovery requirements for containers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** Configure Protection Domains across multiple clusters | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** Explain network mapping and configuration for failover | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.c (3.3)** Configure Remote Site(s) in PE | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.d (3.3)** Execute planned and unplanned failover | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.e (3.3)** Explain container mapping | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.f (3.3)** Explain metro configuration with ESXi | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Section 4 - Perform Operations and Monitoring in a Multicloud Environment
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Predict and plan for growth capacity, limits, and risks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Configure proactive monitoring and alerting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Determine resource optimizations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.d (4.1)** Given a failure, DR, or incident scenario, validate capacity | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Configure Storage QoS in accordance with business requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Automate resolution of performance alerts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** Analyze VM performance results | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.d (4.2)** Analyze audit logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.e (4.2)** Use system logs to troubleshoot platform or performance issues | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Expand a cluster | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** Eject node(s) from a cluster | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Diagnose and address an NCC error | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.d (4.3)** Execute the LCM process | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.e (4.3)** Plan for LCM upgrades | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.f (4.3)** Create custom reports | — | 0 | 0 | ❌ needs theory, labs, questions |
+
 <a id="redhat-ex294"></a>
 
 ## Red Hat Certified Advanced System Administrator in Ansible (counts towards Red Hat Certified Engineer in Ansible; formerly the RHCE exam) — EX294 (current (objectives based on the most recent Red Hat product version; version not named on the page))
@@ -3215,16 +3326,16 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1** Explain attack threats against on-premises, hybrid, and cloud environments such as viruses, trojans, DoS/DDoS, phishing, rootkits, man-in-the middle, malware, data breaches, insecure APIs, compromised credentials, PQC, and AI | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2** Describe security vulnerabilities and exploits such as software bugs, weak and/or hardcoded passwords, OWASP top ten, missing encryption ciphers, buffer overflow, path traversal, cross-site scripting/forgery, SQL injection, and identification and prioritization using CVEs and CVSS scores | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3** Describe vulnerabilities in AI/LLM models such as prompt injection, system prompt leakage, vector and embedding weaknesses, and supply chain | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.4** Describe the controls used to protect against phishing and social engineering attacks | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.5** Describe cryptography security components such as hashing, encryption, PKI, SSL, TLS, QUIC, MASQUE, IPsec, NAT-T IPv4 for IPsec, preshared key, certificate-based authorization, and post-quantum cryptography | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.6** Describe site-to-site and remote access VPN deployment types such as virtual tunnel interfaces, standards-based IPsec, SSL VPN, DMVPN, FlexVPN, and GETVPN | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.7** Describe security intelligence authoring, sharing, and consumption | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.8** Describe zero trust architecture | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.9** Describe defense in depth strategy such as Secure Architecture for Everyone (SAFE) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.10** Interpret scripts used to call security appliances APIs in a language such as Python | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1** Explain attack threats against on-premises, hybrid, and cloud environments such as viruses, trojans, DoS/DDoS, phishing, rootkits, man-in-the middle, malware, data breaches, insecure APIs, compromised credentials, PQC, and AI | — | 4 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.2** Describe security vulnerabilities and exploits such as software bugs, weak and/or hardcoded passwords, OWASP top ten, missing encryption ciphers, buffer overflow, path traversal, cross-site scripting/forgery, SQL injection, and identification and prioritization using CVEs and CVSS scores | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.3** Describe vulnerabilities in AI/LLM models such as prompt injection, system prompt leakage, vector and embedding weaknesses, and supply chain | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.4** Describe the controls used to protect against phishing and social engineering attacks | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.5** Describe cryptography security components such as hashing, encryption, PKI, SSL, TLS, QUIC, MASQUE, IPsec, NAT-T IPv4 for IPsec, preshared key, certificate-based authorization, and post-quantum cryptography | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.6** Describe site-to-site and remote access VPN deployment types such as virtual tunnel interfaces, standards-based IPsec, SSL VPN, DMVPN, FlexVPN, and GETVPN | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.7** Describe security intelligence authoring, sharing, and consumption | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.8** Describe zero trust architecture | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.9** Describe defense in depth strategy such as Secure Architecture for Everyone (SAFE) | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **1.10** Interpret scripts used to call security appliances APIs in a language such as Python | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
 
 ### 2.0 Network Security
 
@@ -3232,11 +3343,11 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 |---|---|---|---|---|
 | **2.1** Describe network security solutions and deployment models that provide intrusion prevention and firewall capabilities | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.2** Describe security monitoring and telemetry technologies | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3** Configure network infrastructure security methods (network segmentation using VLANs or SGTs; Layer 2 and port security; DHCP snooping; Dynamic ARP inspection; storm control; and defenses against MAC, ARP, VLAN hopping, STP, and DHCP rogue attacks) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4** Select management options for network security solutions (single vs. multidevice manager, in-band vs. out-of-band, on-premises vs. cloud with Cisco Security Cloud Control) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.5** Describe CIS benchmarks for hardening devices such as Cisco Secure Firewall (FTD) and Cisco IOS XE | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6** Troubleshoot AAA for device and network access such as TACACS+ and RADIUS | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.7** Configure secure network management of perimeter security and infrastructure devices such as SNMPv3, NetConf, RestConf, APIs, secure syslog, and NTP with authentication | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3** Configure network infrastructure security methods (network segmentation using VLANs or SGTs; Layer 2 and port security; DHCP snooping; Dynamic ARP inspection; storm control; and defenses against MAC, ARP, VLAN hopping, STP, and DHCP rogue attacks) | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.4** Select management options for network security solutions (single vs. multidevice manager, in-band vs. out-of-band, on-premises vs. cloud with Cisco Security Cloud Control) | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.5** Describe CIS benchmarks for hardening devices such as Cisco Secure Firewall (FTD) and Cisco IOS XE | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.6** Troubleshoot AAA for device and network access such as TACACS+ and RADIUS | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **2.7** Configure secure network management of perimeter security and infrastructure devices such as SNMPv3, NetConf, RestConf, APIs, secure syslog, and NTP with authentication | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
 | **2.8** Implement access control policies, AVC, URL filtering, malware protection, and intrusion prevention using Cisco Secure Firewall (FTD) | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.9** Configure site-to-site and remote access VPN using Cisco Secure Firewall (FTD) and Cisco Secure Client | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.10** Troubleshoot VPN tunnel establishment on Cisco Secure Firewall (FTD) | — | 0 | 0 | ❌ needs theory, labs, questions |
@@ -3257,23 +3368,23 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1** Describe Security Service Edge (SSE) and Secure Access Service Edge (SASE) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2** Configure Cisco Secure Access Secure Internet Access | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.3** Configure Cisco Secure Access Secure Private Access | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4** Configure data loss prevention and AI guardrails for secure internet access | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5** Interpret Cisco Secure Access Investigate scores and indicators | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1** Describe Security Service Edge (SSE) and Secure Access Service Edge (SASE) | — | 4 (FIA) | 0 | 🟡 needs theory, questions |
+| **4.2** Configure Cisco Secure Access Secure Internet Access | — | 5 (FIA) | 0 | 🟡 needs theory, questions |
+| **4.3** Configure Cisco Secure Access Secure Private Access | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **4.4** Configure data loss prevention and AI guardrails for secure internet access | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
+| **4.5** Interpret Cisco Secure Access Investigate scores and indicators | — | 3 (FIA) | 0 | 🟡 needs theory, questions |
 
 ### 5.0 Endpoint Protection and Detection
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1** Describe Endpoint Protection Platforms (EPP) and Endpoint Detection and Response (EDR) solutions | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2** Describe endpoint device management and asset inventory systems such as MDM | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3** Describe endpoint posture assessment solutions to ensure endpoint security | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4** Describe endpoint protection and detection security with solutions such as Cisco Secure Client and Cisco Secure Malware Analytics | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5** Configure endpoint antimalware protection using Cisco Secure Endpoint | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.6** Interpret Cisco Secure Endpoint malware detection events | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.7** Configure email security features with Cisco Security Email Threat Defense | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1** Describe Endpoint Protection Platforms (EPP) and Endpoint Detection and Response (EDR) solutions | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.2** Describe endpoint device management and asset inventory systems such as MDM | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.3** Describe endpoint posture assessment solutions to ensure endpoint security | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.4** Describe endpoint protection and detection security with solutions such as Cisco Secure Client and Cisco Secure Malware Analytics | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.5** Configure endpoint antimalware protection using Cisco Secure Endpoint | — | 2 (FI) | 0 | 🟡 needs theory, labs, questions |
+| **5.6** Interpret Cisco Secure Endpoint malware detection events | — | 2 (FI) | 0 | 🟡 needs theory, labs, questions |
+| **5.7** Configure email security features with Cisco Security Email Threat Defense | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
 
 ### 6.0 Network Access, Visibility, and Enforcement
 
@@ -3399,7 +3510,7 @@ Status: **current** · Source: [https://docs.sophos.com/support/program/network/
 
 Status: **current** · Source: [https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf](https://www.veeam.com/veeam_vmce_on-demand_course_description_ds.pdf) (retrieved 2026-12-09) · Registry: [certifications/veeam-vmce-plus.yaml](certifications/veeam-vmce-plus.yaml)
 
-> VMCE+ also requires the Veeam ONE (Monitor, Manage, Analyze) and Veeam Recovery Orchestrator (Scale, Automate, Secure) courses. Their detailed objectives are not published publicly and are not mapped yet.
+> VMCE+ requires three courses (Veeam training FAQ https://www.veeam.com/support/training/vmce-training-faq.html, checked 2026-12-30): Veeam Backup & Replication: Configure, Manage, and Recover; Veeam Data Platform: Monitor, Manage, Analyze (Veeam ONE); and Veeam Data Platform: Scale, Automate, Secure (Veeam Recovery Orchestrator). Domain 1.0 lists the official learning objectives of the VBR v13 course. Domains 2.0 and 3.0 list, word for word, the "Course Contents" module titles of the official Veeam ONE course description (https://www.veeam.com/veeam_vdp_monitor_manage_analyze_on-demand_one_ds.pdf, data sheet 03062026) and Veeam Recovery Orchestrator course description (https://www.veeam.com/veeam_vdp_scale_automate_secure_on-demand_vro_ds.pdf, data sheet 04222026), retrieved 2026-12-30. These are course outlines, not exam objectives: Veeam does not publish a VMCE+ exam objective list or domain weights. The VRO course description names VRO v7 with VBR v12.x; the current product is Veeam Recovery Orchestrator 13 - modules teach v13 and flag differences.
 
 
 ### 1.0 Veeam Backup & Replication v13: Configure, Manage, and Recover
@@ -3422,6 +3533,23 @@ Status: **current** · Source: [https://www.veeam.com/veeam_vmce_on-demand_cours
 | **1.14** Describe how to monitoring, reporting and alerting function | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 3 (FIA) | 22 | ✅ |
 | **1.15** Implement the enterprise manager | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md), [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 3 (FIA) | 22 | ✅ |
 | **1.16** Explain how to perform basic troubleshooting procedures and how to work with support | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 5 (FIA) | 22 | ✅ |
+
+### 2.0 Veeam Data Platform: Monitor, Manage, Analyze (Veeam ONE) - course contents
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Veeam ONE — Overview and Installation | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.2** Veeam ONE — Configuration and Monitoring | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.3** Veeam ONE — Working with Alarms | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4** Veeam ONE — Business View | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.5** Veeam ONE — Monitoring vSphere and Hyper-V Virtual Environments | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6** Veeam ONE — VMware Cloud Director Monitoring | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.7** Veeam ONE — Backup for Microsoft 365 Monitoring | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.8** Veeam ONE Web Client Setup and Configuration | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.9** Customizing Report Settings and Branding | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.10** Dashboards and Widgets | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.11** Reporting Techniques and Deployment Projects | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.12** Elevating Observability with Veeam ONE v13 | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 
 <a id="veeam-vmcse"></a>
 
@@ -3487,4 +3615,154 @@ Status: **upcoming** · Source: [https://www.veeam.com/veeam_vdp_enterprise_data
 | **7.1** Explore how Recon Scanner is now integrated as a native capability within the Veeam platform, improving visibility into potential threats | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.2** Highlights how the Veeam Deployment Kit helps simplify and standardize deployment workflows. | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **7.3** Explains enhanced role-based access control in VBR, with improved role granularity for stronger administrative control and governance. | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 0 | 0 | 🟡 needs labs, questions |
+
+<a id="vmware-vcp-vcf-admin-2v0-1725"></a>
+
+## VMware Certified Professional - VMware Cloud Foundation Administrator (VCP-VCF Administrator) — 2V0-17.25 (VMware Cloud Foundation 9.0 (exam guide November 2026))
+
+Status: **current** · Source: [https://docs.broadcom.com/doc/vmware-cloud-foundation-administrator-exam-guide](https://docs.broadcom.com/doc/vmware-cloud-foundation-administrator-exam-guide) (retrieved 2026-12-30) · Registry: [certifications/vmware-vcp-vcf-admin-2v0-17.25.yaml](certifications/vmware-vcp-vcf-admin-2v0-17.25.yaml)
+
+> Full-stack VCF 9 administrator exam; per the guide the minimally qualified candidate knows vCenter, ESX, vSphere Supervisor, vSAN, NSX, VCF Identity Broker, VCF Automation, VCF Operations, VCF Operations for Logs, VCF Fleet Management, VCF Operations for Networks and VCF Operations HCX. Sections 2 and 4 overlap the VCP-VVF Administrator exam (vmware-vcp-vvf-admin-2v0-16.25); modules can be shared. Recommended courses named in the guide: 'VMware Cloud Foundation: Build, Manage, and Secure' and 'VMware Cloud Foundation: Automation and Operations'.
+
+
+### 2.0 Section 2 - VMware Cloud Foundation (VCF) Fundamentals
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Describe the principles of Private Cloud | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Identify the use cases for Private Cloud | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Identify the value proposition for Private Cloud | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Given a scenario, deploy and configure VCF compute components (vCenter and ESX) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Given a scenario, configure a vSphere Cluster | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Given a scenario, deploy and configure virtual machines | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.d (2.2)** Given a scenario, manage a virtual machine through vCenter | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Given a scenario, configure vSphere storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** Given a scenario, describe the use cases for VMware vSAN ESA or VMware vSAN OSA | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Given a scenario, deploy a VMware vSAN cluster | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** Given a scenario, configure vSAN Storage policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.e (2.3)** Given a scenario, identify the options for Resilience and Data Availability in VMware vSAN | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.f (2.3)** Given a scenario, describe the purpose of vSAN Space Efficiency | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Given a scenario, differentiate between VCF networking components | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.b (2.4)** Given a scenario, configure virtual networking fabrics and features | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.c (2.4)** Given a scenario, configure virtual networking connectivity and routing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.d (2.4)** Given a scenario, configure virtual networking services | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.a (2.5)** Describe vSphere Supervisor Concepts, Infrastructure Components and Security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.b (2.5)** Describe vSphere Supervisor Deployment Models, Networking and Storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.c (2.5)** Describe vSphere Supervisor Core and Optional Services | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.d (2.5)** Describe VKS Deployment and Administration | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Section 4 - Deploy, Configure, and Operate VMware Cloud Foundation (VCF)
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Identify the components of a VCF Deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Given a scenario identify the appropriate VCF deployment models | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Given a scenario, describe the deployment of a VCF-based private cloud | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.d (4.1)** Given a scenario, identify the additional components required to complete the deployment of a VCF-based private cloud | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.e (4.1)** Given a scenario, describe the deployment of and configure a VCF Network Gateway | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.f (4.1)** Given a scenario, describe the deployment of VCF Networking | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.g (4.1)** Given a scenario, describe the deployment of a Workload Domain in VCF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.h (4.1)** Given a scenario, configure Workload Domain storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.i (4.1)** Given a scenario, configure Supervisor within a Workload Domain | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Given a scenario, differentiate between the Fleet Management capabilities in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Given a scenario, configure Identity Management and Role-based Access Control (RBAC) in VCF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** Given a scenario, configure license management within VCF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.d (4.2)** Given a scenario, configure certificate management within VCF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.e (4.2)** Given a scenario, configure Password Management within VCF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.f (4.2)** Given a scenario, identify the tasks and processes required to complete the import of an existing vCenter into VCF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.g (4.2)** Given a scenario, manage the lifecycle of VCF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Given a scenario, identify the use case for VCF Network Operations and VCF Operations (Logs) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** Given a scenario, describe the cluster components and deployment options of VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Given a scenario, differentiate between metrics and properties | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.d (4.3)** Given a scenario, create custom Views and Reports in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.e (4.3)** Given a scenario, create and share dashboards in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.f (4.3)** Given a scenario, configure Alerting in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.g (4.3)** Given a scenario, monitor log events in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.h (4.3)** Given a scenario, monitor VMware Cloud Foundation components using VCF Health and Diagnostics | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.i (4.3)** Given a scenario, monitor networks using VCF Network Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.j (4.3)** Given a scenario, monitor vSAN storage using VCF Storage Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.k (4.3)** Given a scenario, configure VCF Operations policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.l (4.3)** Given a scenario, monitor application using VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.m (4.3)** Given a scenario, monitor security hardening and compliance using VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.n (4.3)** Given a scenario, configure configuration drift in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.a (4.4)** Given a scenario, identify the use case for VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.b (4.4)** Given a scenario, describe the components and deployment options of VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.c (4.4)** Given a scenario, configure a Region in VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.d (4.4)** Given a scenario, configure multi-organizational tenancy in VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.e (4.4)** Given a scenario, configure Provider Networking in VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.f (4.4)** Given a scenario, configure a provider content library in VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.g (4.4)** Given a scenario, complete tasks as an organizational administrator in VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.h (4.4)** Given a scenario, configure organizational networks in VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.i (4.4)** Given a scenario, create and manage content in VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.j (4.4)** Given a scenario, use extensibility to automate business processes in VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.k (4.4)** Given a scenario, create and manage organizational governance policies in VCF Automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.l (4.4)** Given a scenario, describe the deployment of Supervisor-based Services in VMware Cloud Foundation | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+<a id="vmware-vcp-vvf-admin-2v0-1625"></a>
+
+## VMware Certified Professional - VMware vSphere Foundation Administrator (VCP-VVF Administrator) — 2V0-16.25 (VMware vSphere Foundation 9.0 (exam guide November 2026))
+
+Status: **current** · Source: [https://docs.broadcom.com/doc/vmware-vsphere-foundation-administrator-exam-guide](https://docs.broadcom.com/doc/vmware-vsphere-foundation-administrator-exam-guide) (retrieved 2026-12-30) · Registry: [certifications/vmware-vcp-vvf-admin-2v0-16.25.yaml](certifications/vmware-vcp-vvf-admin-2v0-16.25.yaml)
+
+> Current vSphere-focused VMware professional exam. Broadcom's FAQ: 'VCP-VVF focuses only on the core VMware vSphere Foundation, emphasizing installation, configuration, management, and optimization of the vSphere environment'; the broader stack (NSX, SDDC Manager, VCF Automation) is VCP-VCF Administrator 2V0-17.25 (registered separately as vmware-vcp-vcf-admin-2v0-17.25). Predecessor: VCP-DCV (VMware vSphere 8.x Professional, 2V0-21.23; earlier 2V0-21.20 for vSphere 7.x, retired 2024-01-31 per Broadcom's 'Retired Exams and Certifications', last updated July 2025). The 2026 'VMware Cloud Foundation Certification Paths' PDF (https://docs.broadcom.com/doc/vmw-certification-paths) lists only the VCF 9 role-based exams (VCP-VVF Administrator 2V0-16.25, VCP-VVF Support 2V0-18.25, VCP-VCF Administrator 2V0-17.25, VCP-VCF Support 2V0-15.25, VCP-VCF Architect 2V0-13.25) and no VCP-DCV; the retired list (July 2025) does not yet show 2V0-21.23, and the www.broadcom.com certification pages are JavaScript-rendered and could not be read here, so the VCP-DCV 2V0-21.23 end date is not confirmed and it is not registered. Recommended courses named in the guide: 'VMware Cloud Foundation: Build, Manage, and Operate' and 'VMware Cloud Foundation: Automation and Operations'.
+
+
+### 2.0 Section 2 - VMware vSphere Foundation (VVF) Fundamentals
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Describe the principles of Virtualization | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Identify the use cases for Virtualization | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Identify the value proposition for Virtualization | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Given a scenario, deploy and configure VVF compute components (vCenter and ESX) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Given a scenario, configure a vSphere Cluster | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Given a scenario, deploy and configure virtual machines | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.d (2.2)** Given a scenario, manage a virtual machine through vCenter | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.e (2.2)** Given a scenario, perform Day 2 Operations within VMware vCenter | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.f (2.2)** Given a scenario, configure Content Libraries to manage resources | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.g (2.2)** Given a scenario, secure workloads and infrastructure using encryption | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Given a scenario, configure vSphere storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** Given a scenario, describe the use cases for VMware vSAN ESA or VMware vSAN OSA | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Given a scenario, deploy a VMware vSAN cluster | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** Given a scenario, configure vSAN Storage policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.e (2.3)** Given a scenario, identify the options for Resilience and Data Availability in VMware vSAN | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.f (2.3)** Given a scenario, describe the purpose of vSAN Space Efficiency | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Given a scenario, differentiate between VVF networking components | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.a (2.5)** Describe vSphere Supervisor Concepts, Infrastructure Components and Security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.b (2.5)** Describe vSphere Supervisor Deployment Models, Networking and Storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.c (2.5)** Describe vSphere Supervisor Core and Optional Services | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.d (2.5)** Describe VKS Deployment and Administration | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Section 4 - Deploy, Configure, Operate VMware vSphere Foundation (VVF)
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Identify the components of a VVF Deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Given a scenario, describe the deployment of a VVF-based environment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Given a scenario, configure Supervisor within a Cluster | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Given a scenario, configure Identity Management and Role-based Access Control (RBAC) in VVF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Given a scenario, configure license management within VVF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** Given a scenario, configure certificate management within VVF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.d (4.2)** Given a scenario, manage the lifecycle of VVF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Given a scenario, identify the use case for VCF Operations and VCF Operations for Logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** Given a scenario, describe the cluster components and deployment options of VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Given a scenario, describe the cluster components and deployment options of VCF Operations for logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.d (4.3)** Given a scenario, differentiate between metrics, properties and logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.e (4.3)** Given a scenario, create custom Views and Reports in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.f (4.3)** Given a scenario, create and share dashboards in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.g (4.3)** Given a scenario, configure Alerting in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.h (4.3)** Given a scenario, monitor log events in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.i (4.3)** Given a scenario, create and share dashboards in VCF Operations for logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.j (4.3)** Given a scenario, use the Explore Logs feature to analyse the logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.k (4.3)** Given a scenario, configure costing and pricing in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.l (4.3)** Given a scenario, configure integration with VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.m (4.3)** Given a scenario, monitor vSAN storage using VCF Storage Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.n (4.3)** Given a scenario, configure VCF Operations policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.o (4.3)** Given a scenario, monitor application using VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.p (4.3)** Given a scenario, configure Service Discovery in VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.q (4.3)** Given a scenario, monitor security hardening and compliance using VCF Operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.r (4.3)** Given a scenario, describe the cluster components and deployment options of VCF Operations for Logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.s (4.3)** Given a scenario, configure the integration with VVF components | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.a (4.4)** Given a scenario, describe the deployment of Supervisor-based Services in VMware vSphere Foundation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.b (4.4)** Given a scenario, describe the use case for VCF Operations Orchestrator | — | 0 | 0 | ❌ needs theory, labs, questions |
 
