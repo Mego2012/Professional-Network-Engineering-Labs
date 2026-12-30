@@ -13,12 +13,21 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 52 | 52 | 52 | 52 | 0 | 108 | 1060 | **100.0%** | 0 of 108 labs emulator-tested |
 | [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 161 | 161 | 161 | 161 | 0 | 57 | 3543 | **100.0%** | 0 of 57 labs emulator-tested |
 | [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 23 | 23 | 23 | 23 | 0 | 42 | 542 | **100.0%** | 0 of 42 labs emulator-tested |
-| [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 0 | 0 | 0 | 0 | 201 | 0 | 0 | **0.0%** | - |
+| [CompTIA Linux+](#comptia-linux-plus-xk0-006) | XK0-006 | V8 (exam-page objectives summary only) | current | 29 | 0 | 0 | 0 | 0 | 29 | 0 | 0 | **0.0%** | - |
+| [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 201 | 201 | 61 | 61 | 0 | 75 | 1342 | **30.3%** | 0 of 75 labs emulator-tested |
+| [CCNA Automation (formerly Cisco Certified DevNet Associate)](#devasc-200-901-v11) | 200-901 CCNAAUTO (formerly DEVASC) | 1.1 | current | 71 | 0 | 0 | 0 | 0 | 71 | 0 | 0 | **0.0%** | - |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 45 | 45 | 45 | 45 | 0 | 59 | 1007 | **100.0%** | 0 of 59 labs emulator-tested |
 | [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 47 | 47 | 47 | 47 | 0 | 111 | 1041 | **100.0%** | 0 of 111 labs emulator-tested |
 | [Fortinet Certified Professional - Network Security (NSE 4)](#fortinet-nse4-fortios-76) | NSE 4 - FortiOS 7.6 Administrator (formerly FCP - FortiGate 7.6 Administrator) | FortiOS 7.6 | current | 11 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | **0.0%** | - |
 | [Fortinet NSE 7 Secure Networking](#fortinet-nse7-secure-networking-76) | Fortinet NSE 7 - Secure Networking 7.6 Architect | 7.6 (FortiGate 7.6, FortiManager 7.6, FortiAnalyzer 7.6) | current | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | **0.0%** | - |
+| [GitHub Administration](#gh-100) | GH-100 | current (skills as of July 2026) | current | 39 | 0 | 0 | 0 | 0 | 39 | 0 | 0 | **0.0%** | - |
+| [GitHub Actions](#gh-200) | GH-200 | current (skills as of January 2026) | current | 53 | 0 | 0 | 0 | 0 | 53 | 0 | 0 | **0.0%** | - |
+| [GitHub Copilot](#gh-300) | GH-300 | current (skills as of August 7, 2026) | current | 41 | 0 | 0 | 0 | 0 | 41 | 0 | 0 | **0.0%** | - |
+| [GitHub Advanced Security](#gh-500) | GH-500 | current (skills as of July 2026) | current | 70 | 0 | 0 | 0 | 0 | 70 | 0 | 0 | **0.0%** | - |
+| [GitHub Foundations](#gh-900) | GH-900 | current (skills as of January 2026) | current | 36 | 0 | 0 | 0 | 0 | 36 | 0 | 0 | **0.0%** | - |
 | [Kaspersky Security Center administration (no public exam blueprint)](#kaspersky-ksc) | none published | KSC 15.1 (Windows) / 16.x (Linux) | no-public-exam | 12 | 12 | 12 | 12 | 12 | 0 | 18 | 264 | **100.0%** | 0 of 18 labs emulator-tested |
+| [Red Hat Certified Advanced System Administrator in Ansible (counts towards Red Hat Certified Engineer in Ansible; formerly the RHCE exam)](#redhat-ex294) | EX294 | current (objectives based on the most recent Red Hat product version; version not named on the page) | current | 56 | 0 | 0 | 0 | 0 | 56 | 0 | 0 | **0.0%** | - |
+| [Red Hat Certified System Administrator (RHCSA)](#redhat-rhcsa-ex200-rhel10) | EX200 | Red Hat Enterprise Linux 10 | current | 62 | 0 | 0 | 0 | 0 | 62 | 0 | 0 | **0.0%** | - |
 | [CCNP Security (core exam)](#scor-350-701-v20) | 350-701 SCOR | 2.0 | current | 47 | 0 | 0 | 0 | 0 | 47 | 0 | 0 | **0.0%** | - |
 | [Sophos Network Support Certification (Sophos Firewall)](#sophos-firewall-network-support) | Sophos Firewall support certification exam | current | current | 21 | 0 | 0 | 0 | 0 | 21 | 0 | 0 | **0.0%** | - |
 | [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 16 | 16 | 16 | 16 | 16 | 0 | 22 | 353 | **100.0%** | 0 of 22 labs emulator-tested |
@@ -932,6 +941,69 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/CCST
 | **5.3** Explain the impact of compliance frameworks on incident handling: Compliance frameworks (GDPR, HIPAA, PCI-DSS, FERPA, FISMA), reporting and notification requirements | [05-incident-handling](security/ccst-cybersecurity/05-incident-handling/README.md) | 3 (FIA) | 25 | ✅ |
 | **5.4** Describe the elements of cybersecurity incident response: Policy, plan, and procedure elements; incident response lifecycle stages (NIST Special Publication 800-61 sections 2.3, 3.1-3.4) | [05-incident-handling](security/ccst-cybersecurity/05-incident-handling/README.md) | 4 (FIA) | 25 | ✅ |
 
+<a id="comptia-linux-plus-xk0-006"></a>
+
+## CompTIA Linux+ — XK0-006 (V8 (exam-page objectives summary only))
+
+Status: **current** · Source: [https://www.comptia.org/en-us/certifications/linux/](https://www.comptia.org/en-us/certifications/linux/) (retrieved 2026-12-30) · Registry: [certifications/comptia-linux-plus-xk0-006.yaml](certifications/comptia-linux-plus-xk0-006.yaml)
+
+> Linux track (track id linux). LPIC-1 (lpi.org) is not registered because no official LPI source is reachable from this build environment.
+
+
+### 1.0 System Management
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.s1** Linux basics: Identify boot process steps, kernel, filesystems, and architectures. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.s2** Device management: Manage kernel modules, hardware components, and device utilities. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.s3** Storage management: Configure LVM, RAID, partitions, and mounted storage. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.s4** Network configuration: Set up hosts, DNS, interfaces, and network tools. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.s5** Shell operations: Use navigation, editing, redirection, and environment variables. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.s6** Backups and restores: Perform archiving, compression, and data recovery. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.s7** Virtualization: Deploy hypervisors, create VMs, and manage disk images. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Services and User Management
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.s1** Files & directories: Control permissions, create links, and manage special files. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.s2** Account management: Add, remove, and modify users and groups. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.s3** Process control: Monitor states, adjust priorities, and schedule jobs. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.s4** Software management: Install, update, or remove packages and repositories. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.s5** Systems management: Start, stop, and review services, logs, and timers. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.s6** Containers: Operate container runtimes, manage images, and create networks. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Security
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.s1** Auth & accounting: Configure PAM, LDAP, Kerberos, and enable auditing. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.s2** Firewalls: Set firewalls using iptables, nftables, UFW, and zone rules. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.s3** OS hardening: Apply permissions, configure sudo, and secure remote access. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.s4** Account security: Enforce password policies, restrict shells, and enable MFA. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.s5** Cryptography: Encrypt files, use hashing, and manage certificates. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.s6** Compliance: Verify integrity, run scans, and maintain standards. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Automation, Orchestration, and Scripting
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.s1** Automation: Automate tasks with Ansible, Puppet, and CI/CD tools. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.s2** Shell scripting: Write and troubleshoot variables, functions, and logic flows. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.s3** Python basics: Develop scripts using environments, packages, and data types. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.s4** Version control: Manage code with Git workflows and tagging. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.s5** AI best practices: Apply code generation and prompt engineering responsibly. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Troubleshooting
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.s1** System monitoring: Monitor health, logs, and event alerts. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.s2** Hardware/storage: Diagnose boot, mount, and repair issues. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.s3** Networking: Resolve firewall, routing, DNS, and connectivity problems. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.s4** Security: Fix SELinux, permission, and vulnerability issues. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.s5** Performance: Analyze CPU, memory, I/O, and optimize response times. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
 <a id="comptia-security-plus-sy0-801"></a>
 
 ## CompTIA Security+ — SY0-801 (V8)
@@ -945,227 +1017,337 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1.a (1.1)** Defense in depth: Confidentiality, integrity, and availability (CIA); Authentication, authorization, accounting (AAA); Non-repudiation; Zero Trust principles; Least privilege | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.1.b (1.1)** Control categories: Technical/logical; Managerial/administrative; Physical/environmental; Operational | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.1.c (1.1)** Control types: Preventive; Deterring; Corrective; Detective; Compensating; Directive | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2.a (1.2)** Business processes impacting security operations: Change advisory board (CAB) [Approval process]; Ownership; Stakeholders; Impact analysis; Test results; Backout planning; Fail forward; Maintenance window; Standard operating procedures (SOPs) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2.b (1.2)** Technical implications: Allow lists/deny lists; Restricted activities; Downtime; Service restart; Application restart; Legacy applications; Dependencies | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2.c (1.2)** Documentation: Updating diagrams; Updating policies/procedures | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2.d (1.2)** Version control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.a (1.3)** Public key infrastructure (PKI): Public key; Private key; Key escrow | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.b (1.3)** Certificates: Certificate authorities; Certificate revocation lists (CRLs); Online Certificate Status Protocol (OCSP); Self-signed; Third-party; Root of trust; Certificate signing request (CSR) generation; Wildcard | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.c (1.3)** Encryption: Protocols; Symmetric; Asymmetric; Level [Full disk, Partition, File, Volume, Database, Record]; Transport/communication; Key exchange; Algorithms; Key length | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.d (1.3)** Digital signatures | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.e (1.3)** Salting | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.f (1.3)** Tools | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.g (1.3)** Obfuscation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3.h (1.3)** Hashing algorithms | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.a (1.1)** Defense in depth: Confidentiality, integrity, and availability (CIA); Authentication, authorization, accounting (AAA); Non-repudiation; Zero Trust principles; Least privilege | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.1.b (1.1)** Control categories: Technical/logical; Managerial/administrative; Physical/environmental; Operational | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.1.c (1.1)** Control types: Preventive; Deterring; Corrective; Detective; Compensating; Directive | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.2.a (1.2)** Business processes impacting security operations: Change advisory board (CAB) [Approval process]; Ownership; Stakeholders; Impact analysis; Test results; Backout planning; Fail forward; Maintenance window; Standard operating procedures (SOPs) | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.2.b (1.2)** Technical implications: Allow lists/deny lists; Restricted activities; Downtime; Service restart; Application restart; Legacy applications; Dependencies | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.2.c (1.2)** Documentation: Updating diagrams; Updating policies/procedures | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.2.d (1.2)** Version control | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.a (1.3)** Public key infrastructure (PKI): Public key; Private key; Key escrow | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.b (1.3)** Certificates: Certificate authorities; Certificate revocation lists (CRLs); Online Certificate Status Protocol (OCSP); Self-signed; Third-party; Root of trust; Certificate signing request (CSR) generation; Wildcard | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.c (1.3)** Encryption: Protocols; Symmetric; Asymmetric; Level [Full disk, Partition, File, Volume, Database, Record]; Transport/communication; Key exchange; Algorithms; Key length | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.3.d (1.3)** Digital signatures | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 4 (FIA) | 22 | ✅ |
+| **1.3.e (1.3)** Salting | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.f (1.3)** Tools | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 6 (FIA) | 22 | ✅ |
+| **1.3.g (1.3)** Obfuscation | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 3 (FIA) | 22 | ✅ |
+| **1.3.h (1.3)** Hashing algorithms | [01-general-security-concepts](security/comptia-security-plus/01-general-security-concepts/README.md) | 4 (FIA) | 22 | ✅ |
 
 ### 2.0 Threats, Vulnerabilities, and Attacks
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1.a (2.1)** Threats: Threat feeds; Likelihood; Impact; Intelligence sources; Life cycle | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.1.b (2.1)** Vulnerabilities: Scoring [Common Vulnerability Scoring System (CVSS)]; Prioritization; Vulnerability types; Common Vulnerabilities and Exposures (CVE) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.a (2.2)** Threat actors: Crime syndicate/organized crime; Terrorist; Unskilled attacker; Hacktivist; Insider; Accidental/unintentional; Competitor; State-sponsored | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.b (2.2)** Motivations: Financial; Influence; Intellectual property; Notoriety; Espionage; Fear/chaos; Extortion; General curiosity; Revenge; Ideological; Political; Ethical | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2.c (2.2)** Attributes of actors: Internal/external; Resources/funding; Level of sophistication/capability | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.a (2.3)** Advanced persistent threat (APT) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.b (2.3)** Message-based: Email; Short Message Service (SMS); Rich Communication Services (RCS); Instant messaging; Collaboration tools | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.c (2.3)** Image-based: Quick response (QR) codes; Embedded content; Completely Automated Public Turing test to tell Computers and Humans Apart(CAPTCHA) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.d (2.3)** Attachment-based: Embedded macros; Rich Text Format (RTF) documents; Portable Document Formats (PDFs) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.e (2.3)** Browser-based: Extensions; JavaScript; Password managers; Cookies; Session tokens | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.f (2.3)** Network-based: Infrastructure devices; Virtualized devices; Session keys | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.g (2.3)** Remote access: Remote desktop; Virtual Network Computing (VNC); Virtual private network (VPN) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.h (2.3)** Endpoint-based: Mobile devices; Workstations; Servers; Tablets; Trusted devices; Built-in tools; Living-off-the-land tools | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.i (2.3)** Supply chain-based: Third-party providers; Managed service providers; Logistic providers; Software as a service (SaaS) providers | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.j (2.3)** External media-based: Malicious Universal Serial Bus (USB) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.k (2.3)** Human-based: Impersonation; Contractor; Visitor; Biometric; Watering hole | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.l (2.3)** Internet of Things (IoT)-based: Cameras; Sensors; Printers | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.m (2.3)** Operational technology (OT)-based | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.n (2.3)** Physical-based: Lock and key; Access vestibule; Access passes | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3.o (2.3)** Signal-based: Bluetooth; Radio frequency (RF); Near-field communications (NFC) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.a (2.4)** Unsupported products | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.b (2.4)** Unpatched systems | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.c (2.4)** Obsolete systems | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.d (2.4)** Unmanaged systems | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.e (2.4)** Ports and services | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.f (2.4)** Applications: Race conditions [Time-of-check (TOC), Time-of-use (TOU)]; Malicious update | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.g (2.4)** Code: Hardcoded secrets; Unsafe exception handling | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.h (2.4)** Operating system (OS)-based | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.i (2.4)** Virtualization | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.j (2.4)** Zero-day | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.k (2.4)** Cryptographic vulnerabilities | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.l (2.4)** Unmanaged/stale credentials | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.m (2.4)** Rogue devices | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.n (2.4)** Shadow IT | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.o (2.4)** Wireless and low-powered communications | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.p (2.4)** Large language models (LLMs) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.q (2.4)** Identity providers | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.r (2.4)** Mobile devices | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.s (2.4)** Misconfiguration | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.t (2.4)** Public repositories | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4.u (2.4)** Public object storage | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.5.a (2.5)** Malware attacks: Ransomware; Trojan; Worm; Spyware; Adware; Virus; Rootkit; Keylogger; Logic bomb; Fileless malware | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.5.b (2.5)** Physical attacks: Tailgating; Shoulder surfing; Skimming; Forced entry | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.5.c (2.5)** Network attacks: Distributed denial of service (DDoS); Protocol downgrade; Rogue; Sniffing; Spoofing; On-path; Domain Name System (DNS) attacks; Cache poisoning | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.5.d (2.5)** Social engineering attacks: Smishing; Vishing; Phishing; Whaling; Spear phishing; Quishing; Impersonation; Deepfake | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.5.e (2.5)** Indicators of compromise: Hash; Internet Protocol (IP) address; Domain; Malicious processes; File system artifacts; Timestamp; Log manipulation; Excessive resource consumption; Plaintext strings; Account lockout; Impossible travel; Concurrent sessions | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.5.f (2.5)** Application attacks: Injection; Buffer overflow; Replay; Privilege escalation; Forgery; Directory traversal | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.5.g (2.5)** Credential attacks: Password spraying; Brute force; User enumeration; Replay; Multifactor authentication (MFA) bypass | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.a (2.6)** Model manipulation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.b (2.6)** Poisoning | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.c (2.6)** Prompt injection | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.d (2.6)** Data loss | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.e (2.6)** Bias | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.f (2.6)** Explainability | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.g (2.6)** Hallucinations | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.h (2.6)** Jailbreaking | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.i (2.6)** Evasion | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.j (2.6)** Privacy | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.k (2.6)** Ethical considerations | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.l (2.6)** Session hijacking | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6.m (2.6)** Code execution | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.a (2.1)** Threats: Threat feeds; Likelihood; Impact; Intelligence sources; Life cycle | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.1.b (2.1)** Vulnerabilities: Scoring [Common Vulnerability Scoring System (CVSS)]; Prioritization; Vulnerability types; Common Vulnerabilities and Exposures (CVE) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.2.a (2.2)** Threat actors: Crime syndicate/organized crime; Terrorist; Unskilled attacker; Hacktivist; Insider; Accidental/unintentional; Competitor; State-sponsored | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.2.b (2.2)** Motivations: Financial; Influence; Intellectual property; Notoriety; Espionage; Fear/chaos; Extortion; General curiosity; Revenge; Ideological; Political; Ethical | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.2.c (2.2)** Attributes of actors: Internal/external; Resources/funding; Level of sophistication/capability | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.a (2.3)** Advanced persistent threat (APT) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.b (2.3)** Message-based: Email; Short Message Service (SMS); Rich Communication Services (RCS); Instant messaging; Collaboration tools | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.c (2.3)** Image-based: Quick response (QR) codes; Embedded content; Completely Automated Public Turing test to tell Computers and Humans Apart(CAPTCHA) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.d (2.3)** Attachment-based: Embedded macros; Rich Text Format (RTF) documents; Portable Document Formats (PDFs) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.e (2.3)** Browser-based: Extensions; JavaScript; Password managers; Cookies; Session tokens | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.f (2.3)** Network-based: Infrastructure devices; Virtualized devices; Session keys | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.g (2.3)** Remote access: Remote desktop; Virtual Network Computing (VNC); Virtual private network (VPN) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.h (2.3)** Endpoint-based: Mobile devices; Workstations; Servers; Tablets; Trusted devices; Built-in tools; Living-off-the-land tools | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.i (2.3)** Supply chain-based: Third-party providers; Managed service providers; Logistic providers; Software as a service (SaaS) providers | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.j (2.3)** External media-based: Malicious Universal Serial Bus (USB) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.k (2.3)** Human-based: Impersonation; Contractor; Visitor; Biometric; Watering hole | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.l (2.3)** Internet of Things (IoT)-based: Cameras; Sensors; Printers | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.3.m (2.3)** Operational technology (OT)-based | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.3.n (2.3)** Physical-based: Lock and key; Access vestibule; Access passes | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.3.o (2.3)** Signal-based: Bluetooth; Radio frequency (RF); Near-field communications (NFC) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.a (2.4)** Unsupported products | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.b (2.4)** Unpatched systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.c (2.4)** Obsolete systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.d (2.4)** Unmanaged systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.e (2.4)** Ports and services | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.f (2.4)** Applications: Race conditions [Time-of-check (TOC), Time-of-use (TOU)]; Malicious update | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.g (2.4)** Code: Hardcoded secrets; Unsafe exception handling | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.h (2.4)** Operating system (OS)-based | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.i (2.4)** Virtualization | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.j (2.4)** Zero-day | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.k (2.4)** Cryptographic vulnerabilities | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.l (2.4)** Unmanaged/stale credentials | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.m (2.4)** Rogue devices | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.n (2.4)** Shadow IT | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.o (2.4)** Wireless and low-powered communications | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.p (2.4)** Large language models (LLMs) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.q (2.4)** Identity providers | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.r (2.4)** Mobile devices | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.s (2.4)** Misconfiguration | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.t (2.4)** Public repositories | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.u (2.4)** Public object storage | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.5.a (2.5)** Malware attacks: Ransomware; Trojan; Worm; Spyware; Adware; Virus; Rootkit; Keylogger; Logic bomb; Fileless malware | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.5.b (2.5)** Physical attacks: Tailgating; Shoulder surfing; Skimming; Forced entry | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.5.c (2.5)** Network attacks: Distributed denial of service (DDoS); Protocol downgrade; Rogue; Sniffing; Spoofing; On-path; Domain Name System (DNS) attacks; Cache poisoning | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.5.d (2.5)** Social engineering attacks: Smishing; Vishing; Phishing; Whaling; Spear phishing; Quishing; Impersonation; Deepfake | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.5.e (2.5)** Indicators of compromise: Hash; Internet Protocol (IP) address; Domain; Malicious processes; File system artifacts; Timestamp; Log manipulation; Excessive resource consumption; Plaintext strings; Account lockout; Impossible travel; Concurrent sessions | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.5.f (2.5)** Application attacks: Injection; Buffer overflow; Replay; Privilege escalation; Forgery; Directory traversal | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.5.g (2.5)** Credential attacks: Password spraying; Brute force; User enumeration; Replay; Multifactor authentication (MFA) bypass | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.a (2.6)** Model manipulation | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.b (2.6)** Poisoning | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.c (2.6)** Prompt injection | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.d (2.6)** Data loss | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.e (2.6)** Bias | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.f (2.6)** Explainability | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.g (2.6)** Hallucinations | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.h (2.6)** Jailbreaking | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.i (2.6)** Evasion | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.j (2.6)** Privacy | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.k (2.6)** Ethical considerations | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.l (2.6)** Session hijacking | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.6.m (2.6)** Code execution | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 
 ### 3.0 Security Architecture
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1.a (3.1)** Architecture and infrastructure concepts: Cloud [Serverless, Multicloud, Deployment models [Hybrid, Private, Public, Community], Infrastructure as Code (IaC)]; OT; On-premises infrastructure; Air-gapped network; Microservices; Logical segmentation; Physical segmentation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.1.b (3.1)** Technical considerations: Availability; Resilience; Proprietary vs. open source; Usability; Responsibility; Compute; Power requirements; Ease of recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.1.c (3.1)** Business considerations: Data sovereignty; Data classification; Cost; Ownership; Environmental requirements; Scalability; Risk | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.2.a (3.2)** Infrastructure considerations: Device placement; Security zones; Attack surface; Diversity | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.2.b (3.2)** Zero Trust architecture: User authentication; Device management [Health, Inventory]; Application access control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.2.c (3.2)** Secure communication/access: Virtual private network (VPN); Remote access; Tunneling; User management; User access [Least privilege]; End-to-end encrypted messaging; Out-of-band management; File transfer; Security Service Edge (SSE) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.2.d (3.2)** Identity management: Group Managed Service Accounts (gMSAs); Least privilege access accounts; Privilege creep | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.2.e (3.2)** Failure modes | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.a (3.3)** Data types: Structured; Unstructured | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.b (3.3)** Data states: Data at rest; Data in use; Data in transit | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.c (3.3)** Data classifications: Sensitive; Secret; Critical; Confidential; Public; Top secret; Restricted | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.d (3.3)** Methods used to secure data: Masking; Hashing; Filtering; Tokenization; Encryption; Data transpose; Deidentification; Obfuscation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.e (3.3)** Data protection roles: Data owner; Data custodian; Data steward; Data operator; Data controller; Data subprocessor | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.f (3.3)** Data handling: Endpoints; Marking and labeling; Geofencing; Data location; Data placement | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.g (3.3)** Data management life cycle: Creation; Management; Distribution; Retention; Disposal | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.h (3.3)** Data compliance: Standards; Health data; Personal information; Financial; Child/minor data; Intellectual property; Legal data | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.a (3.4)** Site considerations: Hot; Cold; Warm; Environmental | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.b (3.4)** Platform diversity: Vendor platform; Hardware; Virtualization | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.c (3.4)** Redundancy strategies and solutions: Load balancing; Clustering; Autoscaling; High availability; Multicloud systems; Power [Uninterruptible power supply (UPS), Redundant power supply (RPS), Power generator, Surge protector] | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.d (3.4)** Storage | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.e (3.4)** Backups: Retention; Immutability; Scope; Restoration testing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.f (3.4)** Testing: Failover; Simulation; Parallel processing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.g (3.4)** Disaster recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.h (3.4)** Business continuity | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.i (3.4)** Capacity planning | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4.j (3.4)** Recovery metrics: Recovery time objective (RTO); Recovery point objective (RPO); Mean time to repair (MTTR); Mean time between failures (MTBF) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.a (3.1)** Architecture and infrastructure concepts: Cloud [Serverless, Multicloud, Deployment models [Hybrid, Private, Public, Community], Infrastructure as Code (IaC)]; OT; On-premises infrastructure; Air-gapped network; Microservices; Logical segmentation; Physical segmentation | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.1.b (3.1)** Technical considerations: Availability; Resilience; Proprietary vs. open source; Usability; Responsibility; Compute; Power requirements; Ease of recovery | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.1.c (3.1)** Business considerations: Data sovereignty; Data classification; Cost; Ownership; Environmental requirements; Scalability; Risk | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.2.a (3.2)** Infrastructure considerations: Device placement; Security zones; Attack surface; Diversity | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
+| **3.2.b (3.2)** Zero Trust architecture: User authentication; Device management [Health, Inventory]; Application access control | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.2.c (3.2)** Secure communication/access: Virtual private network (VPN); Remote access; Tunneling; User management; User access [Least privilege]; End-to-end encrypted messaging; Out-of-band management; File transfer; Security Service Edge (SSE) | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **3.2.d (3.2)** Identity management: Group Managed Service Accounts (gMSAs); Least privilege access accounts; Privilege creep | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.2.e (3.2)** Failure modes | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **3.3.a (3.3)** Data types: Structured; Unstructured | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.3.b (3.3)** Data states: Data at rest; Data in use; Data in transit | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.3.c (3.3)** Data classifications: Sensitive; Secret; Critical; Confidential; Public; Top secret; Restricted | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.3.d (3.3)** Methods used to secure data: Masking; Hashing; Filtering; Tokenization; Encryption; Data transpose; Deidentification; Obfuscation | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **3.3.e (3.3)** Data protection roles: Data owner; Data custodian; Data steward; Data operator; Data controller; Data subprocessor | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.3.f (3.3)** Data handling: Endpoints; Marking and labeling; Geofencing; Data location; Data placement | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.3.g (3.3)** Data management life cycle: Creation; Management; Distribution; Retention; Disposal | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.3.h (3.3)** Data compliance: Standards; Health data; Personal information; Financial; Child/minor data; Intellectual property; Legal data | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4.a (3.4)** Site considerations: Hot; Cold; Warm; Environmental | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4.b (3.4)** Platform diversity: Vendor platform; Hardware; Virtualization | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4.c (3.4)** Redundancy strategies and solutions: Load balancing; Clustering; Autoscaling; High availability; Multicloud systems; Power [Uninterruptible power supply (UPS), Redundant power supply (RPS), Power generator, Surge protector] | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4.d (3.4)** Storage | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4.e (3.4)** Backups: Retention; Immutability; Scope; Restoration testing | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4.f (3.4)** Testing: Failover; Simulation; Parallel processing | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4.g (3.4)** Disaster recovery | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4.h (3.4)** Business continuity | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4.i (3.4)** Capacity planning | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4.j (3.4)** Recovery metrics: Recovery time objective (RTO); Recovery point objective (RPO); Mean time to repair (MTTR); Mean time between failures (MTBF) | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 
 ### 4.0 Security Operations
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1.a (4.1)** Segmentation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.b (4.1)** Access controls | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.c (4.1)** Hardening | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.d (4.1)** Sandboxing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.e (4.1)** Deception and disruption technology: Honeypot; Honeynet; Honeyfile; Honeytoken; Canary account | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.f (4.1)** Monitoring/alerting | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.g (4.1)** Mobile device management (MDM) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.h (4.1)** Application control: Allow lists; Block lists | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.i (4.1)** Intrusion detection/prevention systems: Network-based intrusion detection system (NIDS)/Network-based intrusion prevention system (NIPS); Host-based intrusion detection system (HIDS)/Host-based Intrusion prevention system (HIPS); Wireless intrusion prevention system (WIPS) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.j (4.1)** Firewalls: Rate-limiting requests; Web application firewall (WAF); Rule-based; Unified threat management (UTM); Layer 4/Layer 7 | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.k (4.1)** Content filter: Data loss prevention (DLP); Agent-based; Centralized proxy | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.l (4.1)** Endpoint security: Endpoint detection and response (EDR); Extended detection and response (XDR); Antivirus | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.m (4.1)** Network access control: Captive portals; 802.1X; Endpoint posture/compliance | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.n (4.1)** Repositories: Secrets scanning | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.o (4.1)** Application security: Input validation; Secure cookies; Static code analysis; Code signing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.p (4.1)** Email security: Domain-based Message Authentication, Reporting, and Conformance (DMARC); Sender Policy Framework (SPF); DomainKeys Identified Mail (DKIM); Brand Indicators for Message Identification (BIMI) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.1.q (4.1)** Operating systems security: Group Policy; Security-enhanced Linux (SELinux) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.a (4.2)** Asset management life cycle | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.b (4.2)** Planning/scoping | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.c (4.2)** Acquisition/procurement process | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.d (4.2)** Assignment/accounting | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.e (4.2)** Monitoring/asset tracking | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2.f (4.2)** Disposal/decommissioning | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.3.a (4.3)** Identification methods: Scanning; Internet Protocol Address Management (IPAM); Cloud security posture management (CSPM); Source code review | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.3.b (4.3)** Prioritization: Severity assessment; Penetration test report review | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.3.c (4.3)** Remediation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.3.d (4.3)** Verification | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.3.e (4.3)** Reporting: Internal; External [Bounty program, Responsible disclosure policies] | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4.a (4.4)** Monitoring computing resources: Systems; Application; Infrastructure | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4.b (4.4)** Activities: Log aggregation; Alerting; Scanning; Archiving; Reporting; Alert tuning | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4.c (4.4)** Tools: Benchmarks; Agents/agentless; Security information and event management (SIEM); Antivirus; DLP; Vulnerability scanners; Orchestration; Packet analyzer | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4.d (4.4)** Protocols: NetFlow; Simple Network Management Protocol (SNMP); syslog; Security Content Automation Protocol (SCAP) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4.e (4.4)** Automated alerts | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4.f (4.4)** Port mirroring | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4.g (4.4)** Dashboards | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4.h (4.4)** Network management systems | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.a (4.5)** Provisioning/deprovisioning user accounts | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.b (4.5)** Permissions assignments and implications | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.c (4.5)** Identity proofing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.d (4.5)** Federation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.e (4.5)** Single sign-on (SSO): Security Assertions Markup Language (SAML); Lightweight Directory Access Protocol (LDAP); Open authorization (OAuth) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.f (4.5)** Account types: User; Privileged [Global, Local]; Service; Third-party; Emergency access | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.g (4.5)** MFA: Hard token; Soft token; Biometrics; One-time password (OTP); Backup code | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.h (4.5)** Access control models: Rule-based; Role-based; Time-based; Mandatory; Discretionary; Just-in-time | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.i (4.5)** Access management: Authentication; Policies [Logical/technical, Administrative/business] | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.j (4.5)** Access review | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5.k (4.5)** Password concepts: Passkey; Password managers; Passwordless; Password best practices [Length, Complexity, Reuse, Expiration, Age, Compromised credential monitoring, Account auditing, Policy report] | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.6.a (4.6)** Use cases of automation and scripting: User provisioning; Resource provisioning; Desired state management; Anomaly detection; Ticket management | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.6.b (4.6)** Considerations: Guardrails; Automation logic; Process engineering; Complexity; Financial; Process risks; Deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.6.c (4.6)** AI: Capabilities [Agentic, Chatbot, Predictive analysis, AI-augmented baselines] | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.6.d (4.6)** Intended outcomes: Efficiency/time saving; Enforcing baselines; Continuous improvements; Productivity improvements; Reduced downtime; Increased proactivity | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.6.e (4.6)** SecOps: Continuous integration and continuous deployment (CI/CD) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.6.f (4.6)** Workflows: Automation; Integrations | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.a (4.7)** Preparation: Training; Testing; Tabletop exercises; Playbooks; Simulation; Roles | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.b (4.7)** Identification: Detection; Internal advisory; External advisory; Threat hunting | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.c (4.7)** Investigation: Digital forensics; Chain of custody; E-discovery; Preservation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.d (4.7)** Containment: Quarantine/isolation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.e (4.7)** Negotiation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.f (4.7)** Eradication/recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.g (4.7)** Notification/external reporting: Stakeholders; Customers; Law enforcement; Mandatory | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7.h (4.7)** Post-incident: Lessons learned; Root cause analysis; Post-incident reporting (PIR) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.a (4.8)** Log and trace data types: Access and accounting [Logical, Physical]; Device; Server; Application; Authentication; Communication; Audit; Endpoint; Network; Metadata | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.b (4.8)** Data sources: Vulnerability scans; Automated reports; NetFlow/Internet Protocol Flow Information Export (IPFIX); Surveillance footage; Security tools; Dashboards; Packet captures | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.c (4.8)** File/log integrity | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.d (4.8)** System image: Memory dump; Bit-level copy; Snapshot | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.e (4.8)** Stakeholders: Human Resources (HR); Accounts; Legal | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8.f (4.8)** Log-parsing techniques | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.a (4.1)** Segmentation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.b (4.1)** Access controls | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.c (4.1)** Hardening | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.d (4.1)** Sandboxing | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.e (4.1)** Deception and disruption technology: Honeypot; Honeynet; Honeyfile; Honeytoken; Canary account | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 23 | ✅ |
+| **4.1.f (4.1)** Monitoring/alerting | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.g (4.1)** Mobile device management (MDM) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.h (4.1)** Application control: Allow lists; Block lists | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.i (4.1)** Intrusion detection/prevention systems: Network-based intrusion detection system (NIDS)/Network-based intrusion prevention system (NIPS); Host-based intrusion detection system (HIDS)/Host-based Intrusion prevention system (HIPS); Wireless intrusion prevention system (WIPS) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.1.j (4.1)** Firewalls: Rate-limiting requests; Web application firewall (WAF); Rule-based; Unified threat management (UTM); Layer 4/Layer 7 | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.k (4.1)** Content filter: Data loss prevention (DLP); Agent-based; Centralized proxy | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.l (4.1)** Endpoint security: Endpoint detection and response (EDR); Extended detection and response (XDR); Antivirus | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.m (4.1)** Network access control: Captive portals; 802.1X; Endpoint posture/compliance | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.n (4.1)** Repositories: Secrets scanning | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.o (4.1)** Application security: Input validation; Secure cookies; Static code analysis; Code signing | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.1.p (4.1)** Email security: Domain-based Message Authentication, Reporting, and Conformance (DMARC); Sender Policy Framework (SPF); DomainKeys Identified Mail (DKIM); Brand Indicators for Message Identification (BIMI) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 21 | ✅ |
+| **4.1.q (4.1)** Operating systems security: Group Policy; Security-enhanced Linux (SELinux) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.2.a (4.2)** Asset management life cycle | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.2.b (4.2)** Planning/scoping | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.2.c (4.2)** Acquisition/procurement process | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.2.d (4.2)** Assignment/accounting | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.2.e (4.2)** Monitoring/asset tracking | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.2.f (4.2)** Disposal/decommissioning | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.3.a (4.3)** Identification methods: Scanning; Internet Protocol Address Management (IPAM); Cloud security posture management (CSPM); Source code review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.3.b (4.3)** Prioritization: Severity assessment; Penetration test report review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.3.c (4.3)** Remediation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.3.d (4.3)** Verification | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.3.e (4.3)** Reporting: Internal; External [Bounty program, Responsible disclosure policies] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.4.a (4.4)** Monitoring computing resources: Systems; Application; Infrastructure | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.4.b (4.4)** Activities: Log aggregation; Alerting; Scanning; Archiving; Reporting; Alert tuning | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.4.c (4.4)** Tools: Benchmarks; Agents/agentless; Security information and event management (SIEM); Antivirus; DLP; Vulnerability scanners; Orchestration; Packet analyzer | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.4.d (4.4)** Protocols: NetFlow; Simple Network Management Protocol (SNMP); syslog; Security Content Automation Protocol (SCAP) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.4.e (4.4)** Automated alerts | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.4.f (4.4)** Port mirroring | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.4.g (4.4)** Dashboards | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.4.h (4.4)** Network management systems | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.5.a (4.5)** Provisioning/deprovisioning user accounts | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.5.b (4.5)** Permissions assignments and implications | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.5.c (4.5)** Identity proofing | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.5.d (4.5)** Federation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.5.e (4.5)** Single sign-on (SSO): Security Assertions Markup Language (SAML); Lightweight Directory Access Protocol (LDAP); Open authorization (OAuth) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.5.f (4.5)** Account types: User; Privileged [Global, Local]; Service; Third-party; Emergency access | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.5.g (4.5)** MFA: Hard token; Soft token; Biometrics; One-time password (OTP); Backup code | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.5.h (4.5)** Access control models: Rule-based; Role-based; Time-based; Mandatory; Discretionary; Just-in-time | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.5.i (4.5)** Access management: Authentication; Policies [Logical/technical, Administrative/business] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.5.j (4.5)** Access review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.5.k (4.5)** Password concepts: Passkey; Password managers; Passwordless; Password best practices [Length, Complexity, Reuse, Expiration, Age, Compromised credential monitoring, Account auditing, Policy report] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.6.a (4.6)** Use cases of automation and scripting: User provisioning; Resource provisioning; Desired state management; Anomaly detection; Ticket management | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.6.b (4.6)** Considerations: Guardrails; Automation logic; Process engineering; Complexity; Financial; Process risks; Deployment | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.6.c (4.6)** AI: Capabilities [Agentic, Chatbot, Predictive analysis, AI-augmented baselines] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.6.d (4.6)** Intended outcomes: Efficiency/time saving; Enforcing baselines; Continuous improvements; Productivity improvements; Reduced downtime; Increased proactivity | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.6.e (4.6)** SecOps: Continuous integration and continuous deployment (CI/CD) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.6.f (4.6)** Workflows: Automation; Integrations | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.7.a (4.7)** Preparation: Training; Testing; Tabletop exercises; Playbooks; Simulation; Roles | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.7.b (4.7)** Identification: Detection; Internal advisory; External advisory; Threat hunting | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.7.c (4.7)** Investigation: Digital forensics; Chain of custody; E-discovery; Preservation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.7.d (4.7)** Containment: Quarantine/isolation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.7.e (4.7)** Negotiation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.7.f (4.7)** Eradication/recovery | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.7.g (4.7)** Notification/external reporting: Stakeholders; Customers; Law enforcement; Mandatory | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.7.h (4.7)** Post-incident: Lessons learned; Root cause analysis; Post-incident reporting (PIR) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.8.a (4.8)** Log and trace data types: Access and accounting [Logical, Physical]; Device; Server; Application; Authentication; Communication; Audit; Endpoint; Network; Metadata | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.8.b (4.8)** Data sources: Vulnerability scans; Automated reports; NetFlow/Internet Protocol Flow Information Export (IPFIX); Surveillance footage; Security tools; Dashboards; Packet captures | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.8.c (4.8)** File/log integrity | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.8.d (4.8)** System image: Memory dump; Bit-level copy; Snapshot | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.8.e (4.8)** Stakeholders: Human Resources (HR); Accounts; Legal | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.8.f (4.8)** Log-parsing techniques | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
 
 ### 5.0 Security Program Management and Oversight
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1.a (5.1)** Guidelines: Benchmarks; Advisories; Implementation guides; Reference architecture | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.b (5.1)** Standards: Baselines; Passwords; Physical security; Request for comments (RFC); Encryption | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.c (5.1)** Procedures: Standard operating procedure (SOP); Runbooks | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.d (5.1)** Plans: Business continuity; Disaster recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.1.e (5.1)** Policies: Bring your own device (BYOD); Acceptable use policy (AUP); Clean desk; Information security; Incident response; Data classification and retention; Access control; Data disposal; Vulnerability disclosure; Privacy | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2.a (5.2)** Risk identification: Asset identification; Stakeholder ownership | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2.b (5.2)** Risk assessment: Scoring; Categorization | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2.c (5.2)** Risk analysis: Impact; Likelihood/probability; Owner; Current mitigations; Qualitative vs. quantitative | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2.d (5.2)** Risk register: Communication; Reviews | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2.e (5.2)** Risk treatment: Transferring; Accepting; Avoiding; Mitigating | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2.f (5.2)** Business-level considerations: Business impact analysis; Risk appetite; Residual risk; Stakeholder involvement; Management oversight; Regulatory; Legal; Single loss expectancy (SLE); Annualized loss expectancy (ALE); Annualized rate of occurrence (ARO) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.a (5.3)** Vendor selection: Request for proposal (RFP); Request for information (RFI); Request for quote (RFQ); Expression of interest (EOI); Due diligence; Conflict of interest | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.b (5.3)** Agreement types: Service-level agreement (SLA); Service-level objective (SLO); Memorandum of understanding (MOU); Memorandum of agreement (MOA); Non-disclosure agreement (NDA); Master services agreement (MSA); Statement of work (SOW) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.c (5.3)** Vendor monitoring: Right to audit; Service-level monitoring; Vendor registry; Vendor assessment; Compliance attestation; Penetration testing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.d (5.3)** Limitations/constraints: Staffing limitations; Resource availability; Environment; Legal and regulatory factors; Geography/jurisdiction; Financial/return on investment (ROI); Vendor lock-in; Assurance mechanisms | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.e (5.3)** Rules of engagement | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4.a (5.4)** Compliance training: Data handling; Anti-money laundering/counter-terrorism financing (AML/CTF); Anti-bribery | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4.b (5.4)** Compliance monitoring: Attestations; Acknowledgements | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4.c (5.4)** Consequences of non-compliance: Reputational damage; Financial; Legal; Contractual; Sanctions; Loss of license | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4.d (5.4)** Privacy: Right to be forgotten; Opt-in or opt-out; Data correction; Processing restrictions; Processing prevention; Controller vs. processor; Ownership | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4.e (5.4)** Legal compliance: Legal hold; Legal orders; Data retention requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.a (5.5)** Data gathering: Sampling; Questionnaires/surveys; Interviews; Assertion; Reference sources [MITRE ATT&CK, Cyber Kill Chain, Diamond Model of Intrusion Analysis] | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.b (5.5)** Scoping: Audit charter; Frequency | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.c (5.5)** Engagement types: Gap analysis; Internal [Compliance, Audit committee, Self-assessments]; External [Examinations, Assessments, Regulatory, Independent third-party audits]; Benchmarking | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.d (5.5)** Penetration testing: Known environment; Unknown environment; Partially known environment; Physical; Offensive; Defensive; Integrated; Reconnaissance [Passive, Active] | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.e (5.5)** Frameworks and standards: Industry-based standards; International standards; Region-specific standards | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.f (5.5)** Functional testing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5.g (5.5)** Behavioral testing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.6.a (5.6)** Types of training: Initial/onboarding; Ongoing; Targeted; Corrective | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.6.b (5.6)** Delivery mechanisms: Learning management system (LMS); Self-service portals; One-to-one; One-to-many | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.6.c (5.6)** Reporting and monitoring of effectiveness: Metrics; Managerial reports; Personnel behavior risk scoring | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.6.d (5.6)** Common training topics: Social engineering; Emerging security topics; Password and credential management; Remote work/teleworking/hybrid; BYOD; Business email compromise (BEC); Removable media and cables; Situational awareness; Operational security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.a (5.1)** Guidelines: Benchmarks; Advisories; Implementation guides; Reference architecture | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.b (5.1)** Standards: Baselines; Passwords; Physical security; Request for comments (RFC); Encryption | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.c (5.1)** Procedures: Standard operating procedure (SOP); Runbooks | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.1.d (5.1)** Plans: Business continuity; Disaster recovery | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 22 | ✅ |
+| **5.1.e (5.1)** Policies: Bring your own device (BYOD); Acceptable use policy (AUP); Clean desk; Information security; Incident response; Data classification and retention; Access control; Data disposal; Vulnerability disclosure; Privacy | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.2.a (5.2)** Risk identification: Asset identification; Stakeholder ownership | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.2.b (5.2)** Risk assessment: Scoring; Categorization | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.2.c (5.2)** Risk analysis: Impact; Likelihood/probability; Owner; Current mitigations; Qualitative vs. quantitative | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.2.d (5.2)** Risk register: Communication; Reviews | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.2.e (5.2)** Risk treatment: Transferring; Accepting; Avoiding; Mitigating | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.2.f (5.2)** Business-level considerations: Business impact analysis; Risk appetite; Residual risk; Stakeholder involvement; Management oversight; Regulatory; Legal; Single loss expectancy (SLE); Annualized loss expectancy (ALE); Annualized rate of occurrence (ARO) | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.3.a (5.3)** Vendor selection: Request for proposal (RFP); Request for information (RFI); Request for quote (RFQ); Expression of interest (EOI); Due diligence; Conflict of interest | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.3.b (5.3)** Agreement types: Service-level agreement (SLA); Service-level objective (SLO); Memorandum of understanding (MOU); Memorandum of agreement (MOA); Non-disclosure agreement (NDA); Master services agreement (MSA); Statement of work (SOW) | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.3.c (5.3)** Vendor monitoring: Right to audit; Service-level monitoring; Vendor registry; Vendor assessment; Compliance attestation; Penetration testing | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.3.d (5.3)** Limitations/constraints: Staffing limitations; Resource availability; Environment; Legal and regulatory factors; Geography/jurisdiction; Financial/return on investment (ROI); Vendor lock-in; Assurance mechanisms | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.3.e (5.3)** Rules of engagement | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
+| **5.4.a (5.4)** Compliance training: Data handling; Anti-money laundering/counter-terrorism financing (AML/CTF); Anti-bribery | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.4.b (5.4)** Compliance monitoring: Attestations; Acknowledgements | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.4.c (5.4)** Consequences of non-compliance: Reputational damage; Financial; Legal; Contractual; Sanctions; Loss of license | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.4.d (5.4)** Privacy: Right to be forgotten; Opt-in or opt-out; Data correction; Processing restrictions; Processing prevention; Controller vs. processor; Ownership | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.4.e (5.4)** Legal compliance: Legal hold; Legal orders; Data retention requirements | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.5.a (5.5)** Data gathering: Sampling; Questionnaires/surveys; Interviews; Assertion; Reference sources [MITRE ATT&CK, Cyber Kill Chain, Diamond Model of Intrusion Analysis] | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **5.5.b (5.5)** Scoping: Audit charter; Frequency | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.5.c (5.5)** Engagement types: Gap analysis; Internal [Compliance, Audit committee, Self-assessments]; External [Examinations, Assessments, Regulatory, Independent third-party audits]; Benchmarking | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **5.5.d (5.5)** Penetration testing: Known environment; Unknown environment; Partially known environment; Physical; Offensive; Defensive; Integrated; Reconnaissance [Passive, Active] | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.5.e (5.5)** Frameworks and standards: Industry-based standards; International standards; Region-specific standards | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **5.5.f (5.5)** Functional testing | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **5.5.g (5.5)** Behavioral testing | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.6.a (5.6)** Types of training: Initial/onboarding; Ongoing; Targeted; Corrective | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.6.b (5.6)** Delivery mechanisms: Learning management system (LMS); Self-service portals; One-to-one; One-to-many | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.6.c (5.6)** Reporting and monitoring of effectiveness: Metrics; Managerial reports; Personnel behavior risk scoring | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.6.d (5.6)** Common training topics: Social engineering; Emerging security topics; Password and credential management; Remote work/teleworking/hybrid; BYOD; Business email compromise (BEC); Removable media and cables; Situational awareness; Operational security | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+
+<a id="devasc-200-901-v11"></a>
+
+## CCNA Automation (formerly Cisco Certified DevNet Associate) — 200-901 CCNAAUTO (formerly DEVASC) (1.1)
+
+Status: **current** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/200-901-DEVASC-v1.1.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-901-DEVASC-v1.1.pdf) (retrieved 2026-12-30) · Registry: [certifications/devasc-200-901-v1.1.yaml](certifications/devasc-200-901-v1.1.yaml)
+
+> Automation track (track id automation), associate level. Professional level: CCNP Automation now uses core 350-901 AUTOCOR 'Designing, Deploying and Managing Network Automation Systems' (cisco.com exam page retrieved 2026-12-30: 120 minutes, English and Japanese, US$400; described as covering infrastructure as code, operations and AI in automation) with concentrations such as 300-435 ENAUTO and 300-635 DCNAUTO; their current exam-topics links also point to learningnetwork.cisco.com and are not registered. The older DEVCOR v1.1 and ENAUTO v1.1 PDFs on learningcontent.cisco.com (2023) predate the AUTOCOR redesign and are not registered as current blueprints. Cisco lists 300-910 DEVOPS (DevNet Professional) as retired on 2026-02-02.
+
+
+### 1.0 Software Development and Design
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Compare data formats (XML, JSON, and YAML) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2** Describe parsing of common data format (XML, JSON, and YAML) to Python data structures | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3** Describe the concepts of test-driven development | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4** Compare software development methods (agile, lean, and waterfall) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5** Explain the benefits of organizing code into methods / functions, classes, and modules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6** Identify the advantages of common design patterns (MVC and Observer) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7** Explain the advantages of version control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.a (1.8)** Clone | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.b (1.8)** Add/remove | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.c (1.8)** Commit | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.d (1.8)** Push / pull | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.e (1.8)** Branch | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.f (1.8)** Merge and handling conflicts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.g (1.8)** diff | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Understanding and Using APIs
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Construct a REST API request to accomplish a task given API documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Describe common usage patterns related to webhooks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3** Identify the constraints when consuming APIs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4** Explain common HTTP response codes associated with REST APIs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5** Troubleshoot a problem given the HTTP response code, request and API documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6** Identify the parts of an HTTP response (response code, headers, body) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.7** Utilize common API authentication mechanisms: basic, custom token, and API keys | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.8** Compare common API styles (REST, RPC, synchronous, and asynchronous) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.9** Construct a Python script that calls a REST API using the requests library | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Cisco Platforms and Development
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Construct a Python script that uses a Cisco SDK given SDK documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Describe the capabilities of Cisco network management platforms and APIs (Meraki, Cisco DNA Center, ACI, Cisco SD-WAN, and NSO) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3** Describe the capabilities of Cisco compute management platforms and APIs (UCS Manager and Intersight) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4** Describe the capabilities of Cisco collaboration platforms and APIs (Webex, Webex devices, Cisco Unified Communication Manager including AXL and UDS interfaces) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5** Describe the capabilities of Cisco security platforms and APIs (XDR, Firepower, Umbrella, Secure Endpoint, ISE, and Secure Malware Analytics) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6** Describe the device level APIs and dynamic interfaces for IOS XE and NX-OS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.7** Identify the appropriate DevNet resource for a given scenario (Sandbox, Code Exchange, support, forums, Learning Labs, and API documentation) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.8** Apply concepts of model driven programmability (YANG, RESTCONF, and NETCONF) in a Cisco environment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.9.a (3.9)** Obtain a list of network devices by using Meraki, Cisco DNA Center, ACI, Cisco SD-WAN, or NSO | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.9.b (3.9)** Manage spaces, participants, and messages in Webex | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.9.c (3.9)** Obtain a list of clients / hosts seen on a network using Meraki or Cisco DNA Center | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Application Deployment and Security
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Describe benefits of edge computing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Identify attributes of different application deployment models (private cloud, public cloud, hybrid cloud, and edge) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Virtual machines | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** Bare metal | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Containers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** Describe components for a CI/CD pipeline in application deployments | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5** Construct a Python unit test | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6** Interpret contents of a Dockerfile | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7** Utilize Docker images in local developer environment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8** Identify application security issues related to secret protection, encryption (storage and transport), and data handling | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.9** Explain how firewall, DNS, load balancers, and reverse proxy in application deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.10** Describe top OWASP threats (such as XSS, SQL injections, and CSRF) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.11** Utilize Bash commands (file management, directory navigation, and environmental variables) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.12** Identify the principles of DevOps practices | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Infrastructure and Automation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1** Describe the value of model driven programmability for infrastructure automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2** Compare controller-level to device-level management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Describe the use and roles of network simulation and test tools (such as Cisco Modeling Labs and pyATS) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4** Describe the components and benefits of CI/CD pipeline in infrastructure automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5** Describe principles of infrastructure as code | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6** Describe the capabilities of automation tools such as Ansible, Terraform, and Cisco NSO | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7** Identify the workflow being automated by a Python script that uses Cisco APIs including ACI, Meraki, Cisco DNA Center, and RESTCONF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.8** Identify the workflow being automated by an Ansible playbook (management packages, user management related to services, basic service configuration, and start/stop) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.9** Identify the workflow being automated by a bash script (such as file management, app install, user management, directory navigation) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.10** Interpret the results of a RESTCONF or NETCONF query | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.11** Interpret basic YANG models | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.12** Interpret a unified diff | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.13** Describe the principles and benefits of a code review process | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.14** Interpret sequence diagram that includes API calls | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 6.0 Network Fundamentals
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **6.1** Describe the purpose and usage of MAC addresses and VLANs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.2** Describe the purpose and usage of IP addresses, routes, subnet mask / prefix, and gateways | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3** Describe the function of common networking components (such as switches, routers, firewalls, and load balancers) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.4** Interpret a basic network topology diagram with elements such as switches, routers, firewalls, load balancers, and port values | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.5** Describe the function of management, data, and control planes in a network device | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.6** Describe the functionality of these IP Services: DHCP, DNS, NAT, SNMP, NTP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.7** Recognize common protocol port values (such as, SSH, Telnet, HTTP, HTTPS, and NETCONF) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.8** Identify cause of application connectivity issues (NAT problem, Transport Port blocked, proxy, and VPN) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.9** Explain the impacts of network constraints on applications | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 <a id="enarsi-300-410-v11"></a>
 
@@ -1395,6 +1577,435 @@ Status: **current** · Source: [https://training.fortinet.com/local/staticpage/v
 | **5.2** Configure IPsec multihub, multiregion, and large deployments: Dual-hub topologies and use cases; Dual-hub options in the SD-WAN overlay template; Configuration specifics for large topologies; BGP routing and self-healing; BGP advanced options for SD-WAN; Routing options for dual-hub topologies; SD-WAN self-healing; Multiregion topologies and large deployments; Use cases—SD-WAN multiregion topologies; Routing specifics for multiregion topologies; Common MSSP deployments with SD-WAN; VRF-aware overlays | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.3** Implement ADVPN to enable on-demand VPN tunnels between sites: ADVPN operation and requirements; ADVPN in a hub-and-spoke network; ADVPN shortcut negotiation; ADVPN on FortiManager; Fortinet auto-discovery VPN (ADVPN) using FortiGate or FortiManager; Hub-and-spoke topologies using ADVPN with IBGP dual hub-and-spoke topologies using ADVPN with IBGP and EBGP; ADVPN using the FortiManager VPN manager; ADVPN using FortiManager IPsec templates; SD-WAN support for ADVPN; ADVPN 2.0 overlay placeholders; Designing a network with SD-WAN and ADVPN; Shortcut timeout, delay for shortcut failback, dependent shortcuts; Alternative overlay and routing designs for ADVPN; BGP on loopback design; ADVPN without BGP route reflection; Dynamic BGP; Use cases—ADVPN 1.0 challenges, ADVPN 2.0 | — | 0 | 0 | ❌ needs theory, labs, questions |
 
+<a id="gh-100"></a>
+
+## GitHub Administration — GH-100 (current (skills as of July 2026))
+
+Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100) (retrieved 2026-12-30) · Registry: [certifications/gh-100.yaml](certifications/gh-100.yaml)
+
+> Published weight ranges: 1.0 15–20%; 2.0 10–15%; 3.0 25–30%; 4.0 20–25%; 5.0 10–15% (midpoints add up to 92.5, so weights are relative). Certification page: https://learn.microsoft.com/en-us/credentials/certifications/github-administration/ . GitHub certifications are delivered through Microsoft Learn (Pearson VUE scheduling). Part of the Git/GitHub track (track id git-github).
+
+
+### 1.0 Manage GitHub identities and access
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Describe differences between managed users and personal accounts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Configure and enforce SAML SSO and 2FA | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Understand SCIM and team synchronization: implementation and key differences | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.d (1.1)** Choose and configure identity providers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.e (1.1)** Explain GitHub’s authentication and authorization model | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Configure organization and repository roles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Define and manage enterprise teams | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Audit access and permissions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** Manage settings, policies, rulesets, and roles | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Administer GitHub Enterprise environment
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Identify issues resolvable by admins vs GitHub Support | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Generate support bundles and diagnostics | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Recommend standards for developer processes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.d (2.1)** Define standards for workflows, branching, reviews, and releases | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Describe GitHub Enterprise deployment scenarios (GHEC with EMU, GHEC with Data Residency + EMU, GHEC with personal accounts, GHES) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Explain licensing and billing models | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Monitor license usage and consumption | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Implement secure software development and compliance
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** Define organization and enterprise policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Strengthen enterprise security posture and data protection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** Implement audit logging and reporting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.a (3.2)** Configure vulnerability alerts, secret scanning, and CodeQL | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.b (3.2)** Manage Dependabot and security advisories | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.c (3.2)** Define and implement a security response plan | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** Configure personal access tokens | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** Understand rate limits for PATs and GitHub Apps | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.c (3.3)** Describe GitHub Apps and OAuth Apps | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.d (3.3)** Approve or deny app usage based on policy | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Manage GitHub Actions
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Configure and manage reuse of actions and workflows to the enterprise repository | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Apply organizational policies for GitHub Actions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Manage runner groups and administer GitHub-hosted vs. self-hosted runner options | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Apply IP allow lists and configure networking (including Azure private networking) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** Monitor and troubleshoot runner performance | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Define scope and access for secrets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** Configure secrets at organization and repository levels | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Integrate third-party vaults | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Monitor and optimize GitHub usage
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1.a (5.1)** Analyze audit logs and API usage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** Distinguish admin responsibilities vs. GitHub Support and generate diagnostics | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.c (5.1)** Evaluate enterprise usage patterns to identify adoption, activity, and underutilized features | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.a (5.2)** Interpret usage reports for metered products | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.b (5.2)** Recommend strategies for license and resource optimization | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+<a id="gh-200"></a>
+
+## GitHub Actions — GH-200 (current (skills as of January 2026))
+
+Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200) (retrieved 2026-12-30) · Registry: [certifications/gh-200.yaml](certifications/gh-200.yaml)
+
+> Published weight ranges: 1.0 20–25%; 2.0 15–20%; 3.0 15–20%; 4.0 20–25%; 5.0 10–15% (midpoints add up to 92.5, so weights are relative). Certification page: https://learn.microsoft.com/en-us/credentials/certifications/github-actions/ . GitHub certifications are delivered through Microsoft Learn (Pearson VUE scheduling). Part of the Git/GitHub track (track id git-github).
+
+
+### 1.0 Author and manage workflows
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Configure workflows to run for scheduled, manual, webhook, and repository events | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Choose appropriate scope, permissions, and events for workflow automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Define and validate workflow_dispatch inputs (types, required, defaults) and pass inputs to reusable workflows via workflow_call with inputs and secrets mapping | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Use jobs, steps, and conditional logic | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Implement dependencies between jobs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Use workflow commands and environment variables | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** Use service containers (services:) for dependent services (databases, queues); configure ports, health checks, and container options | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.e (1.2)** Use strategy and matrix to generate job variations (OS, language/runtime versions); apply include/exclude; control fail-fast and max-parallel; optimize matrix size for cost and performance; account for runner image changes (Ubuntu 20.04 deprecation, Windows Server 2025 migration for windows-latest) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.f (1.2)** Implement YAML anchors and aliases (&, * and merge <<) to reuse repeated mappings/steps within a single workflow file | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.g (1.2)** Use predefined contexts (github, runner, env, vars, secrets, inputs, matrix, needs, strategy, job, steps, github.event, github.ref) to access workflow, repository, and runtime metadata; understand immutable actions behavior and version pinning requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.h (1.2)** Evaluate expressions with ${{ }} referencing contexts; distinguish static (workflow parse) vs runtime evaluation; prevent secret leakage in logs and expressions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.i (1.2)** Leverage editor tooling (GitHub Actions VS Code extension / YAML schema completion, metadata IntelliSense, validation) to author and maintain workflows efficiently | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.a (1.3)** Configure caching and artifact management; apply retention policies via REST APIs (logs, artifacts, workflow runs) at org/repo level | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Pass data between jobs and steps (artifacts, outputs, environment files via GITHUB_ENV and GITHUB_OUTPUT, reusable workflow outputs) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** Generate job summaries using GITHUB_STEP_SUMMARY for rich Markdown reports (test results, coverage, links) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.d (1.3)** Add workflow status badges and environment protections | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Consume and troubleshoot workflows
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Identify workflow triggers and effects from configuration and logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Diagnose failed workflow runs using logs and run history | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Expand and interpret YAML anchors, aliases, and merged mappings when analyzing workflow configuration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.d (2.1)** Interpret matrix expansions, correlate job names to matrix axes, analyze failures across variants, and selectively rerun individual matrix jobs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Locate workflows, logs, and artifacts in the UI and via API | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Download and manage workflow artifacts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Consume organization-level and reusable workflows | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** Consume non-public organization workflow templates | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Use starter workflows (public and private/non-public templates); customize and adapt; distinguish from reusable workflows and composite actions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** Differentiate starter workflows (copy scaffold, independent after creation) vs reusable workflows (central versioned definition invoked via workflow_call) vs composite actions (encapsulated step logic) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.e (2.3)** Contrast disabling and deleting workflows | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Author and maintain actions
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** Identify and implement action types (JavaScript, Docker, composite); understand immutable actions rollout on hosted runners and implications for version pinning and registry sources | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Troubleshoot action execution and errors | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.a (3.2)** Specify required files, directory structure, and metadata | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.b (3.2)** Implement workflow commands within actions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** Select distribution models (public, private, marketplace) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** Publish actions to the GitHub Marketplace | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.c (3.3)** Apply versioning and release strategies | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Manage GitHub Actions for the enterprise
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Define and manage reusable components and templates | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Control access to actions and workflows within the enterprise | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Configure organizational use policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Configure and monitor GitHub-hosted and self-hosted runners | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Apply IP allow lists and networking settings | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** Manage runner groups and troubleshoot runner issues | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.d (4.2)** Identify preinstalled software/tool versions on GitHub-hosted runners (image release notes, toolcache) and install additional software at runtime (setup-* actions, package managers, caching, container images, custom self-hosted images) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Define and scope encrypted secrets and variables at the organization, repository, and environment levels | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** Access and use secrets and variables in workflows and actions; manage secrets and variables programmatically via REST APIs | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Secure and optimize automation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1.a (5.1)** Use environment protections and approval gates | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** Identify and use trustworthy actions from the Marketplace | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.c (5.1)** Mitigate script injection (sanitize/validate inputs, least-privilege permissions, avoid untrusted data in run:, proper shell quoting, prefer vetted actions over inline scripts) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.d (5.1)** Understand GITHUB_TOKEN lifecycle (ephemeral, scoped), configure granular permissions, contrast with PAT; restrict write scopes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.e (5.1)** Use OIDC token (id-token permission) for cloud provider federation to eliminate long-lived cloud secrets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.f (5.1)** Pin third-party actions to full commit SHAs; align with immutable actions enforcement on hosted runners; avoid floating @main/@v\* without justification | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.g (5.1)** Enforce action usage policies (organization/repository allow/deny lists, required reviewers for unverified actions) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.h (5.1)** Generate and verify artifact attestations / provenance (e.g., SLSA, build metadata) and integrate into deployment verification | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.a (5.2)** Configure caching and artifact retention for efficiency; apply retention policies programmatically via REST APIs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.b (5.2)** Recommend strategies for scaling and optimizing workflows | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+<a id="gh-300"></a>
+
+## GitHub Copilot — GH-300 (current (skills as of August 7, 2026))
+
+Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300) (retrieved 2026-12-30) · Registry: [certifications/gh-300.yaml](certifications/gh-300.yaml)
+
+> Published weight ranges: 1.0 15–20%; 2.0 25–30%; 3.0 10–15%; 4.0 10–15%; 5.0 10–15%; 6.0 10–15% (midpoints add up to 95, so weights are relative). Certification page: https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/ . GitHub certifications are delivered through Microsoft Learn (Pearson VUE scheduling). Part of the Git/GitHub track (track id git-github).
+
+
+### 1.0 Use GitHub Copilot responsibly
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Describe risks and limitations of Generative AI tools | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Describe ethical and responsible AI usage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Identify potential harms and mitigation strategies of AI usage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Explain the need to validate AI output | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Identify how to operate GitHub Copilot responsibly | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Use GitHub Copilot features
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Enable Copilot in the IDE | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Trigger Copilot through inline suggestions, chat, CLI, and agent mode | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Configure content exclusions for specific files or repositories (app knowledge) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Define GitHub Copilot CLI and how it benefits developers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Identify the steps for installing GitHub Copilot CLI | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Describe key GitHub Copilot CLI features and commands | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.d (2.2)** Use GitHub Copilot CLI interactively and in sessions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.e (2.2)** Generate scripts and manage files with GitHub Copilot CLI | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Use Agent Mode, Copilot Edits, and MCP for enhanced development and workflows; manage Agent Sessions and delegate tasks to Sub‑Agents for optimized context usage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** Use Copilot for code review and coding assistance | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Utilize Spaces, Spark, Pull Request summaries, and customizable review standards via instructions files | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** Understand the limits, options, feedback, and commands of GitHub Copilot Chat; include prompt file reuse for consistent responses | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Configure organization-wide policy management; enable Copilot Code Review policies and manage feature availability across IDEs and github.com | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.b (2.4)** Utilize audit log events | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.c (2.4)** Manage subscriptions using the REST API | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Understand GitHub Copilot data and architecture
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** Explain data usage, flow, and sharing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Describe input processing and prompt building | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** Explain proxy filtering and post-processing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.a (3.2)** Visualize code suggestion lifecycle | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.b (3.2)** Describe limitations of LLMs and Copilot | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Apply prompt engineering and context crafting
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Describe prompt structure and context | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Understand how context is determined | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Use zero-shot and few-shot prompting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.d (4.1)** Apply best practices for prompt crafting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Explain prompt engineering principles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Describe prompt process flow and chat history usage | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Improve developer productivity with GitHub Copilot
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1.a (5.1)** Use Copilot for code generation, refactoring, and documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** Accelerate learning and reduce context switching | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.c (5.1)** Generate sample data and modernize legacy code | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.a (5.2)** Generate unit and integration tests | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.b (5.2)** Identify edge cases and write assertions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.c (5.2)** Suggest security improvements and performance optimizations | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 6.0 Configure privacy, content exclusions, and safeguards
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **6.1.a (6.1)** Configure content exclusions and editor settings | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.1.b (6.1)** Describe ownership and limitations of outputs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.2.a (6.2)** Enable suggestions matching public code filtering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.2.b (6.2)** Resolve issues with suggestions and content exclusions | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+<a id="gh-500"></a>
+
+## GitHub Advanced Security — GH-500 (current (skills as of July 2026))
+
+Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-500) (retrieved 2026-12-30) · Registry: [certifications/gh-500.yaml](certifications/gh-500.yaml)
+
+> Published weight ranges: 1.0 15–20%; 2.0 15–20%; 3.0 15–20%; 4.0 10–15%; 5.0 15–20%; 6.0 10–15% (midpoints add up to 95, so weights are relative). Certification page: https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/ . GitHub certifications are delivered through Microsoft Learn (Pearson VUE scheduling). Part of the Git/GitHub track (track id git-github).
+
+
+### 1.0 Describe GitHub Security suites, features, and ecosystem
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Describe GitHub Security suite structure and navigation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Contrast Code Security, Secret Protection, and Supply Chain Security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Differentiate security feature availability for public repositories vs. enterprise environments | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.d (1.1)** Explain features and benefits of the Security Overview | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Explain differences and interplay between Secret Protection and Code Security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Describe end-to-end secure SDLC using GitHub Security suites | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Compare prevention-first approaches vs. gate-based security strategies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** Explain security campaigns and their role in reducing risk | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.a (1.3)** Identify vulnerability and secret detection mechanisms | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Choose and act on security alerts (alert management, policies, workflows) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** Explain implications and best practices for ignoring or dismissing alerts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.d (1.3)** Describe developer, security, and admin responsibilities for alerts and remediation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.a (1.4)** Explain alert access management, roles, delegated bypass, and enforcement | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.b (1.4)** Describe supply chain security concepts and alert information across the SDLC | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Configure and use Secret Protection (formerly secret scanning)
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Enable GitHub Secret Protection at the repository and organization levels | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Configure Secret Protection settings and feature availability | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Contrast Secret Protection behavior for public vs. private/enterprise repositories | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Explain Push Protection and how it prevents secrets at the source | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Describe validity checks and prioritized alerting for high-confidence secrets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Describe the Secret Protection alert lifecycle (creation, status, dismissal) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** Respond to secret alerts and apply appropriate remediation actions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Explain implications and best practices for dismissing or ignoring alerts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Explain role-based and delegated bypass policies in Secret Protection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.b (2.4)** Configure alert recipients and exclusions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.c (2.4)** Create and manage custom secret patterns | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Configure and use supply chain security (formerly Dependabot/Dependency Review)
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** Comprehensive dependency security (tools, vulnerability databases, SBOMs) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Generate and interpret the dependency graph | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** SBOM usage: export options, formats, and supply chain context | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.a (3.2)** Supply chain alerts and security updates (prioritization, EPSS scoring) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.b (3.2)** Remediating supply chain alerts through campaigns and pull requests | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.c (3.2)** Auto-dismiss behavior and security campaign configuration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** Dependency Review (pre-merge checks, license and compliance validation, configuration) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** Advanced dependency update rules (grouping, auto-dismiss, update strategies) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.a (3.4)** Permissions and role-based alert assignment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.b (3.4)** Workflow management for dependency and supply chain security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.c (3.4)** External notifications, webhooks, and security integrations | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Configure and use Code Security (formerly Code Scanning with CodeQL)
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Native and third-party code scanning options | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Choosing between CodeQL and third-party analysis tools | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** SARIF file ingestion, management, and interoperability | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Enable code security using GitHub Actions or external CI systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Configure code scanning workflows and workflow templates | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** Use matrix builds and define appropriate scan frequency | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Review scan results, including dataflow analysis insights | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** Alert lifecycles, autofix capabilities, and remediation workflows | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Dismissing alerts and managing severity and category classifications | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.a (4.4)** Advanced configuration and customization | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.b (4.4)** Troubleshooting scan failures and performance issues | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Security operations: best practices, prioritization, and remediation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1.a (5.1)** CVE, CWE, and GitHub Security Advisory concepts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** End-to-end remediation workflows across security alerts and advisories | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.a (5.2)** Defining, prioritizing, and enforcing severity and remediation rulesets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.b (5.2)** Campaign-based remediation strategies and bulk alert management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.c (5.2)** Automated alert dismissal and documentation practices | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.a (5.3)** Customizing CodeQL query suites and language-specific analysis | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.b (5.3)** Tailoring security detection to organizational risk profiles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.a (5.4)** Security roles, delegated exceptions, and alert ownership | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.b (5.4)** Collaboration on alerts and security campaigns across teams | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.c (5.4)** Cross-suite rulesets, policies, and enforcement mechanisms | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.a (5.5)** Early vulnerability prevention through push protection, dependency scanning, and pre-merge analysis | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 6.0 GitHub Security suites administration
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **6.1.a (6.1)** Enable GitHub Security Suites at enterprise, organization, and repository levels | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.1.b (6.1)** Understand feature availability and differences across GitHub Enterprise Cloud and GitHub Enterprise Server | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.2.a (6.2)** Enable Code Security (CodeQL), Secret Protection, and Supply Chain Security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.2.b (6.2)** Define default configurations and inheritance behavior | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3.a (6.3)** Define enterprise and organization security policies and rulesets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3.b (6.3)** Configure enforcement boundaries, bypass permissions, and exceptions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3.c (6.3)** Define administrator, security manager, and developer roles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3.d (6.3)** Configure permissions for managing and dismissing security alerts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3.e (6.3)** Enable and configure default or approved custom CodeQL workflows | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3.f (6.3)** Understand APIs and automation methods for large-scale security configuration and governance | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.4.a (6.4)** Enable and configure default or approved custom CodeQL workflows | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.4.b (6.4)** Understand available APIs and automation methods for large-scale security configuration and governance | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+<a id="gh-900"></a>
+
+## GitHub Foundations — GH-900 (current (skills as of January 2026))
+
+Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900) (retrieved 2026-12-30) · Registry: [certifications/gh-900.yaml](certifications/gh-900.yaml)
+
+> Published weight ranges: 1.0 25–30%; 2.0 10–15%; 3.0 10–15%; 4.0 10–15%; 5.0 5–10%; 6.0 10–15%; 7.0 5–10% (midpoints add up to 92.5, so weights are relative). Certification page: https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/ . GitHub certifications are delivered through Microsoft Learn (Pearson VUE scheduling). Part of the Git/GitHub track (track id git-github).
+
+
+### 1.0 Understand Git and GitHub basics
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Describe the purpose and benefits of version control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Explain the difference between Git and GitHub | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Identify key Git concepts such as repositories, commits, and branches | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Describe GitHub accounts, organizations, and enterprise options | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Explain the GitHub Flow for collaboration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Identify uses of Markdown for clear communication in issues and pull requests | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** Recognize when to use GitHub Desktop and GitHub Mobile | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Work with GitHub repositories
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Describe the structure and key files of a GitHub repository (README, LICENSE, CONTRIBUTING, CODEOWNERS, SECURITY) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Identify how to create, organize, and maintain repositories using templates and branches. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Explain how to add and manage files within a repository | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.d (2.1)** Describe repository insights, stars, feature previews, repository metrics dashboards, and dependency insights for improved visibility | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.e (2.1)** Recognize best practices for repository maintenance and collaboration | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Collaborate using GitHub
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** Describe how to use issues, pull requests, and discussions for collaboration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Explain how to link pull requests to issues and manage templates, filters, and assignments | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** Identify the purpose of notifications and how to configure them for workflow management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.d (3.1)** Describe how to use Gists, Wikis, and GitHub Pages to document and share information | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Apply modern development practices
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Describe the purpose and capabilities of GitHub Actions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Identify how GitHub Copilot assists with AI-powered code suggestions, including Copilot agents, Agent Mode, and multi‑model support | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Explain the differences between GitHub Copilot for Individuals, Business, and Enterprise | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.d (4.1)** Describe GitHub Codespaces and how to set up, customize, and use dev containers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.e (4.1)** Explain when to use the github.dev editor and how it differs from Codespaces | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Manage projects with GitHub
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1.a (5.1)** Describe GitHub Projects and layout options | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** Explain how to configure projects, labels, milestones, and workflows | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.c (5.1)** Identify how to use saved replies and assignees to streamline communication | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.d (5.1)** Describe how project insights can be used to track progress and productivity | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 6.0 Understand Privacy, security, and administration
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **6.1.a (6.1)** Describe how to secure accounts with two-factor authentication (2FA) and passkeys | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.1.b (6.1)** Identify access permissions and roles for repositories and organizations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.1.c (6.1)** Explain the purpose of Enterprise Managed Users (EMUs) and organization-wide Copilot policy management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.1.d (6.1)** Describe repository privacy options, visibility settings, and branch protection rules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.1.e (6.1)** Recognize how to manage organization settings, teams, and roles | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 7.0 Explore the GitHub community
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **7.1.a (7.1)** Describe the benefits of open source and GitHub Sponsors | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.1.b (7.1)** Explain how GitHub supports and advances open-source projects. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.1.c (7.1)** Identify how to follow users and organizations to stay informed about activity. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.1.d (7.1)** Describe the GitHub Marketplace and its purpose. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.1.e (7.1)** Explain how InnerSource applies open-source principles within organizations. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.1.f (7.1)** Recognize when to use forks, templates, and discoverable repositories to promote collaboration. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
 <a id="kaspersky-ksc"></a>
 
 ## Kaspersky Security Center administration (no public exam blueprint) — none published (KSC 15.1 (Windows) / 16.x (Linux))
@@ -1418,6 +2029,247 @@ Status: **no-public-exam** · Source: [https://support.kaspersky.com/KSC/15.1/en
 | **1.10** Vulnerability and patch management, application inventory | [05-updates-vulnerabilities-and-patches](kaspersky/05-updates-vulnerabilities-and-patches/README.md) | 3 (FIA) | 22 | ✅ |
 | **1.11** Monitoring: dashboards, events, notifications, reports and SIEM export | [06-monitoring-reporting-and-maintenance](kaspersky/06-monitoring-reporting-and-maintenance/README.md) | 3 (FIA) | 22 | ✅ |
 | **1.12** Maintenance: Administration Server backup and restore, upgrade, troubleshooting of connectivity | [06-monitoring-reporting-and-maintenance](kaspersky/06-monitoring-reporting-and-maintenance/README.md), [02-discovery-and-agent-deployment](kaspersky/02-discovery-and-agent-deployment/README.md) | 7 (FIA) | 22 | ✅ |
+
+<a id="redhat-ex294"></a>
+
+## Red Hat Certified Advanced System Administrator in Ansible (counts towards Red Hat Certified Engineer in Ansible; formerly the RHCE exam) — EX294 (current (objectives based on the most recent Red Hat product version; version not named on the page))
+
+Status: **current** · Source: [https://www.redhat.com/en/services/training/ex294-red-hat-certified-engineer-rhce-exam-red-hat-enterprise-linux](https://www.redhat.com/en/services/training/ex294-red-hat-certified-engineer-rhce-exam-red-hat-enterprise-linux) (retrieved 2026-12-30) · Registry: [certifications/redhat-ex294.yaml](certifications/redhat-ex294.yaml)
+
+> Linux track (track id linux); also relevant to the automation track. Recommended preparation on the page: RH124, RH134 and AU294. The page links the next steps EX374 and EX467 (not registered). The separate 'Red Hat Certified Engineer in Enterprise Linux' credential path mentioned on the EX200 page is not registered.
+
+
+### 1.0 Be able to perform all tasks expected of a Red Hat Certified System Administrator
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Understand and use essential tools | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2** Operate running systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3** Configure local storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4** Create and configure file systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5** Deploy, configure, and maintain systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6** Manage users and groups | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7** Manage security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8** Be able to analyze simple shell scripts | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Understand core components of Ansible
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Inventories | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Modules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3** Variables | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4** Facts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5** Loops | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6** Conditional tasks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.7** Plays | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.8** Handling task failure | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.9** Playbooks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.10** Configuration files | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.11** Roles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.12** Use provided documentation to look up specific information about Ansible modules and commands | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Configure Ansible
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Create and modify ansible.cfg | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Modify ansible-navigator.yml | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3** Create a static host inventory file | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4** Create and use static inventories to define groups of hosts | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Configure Ansible managed nodes
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Create and distribute SSH keys to managed nodes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Configure privilege escalation on managed nodes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Deploy files to managed nodes | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Run playbooks
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1** Know how to run playbooks with ansible-navigator and ansible-playbook | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2** Use ansible-navigator to find new modules in available Ansible Content Collections and use them | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Use ansible-navigator to create inventories and configure the Ansible environment | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 6.0 Perform basic source control operations using Git
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **6.1** Clone a Git repository | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.2** Add files to a Git repository | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 7.0 Be familiar with Visual Studio Code (VS Code) and be able to perform the following tasks from within the editor:
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **7.1** Create playbooks and push them to a Git repository | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.2** Configure ansible-navigator | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.3** Run playbooks using an Ansible development container | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 8.0 Create Ansible plays and playbooks
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **8.1** Know how to work with commonly used Ansible modules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **8.2** Use variables to retrieve the results of running a command | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **8.3** Use conditionals to control play execution | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **8.4** Configure error handling | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **8.5** Create playbooks to configure systems to a specified state | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 9.0 Use roles and Ansible Content Collections
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **9.1** Create and work with roles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **9.2** Install roles and use them in playbooks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **9.3** Install Content Collections and use them in playbooks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **9.4** Obtain a set of related roles, supplementary modules, and other content from content collections, and use them in a playbook. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 10.0 Automate standard RHCSA tasks using Ansible modules that work with:
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **10.1** Software packages and repositories | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.2** Services | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.3** Firewall rules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.4** File systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.5** Storage devices | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.6** File content | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.7** Archiving | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.8** Task scheduling | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.9** Security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.10** Users and groups | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 11.0 Manage content
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **11.1** Create and use templates to create customized configuration files | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **11.2** Use Ansible Vault in playbooks to protect sensitive data | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+<a id="redhat-rhcsa-ex200-rhel10"></a>
+
+## Red Hat Certified System Administrator (RHCSA) — EX200 (Red Hat Enterprise Linux 10)
+
+Status: **current** · Source: [https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam](https://www.redhat.com/en/services/training/ex200-red-hat-certified-system-administrator-rhcsa-exam) (retrieved 2026-12-30) · Registry: [certifications/redhat-rhcsa-ex200-rhel10.yaml](certifications/redhat-rhcsa-ex200-rhel10.yaml)
+
+> Linux track (track id linux). Recommended preparation on the page: RH124 and RH134 (or RH199). Earlier RHEL versions of EX200 are not registered.
+
+
+### 1.0 Understand and use essential tools
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Access a shell prompt and issue commands with correct syntax | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2** Use input-output redirection (>, >>, /, 2>, etc.) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3** Use grep and regular expressions to analyze text | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4** Access remote systems using SSH | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5** Log in and switch users in multi-user targets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6** Archive, compress, unpack, and uncompress files using tar, gzip, and bzip2 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7** Create and edit text files | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8** Create, delete, copy, and move files and directories | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.9** Create hard and soft links | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.10** List, set, and change standard ugo/rwx permissions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.11** Locate, read, and use system documentation including man, info, and files in /usr/share/doc | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Manage software
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Configure access to RPM repositories | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Install and remove RPM software packages | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3** Configure access to Flatpak repositories | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4** Install and remove Flatpak software packages | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Create simple shell scripts
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Conditionally execute code (use of: if, test, [], etc.) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Use Looping constructs (for, etc.) to process file, command line input | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3** Process script inputs ($1, $2, etc.) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4** Processing output of shell commands within a script | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Operate running systems
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Boot, reboot, and shut down a system normally | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Boot systems into different targets manually | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Interrupt the boot process in order to gain access to a system | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** Identify CPU/memory intensive processes and kill processes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5** Adjust process scheduling | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6** Manage tuning profiles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7** Locate and interpret system log files and journals | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8** Preserve system journals | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.9** Start, stop, and check the status of network services | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.10** Securely transfer files between systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Configure local storage
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1** List, create, and delete partitions on GPT disks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2** Create and remove physical volumes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Assign physical volumes to volume groups | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4** Create and delete logical volumes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5** Configure systems to mount file systems at boot by universally unique ID (UUID) or label | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6** Add new partitions and logical volumes, and swap to a system non-destructively | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 6.0 Create and configure file systems
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **6.1** Create, mount, unmount, and use VFAT, ext4, and XFS file systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.2** Mount and unmount network file systems using NFS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3** Configure autofs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.4** Extend existing logical volumes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.5** Diagnose and correct file permission problems | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 7.0 Deploy, configure, and maintain systems
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **7.1** Schedule tasks using at, cron and systemd timer units | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.2** Start and stop services and configure services to start automatically at boot | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.3** Configure systems to boot into a specific target automatically | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.4** Configure time service clients | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.5** Install and update software packages from Red Hat Content Delivery Network, a remote repository, or from the local file system | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.6** Modify the system bootloader | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 8.0 Manage basic networking
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **8.1** Configure IPv4 and IPv6 addresses | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **8.2** Configure hostname resolution | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **8.3** Configure network services to start automatically at boot | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **8.4** Restrict network access using firewalld and firewall-cmd | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 9.0 Manage users and groups
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **9.1** Create, delete, and modify local user accounts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **9.2** Change passwords and adjust password aging for local user accounts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **9.3** Create, delete, and modify local groups and group memberships | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **9.4** Configure privileged access | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 10.0 Manage security
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **10.1** Configure firewall settings using firewall-cmd/firewalld | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.2** Manage default file permissions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.3** Configure key-based authentication for SSH | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.4** Set enforcing and permissive modes for SELinux | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.5** List and identify SELinux file and process context | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.6** Restore default file contexts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.7** Manage SELinux port labels | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **10.8** Use Boolean settings to modify system SELinux settings | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 <a id="scor-350-701-v20"></a>
 
