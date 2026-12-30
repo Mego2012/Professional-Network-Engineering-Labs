@@ -1,0 +1,61 @@
+id: secplus-lab-04-09-siem-ids-edr-alert-tuning
+title: SIEM, IDS and EDR Pipeline with Alert Tuning
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: intermediate
+estimated_time_minutes: 270
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.e Deception (honeytoken); 4.1.f Monitoring/alerting; 4.1.i IDS/IPS; 4.1.l Endpoint security (EDR, antivirus)"
+  - "CompTIA Security+ SY0-801 — 4.4.a–4.4.h Monitoring resources, activities, tools, protocols, automated alerts, port mirroring, dashboards, NMS"
+  - "CompTIA Security+ SY0-801 — 4.8.a Log and trace data types; 4.8.b Data sources; 4.8.f Log-parsing techniques"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.e"
+  - "comptia-security-plus-sy0-801:4.1.f"
+  - "comptia-security-plus-sy0-801:4.1.i"
+  - "comptia-security-plus-sy0-801:4.1.l"
+  - "comptia-security-plus-sy0-801:4.4.a"
+  - "comptia-security-plus-sy0-801:4.4.b"
+  - "comptia-security-plus-sy0-801:4.4.c"
+  - "comptia-security-plus-sy0-801:4.4.d"
+  - "comptia-security-plus-sy0-801:4.4.e"
+  - "comptia-security-plus-sy0-801:4.4.f"
+  - "comptia-security-plus-sy0-801:4.4.g"
+  - "comptia-security-plus-sy0-801:4.4.h"
+  - "comptia-security-plus-sy0-801:4.8.a"
+  - "comptia-security-plus-sy0-801:4.8.b"
+  - "comptia-security-plus-sy0-801:4.8.f"
+level: intermediate
+requirements:
+  - "Wazuh 4.x all-in-one (manager, indexer, dashboard; free) on Ubuntu Server 24.04 as SIEM01 (4 vCPU, 8 GB RAM)"
+  - "Suricata 7 and softflowd on Ubuntu Server 24.04 as IDS01; nfdump/nfcapd on SIEM01 (all free)"
+  - "Windows 11 Enterprise evaluation with Sysmon (free, Sysinternals) and the Wazuh agent; Microsoft Defender Antivirus"
+  - "LibreNMS (free) as NMS01 from lab 04-05; Open vSwitch for the mirror from lab 04-02"
+  - "Python 3.10+ for tune_eval.py"
+scope: exam
+platforms: [gns3, virtualbox, hyper-v]
+validation_status: static-review
+summary: >-
+  Build a monitoring pipeline: agents (Wazuh, Sysmon, Defender) and agentless sources (syslog, SNMP traps, NetFlow)
+  into a SIEM, Suricata on a mirror port shipping EVE alerts, a honeytoken credential rule, active response, and a
+  dashboard. Measure alert precision before and after tuning on a labelled day of events, parse logs by hand, then fix
+  five pipeline faults.
+nodes:
+  - {name: SIEM01, type: server, image: "Ubuntu Server 24.04 LTS + Wazuh 4.x all-in-one + nfdump", role: "SIEM, NetFlow collector",
+     config: configs/final/local_rules.xml}
+  - {name: IDS01, type: server, image: "Ubuntu Server 24.04 LTS + Suricata 7 + softflowd", role: "NIDS and flow exporter on mirror port",
+     config: configs/final/ossec-agent-ids01.conf}
+  - {name: NMS01, type: server, image: "Ubuntu Server 24.04 LTS + LibreNMS", role: "NMS, SNMP traps"}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation + Sysmon + Wazuh agent", role: "EDR-style endpoint",
+     config: configs/final/ossec-agent-cl01.conf}
+  - {name: SRV-APP01, type: server, image: "Ubuntu Server 24.04 LTS + Wazuh agent", role: "Linux server, SSH target"}
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables, rsyslog)", role: "Firewall, syslog source",
+     config: configs/final/rsyslog-forward.conf}
+  - {name: OVS1, type: switch, image: "Open vSwitch", role: "Switch with mirror to IDS01"}
+links:
+  - {a: "FW01:trunk", b: "OVS1:port1", note: "802.1Q trunk for VLAN 10, 99, 110, 160"}
+  - {a: "SIEM01:ens3", b: "OVS1:port2", subnet: "10.0.160.0/24"}
+  - {a: "IDS01:ens3", b: "OVS1:port3", subnet: "10.0.160.0/24"}
+  - {a: "IDS01:ens4", b: "OVS1:port4", note: "mirror destination for VLAN 10 and 110"}
+  - {a: "NMS01:ens3", b: "OVS1:port5", subnet: "10.0.99.0/24"}
+  - {a: "CL01:Ethernet0", b: "OVS1:port6", subnet: "10.0.10.0/24"}
+  - {a: "SRV-APP01:ens3", b: "OVS1:port7", subnet: "10.0.110.0/24"}

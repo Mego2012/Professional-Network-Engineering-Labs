@@ -1,0 +1,46 @@
+<!-- SIEM01 /var/ossec/etc/rules/local_rules.xml — lab 04-09 FINAL (tuned) rules -->
+<group name="lab0409,">
+  <!-- Single SSH failure: keep for search, no alert (level 3 is below the alert threshold used by the dashboard) -->
+  <rule id="100900" level="3">
+    <if_sid>5760</if_sid>
+    <description>LAB: SSH authentication failure (logged, not alerted)</description>
+  </rule>
+
+  <!-- Brute force: 8 failures from one source in 120 s, excluding the authorised vulnerability scanner -->
+  <rule id="100901" level="10" frequency="8" timeframe="120">
+    <if_matched_sid>100900</if_matched_sid>
+    <same_srcip />
+    <description>LAB: SSH brute force from $(srcip)</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+  <rule id="100902" level="0">
+    <if_sid>100901</if_sid>
+    <srcip>10.0.160.40</srcip>
+    <description>LAB: suppress brute-force alert for SCAN01 (authorised scanner; owner secops; review 2027-03-31)</description>
+  </rule>
+
+  <!-- Success after brute force from the same source: the alert that really matters -->
+  <rule id="100903" level="13" timeframe="600">
+    <if_sid>5715</if_sid>
+    <if_matched_sid>100901</if_matched_sid>
+    <same_srcip />
+    <description>LAB: SSH login success after brute force from $(srcip) - possible compromise</description>
+    <mitre><id>T1110</id><id>T1078</id></mitre>
+  </rule>
+
+  <!-- Honeytoken: the fake credential 'svc-backup-admin' exists only as a decoy in a script on a file share -->
+  <rule id="100910" level="14">
+    <if_group>authentication_failed|authentication_success</if_group>
+    <field name="dstuser">svc-backup-admin</field>
+    <description>LAB: HONEYTOKEN credential used (svc-backup-admin) - high confidence intrusion</description>
+  </rule>
+
+  <!-- Suricata EVE alerts with severity 1 raise the Wazuh level -->
+  <rule id="100920" level="12">
+    <if_sid>86601</if_sid>
+    <field name="alert.severity">^1$</field>
+    <description>LAB: Suricata priority 1 alert: $(alert.signature)</description>
+  </rule>
+
+  <!-- Log source silence is covered by agent disconnection alerts (rule 504) and the dashboard health panel -->
+</group>
