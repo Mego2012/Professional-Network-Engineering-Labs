@@ -1,0 +1,559 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.4.t
+questions:
+- id: comptia-security-plus-sy0-801-2.4.t-q0001
+  difficulty: easy
+  type: single
+  question: Which risk arises when a company accidentally publishes an internal code repository publicly?
+  choices:
+  - id: A
+    text: The repository will automatically be deleted by the hosting platform after seven days of public access
+    explanation: Incorrect. Not true.
+  - id: B
+    text: The code becomes faster to compile
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: Source code, secrets and infrastructure details become visible
+    explanation: Correct. Public repos expose everything committed.
+  - id: D
+    text: Only the README file is shown
+    explanation: Incorrect. The full history is visible.
+  answer:
+  - C
+  explanation: Attackers scan public repositories continuously for keys and internal hostnames.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0002
+  difficulty: easy
+  type: single
+  question: Why do attackers search public code repositories for company names and domains?
+  choices:
+  - id: A
+    text: To report bugs to the company
+    explanation: Incorrect. Some researchers do, but attackers seek exploitable data.
+  - id: B
+    text: To delete the company's code
+    explanation: Incorrect. They usually cannot.
+  - id: C
+    text: To find leaked credentials, endpoints and internal details
+    explanation: Correct. Repos are a rich reconnaissance source.
+  - id: D
+    text: To learn which programming fonts the company's developers prefer when writing source code
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - C
+  explanation: Organizations should monitor public repositories for their own leaked data.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0003
+  difficulty: easy
+  type: single
+  question: Which feature on code hosting platforms blocks commits that contain known secret patterns?
+  choices:
+  - id: A
+    text: README badges
+    explanation: Incorrect. Not a control.
+  - id: B
+    text: Push protection with secret scanning
+    explanation: Correct. Rejects pushes containing detected secrets.
+  - id: C
+    text: Issue templates
+    explanation: Incorrect. Not a control.
+  - id: D
+    text: Repository star counts displayed on the project page for popularity rankings
+    explanation: Incorrect. Not a security control.
+  answer:
+  - B
+  explanation: Push protection stops secrets before they reach the repository.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0004
+  difficulty: easy
+  type: single
+  question: In supply chain discussions, which description fits a public package repository?
+  choices:
+  - id: A
+    text: A shared registry such as npm or PyPI where anyone can publish
+    explanation: Correct. Open publishing creates supply chain risk.
+  - id: B
+    text: A physical warehouse for shipping boxes
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: An email archive
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A private file server inside the company network that only the build team can access
+    explanation: Incorrect. That is private.
+  answer:
+  - A
+  explanation: Malicious and typosquatted packages appear regularly in public registries.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0005
+  difficulty: easy
+  type: single
+  question: Which risk comes from a developer's forked copy of a company repository that remains public after they leave?
+  choices:
+  - id: A
+    text: The fork automatically receives security patches from the company and stays synchronized forever
+    explanation: Incorrect. Not automatic.
+  - id: B
+    text: Code and history stay exposed outside company control
+    explanation: Correct. Forks can persist independently.
+  - id: C
+    text: Forks cannot contain code
+    explanation: Incorrect. They contain full code.
+  - id: D
+    text: The fork deletes the original repository
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: Repository policies can restrict forking of private repositories.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0006
+  difficulty: easy
+  type: single
+  question: Which practice reduces risk from public repository dependencies?
+  choices:
+  - id: A
+    text: Copying code from random snippets
+    explanation: Incorrect. Unvetted code.
+  - id: B
+    text: Always installing the newest version of every package without reviewing changes or release notes
+    explanation: Incorrect. May pull malicious updates.
+  - id: C
+    text: Pinning versions and scanning dependencies for known flaws
+    explanation: Correct. Controls what code is used and checks it.
+  - id: D
+    text: Disabling dependency scanning
+    explanation: Incorrect. Removes visibility.
+  answer:
+  - C
+  explanation: Software composition analysis (SCA) tools flag vulnerable or malicious dependencies.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0007
+  difficulty: medium
+  type: single
+  question: A public repository's history shows the commits in the exhibit. If the values were real, what is the key problem?
+  exhibit: |
+    $ git log -p --all -S "CLOUD_ACCESS_KEY_ID" -- deploy/
+    commit 7f3c1e2  (2024-03-11)  "temp fix for deploy"
+    +export CLOUD_ACCESS_KEY_ID=CHANGE_ME_LAB_ONLY
+    +export CLOUD_SECRET=CHANGE_ME_LAB_ONLY
+    commit 9a2b4d0  (2024-03-12)  "remove creds"
+    -export CLOUD_ACCESS_KEY_ID=CHANGE_ME_LAB_ONLY
+    -export CLOUD_SECRET=CHANGE_ME_LAB_ONLY
+  choices:
+  - id: A
+    text: The keys were never valid because they were removed the next day
+    explanation: Incorrect. Exposure time does not matter.
+  - id: B
+    text: Git encrypts removed lines
+    explanation: Incorrect. It does not.
+  - id: C
+    text: The "remove creds" commit fully solved the problem because the latest version contains no keys
+    explanation: Incorrect. History still exposes them.
+  - id: D
+    text: The keys remain in history and must be revoked
+    explanation: Correct. Removing them in a later commit does not erase history.
+  answer:
+  - D
+  explanation: Rotate keys, review cloud logs for misuse, then rewrite history if needed.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO controls best detect leaked secrets in public repositories? (Choose two.)
+  choices:
+  - id: A
+    text: Turning off two-factor authentication on developer accounts
+    explanation: Incorrect. Weakens security.
+  - id: B
+    text: Disabling all repository logging
+    explanation: Incorrect. Removes visibility.
+  - id: C
+    text: Platform secret scanning with partner alerts
+    explanation: Correct. Providers can revoke detected keys automatically.
+  - id: D
+    text: Using longer repository names
+    explanation: Incorrect. Irrelevant.
+  - id: E
+    text: Monitoring public code search for company domains and key patterns
+    explanation: Correct. External monitoring finds leaks in personal repos.
+  answer:
+  - C
+  - E
+  explanation: Some cloud providers revoke keys automatically when found in public repos.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0009
+  difficulty: medium
+  type: single
+  question: A developer posts a code snippet with an internal hostname and API path to a public Q&A site. What is the main
+    risk?
+  choices:
+  - id: A
+    text: Attackers learn internal architecture for reconnaissance
+    explanation: Correct. Small details aid targeting.
+  - id: B
+    text: The hostname becomes publicly routable
+    explanation: Incorrect. Not automatically.
+  - id: C
+    text: The snippet will make the public website go offline for all visitors who read the code
+    explanation: Incorrect. Not true.
+  - id: D
+    text: The snippet will be encrypted
+    explanation: Incorrect. Not true.
+  answer:
+  - A
+  explanation: Developer guidelines should cover sanitizing code before sharing publicly.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0010
+  difficulty: medium
+  type: single
+  question: A build server installs a public package that has the same name as a private internal package. Which attack does
+    this describe?
+  choices:
+  - id: A
+    text: A package with no dependencies
+    explanation: Incorrect. Not the meaning.
+  - id: B
+    text: A public package with an internal package's name being installed instead
+    explanation: Correct. Build tools may prefer the public registry.
+  - id: C
+    text: A package that installs too slowly
+    explanation: Incorrect. Not the meaning.
+  - id: D
+    text: Developers disagreeing about which framework to use for a new web project during planning
+    explanation: Incorrect. Not a security term.
+  answer:
+  - B
+  explanation: Use scoped packages, private registries and explicit source configuration.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0011
+  difficulty: medium
+  type: single
+  question: A CI pipeline workflow in a public repository runs on pull requests from forks with access to secrets. What is
+    the risk?
+  choices:
+  - id: A
+    text: An external contributor can submit code that exfiltrates the secrets
+    explanation: Correct. Untrusted code runs with secret access.
+  - id: B
+    text: Pull requests are only viewed by maintainers
+    explanation: Incorrect. Workflows may run automatically.
+  - id: C
+    text: Forks cannot open pull requests in any public repository on modern hosting platforms
+    explanation: Incorrect. They can.
+  - id: D
+    text: Secrets are never available to workflows
+    explanation: Incorrect. They can be.
+  answer:
+  - A
+  explanation: Limit secrets on untrusted triggers and require approval for first-time contributors.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0012
+  difficulty: medium
+  type: single
+  question: Which public repository risk affects container images pulled from public registries?
+  choices:
+  - id: A
+    text: Public container images are always reviewed line by line by the registry before publishing
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Containers cannot run code from public images
+    explanation: Incorrect. They can.
+  - id: C
+    text: Images cannot contain software
+    explanation: Incorrect. They do.
+  - id: D
+    text: Images may include malware, miners or outdated packages
+    explanation: Correct. Unverified images carry hidden risk.
+  answer:
+  - D
+  explanation: Use trusted base images, signature verification and image scanning.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0013
+  difficulty: medium
+  type: single
+  question: Why should organizations require 2FA for accounts that maintain public open-source projects they publish?
+  choices:
+  - id: A
+    text: 2FA is required to read public code
+    explanation: Incorrect. Not true.
+  - id: B
+    text: A taken-over maintainer account can publish malicious releases
+    explanation: Correct. Account security protects the supply chain.
+  - id: C
+    text: 2FA makes the code compile faster on contributors' laptops and in CI pipelines
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: 2FA hides the repository from the public
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: Many package registries now require 2FA for maintainers of popular packages.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0014
+  difficulty: medium
+  type: single
+  question: A company open-sources an internal tool. Which step should happen before publishing?
+  choices:
+  - id: A
+    text: Disable all issue tracking
+    explanation: Incorrect. Not a security step.
+  - id: B
+    text: Publish first and check for secrets later if anyone reports a problem through the issue tracker
+    explanation: Incorrect. Too late.
+  - id: C
+    text: Remove the license file
+    explanation: Incorrect. Creates legal ambiguity.
+  - id: D
+    text: Scan the full history for secrets and sensitive data
+    explanation: Correct. History may contain leaks.
+  answer:
+  - D
+  explanation: Consider publishing a fresh repository without old history if cleanup is complex.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0015
+  difficulty: medium
+  type: single
+  question: What does a software composition analysis tool report for public dependencies?
+  choices:
+  - id: A
+    text: Network latency
+    explanation: Incorrect. Not SCA.
+  - id: B
+    text: The number of hours each developer spent writing their own code each week
+    explanation: Incorrect. Not SCA.
+  - id: C
+    text: Known vulnerabilities and license issues in third-party components
+    explanation: Correct. SCA inventories and assesses dependencies.
+  - id: D
+    text: User passwords
+    explanation: Incorrect. Not SCA.
+  answer:
+  - C
+  explanation: SCA results feed into SBOMs and vulnerability management.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0016
+  difficulty: hard
+  type: multiple
+  question: A maintainer of a widely used open-source library hands control to a new contributor who later adds a hidden backdoor
+    in a release tarball. Which TWO defenses would most help consumers detect this? (Choose two.)
+  choices:
+  - id: A
+    text: Reproducible builds comparing release artifacts with source
+    explanation: Correct. Mismatches reveal injected code.
+  - id: B
+    text: Removing all tests
+    explanation: Incorrect. Removes detection.
+  - id: C
+    text: Disabling dependency updates permanently
+    explanation: Incorrect. Leaves other flaws unpatched.
+  - id: D
+    text: Trusting releases because the project is popular
+    explanation: Incorrect. Popularity is not assurance.
+  - id: E
+    text: Monitoring for unusual behavior after dependency updates
+    explanation: Correct. Behavior can reveal backdoors.
+  answer:
+  - A
+  - E
+  explanation: Long-running social engineering of maintainers is a recognized supply chain risk.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0017
+  difficulty: hard
+  type: single
+  question: A security team finds that a deleted public repository was cloned by an archive service before deletion. What
+    does this mean for exposed secrets?
+  choices:
+  - id: A
+    text: Archives cannot store code
+    explanation: Incorrect. They can.
+  - id: B
+    text: Assume exposure; rotate secrets, since copies persist
+    explanation: Correct. Deletion does not remove copies.
+  - id: C
+    text: Deleting the original repository removes every copy from the internet, including archives and forks
+    explanation: Incorrect. Copies persist.
+  - id: D
+    text: Secrets in deleted repos expire automatically
+    explanation: Incorrect. They do not.
+  answer:
+  - B
+  explanation: 'Treat any public exposure as permanent: forks, caches and archive services keep copies after the original
+    is deleted.'
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0018
+  difficulty: hard
+  type: single
+  question: Which policy best reduces accidental publication of private repositories?
+  choices:
+  - id: A
+    text: Allowing anyone to change visibility
+    explanation: Incorrect. Increases risk.
+  - id: B
+    text: Asking developers to remember to keep repositories private at all times without any technical control
+    explanation: Incorrect. Relies on memory.
+  - id: C
+    text: Org settings that block public repos without approval
+    explanation: Correct. Prevents mistakes at the platform level.
+  - id: D
+    text: Using personal accounts for company code
+    explanation: Incorrect. Reduces control.
+  answer:
+  - C
+  explanation: Audit logs should alert on visibility changes.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0019
+  difficulty: hard
+  type: multiple
+  question: An attacker publishes a package named "reqeusts" to a public registry. Which TWO controls reduce the chance of
+    it being installed? (Choose two.)
+  choices:
+  - id: A
+    text: Allowing install scripts to run as root on build servers
+    explanation: Incorrect. Increases impact.
+  - id: B
+    text: Disabling all package signature checks
+    explanation: Incorrect. Removes verification.
+  - id: C
+    text: Lockfiles with hashes in CI
+    explanation: Correct. Builds use exact, verified packages.
+  - id: D
+    text: Installing whatever package name developers type
+    explanation: Incorrect. Typos install malware.
+  - id: E
+    text: An internal proxy registry allowing only vetted packages
+    explanation: Correct. Unknown packages cannot be installed.
+  answer:
+  - C
+  - E
+  explanation: Typosquatting targets common typos of popular packages.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0020
+  difficulty: hard
+  type: single
+  question: A GitHub Actions workflow uses a third-party action referenced by a mutable tag (v1). The action's repository
+    is compromised and the tag moved. What control would have prevented the malicious code from running?
+  choices:
+  - id: A
+    text: Pinning actions to a full commit SHA
+    explanation: Correct. A specific commit cannot be silently changed.
+  - id: B
+    text: Running workflows less often
+    explanation: Incorrect. Does not prevent compromise.
+  - id: C
+    text: Making the workflow file longer
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: Referencing the action by its branch name "main" so it always gets the latest code from the maintainer
+    explanation: Incorrect. Even more mutable.
+  answer:
+  - A
+  explanation: Also restrict which actions are allowed in the organization.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about public repositories as an attack surface is most accurate?
+  choices:
+  - id: A
+    text: Public repositories cannot contain secrets because platforms remove them automatically
+    explanation: Incorrect. Removal is not guaranteed.
+  - id: B
+    text: Only the main branch of a public repository is visible, so other branches are always private
+    explanation: Incorrect. Branches are visible.
+  - id: C
+    text: Attackers ignore public repositories
+    explanation: Incorrect. They actively scan them.
+  - id: D
+    text: Code, history, CI config and dependencies all expose risk
+    explanation: Correct. The attack surface goes beyond source files.
+  answer:
+  - D
+  explanation: Combine secret scanning, dependency scanning, CI hardening and visibility controls.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.t-q0022
+  difficulty: medium
+  type: single
+  question: A company's public repository includes a Terraform state file. Why is this a serious exposure?
+  choices:
+  - id: A
+    text: State files can contain resource details and plaintext secrets
+    explanation: Correct. Terraform state often stores sensitive values.
+  - id: B
+    text: State files are encrypted by default in every repository
+    explanation: Incorrect. Not by default.
+  - id: C
+    text: State files only list the names of developers who contributed to the infrastructure code over time
+    explanation: Incorrect. They hold much more.
+  - id: D
+    text: State files cannot be read by anyone except Terraform
+    explanation: Incorrect. They are plain JSON.
+  answer:
+  - A
+  explanation: Store state in a protected remote backend and add state files to .gitignore.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cheatsheetseries.owasp.org/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.html
+  source: original
