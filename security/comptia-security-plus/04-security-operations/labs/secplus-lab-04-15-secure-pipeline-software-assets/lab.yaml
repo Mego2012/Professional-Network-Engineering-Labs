@@ -1,0 +1,57 @@
+id: secplus-lab-04-15-secure-pipeline-software-assets
+title: Secure Build Pipeline, SBOM and Software Asset Control (8 Faults)
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: advanced
+estimated_time_minutes: 360
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.c Patching; 4.1.h Application control; 4.1.n Application security testing"
+  - "CompTIA Security+ SY0-801 — 4.1.o Application security; 4.1.q Configuration management"
+  - "CompTIA Security+ SY0-801 — 4.2.a–4.2.f Hardware, software and data asset management (acquisition, ownership, inventory, enumeration, disposal)"
+  - "CompTIA Security+ SY0-801 — 4.3.a–4.3.e Vulnerability management (identification via SAST/SCA, analysis, response, validation, reporting)"
+  - "CompTIA Security+ SY0-801 — 4.6.b Automation use cases; 4.6.e Benefits; 4.6.f Other considerations"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.c"
+  - "comptia-security-plus-sy0-801:4.1.h"
+  - "comptia-security-plus-sy0-801:4.1.n"
+  - "comptia-security-plus-sy0-801:4.1.o"
+  - "comptia-security-plus-sy0-801:4.1.q"
+  - "comptia-security-plus-sy0-801:4.2.a"
+  - "comptia-security-plus-sy0-801:4.2.b"
+  - "comptia-security-plus-sy0-801:4.2.c"
+  - "comptia-security-plus-sy0-801:4.2.d"
+  - "comptia-security-plus-sy0-801:4.2.e"
+  - "comptia-security-plus-sy0-801:4.2.f"
+  - "comptia-security-plus-sy0-801:4.3.a"
+  - "comptia-security-plus-sy0-801:4.3.b"
+  - "comptia-security-plus-sy0-801:4.3.c"
+  - "comptia-security-plus-sy0-801:4.3.d"
+  - "comptia-security-plus-sy0-801:4.3.e"
+  - "comptia-security-plus-sy0-801:4.6.b"
+  - "comptia-security-plus-sy0-801:4.6.e"
+  - "comptia-security-plus-sy0-801:4.6.f"
+level: advanced
+requirements:
+  - "Linux VM (Ubuntu Server 24.04) with Python 3.10+, Bandit (pip install bandit, free) and OpenSSL 3 (Ed25519) for the pipeline gate"
+  - "Optional: Gitea + act_runner (free) for a real CI pipeline; Syft/Grype or OWASP Dependency-Track (free) to compare SBOM and SCA results"
+  - "Optional: Docker or Podman on a build VM; fapolicyd or AppLocker on the target for hash-based application control"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Take over the orders-api service and its pipeline: a gate runs secrets scanning, SAST, dependency analysis against an
+  advisory feed, licence and end-of-support policy, container baseline checks, SBOM generation, a reproducible build and
+  Ed25519 signing; the target only runs signed, allow-listed artifacts; an SBOM inventory answers "where is this
+  vulnerable component running?". Eight injected faults block the release until fixed.
+nodes:
+  - {name: BUILD01, type: server, image: "Ubuntu Server 24.04 LTS + Python + Bandit + OpenSSL", role: "Pipeline runner",
+     config: configs/final/security-policy.json}
+  - {name: GIT01, type: server, image: "Ubuntu Server 24.04 LTS + Gitea + act_runner", role: "Source repository"}
+  - {name: REPO01, type: server, image: "Ubuntu Server 24.04 LTS (artifact + SBOM store)", role: "Artifact repository"}
+  - {name: SRV-APP01, type: server, image: "Ubuntu Server 24.04 LTS + fapolicyd", role: "Production target", config: scripts/deploy_check.py}
+  - {name: SERVERS-SW, type: switch, image: "Hypervisor internal network", role: "VLAN 110 SERVERS"}
+links:
+  - {a: "BUILD01:ens3", b: "SERVERS-SW:port1", subnet: "10.0.110.0/24"}
+  - {a: "GIT01:ens3", b: "SERVERS-SW:port2", subnet: "10.0.110.0/24"}
+  - {a: "REPO01:ens3", b: "SERVERS-SW:port3", subnet: "10.0.110.0/24"}
+  - {a: "SRV-APP01:ens3", b: "SERVERS-SW:port4", subnet: "10.0.110.0/24"}
