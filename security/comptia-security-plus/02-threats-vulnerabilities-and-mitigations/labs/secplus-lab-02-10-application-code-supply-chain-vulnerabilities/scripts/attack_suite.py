@@ -56,7 +56,7 @@ def main() -> int:
     record("2.5.f", "directory traversal", "LAB-SECRET" in b, f"{c} {b.strip()}")
     c, b = req(base, "/qty?n=abc")
     record("2.4.g", "unsafe exception handling", "Traceback" in b or "API_KEY" in b, f"{c} {b.splitlines()[0] if b else ''}"
-           + (" ... API_KEY leaked" if "API_KEY=" in b else ""))
+           + (" ... DB path and API key leaked" if "DB=" in b else ""))
     out: list[int] = []
     ths = [threading.Thread(target=lambda u=u: out.append(req(base, "/redeem", f"code=WELCOME50&user={u}")[0])) for u in ("anna", "omar")]
     for t in ths:

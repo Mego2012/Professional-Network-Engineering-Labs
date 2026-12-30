@@ -32,4 +32,4 @@ atomic statement.
 | OIDC client: implicit grant, no PKCE, wildcard redirect, alg none, no audience check, 24 h tokens, no admin MFA | 2.4.q identity providers | Authorization code + PKCE, exact redirect URIs, RS256/ES256 only, audience validation, short tokens, MFA for IdP admins |
 
 **Success criteria check:** `attack_suite.py` on the learner's fixed copy prints `0 of 9 attacks succeeded`, and the
-learner's remediation table covers all 22 audit lines.
+learner's remediation table covers all 21 audit lines.

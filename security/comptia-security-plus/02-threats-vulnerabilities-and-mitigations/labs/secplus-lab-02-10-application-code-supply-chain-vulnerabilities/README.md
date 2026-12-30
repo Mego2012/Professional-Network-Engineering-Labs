@@ -29,7 +29,7 @@
 
 **Success criteria (measurable):** the attack suite against your patched copy prints `0 of 9 attacks succeeded` while
 the original still prints `9 of 9`; your patch keeps the legitimate behaviour (a valid product id still returns the
-product; the first webhook delivery still succeeds); your remediation table has one action for each of the 22
+product; the first webhook delivery still succeeds); your remediation table has one action for each of the 21
 `supply_audit.py` lines.
 
 ## 2. Scenario
@@ -117,7 +117,7 @@ Not applicable — single isolated host.
 | Original still vulnerable | `attack_suite.py app/app_vuln.py` | `9 of 9 attacks succeeded` |
 | Your fix | `attack_suite.py app/app_mine.py` | `0 of 9 attacks succeeded` |
 | No secret in your code | `grep -n "sk-example" app/app_mine.py` | no output |
-| Audit | `supply_audit.py data \| wc -l` | 22 findings |
+| Audit | `supply_audit.py data \| wc -l` | 21 findings |
 
 ## 10. Expected Output
 
@@ -127,7 +127,7 @@ Real output from this repository's run (the `exp` value in the last line changes
 $ python3 attack_suite.py ../app/app_vuln.py
 VULNERABLE 2.5.f  SQL injection                      200 [["admin", "pbkdf2$lab$bbbb"], ["anna", "pbkdf2$lab$aaaa"]]
 VULNERABLE 2.5.f  directory traversal                200 LAB-SECRET: payroll export location
-VULNERABLE 2.4.g  unsafe exception handling          500 Internal error ... API_KEY leaked
+VULNERABLE 2.4.g  unsafe exception handling          500 Internal error ... DB path and API key leaked
 VULNERABLE 2.4.f  race condition (TOC/TOU coupon)    status codes [200, 200]
 VULNERABLE 2.5.f  forgery (CSRF, foreign Origin)     200 email of anna changed
 VULNERABLE 2.5.f  privilege escalation               200 anna set role of anna to admin
