@@ -6,6 +6,8 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 
 | Certification | Exam | Version | Status | Topics | Theory | ≥3 levelled labs | ≥20 questions | Complete | Missing entirely | Labs mapped | Questions | Completion | Practical testing |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [Microsoft Certified: Azure Administrator Associate](#az-104) | AZ-104 | current (skills as of April 17, 2026) | current | 82 | 12 | 0 | 0 | 0 | 70 | 0 | 0 | **0.0%** | - |
+| [Microsoft Certified: Azure Network Engineer Associate](#az-700) | AZ-700 | current (skills as of July 27, 2026) | current | 136 | 8 | 0 | 0 | 0 | 128 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 115 | 115 | 115 | 115 | 0 | 134 | 2533 | **100.0%** | 0 of 134 labs emulator-tested |
@@ -14,7 +16,7 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 161 | 161 | 161 | 161 | 0 | 57 | 3543 | **100.0%** | 0 of 57 labs emulator-tested |
 | [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 23 | 23 | 23 | 23 | 0 | 42 | 542 | **100.0%** | 0 of 42 labs emulator-tested |
 | [CompTIA Linux+](#comptia-linux-plus-xk0-006) | XK0-006 | V8 (exam-page objectives summary only) | current | 29 | 0 | 0 | 0 | 0 | 29 | 0 | 0 | **0.0%** | - |
-| [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 201 | 201 | 61 | 61 | 0 | 75 | 1342 | **30.3%** | 0 of 75 labs emulator-tested |
+| [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 201 | 201 | 79 | 79 | 0 | 75 | 1738 | **39.3%** | 0 of 75 labs emulator-tested |
 | [CCNA Automation (formerly Cisco Certified DevNet Associate)](#devasc-200-901-v11) | 200-901 CCNAAUTO (formerly DEVASC) | 1.1 | current | 71 | 0 | 0 | 0 | 0 | 71 | 0 | 0 | **0.0%** | - |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 45 | 45 | 45 | 45 | 0 | 59 | 1007 | **100.0%** | 0 of 59 labs emulator-tested |
 | [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 47 | 47 | 47 | 47 | 0 | 111 | 1041 | **100.0%** | 0 of 111 labs emulator-tested |
@@ -29,10 +31,294 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [Red Hat Certified Advanced System Administrator in Ansible (counts towards Red Hat Certified Engineer in Ansible; formerly the RHCE exam)](#redhat-ex294) | EX294 | current (objectives based on the most recent Red Hat product version; version not named on the page) | current | 56 | 0 | 0 | 0 | 0 | 56 | 0 | 0 | **0.0%** | - |
 | [Red Hat Certified System Administrator (RHCSA)](#redhat-rhcsa-ex200-rhel10) | EX200 | Red Hat Enterprise Linux 10 | current | 62 | 0 | 0 | 0 | 0 | 62 | 0 | 0 | **0.0%** | - |
 | [CCNP Security (core exam)](#scor-350-701-v20) | 350-701 SCOR | 2.0 | current | 47 | 0 | 0 | 0 | 0 | 47 | 0 | 0 | **0.0%** | - |
+| [CCNP Security (concentration) / Cisco Certified Specialist - Securing Networks with Cisco Firewalls](#sncf-300-710-v12) | 300-710 SNCF | 1.2 | current | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | **0.0%** | - |
 | [Sophos Network Support Certification (Sophos Firewall)](#sophos-firewall-network-support) | Sophos Firewall support certification exam | current | current | 21 | 0 | 0 | 0 | 0 | 21 | 0 | 0 | **0.0%** | - |
 | [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 16 | 16 | 16 | 16 | 16 | 0 | 22 | 353 | **100.0%** | 0 of 22 labs emulator-tested |
+| [VMCSE (Veeam Certified Security Expert)](#veeam-vmcse) | VMCSE | Veeam Data Platform Enterprise Data Security course (course description 08262026) | upcoming | 21 | 4 | 0 | 0 | 0 | 17 | 0 | 0 | **0.0%** | - |
 
 Legend: ✅ complete · 🟡 partial (the State column lists what is missing: theory, labs, questions) · ❌ nothing yet · ⛔ retired
+
+<a id="az-104"></a>
+
+## Microsoft Certified: Azure Administrator Associate — AZ-104 (current (skills as of April 17, 2026))
+
+Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104) (retrieved 2026-12-30) · Registry: [certifications/az-104.yaml](certifications/az-104.yaml)
+
+
+### 1.0 Manage Azure identities and governance
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Create users and groups | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Manage user and group properties | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Manage licenses in Microsoft Entra ID | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.d (1.1)** Manage external users | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.e (1.1)** Configure self-service password reset (SSPR) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Manage built-in Azure roles | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Assign roles at different scopes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Interpret access assignments | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.a (1.3)** Implement and manage Azure Policy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Configure resource locks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** Apply and manage tags on resources | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.d (1.3)** Manage resource groups | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.e (1.3)** Manage subscriptions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.f (1.3)** Manage costs by using alerts, budgets, and Azure Advisor recommendations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.g (1.3)** Configure management groups | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Implement and manage storage
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Configure Azure Storage firewalls and virtual networks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Create and use shared access signature (SAS) tokens | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Configure stored access policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.d (2.1)** Manage access keys | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.e (2.1)** Configure identity-based access for Azure Files | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.2.a (2.2)** Create and configure storage accounts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Configure Azure Storage redundancy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Configure object replication | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.d (2.2)** Configure storage account encryption | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.e (2.2)** Manage data by using Azure Storage Explorer and AzCopy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Create and configure a file share in Azure Files | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.3.b (2.3)** Create and configure a container in Azure Blob Storage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Configure storage tiers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** Configure soft delete for blobs and containers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.e (2.3)** Configure snapshots and soft delete for Azure Files | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.f (2.3)** Configure blob lifecycle management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.g (2.3)** Configure blob versioning | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Deploy and manage Azure compute resources
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** Interpret an Azure Resource Manager template or a Bicep file | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Modify an existing Azure Resource Manager template | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** Modify an existing Bicep file | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.d (3.1)** Deploy resources by using an Azure Resource Manager template or a Bicep file | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.e (3.1)** Export a deployment as an Azure Resource Manager template or convert an Azure Resource Manager template to a Bicep file | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.a (3.2)** Create a virtual machine | [03-azure-iaas-vms](windows-server/06-hybrid-and-azure/03-azure-iaas-vms/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.2.b (3.2)** Configure encryption at host for Azure virtual machines | [05-hybrid-storage-and-files](windows-server/06-hybrid-and-azure/05-hybrid-storage-and-files/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.2.c (3.2)** Move a virtual machine to another resource group, subscription, or region | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.d (3.2)** Manage virtual machine sizes | [03-azure-iaas-vms](windows-server/06-hybrid-and-azure/03-azure-iaas-vms/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.2.e (3.2)** Manage virtual machine disks | [03-azure-iaas-vms](windows-server/06-hybrid-and-azure/03-azure-iaas-vms/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.2.f (3.2)** Deploy virtual machines to availability zones and availability sets | [03-azure-iaas-vms](windows-server/06-hybrid-and-azure/03-azure-iaas-vms/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.2.g (3.2)** Deploy and configure an Azure Virtual Machine Scale Sets | [03-azure-iaas-vms](windows-server/06-hybrid-and-azure/03-azure-iaas-vms/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.3.a (3.3)** Create and manage an Azure Container Registry | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** Provision a container by using Azure Container Instances | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.c (3.3)** Provision a container by using Azure Container Apps | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.d (3.3)** Manage sizing and scaling for containers, including Azure Container Instances and Azure Container Apps | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.a (3.4)** Provision an App Service plan | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.b (3.4)** Configure scaling for an App Service plan | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.c (3.4)** Create an App Service | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.d (3.4)** Configure certificates and Transport Layer Security (TLS) for an App Service | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.e (3.4)** Map an existing custom DNS name to an App Service | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.f (3.4)** Configure backup for an App Service | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.g (3.4)** Configure networking settings for an App Service | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.h (3.4)** Configure deployment slots for an App Service | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Implement and manage virtual networking
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Create and configure virtual networks and subnets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Create and configure virtual network peering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Configure public IP addresses | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.d (4.1)** Configure user-defined routes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.e (4.1)** Troubleshoot network connectivity | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Create and configure network security groups (NSGs) and application security groups | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Evaluate effective security rules in NSGs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** Implement Azure Bastion | [03-azure-iaas-vms](windows-server/06-hybrid-and-azure/03-azure-iaas-vms/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.2.d (4.2)** Configure service endpoints for Azure platform as a service (PaaS) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.e (4.2)** Configure private endpoints for Azure PaaS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Configure Azure DNS | [04-hybrid-networking](windows-server/06-hybrid-and-azure/04-hybrid-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.3.b (4.3)** Configure an internal or public load balancer | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Troubleshoot load balancing | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Monitor and maintain Azure resources
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1.a (5.1)** Interpret metrics in Azure Monitor | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** Configure log settings in Azure Monitor | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.c (5.1)** Query and analyze logs in Azure Monitor | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.d (5.1)** Set up alert rules, action groups, and alert processing rules in Azure Monitor | [06-hybrid-security-and-monitoring](windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.1.e (5.1)** Configure and interpret monitoring of virtual machines, storage accounts, and networks by using Azure Monitor Insights | [06-hybrid-security-and-monitoring](windows-server/06-hybrid-and-azure/06-hybrid-security-and-monitoring/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.1.f (5.1)** Use Azure Network Watcher and Connection monitor | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.a (5.2)** Create a Recovery Services vault | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.b (5.2)** Create an Azure Backup vault | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.c (5.2)** Create and configure a backup policy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.d (5.2)** Perform backup and restore operations by using Azure Backup | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.e (5.2)** Configure Azure Site Recovery for Azure resources | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.f (5.2)** Perform a failover to a secondary region by using Site Recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.g (5.2)** Configure and interpret reports and alerts for backups | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+<a id="az-700"></a>
+
+## Microsoft Certified: Azure Network Engineer Associate — AZ-700 (current (skills as of July 27, 2026))
+
+Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700) (retrieved 2026-12-30) · Registry: [certifications/az-700.yaml](certifications/az-700.yaml)
+
+
+### 1.0 Design and implement core networking infrastructure
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Plan and implement network segmentation and address spaces | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Create a virtual network (VNet) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Plan and configure subnetting for services, including virtual network gateways, private endpoints, service endpoints, firewalls, application gateways, VNet-integrated platform services, and Azure Bastion | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.d (1.1)** Plan and configure subnet delegation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.e (1.1)** Plan and configure shared or dedicated subnets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.f (1.1)** Create a Public IP Prefix | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.g (1.1)** Choose when to use a public IP address prefix | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.h (1.1)** Plan and implement a Custom IP address prefix (bring your own IP) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.i (1.1)** Create a public IP address | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.j (1.1)** Associate public IP addresses to resources | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Design name resolution inside a VNet | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Configure DNS settings for a VNet | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Design public DNS zones | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** Design private DNS zones | [04-hybrid-networking](windows-server/06-hybrid-and-azure/04-hybrid-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.e (1.2)** Configure public and private DNS zones | [04-hybrid-networking](windows-server/06-hybrid-and-azure/04-hybrid-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.f (1.2)** Link a private DNS zone to a VNet | [04-hybrid-networking](windows-server/06-hybrid-and-azure/04-hybrid-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.g (1.2)** Design and implement Azure DNS Private Resolver | [04-hybrid-networking](windows-server/06-hybrid-and-azure/04-hybrid-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.3.a (1.3)** Design service chaining, including gateway transit | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Implement VNet peering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** Implement and manage virtual network connectivity by using Azure Virtual Network Manager | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.d (1.3)** Design and implement user-defined routes (UDRs) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.e (1.3)** Associate a route table with a subnet | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.f (1.3)** Configure forced tunneling | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.g (1.3)** Diagnose and resolve routing issues | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.h (1.3)** Design and implement Azure Route Server | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.i (1.3)** Identify appropriate use cases for Azure NAT Gateway | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.j (1.3)** Implement Azure NAT Gateway | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.a (1.4)** Configure monitoring, network diagnostics, and logs in Azure Network Watcher | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.b (1.4)** Monitor and troubleshoot network health by using Azure Network Watcher | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.c (1.4)** Monitor and troubleshoot networks by using Azure Monitor for Networks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.d (1.4)** Activate and monitor distributed denial-of-service (DDoS) protection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.e (1.4)** Evaluate network security recommendations identified by Microsoft Defender for Cloud Secure Score | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.f (1.4)** Evaluate network security recommendations identified by Microsoft Defender for Cloud attack path analysis | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.g (1.4)** Identify network resources by using Cloud Security Explorer in Microsoft Defender for Cloud | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Design, implement, and manage connectivity services
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Design a site-to-site VPN connection, including for high availability | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Select an appropriate virtual network gateway stock-keeping unit (SKU) for site-to-site VPN requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Implement a site-to-site VPN connection | [04-hybrid-networking](windows-server/06-hybrid-and-azure/04-hybrid-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.1.d (2.1)** Identify when to use a policy-based VPN versus a route-based VPN connection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.e (2.1)** Create and configure a local network gateway | [04-hybrid-networking](windows-server/06-hybrid-and-azure/04-hybrid-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.1.f (2.1)** Create and configure an IPsec/Internet Key Exchange (IKE) policy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.g (2.1)** Create and configure a virtual network gateway | [04-hybrid-networking](windows-server/06-hybrid-and-azure/04-hybrid-networking/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.1.h (2.1)** Diagnose and resolve virtual network gateway connectivity issues | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.i (2.1)** Implement Azure Extended Network | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Select an appropriate virtual network gateway SKU for point-to-site VPN requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Select and configure a tunnel type | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Select an appropriate authentication method | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.d (2.2)** Configure RADIUS authentication | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.e (2.2)** Configure authentication by using Microsoft Entra ID | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.f (2.2)** Implement a VPN client configuration file | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.g (2.2)** Diagnose and resolve client-side and authentication issues | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.h (2.2)** Specify Azure requirements for Always On VPN | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.i (2.2)** Specify Azure requirements for Azure Network Adapter | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Select an ExpressRoute connectivity model | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** Select an appropriate ExpressRoute SKU and tier | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Design and implement ExpressRoute to meet requirements, including cross-region connectivity, redundancy, and disaster recovery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** Design and implement ExpressRoute options, including Global Reach, FastPath, and ExpressRoute Direct | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.e (2.3)** Choose between Azure private peering only, Microsoft peering only, or both | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.f (2.3)** Configure Azure private peering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.g (2.3)** Configure Microsoft peering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.h (2.3)** Create and configure an ExpressRoute gateway | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.i (2.3)** Connect a virtual network to an ExpressRoute circuit | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.j (2.3)** Recommend a route advertisement configuration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.k (2.3)** Configure encryption over ExpressRoute | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.l (2.3)** Implement Bidirectional Forwarding Detection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.m (2.3)** Diagnose and resolve ExpressRoute connection issues | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Select a Virtual WAN SKU | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.b (2.4)** Design a Virtual WAN architecture, including selecting types and services | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.c (2.4)** Create a virtual hub in Virtual WAN | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.d (2.4)** Choose an appropriate scale unit for each gateway type | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.e (2.4)** Deploy a gateway into a virtual hub | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.f (2.4)** Configure virtual hub routing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.g (2.4)** Integrate a virtual hub with a third-party NVA for cloud connectivity | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Design and implement application delivery services
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** Map requirements to features and capabilities of Azure Load Balancer | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Identify appropriate use cases for Azure Load Balancer | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** Choose an Azure Load Balancer SKU and tier | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.d (3.1)** Choose between public and internal load balancers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.e (3.1)** Choose between regional and cross-region load balancers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.f (3.1)** Create and configure an Azure Load Balancer | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.g (3.1)** Implement Azure Traffic Manager | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.h (3.1)** Implement Gateway Load Balancer | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.i (3.1)** Implement a load balancing rule | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.j (3.1)** Create and configure inbound NAT rules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.k (3.1)** Create and configure explicit outbound rules, including source network address translation (SNAT) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.a (3.2)** Map requirements to features and capabilities of Azure Application Gateway | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.b (3.2)** Identify appropriate use cases for Azure Application Gateway | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.c (3.2)** Choose between manual and autoscale | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.d (3.2)** Create a backend pool | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.e (3.2)** Configure health probes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.f (3.2)** Configure listeners | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.g (3.2)** Configure routing rules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.h (3.2)** Configure HTTP settings | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.i (3.2)** Configure Transport Layer Security (TLS) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.j (3.2)** Configure rewrite rule sets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** Map requirements to features and capabilities of Azure Front Door | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** Identify appropriate use cases for Azure Front Door | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.c (3.3)** Choose an appropriate tier | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.d (3.3)** Configure an Azure Front Door, including routing, origins, and endpoints | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.e (3.3)** Configure TLS termination and end-to-end TLS encryption | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.f (3.3)** Configure caching | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.g (3.3)** Configure traffic acceleration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.h (3.3)** Implement rules, URL rewrite, and URL redirect | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.i (3.3)** Secure an origin by using Azure Private Link in Azure Front Door | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Design and implement private access to Azure services
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Plan private endpoints | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Create private endpoints | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Configure access to private endpoints | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.d (4.1)** Create a Private Link service | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.e (4.1)** Integrate Private Link and Private Endpoint with DNS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.f (4.1)** Integrate a Private Link service with on-premises clients | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Choose when to use a service endpoint | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Create service endpoints | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** Configure service endpoint policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.d (4.2)** Configure access to service endpoints | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Design and implement Azure network security services
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1.a (5.1)** Create a network security group (NSG) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** Associate a NSG to a subnet or network interface | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.c (5.1)** Create an application security group (ASG) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.d (5.1)** Associate an ASG to a network interface | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.e (5.1)** Create and configure NSG inbound and outbound security rules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.f (5.1)** Implement virtual network flow logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.g (5.1)** Interpret virtual network flow logs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.h (5.1)** Verify IP flow | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.i (5.1)** Configure an NSG for remote server administration, including Azure Bastion | [03-azure-iaas-vms](windows-server/06-hybrid-and-azure/03-azure-iaas-vms/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.1.j (5.1)** Implement and manage virtual network security by using Azure Virtual Network Manager | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.a (5.2)** Map requirements to features and capabilities of Azure Firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.b (5.2)** Select an appropriate Azure Firewall SKU | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.c (5.2)** Design an Azure Firewall deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.d (5.2)** Create and implement an Azure Firewall deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.e (5.2)** Configure Azure Firewall rules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.f (5.2)** Create and implement Azure Firewall Manager policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.g (5.2)** Create a secure hub by deploying Azure Firewall inside an Azure Virtual WAN hub | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.a (5.3)** Map requirements to features and capabilities of WAF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.b (5.3)** Design a WAF deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.c (5.3)** Configure detection or prevention mode | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.d (5.3)** Configure rule sets for WAF on Azure Front Door | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.e (5.3)** Configure rule sets for WAF on Application Gateway | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.f (5.3)** Implement a WAF policy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.g (5.3)** Associate a WAF policy | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 <a id="az-800"></a>
 
@@ -1053,10 +1339,10 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **2.3.i (2.3)** Supply chain-based: Third-party providers; Managed service providers; Logistic providers; Software as a service (SaaS) providers | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
 | **2.3.j (2.3)** External media-based: Malicious Universal Serial Bus (USB) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
 | **2.3.k (2.3)** Human-based: Impersonation; Contractor; Visitor; Biometric; Watering hole | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
-| **2.3.l (2.3)** Internet of Things (IoT)-based: Cameras; Sensors; Printers | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.3.m (2.3)** Operational technology (OT)-based | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.3.n (2.3)** Physical-based: Lock and key; Access vestibule; Access passes | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.3.o (2.3)** Signal-based: Bluetooth; Radio frequency (RF); Near-field communications (NFC) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.3.l (2.3)** Internet of Things (IoT)-based: Cameras; Sensors; Printers | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.m (2.3)** Operational technology (OT)-based | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.n (2.3)** Physical-based: Lock and key; Access vestibule; Access passes | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.3.o (2.3)** Signal-based: Bluetooth; Radio frequency (RF); Near-field communications (NFC) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
 | **2.4.a (2.4)** Unsupported products | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **2.4.b (2.4)** Unpatched systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **2.4.c (2.4)** Obsolete systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
@@ -1104,11 +1390,11 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
 | **3.1.a (3.1)** Architecture and infrastructure concepts: Cloud [Serverless, Multicloud, Deployment models [Hybrid, Private, Public, Community], Infrastructure as Code (IaC)]; OT; On-premises infrastructure; Air-gapped network; Microservices; Logical segmentation; Physical segmentation | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
-| **3.1.b (3.1)** Technical considerations: Availability; Resilience; Proprietary vs. open source; Usability; Responsibility; Compute; Power requirements; Ease of recovery | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.1.c (3.1)** Business considerations: Data sovereignty; Data classification; Cost; Ownership; Environmental requirements; Scalability; Risk | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.2.a (3.2)** Infrastructure considerations: Device placement; Security zones; Attack surface; Diversity | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
-| **3.2.b (3.2)** Zero Trust architecture: User authentication; Device management [Health, Inventory]; Application access control | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.2.c (3.2)** Secure communication/access: Virtual private network (VPN); Remote access; Tunneling; User management; User access [Least privilege]; End-to-end encrypted messaging; Out-of-band management; File transfer; Security Service Edge (SSE) | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **3.1.b (3.1)** Technical considerations: Availability; Resilience; Proprietary vs. open source; Usability; Responsibility; Compute; Power requirements; Ease of recovery | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.1.c (3.1)** Business considerations: Data sovereignty; Data classification; Cost; Ownership; Environmental requirements; Scalability; Risk | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.2.a (3.2)** Infrastructure considerations: Device placement; Security zones; Attack surface; Diversity | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 5 (FIA) | 22 | ✅ |
+| **3.2.b (3.2)** Zero Trust architecture: User authentication; Device management [Health, Inventory]; Application access control | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.2.c (3.2)** Secure communication/access: Virtual private network (VPN); Remote access; Tunneling; User management; User access [Least privilege]; End-to-end encrypted messaging; Out-of-band management; File transfer; Security Service Edge (SSE) | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 22 | ✅ |
 | **3.2.d (3.2)** Identity management: Group Managed Service Accounts (gMSAs); Least privilege access accounts; Privilege creep | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **3.2.e (3.2)** Failure modes | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
 | **3.3.a (3.3)** Data types: Structured; Unstructured | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
@@ -1151,12 +1437,12 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **4.1.o (4.1)** Application security: Input validation; Secure cookies; Static code analysis; Code signing | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.1.p (4.1)** Email security: Domain-based Message Authentication, Reporting, and Conformance (DMARC); Sender Policy Framework (SPF); DomainKeys Identified Mail (DKIM); Brand Indicators for Message Identification (BIMI) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 21 | ✅ |
 | **4.1.q (4.1)** Operating systems security: Group Policy; Security-enhanced Linux (SELinux) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
-| **4.2.a (4.2)** Asset management life cycle | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.2.b (4.2)** Planning/scoping | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.2.c (4.2)** Acquisition/procurement process | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.2.d (4.2)** Assignment/accounting | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.2.e (4.2)** Monitoring/asset tracking | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.2.f (4.2)** Disposal/decommissioning | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.2.a (4.2)** Asset management life cycle | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.2.b (4.2)** Planning/scoping | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.2.c (4.2)** Acquisition/procurement process | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.2.d (4.2)** Assignment/accounting | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.2.e (4.2)** Monitoring/asset tracking | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.2.f (4.2)** Disposal/decommissioning | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
 | **4.3.a (4.3)** Identification methods: Scanning; Internet Protocol Address Management (IPAM); Cloud security posture management (CSPM); Source code review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **4.3.b (4.3)** Prioritization: Severity assessment; Penetration test report review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **4.3.c (4.3)** Remediation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
@@ -1218,9 +1504,9 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **5.2.e (5.2)** Risk treatment: Transferring; Accepting; Avoiding; Mitigating | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.2.f (5.2)** Business-level considerations: Business impact analysis; Risk appetite; Residual risk; Stakeholder involvement; Management oversight; Regulatory; Legal; Single loss expectancy (SLE); Annualized loss expectancy (ALE); Annualized rate of occurrence (ARO) | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.3.a (5.3)** Vendor selection: Request for proposal (RFP); Request for information (RFI); Request for quote (RFQ); Expression of interest (EOI); Due diligence; Conflict of interest | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
-| **5.3.b (5.3)** Agreement types: Service-level agreement (SLA); Service-level objective (SLO); Memorandum of understanding (MOU); Memorandum of agreement (MOA); Non-disclosure agreement (NDA); Master services agreement (MSA); Statement of work (SOW) | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.3.c (5.3)** Vendor monitoring: Right to audit; Service-level monitoring; Vendor registry; Vendor assessment; Compliance attestation; Penetration testing | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.3.d (5.3)** Limitations/constraints: Staffing limitations; Resource availability; Environment; Legal and regulatory factors; Geography/jurisdiction; Financial/return on investment (ROI); Vendor lock-in; Assurance mechanisms | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.3.b (5.3)** Agreement types: Service-level agreement (SLA); Service-level objective (SLO); Memorandum of understanding (MOU); Memorandum of agreement (MOA); Non-disclosure agreement (NDA); Master services agreement (MSA); Statement of work (SOW) | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.3.c (5.3)** Vendor monitoring: Right to audit; Service-level monitoring; Vendor registry; Vendor assessment; Compliance attestation; Penetration testing | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.3.d (5.3)** Limitations/constraints: Staffing limitations; Resource availability; Environment; Legal and regulatory factors; Geography/jurisdiction; Financial/return on investment (ROI); Vendor lock-in; Assurance mechanisms | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.3.e (5.3)** Rules of engagement | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
 | **5.4.a (5.4)** Compliance training: Data handling; Anti-money laundering/counter-terrorism financing (AML/CTF); Anti-bribery | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **5.4.b (5.4)** Compliance monitoring: Attestations; Acknowledgements | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
@@ -2357,6 +2643,73 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **6.7** Describe Cisco Duo in a zero-trust security architecture (Trust Monitor, MFA, Device Trust, health checks, Adaptive Access policies, SSO, and CII) | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **6.8** Describe managing, orchestrating, and automating security information and events with Splunk | — | 0 | 0 | ❌ needs theory, labs, questions |
 
+<a id="sncf-300-710-v12"></a>
+
+## CCNP Security (concentration) / Cisco Certified Specialist - Securing Networks with Cisco Firewalls — 300-710 SNCF (1.2)
+
+Status: **current** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/300-710-SNCF-v1.2.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/300-710-SNCF-v1.2.pdf) (retrieved 2026-12-30) · Registry: [certifications/sncf-300-710-v1.2.yaml](certifications/sncf-300-710-v1.2.yaml)
+
+
+### 1.0 Deployment
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Routed mode | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Transparent mode | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Passive | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Inline | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.a (1.3)** Port channels | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Failover | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** Equal-Cost Multipath (ECMP) routing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.d (1.3)** Static route tracking | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.e (1.3)** Clustering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4** Describe virtual appliance on-premises and cloud management | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Configuration
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Configure system settings in Secure Firewall Management Center | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Configure security policies such as access control, DNS, identity, and network analysis policy in Secure Firewall Management Center | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Network discovery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** Application detectors | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Correlation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** Encrypted Visibility Engine | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Object management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.b (2.4)** Intrusion rules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.a (2.5)** Device management such as certificates, platform setting, and health policy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.b (2.5)** Network settings such as NAT, QoS, and routing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.c (2.5)** Secure access such as zero trust network access, and VPN | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6** Describe Snort within Secure Firewall Threat Defense | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Management and Troubleshooting
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Troubleshoot with Secure Firewall Management Center GUI and device CLI | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Configure dashboards and reporting in Secure Firewall Management Center | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** Packet capture procedures | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** Packet Tracer | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.c (3.3)** Firewall engine debug | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.d (3.3)** System Support Trace | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4** Analyze risk and standard reports such as events (connection, discovery, intrusion, malware, and unified) and network map | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.a (3.5)** Cisco Security Cloud Control Firewall Management (formerly Cloud-delivered Firewall Management Center) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.b (3.5)** Secure Firewall Device Manager | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.c (3.5)** Secure Firewall Management Center | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Integration
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Configure Cisco Secure Firewall Malware Defense in Secure Firewall Management Center | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Configure Cisco Secure Endpoint integration with Secure Firewall Management Center | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Implement Threat Intelligence Director for third-party security intelligence feeds | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** Describe using Cisco XDR for security investigations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5** Describe Secure Firewall Management Center integration using pxGrid | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6** Describe Rapid Threat Containment (RTC) functionality within Secure Firewall Management Center | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7** Describe Cisco Security Analytics and Logging | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8** Describe Splunk integration and AI-driven threat intelligence | — | 0 | 0 | ❌ needs theory, labs, questions |
+
 <a id="sophos-firewall-network-support"></a>
 
 ## Sophos Network Support Certification (Sophos Firewall) — Sophos Firewall support certification exam (current)
@@ -2424,4 +2777,69 @@ Status: **current** · Source: [https://www.veeam.com/veeam_vmce_on-demand_cours
 | **1.14** Describe how to monitoring, reporting and alerting function | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 3 (FIA) | 22 | ✅ |
 | **1.15** Implement the enterprise manager | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md), [04-restore-and-recovery-verification](veeam/04-restore-and-recovery-verification/README.md) | 3 (FIA) | 22 | ✅ |
 | **1.16** Explain how to perform basic troubleshooting procedures and how to work with support | [01-architecture-and-deployment](veeam/01-architecture-and-deployment/README.md) | 5 (FIA) | 22 | ✅ |
+
+<a id="veeam-vmcse"></a>
+
+## VMCSE (Veeam Certified Security Expert) — VMCSE (Veeam Data Platform Enterprise Data Security course (course description 08262026))
+
+Status: **upcoming** · Source: [https://www.veeam.com/veeam_vdp_enterprise_data_security_on_demand_cybersecure_ds.pdf](https://www.veeam.com/veeam_vdp_enterprise_data_security_on_demand_cybersecure_ds.pdf) (retrieved 2026-12-30) · Registry: [certifications/veeam-vmcse.yaml](certifications/veeam-vmcse.yaml)
+
+> Selected instead of VMCA, which Veeam lists as retired; Veeam describes VMCSE as the highest Veeam certification. Stated prerequisites (vmce-training.html): a valid VMCE+ certification and completion of the Veeam Data Platform: Enterprise Data Security training. Course facts from the course description: on-demand, 16 hours, 84 videos, 23 clickable labs. No exam length, question count, passing score or price is published on veeam.com. Course-level objectives (also official): implement data protection strategies aligned with cybersecurity frameworks; configure and harden Veeam with advanced security features and zero trust principles; integrate Veeam with SIEM, SOAR and threat detection platforms; strengthen ransomware resilience and incident response; ensure compliance and automate security governance for on-premises and cloud backups; design secure enterprise backup architectures; collaborate with SOCs by sharing backup telemetry and alerts; apply forensic principles and post-incident analysis.
+
+
+### 1.0 Cybersecurity Frameworks and Enterprise Backup Security
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Identify cybersecurity frameworks (NIST, CIS, and ISO 27001) and their relevance to enterprise backup security. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2** Explain how Veeam's security features align with cybersecurity frameworks. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3** Analyze the role of data protection in enterprise risk management. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Zero Trust Data Resilience in Enterprise Backup Security
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Explain Zero Trust Data Resilience (ZTDR) and its role in enterprise backup security. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Apply zero trust principles (e.g., least privilege, continuous verification, and micro-segmentation) to Veeam deployments. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3** Configure Veeam components (e.g., RBAC, MFA, and SIEM integration) for zero trust security. | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 0 | 0 | 🟡 needs labs, questions |
+
+### 3.0 Advanced Hardening for Veeam Deployments
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Implement hardened Veeam deployments with advanced security configurations. | [02-repositories-and-immutability](veeam/02-repositories-and-immutability/README.md), [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.2** Apply encryption, access control, and network segmentation for backup security. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3** Use deception techniques (i.e., honeypots) to detect attacks early. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Cloud Backup Security and Compliance
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Secure Veeam backups for AWS, Azure, and Google Cloud. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Implement IAM roles and least privilege access for cloud backups. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Ensure compliance for cloud backup security (e.g., GDPR, CCPA, and FIPS). | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Security Logging, SIEM/XDR, and Threat Detection for Backups
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1** Implement security monitoring and log analysis for enterprise backup security. | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.2** Integrate Veeam with SIEM/XDR solutions for anomaly detection. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Automate security threat responses with SOAR workflows. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 6.0 Compliance Driven Backup Security and Governance
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **6.1** Identify enterprise compliance requirements and the impact on backup security. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.2** Explain how Veeam supports security audits and regulatory reporting. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3** Automate compliance enforcement using Veeam ONE, SIEM, and SOAR workflows. | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 7.0 Module 7 (untitled in the course description)
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **7.1** Explore how Recon Scanner is now integrated as a native capability within the Veeam platform, improving visibility into potential threats | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.2** Highlights how the Veeam Deployment Kit helps simplify and standardize deployment workflows. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **7.3** Explains enhanced role-based access control in VBR, with improved role granularity for stronger administrative control and governance. | [06-security-monitoring-and-automation](veeam/06-security-monitoring-and-automation/README.md) | 0 | 0 | 🟡 needs labs, questions |
 
