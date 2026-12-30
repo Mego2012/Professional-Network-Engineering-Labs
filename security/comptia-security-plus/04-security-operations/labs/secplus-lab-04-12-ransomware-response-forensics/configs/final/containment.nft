@@ -1,0 +1,20 @@
+#!/usr/sbin/nft -f
+# FW01 emergency containment for incident IR-2026-031 (lab 04-12). Load with: nft -f containment.nft
+# Isolates FILE01 (10.0.110.55) except to the forensic/EDR collector, and blocks the exfiltration and RDP source.
+# Keep the host POWERED ON: memory evidence is lost on shutdown.
+table inet ir_containment {
+    set ir_bad_ips {
+        type ipv4_addr
+        elements = { 198.51.100.77, 203.0.113.200 }
+    }
+    chain forward {
+        type filter hook forward priority -10; policy accept;
+        ip saddr @ir_bad_ips counter drop comment "IR-2026-031 attacker infrastructure"
+        ip daddr @ir_bad_ips counter log prefix "IR-BAD-DST " drop
+        ip saddr 10.0.110.55 ip daddr 10.0.160.50 tcp dport 8000 accept comment "Velociraptor collector"
+        ip daddr 10.0.110.55 ip saddr 10.0.160.50 accept comment "forensic workstation"
+        ip saddr 10.0.110.55 counter log prefix "IR-ISOLATED " drop
+        ip daddr 10.0.110.55 counter drop
+        tcp dport 3389 iifname "wan" counter drop comment "no RDP from the Internet - root cause"
+    }
+}

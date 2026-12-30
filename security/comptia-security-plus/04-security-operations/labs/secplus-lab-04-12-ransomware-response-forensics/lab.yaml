@@ -1,0 +1,51 @@
+id: secplus-lab-04-12-ransomware-response-forensics
+title: Ransomware Incident Response and Forensic Evidence Handling
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: intermediate
+estimated_time_minutes: 270
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.a Secure baselines (restore to known good); 4.1.d Hardening (backup isolation)"
+  - "CompTIA Security+ SY0-801 — 4.7.a–4.7.h Incident response process, training, testing, root cause, threat hunting, digital forensics"
+  - "CompTIA Security+ SY0-801 — 4.8.c–4.8.e Investigation data: endpoint and OS logs, network logs, metadata"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.a"
+  - "comptia-security-plus-sy0-801:4.1.d"
+  - "comptia-security-plus-sy0-801:4.7.a"
+  - "comptia-security-plus-sy0-801:4.7.b"
+  - "comptia-security-plus-sy0-801:4.7.c"
+  - "comptia-security-plus-sy0-801:4.7.d"
+  - "comptia-security-plus-sy0-801:4.7.e"
+  - "comptia-security-plus-sy0-801:4.7.f"
+  - "comptia-security-plus-sy0-801:4.7.g"
+  - "comptia-security-plus-sy0-801:4.7.h"
+  - "comptia-security-plus-sy0-801:4.8.c"
+  - "comptia-security-plus-sy0-801:4.8.d"
+  - "comptia-security-plus-sy0-801:4.8.e"
+level: intermediate
+requirements:
+  - "Python 3.10+ for the simulation case, entropy scan, timeline, custody and restore scripts (core exercise runs on any PC)"
+  - "Optional VM layer: Velociraptor (free) server on Ubuntu Server 24.04 and a Windows Server 2022 evaluation FILE01 client"
+  - "Optional: WinPmem or AVML (free) for memory acquisition; Volatility 3 (free) for analysis; nftables on FW01"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Work a simulated ransomware incident end to end: detect encrypted files by entropy, build a timeline from Windows,
+  Sysmon and firewall logs, contain with an nftables isolation ruleset without losing volatile evidence, acquire evidence
+  with hashes and chain of custody, decide restores from a verified clean backup, hunt for the same behaviour on other
+  hosts, and write root cause and lessons learned; then fix five injected faults.
+nodes:
+  - {name: FILE01, type: server, image: "Windows Server 2022 evaluation + Sysmon + Velociraptor client", role: "Affected file server"}
+  - {name: SRV-APP01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Lateral movement target"}
+  - {name: DFIR01, type: server, image: "Ubuntu Server 24.04 LTS + Velociraptor server + Volatility 3", role: "Forensic workstation/collector",
+     config: scripts/custody.py}
+  - {name: BKP01, type: server, image: "Ubuntu Server 24.04 LTS (immutable backup repository)", role: "Backup target"}
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables)", role: "Containment point", config: configs/final/containment.nft}
+  - {name: LAB-SW, type: switch, image: "Hypervisor internal network", role: "VLAN trunk"}
+links:
+  - {a: "FW01:ens4", b: "LAB-SW:port1", note: "802.1Q trunk for VLAN 110 and 160"}
+  - {a: "FILE01:Ethernet0", b: "LAB-SW:port2", subnet: "10.0.110.0/24"}
+  - {a: "SRV-APP01:ens3", b: "LAB-SW:port3", subnet: "10.0.110.0/24"}
+  - {a: "DFIR01:ens3", b: "LAB-SW:port4", subnet: "10.0.160.0/24"}
+  - {a: "BKP01:ens3", b: "LAB-SW:port5", subnet: "10.0.160.0/24"}
