@@ -1,0 +1,18 @@
+---
+# Isolated phishing-simulation stack for lab 05-12 (SIM01, 10.0.105.70). Lab use only.
+# GoPhish admin UI: https://10.0.105.70:3333 (initial admin password is printed in `docker compose logs gophish`)
+# GoPhish phishing server (landing pages): http://10.0.105.70:8080
+# MailHog (catches ALL mail, nothing leaves the lab): SMTP 10.0.105.70:1025, web UI http://10.0.105.70:8025
+services:
+  gophish:
+    image: gophish/gophish:latest
+    ports:
+      - "10.0.105.70:3333:3333"
+      - "10.0.105.70:8080:80"
+    restart: unless-stopped
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports:
+      - "10.0.105.70:1025:1025"
+      - "10.0.105.70:8025:8025"
+    restart: unless-stopped

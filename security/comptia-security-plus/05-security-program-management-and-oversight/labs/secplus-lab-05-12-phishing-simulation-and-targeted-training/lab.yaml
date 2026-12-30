@@ -1,0 +1,38 @@
+id: secplus-lab-05-12-phishing-simulation-and-targeted-training
+title: Run an Ethical Phishing Simulation in an Isolated Lab and Turn Results into Targeted and Corrective Training
+track: security
+module: comptia-security-plus/05-security-program-management-and-oversight
+difficulty: intermediate
+estimated_time_minutes: 210
+exam_mapping:
+  - "CompTIA Security+ SY0-801 V8 — 5.6 Given a scenario, apply security awareness concepts to improve organizational security"
+  - "CompTIA Security+ SY0-801 V8 — 5.5 Explain concepts associated with audit and assessment activities (behavioral testing)"
+objectives:
+  - "comptia-security-plus-sy0-801:5.6.a"
+  - "comptia-security-plus-sy0-801:5.6.b"
+  - "comptia-security-plus-sy0-801:5.6.c"
+  - "comptia-security-plus-sy0-801:5.6.d"
+  - "comptia-security-plus-sy0-801:5.5.g"
+level: intermediate
+requirements:
+  - "Ubuntu Server 24.04 LTS VM (SIM01) with Docker Engine and the docker compose plugin (free)"
+  - "GoPhish (open source, MIT licence) and MailHog (open source) container images from Docker Hub"
+  - "Ubuntu 24.04 LTS Desktop client VM with Thunderbird pointed at MailHog, and Python 3 for the analysis (free)"
+  - "Temporary Internet access on SIM01 only to pull images; the simulation itself runs isolated"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Get approval and rules for a simulation, deploy GoPhish and MailHog on an isolated segment, send a benign
+  parcel-notice campaign to lab mailboxes with an immediate training page and no password capture, export the raw
+  events, measure open, click, submit and report rates and timing by department, find repeat clickers, and generate
+  corrective (LMS or one-to-one) and targeted training assignments plus a managerial report.
+nodes:
+  - {name: SIM01, type: server, image: "Ubuntu Server 24.04 LTS with Docker (GoPhish + MailHog)", role: "Simulation platform and mail catcher",
+     config: scripts/docker-compose.yml}
+  - {name: CLIENT01, type: workstation, image: "Ubuntu 24.04 LTS Desktop with Thunderbird and Python 3", role: "Lab user mailbox and analyst",
+     config: scripts/campaign_analysis.py}
+  - {name: GRC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Isolated lab segment"}
+links:
+  - {a: "SIM01:ens3", b: "GRC-NET:port1", subnet: "10.0.105.0/24"}
+  - {a: "CLIENT01:ens3", b: "GRC-NET:port2", subnet: "10.0.105.0/24"}
