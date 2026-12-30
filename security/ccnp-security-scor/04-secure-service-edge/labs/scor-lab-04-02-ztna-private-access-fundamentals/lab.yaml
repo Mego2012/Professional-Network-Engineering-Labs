@@ -1,0 +1,53 @@
+id: scor-lab-04-02-ztna-private-access-fundamentals
+title: "Secure Private Access fundamentals: replace a published app with per-app ZTNA through an outbound connector"
+track: security
+module: ccnp-security-scor/04-secure-service-edge
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 4.1 Describe Security Service Edge (SSE) and Secure Access Service Edge (SASE)"
+  - "CCNP Security SCOR 350-701 v2.0: 4.3 Configure Cisco Secure Access Secure Private Access"
+objectives:
+  - "scor-350-701-v2.0:4.1"
+  - "scor-350-701-v2.0:4.3"
+scope: exam
+platforms: [gns3, cml, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 and ISP (CML reference platform image or your own licensed image)"
+  - "Ubuntu Server 24.04 (free) for CONNECTOR (WireGuard, nftables), ZTNA-EDGE (WireGuard, nginx, oauth2-proxy 7.x) and APP1 (nginx)"
+  - "Keycloak 25+ (free, Apache-2.0) on Ubuntu Server 24.04 with OpenJDK 21 for IDP; Ubuntu desktop or container with curl and a browser for CL1"
+  - "Optional: a Cisco Secure Access trial or dCloud demo, if available to you, to build the private resource, connector group and private access rule"
+summary: >-
+  Retire a static-NAT-published web app and give it per-application zero-trust access: an outbound-only connector
+  tunnel, an identity-aware proxy that authenticates with OIDC and authorises by group, and an edge ACL with no inbound
+  exposure; map each piece to Secure Access private resources, resource connector groups, browser-based and client-based
+  ZTNA, and private access rules.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "DC edge, no inbound exposure"}
+  - {name: ISP, type: router, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Simulated Internet"}
+  - {name: APP1, type: server, image: "Ubuntu Server 24.04 (nginx)", role: "Private app 10.0.100.80"}
+  - name: CONNECTOR
+    type: server
+    image: "Ubuntu Server 24.04 (WireGuard)"
+    config: configs/final/CONNECTOR-wg0.conf
+    role: "Connector 10.0.100.20"
+  - name: ZTNA-EDGE
+    type: server
+    image: "Ubuntu Server 24.04 (oauth2-proxy)"
+    config: configs/final/ZTNA-EDGE-oauth2-proxy.toml
+    role: "ZTNA edge 198.51.100.10"
+  - {name: IDP, type: server, image: "Ubuntu Server 24.04 (Keycloak)", config: configs/final/IDP-keycloak-setup.sh, role: "OIDC IdP 198.51.100.20"}
+  - {name: CL1, type: workstation, image: "Ubuntu 24.04 desktop container", role: "Remote user 192.0.2.50"}
+  - {name: SW-DC, type: switch, image: "GNS3 Ethernet switch / CML unmanaged switch", role: "DC LAN 10.0.100.0/24"}
+  - {name: SW-CLOUD, type: switch, image: "GNS3 Ethernet switch / CML unmanaged switch", role: "Cloud LAN 198.51.100.0/24"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "ISP:GigabitEthernet0/0", subnet: "203.0.113.0/30"}
+  - {a: "R1:GigabitEthernet0/1", b: "SW-DC:port1", subnet: "10.0.100.0/24"}
+  - {a: "APP1:eth0", b: "SW-DC:port2", subnet: "10.0.100.0/24"}
+  - {a: "CONNECTOR:eth0", b: "SW-DC:port3", subnet: "10.0.100.0/24"}
+  - {a: "ISP:GigabitEthernet0/1", b: "SW-CLOUD:port1", subnet: "198.51.100.0/24"}
+  - {a: "ZTNA-EDGE:eth0", b: "SW-CLOUD:port2", subnet: "198.51.100.0/24"}
+  - {a: "IDP:eth0", b: "SW-CLOUD:port3", subnet: "198.51.100.0/24"}
+  - {a: "ISP:GigabitEthernet0/2", b: "CL1:eth0", subnet: "192.0.2.0/24"}

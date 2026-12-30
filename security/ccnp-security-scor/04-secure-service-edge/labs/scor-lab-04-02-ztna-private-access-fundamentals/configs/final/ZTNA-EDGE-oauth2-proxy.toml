@@ -1,0 +1,20 @@
+# ZTNA-EDGE - oauth2-proxy: identity-aware reverse proxy (browser-based ZTNA stand-in).
+# Secrets come from the environment only:
+#   OAUTH2_PROXY_CLIENT_SECRET   (Keycloak client credential)
+#   OAUTH2_PROXY_COOKIE_SECRET   (python3 -c 'import os,base64;print(base64.urlsafe_b64encode(os.urandom(32)).decode())')
+http_address = "127.0.0.1:4180"
+provider = "keycloak-oidc"
+oidc_issuer_url = "https://idp.example.com/realms/corp"
+client_id = "ztna-app1"
+redirect_url = "https://app1.ztna.example.com/oauth2/callback"
+email_domains = ["*"]
+# authorisation = group membership from the IdP (the "From" of a private access rule)
+allowed_groups = ["/app1-users"]
+upstreams = ["http://10.0.100.80/"]
+reverse_proxy = true
+skip_provider_button = true
+set_xauthrequest = true
+cookie_secure = true
+cookie_expire = "8h"
+cookie_refresh = "1h"
+provider_ca_files = ["/etc/ssl/lab/lab-ca.crt"]
