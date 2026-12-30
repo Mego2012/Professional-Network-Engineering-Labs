@@ -1,0 +1,30 @@
+# Lab representation of the relevant Secure Endpoint policy settings (not an export format).
+policies:
+  Finance-Audit:
+    file_conviction_mode: audit           # audit | quarantine
+    process_protection: audit
+    malicious_activity_protection: audit
+    script_protection: audit
+    exploit_prevention: audit
+    retrospective_quarantine: true
+    exclusion_sets: [Microsoft-Windows-Default, Finance-Custom]
+    simple_custom_detections: []
+    isolation_enabled: false
+    isolation_allow_list: []
+  Protect:
+    file_conviction_mode: quarantine
+    process_protection: protect
+    malicious_activity_protection: quarantine
+    script_protection: quarantine
+    exploit_prevention: block
+    retrospective_quarantine: true
+    exclusion_sets: [Microsoft-Windows-Default]
+    simple_custom_detections: [LAB-SOC-BLOCK]
+    isolation_enabled: true
+    isolation_allow_list: [10.0.100.10, 10.0.100.53]
+exclusion_sets:
+  Microsoft-Windows-Default:
+    - {type: path, value: "C:\\Windows\\SoftwareDistribution\\DataStore"}
+  Finance-Custom:
+    - {type: path, value: "C:\\Users\\*\\AppData\\Local\\Temp"}
+    - {type: process, value: "invoice_tool.exe"}
