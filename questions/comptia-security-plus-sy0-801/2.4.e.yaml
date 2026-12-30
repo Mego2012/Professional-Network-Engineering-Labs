@@ -1,0 +1,552 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.4.e
+questions:
+- id: comptia-security-plus-sy0-801-2.4.e-q0001
+  difficulty: easy
+  type: single
+  question: Why do open, unnecessary ports increase risk?
+  choices:
+  - id: A
+    text: Open ports encrypt traffic automatically
+    explanation: Incorrect. They do not.
+  - id: B
+    text: Open ports slow down the CPU so much that the server cannot respond to legitimate users
+    explanation: Incorrect. Performance is not the main concern.
+  - id: C
+    text: Each listening service is an attack entry point
+    explanation: Correct. More services mean more attack surface.
+  - id: D
+    text: Closed ports are always more expensive to license
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Hardening disables services that are not required and filters access to the rest.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0002
+  difficulty: easy
+  type: single
+  question: Which port and protocol pair is insecure because it sends credentials in cleartext?
+  choices:
+  - id: A
+    text: TCP 22, SSH
+    explanation: Incorrect. SSH is encrypted.
+  - id: B
+    text: TCP 23, Telnet
+    explanation: Correct. Telnet has no encryption.
+  - id: C
+    text: TCP 636, LDAPS used for directory lookups over TLS
+    explanation: Incorrect. LDAPS uses TLS.
+  - id: D
+    text: TCP 443, HTTPS
+    explanation: Incorrect. HTTPS uses TLS.
+  answer:
+  - B
+  explanation: Replace Telnet with SSH, FTP with SFTP or FTPS, and HTTP with HTTPS.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0003
+  difficulty: easy
+  type: single
+  question: Which default port does SMB use on modern Windows networks?
+  choices:
+  - id: A
+    text: UDP 53
+    explanation: Incorrect. That is DNS.
+  - id: B
+    text: TCP 25, used by mail servers to relay messages to other domains
+    explanation: Incorrect. That is SMTP.
+  - id: C
+    text: TCP 3389
+    explanation: Incorrect. That is RDP.
+  - id: D
+    text: TCP 445
+    explanation: Correct. SMB runs directly over TCP 445.
+  answer:
+  - D
+  explanation: SMB should never be exposed to the internet; several worms spread through TCP 445.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0004
+  difficulty: easy
+  type: single
+  question: What is the purpose of a port scan in vulnerability assessment?
+  choices:
+  - id: A
+    text: Finding which services listen on a host
+    explanation: Correct. Scans enumerate open ports and services.
+  - id: B
+    text: Encrypting the host's hard disk before the assessment begins to protect any data found
+    explanation: Incorrect. Scans do not encrypt.
+  - id: C
+    text: Patching the host automatically
+    explanation: Incorrect. Scans do not patch.
+  - id: D
+    text: Deleting unused user accounts
+    explanation: Incorrect. Scans do not manage accounts.
+  answer:
+  - A
+  explanation: Port scans should only be run with authorization against systems in scope.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0005
+  difficulty: easy
+  type: single
+  question: Which port is associated with Remote Desktop Protocol and should not be exposed directly to the internet?
+  choices:
+  - id: A
+    text: 161, which network monitoring systems use to poll device statistics
+    explanation: Incorrect. That is SNMP.
+  - id: B
+    text: '443'
+    explanation: Incorrect. That is HTTPS.
+  - id: C
+    text: '3389'
+    explanation: Correct. RDP listens on TCP 3389 by default.
+  - id: D
+    text: '123'
+    explanation: Incorrect. That is NTP.
+  answer:
+  - C
+  explanation: Use a gateway or VPN with MFA instead of exposing RDP.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0006
+  difficulty: easy
+  type: single
+  question: Which practice best reduces the risk from services that must stay running?
+  choices:
+  - id: A
+    text: Advertise the services on the company's public website so customers know what is available
+    explanation: Incorrect. This aids attackers.
+  - id: B
+    text: Disable logging for those services
+    explanation: Incorrect. This reduces visibility.
+  - id: C
+    text: Run all services as the root or SYSTEM account
+    explanation: Incorrect. This increases impact.
+  - id: D
+    text: Restrict access to only the hosts that need them
+    explanation: Correct. Filtering limits who can reach the service.
+  answer:
+  - D
+  explanation: Combine least privilege for service accounts, patching and network filtering.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0007
+  difficulty: medium
+  type: multiple
+  question: An authorized scan of a public web server returns the output in the exhibit. Which TWO findings most need attention?
+    (Choose two.)
+  exhibit: |
+    $ nmap -sV 192.0.2.40
+    PORT     STATE SERVICE  VERSION
+    21/tcp   open  ftp      vsftpd 3.0.3
+    22/tcp   open  ssh      OpenSSH 9.6
+    80/tcp   open  http     nginx 1.24
+    3306/tcp open  mysql    MySQL 8.0.36
+  choices:
+  - id: A
+    text: SSH is running a recent OpenSSH version
+    explanation: Incorrect. A current SSH version is acceptable if access is restricted.
+  - id: B
+    text: FTP on 21 sends credentials in cleartext
+    explanation: Correct. FTP should be replaced or removed.
+  - id: C
+    text: The host has an IP address in a documentation range
+    explanation: Incorrect. That is just the exhibit address.
+  - id: D
+    text: MySQL exposed on 3306 to the internet
+    explanation: Correct. Databases should not be reachable from the internet.
+  - id: E
+    text: nginx on port 80
+    explanation: Incorrect. Web servers are expected on public hosts, though HTTPS redirect is advised.
+  answer:
+  - B
+  - D
+  explanation: Restrict the database to the application tier and replace FTP with SFTP.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0008
+  difficulty: medium
+  type: single
+  question: A Linux server shows a service listening on 0.0.0.0:6379 (Redis) with no authentication. What is the risk?
+  choices:
+  - id: A
+    text: Redis only accepts connections from the local host no matter which address it is bound to
+    explanation: Incorrect. 0.0.0.0 means all interfaces.
+  - id: B
+    text: Anyone who can reach the port can read and change the data
+    explanation: Correct. Unauthenticated Redis bound to all interfaces is exposed.
+  - id: C
+    text: Redis traffic is always encrypted
+    explanation: Incorrect. Not by default.
+  - id: D
+    text: Port 6379 is reserved for printers
+    explanation: Incorrect. It is Redis's default.
+  answer:
+  - B
+  explanation: Bind to localhost or private interfaces, require authentication, and firewall the port.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0009
+  difficulty: medium
+  type: single
+  question: Which command on a Linux host lists listening TCP and UDP sockets with their processes?
+  choices:
+  - id: A
+    text: chmod 755
+    explanation: Incorrect. That changes file permissions.
+  - id: B
+    text: passwd -l
+    explanation: Incorrect. That locks an account.
+  - id: C
+    text: df -h
+    explanation: Incorrect. That shows disk usage.
+  - id: D
+    text: ss -tulpn
+    explanation: Correct. ss shows sockets, and -p adds process information.
+  answer:
+  - D
+  explanation: On Windows, netstat -ano or Get-NetTCPConnection provide similar information.
+  references:
+  - https://man7.org/linux/man-pages/man8/ss.8.html
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0010
+  difficulty: medium
+  type: single
+  question: Why is SNMPv1 or v2c with the community "public" considered a vulnerability?
+  choices:
+  - id: A
+    text: Community strings are cleartext, guessable passwords
+    explanation: Correct. Anyone sniffing or guessing can read device data.
+  - id: B
+    text: SNMPv2c encrypts all traffic with AES-256 by default, making it hard to monitor
+    explanation: Incorrect. v2c has no encryption.
+  - id: C
+    text: SNMP cannot be used for monitoring
+    explanation: Incorrect. It is widely used.
+  - id: D
+    text: SNMP uses TCP 22
+    explanation: Incorrect. SNMP uses UDP 161/162.
+  answer:
+  - A
+  explanation: Use SNMPv3 with authentication and privacy, and limit which hosts can query devices.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0011
+  difficulty: medium
+  type: single
+  question: A web server must accept HTTPS from the internet. Which is the best configuration for its management SSH service?
+  choices:
+  - id: A
+    text: Reachable only from a management network or jump host
+    explanation: Correct. Limit administration to trusted sources.
+  - id: B
+    text: Open to the whole internet with password authentication enabled for convenience
+    explanation: Incorrect. High brute-force risk.
+  - id: C
+    text: Disable logging for SSH
+    explanation: Incorrect. Reduces visibility.
+  - id: D
+    text: Run SSH on port 443 alongside HTTPS
+    explanation: Incorrect. This confuses services and does not limit access.
+  answer:
+  - A
+  explanation: Separate management access from public services.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0012
+  difficulty: medium
+  type: single
+  question: What is the security benefit of a default-deny inbound firewall policy?
+  choices:
+  - id: A
+    text: Only explicitly needed ports are reachable
+    explanation: Correct. Everything else is blocked by default.
+  - id: B
+    text: All ports are open until someone reports a problem with a particular service
+    explanation: Incorrect. That is default allow.
+  - id: C
+    text: It removes the need to patch services
+    explanation: Incorrect. Allowed services still need patching.
+  - id: D
+    text: It encrypts all traffic
+    explanation: Incorrect. Firewalls filter; they do not encrypt.
+  answer:
+  - A
+  explanation: Default deny with documented exceptions is a foundational network control.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0013
+  difficulty: medium
+  type: single
+  question: A scan shows UDP 69 open on a core switch. Why is this a concern?
+  choices:
+  - id: A
+    text: UDP 69 is always required for routing
+    explanation: Incorrect. Not true.
+  - id: B
+    text: UDP 69 is used for secure shell sessions that must be encrypted with strong keys
+    explanation: Incorrect. That is SSH on TCP 22.
+  - id: C
+    text: UDP 69 is the HTTPS port
+    explanation: Incorrect. HTTPS is TCP 443.
+  - id: D
+    text: TFTP has no authentication and can leak or replace configs
+    explanation: Correct. TFTP is unauthenticated.
+  answer:
+  - D
+  explanation: Disable TFTP when not in use, or restrict it to a management segment.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0014
+  difficulty: medium
+  type: single
+  question: Which service should usually be disabled on servers that do not share files or printers?
+  choices:
+  - id: A
+    text: The host firewall
+    explanation: Incorrect. Needed for protection.
+  - id: B
+    text: Time synchronization client
+    explanation: Incorrect. Accurate time is needed for logs and Kerberos.
+  - id: C
+    text: SMB server (file and printer sharing)
+    explanation: Correct. If unused, it adds attack surface.
+  - id: D
+    text: The operating system kernel, which is not needed by server applications
+    explanation: Incorrect. The kernel is required.
+  answer:
+  - C
+  explanation: Baselines such as CIS Benchmarks list unneeded services to disable.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0015
+  difficulty: medium
+  type: single
+  question: What is the difference between a port that is "closed" and one that is "filtered" in a scan?
+  choices:
+  - id: A
+    text: There is no difference
+    explanation: Incorrect. Scanners distinguish them.
+  - id: B
+    text: Closed answers with a reset; filtered gives no answer
+    explanation: Correct. Filtered usually means a firewall drops probes.
+  - id: C
+    text: Filtered means the service is encrypted
+    explanation: Incorrect. Filtering is about reachability.
+  - id: D
+    text: Closed means the service is running but requires a password before it will answer
+    explanation: Incorrect. That is an open port with authentication.
+  answer:
+  - B
+  explanation: Understanding scan states helps interpret firewall effectiveness.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0016
+  difficulty: medium
+  type: single
+  question: A container platform exposes the Docker API on TCP 2375 without TLS. What can an attacker do?
+  choices:
+  - id: A
+    text: Send email from the host
+    explanation: Incorrect. Not the main risk.
+  - id: B
+    text: Nothing, because the API is read-only
+    explanation: Incorrect. It is not read-only.
+  - id: C
+    text: Run privileged containers and take over the host
+    explanation: Correct. An open Docker API gives full control.
+  - id: D
+    text: Only read the version of Docker that is installed, without being able to change anything
+    explanation: Incorrect. The API allows full management.
+  answer:
+  - C
+  explanation: Protect the Docker socket and API with TLS client certificates or keep them local only.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0017
+  difficulty: hard
+  type: single
+  question: A firewall rule allows "any to any on TCP 1024-65535" for an application that uses dynamic ports. What is the
+    best improvement?
+  choices:
+  - id: A
+    text: Disable the firewall logging for this rule
+    explanation: Incorrect. Reduces visibility.
+  - id: B
+    text: Restrict to required hosts and a defined port range or a proxy
+    explanation: Correct. Narrow scope reduces exposure.
+  - id: C
+    text: Add a second rule allowing all UDP as well
+    explanation: Incorrect. This widens exposure.
+  - id: D
+    text: Keep the rule because high ports are never used by attackers or malware for command traffic
+    explanation: Incorrect. Attackers use high ports.
+  answer:
+  - B
+  explanation: Application-aware firewalls or configuring the application to use fixed ports enable tighter rules.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO techniques help find services that bypass the documented port list? (Choose two.)
+  choices:
+  - id: A
+    text: Scanning only once during initial build
+    explanation: Incorrect. Services change over time.
+  - id: B
+    text: Host-level monitoring of new listening sockets
+    explanation: Correct. Endpoint telemetry catches new listeners.
+  - id: C
+    text: Turning off EDR on servers
+    explanation: Incorrect. Reduces visibility.
+  - id: D
+    text: Trusting the original design documents only
+    explanation: Incorrect. Documents drift from reality.
+  - id: E
+    text: Regular authenticated and unauthenticated scans compared with the baseline
+    explanation: Correct. Differences reveal new services.
+  answer:
+  - B
+  - E
+  explanation: Configuration drift detection and continuous scanning keep service inventories accurate.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0019
+  difficulty: hard
+  type: single
+  question: An internet scan shows a company's IPMI/BMC interface reachable on UDP 623. Why is this critical?
+  choices:
+  - id: A
+    text: BMC interfaces cannot be attacked because they run on separate hardware
+    explanation: Incorrect. They run firmware with flaws.
+  - id: B
+    text: It only reveals the server's color
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: BMCs give hardware-level control and have known auth weaknesses
+    explanation: Correct. BMC access means full server control below the OS.
+  - id: D
+    text: UDP 623 is used only for printing documents from mobile phones over the internet
+    explanation: Incorrect. Not true.
+  answer:
+  - C
+  explanation: Keep BMCs on isolated management networks, update firmware and use strong unique credentials.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0020
+  difficulty: hard
+  type: single
+  question: A security team sees an unexpected service listening on TCP 4444 on a workstation. Why is this suspicious?
+  choices:
+  - id: A
+    text: Port 4444 is the standard port for Windows updates across all enterprise networks
+    explanation: Incorrect. Not true.
+  - id: B
+    text: It is a common default for reverse or bind shells
+    explanation: Correct. Unexpected listeners on such ports may indicate a backdoor.
+  - id: C
+    text: Any port above 1024 is automatically malicious
+    explanation: Incorrect. Many legitimate services use high ports.
+  - id: D
+    text: Port 4444 is always used by printers
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: Investigate the owning process, its parent and network connections.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0021
+  difficulty: hard
+  type: single
+  question: A company hosts LDAP on TCP 389 accessible from the internet for a partner integration. What is the best remediation?
+  choices:
+  - id: A
+    text: Use LDAPS or a VPN, restricted to the partner's addresses
+    explanation: Correct. Encrypt and limit access.
+  - id: B
+    text: Keep LDAP open to everyone because directory data is meant to be public for partners
+    explanation: Incorrect. Directory data aids attackers.
+  - id: C
+    text: Move LDAP to port 80
+    explanation: Incorrect. Changing ports does not secure it.
+  - id: D
+    text: Disable directory authentication
+    explanation: Incorrect. Increases risk.
+  answer:
+  - A
+  explanation: Exposed LDAP can leak user information and enable password attacks; consider federation instead.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.e-q0022
+  difficulty: hard
+  type: single
+  question: During hardening, an admin disables an unused service but the port still shows open after a reboot. What is the
+    most likely cause?
+  choices:
+  - id: A
+    text: The scanner is unable to detect closed ports on any modern system
+    explanation: Incorrect. Scanners detect closed ports.
+  - id: B
+    text: Reboots enable every service automatically
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Ports always remain open forever once a service has used them at least once
+    explanation: Incorrect. Ports close when nothing listens.
+  - id: D
+    text: Another component or a dependent service re-enabled it
+    explanation: Correct. Dependencies or startup scripts can restart services.
+  answer:
+  - D
+  explanation: Verify startup configuration, systemd units or Windows service dependencies, and use configuration management
+    to enforce state.
+  references:
+  - https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - https://nmap.org/book/man.html
+  source: original
