@@ -39,10 +39,11 @@ Connect-VBRServer -Server 'vbr01.corp.example.com' -Credential $cred
 | الـ License | `Get-VBRInstalledLicense` | 1.5 |
 
 ```powershell
-# تقرير سريع لسعة المخازن
-Get-VBRBackupRepository | ForEach-Object {
-  [pscustomobject]@{ Name = $_.Name; Path = $_.FriendlyPath }
-}
+# تقرير سريع بالمخازن
+# قائمة المخازن ونوعها؛ افحص الخصائص المتاحة في بنائك أولاً:
+# Get-VBRBackupRepository | Select-Object -First 1 | Get-Member -MemberType Property
+Get-VBRBackupRepository | Select-Object Name, Type
+Get-VBRBackupRepository -ScaleOut | Select-Object Name
 ```
 
 ### 3) الـ Jobs والجلسات
@@ -78,8 +79,8 @@ BJ-AGENTS-WIN  Warning  2026-12-29 22:00:05   2026-12-29 22:41:17
 |---|---|---|
 | ملفات الـ Backup | `Get-VBRBackup -Name 'BJ-HV-DAILY'` | 1.12 |
 | نقاط VM معينة | `Get-VBRRestorePoint -Backup $b -Name 'SQL01'` | 1.12 |
-| استعادة VM كاملة | `Start-VBRRestoreVM -RestorePoint $rp -Reason 'Ticket 1234'` | 1.12 |
-| Instant Recovery على Hyper-V | `Start-VBRHvInstantRecovery -RestorePoint $rp -Server $host -Path 'D:\IR' -PowerUp -NICsEnabled -Reason '...'` | 1.12 |
+| استعادة VM كاملة | `Start-VBRHvRestoreVM` لـ Hyper-V / `Start-VBRRestoreVM` لـ VMware (`-RestorePoint $rp -Reason 'Ticket 1234'`) | 1.12 |
+| Instant Recovery على Hyper-V | `Start-VBRHvInstantRecovery -RestorePoint $rp -Server $hvHost -Path 'D:\IR' -PowerUp $true -NICsEnabled $true -Reason '...'` | 1.12 |
 | Sessions Instant Recovery القائمة | `Get-VBRInstantRecovery` | 1.12 |
 | VeeamZIP | `Start-VBRZip -Entity $vm -BackupRepository $repo -EncryptionKey $key` | L1.5 |
 
@@ -113,7 +114,8 @@ $rp | Select-Object Name, CreationTime, Type
 
 ```powershell
 # هل الـ Configuration backup مشفر ويعمل؟
-Get-VBRConfigurationBackupJob | Select-Object Name, Enabled, EncryptionOptions, LastResult
+Get-VBRConfigurationBackupJob | Select-Object Enabled, Repository, EncryptionOptions
+# آخر نتيجة تُقرأ من Home → Last 24 hours أو من سجل الـ Configuration backup في الـ Console
 ```
 
 ### 7) أوامر Linux للـ Hardened repository والأجهزة
@@ -145,17 +147,17 @@ $ lsattr /backups/BJ-HV-DAILY/APP01D2026-12-29T220012.vbk     (representative)
 | كتّاب VSS داخل Guest | `vssadmin list writers` |
 | Cluster Hyper-V | `Get-ClusterNode` و`Get-VM -ComputerName hv01` |
 
-### 9) نمط REST API (المنفذ 9419)
+### 9) نمط REST API (الـ Port 443 في v13)
 
-تعرض VBR REST Interface على الـ Port **9419**. النمط العام: طلب Token عبر `POST /api/oauth2/token` بنوع `password` ثم استدعاء الموارد بالـ Header `Authorization: Bearer` وHeader `x-api-version` بالقيمة المذكورة في مرجع REST لإصدارك.
+في v13 يستمع VBR REST API على الـ Port **443** (عبر الـ Reverse proxy)، ويبقى **9419** لـ Swagger وللتوافق مع الأدوات المكتوبة لـ v12. النمط العام: طلب Token عبر `POST /api/oauth2/token` بنوع `password` ثم استدعاء الموارد بالـ Header `Authorization: Bearer` وHeader `x-api-version` بالقيمة المذكورة في مرجع REST لإصدارك.
 
 ```powershell
 $cred = Get-Credential
 $body = @{ grant_type = 'password'; username = $cred.UserName; password = $cred.GetNetworkCredential().Password }
 $hdr  = @{ 'x-api-version' = '<version-from-your-REST-reference>' }
-$tok  = Invoke-RestMethod -Method Post -Uri 'https://vbr01.corp.example.com:9419/api/oauth2/token' -Headers $hdr -Body $body
+$tok  = Invoke-RestMethod -Method Post -Uri 'https://vbr01.corp.example.com/api/oauth2/token' -Headers $hdr -Body $body
 $hdr['Authorization'] = "Bearer $($tok.access_token)"
-Invoke-RestMethod -Uri 'https://vbr01.corp.example.com:9419/api/v1/jobs' -Headers $hdr
+Invoke-RestMethod -Uri 'https://vbr01.corp.example.com/api/v1/jobs' -Headers $hdr
 ```
 
 استخدم حساباً بدور **Backup Viewer** للتقارير، ودور **Incident API Operator** لتكاملات الـ EDR التي ترسل أحداث الـ Malware فقط، ولا تحفظ الـ Token في ملفات.
@@ -164,12 +166,14 @@ Invoke-RestMethod -Uri 'https://vbr01.corp.example.com:9419/api/v1/jobs' -Header
 
 | الـ Port | الاستخدام |
 |---|---|
-| 9392 | الـ Console وPowerShell إلى الـ Backup Server |
-| 9419 | REST API |
+| 443 | الـ Console والـ Web UI والـ REST API إلى الـ Backup Server في v13 |
+| 9392 | الـ Console في v12، واتصال Enterprise Manager الأولي بـ Backup Server على Windows |
+| 9419 | Swagger والتوافق القديم للـ REST API |
 | 6160 / 6162 | Installer service / Data Mover |
 | 2500–3300 | قنوات نقل البيانات |
 | 10443 | Host Management في الجهاز البرمجي |
 | 9443 | Web UI لـ Enterprise Manager |
-| 6180 | Cloud gateway في Cloud Connect |
+| 6180 | Cloud gateway في Cloud Connect (و6169 من الـ Gateway إلى SP backup server) |
+| 6164 / 6165 | بين الـ WAN Accelerators |
 
 راجع قائمة **Used Ports** الرسمية لإصدارك قبل فتح أي Port، فالقائمة الكاملة أطول وتختلف حسب الأدوار.

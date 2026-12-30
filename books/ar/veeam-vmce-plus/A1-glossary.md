@@ -23,13 +23,13 @@
 | Application-aware processing (AAP) | معالجة داخل الـ Guest تستدعي VSS لاتساق التطبيقات وتعالج سجلات المعاملات | [1.4](02-backup-jobs.md#topic-1.4) |
 | Application backup policy | سياسة مركزية لـ Veeam Plug-ins المدارة: الجدول والـ Retention والـ Log backups | [1.13](05-recovery-and-plugins.md#topic-1.13) |
 | Application group | VMs تُشغَّل أولاً في الـ Virtual lab لخدمة الـ VMs المُتحقق منها (DC وDNS مثلاً) | [1.9](04-resilience-and-security.md#topic-1.9) |
-| Archive repository | Object Storage للاحتفاظ الطويل بإصدارات ملفات File backup | [1.6](02-backup-jobs.md#topic-1.6) |
+| Archive repository | مخزن مستقل (Object Storage غالباً، ولا يكون SOBR) للاحتفاظ الطويل بإصدارات ملفات File backup | [1.6](02-backup-jobs.md#topic-1.6) |
 | Archive tier | طبقة SOBR الباردة لنقاط GFS طويلة المدى | [1.2](01-strategy-and-components.md#topic-1.2) |
 | Auto log-off | إغلاق جلسات الـ Console الخاملة تلقائياً | [1.10](04-resilience-and-security.md#topic-1.10) |
 | Backup Administrator | الدور الإداري الكامل في VBR | [1.10](04-resilience-and-security.md#topic-1.10) |
 | Backup copy job | Job ينسخ نقاط الاستعادة إلى Repository آخر بـ Retention وGFS خاصين | [1.4](02-backup-jobs.md#topic-1.4) |
 | Backup from Storage Snapshots | قراءة الـ Backup من Snapshot نظام التخزين لتقصير عمر الـ VM snapshot | [L1.4](L1-legacy-vmce-topics.md#legacy-storage-snapshots) |
-| Backup infrastructure lockdown | قفل في الجهاز البرمجي يمنع إضافة Managed servers دون موافقة الـ Security Officer | [1.3](01-strategy-and-components.md#topic-1.3) |
+| Backup infrastructure lockdown | قفل في الجهاز البرمجي يُفعَّل فوراً ويمنع إضافة Managed servers جديدة؛ وإلغاؤه يحتاج موافقة الـ Security Officer | [1.3](01-strategy-and-components.md#topic-1.3) |
 | Backup Operator | دور يشغل الـ Jobs ويوقفها ويصدر الـ Backups وينسخها وينشئ VeeamZIP | [1.10](04-resilience-and-security.md#topic-1.10) |
 | Backup proxy | مكون يقرأ بيانات المصدر ويضغطها ويزيل تكرارها ويشفرها ويرسلها | [1.2](01-strategy-and-components.md#topic-1.2) |
 | Backup repository | مكان تخزين ملفات الـ Backup | [1.2](01-strategy-and-components.md#topic-1.2) |
@@ -37,7 +37,7 @@
 | Backup Viewer | دور للقراءة فقط | [1.10](04-resilience-and-security.md#topic-1.10) |
 | Bare-metal recovery | استعادة جهاز كامل على عتاد جديد بالإقلاع من Recovery media | [1.5](02-backup-jobs.md#topic-1.5) |
 | BitLooker | استبعاد الكتل المحذوفة في NTFS من الـ Backup | [1.4](02-backup-jobs.md#topic-1.4) |
-| Block generation | تمديد قفل Object Lock على دفعات، فقد تبقى الكائنات مقفلة أياماً إضافية | [1.9](04-resilience-and-security.md#topic-1.9) |
+| Block generation | تمديد قفل Object Lock على دفعات (10 أيام افتراضياً، و30 يوماً لـ Amazon S3 وبعض المزودين)، فقد تبقى الكائنات مقفلة أياماً إضافية | [1.9](04-resilience-and-security.md#topic-1.9) |
 | Bottleneck | المرحلة الأبطأ في الجلسة: Source أو Proxy أو Network أو Target | [1.14](06-operations.md#topic-1.14) |
 
 <a id="gl-cd"></a>
