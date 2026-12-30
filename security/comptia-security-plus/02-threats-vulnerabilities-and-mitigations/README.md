@@ -1,7 +1,7 @@
-# Module 02 — Threats, Vulnerabilities, and Mitigations
+# Module 02 — Threats, Vulnerabilities, and Attacks
 
-**Scope:** Exam — CompTIA Security+ SY0-801 (V8), domain 2.0 (the registry titles it "Threats, Vulnerabilities, and
-Attacks").
+**Scope:** Exam — CompTIA Security+ SY0-801 (V8), domain 2.0 "Threats, Vulnerabilities, and Attacks" (official V8
+domain title, as recorded in the registry).
 
 Domain 2.0 is about the adversary and the weaknesses they use: who attacks and why, which paths (vectors) they take
 into an organisation, which vulnerabilities and attack surfaces they look for, what their activity looks like in logs
@@ -43,7 +43,7 @@ After this module you can:
 ## Exam Mapping
 
 Registry: [comptia-security-plus-sy0-801](../../../certifications/comptia-security-plus-sy0-801.yaml). The registry
-lists a weight of 24 % for domain 2.0. Topic letters (a, b, c…) are this project's lettering of CompTIA's bullets (see
+lists a weight of 24 % for domain 2.0 (copied from the official objectives PDF). Topic letters (a, b, c…) are this project's lettering of CompTIA's bullets (see
 the registry note).
 
 | Topic | Official bullet (abridged) | Theory | Labs (F = fundamentals, I = intermediate, A = advanced) |

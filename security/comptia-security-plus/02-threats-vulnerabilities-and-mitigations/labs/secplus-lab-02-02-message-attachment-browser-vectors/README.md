@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Lab ID | `secplus-lab-02-02-message-attachment-browser-vectors` |
-| Track / Module | Security — CompTIA Security+ — [02 Threats, Vulnerabilities, and Mitigations](../../README.md) |
+| Track / Module | Security — CompTIA Security+ — [02 Threats, Vulnerabilities, and Attacks](../../README.md) |
 | Level | 1 Fundamentals |
 | Difficulty | Beginner |
 | Estimated time | 90 minutes |

@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Lab ID | `secplus-lab-02-10-application-code-supply-chain-vulnerabilities` |
-| Track / Module | Security — CompTIA Security+ — [02 Threats, Vulnerabilities, and Mitigations](../../README.md) |
+| Track / Module | Security — CompTIA Security+ — [02 Threats, Vulnerabilities, and Attacks](../../README.md) |
 | Level | 2 Intermediate |
 | Difficulty | Advanced |
 | Estimated time | 240 minutes |

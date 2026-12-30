@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Lab ID | `secplus-lab-02-05-indicators-of-malicious-activity` |
-| Track / Module | Security — CompTIA Security+ — [02 Threats, Vulnerabilities, and Mitigations](../../README.md) |
+| Track / Module | Security — CompTIA Security+ — [02 Threats, Vulnerabilities, and Attacks](../../README.md) |
 | Level | 1 Fundamentals |
 | Difficulty | Intermediate |
 | Estimated time | 120 minutes |

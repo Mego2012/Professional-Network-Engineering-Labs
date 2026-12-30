@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Lab ID | `secplus-lab-02-12-apt-intrusion-reconstruction` |
-| Track / Module | Security — CompTIA Security+ — [02 Threats, Vulnerabilities, and Mitigations](../../README.md) |
+| Track / Module | Security — CompTIA Security+ — [02 Threats, Vulnerabilities, and Attacks](../../README.md) |
 | Level | 3 Advanced |
 | Difficulty | Advanced |
 | Estimated time | 300 minutes |

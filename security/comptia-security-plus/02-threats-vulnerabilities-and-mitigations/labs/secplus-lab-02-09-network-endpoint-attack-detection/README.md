@@ -3,7 +3,7 @@
 | Item | Value |
 |---|---|
 | Lab ID | `secplus-lab-02-09-network-endpoint-attack-detection` |
-| Track / Module | Security — CompTIA Security+ — [02 Threats, Vulnerabilities, and Mitigations](../../README.md) |
+| Track / Module | Security — CompTIA Security+ — [02 Threats, Vulnerabilities, and Attacks](../../README.md) |
 | Level | 2 Intermediate |
 | Difficulty | Advanced |
 | Estimated time | 240 minutes |
