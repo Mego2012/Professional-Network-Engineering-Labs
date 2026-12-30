@@ -1,0 +1,10 @@
+## auditd rules for LNX01 (lab 05-15). Install: sudo cp audit-pt.rules /etc/audit/rules.d/ && sudo augenrules --load
+## Account creation (T1136.001)
+-w /usr/sbin/useradd -p x -k account_create
+-w /etc/passwd -p wa -k identity
+## Scheduled tasks (T1053.003) — includes /etc/cron.d, which the original rule set missed (fault 3)
+-w /etc/crontab -p wa -k cron_mod
+-w /etc/cron.d/ -p wa -k cron_mod
+-w /var/spool/cron/ -p wa -k cron_mod
+## Local account discovery (T1087.001) — noisy; enable during the exercise, tune afterwards
+-a always,exit -F arch=b64 -S execve -F path=/usr/bin/getent -k acct_discovery
