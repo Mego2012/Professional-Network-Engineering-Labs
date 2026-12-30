@@ -1,0 +1,549 @@
+certification: comptia-security-plus-sy0-801
+topic: 1.3.b
+questions:
+- id: comptia-security-plus-sy0-801-1.3.b-q0001
+  difficulty: easy
+  type: single
+  question: Which certificate field or extension lists the DNS names a TLS server certificate is valid for?
+  choices:
+  - id: A
+    text: Subject Alternative Name (SAN)
+    explanation: Correct. clients match the host name against SAN entries.
+  - id: B
+    text: Authority Information Access (AIA) extension
+    explanation: Incorrect. AIA points to issuer certificates and OCSP responders.
+  - id: C
+    text: Basic Constraints with the CA flag
+    explanation: Incorrect. indicates whether the certificate is a CA.
+  - id: D
+    text: CRL Distribution Points extension
+    explanation: Incorrect. points to where CRLs are published.
+  answer:
+  - A
+  explanation: Modern clients validate names against SAN dNSName entries; the subject CN is legacy.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://www.rfc-editor.org/rfc/rfc6125
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0002
+  difficulty: easy
+  type: single
+  question: What is a certificate revocation list (CRL)?
+  choices:
+  - id: A
+    text: A list of all valid certificates a CA has ever issued
+    explanation: Incorrect. a CRL lists revoked ones only.
+  - id: B
+    text: A CA-signed list of revoked serial numbers
+    explanation: Correct. relying parties check it to reject revoked certificates.
+  - id: C
+    text: A list of trusted root CAs in a browser's trust store
+    explanation: Incorrect. that is a trust store.
+  - id: D
+    text: A log of every TLS handshake made by a server
+    explanation: Incorrect. unrelated.
+  answer:
+  - B
+  explanation: CRLs are published periodically with thisUpdate/nextUpdate times and signed by the CA.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0003
+  difficulty: easy
+  type: single
+  question: Which protocol lets a client ask a responder for the real-time status of a single certificate?
+  choices:
+  - id: A
+    text: Lightweight Directory Access Protocol queries
+    explanation: Incorrect. LDAP can host CRLs but is not a status protocol.
+  - id: B
+    text: Simple Certificate Enrollment Protocol requests
+    explanation: Incorrect. SCEP is for enrollment.
+  - id: C
+    text: Online Certificate Status Protocol (OCSP)
+    explanation: Correct. returns good, revoked or unknown.
+  - id: D
+    text: Certificate Transparency log submission
+    explanation: Incorrect. CT logs record issuance, not revocation status.
+  answer:
+  - C
+  explanation: OCSP (RFC 6960) provides per-certificate status; stapling lets the server deliver the response.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc6960
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0004
+  difficulty: easy
+  type: single
+  question: What is a self-signed certificate?
+  choices:
+  - id: A
+    text: A certificate signed by a public third-party CA
+    explanation: Incorrect. that is a CA-issued certificate.
+  - id: B
+    text: One whose issuer and subject are the same
+    explanation: Correct. it is signed with its own private key.
+  - id: C
+    text: A certificate with no expiration date
+    explanation: Incorrect. self-signed certificates have dates.
+  - id: D
+    text: A certificate that contains its own private key
+    explanation: Incorrect. certificates never contain private keys.
+  answer:
+  - B
+  explanation: Root CA certificates are self-signed; other self-signed certificates are trusted only if explicitly installed.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0005
+  difficulty: easy
+  type: single
+  question: Which host names does a wildcard certificate for '*.example.com' cover?
+  choices:
+  - id: A
+    text: example.com and every subdomain at any depth
+    explanation: Incorrect. the bare domain and deeper labels are not covered.
+  - id: B
+    text: a.b.example.com only
+    explanation: Incorrect. two labels are not matched by one wildcard.
+  - id: C
+    text: www.example.com and mail.example.com
+    explanation: Correct. the wildcard matches exactly one label.
+  - id: D
+    text: Any domain ending in .com
+    explanation: Incorrect. the wildcard is limited to example.com.
+  answer:
+  - C
+  explanation: A wildcard matches one left-most label only; add SAN entries for the apex or deeper names.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc6125
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0006
+  difficulty: easy
+  type: single
+  question: What does a certificate signing request (CSR) contain?
+  choices:
+  - id: A
+    text: Public key and requested names, signed by the private key
+    explanation: Correct. proof of possession without revealing the key.
+  - id: B
+    text: The private key, encrypted with the CA's public key for transport
+    explanation: Incorrect. private keys stay with the requester.
+  - id: C
+    text: The CA's signature over the requested names
+    explanation: Incorrect. the CA signs only when issuing.
+  - id: D
+    text: A list of revoked certificates from the requester
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: PKCS#10 CSRs carry the subject, public key and requested extensions, signed with the requester's private key.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc2986
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0007
+  difficulty: medium
+  type: single
+  question: Why do organizations usually buy certificates from a third-party CA for public websites but use an internal CA
+    for internal services?
+  choices:
+  - id: A
+    text: Public CAs are pre-trusted by browsers; internal CAs aren't
+    explanation: Correct. trust distribution differs.
+  - id: B
+    text: Internal CAs cannot issue TLS server certificates at all
+    explanation: Incorrect. they can, for clients that trust them.
+  - id: C
+    text: Third-party CAs issue certificates without validity periods
+    explanation: Incorrect. all certificates have validity periods.
+  - id: D
+    text: Internal CA certificates are always weaker cryptographically
+    explanation: Incorrect. strength depends on configuration, not on who runs the CA.
+  answer:
+  - A
+  explanation: Public trust requires a root in browser and OS trust stores; internal CAs are trusted via managed distribution.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0008
+  difficulty: medium
+  type: single
+  question: What is the 'root of trust' in a certificate chain?
+  choices:
+  - id: A
+    text: A root certificate in the client trust store
+    explanation: Correct. validation ends at this anchor.
+  - id: B
+    text: The leaf certificate presented by the web server
+    explanation: Incorrect. the leaf is validated, not trusted by itself.
+  - id: C
+    text: The intermediate certificate with the shortest validity
+    explanation: Incorrect. intermediates are validated against the root.
+  - id: D
+    text: The OCSP responder's certificate
+    explanation: Incorrect. responder certificates are part of status checking.
+  answer:
+  - A
+  explanation: Trust anchors are distributed out of band (OS/browser stores, MDM, GPO) and anchor path validation.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0009
+  difficulty: medium
+  type: single
+  question: A browser shows a warning for an internal site using a certificate issued by the company's internal CA. Other
+    employees see no warning. What is the MOST likely cause?
+  choices:
+  - id: A
+    text: The certificate is revoked for everyone
+    explanation: Incorrect. others would see the warning too.
+  - id: B
+    text: The wildcard matches too many names
+    explanation: Incorrect. would affect all users.
+  - id: C
+    text: The internal root is missing from that device's trust store
+    explanation: Correct. managed devices received the root; this one did not.
+  - id: D
+    text: The site uses TLS 1.3, which internal CAs do not support
+    explanation: Incorrect. TLS version is independent of the CA.
+  answer:
+  - C
+  explanation: Internal PKI depends on distributing the root certificate to all clients, typically by GPO or MDM.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0010
+  difficulty: medium
+  type: single
+  question: What advantage does OCSP stapling provide over clients querying the OCSP responder directly?
+  choices:
+  - id: A
+    text: It removes the need for the CA to sign responses
+    explanation: Incorrect. stapled responses are still CA-signed.
+  - id: B
+    text: It allows revoked certificates to keep working longer
+    explanation: Incorrect. that is not a goal.
+  - id: C
+    text: Better privacy and performance via the server's signed response
+    explanation: Correct. clients don't contact the CA for each site.
+  - id: D
+    text: It replaces certificate chains in the handshake
+    explanation: Incorrect. chains are still sent.
+  answer:
+  - C
+  explanation: With stapling, the server fetches and caches a signed OCSP response and includes it in the TLS handshake.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc6960
+  - https://www.rfc-editor.org/rfc/rfc8446
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0011
+  difficulty: medium
+  type: multiple
+  question: Which TWO checks does a client perform when validating a TLS server certificate? (Choose two.)
+  choices:
+  - id: A
+    text: The server's private key is downloaded and compared
+    explanation: Incorrect. private keys are never shared.
+  - id: B
+    text: The chain builds to a trusted root and each signature verifies
+    explanation: Correct. path validation.
+  - id: C
+    text: The certificate's serial number is a prime number
+    explanation: Incorrect. serial format is irrelevant.
+  - id: D
+    text: The requested host name matches a SAN entry
+    explanation: Correct. name validation.
+  - id: E
+    text: The certificate was issued in the client's own country
+    explanation: Incorrect. location is irrelevant.
+  answer:
+  - B
+  - D
+  explanation: Validation includes chain, signatures, validity dates, name, key usage/EKU and revocation status.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://www.rfc-editor.org/rfc/rfc6125
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0012
+  difficulty: medium
+  type: single
+  question: A company uses one wildcard certificate on 60 servers. One server is compromised. What is the main consequence?
+  choices:
+  - id: A
+    text: Only the compromised server needs a new certificate
+    explanation: Incorrect. they all share the same key.
+  - id: B
+    text: Wildcard certificates cannot be revoked
+    explanation: Incorrect. they can be revoked like any certificate.
+  - id: C
+    text: Nothing, because wildcard keys are stored in the CA
+    explanation: Incorrect. keys are on each server.
+  - id: D
+    text: All 60 servers need the shared key replaced
+    explanation: Correct. one key compromise affects every host using it.
+  answer:
+  - D
+  explanation: Wildcards simplify management but enlarge the blast radius; limit their use and protect keys.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc6125
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0013
+  difficulty: medium
+  type: single
+  question: When should a self-signed certificate be considered acceptable?
+  choices:
+  - id: A
+    text: For public e-commerce sites to save costs
+    explanation: Incorrect. browsers will warn and users may learn to ignore warnings.
+  - id: B
+    text: Whenever users can click through the warning
+    explanation: Incorrect. training users to bypass warnings is dangerous.
+  - id: C
+    text: For any server whose name contains 'internal'
+    explanation: Incorrect. names do not create trust.
+  - id: D
+    text: Lab tests, or roots and pinned internal endpoints
+    explanation: Correct. trust is explicit and limited.
+  answer:
+  - D
+  explanation: Self-signed certificates need out-of-band trust establishment; avoid them for public services.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0014
+  difficulty: medium
+  type: single
+  question: What happens if a client is configured to 'hard-fail' on revocation checks and the OCSP responder is unreachable?
+  choices:
+  - id: A
+    text: The connection proceeds and logs a warning
+    explanation: Incorrect. that is soft-fail.
+  - id: B
+    text: The connection is refused
+    explanation: Correct. status cannot be confirmed, so trust is denied.
+  - id: C
+    text: The certificate is revoked automatically
+    explanation: Incorrect. unreachability does not revoke.
+  - id: D
+    text: The client switches to an unencrypted connection
+    explanation: Incorrect. clients do not downgrade.
+  answer:
+  - B
+  explanation: Hard-fail favors security over availability; soft-fail favors availability. Stapling and high-availability
+    responders reduce the trade-off.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc6960
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0015
+  difficulty: medium
+  type: single
+  question: Which certificate extension prevents a leaf certificate from being used to sign other certificates?
+  choices:
+  - id: A
+    text: Subject Alternative Name listing only one host
+    explanation: Incorrect. names do not control CA capability.
+  - id: B
+    text: A validity period shorter than one year
+    explanation: Incorrect. lifetime does not control CA capability.
+  - id: C
+    text: A CRL distribution point URL in the extension list
+    explanation: Incorrect. publication point only.
+  - id: D
+    text: Basic Constraints CA:FALSE
+    explanation: Correct. marks the certificate as an end entity.
+  answer:
+  - D
+  explanation: Basic Constraints and Key Usage (keyCertSign) control whether a certificate can act as a CA.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Why does the client reject the server certificate?
+  exhibit: |
+    $ openssl s_client -connect www.corp.example.com:443 -servername www.corp.example.com -showcerts
+    depth=2 CN = Corp Root CA G2                          (issuer = Corp Root CA G2)
+    depth=1 CN = Corp Issuing CA 01  notAfter=Nov 30 23:59:59 2026 GMT
+    depth=0 CN = www.corp.example.com  SAN: DNS:www.corp.example.com
+    verify error:num=10:certificate has expired  (depth=1)
+    OCSP response for depth=0: good
+    Date: Dec 18 09:12:44 2026 GMT
+  choices:
+  - id: A
+    text: The SAN does not include www.corp.example.com
+    explanation: Incorrect. the SAN lists the requested name.
+  - id: B
+    text: The intermediate CA certificate expired
+    explanation: Correct. an expired certificate in the chain fails validation.
+  - id: C
+    text: The leaf certificate is revoked by OCSP
+    explanation: Incorrect. OCSP shows good.
+  - id: D
+    text: The root CA is not self-signed
+    explanation: Incorrect. the root's issuer equals its subject.
+  answer:
+  - B
+  explanation: Every certificate in the path must be within its validity period; renew intermediates before they expire and
+    update server chains.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://docs.openssl.org/3.0/man1/openssl/
+  source: original
+  tags:
+  - exhibit
+- id: comptia-security-plus-sy0-801-1.3.b-q0017
+  difficulty: hard
+  type: single
+  question: A CA's CRL has a nextUpdate time that has passed, and the CA has not published a new CRL. Clients configured to
+    require a current CRL begin failing. What is the BEST long-term fix?
+  choices:
+  - id: A
+    text: Automate CRL publication, monitor nextUpdate, add OCSP
+    explanation: Correct. prevents stale revocation data.
+  - id: B
+    text: Disable revocation checking on all clients
+    explanation: Incorrect. removes protection against revoked certificates.
+  - id: C
+    text: Extend all certificates' validity periods
+    explanation: Incorrect. does not address CRL freshness.
+  - id: D
+    text: Convert all certificates to self-signed
+    explanation: Incorrect. removes PKI trust entirely.
+  answer:
+  - A
+  explanation: Expired CRLs break validation; publication must be automated and monitored like any critical service.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://www.rfc-editor.org/rfc/rfc6960
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0018
+  difficulty: hard
+  type: multiple
+  question: An organization moves to 90-day automated certificates via ACME. Which TWO benefits are MOST relevant to security?
+    (Choose two.)
+  choices:
+  - id: A
+    text: Certificates no longer need to be validated by clients
+    explanation: Incorrect. validation is still required.
+  - id: B
+    text: Private keys can be shared across all servers safely
+    explanation: Incorrect. sharing keys increases risk.
+  - id: C
+    text: A compromised key is useful for a shorter time
+    explanation: Correct. short lifetimes limit exposure.
+  - id: D
+    text: Revocation becomes impossible and unnecessary
+    explanation: Incorrect. revocation remains available.
+  - id: E
+    text: Automation reduces outages from forgotten renewals
+    explanation: Correct. fewer manual errors.
+  answer:
+  - C
+  - E
+  explanation: Short-lived, automated certificates reduce reliance on revocation and eliminate manual renewal failures.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8555
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0019
+  difficulty: hard
+  type: single
+  question: A developer generates a CSR on a build server, sends the CSR and the private key to the PKI team, and asks them
+    to 'install everything'. What is the security issue and correct process?
+  choices:
+  - id: A
+    text: CSRs must include the private key, so the process is correct
+    explanation: Incorrect. CSRs never contain private keys.
+  - id: B
+    text: The PKI team should generate the CSR from the developer's password
+    explanation: Incorrect. passwords do not generate CSRs.
+  - id: C
+    text: The key left its host; only the CSR should be sent
+    explanation: Correct. proof of possession without key exposure.
+  - id: D
+    text: The CSR should be e-mailed unencrypted to the public CA
+    explanation: Incorrect. CSRs are public data, but the issue is the key.
+  answer:
+  - C
+  explanation: Generate keys where they will be used (or in an HSM), submit only the CSR, and install the issued certificate.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc2986
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0020
+  difficulty: hard
+  type: single
+  question: A TLS inspection proxy re-signs traffic with its own CA. Some applications fail with certificate errors while
+    browsers work. What is the MOST likely cause?
+  choices:
+  - id: A
+    text: Browsers do not validate certificates at all
+    explanation: Incorrect. browsers validate; they trust the deployed root.
+  - id: B
+    text: The proxy's CA uses SHA-256 signatures
+    explanation: Incorrect. SHA-256 is standard.
+  - id: C
+    text: The applications use HTTP instead of HTTPS
+    explanation: Incorrect. then there would be no certificate errors.
+  - id: D
+    text: The apps pin certs or use their own trust store
+    explanation: Correct. they don't trust the proxy's root.
+  answer:
+  - D
+  explanation: Interception requires distributing the proxy root to every trust store and exempting pinned applications.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0021
+  difficulty: hard
+  type: single
+  question: A root CA is offline and its CRL must be published every 6 months. The issuing CA is online. Which configuration
+    BEST balances security and availability?
+  choices:
+  - id: A
+    text: Bring the root online permanently to publish CRLs daily
+    explanation: Incorrect. exposes the root key.
+  - id: B
+    text: Offline root signs long-validity CRLs; issuing CA runs OCSP
+    explanation: Correct. the root stays offline yet revocation data stays fresh.
+  - id: C
+    text: Let the issuing CA sign the root's CRL
+    explanation: Incorrect. only the root can sign its own CRL (unless delegated indirect CRL).
+  - id: D
+    text: Disable CRLs for the root because roots cannot be revoked
+    explanation: Incorrect. intermediate revocation needs the root's CRL.
+  answer:
+  - B
+  explanation: 'Tiered PKI: the offline root periodically signs CRLs covering intermediates; issuing CAs handle frequent leaf
+    revocation.'
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/sp/800/32/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.b-q0022
+  difficulty: hard
+  type: single
+  question: An EV certificate and a DV certificate are both issued to the same domain. What does the DV certificate prove?
+  choices:
+  - id: A
+    text: The organization's legal identity and physical address
+    explanation: Incorrect. that is OV/EV.
+  - id: B
+    text: That the website is free of malware
+    explanation: Incorrect. certificates do not prove safety.
+  - id: C
+    text: That the site uses a hardware security module
+    explanation: Incorrect. issuance does not depend on HSM use (for DV).
+  - id: D
+    text: Control of the domain only
+    explanation: Correct. domain validation checks control only.
+  answer:
+  - D
+  explanation: Validation levels differ in identity vetting; all provide the same encryption strength.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8555
+  source: original
