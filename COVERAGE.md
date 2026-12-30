@@ -36,10 +36,10 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [Nutanix Certified Professional - Multicloud Infrastructure 7 (NCP-MCI 7)](#nutanix-ncp-mci-75) | NCP-MCI 7.5 | 7.5 (AOS 7.5, AHV 11.0, Prism Central pc.7.5) | current | 79 | 0 | 0 | 0 | 0 | 79 | 0 | 0 | **0.0%** | - |
 | [Red Hat Certified Advanced System Administrator in Ansible (counts towards Red Hat Certified Engineer in Ansible; formerly the RHCE exam)](#redhat-ex294) | EX294 | current (objectives based on the most recent Red Hat product version; version not named on the page) | current | 56 | 0 | 0 | 0 | 0 | 56 | 0 | 0 | **0.0%** | - |
 | [Red Hat Certified System Administrator (RHCSA)](#redhat-rhcsa-ex200-rhel10) | EX200 | Red Hat Enterprise Linux 10 | current | 62 | 0 | 0 | 0 | 0 | 62 | 0 | 0 | **0.0%** | - |
-| [CCNP Security (core exam)](#scor-350-701-v20) | 350-701 SCOR | 2.0 | current | 47 | 0 | 15 | 0 | 0 | 20 | 24 | 0 | **0.0%** | 0 of 24 labs emulator-tested |
+| [CCNP Security (core exam)](#scor-350-701-v20) | 350-701 SCOR | 2.0 | current | 47 | 0 | 15 | 0 | 0 | 20 | 25 | 0 | **0.0%** | 0 of 25 labs emulator-tested |
 | [CCNP Security (concentration) / Cisco Certified Specialist - Securing Networks with Cisco Firewalls](#sncf-300-710-v12) | 300-710 SNCF | 1.2 | current | 40 | 0 | 0 | 0 | 0 | 40 | 0 | 0 | **0.0%** | - |
 | [Sophos Network Support Certification (Sophos Firewall)](#sophos-firewall-network-support) | Sophos Firewall support certification exam | current | current | 21 | 0 | 0 | 0 | 0 | 21 | 0 | 0 | **0.0%** | - |
-| [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 28 | 28 | 28 | 16 | 16 | 0 | 25 | 353 | **57.1%** | 0 of 25 labs emulator-tested |
+| [VMCE+ (Veeam Certified Engineer Plus)](#veeam-vmce-plus) | VMCE+ | VBR v13 (course description 01052026) | current | 35 | 35 | 35 | 16 | 16 | 0 | 28 | 353 | **45.7%** | 0 of 28 labs emulator-tested |
 | [VMCSE (Veeam Certified Security Expert)](#veeam-vmcse) | VMCSE | Veeam Data Platform Enterprise Data Security course (course description 08262026) | upcoming | 21 | 4 | 0 | 0 | 0 | 17 | 0 | 0 | **0.0%** | - |
 | [VMware Certified Professional - VMware Cloud Foundation Administrator (VCP-VCF Administrator)](#vmware-vcp-vcf-admin-2v0-1725) | 2V0-17.25 | VMware Cloud Foundation 9.0 (exam guide November 2026) | current | 63 | 0 | 0 | 0 | 0 | 63 | 0 | 0 | **0.0%** | - |
 | [VMware Certified Professional - VMware vSphere Foundation Administrator (VCP-VVF Administrator)](#vmware-vcp-vvf-admin-2v0-1625) | 2V0-16.25 | VMware vSphere Foundation 9.0 (exam guide November 2026) | current | 49 | 0 | 0 | 0 | 0 | 49 | 0 | 0 | **0.0%** | - |
@@ -3379,8 +3379,8 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
 | **5.1** Describe Endpoint Protection Platforms (EPP) and Endpoint Detection and Response (EDR) solutions | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.2** Describe endpoint device management and asset inventory systems such as MDM | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
-| **5.3** Describe endpoint posture assessment solutions to ensure endpoint security | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
+| **5.2** Describe endpoint device management and asset inventory systems such as MDM | — | 2 (FI) | 0 | 🟡 needs theory, labs, questions |
+| **5.3** Describe endpoint posture assessment solutions to ensure endpoint security | — | 2 (FI) | 0 | 🟡 needs theory, labs, questions |
 | **5.4** Describe endpoint protection and detection security with solutions such as Cisco Secure Client and Cisco Secure Malware Analytics | — | 1 (F) | 0 | 🟡 needs theory, labs, questions |
 | **5.5** Configure endpoint antimalware protection using Cisco Secure Endpoint | — | 2 (FI) | 0 | 🟡 needs theory, labs, questions |
 | **5.6** Interpret Cisco Secure Endpoint malware detection events | — | 2 (FI) | 0 | 🟡 needs theory, labs, questions |
@@ -3550,6 +3550,18 @@ Status: **current** · Source: [https://www.veeam.com/veeam_vmce_on-demand_cours
 | **2.10** Dashboards and Widgets | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **2.11** Reporting Techniques and Deployment Projects | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **2.12** Elevating Observability with Veeam ONE v13 | [07-veeam-one-monitoring-and-reporting](veeam/07-veeam-one-monitoring-and-reporting/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+
+### 3.0 Veeam Data Platform: Scale, Automate, Secure (Veeam Recovery Orchestrator) - course contents
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Configuration | [08-recovery-orchestrator](veeam/08-recovery-orchestrator/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.2** Recovery Essentials | [08-recovery-orchestrator](veeam/08-recovery-orchestrator/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.3** Orchestrator Plans | [08-recovery-orchestrator](veeam/08-recovery-orchestrator/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.4** Application Grouping and Dependencies | [08-recovery-orchestrator](veeam/08-recovery-orchestrator/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.5** Veeam Backup & Replication Integration | [08-recovery-orchestrator](veeam/08-recovery-orchestrator/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.6** Monitoring and Testing | [08-recovery-orchestrator](veeam/08-recovery-orchestrator/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.7** Real-World Applications | [08-recovery-orchestrator](veeam/08-recovery-orchestrator/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 
 <a id="veeam-vmcse"></a>
 
