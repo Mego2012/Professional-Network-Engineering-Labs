@@ -24,7 +24,7 @@
 
 **Instant Recovery من الداخل.** يركب الـ Mount Server نقطة الاستعادة للقراءة فقط، ويقدم أقراصها للـ Host، فيسجل الـ Host الـ VM ويشغلها، وتذهب الكتابات إلى منطقة مؤقتة (Redo/Cache). يعود المستخدمون خلال دقائق، لكن الـ Repository صار يخدم I/O إنتاجياً؛ لذلك: ضع الـ Cache على Storage سريع، ولا تترك الـ VM في Instant Recovery أياماً، وأنهِ بـ **Migrate to production** (ينقل الأقراص إلى Storage الإنتاج ثم يحول التشغيل إليها) أو بـ **Stop publishing** إن كان اختباراً. وفي v13 يدعم Instant Recovery فحص الـ Malware (Antivirus أو YARA) قبل التشغيل، وربط الشبكات، وتعطيل البطاقات.
 
-**الـ Veeam Explorers.** مدمجة في التثبيت ولا تحتاج License إضافياً. من Backups الصور مع الـ AAP: **Active Directory** (كائنات، وخصائص، وكلمات مرور، وGPOs، وسجلات DNS المدمجة، ومقارنة مع الإنتاج)، و**SQL Server** (قاعدة كاملة، أو **إلى نقطة زمنية** إن وُجدت Log backups، أو تصدير جداول)، و**Oracle** و**PostgreSQL**، و**Exchange** (صناديق بريد وعناصر، وتصدير PST)، و**SharePoint**. ومن Backups الـ Plug-ins وMongoDB: SAP HANA وSQL Server وOracle وMongoDB. والـ Web UI في v13 تدعم حتى الآن Explorer الـ AD والـ SQL فقط، والباقي من الـ Console. ومن Backups Veeam Agent for Windows يمكن استعادة عناصر AD وExchange وSharePoint وSQL وOracle، ومن Agent for Linux عناصر Oracle وPostgreSQL.
+**الـ Veeam Explorers.** مدمجة في التثبيت ولا تحتاج License إضافياً. من Backups الصور مع الـ AAP: **Active Directory** (كائنات، وخصائص، وكلمات مرور، وGPOs، وسجلات DNS المدمجة، ومقارنة مع الإنتاج)، و**SQL Server** (قاعدة كاملة، أو **إلى نقطة زمنية** إن وُجدت Log backups، أو تصدير جداول)، و**Oracle** و**PostgreSQL**، و**Exchange** (صناديق بريد وعناصر، وتصدير PST)، و**SharePoint**. ومن Backups الـ Plug-ins وMongoDB: SAP HANA وSQL Server وOracle وMongoDB. وتغطي الـ Web UI في v13 جزءاً من الـ Explorers فقط ويتسع هذا الجزء مع كل تحديث، والـ Console تبقى المسار الكامل؛ فراجع وثائق بنائك قبل الاعتماد على الويب. ومن Backups Veeam Agent for Windows يمكن استعادة عناصر AD وExchange وSharePoint وSQL وOracle، ومن Agent for Linux عناصر Oracle وPostgreSQL.
 
 **الاستعادة الآمنة (Secure Restore) والتدريجية.** قبل استعادة VM أو قرص أو ملفات بعد حادثة، فعّل الفحص بالـ Antivirus أو Threat Hunter أو YARA (الموضوع 1.11). وتوجد أيضاً **Staged restore** لتشغيل Script على الـ VM في Virtual lab قبل نقلها إلى الإنتاج، مثل إزالة بيانات شخصية من أجل الامتثال، وإن كان توافرها يختلف حسب المنصة.
 
@@ -59,7 +59,7 @@ $rp = Get-VBRRestorePoint -Backup (Get-VBRBackup -Name 'BJ-HV-DAILY') -Name 'SQL
 $hv = Get-VBRServer -Name 'hv02.corp.example.com'
 Start-VBRHvInstantRecovery -RestorePoint $rp -Server $hv -Path 'D:\IR' -PowerUp $true `
     -NICsEnabled $true -Reason 'LUN failure INC-2291'
-Get-VBRInstantRecovery | Select-Object VMName, State
+Get-VBRInstantRecovery   # جلسات Instant Recovery القائمة (افحص أعمدتها بـ Get-Member)
 # بعد عودة الخدمة وتجهيز Storage جديد: Migrate to production من الـ Console
 # (Instant Recovery node → SQL01 → Migrate to production) أو Start-VBRHvInstantRecoveryMigration
 ```
@@ -149,7 +149,7 @@ AD Explorer       OU=Finance  restored 46 objects  0 errors
 | **Standalone** | تثبت الـ Plug-in على Server القاعدة وتشغل أداة إعداده (لـ Oracle: `OracleRMANConfigTool --wizard`)، ويشغل الـ DBA الـ Backups من Scripts أو جدوله | الـ DBA يملك الـ Backups، أو منصات بلا إدارة مركزية (Db2 وMaxDB، وAIX وSolaris) |
 | **Managed** | يكتشف VBR الـ Server عبر **Protection group** وينشر الـ Plug-in، وتحدد **Application backup policy** الجدول والـ Retention والـ Log backups، وتظهر الإحصائيات في الـ Console | فريق الـ Backup يريد تحكماً مركزياً |
 
-**تدفق البيانات والـ License.** يتواصل Server القاعدة مع الـ Backup Server على TCP **10006** (و443)، ويرسل البيانات **مباشرة** إلى الـ Data Mover في الـ Repository على TCP **6162**، لا عبر الـ Backup Server. ويستهلك كل Server قاعدة محمي Instance License واحداً (والـ VM المحمية أيضاً بـ Backup صورة تُحسب مرة واحدة). ويمكن نسخ Backups الـ Plug-ins بـ **Backup Copy Job** (يدعم Immediate copy لـ Oracle RMAN وSAP HANA وSAP on Oracle وMaxDB وSQL Server وDb2)، واستعادتها بأدوات التطبيق نفسه أو بـ **Veeam Explorer** لـ Oracle وSAP HANA وSQL Server. وقاعدة الإصدارات: يجب ترقية الـ Plug-ins مع الـ Backup Server؛ فـ VBR 13.1 يدعم Plug-ins من الإصدار 13 فقط.
+**تدفق البيانات والـ License.** يتواصل Server القاعدة مع الـ Backup Server على TCP **10006** (و443)، ويرسل البيانات **مباشرة** إلى الـ Data Mover في الـ Repository على TCP **6162**، لا عبر الـ Backup Server. ويستهلك كل Server قاعدة محمي Instance License واحداً (والـ VM المحمية أيضاً بـ Backup صورة تُحسب مرة واحدة). ويمكن نسخ Backups الـ Plug-ins بـ **Backup Copy Job** (يدعم Immediate copy لـ Oracle RMAN وSAP HANA وSAP on Oracle وMaxDB وSQL Server وDb2)، واستعادتها بأدوات التطبيق نفسه أو بـ **Veeam Explorer** لـ Oracle وSAP HANA وSQL Server. وقاعدة الإصدارات: رقِّ الـ Plug-ins مع الـ Backup Server؛ فبحسب ملاحظات إصدار VBR 13.1 تتوقف الـ Plug-ins الأقدم من 13.0.0 عن العمل بعد الترقية، وتستمر الـ Plug-ins 13.0.0 فما بعد لكن دون ميزات 13.1 الجديدة.
 
 **الاستعادة.** لـ Oracle: `RESTORE` و`RECOVER` في RMAN على الـ Server نفسه؛ وإلى نقطة زمنية بـ `SET UNTIL TIME` أو `SCN` للقاعدة أو لـ PDB واحدة؛ وإلى Server آخر بتثبيت الـ Plug-in عليه وتحديد بيانات الاعتماد أو **Recovery token** من VBR ثم اختيار الـ Backup المصدر. وإن فُقدت البيانات الوصفية على Hardened Repository فإن Rescan يعيد بناءها من الملفات.
 
