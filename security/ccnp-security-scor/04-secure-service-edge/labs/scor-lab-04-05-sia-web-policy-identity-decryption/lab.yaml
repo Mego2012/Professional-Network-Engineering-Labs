@@ -1,0 +1,41 @@
+id: scor-lab-04-05-sia-web-policy-identity-decryption
+title: "Secure Internet Access web policy: identity, rule order, selective decryption, file-type control and a 5-fault hand-over"
+track: security
+module: ccnp-security-scor/04-secure-service-edge
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 4.2 Configure Cisco Secure Access Secure Internet Access"
+  - "CCNP Security SCOR 350-701 v2.0: 4.4 Configure data loss prevention and AI guardrails for secure internet access"
+objectives:
+  - "scor-350-701-v2.0:4.2"
+  - "scor-350-701-v2.0:4.4"
+scope: exam
+platforms: [gns3, cml, eve-ng]
+validation_status: static-review
+requirements:
+  - "Ubuntu Server 24.04 (free) for SWG with Squid 6 built with OpenSSL (package squid-openssl) and apache2-utils (htpasswd)"
+  - "Ubuntu Server 24.04 (free) for WEB-EXT (nginx, self-signed lab CA) and INT-WEB (nginx serving the PAC file)"
+  - "Ubuntu 24.04 containers (free) for CL1 and CL2 with curl, Python 3 and requests"
+  - "Optional: a Cisco Secure Access trial or dCloud demo, if available to you, to build the Internet access rules and security profile"
+summary: >-
+  Take over a Secure Web Gateway whose policy "works" but enforces nothing: fix identity, rule order, decryption scope
+  and logging; add group-based generative-AI access, file-type control and destination lists; steer clients with a PAC
+  file; prove the result with a scored test matrix; and map every element to Secure Access Internet access rules and
+  security profiles.
+nodes:
+  - {name: CL1, type: workstation, image: "Ubuntu 24.04 container (curl, python3)", config: scripts/sia_checks.py, role: "User alice 10.0.10.21"}
+  - {name: CL2, type: workstation, image: "Ubuntu 24.04 container (curl)", role: "User ivan (IT) 10.0.10.22"}
+  - {name: SWG, type: server, image: "Ubuntu Server 24.04 (squid-openssl)", config: configs/final/etc-squid/squid.conf, role: "SWG 10.0.10.3"}
+  - {name: INT-WEB, type: server, image: "Ubuntu Server 24.04 (nginx)", config: configs/final/proxy.pac, role: "Intranet + PAC 10.0.100.80"}
+  - {name: WEB-EXT, type: server, image: "Ubuntu Server 24.04 (nginx)", role: "Internet sites 192.0.2.80"}
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "Gateway; only SWG may reach 80/443 outside"}
+  - {name: SW1, type: switch, image: "GNS3 Ethernet switch / CML unmanaged switch", role: "USERS LAN"}
+links:
+  - {a: "CL1:eth0", b: "SW1:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL2:eth0", b: "SW1:port2", subnet: "10.0.10.0/24"}
+  - {a: "SWG:eth0", b: "SW1:port3", subnet: "10.0.10.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "SW1:port4", subnet: "10.0.10.0/24"}
+  - {a: "R1:GigabitEthernet0/2", b: "INT-WEB:eth0", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/0", b: "WEB-EXT:eth0", subnet: "192.0.2.0/24"}
