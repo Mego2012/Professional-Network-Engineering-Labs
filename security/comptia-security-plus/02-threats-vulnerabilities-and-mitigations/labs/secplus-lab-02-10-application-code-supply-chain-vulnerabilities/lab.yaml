@@ -1,0 +1,37 @@
+id: secplus-lab-02-10-application-code-supply-chain-vulnerabilities
+title: "Application, code, identity-provider and supply-chain vulnerabilities: attack and fix a vulnerable orders service"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.3.i Supply chain-based threat vectors"
+  - "CompTIA Security+ SY0-801: 2.4 Explain types of vulnerabilities and attack surfaces (applications, code, identity providers, public repositories, public object storage)"
+  - "CompTIA Security+ SY0-801: 2.5.f Application attacks"
+objectives:
+  - "comptia-security-plus-sy0-801:2.3.i"
+  - "comptia-security-plus-sy0-801:2.4.f"
+  - "comptia-security-plus-sy0-801:2.4.g"
+  - "comptia-security-plus-sy0-801:2.4.q"
+  - "comptia-security-plus-sy0-801:2.4.t"
+  - "comptia-security-plus-sy0-801:2.4.u"
+  - "comptia-security-plus-sy0-801:2.5.f"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) with Python 3.10+ (standard library only, sqlite3 module) and git"
+  - "Optional: MinIO (free, AGPL) in Docker to reproduce the bucket policies; Keycloak (free) to reproduce the OIDC client settings"
+summary: >-
+  Attack a deliberately vulnerable local orders service with nine tests (SQL injection, directory traversal, unsafe
+  exception handling with a hardcoded secret, a TOC/TOU coupon race, CSRF forgery, privilege escalation, webhook
+  replay, alg=none and expired tokens), patch a copy until every test reports BLOCKED, then audit the dependency
+  manifest (typosquat, dependency confusion, no hash pinning), a malicious update manifest, secrets in Git history,
+  public bucket policies and an OIDC client configuration.
+nodes:
+  - {name: DEVBOX, type: workstation, image: "Ubuntu 24.04 + Python 3 + git", role: "Developer/test VM 10.2.10.80; app bound to 127.0.0.1",
+     config: app/app_vuln.py}
+  - {name: SW1, type: switch, image: "Hypervisor host-only network", role: "Isolated segment"}
+links:
+  - {a: "DEVBOX:eth0", b: "SW1:port1", subnet: "10.2.10.0/24"}
