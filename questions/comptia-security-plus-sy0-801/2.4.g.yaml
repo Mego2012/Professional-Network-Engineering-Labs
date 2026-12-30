@@ -1,0 +1,562 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.4.g
+questions:
+- id: comptia-security-plus-sy0-801-2.4.g-q0001
+  difficulty: easy
+  type: single
+  question: What is a hardcoded secret?
+  choices:
+  - id: A
+    text: A credential written directly into source code or config
+    explanation: Correct. Secrets embedded in code are exposed to anyone who reads it.
+  - id: B
+    text: A key stored in a hardware security module
+    explanation: Incorrect. That is a protected secret.
+  - id: C
+    text: A password stored in a vault and fetched at runtime
+    explanation: Incorrect. That is good practice.
+  - id: D
+    text: A password that the user memorizes and never writes down anywhere on paper or computer
+    explanation: Incorrect. That is a memorized secret.
+  answer:
+  - A
+  explanation: CWE-798 covers use of hardcoded credentials. Such secrets spread through repositories, builds and backups.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0002
+  difficulty: easy
+  type: single
+  question: Where should applications obtain secrets such as API keys at runtime?
+  choices:
+  - id: A
+    text: From a secrets manager or vault
+    explanation: Correct. Vaults provide access control, rotation and auditing.
+  - id: B
+    text: From a public web page
+    explanation: Incorrect. Exposes secrets.
+  - id: C
+    text: From a comment block at the top of the main source file so developers can find them easily
+    explanation: Incorrect. Comments in code expose secrets.
+  - id: D
+    text: From the application's error messages
+    explanation: Incorrect. Exposes secrets.
+  answer:
+  - A
+  explanation: Environment variables injected securely or cloud secret services are common alternatives to hardcoding.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0003
+  difficulty: easy
+  type: single
+  question: What is unsafe exception handling?
+  choices:
+  - id: A
+    text: Writing code that never produces any errors under any circumstances or inputs
+    explanation: Incorrect. Impossible and unrelated.
+  - id: B
+    text: Using exceptions to handle errors at all
+    explanation: Incorrect. Exceptions are normal.
+  - id: C
+    text: Error handling that leaks details or fails insecurely
+    explanation: Correct. Poor handling exposes data or bypasses checks.
+  - id: D
+    text: Logging errors to a central system
+    explanation: Incorrect. Good practice when done safely.
+  answer:
+  - C
+  explanation: Safe handling returns generic messages to users, logs details securely and fails closed.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0004
+  difficulty: easy
+  type: single
+  question: A web page shows a full stack trace with database table names after an error. What weakness is this?
+  choices:
+  - id: A
+    text: A phishing email
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Information disclosure through verbose errors
+    explanation: Correct. Stack traces reveal internal details.
+  - id: C
+    text: A denial-of-service attack
+    explanation: Incorrect. Not by itself.
+  - id: D
+    text: A strong security feature that helps users fix their own input mistakes quickly
+    explanation: Incorrect. Users do not need internals.
+  answer:
+  - B
+  explanation: CWE-209 covers generation of error messages containing sensitive information.
+  references:
+  - https://cwe.mitre.org/data/definitions/209.html
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0005
+  difficulty: easy
+  type: single
+  question: What does "fail closed" mean in error handling for security checks?
+  choices:
+  - id: A
+    text: The application closes the browser window
+    explanation: Incorrect. Not the meaning.
+  - id: B
+    text: If a check errors, access is denied
+    explanation: Correct. Failing closed keeps the system secure when something goes wrong.
+  - id: C
+    text: The server shuts down permanently
+    explanation: Incorrect. Not the meaning.
+  - id: D
+    text: If a check errors, access is granted so users are not blocked during an outage
+    explanation: Incorrect. That is fail open.
+  answer:
+  - B
+  explanation: Authorization and authentication logic should default to deny when exceptions occur.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0006
+  difficulty: easy
+  type: single
+  question: Which tool helps find hardcoded secrets before code is pushed?
+  choices:
+  - id: A
+    text: A secret scanning tool in pre-commit hooks or CI
+    explanation: Correct. Scanners detect key patterns in code.
+  - id: B
+    text: A screen recorder
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: A spell checker configured with the company dictionary and style guide
+    explanation: Incorrect. Not designed for secrets.
+  - id: D
+    text: A disk defragmenter
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Repository platforms also offer secret scanning and push protection.
+  references:
+  - https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0007
+  difficulty: medium
+  type: multiple
+  question: A reviewer finds the file in the exhibit committed to a repository. If these were real values, which TWO actions
+    are needed? (Choose two.)
+  exhibit: |
+    # config.py  (committed to the shared repository)
+    DB_HOST = "10.30.4.12"
+    DB_USER = "app_svc"
+    DB_PASS = "CHANGE_ME_LAB_ONLY"
+    API_TOKEN = "CHANGE_ME_LAB_ONLY"
+    DEBUG = True
+  choices:
+  - id: A
+    text: Make the repository private and do nothing else
+    explanation: Incorrect. People with access and clones still have the secrets.
+  - id: B
+    text: Rotate the exposed credentials, since history retains them
+    explanation: Correct. Removing from the latest commit is not enough.
+  - id: C
+    text: Change DB_HOST to a public IP address
+    explanation: Incorrect. Unrelated and harmful.
+  - id: D
+    text: Move secrets to a secrets manager and load them at runtime
+    explanation: Correct. This prevents recurrence.
+  - id: E
+    text: Rename the file to config_old.py and keep it in the repository
+    explanation: Incorrect. The secrets remain exposed.
+  answer:
+  - B
+  - D
+  explanation: Also disable DEBUG in production; debug mode often adds verbose error output.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0008
+  difficulty: medium
+  type: single
+  question: A login function catches any exception during password verification and then returns "success" to avoid user complaints.
+    What is the flaw?
+  choices:
+  - id: A
+    text: It fails open, so errors can bypass authentication
+    explanation: Correct. Errors should cause denial.
+  - id: B
+    text: It uses too strong a hashing algorithm
+    explanation: Incorrect. Not described.
+  - id: C
+    text: It logs too much detail to the central SIEM for every failed authentication attempt
+    explanation: Incorrect. Not described.
+  - id: D
+    text: It shows a stack trace to users
+    explanation: Incorrect. Not described.
+  answer:
+  - A
+  explanation: Attackers deliberately trigger exceptions (for example malformed input) to exploit fail-open logic.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0009
+  difficulty: medium
+  type: single
+  question: Why does deleting a hardcoded password in a new commit not fully fix the exposure?
+  choices:
+  - id: A
+    text: The password is removed from every developer's laptop automatically
+    explanation: Incorrect. Clones keep history.
+  - id: B
+    text: Deleted secrets expire after one day
+    explanation: Incorrect. Secrets remain valid until rotated.
+  - id: C
+    text: The secret remains in version control history
+    explanation: Correct. Old commits and clones still contain it.
+  - id: D
+    text: Git automatically encrypts deleted lines with the repository owner's key
+    explanation: Incorrect. Git does not encrypt history.
+  answer:
+  - C
+  explanation: Rotate the secret first; history rewriting tools can then clean the repository.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0010
+  difficulty: medium
+  type: single
+  question: Which practice reduces information leakage from exceptions in a production web application?
+  choices:
+  - id: A
+    text: Showing full stack traces to users so they can send them to support with their tickets
+    explanation: Incorrect. Exposes internals.
+  - id: B
+    text: Generic messages to users, details logged server-side
+    explanation: Correct. Users see little; developers still get diagnostics.
+  - id: C
+    text: Returning raw SQL errors to the browser
+    explanation: Incorrect. Exposes database structure.
+  - id: D
+    text: Disabling all logging to save disk space
+    explanation: Incorrect. Removes diagnostics.
+  answer:
+  - B
+  explanation: Use error IDs that correlate user-visible messages with detailed server logs.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0011
+  difficulty: medium
+  type: single
+  question: A mobile app contains an API key hardcoded in its binary. Why is obfuscation alone not enough?
+  choices:
+  - id: A
+    text: API keys cannot be read by anyone
+    explanation: Incorrect. They can be extracted.
+  - id: B
+    text: Obfuscation makes the app run too slowly on older phones to be accepted by app stores
+    explanation: Incorrect. Not the main issue.
+  - id: C
+    text: Obfuscation is illegal in app stores
+    explanation: Incorrect. Not generally true.
+  - id: D
+    text: Attackers can extract strings from the app package
+    explanation: Correct. Anything shipped to clients can be reversed.
+  answer:
+  - D
+  explanation: Use backend-issued short-lived tokens tied to user authentication instead of embedded keys.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0012
+  difficulty: medium
+  type: single
+  question: An application catches a database timeout and silently continues without saving an audit log entry. What risk
+    does this create?
+  choices:
+  - id: A
+    text: It encrypts the audit log
+    explanation: Incorrect. It does not.
+  - id: B
+    text: Missing audit records that hide actions
+    explanation: Correct. Silent failure breaks accountability.
+  - id: C
+    text: The database becomes faster for every user because audit writes are skipped entirely
+    explanation: Incorrect. Not a security consideration.
+  - id: D
+    text: It forces MFA
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Security-relevant failures should be logged and alerted on rather than swallowed.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0013
+  difficulty: medium
+  type: multiple
+  question: Which TWO signs in a code review suggest unsafe exception handling? (Choose two.)
+  choices:
+  - id: A
+    text: Empty catch blocks that ignore all exceptions
+    explanation: Correct. Swallowed errors hide failures.
+  - id: B
+    text: Access denied by default when a check fails
+    explanation: Incorrect. Good practice.
+  - id: C
+    text: Exception messages concatenated into HTTP responses
+    explanation: Correct. This leaks internal details.
+  - id: D
+    text: Specific exception types caught and logged with an error ID
+    explanation: Incorrect. Good practice.
+  - id: E
+    text: Input validated before processing
+    explanation: Incorrect. Good practice.
+  answer:
+  - A
+  - C
+  explanation: Catch specific exceptions, log safely and fail closed.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0014
+  difficulty: medium
+  type: single
+  question: A container image includes an SSH private key copied during build. What is the risk?
+  choices:
+  - id: A
+    text: The key will be rotated automatically every time a new container starts from the image
+    explanation: Incorrect. Not automatic.
+  - id: B
+    text: Anyone who pulls the image can extract the key
+    explanation: Correct. Image layers keep files even if later deleted.
+  - id: C
+    text: SSH keys are useless inside containers
+    explanation: Incorrect. They can still authenticate elsewhere.
+  - id: D
+    text: Containers cannot read files in their own image
+    explanation: Incorrect. They can.
+  answer:
+  - B
+  explanation: Use build secrets features and multi-stage builds so secrets never land in image layers.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0015
+  difficulty: medium
+  type: single
+  question: Why is a long-lived hardcoded cloud access key in a script riskier than a short-lived token from an identity role?
+  choices:
+  - id: A
+    text: Long-lived keys cannot be used outside the original server
+    explanation: Incorrect. They can be used anywhere.
+  - id: B
+    text: Short-lived tokens are always stored in public repositories by design
+    explanation: Incorrect. Not true.
+  - id: C
+    text: A leaked long-lived key works until someone rotates it
+    explanation: Correct. Short-lived tokens expire quickly.
+  - id: D
+    text: Identity roles require hardcoding keys
+    explanation: Incorrect. They avoid hardcoding.
+  answer:
+  - C
+  explanation: Use workload identities, instance roles or federation instead of static keys.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0016
+  difficulty: medium
+  type: single
+  question: An API returns "User not found" for unknown usernames and "Wrong password" for valid ones. What weakness does
+    this error handling create?
+  choices:
+  - id: A
+    text: Encryption failure
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Buffer overflow
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Stronger security because users learn exactly which part of the login they got wrong
+    explanation: Incorrect. It helps attackers too.
+  - id: D
+    text: User enumeration via different error messages
+    explanation: Correct. Attackers can learn which accounts exist.
+  answer:
+  - D
+  explanation: Return the same generic message for both cases and apply rate limiting.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0017
+  difficulty: hard
+  type: single
+  question: A secret scanner finds a valid production database password in a public repository commit from three months ago.
+    What is the correct order of actions?
+  choices:
+  - id: A
+    text: Clean the history first, then decide later whether rotation is necessary after a review meeting
+    explanation: Incorrect. The secret stays valid meanwhile.
+  - id: B
+    text: Make the repository private and close the ticket
+    explanation: Incorrect. Exposure already happened.
+  - id: C
+    text: Email the password to the security team for safekeeping
+    explanation: Incorrect. Spreads the secret further.
+  - id: D
+    text: Rotate it, check access logs for misuse, then clean history
+    explanation: Correct. Invalidate first, investigate, then clean up.
+  answer:
+  - D
+  explanation: Public secrets are often found by automated scanners within minutes, so assume compromise.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0018
+  difficulty: hard
+  type: single
+  question: A payment service catches an exception from the fraud-check API and proceeds with the transaction to avoid losing
+    sales. Which statement is most accurate?
+  choices:
+  - id: A
+    text: It is a fail-closed design
+    explanation: Incorrect. Proceeding is fail open.
+  - id: B
+    text: It cannot be exploited because errors are random
+    explanation: Incorrect. Attackers can induce errors.
+  - id: C
+    text: It is a fail-open design that attackers can exploit by causing fraud-check errors
+    explanation: Correct. Forcing errors bypasses the control.
+  - id: D
+    text: It is always the right choice because availability is more important than security in every system
+    explanation: Incorrect. Risk depends on context and must be decided deliberately.
+  answer:
+  - C
+  explanation: If fail-open is a business decision, add compensating controls such as limits, queueing for review and monitoring.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0019
+  difficulty: hard
+  type: single
+  question: Which approach best prevents hardcoded secrets from being introduced across many development teams?
+  choices:
+  - id: A
+    text: Pre-commit and CI secret scanning with push protection plus a vault
+    explanation: Correct. Detection at commit and an easy alternative change behavior.
+  - id: B
+    text: Allowing secrets in private repositories only
+    explanation: Incorrect. Private repos still leak.
+  - id: C
+    text: Deleting all repositories each quarter
+    explanation: Incorrect. Not practical.
+  - id: D
+    text: Annual reminders by email asking developers not to commit secrets into shared repositories
+    explanation: Incorrect. Weak control.
+  answer:
+  - A
+  explanation: 'Make the secure path easy: vault SDKs, templates and short-lived credentials.'
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0020
+  difficulty: hard
+  type: multiple
+  question: During a penetration test, the tester sends a malformed JSON body and receives a response containing the framework
+    version, file paths and part of an SQL query. Which TWO weaknesses does this reveal? (Choose two.)
+  choices:
+  - id: A
+    text: Strong error handling that follows best practice
+    explanation: Incorrect. It is the opposite.
+  - id: B
+    text: Encrypted transport problems
+    explanation: Incorrect. Not shown.
+  - id: C
+    text: Weak input handling around query construction
+    explanation: Correct. SQL fragments suggest injection risk.
+  - id: D
+    text: Proper use of a secrets manager
+    explanation: Incorrect. Not shown.
+  - id: E
+    text: Verbose error disclosure aiding reconnaissance
+    explanation: Correct. Internal details help attackers plan.
+  answer:
+  - C
+  - E
+  explanation: Fix by generic error responses, input validation and parameterized queries.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0021
+  difficulty: hard
+  type: single
+  question: A developer stores an encryption key in the same database as the data it encrypts, in a table named "config."
+    What is the main weakness?
+  choices:
+  - id: A
+    text: Encryption cannot be used with databases
+    explanation: Incorrect. It can.
+  - id: B
+    text: The table name is too descriptive
+    explanation: Incorrect. Minor compared with co-location.
+  - id: C
+    text: Anyone who dumps the database gets both key and data
+    explanation: Correct. Key and data must be separated.
+  - id: D
+    text: The key is too long to be stored in a database column without being truncated by the engine
+    explanation: Incorrect. Not the issue.
+  answer:
+  - C
+  explanation: Use a key management service or HSM so keys are stored and controlled separately from data.
+  references:
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.g-q0022
+  difficulty: hard
+  type: single
+  question: An application logs full HTTP requests, including Authorization headers, when exceptions occur. What risk does
+    this create?
+  choices:
+  - id: A
+    text: Logs become too small to be useful for troubleshooting performance issues on the servers
+    explanation: Incorrect. Not the issue.
+  - id: B
+    text: Log files will be encrypted automatically
+    explanation: Incorrect. Not automatic.
+  - id: C
+    text: The application will stop handling exceptions
+    explanation: Incorrect. Not the issue.
+  - id: D
+    text: Tokens and credentials exposed to anyone who can read logs
+    explanation: Correct. Logs become a secret store.
+  answer:
+  - D
+  explanation: Redact sensitive fields before logging and restrict log access.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+  - https://cwe.mitre.org/data/definitions/798.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  source: original
