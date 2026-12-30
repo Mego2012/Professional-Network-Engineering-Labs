@@ -1,0 +1,35 @@
+id: scor-lab-01-05-dmvpn-phase3-ikev2-nat-t
+title: DMVPN Phase 3 with IKEv2, IPsec Transport Mode and a Spoke Behind NAT - Five Injected Faults
+track: security
+module: ccnp-security-scor/01-security-concepts
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "Cisco 350-701 SCOR v2.0 — 1.5 IPsec, NAT-T IPv4 for IPsec, preshared key"
+  - "Cisco 350-701 SCOR v2.0 — 1.6 DMVPN deployment type (hub-and-spoke, spoke-to-spoke)"
+objectives:
+  - "scor-350-701-v2.0:1.5"
+  - "scor-350-701-v2.0:1.6"
+level: intermediate
+requirements:
+  - "Cisco IOSv 15.9 (CML reference image) for 4 routers; CML-Free substitute IOL; CSR1000v/Cat8000v also work (rename interfaces to GigabitEthernet1..3)"
+  - "Free path: Ubuntu 24.04 with FRRouting (nhrpd) and strongSwan - FRR's DMVPN support follows the same NHRP model"
+  - "4 nodes - fits the CML-Free 5-node limit"
+scope: exam
+platforms: [gns3, cml, eve-ng]
+validation_status: static-review
+summary: >-
+  Load a broken DMVPN phase 3 network (hub, a public spoke and a spoke behind static NAT) and fix five faults - an
+  ESP transform mismatch, a GRE tunnel key mismatch, a wrong NHS NBMA address, a missing NHRP redirect and a filter
+  that drops NAT-T UDP 4500 - using IKEv2, NHRP, EIGRP and IPsec show commands, then prove spoke-to-spoke shortcuts.
+nodes:
+  - {name: HQ-R1, type: router, image: "IOSv 15.9", role: "DMVPN hub / NHS 203.0.113.2", config: configs/final/HQ-R1.cfg}
+  - {name: ISP, type: router, image: "IOSv 15.9", role: "Simulated Internet, static NAT for BR2", config: configs/final/ISP.cfg}
+  - {name: BR1-R1, type: router, image: "IOSv 15.9", role: "Spoke with public address 198.51.100.2", config: configs/final/BR1-R1.cfg}
+  - {name: BR2-R1, type: router, image: "IOSv 15.9", role: "Spoke behind NAT 172.16.2.2 = 198.51.100.6", config: configs/final/BR2-R1.cfg}
+links:
+  - {a: "HQ-R1:GigabitEthernet0/0", b: "ISP:GigabitEthernet0/0", subnet: "203.0.113.0/30"}
+  - {a: "ISP:GigabitEthernet0/1", b: "BR1-R1:GigabitEthernet0/0", subnet: "198.51.100.0/30"}
+  - {a: "ISP:GigabitEthernet0/2", b: "BR2-R1:GigabitEthernet0/0", subnet: "172.16.2.0/30", note: "inside of ISP static NAT"}
+  - {a: "HQ-R1:Tunnel100", b: "BR1-R1:Tunnel100", subnet: "10.255.1.0/24", note: "DMVPN mGRE"}
+  - {a: "HQ-R1:Tunnel100", b: "BR2-R1:Tunnel100", subnet: "10.255.1.0/24", note: "DMVPN mGRE over NAT-T"}
