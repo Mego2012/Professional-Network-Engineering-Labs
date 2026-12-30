@@ -1,0 +1,57 @@
+id: secplus-lab-04-06-automated-triage-first-incident
+title: Automated Triage of a First Incident
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: beginner
+estimated_time_minutes: 180
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.6.a Use cases; 4.6.b Considerations; 4.6.c AI; 4.6.d Intended outcomes; 4.6.f Workflows"
+  - "CompTIA Security+ SY0-801 — 4.7.a–4.7.h Incident response from preparation to post-incident"
+  - "CompTIA Security+ SY0-801 — 4.8.a–4.8.f Log types, data sources, integrity, system image, stakeholders, log parsing"
+objectives:
+  - "comptia-security-plus-sy0-801:4.6.a"
+  - "comptia-security-plus-sy0-801:4.6.b"
+  - "comptia-security-plus-sy0-801:4.6.c"
+  - "comptia-security-plus-sy0-801:4.6.d"
+  - "comptia-security-plus-sy0-801:4.6.f"
+  - "comptia-security-plus-sy0-801:4.7.a"
+  - "comptia-security-plus-sy0-801:4.7.b"
+  - "comptia-security-plus-sy0-801:4.7.c"
+  - "comptia-security-plus-sy0-801:4.7.d"
+  - "comptia-security-plus-sy0-801:4.7.e"
+  - "comptia-security-plus-sy0-801:4.7.f"
+  - "comptia-security-plus-sy0-801:4.7.g"
+  - "comptia-security-plus-sy0-801:4.7.h"
+  - "comptia-security-plus-sy0-801:4.8.a"
+  - "comptia-security-plus-sy0-801:4.8.b"
+  - "comptia-security-plus-sy0-801:4.8.c"
+  - "comptia-security-plus-sy0-801:4.8.d"
+  - "comptia-security-plus-sy0-801:4.8.e"
+  - "comptia-security-plus-sy0-801:4.8.f"
+level: fundamentals
+requirements:
+  - "Ubuntu Server 24.04 LTS VM (free) as SRV-APP01 with a weak-password test account, auditd and OpenSSH"
+  - "Ubuntu Desktop 24.04 LTS analyst VM (free) with Python 3.10+, jq and sha256sum"
+  - "Hypervisor with snapshot support (VirtualBox, Hyper-V or VMware Workstation) for the system-image step"
+  - "Optional: Hydra (free) on a lab-owned attacker VM to reproduce the brute force instead of the synthetic logs"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  A small Python playbook parses SSH logs, detects a brute force followed by a successful login, enriches the case
+  with NetFlow-style records and a badge log, opens an idempotent ticket and proposes containment within guardrails.
+  You then walk the incident through every response phase, preserve evidence with hashes and a chain of custody,
+  take a VM snapshot and memory image, involve the right stakeholders and write a short post-incident report.
+nodes:
+  - {name: SRV-APP01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Victim server (lab-owned)"}
+  - {name: ANALYST01, type: workstation, image: "Ubuntu Desktop 24.04 LTS", role: "Analyst VM running the playbook", config: scripts/triage.py}
+  - {name: ATTACK01, type: workstation, image: "Ubuntu Desktop 24.04 LTS", role: "Optional lab attacker 198.51.100.66"}
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables, flow export)", role: "Firewall and flow source"}
+  - {name: SERVERS-SW, type: switch, image: "Hypervisor internal network", role: "VLAN 110 SERVERS"}
+  - {name: INET, type: switch, image: "Hypervisor internal network", role: "Simulated Internet"}
+links:
+  - {a: "FW01:ens5", b: "SERVERS-SW:port1", subnet: "10.0.110.0/24"}
+  - {a: "SRV-APP01:ens3", b: "SERVERS-SW:port2", subnet: "10.0.110.0/24"}
+  - {a: "ANALYST01:ens3", b: "SERVERS-SW:port3", subnet: "10.0.110.0/24", note: "analyst VM on the server segment for the lab"}
+  - {a: "FW01:wan", b: "INET:port1", subnet: "198.51.100.0/24"}
+  - {a: "ATTACK01:ens3", b: "INET:port2", subnet: "198.51.100.0/24"}
