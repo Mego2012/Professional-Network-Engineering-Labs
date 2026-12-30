@@ -1,0 +1,551 @@
+certification: comptia-security-plus-sy0-801
+topic: 3.2.d
+questions:
+- id: comptia-security-plus-sy0-801-3.2.d-q0001
+  difficulty: easy
+  type: single
+  question: What is the main security benefit of a Group Managed Service Account (gMSA) over a regular domain user account
+    used for a service?
+  choices:
+  - id: A
+    text: It allows interactive desktop logon for troubleshooting
+    explanation: Incorrect. service accounts should not log on interactively.
+  - id: B
+    text: It grants Domain Admin rights to the service by default
+    explanation: Incorrect. no extra rights are granted.
+  - id: C
+    text: It stores the password in plain text for recovery
+    explanation: Incorrect. the password is never exposed in plain text.
+  - id: D
+    text: AD generates and rotates its password automatically
+    explanation: Correct. no human knows or manages it.
+  answer:
+  - D
+  explanation: gMSAs remove static, human-known service passwords; Active Directory manages a long random password and rotates
+    it.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0002
+  difficulty: easy
+  type: single
+  question: An identity audit report uses the term privilege creep. What does it describe?
+  choices:
+  - id: A
+    text: A malware technique that slowly encrypts files
+    explanation: Incorrect. that describes ransomware behavior.
+  - id: B
+    text: The slow decline of network performance over time
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: A password policy that increases length every year
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Gradual accumulation of rights beyond current needs
+    explanation: Correct. often from role changes without removal.
+  answer:
+  - D
+  explanation: Privilege creep happens when access is added for new roles but old access is never removed.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0003
+  difficulty: easy
+  type: single
+  question: Why should administrators use a separate account for administrative tasks?
+  choices:
+  - id: A
+    text: It doubles the number of licenses the company can bill
+    explanation: Incorrect. irrelevant.
+  - id: B
+    text: It allows admins to bypass MFA for routine work
+    explanation: Incorrect. MFA should still apply.
+  - id: C
+    text: It limits privileged exposure during daily use
+    explanation: Correct. email and browsing are not done with admin rights.
+  - id: D
+    text: It makes password resets unnecessary
+    explanation: Incorrect. unrelated.
+  answer:
+  - C
+  explanation: Separate daily-use and privileged accounts reduce the impact of phishing and malware.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.cisecurity.org/controls
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0004
+  difficulty: easy
+  type: single
+  question: Which control BEST detects privilege creep?
+  choices:
+  - id: A
+    text: Increasing password complexity requirements
+    explanation: Incorrect. does not reveal excess rights.
+  - id: B
+    text: Installing a newer antivirus engine
+    explanation: Incorrect. does not review access.
+  - id: C
+    text: Periodic access reviews by managers or owners
+    explanation: Correct. compares access to current role.
+  - id: D
+    text: Enabling disk encryption on laptops
+    explanation: Incorrect. unrelated.
+  answer:
+  - C
+  explanation: Access recertification compares effective permissions with job needs.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0005
+  difficulty: easy
+  type: single
+  question: Which statement describes a least-privilege access account?
+  choices:
+  - id: A
+    text: It belongs to every security group for convenience
+    explanation: Incorrect. excessive rights.
+  - id: B
+    text: It holds only the rights its task requires
+    explanation: Correct. minimal scope and time.
+  - id: C
+    text: It never expires and is shared by the team
+    explanation: Incorrect. shared and permanent.
+  - id: D
+    text: It is always a member of Domain Admins
+    explanation: Incorrect. excessive rights.
+  answer:
+  - B
+  explanation: Least privilege applies to users, admins, services and applications.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0006
+  difficulty: easy
+  type: single
+  question: Which Active Directory prerequisite must exist before gMSAs can be created in a domain?
+  choices:
+  - id: A
+    text: A KDS root key
+    explanation: Correct. used to generate gMSA passwords.
+  - id: B
+    text: A public certificate from a third-party CA
+    explanation: Incorrect. not required for gMSAs.
+  - id: C
+    text: An Exchange organization in the forest
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: A dedicated RADIUS server
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: The Key Distribution Service root key (Add-KdsRootKey) enables domain controllers to compute gMSA passwords.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0007
+  difficulty: medium
+  type: single
+  question: A gMSA is created, but the service on SRV-APP02 fails to start with a logon error. SRV-APP01 works. What is the
+    MOST likely cause?
+  choices:
+  - id: A
+    text: gMSAs work only on a single server at a time
+    explanation: Incorrect. that describes standalone MSAs.
+  - id: B
+    text: SRV-APP02 is not allowed to retrieve the gMSA password
+    explanation: Correct. only listed principals can retrieve it.
+  - id: C
+    text: The service must be configured with the gMSA's password
+    explanation: Incorrect. the password field is left blank.
+  - id: D
+    text: gMSAs require Domain Admin membership to run services
+    explanation: Incorrect. they do not.
+  answer:
+  - B
+  explanation: Check PrincipalsAllowedToRetrieveManagedPassword and that the host has a fresh Kerberos ticket after group
+    changes.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0008
+  difficulty: medium
+  type: single
+  question: An employee moved from Finance to Marketing a year ago and still has Finance share access. Which process failure
+    caused this?
+  choices:
+  - id: A
+    text: The joiner process gave too few rights on day one
+    explanation: Incorrect. unrelated to old rights.
+  - id: B
+    text: The mover process did not remove old access
+    explanation: Correct. transfers must revoke prior rights.
+  - id: C
+    text: The leaver process deleted the account
+    explanation: Incorrect. the employee is still employed.
+  - id: D
+    text: The backup process failed
+    explanation: Incorrect. unrelated.
+  answer:
+  - B
+  explanation: Joiner-mover-leaver automation tied to HR events prevents privilege creep.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0009
+  difficulty: medium
+  type: single
+  question: Which attack is made much harder by using gMSAs instead of user accounts with static passwords for services?
+  choices:
+  - id: A
+    text: ARP spoofing on the local subnet
+    explanation: Incorrect. a network-layer attack.
+  - id: B
+    text: Kerberoasting service ticket cracking
+    explanation: Correct. long random passwords resist offline cracking.
+  - id: C
+    text: SQL injection against the web app
+    explanation: Incorrect. an application flaw.
+  - id: D
+    text: Physical theft of a workstation
+    explanation: Incorrect. unrelated.
+  answer:
+  - B
+  explanation: Service tickets for accounts with weak passwords can be cracked offline; gMSA passwords are long and random.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0010
+  difficulty: medium
+  type: single
+  question: A service account needs to read one database. It was added to the local Administrators group on the DB server
+    'to make it work'. What is the BEST fix?
+  choices:
+  - id: A
+    text: Grant only the database read permission needed
+    explanation: Correct. least privilege.
+  - id: B
+    text: Keep admin rights but rename the account
+    explanation: Incorrect. does not reduce rights.
+  - id: C
+    text: Add the account to Domain Admins for consistency
+    explanation: Incorrect. worse.
+  - id: D
+    text: Disable auditing for that account
+    explanation: Incorrect. removes visibility.
+  answer:
+  - A
+  explanation: Troubleshoot permissions precisely instead of granting broad admin rights.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0011
+  difficulty: medium
+  type: multiple
+  question: Which TWO practices help prevent privilege creep? (Choose two.)
+  choices:
+  - id: A
+    text: Adding users to groups without tickets
+    explanation: Incorrect. untracked access.
+  - id: B
+    text: Expiry dates on temporary access grants
+    explanation: Correct. access ends automatically.
+  - id: C
+    text: Copying a colleague's permissions for new hires
+    explanation: Incorrect. copies excess rights.
+  - id: D
+    text: Role-based baselines for each job function
+    explanation: Correct. defines expected access.
+  - id: E
+    text: Never reviewing nested group membership
+    explanation: Incorrect. hides effective access.
+  answer:
+  - B
+  - D
+  explanation: Roles, expirations and reviews of effective (nested) membership limit creep.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.cisecurity.org/controls
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0012
+  difficulty: medium
+  type: single
+  question: How should a Windows service be configured to run as a gMSA named svc-web?
+  choices:
+  - id: A
+    text: Account CORP\svc-web with a password from the admin
+    explanation: Incorrect. gMSA passwords are not known.
+  - id: B
+    text: LocalSystem with svc-web in the description
+    explanation: Incorrect. does not use the gMSA.
+  - id: C
+    text: Account svc-web@gmail.com with MFA
+    explanation: Incorrect. not a domain account.
+  - id: D
+    text: Account CORP\svc-web$ with a blank password
+    explanation: Correct. AD supplies the password.
+  answer:
+  - D
+  explanation: Install the gMSA on the host (Install-ADServiceAccount), test it (Test-ADServiceAccount), then set the service
+    logon.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0013
+  difficulty: medium
+  type: single
+  question: Why should accounts used for daily e-mail and browsing never have domain admin rights?
+  choices:
+  - id: A
+    text: Phishing or drive-by malware would gain domain-wide control
+    explanation: Correct. privilege multiplies impact.
+  - id: B
+    text: Domain admin accounts cannot open e-mail
+    explanation: Incorrect. they can, which is the problem.
+  - id: C
+    text: Browsers do not run under domain accounts
+    explanation: Incorrect. they do.
+  - id: D
+    text: It slows down e-mail delivery
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: Tiered administration keeps privileged credentials off exposed workstations.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.cisecurity.org/controls
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0014
+  difficulty: medium
+  type: single
+  question: What is just-in-time (JIT) privileged access?
+  choices:
+  - id: A
+    text: Privileges granted for a limited time on request
+    explanation: Correct. no standing admin rights.
+  - id: B
+    text: Granting admin rights to all new hires on day one
+    explanation: Incorrect. excessive.
+  - id: C
+    text: Scheduling password changes at midnight
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Delivering hardware just before it is needed
+    explanation: Incorrect. logistics.
+  answer:
+  - A
+  explanation: JIT and just-enough administration reduce the window and scope of privilege.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/207/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0015
+  difficulty: medium
+  type: single
+  question: An access review shows a user has effective rights to a payroll share through three nested groups. Why is reviewing
+    only direct membership insufficient?
+  choices:
+  - id: A
+    text: Nested groups always remove access
+    explanation: Incorrect. they add access.
+  - id: B
+    text: Direct membership shows all permissions automatically
+    explanation: Incorrect. it does not include nesting.
+  - id: C
+    text: Nested groups are not supported in AD
+    explanation: Incorrect. they are supported.
+  - id: D
+    text: Nested groups hide real effective access
+    explanation: Correct. direct views miss inherited rights.
+  answer:
+  - D
+  explanation: Reviews must evaluate effective permissions, including nesting and indirect grants.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit. Which conclusion is correct?
+  exhibit: |
+    PS> Get-ADServiceAccount svc-web -Properties PrincipalsAllowedToRetrieveManagedPassword
+    Name : svc-web
+    PrincipalsAllowedToRetrieveManagedPassword : {CN=GRP-WebHosts,OU=Groups,DC=corp,DC=example,DC=com}
+    PS> Get-ADGroupMember GRP-WebHosts | Select-Object Name
+    Name
+    ----
+    SRV-APP01$
+    SRV-APP02$
+    PS SRV-APP03> Test-ADServiceAccount svc-web
+    False
+  choices:
+  - id: A
+    text: The KDS root key is missing from the domain
+    explanation: Incorrect. gMSA creation succeeded and other hosts work.
+  - id: B
+    text: The gMSA password expired and must be reset manually
+    explanation: Incorrect. AD rotates it automatically.
+  - id: C
+    text: gMSAs cannot be used for IIS application pools
+    explanation: Incorrect. they can.
+  - id: D
+    text: SRV-APP03 is missing from the allowed retrieval group
+    explanation: Correct. it cannot get the password.
+  answer:
+  - D
+  explanation: Troubleshoot gMSA logon failures by checking retrieval principals, group membership refresh and encryption
+    types.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview
+  source: original
+  tags:
+  - exhibit
+- id: comptia-security-plus-sy0-801-3.2.d-q0017
+  difficulty: hard
+  type: single
+  question: An auditor finds 14 service accounts with passwords last set in 2016 and SPNs registered. What is the BEST remediation
+    plan?
+  choices:
+  - id: A
+    text: Disable logging on the service accounts
+    explanation: Incorrect. removes detection.
+  - id: B
+    text: Add the accounts to Protected Users without testing
+    explanation: Incorrect. may break services.
+  - id: C
+    text: Move them to gMSAs or rotate long random passwords
+    explanation: Correct. removes stale, crackable credentials.
+  - id: D
+    text: Rename the accounts to hide them
+    explanation: Incorrect. obscurity only.
+  answer:
+  - C
+  explanation: Old service passwords with SPNs are prime Kerberoasting targets; managed accounts eliminate the problem.
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO measures BEST limit damage if a helpdesk account is compromised? (Choose two.)
+  choices:
+  - id: A
+    text: Domain Admin membership for faster troubleshooting
+    explanation: Incorrect. excessive.
+  - id: B
+    text: Delegated reset rights scoped to user OUs only
+    explanation: Correct. no admin accounts or other rights.
+  - id: C
+    text: Rights to reset passwords on all accounts, including admins
+    explanation: Incorrect. allows escalation.
+  - id: D
+    text: No privileged group membership, plus MFA
+    explanation: Correct. limits rights and takeover.
+  - id: E
+    text: A shared helpdesk account for all staff
+    explanation: Incorrect. no accountability.
+  answer:
+  - B
+  - D
+  explanation: Scope delegation narrowly so a helpdesk compromise cannot escalate to admins.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.cisecurity.org/controls
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0019
+  difficulty: hard
+  type: single
+  question: A gMSA works on SRV-APP04 only after the server is rebooted, following its addition to the allowed group. Why?
+  choices:
+  - id: A
+    text: gMSA passwords rotate only at reboot
+    explanation: Incorrect. rotation is time-based.
+  - id: B
+    text: The KDS root key is created at reboot
+    explanation: Incorrect. it already existed.
+  - id: C
+    text: The host needed a new Kerberos ticket with the new group
+    explanation: Correct. group membership is in the computer's ticket.
+  - id: D
+    text: Services can run as gMSAs only after a BIOS update
+    explanation: Incorrect. unrelated.
+  answer:
+  - C
+  explanation: Group membership changes take effect when the computer obtains a new TGT (reboot or purge tickets).
+  references:
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0020
+  difficulty: hard
+  type: single
+  question: During an access review, a manager approves all access 'as is' without examining it, for 300 users. What is the
+    PRIMARY weakness?
+  choices:
+  - id: A
+    text: Access reviews should be done by end users themselves
+    explanation: Incorrect. users should not self-certify.
+  - id: B
+    text: Rubber-stamp reviews let privilege creep persist
+    explanation: Correct. reviews must be meaningful.
+  - id: C
+    text: The manager should have revoked all access
+    explanation: Incorrect. excessive and disruptive.
+  - id: D
+    text: Reviews are not required for least privilege
+    explanation: Incorrect. they are a key control.
+  answer:
+  - B
+  explanation: Effective reviews show context (last use, risk, role) and track revocations.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0021
+  difficulty: hard
+  type: single
+  question: A Kubernetes workload needs to read one secret. It currently uses the default service account with cluster-admin.
+    What is the BEST least-privilege fix?
+  choices:
+  - id: A
+    text: A dedicated service account with a Role for that one secret
+    explanation: Correct. scoped identity and permissions.
+  - id: B
+    text: Keep cluster-admin and add network policies
+    explanation: Incorrect. network controls don't reduce API rights.
+  - id: C
+    text: Use the node's root account instead
+    explanation: Incorrect. worse.
+  - id: D
+    text: Share the admin kubeconfig with the workload
+    explanation: Incorrect. excessive.
+  answer:
+  - A
+  explanation: 'Least privilege applies to machine identities: scoped service accounts and RBAC roles.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/190/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-3.2.d-q0022
+  difficulty: hard
+  type: single
+  question: Which approach BEST combines least privilege and accountability for server administrators?
+  choices:
+  - id: A
+    text: One shared 'Administrator' account with a strong password
+    explanation: Incorrect. no accountability.
+  - id: B
+    text: Permanent Domain Admin for all server staff
+    explanation: Incorrect. excessive standing privilege.
+  - id: C
+    text: Named accounts, JIT elevation via PAM, session logging
+    explanation: Correct. minimal standing rights plus traceability.
+  - id: D
+    text: Disabling audit logs to protect admin privacy
+    explanation: Incorrect. removes accountability.
+  answer:
+  - C
+  explanation: PAM solutions grant time-bound privileges and record sessions.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://www.cisecurity.org/controls
+  source: original
