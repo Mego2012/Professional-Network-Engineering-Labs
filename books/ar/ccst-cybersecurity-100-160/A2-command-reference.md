@@ -5,6 +5,7 @@
 **قبل أن تبدأ:**
 
 - **قاعدة أخلاقية وقانونية:** أدوات الفحص والالتقاط (Nmap وtcpdump وأدوات فحص الثغرات) تُستخدم **فقط** على أنظمة تملكها أو بتصريح مكتوب يحدد النطاق. الفحص غير المصرح به قد يكون جريمة، وقد يعطل أنظمة هشة.
+- عمود «القسم» يشير إلى القسم الذي يستخدم الأمر في شرحه أو أمثلته؛ والصف المعلّم «(أمر مكمّل)» أمر مفيد لموضوع ذلك القسم لكنه لا يرد في نصه، فجرّبه في المختبر.
 - ما بين `< >` قيمة تضعها أنت، و`[ ]` جزء اختياري. داخل الجداول تُكتب علامة الأنبوب بصيغة `\|`، وهي في الطرفية `|` عادية.
 - أوامر PowerShell الإدارية وأوامر `sudo` تحتاج صلاحيات مدير؛ نفذها بأقل صلاحيات ممكنة وفي المختبر أولاً.
 - كلمات المرور في أمثلة الإعداد قيمة مختبر `CHANGE_ME_LAB_ONLY`؛ في PowerShell استخدم `Get-Credential` أو `Read-Host -AsSecureString` بدل كتابة كلمة المرور في الأمر.
@@ -18,15 +19,15 @@
 | `netstat -ano` | الاتصالات والـ Ports المستمعة مع رقم العملية (PID) | [3.2](03-endpoint-security.md#topic-3.2) |
 | `tasklist /fi "PID eq <pid>"` | اسم العملية صاحبة رقم PID معين | [3.2](03-endpoint-security.md#topic-3.2) |
 | `nslookup <name> [server]` | استعلام DNS يدوي | [3.2](03-endpoint-security.md#topic-3.2) |
-| `tracert <host>` / `ping <host>` | تتبع المسار واختبار الوصول | [3.2](03-endpoint-security.md#topic-3.2) |
+| `tracert <host>` / `ping <host>` | تتبع المسار واختبار الوصول (رسائل ICMP) | [2.1](02-network-security-concepts.md#topic-2.1) (أمر مكمّل) |
 | `arp -a` | جدول ARP (مفيد لكشف تسميم ARP ولجمع الأدلة المتقلبة) | [2.1](02-network-security-concepts.md#topic-2.1) |
 | `netsh wlan show interfaces` | حالة الاتصال اللاسلكي ونوع المصادقة والتشفير | [2.4](02-network-security-concepts.md#topic-2.4) |
 | `Get-NetFirewallProfile` | حالة ملفات تعريف Firewall: Domain وPrivate وPublic | [3.1](03-endpoint-security.md#topic-3.1) |
-| `Get-NetTCPConnection -State Established` | الاتصالات القائمة في PowerShell | [3.2](03-endpoint-security.md#topic-3.2) |
+| `Get-NetTCPConnection -OwningProcess <pid>` / `-State Established` | اتصالات عملية معينة / الاتصالات القائمة في PowerShell | [3.2](03-endpoint-security.md#topic-3.2) |
 | `Get-CimInstance Win32_Process \| Select ProcessId,ParentProcessId,Name,CommandLine` | العمليات مع العملية الأم والـ CLI | [5.2](05-incident-handling.md#topic-5.2) |
-| `Get-ScheduledTask` | المهام المجدولة (فحص آليات الثبات) | [3.6](03-endpoint-security.md#topic-3.6) |
-| `manage-bde -status` | حالة تشفير BitLocker | [3.1](03-endpoint-security.md#topic-3.1) |
-| `whoami /priv` / `whoami /groups` | صلاحيات المستخدم الحالي ومجموعاته | [3.1](03-endpoint-security.md#topic-3.1) |
+| `Get-ScheduledTask` | المهام المجدولة (فحص آليات الثبات) | [5.2](05-incident-handling.md#topic-5.2) |
+| `manage-bde -status` | حالة تشفير BitLocker | [3.1](03-endpoint-security.md#topic-3.1) (أمر مكمّل) |
+| `whoami /priv` / `whoami /groups` | صلاحيات المستخدم الحالي ومجموعاته | [3.1](03-endpoint-security.md#topic-3.1) (أمر مكمّل) |
 
 ### A2.2 Windows: التحديثات والسجلات وDefender
 
@@ -41,7 +42,7 @@
 | `Get-WinEvent -FilterHashtable @{LogName='Security'; Id=1102}` | هل مُسح سجل التدقيق؟ | [3.5](03-endpoint-security.md#topic-3.5) |
 | `auditpol /get /category:*` | عرض Policy التدقيق الفعلية | [3.5](03-endpoint-security.md#topic-3.5) |
 | `Update-MpSignature` | تحديث توقيعات Microsoft Defender | [3.6](03-endpoint-security.md#topic-3.6) |
-| `Start-MpScan -ScanType QuickScan` / `FullScan` | فحص سريع / كامل | [3.6](03-endpoint-security.md#topic-3.6) |
+| `Start-MpScan -ScanType QuickScan` / `FullScan` | فحص سريع / كامل (FullScan مكمّل) | [3.6](03-endpoint-security.md#topic-3.6) |
 | `Start-MpScan -ScanType CustomScan -ScanPath <path>` | فحص مجلد محدد | [3.6](03-endpoint-security.md#topic-3.6) |
 | `Start-MpWDOScan` | فحص دون اتصال (يعيد تشغيل الجهاز) | [3.6](03-endpoint-security.md#topic-3.6) |
 | `Get-MpThreatDetection` / `Get-MpThreat` | ما اكتُشف وهل نجح الإجراء | [3.6](03-endpoint-security.md#topic-3.6) |
@@ -54,13 +55,13 @@
 
 | الأمر | الوظيفة | القسم |
 |---|---|---|
-| `ip a` / `ip r` | العناوين والـ Routing Table | [3.2](03-endpoint-security.md#topic-3.2) |
+| `ip a` / `ip r` | العناوين والـ Routing Table | [3.2](03-endpoint-security.md#topic-3.2) (أمر مكمّل) |
 | `ss -tulpn` | الـ Ports المستمعة والعمليات صاحبتها | [3.2](03-endpoint-security.md#topic-3.2) |
-| `dig <name> [type]` | استعلام DNS | [3.2](03-endpoint-security.md#topic-3.2) |
-| `sudo ufw status verbose` / `sudo firewall-cmd --list-all` | حالة الـ Firewall المضيفي | [3.1](03-endpoint-security.md#topic-3.1) |
+| `dig <name> [type]` | استعلام DNS | [4.1](04-vulnerability-and-risk-management.md#topic-4.1) |
+| `sudo ufw status verbose` / `sudo firewall-cmd --list-all` | حالة الـ Firewall المضيفي (الثاني مكمّل لتوزيعات Red Hat) | [3.1](03-endpoint-security.md#topic-3.1) |
 | `ls -l` / `chmod` / `chown` | عرض الصلاحيات وتعديلها | [3.1](03-endpoint-security.md#topic-3.1) |
-| `find / -perm -4000 -type f 2>/dev/null` | البحث عن ملفات SUID (مسارات رفع صلاحيات محتملة) | [3.1](03-endpoint-security.md#topic-3.1) |
-| `sudo -l` | ما يُسمح للمستخدم تنفيذه بـ sudo | [3.1](03-endpoint-security.md#topic-3.1) |
+| `find / -xdev -perm -4000 -type f 2>/dev/null` | البحث عن ملفات SUID (مسارات رفع صلاحيات محتملة) | [3.1](03-endpoint-security.md#topic-3.1) |
+| `sudo -l` | ما يُسمح للمستخدم تنفيذه بـ sudo | [3.1](03-endpoint-security.md#topic-3.1) (أمر مكمّل) |
 | `sudo apt update && sudo apt upgrade` / `sudo dnf upgrade` | تحديث الـ Packages | [3.4](03-endpoint-security.md#topic-3.4) |
 | `cat /var/run/reboot-required` | هل يلزم إعادة تشغيل بعد التحديث | [3.4](03-endpoint-security.md#topic-3.4) |
 | `sudo grep "Failed password" /var/log/auth.log` | محاولات SSH الفاشلة (في Red Hat: `/var/log/secure`) | [3.5](03-endpoint-security.md#topic-3.5) |
@@ -68,7 +69,7 @@
 | `ausearch -f /etc/shadow` / `aureport` | البحث في سجلات auditd وتلخيصها | [3.5](03-endpoint-security.md#topic-3.5) |
 | `sudo freshclam` | تحديث توقيعات ClamAV | [3.6](03-endpoint-security.md#topic-3.6) |
 | `clamscan -r -i --log=<file> <dir>` | فحص متكرر يعرض المصاب فقط مع سجل | [3.6](03-endpoint-security.md#topic-3.6) |
-| `sha256sum <file>` / `sha256sum -c SUMS` | حساب البصمة / التحقق منها | [1.4](01-essential-security-principles.md#topic-1.4) |
+| `sha256sum <file>` / `sha256sum -c SUMS` | حساب البصمة / التحقق منها | [1.4](01-essential-security-principles.md#topic-1.4) و[4.4](04-vulnerability-and-risk-management.md#topic-4.4) |
 | `tar -czf` / `tar -xzf` | أرشفة واستعادة للـ Backup واختبارها | [4.4](04-vulnerability-and-risk-management.md#topic-4.4) |
 | `dd if=<disk> of=<image> bs=4M conv=noerror,sync` | صورة قرص طبق الأصل (عبر حاجب كتابة) | [5.2](05-incident-handling.md#topic-5.2) |
 
@@ -76,13 +77,13 @@
 
 | الأمر | الوظيفة | القسم |
 |---|---|---|
-| `openssl rand -hex 32` | توليد قيمة عشوائية (مفتاح 256 بت) | [1.4](01-essential-security-principles.md#topic-1.4) |
+| `openssl rand -hex 32` | توليد قيمة عشوائية (مفتاح 256 بت) | [1.4](01-essential-security-principles.md#topic-1.4) (أمر مكمّل) |
 | `openssl enc -aes-256-cbc -pbkdf2 -salt -in f -out f.enc` | تشفير متماثل لملف | [1.4](01-essential-security-principles.md#topic-1.4) |
 | `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out key.pem` | توليد مفتاح خاص RSA | [1.4](01-essential-security-principles.md#topic-1.4) |
 | `openssl req -new -key key.pem -out req.csr` | إنشاء طلب توقيع شهادة (CSR) | [1.4](01-essential-security-principles.md#topic-1.4) |
 | `openssl x509 -in cert.pem -noout -text` | قراءة محتوى الشهادة (المُصدر، والصلاحية، والاستخدامات) | [1.4](01-essential-security-principles.md#topic-1.4) |
 | `openssl s_client -connect <host>:443 -servername <host>` | فحص اتصال TLS والشهادة التي يقدمها الـ Server | [1.4](01-essential-security-principles.md#topic-1.4) |
-| `openssl dgst -sha256 <file>` | بصمة SHA-256 | [1.4](01-essential-security-principles.md#topic-1.4) |
+| `openssl dgst -sha256 <file>` | بصمة SHA-256 | [1.4](01-essential-security-principles.md#topic-1.4) (أمر مكمّل) |
 
 ### A2.5 تحليل الشبكة وفحصها
 

@@ -116,7 +116,7 @@
 
 #### المجال 5.0 التعامل مع الحوادث
 
-- ☐ **5.1** — مراقبة الأحداث: SIEM وSOAR والتقاط الحزم والسجلات والأحداث المشبوهة والتصعيد · [القسم](05-incident-handling.md#topic-5.1) · [البنك](../../../questions/ccst-cybersecurity-100-160/5.1.yaml)
+- ☐ **5.1** — مراقبة الأحداث: SIEM وSOAR والتقاط الـ Packets والسجلات والأحداث المشبوهة والتصعيد · [القسم](05-incident-handling.md#topic-5.1) · [البنك](../../../questions/ccst-cybersecurity-100-160/5.1.yaml)
 - ☐ **5.2** — التحليل الجنائي والإسناد: Kill Chain وATT&CK ونموذج الماس وTTP ومصادر الأدلة وحفظها وتسلسل العهدة · [القسم](05-incident-handling.md#topic-5.2) · [البنك](../../../questions/ccst-cybersecurity-100-160/5.2.yaml)
 - ☐ **5.3** — GDPR وHIPAA وPCI DSS وFERPA وFISMA ومتطلبات الإبلاغ · [القسم](05-incident-handling.md#topic-5.3) · [البنك](../../../questions/ccst-cybersecurity-100-160/5.3.yaml)
 - ☐ **5.4** — عناصر السياسة والخطة والإجراءات ودورة الاستجابة وفق NIST SP 800-61 · [القسم](05-incident-handling.md#topic-5.4) · [البنك](../../../questions/ccst-cybersecurity-100-160/5.4.yaml)

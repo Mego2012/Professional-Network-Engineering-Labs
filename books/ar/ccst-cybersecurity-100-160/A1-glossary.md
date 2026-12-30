@@ -45,7 +45,7 @@
 | Chain of custody | — | تسلسل العهدة: سجل موثق لكل من تعامل مع الدليل ومتى وأين | [5.2](05-incident-handling.md#topic-5.2) |
 | CIA triad | — | ثالوث السرية والسلامة والتوافر | [1.1](01-essential-security-principles.md#topic-1.1) |
 | Command and Control | C2 | قناة يتحكم بها المهاجم في الأجهزة المصابة عن بعد | [5.2](05-incident-handling.md#topic-5.2) |
-| Common Vulnerabilities and Exposures | CVE | معرّف فريد للثغرة المعلنة بصيغة CVE-YYYY-NNNN | [4.2](04-vulnerability-and-risk-management.md#topic-4.2) |
+| Common Vulnerabilities and Exposures | CVE | معرّف فريد للثغرة المعلنة بصيغة CVE-YYYY-NNNN (الجزء الأخير أربعة أرقام أو أكثر) | [4.2](04-vulnerability-and-risk-management.md#topic-4.2) |
 | Common Vulnerability Scoring System | CVSS | درجة من 0 إلى 10 للخطورة التقنية للثغرة | [4.2](04-vulnerability-and-risk-management.md#topic-4.2) |
 | Compensating control | — | ضابط بديل حين يتعذر تطبيق الضابط الأساسي | [4.3](04-vulnerability-and-risk-management.md#topic-4.3) |
 | Containment / Eradication / Recovery | — | الاحتواء، والاستئصال، والتعافي: المرحلة الثالثة في دورة NIST | [5.4](05-incident-handling.md#topic-5.4) |
@@ -140,6 +140,6 @@
 | User Account Control | UAC | ميزة Windows تطلب تأكيداً قبل رفع الصلاحيات | [3.1](03-endpoint-security.md#topic-3.1) |
 | Virtual Private Network | VPN | نفق مشفر عبر شبكة غير موثوقة (Site-to-site أو Remote access) | [2.5](02-network-security-concepts.md#topic-2.5) |
 | Vulnerability management | — | دورة مستمرة: جرد، وتحديد، وأولوية، ومعالجة، وتحقق، وتقرير | [4.1](04-vulnerability-and-risk-management.md#topic-4.1) |
-| WPA2 / WPA3 | — | معايير أمن الشبكات اللاسلكية؛ WPA3 يستخدم SAE بدل PSK | [2.4](02-network-security-concepts.md#topic-2.4) |
+| WPA2 / WPA3 | — | معايير أمن الشبكات اللاسلكية؛ WPA3-Personal يستخدم SAE بدل مصادقة PSK في WPA2-Personal | [2.4](02-network-security-concepts.md#topic-2.4) |
 | Zero trust | — | الثقة الصفرية: لا ثقة ضمنية بالموقع؛ تحقق دائماً من كل طلب | [2.3](02-network-security-concepts.md#topic-2.3) |
 | Zero-day | — | ثغرة تُستغل قبل توفر تحديث يصلحها | [3.4](03-endpoint-security.md#topic-3.4) |
