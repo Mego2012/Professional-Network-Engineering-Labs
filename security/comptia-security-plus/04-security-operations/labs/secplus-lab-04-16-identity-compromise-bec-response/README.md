@@ -7,7 +7,7 @@
 | Level | 3 Advanced |
 | Difficulty | Advanced |
 | Estimated time | 330 minutes |
-| Platforms | Cloud (lab tenant) — the analysis runs on any PC with Python |
+| Platforms | VirtualBox, Hyper-V, VMware Workstation (responder VM) plus a lab cloud tenant — the analysis runs on any PC with Python |
 | Requirements | Python 3.10+; optional free developer/trial tenant (never production) with Microsoft Graph PowerShell and ExchangeOnlineManagement, or Keycloak from labs 04-04/04-11 |
 | Exam mapping | CompTIA Security+ SY0-801 — 4.1.k, 4.1.p, 4.5.a–k, 4.7.b, 4.7.d, 4.7.f, 4.7.g |
 | Validation status | The four analysis scripts were **executed** on the synthetic logs while writing the lab; that output is real. `Invoke-BecContainment.ps1` and `ca-policies.json` were **not** applied to any tenant (static review); verify cmdlet and property names against current vendor documentation before use |
