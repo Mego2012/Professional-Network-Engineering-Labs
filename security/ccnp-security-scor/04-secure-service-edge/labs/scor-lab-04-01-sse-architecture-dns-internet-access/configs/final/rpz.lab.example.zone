@@ -1,0 +1,15 @@
+; Response Policy Zone used by SSE-DNS. Each block maps to a Secure Access policy idea:
+;   NXDOMAIN (CNAME .)      -> "block" a security category (malware, phishing, C2)
+;   A 198.51.100.53         -> "block" with a block page (content category / destination list)
+$ORIGIN rpz.lab.example.
+$TTL 60
+@                       IN SOA localhost. hostmaster.example.com. 2026123001 3600 600 86400 60
+                        IN NS  localhost.
+; security categories
+malware.example.net     IN CNAME .
+x7f3kq9zt2.example.net  IN CNAME .
+; content category "Gambling" -> block page
+gambling.example.org    IN A 198.51.100.53
+*.gambling.example.org  IN A 198.51.100.53
+; destination list LAB-BLOCK
+phish.example.org       IN A 198.51.100.53

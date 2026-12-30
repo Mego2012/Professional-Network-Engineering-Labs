@@ -1,0 +1,41 @@
+id: scor-lab-04-01-sse-architecture-dns-internet-access
+title: "SSE architecture and DNS-layer Secure Internet Access: registered network, policy, anti-bypass and destination-list API"
+track: security
+module: ccnp-security-scor/04-secure-service-edge
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 4.1 Describe Security Service Edge (SSE) and Secure Access Service Edge (SASE)"
+  - "CCNP Security SCOR 350-701 v2.0: 4.2 Configure Cisco Secure Access Secure Internet Access"
+objectives:
+  - "scor-350-701-v2.0:4.1"
+  - "scor-350-701-v2.0:4.2"
+scope: exam
+platforms: [gns3, cml, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 and ISP (CML reference platform image or your own licensed image)"
+  - "Ubuntu Server 24.04 (free) for INT-DNS, SSE-DNS and WEB-EXT with unbound 1.19+ and nginx; Ubuntu or Alpine container for CL1 (dig, curl)"
+  - "Python 3.10+ with requests and pytest (free) for the destination-list API client and its local mock"
+  - "Optional: a Cisco Secure Access trial or Cisco dCloud/DevNet Secure Access demo, if available to you, to repeat the policy tasks in the real dashboard"
+summary: >-
+  Map SSE and SASE building blocks onto a small HQ, then build DNS-layer Internet security: identify the site as a
+  registered network by its egress IP, forward internal DNS to the policy resolver, enforce categories and a destination
+  list with a Response Policy Zone stand-in, stop DNS bypass on R1, and manage destination lists through a Python client
+  of the Secure Access Policies API tested against a local mock.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "HQ edge: PAT, DHCP, DNS anti-bypass ACLs"}
+  - {name: ISP, type: router, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Simulated Internet"}
+  - {name: SW1, type: switch, image: "GNS3 Ethernet switch / CML unmanaged switch", role: "USERS LAN 10.0.10.0/24"}
+  - {name: CL1, type: workstation, image: "Ubuntu 24.04 container (dig, curl)", role: "User 10.0.10.21 (DHCP)"}
+  - {name: INT-DNS, type: server, image: "Ubuntu Server 24.04 (unbound)", config: configs/final/INT-DNS-unbound.conf, role: "Internal forwarder 10.0.100.53"}
+  - {name: SSE-DNS, type: server, image: "Ubuntu Server 24.04 (unbound + nginx)", config: configs/final/SSE-DNS-unbound.conf, role: "Cloud DNS policy stand-in 198.51.100.53"}
+  - {name: WEB-EXT, type: server, image: "Ubuntu Server 24.04 (unbound + nginx)", config: configs/final/WEB-EXT-unbound.conf, role: "Internet DNS+web 192.0.2.80"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "ISP:GigabitEthernet0/0", subnet: "203.0.113.0/30"}
+  - {a: "R1:GigabitEthernet0/1", b: "SW1:port1", subnet: "10.0.10.0/24"}
+  - {a: "CL1:eth0", b: "SW1:port2", subnet: "10.0.10.0/24"}
+  - {a: "R1:GigabitEthernet0/2", b: "INT-DNS:eth0", subnet: "10.0.100.0/24"}
+  - {a: "ISP:GigabitEthernet0/1", b: "SSE-DNS:eth0", subnet: "198.51.100.0/24"}
+  - {a: "ISP:GigabitEthernet0/2", b: "WEB-EXT:eth0", subnet: "192.0.2.0/24"}
