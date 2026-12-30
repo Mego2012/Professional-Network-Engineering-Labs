@@ -1,0 +1,20 @@
+---
+# Lab 04-17 evidence-collection orchestration: one hunt definition run against every Linux host in the DMZ label.
+# Create in the Velociraptor GUI (Hunt Manager) or with the API; artifact names are from the built-in library.
+hunt:
+  description: "IR-2026-051 WEB01 web-shell scope check"
+  condition: {labels: ["dmz", "linux"]}
+  expires_hours: 24
+  artifacts:
+    - Linux.Sys.Pslist                   # volatile first: processes
+    - Linux.Network.Netstat              # connections
+    - Linux.Sys.Crontab                  # persistence
+    - Linux.Search.FileFinder:
+        SearchFilesGlob: "/var/www/**/*.php"
+        YaraRule: 'rule lab { strings: $a = "LAB-WEBSHELL-MARKER" condition: $a }'
+    - Linux.Search.FileFinder:
+        SearchFilesGlob: "/tmp/.*/**"
+  resource_limits: {cpu_limit_percent: 30, max_rows: 100000, timeout_seconds: 1800}
+  guardrails:
+    approval_required: true           # collection from production needs the incident lead's approval
+    notify: soc-oncall

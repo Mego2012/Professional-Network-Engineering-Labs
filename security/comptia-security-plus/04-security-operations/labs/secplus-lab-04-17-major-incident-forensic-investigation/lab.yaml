@@ -1,0 +1,54 @@
+id: secplus-lab-04-17-major-incident-forensic-investigation
+title: Capstone — Major Incident Forensic Investigation and Report
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: advanced
+estimated_time_minutes: 420
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.d Hardening targets (post-incident); 4.2.f Disposal/decommissioning (evidence media, retention)"
+  - "CompTIA Security+ SY0-801 — 4.6.d Orchestration (evidence collection across hosts)"
+  - "CompTIA Security+ SY0-801 — 4.7.a–4.7.h Incident response process, training, testing, root cause, threat hunting, digital forensics"
+  - "CompTIA Security+ SY0-801 — 4.8.a–4.8.f Data sources to support an investigation and log parsing"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.d"
+  - "comptia-security-plus-sy0-801:4.2.f"
+  - "comptia-security-plus-sy0-801:4.6.d"
+  - "comptia-security-plus-sy0-801:4.7.a"
+  - "comptia-security-plus-sy0-801:4.7.b"
+  - "comptia-security-plus-sy0-801:4.7.c"
+  - "comptia-security-plus-sy0-801:4.7.d"
+  - "comptia-security-plus-sy0-801:4.7.e"
+  - "comptia-security-plus-sy0-801:4.7.f"
+  - "comptia-security-plus-sy0-801:4.7.g"
+  - "comptia-security-plus-sy0-801:4.7.h"
+  - "comptia-security-plus-sy0-801:4.8.a"
+  - "comptia-security-plus-sy0-801:4.8.b"
+  - "comptia-security-plus-sy0-801:4.8.c"
+  - "comptia-security-plus-sy0-801:4.8.d"
+  - "comptia-security-plus-sy0-801:4.8.e"
+  - "comptia-security-plus-sy0-801:4.8.f"
+level: advanced
+requirements:
+  - "Linux VM (Ubuntu Server 24.04) with e2fsprogs (mkfs.ext4, debugfs) and Python 3.10+ for the image and timeline work (free)"
+  - "Optional: The Sleuth Kit and Autopsy (free) for a second-tool comparison; Velociraptor (free) for the orchestrated hunt"
+  - "The custody.py script from lab 04-12 for evidence hashing and chain of custody"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Capstone investigation of a compromised DMZ web server: acquire and hash a read-only ext4 evidence image, analyse
+  it without mounting, combine file-system metadata, web, auth, firewall, IDS, vulnerability-scan and volatile data into
+  a super timeline, scope lateral movement and data exfiltration with an orchestrated hunt, decide notification and legal
+  hold, write the incident report, and plan eradication, hardening and evidence disposal.
+nodes:
+  - {name: DFIR01, type: server, image: "Ubuntu Server 24.04 LTS + e2fsprogs + Python (+ Sleuth Kit, Velociraptor server)", role: "Forensic workstation",
+     config: configs/final/velociraptor-hunt.yaml}
+  - {name: WEB01, type: server, image: "Ubuntu Server 24.04 LTS + nginx + PHP (compromised, isolated)", role: "Evidence source"}
+  - {name: DB01, type: server, image: "Ubuntu Server 24.04 LTS + MariaDB", role: "Database reached from WEB01"}
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables)", role: "Firewall log source, containment"}
+  - {name: LAB-SW, type: switch, image: "Hypervisor internal network", role: "VLAN trunk"}
+links:
+  - {a: "FW01:ens4", b: "LAB-SW:port1", note: "802.1Q trunk for VLAN 110, 150, 160"}
+  - {a: "WEB01:ens3", b: "LAB-SW:port2", subnet: "10.0.150.0/24"}
+  - {a: "DB01:ens3", b: "LAB-SW:port3", subnet: "10.0.110.0/24"}
+  - {a: "DFIR01:ens3", b: "LAB-SW:port4", subnet: "10.0.160.0/24"}
