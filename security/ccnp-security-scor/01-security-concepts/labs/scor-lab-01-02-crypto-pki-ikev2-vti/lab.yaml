@@ -1,0 +1,37 @@
+id: scor-lab-01-02-crypto-pki-ikev2-vti
+title: Cryptography Building Blocks - Hashing, Two-Tier PKI, TLS 1.3 and an IKEv2 Static VTI with PSK and Certificates
+track: security
+module: ccnp-security-scor/01-security-concepts
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "Cisco 350-701 SCOR v2.0 — 1.5 cryptography components (hashing, encryption, PKI, TLS, IPsec, NAT-T, PSK, certificates, PQC)"
+  - "Cisco 350-701 SCOR v2.0 — 1.6 site-to-site VPN deployment types (virtual tunnel interfaces, standards-based IPsec)"
+objectives:
+  - "scor-350-701-v2.0:1.5"
+  - "scor-350-701-v2.0:1.6"
+level: fundamentals
+requirements:
+  - "Cisco Catalyst 8000V 17.x or CSR1000v 16.x+ (CML reference image or download with a Cisco service contract); CML-Free substitute IOL-XE"
+  - "Free path: two Ubuntu 24.04 VMs with strongSwan (strongswan-swanctl, charon-systemd) and a third Ubuntu VM as ISP router"
+  - "OpenSSL 3.x on the analyst VM for the PKI/TLS part (Ubuntu 24.04 ships 3.0; post-quantum groups need OpenSSL 3.5+)"
+  - "3 router nodes + 2 hosts - fits the CML-Free 5-node limit without the hosts on separate nodes"
+scope: exam
+platforms: [gns3, cml, eve-ng, virtualbox, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Build a root and issuing CA with OpenSSL, issue router and TLS server certificates, see hashing, HMAC and
+  signatures side by side, run a TLS 1.3 handshake, then build a route-based IKEv2 site-to-site VPN (static VTI,
+  AES-GCM-256, ECDH group 20/19, PFS) between HQ and a branch with a PSK, and move it to certificate authentication.
+nodes:
+  - {name: HQ-R1, type: router, image: "Catalyst 8000V 17.x", role: "HQ VPN head-end 203.0.113.2", config: configs/final/HQ-R1.cfg}
+  - {name: ISP, type: router, image: "Catalyst 8000V 17.x", role: "Simulated Internet", config: configs/final/ISP.cfg}
+  - {name: BR1-R1, type: router, image: "Catalyst 8000V 17.x", role: "Branch VPN router 198.51.100.2", config: configs/final/BR1-R1.cfg}
+  - {name: HQ-PC1, type: workstation, image: "Ubuntu 24.04 (OpenSSL 3, analyst/PKI host)", role: "HQ LAN host 10.0.10.10"}
+  - {name: BR1-PC1, type: workstation, image: "Alpine Linux", role: "Branch LAN host 10.1.10.10"}
+links:
+  - {a: "HQ-R1:GigabitEthernet1", b: "ISP:GigabitEthernet1", subnet: "203.0.113.0/30"}
+  - {a: "ISP:GigabitEthernet2", b: "BR1-R1:GigabitEthernet1", subnet: "198.51.100.0/30"}
+  - {a: "HQ-R1:GigabitEthernet2", b: "HQ-PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "BR1-R1:GigabitEthernet2", b: "BR1-PC1:eth0", subnet: "10.1.10.0/24"}
+  - {a: "HQ-R1:Tunnel0", b: "BR1-R1:Tunnel0", subnet: "10.255.0.0/30", note: "IKEv2/IPsec sVTI over the ISP"}
