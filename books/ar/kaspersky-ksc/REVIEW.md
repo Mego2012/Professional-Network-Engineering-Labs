@@ -6,9 +6,9 @@
 
 | الموضوع | المراجعة | التاريخ | التصحيحات والملاحظات | الحالة |
 |---|---|---|---|---|
-| prologue | بانتظار مراجع مستقل | — | التحقق من التواريخ: Administration Kit 8.0 ← KSC 9.0، KSC 10 SP1 (فبراير 2015)، KSC 11 (مارس 2019)، Kaspersky Next (2024)، قرار وزارة التجارة الأمريكية (20 يونيو 2024، البيع 20 يوليو، التحديثات 29 سبتمبر 2024)، EDR (2013) | pending |
-| 1.1 | بانتظار مراجع مستقل | — | جدول الـ Ports مأخوذ من صفحة «Ports used by Kaspersky Security Center» لإصدار 15.1 | pending |
-| 1.2 | بانتظار مراجع مستقل | — | — | pending |
+| prologue | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح واحد: حُذف ادعاء أن Kaspersky Next حوّل الـ License «نحو المستخدم بدل الجهاز» (غير موثق على صفحة المنتج) وحُدّثت قائمة المستويات (EDR Foundations/Optimum، XDR Optimum، EDR Expert، XDR Expert). تأكيد: Creeper/Reaper (أوائل السبعينيات)، Elk Cloner 1982، Brain 1986، Vienna/Jerusalem/Cascade 1987، يوجين كاسبرسكي وCascade 1989، Kaspersky Lab 1997، Concept 1995، Melissa 1999، ILOVEYOU 2000، Code Red/Nimda 2001، Slammer يناير وBlaster أغسطس 2003، Sasser 2004، Conficker 2008، Stuxnet 2010، Flame 2012، Equation 2015، WannaCry مايو/NotPetya يونيو 2017، مصطلح ETDR من Chuvakin 2013 وXDR نحو 2018، توجيه DHS 2017، تحذير BSI مارس 2022، قرار التجارة الأمريكية 20 يونيو 2024 (البيع 20 يوليو، التحديثات 29 سبتمبر)، KSC 10 SP1 (10.2.434) في 26 فبراير 2015 وKSC 11 (11.0.0.1131) في 14 مارس 2019 من صفحات technews الرسمية | reviewed |
+| 1.1 | مراجعة تقنية مستقلة | 2026-12-30 | أُكمل جدول الـ Ports وفق صفحة 158830 لإصدار 15.1: أُضيفت 15001/UDP (Multicast من نقطة التوزيع)، و17111، و19170 (Tunneling)، و13292/13294، و13296 (Prometheus)، و30522/30523 (FileTransferBridge)، و389/636، و22. تأكيد: 13000 TCP/UDP، و14000، و13291، و13299، و8060/8061، و8080، و13111/15111، و17000، و15000/UDP، و13295 للـ Push server، واتصال الثانوي بالرئيسي على 13000، واشتراك الـ Server الافتراضي في قاعدة الفعلي، وحد 10 GB لـ SQL Express | reviewed |
+| 1.2 | مراجعة تقنية مستقلة | 2026-12-30 | لا تصحيحات؛ تأكيد اسم القاعدة الافتراضي KAV والمجلد KLSHARE، ومسار الـ Web Console (8080 ← 13299)، وخطوات Quick Start Wizard، وعدم دعم KSC Linux للـ MMC وSQL Server، وصيغة أوامر New-NetFirewallRule وsqlcmd | reviewed |
 | 1.3 | بانتظار مراجع مستقل | — | — | pending |
 | 1.4 | بانتظار مراجع مستقل | — | — | pending |
 | 1.5 | بانتظار مراجع مستقل | — | حد 100 ملف تعريف وقواعد الأولوية من صفحة «Policy profiles» | pending |

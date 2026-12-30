@@ -41,6 +41,14 @@
 | 17000 | TCP (TLS) | Activation proxy | تفعيل التطبيقات من الأجهزة |
 | 15000 | UDP | الـ Network Agent على الجهاز | إشارات الإدارة من الـ Server أو نقطة التوزيع |
 | 13295 | TCP (TLS) | نقطة التوزيع | اتصالات الأجهزة عند عملها Push server |
+| 15001 | UDP | الـ Network Agent على الجهاز | طلبات Multicast من نقطة التوزيع |
+| 17111 | HTTPS | KSN Proxy على نقطة التوزيع | طلبات KSN عبر الـ Proxy |
+| 19170 | HTTPS (TLS) | الـ Administration Server | الـ Tunneling والاتصال عن بعد بالأجهزة المُدارة |
+| 13292 / 13294 | TCP (TLS) | الـ Administration Server | الأجهزة المحمولة / أجهزة حماية UEFI (عند إدارتها فقط) |
+| 13296 | TCP (TLS) | الـ Administration Server | نشر المقاييس لـ Prometheus |
+| 30522 / 30523 | TCP (localhost) | الـ Server والـ Agent | نقل التحديثات محلياً عبر FileTransferBridge |
+| 389 / 636 | LDAP / LDAP over TLS | Domain controller | استعلام الـ AD (اكتشاف الأجهزة والحسابات) |
+| 22 | SSH | جهاز Linux بلا Agent | التثبيت عن بعد على Linux |
 
 (القيم مطابقة لجدول «Ports used by Kaspersky Security Center» في مساعدة 15.1 وقت كتابة الكتاب؛ راجع الجدول الرسمي لإصدارك قبل أي طلب تغيير في الـ Firewall.)
 
