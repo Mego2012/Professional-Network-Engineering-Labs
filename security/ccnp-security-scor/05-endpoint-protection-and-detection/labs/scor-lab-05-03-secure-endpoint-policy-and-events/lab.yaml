@@ -1,0 +1,34 @@
+id: scor-lab-05-03-secure-endpoint-policy-and-events
+title: "Cisco Secure Endpoint fundamentals: groups, Protect vs Audit policies, engines, exclusions, and reading detection events"
+track: security
+module: ccnp-security-scor/05-endpoint-protection-and-detection
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 5.5 Configure endpoint antimalware protection using Cisco Secure Endpoint"
+  - "CCNP Security SCOR 350-701 v2.0: 5.6 Interpret Cisco Secure Endpoint malware detection events"
+objectives:
+  - "scor-350-701-v2.0:5.5"
+  - "scor-350-701-v2.0:5.6"
+scope: exam
+platforms: [vmware-workstation, virtualbox, hyper-v]
+validation_status: static-review
+requirements:
+  - "Python 3.10+ and pytest (free) for the event interpretation script"
+  - "Ubuntu 24.04 with ClamAV (free) for the open-source audit-versus-protect comparison"
+  - "Optional: Cisco Secure Endpoint evaluation or dCloud demo, if available to you, with one Windows 10/11 evaluation VM"
+summary: >-
+  Design Secure Endpoint groups and policies (Protect for production, Audit for a pilot), set modes for files, network,
+  malicious activity, exploit and script protection, add exclusions safely, deploy a connector with the EICAR test, and
+  interpret Threat Detected, Threat Quarantined, Executed Malware, Retrospective Detection and Vulnerable Application
+  events with a tested script and an open-source audit/protect analogue.
+nodes:
+  - {name: WIN-EP, type: workstation, image: "Windows 11 evaluation (Secure Endpoint connector, optional)", role: "Endpoint 10.0.10.51"}
+  - name: LNX-EP
+    type: workstation
+    image: "Ubuntu 24.04 (ClamAV, Python 3)"
+    config: scripts/interpret_events.py
+    role: "Endpoint + analysis 10.0.10.52"
+links:
+  - {a: "WIN-EP:eth0", b: "LNX-EP:eth0", subnet: "10.0.10.0/24"}
