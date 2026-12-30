@@ -1,0 +1,30 @@
+id: scor-lab-05-08-email-threat-defense-policy-remediation
+title: "Email Threat Defense policy and remediation: verdict-based automated actions, scan directions, safe senders and a broken inherited policy"
+track: security
+module: ccnp-security-scor/05-endpoint-protection-and-detection
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 5.7 Configure email security features with Cisco Security Email Threat Defense"
+objectives:
+  - "scor-350-701-v2.0:5.7"
+scope: exam
+platforms: [vmware-workstation, virtualbox, containerlab]
+validation_status: static-review
+requirements:
+  - "Python 3.10+, PyYAML and pytest (free) for the Maildir remediation engine"
+  - "Optional: Postfix + Dovecot mailbox from lab 05-04 to run the engine on a live Maildir"
+  - "Optional: Cisco Secure Email Threat Defense trial with a Microsoft 365 trial tenant, if available to you"
+summary: >-
+  Configure Email Threat Defense the way it is operated: visibility versus remediation mode, which directions are
+  scanned (inbound, outbound, internal), automated remediation per verdict, and safe-sender handling; reproduce it with
+  a tested Maildir remediation engine, then repair an inherited policy that misses an internal phishing message, lets
+  BEC through as a "safe sender" and throws newsletters in the trash.
+nodes:
+  - name: MAILHOST
+    type: server
+    image: "Ubuntu Server 24.04 (Dovecot Maildir, Python 3)"
+    config: scripts/remediate.py
+    role: "Mailbox + remediation engine 10.0.100.25"
+links: []
