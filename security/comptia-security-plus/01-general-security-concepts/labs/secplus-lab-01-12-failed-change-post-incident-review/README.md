@@ -83,9 +83,9 @@ addresses on LB01.
 |---|---|
 | [data/rfc-0611.yaml](data/rfc-0611.yaml) | The change as recorded |
 | [data/logs/](data/logs/change-tool.log) | `change-tool.log`, `lb01-haproxy.log`, `monitoring.log`, `git-reflog.txt` |
-| [configs/haproxy-rfc0611.cfg](configs/haproxy-rfc0611.cfg) | Configuration after RFC-0611 (outage) |
-| [configs/haproxy-hotfix.cfg](configs/haproxy-hotfix.cfg) | Configuration after the 19:04 hotfix (exposure) |
-| [configs/haproxy-final.cfg](configs/haproxy-final.cfg) | Corrected configuration (RFC-0614) |
+| [configs/haproxy-rfc0611.conf](configs/haproxy-rfc0611.conf) | Configuration after RFC-0611 (outage) |
+| [configs/haproxy-hotfix.conf](configs/haproxy-hotfix.conf) | Configuration after the 19:04 hotfix (exposure) |
+| [configs/haproxy-final.conf](configs/haproxy-final.conf) | Corrected configuration (RFC-0614) |
 | [scripts/timeline.py](scripts/timeline.py) | Merges the logs into one timeline |
 | [data/rfc-0614.yaml](data/rfc-0614.yaml) | Reference corrective RFC |
 
@@ -115,9 +115,9 @@ no trigger? `restart` at 17:30 on a business day?
 **Task 3 — Diff the configurations.**
 
 ```bash
-diff configs/haproxy-rfc0611.cfg configs/haproxy-hotfix.cfg
-diff configs/haproxy-rfc0611.cfg configs/haproxy-final.cfg
-sudo haproxy -c -f configs/haproxy-final.cfg      # on LB01 with real certificate paths
+diff configs/haproxy-rfc0611.conf configs/haproxy-hotfix.conf
+diff configs/haproxy-rfc0611.conf configs/haproxy-final.conf
+sudo haproxy -c -f configs/haproxy-final.conf      # on LB01 with real certificate paths
 ```
 
 Explain technically: `ssl-min-ver TLSv1.2` in `global` applies to **every** bind, including fe_pay (legacy
@@ -140,7 +140,7 @@ security event: the Internet-exposed settlement API must be investigated (who wa
 settled?) as a separate incident.
 
 **Task 7 — Corrective change.** Write RFC-0614 and lint it (compare with `data/rfc-0614.yaml`); the configuration
-is `configs/haproxy-final.cfg`: TLS 1.2 floor everywhere, a separate legacy listener restricted to the store
+is `configs/haproxy-final.conf`: TLS 1.2 floor everywhere, a separate legacy listener restricted to the store
 network with a documented, expiring risk exception (a **compensating control**), probe upgraded, reload instead
 of restart.
 
@@ -210,10 +210,10 @@ $ python3 ../secplus-lab-01-04-change-management-basics/scripts/change_check.py 
 RFC-0614  TLS 1.2 floor on LB01 with an isolated, time-limited legacy listener for store terminals  [normal]
   => READY: 0 blocking, 0 warning(s)
 
-$ for f in configs/haproxy-*.cfg; do haproxy -c -f "$f"; done     # certificate paths replaced by a lab cert
-haproxy-final.cfg: Configuration file is valid
-haproxy-hotfix.cfg: Configuration file is valid
-haproxy-rfc0611.cfg: Configuration file is valid
+$ for f in configs/haproxy-*.conf; do haproxy -c -f "$f"; done     # certificate paths replaced by a lab cert
+haproxy-final.conf: Configuration file is valid
+haproxy-hotfix.conf: Configuration file is valid
+haproxy-rfc0611.conf: Configuration file is valid
 ```
 
 All three configurations are *syntactically* valid — `haproxy -c` cannot tell you that a change breaks a legacy
@@ -252,7 +252,7 @@ Each finding below is a fault in process or configuration; decide the root cause
 - PIR with timeline (239 minutes payment impact, about 2 h 22 min of Internet exposure of the settlement API),
   root causes and corrective actions.
 - Corrective RFC [data/rfc-0614.yaml](data/rfc-0614.yaml) (READY) and configuration
-  [configs/haproxy-final.cfg](configs/haproxy-final.cfg).
+  [configs/haproxy-final.conf](configs/haproxy-final.conf).
 - Procedure changes: emergency criteria, no self-approval, rollback triggers in every RFC, protected branch with
   review, incident-time change logging, legacy-client inventory and an exception register with expiry dates.
 
