@@ -1,0 +1,551 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.4.u
+questions:
+- id: comptia-security-plus-sy0-801-2.4.u-q0001
+  difficulty: easy
+  type: single
+  question: Which situation describes a public object storage vulnerability?
+  choices:
+  - id: A
+    text: A bucket encrypted at rest and accessible only to one application role with logging enabled
+    explanation: Incorrect. Properly restricted.
+  - id: B
+    text: A database requiring MFA
+    explanation: Incorrect. Not object storage.
+  - id: C
+    text: A cloud bucket of customer files readable by anyone with the URL
+    explanation: Correct. Anonymous access exposes the data.
+  - id: D
+    text: A private file server in a locked room
+    explanation: Incorrect. Not public cloud storage.
+  answer:
+  - C
+  explanation: Misconfigured buckets have caused many large data exposures.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0002
+  difficulty: easy
+  type: single
+  question: Which cloud feature prevents buckets in an account from being made public by mistake?
+  choices:
+  - id: A
+    text: Faster storage tiers
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Larger storage quotas
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: An account-level public access block or prevention setting
+    explanation: Correct. Overrides permissive bucket settings.
+  - id: D
+    text: A bucket naming convention that uses the word "private" at the beginning of every name
+    explanation: Incorrect. Names do not control access.
+  answer:
+  - C
+  explanation: AWS Block Public Access, Azure anonymous access settings and Google public access prevention serve this purpose.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0003
+  difficulty: easy
+  type: single
+  question: Why are object storage buckets attractive to attackers who scan the internet?
+  choices:
+  - id: A
+    text: Exposed buckets can leak large data volumes without any exploit
+    explanation: Correct. No hacking skills are needed.
+  - id: B
+    text: Buckets require physical access
+    explanation: Incorrect. They are reachable online.
+  - id: C
+    text: Buckets always contain only public marketing images that the company intends to share widely
+    explanation: Incorrect. Many contain sensitive data.
+  - id: D
+    text: Buckets cannot be accessed over HTTPS
+    explanation: Incorrect. They can.
+  answer:
+  - A
+  explanation: Automated tools enumerate bucket names and test for anonymous access.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0004
+  difficulty: easy
+  type: single
+  question: Which control helps detect that a bucket became public?
+  choices:
+  - id: A
+    text: Longer bucket names
+    explanation: Incorrect. Irrelevant.
+  - id: B
+    text: A weekly reminder email asking cloud engineers whether they made any buckets public recently
+    explanation: Incorrect. Unreliable.
+  - id: C
+    text: Posture alerts on storage policy and ACL changes
+    explanation: Correct. Detects risky changes quickly.
+  - id: D
+    text: Disabling cloud audit logs
+    explanation: Incorrect. Removes visibility.
+  answer:
+  - C
+  explanation: CSPM tools and cloud-native config rules can alert or auto-remediate.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0005
+  difficulty: easy
+  type: single
+  question: What is a pre-signed URL in object storage?
+  choices:
+  - id: A
+    text: A URL printed on paper and signed by a manager to approve a new bucket request
+    explanation: Incorrect. Not the meaning.
+  - id: B
+    text: A permanent public link to every object in a bucket
+    explanation: Incorrect. Pre-signed URLs are scoped and expire.
+  - id: C
+    text: A DNS record
+    explanation: Incorrect. Not the meaning.
+  - id: D
+    text: A time-limited link granting access to a specific object
+    explanation: Correct. Gives temporary access without making the bucket public.
+  answer:
+  - D
+  explanation: Keep expiry short and treat pre-signed URLs as secrets while valid.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0006
+  difficulty: easy
+  type: single
+  question: Which data should never be stored in a publicly readable bucket?
+  choices:
+  - id: A
+    text: Personal data, backups and credentials
+    explanation: Correct. Sensitive data needs restricted access.
+  - id: B
+    text: Public press releases
+    explanation: Incorrect. Intended for the public.
+  - id: C
+    text: Images intended for the company's public website that anyone may view freely
+    explanation: Incorrect. Public content can be public.
+  - id: D
+    text: Open-source software releases
+    explanation: Incorrect. Intended for distribution.
+  answer:
+  - A
+  explanation: Classify data and separate public assets from private storage.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0007
+  difficulty: medium
+  type: multiple
+  question: A reviewer finds the bucket policy statement in the exhibit. Which TWO problems does it create? (Choose two.)
+  exhibit: |
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": ["s3:GetObject", "s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::corp-hr-exports", "arn:aws:s3:::corp-hr-exports/*"]
+    }
+  choices:
+  - id: A
+    text: The policy denies all access
+    explanation: Incorrect. It allows access.
+  - id: B
+    text: Only the HR team can access the bucket
+    explanation: Incorrect. Principal * means everyone.
+  - id: C
+    text: Anyone can download any object, including HR exports
+    explanation: Correct. Principal * with GetObject allows reads.
+  - id: D
+    text: Anyone can list the bucket's contents
+    explanation: Correct. Principal * with ListBucket allows enumeration.
+  - id: E
+    text: The policy requires MFA
+    explanation: Incorrect. No condition is present.
+  answer:
+  - C
+  - D
+  explanation: Remove the public statement, enable the account-level block and review access logs for downloads.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0008
+  difficulty: medium
+  type: single
+  question: A company hosts a static website from object storage and must allow public reads. Which design limits risk?
+  choices:
+  - id: A
+    text: Allowing public write access so editors can upload easily
+    explanation: Incorrect. Anyone could change the site.
+  - id: B
+    text: A dedicated bucket holding only site content, behind a CDN
+    explanation: Correct. Separates public content from other data.
+  - id: C
+    text: Disabling encryption
+    explanation: Incorrect. Not needed and weakens protection.
+  - id: D
+    text: Hosting the website from the same bucket that stores customer backups and log exports
+    explanation: Incorrect. Mixes public and private data.
+  answer:
+  - B
+  explanation: Origin access controls let the CDN read the bucket while direct access stays blocked.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0009
+  difficulty: medium
+  type: single
+  question: Why is public write access to a bucket especially dangerous?
+  choices:
+  - id: A
+    text: It prevents the owner from deleting objects
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Attackers can upload malware or replace hosted files
+    explanation: Correct. Integrity of served content is lost.
+  - id: C
+    text: It encrypts all objects automatically
+    explanation: Incorrect. Not true.
+  - id: D
+    text: It only lets users read the data stored in the bucket, which is a smaller risk than reading
+    explanation: Incorrect. Write is not read.
+  answer:
+  - B
+  explanation: Public write has been used to plant malicious scripts in websites that load assets from buckets.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0010
+  difficulty: medium
+  type: single
+  question: Which logging capability helps determine whether data in an exposed bucket was downloaded?
+  choices:
+  - id: A
+    text: Bucket name history
+    explanation: Incorrect. Not access data.
+  - id: B
+    text: Object-level access logs or data event logging
+    explanation: Correct. Records who read which objects.
+  - id: C
+    text: Billing reports that show the total monthly storage cost of the bucket in the account
+    explanation: Incorrect. Not detailed enough.
+  - id: D
+    text: Login banners
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Enable data access logging before an incident; without it, impact is hard to assess.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0011
+  difficulty: medium
+  type: single
+  question: A developer shares a pre-signed URL with a seven-day expiry in a public chat channel. What is the risk?
+  choices:
+  - id: A
+    text: The bucket becomes public permanently
+    explanation: Incorrect. Only the object, until expiry.
+  - id: B
+    text: The URL becomes invalid as soon as it is posted in any chat channel by design of the cloud service
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Pre-signed URLs can only be used by the creator
+    explanation: Incorrect. Anyone with the URL can use it.
+  - id: D
+    text: Anyone with the link can access the object until it expires
+    explanation: Correct. The URL works as a bearer credential.
+  answer:
+  - D
+  explanation: Use short expiry and share links through access-controlled channels.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0012
+  difficulty: medium
+  type: single
+  question: Which approach best prevents public object storage in all new cloud accounts?
+  choices:
+  - id: A
+    text: Allowing teams to opt out freely
+    explanation: Incorrect. Weakens control.
+  - id: B
+    text: Organization-wide guardrails enforcing public access blocks
+    explanation: Correct. Central policy applies to every account.
+  - id: C
+    text: Training each developer once and trusting them to configure every bucket correctly afterwards
+    explanation: Incorrect. Error-prone.
+  - id: D
+    text: Disabling storage services completely
+    explanation: Incorrect. Usually not practical.
+  answer:
+  - B
+  explanation: Exceptions for public sites should be reviewed and documented.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0013
+  difficulty: medium
+  type: single
+  question: Why do storage account access keys pose a risk similar to public buckets if leaked?
+  choices:
+  - id: A
+    text: They require MFA on each use
+    explanation: Incorrect. They do not.
+  - id: B
+    text: They only allow reading the storage account's display name in the cloud console page
+    explanation: Incorrect. Much more is possible.
+  - id: C
+    text: They expire every minute
+    explanation: Incorrect. Not by default.
+  - id: D
+    text: They grant full access to the storage account
+    explanation: Correct. Leaked keys bypass identity controls.
+  answer:
+  - D
+  explanation: Prefer identity-based access and SAS tokens with narrow scope; rotate keys regularly.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0014
+  difficulty: medium
+  type: single
+  question: A security researcher reports that a company's bucket is publicly listing files. What should the company do first?
+  choices:
+  - id: A
+    text: Delete all logs
+    explanation: Incorrect. Destroys evidence.
+  - id: B
+    text: Rename the bucket so the URL changes
+    explanation: Incorrect. Data may already be copied.
+  - id: C
+    text: Block public access, then assess exposure and logs
+    explanation: Correct. Contain first, then investigate.
+  - id: D
+    text: Ask the researcher to delete the screenshots and close the report without checking anything
+    explanation: Incorrect. Ignores the exposure.
+  answer:
+  - C
+  explanation: Notification obligations may apply if personal data was exposed.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0015
+  difficulty: medium
+  type: single
+  question: Which bucket setting helps protect against ransomware deleting or overwriting objects?
+  choices:
+  - id: A
+    text: Versioning with object lock (immutability)
+    explanation: Correct. Prevents deletion or modification for a retention period.
+  - id: B
+    text: Public read access so that copies are available to everyone on the internet as a backup
+    explanation: Incorrect. Exposes data.
+  - id: C
+    text: Shorter bucket names
+    explanation: Incorrect. Irrelevant.
+  - id: D
+    text: Disabling encryption
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Object lock in compliance mode cannot be shortened even by administrators.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0016
+  difficulty: hard
+  type: single
+  question: An investigation shows that a bucket was public for 18 months but access logging was disabled. What is the most
+    accurate conclusion about data exposure?
+  choices:
+  - id: A
+    text: Only the bucket owner could have accessed it
+    explanation: Incorrect. It was public.
+  - id: B
+    text: Exposure cannot be ruled out, so treat the data as compromised
+    explanation: Correct. Without logs, absence of access cannot be shown.
+  - id: C
+    text: The data is automatically safe after making the bucket private
+    explanation: Incorrect. Copies may exist.
+  - id: D
+    text: No data was accessed because there are no log entries showing any downloads from the bucket
+    explanation: Incorrect. Missing logs are not evidence of no access.
+  answer:
+  - B
+  explanation: Regulators often expect notification when exposure cannot be ruled out for personal data.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO conditions in a bucket policy best limit access to a company's private data? (Choose two.)
+  choices:
+  - id: A
+    text: Restricting principals to specific roles in the organization
+    explanation: Correct. Limits who can access.
+  - id: B
+    text: Requiring requests from specific network endpoints or VPCs
+    explanation: Correct. Limits where requests can come from.
+  - id: C
+    text: Allowing all actions for all users
+    explanation: Incorrect. Over-permissive.
+  - id: D
+    text: Allowing Principal "*" with no conditions
+    explanation: Incorrect. Makes the bucket public.
+  - id: E
+    text: Disabling TLS requirements
+    explanation: Incorrect. Allows cleartext.
+  answer:
+  - A
+  - B
+  explanation: Also require TLS (aws:SecureTransport or equivalent) and encryption for uploads.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0018
+  difficulty: hard
+  type: single
+  question: A third-party analytics vendor is given write access to a company bucket for uploading reports. Later the vendor's
+    credentials leak. What design reduces impact?
+  choices:
+  - id: A
+    text: A separate bucket with write-only, scoped access for the vendor
+    explanation: Correct. Limits the blast radius.
+  - id: B
+    text: Giving the vendor full administrator rights over all storage so it can fix any problem itself
+    explanation: Incorrect. Maximizes impact.
+  - id: C
+    text: Making the bucket public so the vendor needs no credentials
+    explanation: Incorrect. Exposes data.
+  - id: D
+    text: Sharing the company's root keys with the vendor
+    explanation: Incorrect. Very dangerous.
+  answer:
+  - A
+  explanation: Cross-account roles with external IDs are preferred over long-lived keys.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0019
+  difficulty: hard
+  type: single
+  question: Object storage hosts JavaScript files that a web application loads. The bucket is private but a misconfigured
+    CDN origin lets anyone upload through it. What attack results?
+  choices:
+  - id: A
+    text: A denial-of-service attack on the CDN's DNS servers worldwide that the attacker controls
+    explanation: Incorrect. Not described.
+  - id: B
+    text: Theft of the CDN's TLS certificate
+    explanation: Incorrect. Not described.
+  - id: C
+    text: A bluesnarfing attack
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Supply chain injection of malicious scripts into the site
+    explanation: Correct. Attackers can replace scripts that users load.
+  answer:
+  - D
+  explanation: Use SRI on script tags and restrict upload paths.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0020
+  difficulty: hard
+  type: single
+  question: Which metric best indicates the effectiveness of public object storage controls across an organization?
+  choices:
+  - id: A
+    text: Number of buckets created
+    explanation: Incorrect. Not exposure.
+  - id: B
+    text: Total storage capacity purchased this year across all cloud providers and regions
+    explanation: Incorrect. Not a security metric.
+  - id: C
+    text: Count of storage resources publicly reachable, and time to fix
+    explanation: Correct. Direct measure of exposure and response.
+  - id: D
+    text: Average object size
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - C
+  explanation: Track exceptions for intended public sites separately from unintended exposure.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0021
+  difficulty: hard
+  type: single
+  question: A team uses a public bucket to share large log files with a vendor because "the URL is hard to guess." Why is
+    this reasoning flawed?
+  choices:
+  - id: A
+    text: Vendors cannot download from public buckets
+    explanation: Incorrect. They can, as can anyone.
+  - id: B
+    text: Public buckets are hidden from search engines by law
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Hard-to-guess URLs are encrypted by the cloud provider and cannot be accessed without a key
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Bucket names can be enumerated and URLs leak through logs and referrers
+    explanation: Correct. Obscurity is not access control.
+  answer:
+  - D
+  explanation: Use authenticated access or short-lived pre-signed URLs instead.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.u-q0022
+  difficulty: hard
+  type: single
+  question: A cloud provider changes default settings so new buckets block public access. Why do organizations still need
+    checks?
+  choices:
+  - id: A
+    text: Older buckets and deliberate overrides may still be public
+    explanation: Correct. Defaults apply to new resources only.
+  - id: B
+    text: Checks are not possible in the cloud
+    explanation: Incorrect. They are possible.
+  - id: C
+    text: Provider defaults guarantee that no bucket in any account can ever become public again
+    explanation: Incorrect. Overrides are possible.
+  - id: D
+    text: Default changes delete public buckets
+    explanation: Incorrect. Not true.
+  answer:
+  - A
+  explanation: Combine secure defaults with continuous posture monitoring.
+  references:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
+  - https://learn.microsoft.com/en-us/azure/storage/blobs/anonymous-read-access-prevent
+  source: original
