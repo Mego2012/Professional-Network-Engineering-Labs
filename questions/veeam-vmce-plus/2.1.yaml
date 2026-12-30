@@ -1,0 +1,532 @@
+certification: veeam-vmce-plus
+topic: '2.1'
+questions:
+- id: veeam-vmce-plus-2.1-q0001
+  difficulty: easy
+  type: single
+  question: Which component of Veeam ONE 13 stores the data used to build reports and dashboards?
+  choices:
+  - id: A
+    text: The Veeam Backup & Replication configuration database
+    explanation: Incorrect. Veeam ONE has its own databases.
+  - id: B
+    text: A Microsoft Access file on the Client machine
+    explanation: Incorrect. No Access database is used.
+  - id: C
+    text: A PostgreSQL reporting database
+    explanation: Correct. From v13 report data lives in a PostgreSQL database.
+  - id: D
+    text: A SQLite file in the Web Services folder
+    explanation: Incorrect. Veeam ONE does not keep report data in SQLite.
+  answer:
+  - C
+  explanation: 'Veeam ONE 13 uses two databases: a SQL Server database for monitoring data and a PostgreSQL database for reporting
+    data.'
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/architecture.html
+  - https://helpcenter.veeam.com/docs/one/userguide/connection_to_postgresql.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0002
+  difficulty: easy
+  type: single
+  question: In which deployment type are the Veeam ONE Server, Web Services and Client installed on one machine?
+  choices:
+  - id: A
+    text: Advanced (distributed) deployment
+    explanation: Incorrect. Advanced deployment splits components across machines.
+  - id: B
+    text: Appliance-only deployment
+    explanation: Incorrect. Not a Veeam ONE deployment type.
+  - id: C
+    text: Remote collector deployment
+    explanation: Incorrect. Not a Veeam ONE deployment type.
+  - id: D
+    text: Typical (all-in-one) deployment
+    explanation: Correct. All components go on one machine.
+  answer:
+  - D
+  explanation: The typical scenario installs every component on one machine; the advanced scenario distributes them.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/typical_deployment.html
+  - https://helpcenter.veeam.com/docs/one/userguide/advanced_deployment.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0003
+  difficulty: easy
+  type: single
+  question: Which TCP port does a browser use by default to open the Veeam ONE Web Client?
+  choices:
+  - id: A
+    text: '1239'
+    explanation: Correct. The Web Client listens on HTTPS 1239 by default.
+  - id: B
+    text: '9392'
+    explanation: Incorrect. That is the VBR console port.
+  - id: C
+    text: '9898'
+    explanation: Incorrect. That is the Recovery Orchestrator UI port.
+  - id: D
+    text: '2805'
+    explanation: Incorrect. That port is used by VBR to send data to Veeam ONE.
+  answer:
+  - A
+  explanation: Veeam ONE Web Services publish the Web Client over HTTPS on TCP 1239 by default.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/ports.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0004
+  difficulty: easy
+  type: single
+  question: Which licence type lets you monitor up to 10 VBR-protected workloads without a licence file and without an expiry
+    date?
+  choices:
+  - id: A
+    text: Rental licence
+    explanation: Incorrect. Rental is a paid licence.
+  - id: B
+    text: Community Edition
+    explanation: Correct. Community Edition is free and does not expire.
+  - id: C
+    text: Evaluation licence
+    explanation: Incorrect. The evaluation licence expires after 30 days.
+  - id: D
+    text: NFR licence
+    explanation: Incorrect. NFR is a time-limited licence for partners and trainers.
+  answer:
+  - B
+  explanation: Veeam ONE Community Edition runs without a licence file, has no expiry date and is limited in size and features.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/license_types.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0005
+  difficulty: easy
+  type: single
+  question: Which SQL Server edition can Veeam ONE setup install for small environments, and what is its main limit?
+  choices:
+  - id: A
+    text: SQL Server Developer with a 30-day limit
+    explanation: Incorrect. Developer edition is not used for production.
+  - id: B
+    text: SQL Server Web edition with a 2 GB limit
+    explanation: Incorrect. Setup does not install Web edition.
+  - id: C
+    text: SQL Server Express with a 10 GB database size limit
+    explanation: Correct. Express is free and caps each database at 10 GB.
+  - id: D
+    text: SQL Server Standard edition with a four-core compute limit
+    explanation: Incorrect. Setup does not install Standard edition.
+  answer:
+  - C
+  explanation: Setup can install SQL Server Express (10 GB per database). Large environments should use a full edition.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/sql_server.html
+  - https://helpcenter.veeam.com/docs/one/userguide/system_requirements.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0006
+  difficulty: easy
+  type: single
+  question: What does the Veeam Analytics Service (formerly the Veeam ONE agent) do on a VBR server?
+  choices:
+  - id: A
+    text: Performs the backup data transfer for VBR jobs
+    explanation: Incorrect. Data transfer is done by VBR proxies.
+  - id: B
+    text: Hosts the Veeam ONE Web Client pages
+    explanation: Incorrect. The Web Client runs on Web Services.
+  - id: C
+    text: Replicates the Veeam ONE database to VBR
+    explanation: Incorrect. No database replication takes place.
+  - id: D
+    text: Collects VBR logs and runs remediation actions
+    explanation: Correct. The client side analyses logs and runs actions.
+  answer:
+  - D
+  explanation: The service runs in server mode on Veeam ONE and in client mode on VBR, where it collects logs for Intelligent
+    Diagnostics and executes remediation actions.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/veeam_analytics_service.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0007
+  difficulty: medium
+  type: single
+  question: You plan an advanced deployment with remote databases. Which statement about the PostgreSQL account is correct?
+  choices:
+  - id: A
+    text: It needs superuser rights to create and manage the reporting database
+    explanation: Correct. Setup needs superuser rights.
+  - id: B
+    text: It needs only CONNECT on an existing empty database
+    explanation: Incorrect. Setup creates the database and needs more rights.
+  - id: C
+    text: Windows authentication is mandatory for PostgreSQL
+    explanation: Incorrect. PostgreSQL authentication is used.
+  - id: D
+    text: PostgreSQL must run on the same machine as SQL Server
+    explanation: Incorrect. The servers can be separate.
+  answer:
+  - A
+  explanation: The account Veeam ONE uses to connect to the PostgreSQL server needs superuser privileges.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/connection_to_postgresql.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0008
+  difficulty: medium
+  type: single
+  question: A Veeam ONE server monitors 20 VBR servers. The minimum hardware is 4 cores and 8 GB RAM. What extra resources
+    does the guide add per VBR server?
+  choices:
+  - id: A
+    text: 10 GB disk per server and no CPU
+    explanation: Incorrect. The addition is CPU and memory.
+  - id: B
+    text: About 0.03 vCPU and 60 MB RAM per server
+    explanation: Correct. This is the documented per-server addition.
+  - id: C
+    text: 1 vCPU and 1 GB RAM per server
+    explanation: Incorrect. This is far more than documented.
+  - id: D
+    text: Nothing; the base size covers any number
+    explanation: Incorrect. Resources scale with monitored servers.
+  answer:
+  - B
+  explanation: System requirements add a small amount of CPU and memory for each connected VBR server.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/system_requirements.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0009
+  difficulty: medium
+  type: single
+  question: Which data collection mode collects VBR data only, without virtual infrastructure performance data?
+  choices:
+  - id: A
+    text: Large-scale virtual infrastructure
+    explanation: Incorrect. This mode also collects infrastructure data at 5-minute intervals.
+  - id: B
+    text: Hypervisor real-time mode
+    explanation: Incorrect. Not a Veeam ONE mode name.
+  - id: C
+    text: Veeam Backup Data Only
+    explanation: Correct. This mode collects only backup data.
+  - id: D
+    text: Veeam backup data and virtual infrastructure
+    explanation: Incorrect. This mode also collects virtual infrastructure data.
+  answer:
+  - C
+  explanation: Veeam ONE has three modes; Veeam Backup Data Only skips virtual infrastructure monitoring.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/data_collection_modes.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0010
+  difficulty: medium
+  type: single
+  question: Where do you change the data collection mode after installation?
+  choices:
+  - id: A
+    text: Web Client > Dashboards > Settings
+    explanation: Incorrect. Dashboards do not hold the mode.
+  - id: B
+    text: Windows Registry only, by hand
+    explanation: Incorrect. A supported tool exists.
+  - id: C
+    text: It cannot be changed; reinstall is needed
+    explanation: Incorrect. Reinstalling is not needed.
+  - id: D
+    text: Veeam ONE Settings Utility
+    explanation: Correct. The mode is changed in the Settings Utility.
+  answer:
+  - D
+  explanation: The Veeam ONE Settings Utility changes the data collection mode and other server settings.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/data_collection_modes.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0011
+  difficulty: medium
+  type: single
+  question: Which ports must be open from VBR servers to the Veeam ONE server so that VBR can send data?
+  choices:
+  - id: A
+    text: TCP 2805
+    explanation: Correct. VBR and Enterprise Manager use 2805 towards Veeam ONE.
+  - id: B
+    text: TCP 5432
+    explanation: Incorrect. That is PostgreSQL.
+  - id: C
+    text: TCP 1433
+    explanation: Incorrect. That is SQL Server.
+  - id: D
+    text: UDP 161
+    explanation: Incorrect. That is SNMP polling.
+  answer:
+  - A
+  explanation: VBR and Enterprise Manager connect to the Veeam ONE server on TCP 2805.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/ports.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0012
+  difficulty: medium
+  type: single
+  question: How many Veeam ONE servers can own the Veeam Analytics Service on one VBR server?
+  choices:
+  - id: A
+    text: Unlimited
+    explanation: Incorrect. Only one server owns it.
+  - id: B
+    text: One
+    explanation: Correct. A VBR server is managed by one Veeam ONE server.
+  - id: C
+    text: Two, in active/passive mode
+    explanation: Incorrect. Two servers cannot share it.
+  - id: D
+    text: Up to five
+    explanation: Incorrect. There is no such limit.
+  answer:
+  - B
+  explanation: A VBR server can be connected with Analytics Service to one Veeam ONE server only.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/veeam_analytics_service.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0013
+  difficulty: medium
+  type: single
+  question: Before adding a VBR server, why should you check reverse DNS (PTR) for it and for Veeam ONE?
+  choices:
+  - id: A
+    text: PTR records replace TLS certificates
+    explanation: Incorrect. DNS does not replace certificates.
+  - id: B
+    text: Only IPv6 environments need PTR
+    explanation: Incorrect. The need is not limited to IPv6.
+  - id: C
+    text: The Analytics Service needs name resolution in both directions
+    explanation: Correct. Two-way DNS is required.
+  - id: D
+    text: PTR records hold the licence information
+    explanation: Incorrect. Licences are not stored in DNS.
+  answer:
+  - C
+  explanation: Communication with the Analytics Service requires forward and reverse name resolution.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/veeam_analytics_service.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0014
+  difficulty: medium
+  type: multiple
+  question: Which statements about the Veeam ONE 13 monitoring and reporting databases are true? (Choose two.)
+  choices:
+  - id: A
+    text: Reporting data is kept in PostgreSQL
+    explanation: Correct. From v13 the reporting database is PostgreSQL.
+  - id: B
+    text: Both databases must be on SQL Server Express
+    explanation: Incorrect. Full editions and remote servers are supported.
+  - id: C
+    text: PostgreSQL replaces SQL Server entirely in v13
+    explanation: Incorrect. SQL Server is still used for monitoring data.
+  - id: D
+    text: Monitoring data stays on Microsoft SQL Server
+    explanation: Correct. The monitoring database is SQL Server.
+  answer:
+  - A
+  - D
+  explanation: Veeam ONE 13 splits monitoring data (SQL Server) and reporting data (PostgreSQL).
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/architecture.html
+  - https://helpcenter.veeam.com/docs/one/userguide/connection_to_postgresql.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0015
+  difficulty: medium
+  type: single
+  question: Which ports does Veeam ONE use to reach a Hyper-V host through WMI?
+  choices:
+  - id: A
+    text: TCP 135 and 445 plus dynamic RPC 49152-65535
+    explanation: Correct. WMI uses RPC endpoint mapper and dynamic ports.
+  - id: B
+    text: TCP 443 only
+    explanation: Incorrect. Hyper-V is not polled over HTTPS.
+  - id: C
+    text: TCP 22 only
+    explanation: Incorrect. SSH is for Linux guests.
+  - id: D
+    text: UDP 162 only
+    explanation: Incorrect. That is SNMP traps.
+  answer:
+  - A
+  explanation: Hyper-V hosts are reached over WMI; firewall rules for the dynamic RPC range are not created automatically.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/ports.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0016
+  difficulty: medium
+  type: single
+  question: A team installs Veeam ONE with the default real-time collection for vSphere. How often is performance data collected?
+  choices:
+  - id: A
+    text: Once per day at 03:00
+    explanation: Incorrect. That is the reporting data collection.
+  - id: B
+    text: Every 20 seconds
+    explanation: Correct. vSphere real-time data is collected every 20 s.
+  - id: C
+    text: Every 5 minutes
+    explanation: Incorrect. That is large-scale mode.
+  - id: D
+    text: Every hour
+    explanation: Incorrect. Too long for real-time.
+  answer:
+  - B
+  explanation: In the default mode vSphere data is collected at 20-second intervals (Hyper-V every 60 s).
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/data_collection_modes.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0017
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. Which change will let the installation continue?
+  exhibit: |
+    Target: DC01.corp.example.com (Windows Server 2025, AD DS role)
+    Setup: installation on a domain controller is not supported
+  choices:
+  - id: A
+    text: Change PostgreSQL to port 5433
+    explanation: Incorrect. Port number is not the problem.
+  - id: B
+    text: Install SQL Server Standard instead of Express
+    explanation: Incorrect. Edition is not the cause.
+  - id: C
+    text: Install Veeam ONE on a member server, not on the domain controller
+    explanation: Correct. Setup checks the server role.
+  - id: D
+    text: Grant the setup account Domain Admin rights
+    explanation: Incorrect. Rights are not the cause.
+  answer:
+  - C
+  explanation: The exhibit shows a domain controller as target. Install Veeam ONE on a member server.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/system_requirements.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0018
+  difficulty: hard
+  type: single
+  question: A company has 120 VBR servers and wants Veeam ONE with minimal load and no VM files collected. Which collection
+    mode fits best?
+  choices:
+  - id: A
+    text: Veeam backup data and virtual infrastructure
+    explanation: Incorrect. This mode is the heavier real-time mode.
+  - id: B
+    text: Veeam Backup Data Only
+    explanation: Incorrect. This mode drops virtual infrastructure monitoring entirely.
+  - id: C
+    text: Reporting-only mode
+    explanation: Incorrect. No such mode exists.
+  - id: D
+    text: Veeam backup data and large-scale virtual infrastructure
+    explanation: Correct. Collects at 5-minute intervals, no VM files.
+  answer:
+  - D
+  explanation: Large-scale mode collects virtual infrastructure data every 5 minutes and skips VM files.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/data_collection_modes.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0019
+  difficulty: hard
+  type: single
+  question: After moving the Web Services to MONWEB01, users get no response on https://monweb01:1239. Veeam ONE Server works.
+    What should you check first?
+  choices:
+  - id: A
+    text: Firewall and certificate for TCP 1239 on MONWEB01
+    explanation: Correct. The Web Client is published on that host.
+  - id: B
+    text: TCP 2805 on the VBR servers
+    explanation: Incorrect. 2805 is for VBR to Veeam ONE traffic.
+  - id: C
+    text: SNMP community on the hosts
+    explanation: Incorrect. SNMP is not involved.
+  - id: D
+    text: PostgreSQL superuser role
+    explanation: Incorrect. Database rights do not stop the web page loading.
+  answer:
+  - A
+  explanation: In a distributed deployment the Web Client is served from the Web Services host on TCP 1239.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/advanced_deployment.html
+  - https://helpcenter.veeam.com/docs/one/userguide/ports.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0020
+  difficulty: hard
+  type: single
+  question: You add a VBR 13 Linux appliance to Veeam ONE. Which port must be open to install the Analytics Service?
+  choices:
+  - id: A
+    text: UDP 137 on Veeam ONE
+    explanation: Incorrect. That is NetBIOS name service.
+  - id: B
+    text: TCP 443 on the VBR server
+    explanation: Correct. VBR 13.0.1+ and the appliance use 443 for this.
+  - id: C
+    text: TCP 22 (SSH) on the VBR server for the Linux shell
+    explanation: Incorrect. SSH is not used for this install.
+  - id: D
+    text: TCP 2714 on Veeam ONE
+    explanation: Incorrect. That is an internal port.
+  answer:
+  - B
+  explanation: For VBR 13.0.1 and later and the appliance, the Analytics Service is installed over TCP 443.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/ports.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0021
+  difficulty: hard
+  type: multiple
+  question: Which two statements about the Veeam ONE Community Edition are correct? (Choose two.)
+  choices:
+  - id: A
+    text: It includes deployment projects
+    explanation: Incorrect. Deployment projects are not available in Community Edition.
+  - id: B
+    text: It expires after 30 days
+    explanation: Incorrect. That is the evaluation licence.
+  - id: C
+    text: It does not need a licence file
+    explanation: Correct. Community Edition works without a file.
+  - id: D
+    text: It has a workload limit
+    explanation: Correct. The free edition is limited in size.
+  answer:
+  - C
+  - D
+  explanation: Community Edition is free, needs no licence file, has no expiry date, and has workload and feature limits.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/license_types.html
+  - https://helpcenter.veeam.com/docs/one/userguide/deployment_projects.html
+  source: original
+- id: veeam-vmce-plus-2.1-q0022
+  difficulty: hard
+  type: scenario
+  question: Refer to the exhibit. Why does Veeam ONE report that the reporting database is unavailable?
+  exhibit: |
+    MON01> Test-NetConnection pgs01.corp.example.com -Port 5432
+    TcpTestSucceeded : False
+    MON01> Test-NetConnection sql01.corp.example.com -Port 1433
+    TcpTestSucceeded : True
+  choices:
+  - id: A
+    text: SQL Server Browser is stopped on SQL01
+    explanation: Incorrect. The monitoring DB is reachable.
+  - id: B
+    text: Port 1239 is closed on MON01
+    explanation: Incorrect. 1239 is the Web Client port.
+  - id: C
+    text: The VBR server lacks a PTR record
+    explanation: Incorrect. DNS of VBR does not affect the reporting DB.
+  - id: D
+    text: The service account cannot reach PGS01 on TCP 5432
+    explanation: Correct. PostgreSQL listens on 5432 and it is blocked.
+  answer:
+  - D
+  explanation: The connection to PostgreSQL on TCP 5432 times out, so the reporting database cannot be used.
+  references:
+  - https://helpcenter.veeam.com/docs/one/userguide/connection_to_postgresql.html
+  - https://helpcenter.veeam.com/docs/one/userguide/ports.html
+  source: original
