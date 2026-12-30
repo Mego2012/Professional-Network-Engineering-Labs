@@ -1,0 +1,50 @@
+id: secplus-lab-04-16-identity-compromise-bec-response
+title: Identity Compromise and Business Email Compromise Response
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: advanced
+estimated_time_minutes: 330
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.k Content filtering; 4.1.p Email security (SPF, DKIM, DMARC, gateway)"
+  - "CompTIA Security+ SY0-801 — 4.5.a–4.5.k Identity and access management (provisioning, federation, MFA, passwordless, PAM, conditional access)"
+  - "CompTIA Security+ SY0-801 — 4.7.b Training; 4.7.d Testing (tabletop/simulation); 4.7.f Root cause analysis; 4.7.g Threat hunting"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.k"
+  - "comptia-security-plus-sy0-801:4.1.p"
+  - "comptia-security-plus-sy0-801:4.5.a"
+  - "comptia-security-plus-sy0-801:4.5.b"
+  - "comptia-security-plus-sy0-801:4.5.c"
+  - "comptia-security-plus-sy0-801:4.5.d"
+  - "comptia-security-plus-sy0-801:4.5.e"
+  - "comptia-security-plus-sy0-801:4.5.f"
+  - "comptia-security-plus-sy0-801:4.5.g"
+  - "comptia-security-plus-sy0-801:4.5.h"
+  - "comptia-security-plus-sy0-801:4.5.i"
+  - "comptia-security-plus-sy0-801:4.5.j"
+  - "comptia-security-plus-sy0-801:4.5.k"
+  - "comptia-security-plus-sy0-801:4.7.b"
+  - "comptia-security-plus-sy0-801:4.7.d"
+  - "comptia-security-plus-sy0-801:4.7.f"
+  - "comptia-security-plus-sy0-801:4.7.g"
+level: advanced
+requirements:
+  - "Python 3.10+ for the sign-in, mailbox-audit, header and tenant-posture analysis (core exercise runs on any PC)"
+  - "Optional: a free Microsoft 365 developer/trial or other lab tenant (never production) with Microsoft Graph PowerShell and ExchangeOnlineManagement"
+  - "Optional: Keycloak (lab 04-04/04-11) as an alternative IdP for the MFA and session-revocation steps"
+scope: exam
+platforms: [cloud]
+validation_status: static-review
+summary: >-
+  Investigate an enterprise identity compromise that turns into business email compromise: MFA fatigue, token replay
+  and legacy-protocol sign-ins in the IdP logs, hidden inbox rules, external forwarding and an OAuth consent in the
+  mailbox audit, and a lookalike-domain payment request that passes SPF, DKIM and DMARC. Contain with session revocation
+  and persistence removal, close 15 tenant control gaps, hunt for other victims and run the root-cause and training review.
+nodes:
+  - {name: IDP, type: cloud, image: "Lab identity tenant (placeholder 00000000-0000-0000-0000-000000000000)", role: "IdP sign-in and audit logs",
+     config: configs/final/ca-policies.json}
+  - {name: MAIL, type: cloud, image: "Lab mail service", role: "Mailbox audit, message trace, rules"}
+  - {name: ANALYST01, type: workstation, image: "Windows 11 Enterprise evaluation + PowerShell 7 + Python", role: "Responder workstation",
+     config: scripts/Invoke-BecContainment.ps1}
+links:
+  - {a: "ANALYST01:Ethernet0", b: "IDP:api", note: "HTTPS to the IdP admin/Graph API"}
+  - {a: "ANALYST01:Ethernet0", b: "MAIL:api", note: "HTTPS to the mail admin API"}
