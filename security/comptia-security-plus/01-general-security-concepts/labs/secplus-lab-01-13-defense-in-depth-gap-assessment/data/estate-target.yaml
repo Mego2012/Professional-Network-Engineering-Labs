@@ -1,0 +1,48 @@
+# Reference target state after the gap assessment (one defensible answer). Synthetic.
+assets:
+  - name: patient-records-db
+    cia_priority: [C, I]
+    access:
+      shared_accounts: []
+      standing_admins: 1
+      trust_model: "per-request: app service identity (mTLS) and JIT admin via PAM broker"
+      mfa: true
+    controls:
+      - {name: Named admin accounts via PAM broker, JIT 4h, layer: identity, category: technical, types: [preventive]}
+      - {name: MFA for all database administration, layer: identity, category: technical, types: [preventive]}
+      - {name: Host firewall - only app servers and PAM jump host, layer: network, category: technical, types: [preventive]}
+      - {name: Disk encryption (LUKS), layer: data, category: technical, types: [preventive]}
+      - {name: Nightly immutable backup with monthly restore test, layer: data, category: technical, types: [corrective], tested: true}
+      - {name: Database audit log to SIEM with alert rules, layer: host, category: technical, types: [detective], reviewed: true}
+      - {name: Quarterly privileged access review, layer: identity, category: operational, types: [detective, corrective]}
+      - {name: Data handling policy, layer: policy, category: managerial, types: [directive]}
+  - name: imaging-workstation
+    cia_priority: [A, I]
+    access:
+      shared_accounts: []
+      standing_admins: 1
+      trust_model: "per-user badge login (kiosk SSO) and microsegment allow list to PACS only"
+      mfa: true
+    controls:
+      - {name: Badge + PIN login per radiographer, layer: identity, category: technical, types: [preventive]}
+      - {name: Microsegment allow list to PACS only, layer: network, category: technical, types: [compensating, preventive],
+         compensates_for: "vendor forbids EDR on the OS - risk RA-2027-11 accepted by the medical director"}
+      - {name: Network sensor (Zeek) watching the imaging segment, layer: network, category: technical, types: [detective], reviewed: true}
+      - {name: Application allow list (vendor-approved), layer: host, category: technical, types: [preventive]}
+      - {name: Locked imaging room and CCTV, layer: physical, category: physical, types: [preventive, deterring, detective], reviewed: true}
+      - {name: Gold image and spare workstation, layer: data, category: operational, types: [corrective], tested: true}
+  - name: email
+    cia_priority: [C, I, A]
+    access:
+      shared_accounts: []
+      standing_admins: 1
+      trust_model: "SSO with conditional access"
+      mfa: true
+    controls:
+      - {name: MFA and conditional access, layer: identity, category: technical, types: [preventive]}
+      - {name: JIT role activation for mail admins, layer: identity, category: technical, types: [preventive]}
+      - {name: Secure email gateway, layer: network, category: technical, types: [preventive, detective]}
+      - {name: Phishing awareness training, layer: people, category: operational, types: [preventive, directive]}
+      - {name: Mailbox audit + SIEM alerting, layer: host, category: technical, types: [detective], reviewed: true}
+      - {name: Account compromise playbook, layer: policy, category: managerial, types: [corrective, directive]}
+      - {name: Retention and litigation hold backups, layer: data, category: technical, types: [corrective], tested: true}

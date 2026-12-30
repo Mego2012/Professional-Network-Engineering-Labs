@@ -1,0 +1,41 @@
+# Corp Example clinic group - control inventory per critical asset (as found). Synthetic.
+assets:
+  - name: patient-records-db
+    cia_priority: [C, I]
+    access:
+      shared_accounts: [dbadmin]
+      standing_admins: 6
+      trust_model: "anything in VLAN 100 may connect"
+      mfa: false
+    controls:
+      - {name: Disk encryption (LUKS), layer: data, category: technical, types: [preventive]}
+      - {name: Nightly backup, layer: data, category: technical, types: [corrective], tested: false}
+      - {name: Database audit log, layer: host, category: technical, types: [detective], reviewed: false}
+      - {name: Data handling policy, layer: policy, category: managerial, types: [directive]}
+  - name: imaging-workstation
+    cia_priority: [A, I]
+    access:
+      shared_accounts: [radiology]
+      standing_admins: 2
+      trust_model: "flat clinic LAN"
+      mfa: false
+    controls:
+      - {name: Vendor-locked OS (no EDR allowed), layer: host, category: technical, types: []}
+      - {name: Locked imaging room, layer: physical, category: physical, types: [preventive]}
+      - {name: Isolation VLAN with allow list, layer: network, category: technical, types: [compensating, preventive],
+         compensates_for: ""}
+  - name: email
+    cia_priority: [C, I, A]
+    access:
+      shared_accounts: []
+      standing_admins: 3
+      trust_model: "SSO with conditional access"
+      mfa: true
+    controls:
+      - {name: MFA and conditional access, layer: identity, category: technical, types: [preventive]}
+      - {name: Secure email gateway, layer: network, category: technical, types: [preventive, detective]}
+      - {name: Phishing awareness training, layer: people, category: operational, types: [preventive, directive]}
+      - {name: Mailbox audit + SIEM alerting, layer: host, category: technical, types: [detective], reviewed: true}
+      - {name: Account compromise playbook, layer: policy, category: managerial, types: [corrective, directive]}
+      - {name: Retention and litigation hold backups, layer: data, category: technical, types: [corrective], tested: true}
+      - {name: "Banner: external sender warning", layer: people, category: technical, types: [deterring, directive]}
