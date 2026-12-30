@@ -1,0 +1,573 @@
+certification: comptia-security-plus-sy0-801
+topic: 1.2.b
+questions:
+- id: comptia-security-plus-sy0-801-1.2.b-q0001
+  difficulty: easy
+  type: single
+  question: An application allow list on servers permits only signed binaries from approved publishers. What happens to an
+    unapproved executable?
+  choices:
+  - id: A
+    text: It is blocked by default
+    explanation: Correct. allow lists deny anything not explicitly permitted.
+  - id: B
+    text: It runs but generates a warning for the user to acknowledge
+    explanation: Incorrect. that describes a monitor-only or warn mode, not an enforced allow list.
+  - id: C
+    text: It runs unless it appears on a separate deny list
+    explanation: Incorrect. that is deny-list behavior.
+  - id: D
+    text: It is uploaded to the vendor for reputation scoring before running
+    explanation: Incorrect. reputation lookup is a different feature.
+  answer:
+  - A
+  explanation: Allow lists are default-deny; deny lists are default-allow with explicit blocks. Changes to either must account
+    for legitimate software.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/167/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0002
+  difficulty: easy
+  type: single
+  question: Which change is MOST likely to require a service restart rather than a configuration reload?
+  choices:
+  - id: A
+    text: Adding a new virtual host to an nginx configuration file
+    explanation: Incorrect. nginx can reload configuration gracefully.
+  - id: B
+    text: Changing a log verbosity setting that supports hot reload
+    explanation: Incorrect. hot-reloadable settings avoid restarts.
+  - id: C
+    text: Editing a firewall object group on a stateful firewall
+    explanation: Incorrect. most firewalls apply rule changes without restarting.
+  - id: D
+    text: Upgrading the service binary to a new version
+    explanation: Correct. the running process must be replaced.
+  answer:
+  - D
+  explanation: Restarts drop sessions and cause downtime; plan for them in the window and communicate expected interruption.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0003
+  difficulty: easy
+  type: single
+  question: Which term describes systems that depend on outdated software that can no longer be updated or that requires old
+    protocols?
+  choices:
+  - id: A
+    text: Microservices
+    explanation: Incorrect. small, independently deployable services, usually modern.
+  - id: B
+    text: Serverless functions
+    explanation: Incorrect. managed, event-driven code.
+  - id: C
+    text: Containerized workloads
+    explanation: Incorrect. packaging technology, not a statement of age.
+  - id: D
+    text: Legacy applications
+    explanation: Correct. old software that constrains security changes.
+  answer:
+  - D
+  explanation: Legacy applications often block upgrades (for example, they need TLS 1.0 or SMBv1) and need compensating controls
+    and careful change testing.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/52/r2/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0004
+  difficulty: easy
+  type: single
+  question: A change to the DNS servers unexpectedly breaks authentication across the domain. What technical implication was
+    overlooked?
+  choices:
+  - id: A
+    text: Allow lists
+    explanation: Incorrect. no allow list change was involved.
+  - id: B
+    text: Dependencies
+    explanation: Correct. authentication depends on DNS for locating domain controllers.
+  - id: C
+    text: Restricted activities
+    explanation: Incorrect. the change itself was not a restricted action.
+  - id: D
+    text: Version control
+    explanation: Incorrect. history tracking does not reveal service dependencies.
+  answer:
+  - B
+  explanation: Map dependencies such as DNS, NTP, authentication, databases and monitoring before changing shared infrastructure.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0005
+  difficulty: easy
+  type: single
+  question: Which item is a typical restricted activity that requires additional approval during a change?
+  choices:
+  - id: A
+    text: Reading the current configuration to plan the change
+    explanation: Incorrect. read-only inspection is normal preparation.
+  - id: B
+    text: Updating the change ticket with progress notes
+    explanation: Incorrect. documentation is expected, not restricted.
+  - id: C
+    text: Notifying stakeholders that the window has started
+    explanation: Incorrect. communication is expected.
+  - id: D
+    text: Disabling EDR or audit logging on production servers
+    explanation: Correct. it removes security visibility.
+  answer:
+  - D
+  explanation: 'Restricted activities are high-risk actions that need explicit approval or may happen only in defined windows:
+    disabling security tools, flushing rules, changing root keys.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0006
+  difficulty: easy
+  type: single
+  question: What is the main purpose of telling users about planned downtime before a change?
+  choices:
+  - id: A
+    text: To let them plan around the interruption
+    explanation: Correct. communication reduces business impact.
+  - id: B
+    text: To make the change technically succeed
+    explanation: Incorrect. notice does not affect the technical outcome.
+  - id: C
+    text: To transfer responsibility for failure to users
+    explanation: Incorrect. responsibility stays with the change owner.
+  - id: D
+    text: To avoid having to create a backout plan
+    explanation: Incorrect. backout plans are still required.
+  answer:
+  - A
+  explanation: Downtime is a technical implication with business impact; it must be estimated, scheduled and communicated.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0007
+  difficulty: medium
+  type: single
+  question: A team moves a web server from a deny list (block known bad IPs) to an allow list (only partner IPs). Which risk
+    must the change plan address MOST?
+  choices:
+  - id: A
+    text: Known malicious IP addresses will be allowed through
+    explanation: Incorrect. allow lists still block anything not listed.
+  - id: B
+    text: The web server will need a new TLS certificate
+    explanation: Incorrect. an IP list change does not affect certificates.
+  - id: C
+    text: Logging will automatically be disabled by the firewall
+    explanation: Incorrect. lists do not disable logging.
+  - id: D
+    text: Legitimate partners missing from the list get blocked
+    explanation: Correct. allow lists fail closed for anything not listed.
+  answer:
+  - D
+  explanation: Allow lists improve security but increase the chance of blocking legitimate traffic; inventory sources and
+    test before cutover.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0008
+  difficulty: medium
+  type: single
+  question: After a database server's TLS settings are changed, the database is healthy but a reporting application keeps
+    failing until it is restarted. What does this show?
+  choices:
+  - id: A
+    text: The database change must be rolled back immediately
+    explanation: Incorrect. the database works; the app needs a restart.
+  - id: B
+    text: The app caches connections and needs its own restart
+    explanation: Correct. dependent applications may hold stale state.
+  - id: C
+    text: TLS cannot be used on database connections
+    explanation: Incorrect. TLS works once the app reconnects.
+  - id: D
+    text: The reporting app is malicious and should be removed
+    explanation: Incorrect. nothing indicates malice.
+  answer:
+  - B
+  explanation: Plan application restarts for dependents when infrastructure changes affect cached connections or credentials.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0009
+  difficulty: medium
+  type: single
+  question: A firewall change replaces 'permit any' with a default-deny rule set. Which preparation BEST reduces the chance
+    of unexpected outages?
+  choices:
+  - id: A
+    text: Analyze flow logs to build the allow rules first
+    explanation: Correct. real traffic data reveals required flows.
+  - id: B
+    text: Apply the change during business hours so users report problems quickly
+    explanation: Incorrect. this maximizes impact.
+  - id: C
+    text: Rely on the vendor's default application templates
+    explanation: Incorrect. templates do not know local flows.
+  - id: D
+    text: Skip testing because default-deny is a best practice
+    explanation: Incorrect. best practices still need testing.
+  answer:
+  - A
+  explanation: Moving to default-deny requires discovering legitimate flows (logs, dependency maps) and staging the cutover
+    with monitoring and a backout.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0010
+  difficulty: medium
+  type: single
+  question: Which practice minimizes downtime when patching a three-node web cluster behind a load balancer?
+  choices:
+  - id: A
+    text: A rolling update, draining one node at a time
+    explanation: Correct. the service stays up while each node is patched.
+  - id: B
+    text: Patching all three nodes at once to finish faster
+    explanation: Incorrect. this causes a full outage.
+  - id: C
+    text: Disabling the load balancer health checks during patching
+    explanation: Incorrect. health checks prevent traffic to broken nodes.
+  - id: D
+    text: Delaying patches until the hardware is replaced
+    explanation: Incorrect. this leaves vulnerabilities open.
+  answer:
+  - A
+  explanation: Rolling changes with connection draining and health checks avoid downtime for redundant services.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0011
+  difficulty: medium
+  type: single
+  question: A legacy manufacturing application requires SMBv1, and the change plan disables SMBv1 domain-wide. What is the
+    BEST approach?
+  choices:
+  - id: A
+    text: Cancel the change and keep SMBv1 enabled everywhere
+    explanation: Incorrect. this leaves the whole domain exposed.
+  - id: B
+    text: Isolate the legacy host, keep SMBv1 only there, and disable it elsewhere
+    explanation: Correct. this limits exposure while keeping the app running.
+  - id: C
+    text: Disable SMBv1 everywhere and accept that production stops
+    explanation: Incorrect. unplanned business impact is not acceptable.
+  - id: D
+    text: Upgrade the manufacturing app overnight without testing
+    explanation: Incorrect. untested upgrades of legacy apps are high risk.
+  answer:
+  - B
+  explanation: Legacy dependencies need targeted exceptions with compensating controls such as segmentation, while the rest
+    of the environment is hardened.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/82/r3/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0012
+  difficulty: medium
+  type: multiple
+  question: Which TWO actions are commonly treated as restricted activities in change procedures? (Choose two.)
+  choices:
+  - id: A
+    text: Replacing a root or issuing CA certificate
+    explanation: Correct. trust anchors affect every dependent system.
+  - id: B
+    text: Viewing interface counters on a switch
+    explanation: Incorrect. read-only monitoring.
+  - id: C
+    text: Flushing all rules from a perimeter firewall
+    explanation: Correct. this can expose or disconnect the network.
+  - id: D
+    text: Opening a ticket in the service desk
+    explanation: Incorrect. normal process step.
+  - id: E
+    text: Reading vendor release notes
+    explanation: Incorrect. preparation activity.
+  answer:
+  - A
+  - C
+  explanation: Restricted activities need explicit approval, extra review or dual control because their impact is large.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0013
+  difficulty: medium
+  type: single
+  question: Why should a change plan distinguish between 'systemctl reload' and 'systemctl restart' for a web service?
+  choices:
+  - id: A
+    text: Reload applies changes permanently while restart applies them temporarily
+    explanation: Incorrect. both apply the current configuration.
+  - id: B
+    text: Reload re-reads config without dropping sessions; restart drops them
+    explanation: Correct. the impact on users differs.
+  - id: C
+    text: Restart validates configuration syntax and reload does not
+    explanation: Incorrect. neither guarantees validation; test separately.
+  - id: D
+    text: Reload requires root privileges while restart does not
+    explanation: Incorrect. both usually require privileges.
+  answer:
+  - B
+  explanation: Graceful reloads avoid downtime when supported; plan restarts only when needed and inside the window.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0014
+  difficulty: medium
+  type: single
+  question: During a change, an engineer adds a temporary 'permit any any' rule to troubleshoot. What is the main security
+    implication?
+  choices:
+  - id: A
+    text: The firewall will automatically remove the rule after one hour
+    explanation: Incorrect. most firewalls do not expire rules by default.
+  - id: B
+    text: The rule improves security by allowing better monitoring
+    explanation: Incorrect. broad permits reduce security.
+  - id: C
+    text: The rule has no effect because deny rules always win
+    explanation: Incorrect. rule order determines effect.
+  - id: D
+    text: A temporary broad rule may stay and create exposure
+    explanation: Correct. temporary changes are often forgotten.
+  answer:
+  - D
+  explanation: Temporary rules should be avoided or time-limited, documented, and verified as removed at change closure.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0015
+  difficulty: medium
+  type: single
+  question: Which dependency is MOST often overlooked when changing the time source for servers?
+  choices:
+  - id: A
+    text: Kerberos authentication and certificate validity checks
+    explanation: Correct. both rely on accurate time.
+  - id: B
+    text: The color scheme of the monitoring dashboard
+    explanation: Incorrect. unrelated to time.
+  - id: C
+    text: The number of CPU cores in each server
+    explanation: Incorrect. unrelated to time.
+  - id: D
+    text: The physical location of the backup tapes
+    explanation: Incorrect. unrelated to time.
+  answer:
+  - A
+  explanation: Kerberos tolerates only small clock skew and TLS checks certificate validity dates; time changes can break
+    logins and connections.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5905
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit from an nftables change. Which result should the change owner expect after applying it?
+  exhibit: |
+    table inet filter {
+      set admin_v4 { type ipv4_addr; elements = { 10.20.0.10, 10.20.0.11 } }
+      chain input {
+        type filter hook input priority 0; policy drop;
+        ct state established,related accept
+        iif lo accept
+        ip saddr @admin_v4 tcp dport 22 accept
+        ip saddr 10.20.30.0/24 tcp dport 2049 accept
+      }
+    }
+  choices:
+  - id: A
+    text: All NFS clients keep access because established flows are always permitted
+    explanation: Incorrect. only already-established sessions survive; new ones from other subnets drop.
+  - id: B
+    text: NFS clients outside 10.20.30.0/24 lose access to TCP 2049
+    explanation: Correct. the default policy is drop and only that subnet is allowed.
+  - id: C
+    text: SSH is blocked for everyone because it is not mentioned
+    explanation: Incorrect. SSH from the admin set is explicitly accepted.
+  - id: D
+    text: The ruleset fails to load because the default policy is drop
+    explanation: Incorrect. drop is a valid policy.
+  answer:
+  - B
+  explanation: Moving to an allow list changes behavior for every unlisted source. Check dependencies such as month-end batch
+    hosts that mount NFS from another subnet.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+  tags:
+  - exhibit
+- id: comptia-security-plus-sy0-801-1.2.b-q0017
+  difficulty: hard
+  type: single
+  question: A change upgrades an identity provider and is planned with 30 minutes of downtime. Which dependency analysis finding
+    should change the plan MOST?
+  choices:
+  - id: A
+    text: The admin console will show a new logo after the upgrade
+    explanation: Incorrect. cosmetic changes do not affect the plan.
+  - id: B
+    text: Help-desk staff need a refresher on password resets
+    explanation: Incorrect. useful, but not a plan-changing dependency.
+  - id: C
+    text: A 24x7 clinical app has no local fallback login
+    explanation: Correct. downtime would stop patient-care workflows.
+  - id: D
+    text: Release notes mention improved logging fields
+    explanation: Incorrect. improved logging is not a risk.
+  answer:
+  - C
+  explanation: Critical dependencies may require a different window, a high-availability approach or a tested fallback before
+    approving downtime.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0018
+  difficulty: hard
+  type: single
+  question: An organization moves from a deny list to an allow list for outbound web proxy traffic. Within a day, software
+    updates fail on many servers. What is the BEST corrective step that keeps the security benefit?
+  choices:
+  - id: A
+    text: Revert to the deny list permanently
+    explanation: Incorrect. abandons the security improvement.
+  - id: B
+    text: Allow all HTTPS traffic from servers
+    explanation: Incorrect. effectively removes the allow list.
+  - id: C
+    text: Add the update repositories to the allow list after verification
+    explanation: Correct. fixes the missing dependency while keeping default deny.
+  - id: D
+    text: Disable automatic updates on servers
+    explanation: Incorrect. creates a patching gap.
+  answer:
+  - C
+  explanation: Allow lists must include required dependencies such as update and certificate revocation endpoints; maintain
+    them through change control.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0019
+  difficulty: hard
+  type: multiple
+  question: A team must restart a stateful firewall pair to apply a firmware upgrade. Which TWO measures reduce the security
+    and availability impact? (Choose two.)
+  choices:
+  - id: A
+    text: Disable logging during the upgrade to reduce load
+    explanation: Incorrect. removes visibility during a risky period.
+  - id: B
+    text: Upgrade the standby unit first, fail over, then upgrade the other
+    explanation: Correct. keeps one unit in service.
+  - id: C
+    text: Temporarily replace the rule base with permit any
+    explanation: Incorrect. creates exposure.
+  - id: D
+    text: Upgrade both units at once to keep versions consistent
+    explanation: Incorrect. causes full downtime.
+  - id: E
+    text: Verify session synchronization and the config checksum before failover
+    explanation: Correct. avoids dropped sessions and drift.
+  answer:
+  - B
+  - E
+  explanation: HA pairs allow staged upgrades; confirm synchronization and keep security controls active throughout.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/41/r1/final
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0020
+  difficulty: hard
+  type: single
+  question: A legacy application cannot be restarted without a 4-hour data reload, and a library patch needs an application
+    restart. What is the BEST plan?
+  choices:
+  - id: A
+    text: Skip the patch permanently because the restart is inconvenient
+    explanation: Incorrect. leaves the vulnerability open indefinitely.
+  - id: B
+    text: Patch the library on disk but never restart, assuming it takes effect
+    explanation: Incorrect. the running process keeps the vulnerable code.
+  - id: C
+    text: Schedule it in an extended window and add interim compensating controls
+    explanation: Correct. balances downtime with risk reduction.
+  - id: D
+    text: Restart during peak hours to find problems quickly
+    explanation: Incorrect. maximizes business impact.
+  answer:
+  - C
+  explanation: Patched libraries take effect only after the process restarts; when restarts are costly, plan them and reduce
+    exposure meanwhile.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/40/r4/final
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0021
+  difficulty: hard
+  type: single
+  question: A change disables TLS 1.0/1.1 on an internal API gateway. Which pre-change check BEST reduces the risk of breaking
+    clients?
+  choices:
+  - id: A
+    text: Verify that the gateway's certificate uses a 4096-bit RSA key
+    explanation: Incorrect. key length does not reveal client protocol support.
+  - id: B
+    text: Confirm that the gateway has the latest web UI theme
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: Analyze gateway logs for clients still using TLS 1.0/1.1
+    explanation: Correct. identifies dependent clients before cutover.
+  - id: D
+    text: Check that the change ticket has a long description
+    explanation: Incorrect. unrelated.
+  answer:
+  - C
+  explanation: Protocol deprecations break legacy clients; inventory them from logs and coordinate upgrades or exceptions
+    first.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/52/r2/final
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.b-q0022
+  difficulty: hard
+  type: single
+  question: A database schema change requires the application to be deployed at the same time, or errors occur. What technical
+    implication does this illustrate, and how is it best handled?
+  choices:
+  - id: A
+    text: A legacy issue; replace the database engine first
+    explanation: Incorrect. the issue is coordination, not age.
+  - id: B
+    text: A restricted activity; ban schema changes
+    explanation: Incorrect. schema changes are normal with proper control.
+  - id: C
+    text: A tight dependency; deploy both together with a joint backout
+    explanation: Correct. coordinated changes need joint planning.
+  - id: D
+    text: Downtime only; extend the window and do nothing else
+    explanation: Incorrect. longer windows do not resolve the coupling.
+  answer:
+  - C
+  explanation: Coupled changes should be bundled, tested together and reversible together; backward-compatible schema changes
+    reduce coupling.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
