@@ -1,0 +1,43 @@
+id: scor-lab-05-01-epp-vs-edr-wazuh-clamav
+title: "EPP versus EDR: signature prevention, behavioural telemetry and detections on one endpoint (ClamAV, Wazuh, auditd)"
+track: security
+module: ccnp-security-scor/05-endpoint-protection-and-detection
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 5.1 Describe Endpoint Protection Platforms (EPP) and Endpoint Detection and Response (EDR) solutions"
+  - "CCNP Security SCOR 350-701 v2.0: 5.4 Describe endpoint protection and detection security with solutions such as Cisco Secure Client and Cisco Secure Malware Analytics"
+objectives:
+  - "scor-350-701-v2.0:5.1"
+  - "scor-350-701-v2.0:5.4"
+scope: exam
+platforms: [vmware-workstation, virtualbox, gns3]
+validation_status: static-review
+requirements:
+  - "Ubuntu Server 24.04 (free) for WAZUH-MGR with the Wazuh 4.x all-in-one installation (manager, indexer, dashboard; 4 vCPU / 8 GB RAM)"
+  - "Ubuntu 24.04 (free) for EP1 with Wazuh agent 4.x, ClamAV (clamav-daemon), auditd"
+  - "Ubuntu Server 24.04 (free) for WEB-EXT (nginx serving a harmless /lab/update.sh)"
+  - "Optional: Cisco Secure Endpoint evaluation or dCloud demo, if available to you, to compare the same activity in the Cisco console"
+summary: >-
+  Run the same benign activity (EICAR test file, crontab persistence, downloader from /tmp) against a signature EPP
+  (ClamAV) and an EDR-style stack (Wazuh agent with FIM, auditd process telemetry, custom MITRE-tagged rules) and
+  compare what each prevents, detects and records; map both to Cisco Secure Endpoint engines and EDR features and to
+  Secure Client modules.
+nodes:
+  - name: EP1
+    type: workstation
+    image: "Ubuntu 24.04 (Wazuh agent, ClamAV, auditd)"
+    config: scripts/simulate_activity.sh
+    role: "Endpoint 10.0.10.31"
+  - name: WAZUH-MGR
+    type: server
+    image: "Ubuntu Server 24.04 (Wazuh all-in-one)"
+    config: configs/wazuh-manager-local_rules.xml
+    role: "EDR console 10.0.100.40"
+  - {name: WEB-EXT, type: server, image: "Ubuntu Server 24.04 (nginx)", role: "Lab download site 192.0.2.80"}
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/R1.cfg, role: "Gateway"}
+links:
+  - {a: "EP1:eth0", b: "R1:GigabitEthernet0/1", subnet: "10.0.10.0/24"}
+  - {a: "WAZUH-MGR:eth0", b: "R1:GigabitEthernet0/2", subnet: "10.0.100.0/24"}
+  - {a: "WEB-EXT:eth0", b: "R1:GigabitEthernet0/0", subnet: "192.0.2.0/24"}

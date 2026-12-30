@@ -1,0 +1,24 @@
+<!-- WAZUH-MGR - /var/ossec/etc/rules/local_rules.xml : lab detections (IDs 100100-100199 are reserved for local use) -->
+<group name="lab,edr,">
+  <!-- persistence: a user crontab was created or changed -->
+  <rule id="100110" level="10">
+    <if_sid>550,554</if_sid>
+    <field name="file">/var/spool/cron/crontabs</field>
+    <description>LAB EDR: user crontab created or modified (possible persistence)</description>
+    <mitre><id>T1053.003</id></mitre>
+  </rule>
+  <!-- downloader behaviour: curl/wget run from /tmp or piped to a shell -->
+  <rule id="100120" level="12">
+    <if_sid>80700</if_sid>
+    <field name="audit.exe">/usr/bin/curl|/usr/bin/wget</field>
+    <field name="audit.cwd">^/tmp|^/dev/shm</field>
+    <description>LAB EDR: downloader executed from a temporary directory</description>
+    <mitre><id>T1105</id></mitre>
+  </rule>
+  <!-- EPP verdict seen by EDR console: ClamAV found a signature -->
+  <rule id="100130" level="12">
+    <match>FOUND</match>
+    <program_name>clamd</program_name>
+    <description>LAB EPP: ClamAV signature detection $(match)</description>
+  </rule>
+</group>

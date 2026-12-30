@@ -1,0 +1,19 @@
+<!-- EP1 - add inside <ossec_config> of /var/ossec/etc/ossec.conf (Wazuh agent 4.x) -->
+<ossec_config>
+  <!-- EDR-style telemetry: file integrity monitoring of persistence locations, in real time -->
+  <syscheck>
+    <directories realtime="yes" report_changes="yes">/var/spool/cron/crontabs</directories>
+    <directories realtime="yes">/etc/cron.d,/etc/systemd/system</directories>
+    <directories realtime="yes" check_all="yes">/home/labuser/Downloads</directories>
+  </syscheck>
+  <!-- process / command telemetry: Linux audit log (auditd rules below) -->
+  <localfile>
+    <log_format>audit</log_format>
+    <location>/var/log/audit/audit.log</location>
+  </localfile>
+  <!-- EPP signal forwarded to the same console -->
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/clamav/clamav.log</location>
+  </localfile>
+</ossec_config>
