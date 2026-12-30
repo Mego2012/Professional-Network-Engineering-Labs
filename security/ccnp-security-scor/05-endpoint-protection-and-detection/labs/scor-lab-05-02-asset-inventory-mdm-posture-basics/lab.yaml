@@ -1,0 +1,31 @@
+id: scor-lab-05-02-asset-inventory-mdm-posture-basics
+title: "Asset inventory, MDM and endpoint posture basics: osquery facts, MDM enrolment and a written posture policy"
+track: security
+module: ccnp-security-scor/05-endpoint-protection-and-detection
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 120
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 5.2 Describe endpoint device management and asset inventory systems such as MDM"
+  - "CCNP Security SCOR 350-701 v2.0: 5.3 Describe endpoint posture assessment solutions to ensure endpoint security"
+objectives:
+  - "scor-350-701-v2.0:5.2"
+  - "scor-350-701-v2.0:5.3"
+scope: exam
+platforms: [vmware-workstation, virtualbox, containerlab]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) endpoints with osquery 5.x for the live part"
+  - "Python 3.10+ and pytest (free) for the inventory and posture script"
+  - >-
+    Optional: an MDM trial (for example Microsoft Intune or Cisco Meraki Systems Manager), if available to you, to
+    compare enrolment and compliance data
+summary: >-
+  Collect inventory and posture facts with osquery, combine them with MDM enrolment data, write a six-rule posture
+  policy, classify each endpoint compliant / non-compliant / BYOD-limited, and find unmanaged devices seen on the
+  network but absent from inventory; relate the result to MDM compliance attributes consumed by Cisco ISE and Duo.
+nodes:
+  - {name: LT-0101, type: workstation, image: "Ubuntu 24.04 (osquery)", role: "Managed laptop"}
+  - {name: ADMIN, type: workstation, image: "Ubuntu 24.04 (Python 3)", config: scripts/posture_inventory.py, role: "Inventory and posture analysis"}
+links:
+  - {a: "LT-0101:eth0", b: "ADMIN:eth0", subnet: "10.0.10.0/24"}
