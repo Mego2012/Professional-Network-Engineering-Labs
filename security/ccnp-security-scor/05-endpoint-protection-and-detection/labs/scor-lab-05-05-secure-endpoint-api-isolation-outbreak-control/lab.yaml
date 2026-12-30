@@ -1,0 +1,31 @@
+id: scor-lab-05-05-secure-endpoint-api-isolation-outbreak-control
+title: "Secure Endpoint response: outbreak control lists, endpoint isolation and an API playbook with paging, dry run and idempotency"
+track: security
+module: ccnp-security-scor/05-endpoint-protection-and-detection
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 5.5 Configure endpoint antimalware protection using Cisco Secure Endpoint"
+  - "CCNP Security SCOR 350-701 v2.0: 5.6 Interpret Cisco Secure Endpoint malware detection events"
+objectives:
+  - "scor-350-701-v2.0:5.5"
+  - "scor-350-701-v2.0:5.6"
+scope: exam
+platforms: [vmware-workstation, virtualbox, containerlab]
+validation_status: static-review
+requirements:
+  - "Python 3.10+, requests and pytest (free) for the API client, playbook and local mock"
+  - >-
+    Optional: Cisco Secure Endpoint evaluation or dCloud demo with a read/write API credential and one Windows 11
+    evaluation VM, if available to you
+summary: >-
+  Configure Secure Endpoint outbreak control (simple custom detections, application blocking, allowed applications,
+  network IP lists) and endpoint isolation, then automate the response through API v1: resolve event type IDs, page
+  through events, decide which hosts were not protected, isolate them and block the SHA-256 - dry run first,
+  idempotent on re-run, tested against a local mock - and troubleshoot region, credential and paging faults.
+nodes:
+  - {name: SOAR-HOST, type: workstation, image: "Ubuntu 24.04 (Python 3)", config: scripts/respond.py, role: "Automation host"}
+  - {name: WIN-EP, type: workstation, image: "Windows 11 evaluation (Secure Endpoint connector, optional)", role: "Endpoint to isolate"}
+links:
+  - {a: "SOAR-HOST:eth0", b: "WIN-EP:eth0", subnet: "10.0.10.0/24"}
