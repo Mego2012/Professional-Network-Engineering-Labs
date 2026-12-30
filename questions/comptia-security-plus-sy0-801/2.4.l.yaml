@@ -1,0 +1,556 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.4.l
+questions:
+- id: comptia-security-plus-sy0-801-2.4.l-q0001
+  difficulty: easy
+  type: single
+  question: Which situation is an example of a stale credential?
+  choices:
+  - id: A
+    text: A password changed yesterday by its owner after a routine security reminder from IT
+    explanation: Incorrect. Recently managed.
+  - id: B
+    text: An MFA token used daily
+    explanation: Incorrect. In active, legitimate use.
+  - id: C
+    text: A new hire's account created this week
+    explanation: Incorrect. Current.
+  - id: D
+    text: An enabled account for an employee who left six months ago
+    explanation: Correct. The account outlived its owner's need.
+  answer:
+  - D
+  explanation: Stale accounts are attractive because nobody notices when they are used.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0002
+  difficulty: easy
+  type: single
+  question: Why are unmanaged service account passwords a vulnerability?
+  choices:
+  - id: A
+    text: They are rarely rotated and often over-privileged
+    explanation: Correct. Old, powerful passwords are prime targets.
+  - id: B
+    text: Service accounts cannot log in to any system, so their passwords are never used by software
+    explanation: Incorrect. They are used by applications.
+  - id: C
+    text: Service accounts automatically use MFA
+    explanation: Incorrect. Often they cannot.
+  - id: D
+    text: They expire every hour
+    explanation: Incorrect. Usually the opposite.
+  answer:
+  - A
+  explanation: Use managed service accounts, vaults with rotation and least privilege.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0003
+  difficulty: easy
+  type: single
+  question: Which process removes access when an employee leaves the organization?
+  choices:
+  - id: A
+    text: Change advisory board review
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Deprovisioning (offboarding)
+    explanation: Correct. Offboarding disables accounts and revokes access.
+  - id: C
+    text: Patch management
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Onboarding of new employees into their department's shared drives and mailing lists
+    explanation: Incorrect. That grants access.
+  answer:
+  - B
+  explanation: Link HR termination events to identity systems to disable accounts automatically.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0004
+  difficulty: easy
+  type: single
+  question: What is a periodic access review?
+  choices:
+  - id: A
+    text: Managers confirming that each user's access is still needed
+    explanation: Correct. Reviews catch unneeded and stale access.
+  - id: B
+    text: A review of the website's design
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: A yearly check of the office's fire extinguishers by facilities staff and the safety officer
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A scan for open network ports
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Access recertification is required by many regulations and frameworks.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0005
+  difficulty: easy
+  type: single
+  question: Which type of credential is often forgotten in cloud environments and left valid for years?
+  choices:
+  - id: A
+    text: Long-lived API access keys
+    explanation: Correct. Static keys persist unless rotated.
+  - id: B
+    text: Short-lived tokens that expire automatically within an hour of being issued to a workload
+    explanation: Incorrect. These expire.
+  - id: C
+    text: One-time passcodes
+    explanation: Incorrect. These are single-use.
+  - id: D
+    text: Session cookies with five-minute lifetimes
+    explanation: Incorrect. These expire.
+  answer:
+  - A
+  explanation: Prefer federated or role-based short-lived credentials over static keys.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0006
+  difficulty: easy
+  type: single
+  question: Why should shared accounts be avoided?
+  choices:
+  - id: A
+    text: Shared accounts always use MFA
+    explanation: Incorrect. Often they do not.
+  - id: B
+    text: Shared accounts cannot be audited at all
+    explanation: Incorrect. They can be logged, but not linked to individuals.
+  - id: C
+    text: Actions cannot be traced to a person and passwords spread
+    explanation: Correct. Shared credentials remove accountability.
+  - id: D
+    text: Shared accounts are faster to log in with than personal accounts on most operating systems
+    explanation: Incorrect. Not a security consideration.
+  answer:
+  - C
+  explanation: If unavoidable, use a privileged access management (PAM) tool to check out and record usage.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0007
+  difficulty: medium
+  type: single
+  question: An administrator runs the query in the exhibit. Which conclusion is best supported?
+  exhibit: |
+    Get-ADUser -Filter {Enabled -eq $true} -Properties LastLogonDate, PasswordLastSet |
+      Where-Object {$_.LastLogonDate -lt (Get-Date).AddDays(-90)} | Select Name, LastLogonDate, PasswordLastSet
+
+    Name            LastLogonDate   PasswordLastSet
+    ----            -------------   ---------------
+    svc_legacyftp   2023-02-14      2019-06-01
+    j.harlow        2026-05-02      2026-01-10
+    contractor07    2025-11-30      2025-08-15
+  choices:
+  - id: A
+    text: Three enabled accounts unused for 90+ days need review
+    explanation: Correct. The query finds stale enabled accounts.
+  - id: B
+    text: The accounts are disabled
+    explanation: Incorrect. The filter selects enabled accounts.
+  - id: C
+    text: All three accounts are actively used every day and need no further investigation by IT
+    explanation: Incorrect. Last logons are old.
+  - id: D
+    text: The query shows accounts with MFA
+    explanation: Incorrect. MFA is not shown.
+  answer:
+  - A
+  explanation: svc_legacyftp has a seven-year-old password and is a high priority; check contractor07's contract end date.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0008
+  difficulty: medium
+  type: multiple
+  question: An attacker uses a former contractor's VPN account that was never disabled. Which TWO controls would most likely
+    have prevented this? (Choose two.)
+  choices:
+  - id: A
+    text: Disabling VPN logs
+    explanation: Incorrect. Removes visibility.
+  - id: B
+    text: Longer VPN session timeouts
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Sponsor-based access reviews for third-party accounts
+    explanation: Correct. Sponsors confirm ongoing need.
+  - id: D
+    text: Account expiry dates matching the contract end
+    explanation: Correct. Automatic expiry removes access.
+  - id: E
+    text: Shared VPN accounts for all contractors
+    explanation: Incorrect. Worse.
+  answer:
+  - C
+  - D
+  explanation: Identity governance tools automate expiry, reviews and notifications.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0009
+  difficulty: medium
+  type: single
+  question: Why are old, unused privileged accounts more dangerous than unused standard accounts?
+  choices:
+  - id: A
+    text: Privileged accounts do not have passwords
+    explanation: Incorrect. They do.
+  - id: B
+    text: A compromise gives high-level access across systems
+    explanation: Correct. Privilege magnifies impact.
+  - id: C
+    text: Privileged accounts are always disabled automatically after thirty days of inactivity by default
+    explanation: Incorrect. Not by default.
+  - id: D
+    text: Standard accounts cannot be used by attackers
+    explanation: Incorrect. They can.
+  answer:
+  - B
+  explanation: Use just-in-time privilege elevation to reduce standing admin accounts.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0010
+  difficulty: medium
+  type: single
+  question: A password vault rotates privileged passwords after each checkout. What risk does this address?
+  choices:
+  - id: A
+    text: Users forgetting the address of the vault website and calling the helpdesk for help
+    explanation: Incorrect. Usability issue.
+  - id: B
+    text: Reuse of known or stolen admin passwords
+    explanation: Correct. Rotation invalidates copies.
+  - id: C
+    text: Phishing emails reaching inboxes
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Disk failures
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: PAM solutions also record sessions for accountability.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0011
+  difficulty: medium
+  type: single
+  question: During a merger, an organization finds hundreds of accounts in the acquired company's directory with no clear
+    owners. What should be done?
+  choices:
+  - id: A
+    text: Ignore them until an audit finds them
+    explanation: Incorrect. Leaves risk.
+  - id: B
+    text: Give all accounts admin rights to avoid outages
+    explanation: Incorrect. Increases risk.
+  - id: C
+    text: Migrate all accounts as they are into the main directory to save time during the merger integration
+    explanation: Incorrect. Imports stale accounts.
+  - id: D
+    text: Disable ownerless accounts after review, with a recovery window
+    explanation: Correct. Controlled cleanup reduces risk safely.
+  answer:
+  - D
+  explanation: Communicate the plan and monitor for business impact after disabling.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0012
+  difficulty: medium
+  type: single
+  question: Which metric helps measure stale credential risk?
+  choices:
+  - id: A
+    text: Count of enabled accounts with no recent logon
+    explanation: Correct. Inactive enabled accounts indicate staleness.
+  - id: B
+    text: Number of printers
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Average password length
+    explanation: Incorrect. Related to strength, not staleness.
+  - id: D
+    text: The number of new email messages received per user per day across the organization
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Track trends and set thresholds for automatic disabling.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0013
+  difficulty: medium
+  type: single
+  question: A developer's personal access token for the source code platform has no expiry and full repository scope. What
+    is the main risk?
+  choices:
+  - id: A
+    text: The token will make the source code platform slower for every other user in the company
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Tokens cannot be used outside a browser
+    explanation: Incorrect. They are used by tools and scripts.
+  - id: C
+    text: The token prevents the developer from using MFA
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: If leaked, it gives indefinite, broad access
+    explanation: Correct. No expiry and wide scope maximize impact.
+  answer:
+  - D
+  explanation: Use fine-grained tokens with expiry, and audit token usage.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0014
+  difficulty: medium
+  type: single
+  question: Which identity feature helps disable accounts automatically when HR marks an employee as terminated?
+  choices:
+  - id: A
+    text: A shared spreadsheet that IT checks whenever someone remembers to look at it
+    explanation: Incorrect. Manual and unreliable.
+  - id: B
+    text: Password complexity rules
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: HR-driven provisioning integration with the identity platform
+    explanation: Correct. The HR system acts as the source of truth.
+  - id: D
+    text: Email signatures
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: SCIM and HR connectors automate joiner-mover-leaver processes.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0015
+  difficulty: medium
+  type: single
+  question: A "mover" employee changes from finance to marketing but keeps finance system access. What is this called?
+  choices:
+  - id: A
+    text: Least privilege that is correctly applied according to the access policy for role changes
+    explanation: Incorrect. The opposite.
+  - id: B
+    text: Data minimization
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Separation of duties
+    explanation: Incorrect. The issue undermines it.
+  - id: D
+    text: Privilege creep (access accumulation)
+    explanation: Correct. Access builds up as roles change.
+  answer:
+  - D
+  explanation: Mover processes should remove old access when new access is granted.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0016
+  difficulty: hard
+  type: single
+  question: Attackers buy credentials for an old, unused admin account from an infostealer marketplace. MFA was never enabled
+    because the account predates the MFA rollout. What lesson applies?
+  choices:
+  - id: A
+    text: Infostealers cannot steal admin credentials
+    explanation: Incorrect. They can.
+  - id: B
+    text: MFA rollouts should exclude admin accounts
+    explanation: Incorrect. Admins need MFA most.
+  - id: C
+    text: Security rollouts must cover every account, including old ones
+    explanation: Correct. Exceptions and legacy accounts are attack paths.
+  - id: D
+    text: Old accounts are safe because attackers only target recently created accounts that are in use
+    explanation: Incorrect. Attackers target any working credential.
+  answer:
+  - C
+  explanation: Report on accounts excluded from MFA and conditional access, and clean them up.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO findings would most concern an auditor reviewing service accounts? (Choose two.)
+  choices:
+  - id: A
+    text: A domain admin service account with a non-expiring password
+    explanation: Correct. High privilege plus no rotation.
+  - id: B
+    text: Interactive logon allowed for service accounts
+    explanation: Correct. Attackers can use them like user accounts.
+  - id: C
+    text: Service accounts limited to specific hosts
+    explanation: Incorrect. Good practice.
+  - id: D
+    text: Service accounts documented with owners
+    explanation: Incorrect. Good practice.
+  - id: E
+    text: Managed service accounts with automatic rotation
+    explanation: Incorrect. Good practice.
+  answer:
+  - A
+  - B
+  explanation: Service accounts with SPNs and weak passwords are also exposed to Kerberoasting.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0018
+  difficulty: hard
+  type: single
+  question: An organization disables accounts after 90 days of inactivity, but attackers still use a stale account. Investigation
+    shows the account logged in once every 80 days via a scheduled script. What gap does this show?
+  choices:
+  - id: A
+    text: The 90-day rule should be extended to 365 days so automated scripts can run less often
+    explanation: Incorrect. Weakens the control.
+  - id: B
+    text: Inactivity-only checks miss accounts kept alive by automation
+    explanation: Correct. Ownership and need must also be verified.
+  - id: C
+    text: Scheduled scripts cannot use accounts
+    explanation: Incorrect. They can.
+  - id: D
+    text: The attacker must have used a zero-day
+    explanation: Incorrect. Not needed.
+  answer:
+  - B
+  explanation: Combine inactivity detection with ownership attestation and access reviews.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0019
+  difficulty: hard
+  type: single
+  question: A cloud audit finds 40 IAM users with access keys older than two years, some never used. What is the best remediation
+    approach?
+  choices:
+  - id: A
+    text: Email the keys to the security team
+    explanation: Incorrect. Spreads secrets.
+  - id: B
+    text: Make all keys read-only
+    explanation: Incorrect. Partial and may break workloads.
+  - id: C
+    text: Disable unused keys, rotate needed ones, migrate to roles
+    explanation: Correct. Removes stale keys and reduces future risk.
+  - id: D
+    text: Delete all IAM users immediately without checking which workloads depend on their access keys
+    explanation: Incorrect. May break production.
+  answer:
+  - C
+  explanation: Cloud providers report key age and last-used dates to support this cleanup.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0020
+  difficulty: hard
+  type: single
+  question: Which approach best prevents stale credentials for emergency "break-glass" accounts while keeping them available?
+  choices:
+  - id: A
+    text: Use the break-glass account for daily work
+    explanation: Incorrect. Defeats its purpose.
+  - id: B
+    text: Disable the accounts permanently
+    explanation: Incorrect. Removes emergency access.
+  - id: C
+    text: Share the break-glass password with all administrators by email for convenience during outages
+    explanation: Incorrect. Exposes the credential.
+  - id: D
+    text: Vault them, monitor every use and test and rotate regularly
+    explanation: Correct. Break-glass accounts need strong custody.
+  answer:
+  - D
+  explanation: Any use of a break-glass account should trigger alerts and a post-use review.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0021
+  difficulty: hard
+  type: single
+  question: An identity provider shows that a user's refresh tokens remained valid after their account was disabled. What
+    risk does this create?
+  choices:
+  - id: A
+    text: The user will be unable to log in tomorrow
+    explanation: Incorrect. That is the intended effect.
+  - id: B
+    text: Existing sessions keep access until the tokens are revoked
+    explanation: Correct. Disabling may not end current sessions.
+  - id: C
+    text: Disabled accounts automatically regain access after one week in every identity provider
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Refresh tokens cannot be used to obtain access tokens
+    explanation: Incorrect. That is their purpose.
+  answer:
+  - B
+  explanation: Offboarding should include session and token revocation, not just account disabling.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.l-q0022
+  difficulty: medium
+  type: single
+  question: A team keeps the same local administrator password on every workstation image. Which tool or feature best fixes
+    this credential weakness?
+  choices:
+  - id: A
+    text: A larger hard drive for each workstation
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: A shared spreadsheet listing the common password for the helpdesk
+    explanation: Incorrect. Spreads the shared credential.
+  - id: C
+    text: A local admin password solution that sets unique, rotated passwords
+    explanation: Correct. Unique per-device passwords stop reuse across hosts.
+  - id: D
+    text: A screen saver policy that locks workstations after five minutes of inactivity in open offices
+    explanation: Incorrect. Does not change the shared password.
+  answer:
+  - C
+  explanation: Windows LAPS stores unique local admin passwords in the directory and rotates them automatically.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://attack.mitre.org/techniques/T1078/
+  source: original
