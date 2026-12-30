@@ -1,0 +1,26 @@
+# Corp Example DR plan v3 for the shop (Security+ lab 03-15) - used in the exercise as written. Synthetic values.
+targets: {rto_hours: 4, rpo_hours: 1}
+scenario: "primary data centre (Berlin) lost at 2026-12-14T09:00Z - fire in the server room"
+dr_site: {name: frankfurt, type: warm, environmental: "different flood zone and grid, 545 km away"}
+data_sources:                       # what the recovery can start from
+  - {name: db-replica-frankfurt, kind: async replication, lag_hours: 2.0, monitored: false}
+  - {name: nightly-backup, kind: backup, age_hours: 8, verified: false, location: frankfurt, key_location: berlin}
+  - {name: weekly-offline-tape, kind: backup, age_hours: 120, verified: true, location: vault-leipzig, key_location: vault-leipzig}
+runbook:                            # step: hours, depends on
+  - {step: declare-disaster, hours: 0.5, after: []}
+  - {step: retrieve-keys, hours: 0.5, after: [declare-disaster]}
+  - {step: restore-database, hours: 1.5, after: [retrieve-keys]}
+  - {step: start-app-servers, hours: 0.5, after: [declare-disaster]}
+  - {step: smoke-test, hours: 0.5, after: [start-app-servers]}
+  - {step: switch-dns, hours: 0.25, after: [smoke-test]}
+  - {step: dns-propagation, hours: 24, after: [switch-dns]}
+capacity:
+  peak_load_rps: 600
+  dr_nodes: 2
+  rps_per_node: 250
+power:
+  dr_load_kw: 18
+  ups_runtime_min: 6
+  generator_start_min: 10
+people:
+  runbook_trained: [lena]
