@@ -6,19 +6,24 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 
 | Certification | Exam | Version | Status | Topics | Theory | ≥3 levelled labs | ≥20 questions | Complete | Missing entirely | Labs mapped | Questions | Completion | Practical testing |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [CCNP Automation (core; also CCIE Automation)](#autocor-350-901-v20) | 350-901 AUTOCOR | 2.0 | current | 31 | 0 | 0 | 0 | 0 | 31 | 0 | 0 | **0.0%** | - |
 | [Microsoft Certified: Azure Administrator Associate](#az-104) | AZ-104 | current (skills as of April 17, 2026) | current | 82 | 12 | 0 | 0 | 0 | 70 | 0 | 0 | **0.0%** | - |
 | [Microsoft Certified: Azure Network Engineer Associate](#az-700) | AZ-700 | current (skills as of July 27, 2026) | current | 136 | 8 | 0 | 0 | 0 | 128 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 115 | 115 | 115 | 115 | 0 | 134 | 2533 | **100.0%** | 0 of 134 labs emulator-tested |
+| [CCIE Enterprise Infrastructure](#ccie-ei-lab-v11) | CCIE Enterprise Infrastructure lab exam | 1.1 | current | 86 | 85 | 0 | 0 | 0 | 1 | 0 | 0 | **0.0%** | - |
+| [CCIE Security](#ccie-security-lab-v61) | CCIE Security lab exam | 6.1 | current | 120 | 26 | 0 | 0 | 0 | 94 | 0 | 0 | **0.0%** | - |
 | [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 97 | 97 | 97 | 0 | 120 | 1968 | **100.0%** | 0 of 120 labs emulator-tested |
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 52 | 52 | 52 | 52 | 0 | 108 | 1060 | **100.0%** | 0 of 108 labs emulator-tested |
+| [CCNA Automation](#ccnaauto-200-901-v11) | 200-901 CCNAAUTO | 1.1 | current | 71 | 0 | 0 | 0 | 0 | 71 | 0 | 0 | **0.0%** | - |
 | [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 161 | 161 | 161 | 161 | 0 | 57 | 3543 | **100.0%** | 0 of 57 labs emulator-tested |
 | [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 23 | 23 | 23 | 23 | 0 | 42 | 542 | **100.0%** | 0 of 42 labs emulator-tested |
-| [CompTIA Linux+](#comptia-linux-plus-xk0-006) | XK0-006 | V8 (exam-page objectives summary only) | current | 29 | 0 | 0 | 0 | 0 | 29 | 0 | 0 | **0.0%** | - |
-| [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 201 | 201 | 79 | 79 | 0 | 75 | 1738 | **39.3%** | 0 of 75 labs emulator-tested |
-| [CCNA Automation (formerly Cisco Certified DevNet Associate)](#devasc-200-901-v11) | 200-901 CCNAAUTO (formerly DEVASC) | 1.1 | current | 71 | 0 | 0 | 0 | 0 | 71 | 0 | 0 | **0.0%** | - |
+| [CompTIA Linux+](#comptia-linux-plus-xk0-006) | XK0-006 | V8 | current | 167 | 0 | 0 | 0 | 0 | 167 | 0 | 0 | **0.0%** | - |
+| [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 201 | 201 | 97 | 97 | 0 | 75 | 2134 | **48.3%** | 0 of 75 labs emulator-tested |
+| [Cisco Certified DevNet Associate (now CCNA Automation)](#devasc-200-901-v11) | 200-901 DEVASC | 1.1 | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 45 | 45 | 45 | 45 | 0 | 59 | 1007 | **100.0%** | 0 of 59 labs emulator-tested |
+| [CCNP Automation / CCNP Enterprise (concentration)](#enauto-300-435-v20) | 300-435 ENAUTO | 2.0 | current | 28 | 0 | 0 | 0 | 0 | 28 | 0 | 0 | **0.0%** | - |
 | [CCNP Enterprise](#encor-350-401-v12) | 350-401 ENCOR | 1.2 | current | 47 | 47 | 47 | 47 | 47 | 0 | 111 | 1041 | **100.0%** | 0 of 111 labs emulator-tested |
 | [Fortinet Certified Professional - Network Security (NSE 4)](#fortinet-nse4-fortios-76) | NSE 4 - FortiOS 7.6 Administrator (formerly FCP - FortiGate 7.6 Administrator) | FortiOS 7.6 | current | 11 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | **0.0%** | - |
 | [Fortinet NSE 7 Secure Networking](#fortinet-nse7-secure-networking-76) | Fortinet NSE 7 - Secure Networking 7.6 Architect | 7.6 (FortiGate 7.6, FortiManager 7.6, FortiAnalyzer 7.6) | current | 15 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | **0.0%** | - |
@@ -37,6 +42,66 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [VMCSE (Veeam Certified Security Expert)](#veeam-vmcse) | VMCSE | Veeam Data Platform Enterprise Data Security course (course description 08262026) | upcoming | 21 | 4 | 0 | 0 | 0 | 17 | 0 | 0 | **0.0%** | - |
 
 Legend: ✅ complete · 🟡 partial (the State column lists what is missing: theory, labs, questions) · ❌ nothing yet · ⛔ retired
+
+<a id="autocor-350-901-v20"></a>
+
+## CCNP Automation (core; also CCIE Automation) — 350-901 AUTOCOR (2.0)
+
+Status: **current** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/350-901-AUTOCOR-v2.0-7-9-2025.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/350-901-AUTOCOR-v2.0-7-9-2025.pdf) (retrieved 2026-12-30) · Registry: [certifications/autocor-350-901-v2.0.yaml](certifications/autocor-350-901-v2.0.yaml)
+
+> Automation track (track id automation), professional level core exam.
+
+
+### 1.0 Network Automation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Construct a network automation solution with Ansible to manage configurations such as VLANs, OSPF, asset management, interface settings, and ACLs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2** Construct a network automation solution with Terraform to manage configurations such as VLANs, OSPF, asset management, interface settings, and ACLs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3** Construct a network automation solution with RESTCONF (RFC 8040), given the YANG model, to manage configurations such as VLANs, OSPF, asset management, interface settings, and ACLs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4** Construct a network automation solution with Python to manage configurations such as VLANs, OSPF, asset management, interface settings, and ACLs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5** Select the network automation approach to achieve technical and business requirements considering options such as infrastructure as code framework, low code/no code, and custom applications | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6** Construct a network automation solution that consumes REST APIs including extended API attributes (such as pagination, complex authentication workflows, and rate limiting), error handling, and persistent authentication | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Infrastructure as Code
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Merge a branch including squash and conflict resolution | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** git cherry-pick | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** git reset | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.d (2.1)** git checkout | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.e (2.1)** git revert | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Diagnose a GitLab CE CI/CD pipeline failure such as missing dependency, incompatible versions of components, and failed tests | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** build | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** prevalidation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** deploy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** post-validation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4** Construct a network simulation with Cisco Modeling Labs (CML) to test the network automation solution | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5** Interpret a Docker Compose file including services, networks, volumes, and links | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6** Integrate source of truth into a network automation solution | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.7** Construct a YAML or JSON representation of a network configuration given a YANG- based data model | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Operations
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Describe architectural components of model-driven telemetry | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Implement a logging strategy for a network automation solution targeting destinations such as syslog or webhooks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3** Diagnose problems with network automation given logs and output related to an event | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4** Implement change validation for a network automation solution using pyATS CLI tools | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5** Describe the process to obtain and deploy CA-signed TLS certificates | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6** Implement secure coding practices into a network automation solution to meet input validation, authentication, and secret management requirements | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 AI in Automation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Describe the benefits and risks of AI-assisted code development for network automation such as data privacy, IP ownership, and code validation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Interpret the security risks in a given AI-based network automation solution | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Construct an MCP server to provide network information to an AI-agent using Python FastMCP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** Construct a conversational agent that leverages LLMs for network automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5** Evaluate the accuracy of AI recommendations on a network automation solution | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 <a id="az-104"></a>
 
@@ -757,6 +822,276 @@ Status: **current** · Source: [https://learn.microsoft.com/en-us/credentials/ce
 | **7.3.f (7.3)** Troubleshoot Kerberos and authentication issues | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 5 (FIA) | 22 | ✅ |
 | **7.3.g (7.3)** Troubleshoot secure channel and computer account trust issues | [02-authentication-and-kerberos](windows-server/05-security-and-troubleshooting/02-authentication-and-kerberos/README.md) | 5 (FIA) | 22 | ✅ |
 
+<a id="ccie-ei-lab-v11"></a>
+
+## CCIE Enterprise Infrastructure — CCIE Enterprise Infrastructure lab exam (1.1)
+
+Status: **current** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/CCIE_EI_v1.1_Blue_Print.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/CCIE_EI_v1.1_Blue_Print.pdf) (retrieved 2026-12-30) · Registry: [certifications/ccie-ei-lab-v1.1.yaml](certifications/ccie-ei-lab-v1.1.yaml)
+
+
+### 1.0 Network Infrastructure
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Switch administration; i) Managing MAC address table; ii) Errdisable recovery; iii) L2 MTU | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.1.b (1.1)** Layer 2 protocols; i) CDP, LLDP; ii) UDLD | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.1.c (1.1)** VLAN technologies; i) Access ports; ii) Trunk ports (802.1Q); iii) Native VLAN; iv) Manual VLAN pruning; v) Normal range and extended range VLANs; vi) Voice VLAN | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.1.d (1.1)** EtherChannel; i) LACP, static; ii) Layer 2, Layer 3; iii) Load balancing; iv) EtherChannel misconfiguration guard; v) Identify multichassis EtherChannel use cases | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.1.e (1.1)** Spanning Tree Protocol; i) PVST+, Rapid PVST+, MST; ii) Switch priority, port priority, tuning port/path cost, STP timers; iii) PortFast, BPDU guard, BPDU filter; iv) Loop guard, root guard | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.a (1.2)** Administrative distance | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.b (1.2)** Static routing (unicast, multicast) | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.c (1.2)** Policy-based routing | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.d (1.2)** VRF-Lite | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.e (1.2)** VRF-aware routing with BGP, EIGRP, OSPF, and static | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.f (1.2)** Route leaking between VRFs using route maps and VASI | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.g (1.2)** Route filtering with BGP, EIGRP, OSPF, and static | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.h (1.2)** Redistribution between BGP, EIGRP, OSPF, and static | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.i (1.2)** Routing protocol authentication | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.j (1.2)** Bidirectional Forwarding Detection | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.2.k (1.2)** L3 MTU | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.3.a (1.3)** Adjacencies | [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.3.b (1.3)** Best path selection; i) Reported distance, computed distance, feasible distance, feasibility condition, successor, feasible successor; ii) Classic metrics and wide metrics | [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.3.c (1.3)** Operations; i) General operations; ii) Topology table; iii) Packet types; iv) Stuck-in-active; v) Graceful shutdown | [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.3.d (1.3)** EIGRP named mode | [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.3.e (1.3)** Optimization, convergence, and scalability; i) Query propagation boundaries; ii) Leak-map with summary routes; iii) EIGRP stub with leak map | [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.4.a (1.4)** Adjacencies | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.4.b (1.4)** OSPFv3 address family support | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.4.c (1.4)** Network types, area types | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.4.d (1.4)** Path preference | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.4.e (1.4)** Operations; i) General operations; ii) Graceful shutdown; iii) GTSM (Generic TTL Security Mechanism) | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.4.f (1.4)** Optimization, convergence, and scalability; i) Metrics; ii) LSA throttling, SPF tuning; iii) Stub router; iv) Prefix suppression | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.5.a (1.5)** IBGP and EBGP peer relations; i) Peer groups, templates; ii) Active, passive; iii) Timers; iv) Dynamic neighbors; v) 4-byte AS numbers; vi) Private AS numbers | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.5.b (1.5)** Path selection; i) Attributes; ii) Best path selection algorithm; iii) Load balancing | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.5.c (1.5)** Routing policies; i) Attribute manipulation; ii) Conditional advertisement; iii) Outbound route filtering; iv) Standard and extended communities; v) Multihoming | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.5.d (1.5)** AS path manipulations; i) local-as, allowas-in, remove-private-as; ii) AS path prepending; iii) Regular expressions | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.5.e (1.5)** Convergence and scalability; i) Route reflectors; ii) Aggregation, as-set | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.5.f (1.5)** Other BGP features such as soft reconfiguration and route refresh | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.6.a (1.6)** Layer 2 multicast; i) IGMPv2, IGMPv3; ii) IGMP snooping, PIM snooping; iii) IGMP querier; iv) IGMP filter; v) MLD | [09-multicast](ccnp-enterprise/encor/09-multicast/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.6.b (1.6)** Reverse path forwarding check | [09-multicast](ccnp-enterprise/encor/09-multicast/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.6.c (1.6)** PIM; i) Sparse mode; ii) Static RP, BSR, Auto-RP; iii) Group-to-RP mapping; iv) Source Specific Multicast; v) Multicast boundary, RP announcement filter; vi) PIMv6 anycast RP; vii) IPv4 anycast RP using MSDP; viii) Multicast multipath | [09-multicast](ccnp-enterprise/encor/09-multicast/README.md) | 0 | 0 | 🟡 needs labs, questions |
+
+### 2.0 Software-Defined Infrastructure
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1.a (2.1)** Underlay; i) Manual; ii) LAN automation / PnP; iii) Device discovery and device management; iv) Extended nodes / policy extended nodes | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.1.b (2.1)** Overlay; i) LISP, BGP control planes; ii) VXLAN data plane; iii) Cisco TrustSec policy plane; iv) L2 flooding; v) Native multicast | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.1.c (2.1)** Fabric design; i) Single-site campus; ii) Multisite; iii) Fabric in a box | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.1.d (2.1)** Fabric deployment; i) Host onboarding; ii) Authentication templates; iii) Port configuration; iv) Multisite remote border; v) Border priority; vi) Adding devices to fabric | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.1.e (2.1)** Fabric border handoff; i) SDA, SDWAN, IP transits; ii) Peer device (Fusion router); iii) Layer 2 border handoff | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.1.f (2.1)** Segmentation; i) Macro segmentation using virtual networks; ii) Micro-level segmentation using SGTs and SGACLs | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.2.a (2.2)** Controller architecture; i) Management plane (vManage); ii) Orchestration plane (vBond); iii) Control plane (vSmart) | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.2.b (2.2)** SD-WAN underlay; i) WAN Cloud Edge deployment (AWS, Azure, Google Cloud); ii) WAN Edge deployment (hardware); iii) Greenfield, brownfield, and hybrid deployments; iv) System configuration (system IP, site ID, org name, vBond address); v) Transport configuration (underlay and tunnel interfaces, allowed services, TLOC extension) | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.2.c (2.2)** Overlay Management Protocol (OMP); i) OMP attributes; ii) IPsec key management; iii) Route aggregation; iv) Redistribution; v) Additional features (BGP AS path propagation, SDA integration) | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.2.d (2.2)** Configuration templates; i) CLI templates; ii) Feature templates; iii) Device templates | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.2.e (2.2)** Centralized policies; i) Data policies; ii) Application-aware routing policies; iii) Control policies | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.2.f (2.2)** Localized policies; i) Access lists; ii) Route policies | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
+
+### 3.0 Transport Technologies and Solutions
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Static point-to-point GRE tunnels | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.2.a (3.2)** Operations; i) Label stack, LSR, LSP; ii) LDP; iii) MPLS ping, MPLS traceroute | [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.2.b (3.2)** L3VPN; i) PE-CE routing using BGP; ii) Basic MP-BGP VPNv4/VPNv6 | [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.3.a (3.3)** Troubleshoot DMVPN Phase 3 with dual hub; i) NHRP; ii) IPsec/IKEv2 using preshared key | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 0 | 0 | 🟡 needs labs, questions |
+
+### 4.0 Infrastructure Security and Services
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1.a (4.1)** Control plane policing and protection | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.1.b (4.1)** AAA | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.2.a (4.2)** Switch security features; i) VACL, PACL; ii) Storm control; iii) DHCP snooping, DHCP option 82; iv) IP Source Guard; v) Dynamic ARP Inspection; vi) Port security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.2.b (4.2)** Router security features; i) IPv6 traffic filters; ii) IPv4 access control lists; iii) Unicast Reverse Path Forwarding | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.2.c (4.2)** IPv6 infrastructure security features; i) RA Guard; ii) DHCP Guard; iii) Binding table; iv) Device tracking; v) ND Inspection/Snooping; vi) Source Guard | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.3.a (4.3)** Device management; i) Console and VTY; ii) SSH, SCP; iii) RESTCONF, NETCONF | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md), [18-netconf-and-restconf](ccnp-enterprise/encor/18-netconf-and-restconf/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.3.b (4.3)** SNMP (v2c, v3) | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md), [18-netconf-and-restconf](ccnp-enterprise/encor/18-netconf-and-restconf/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.3.c (4.3)** Logging; i) Local logging, syslog, debugs, conditional debugs; ii) Configuration change notification and logging; iii) Timestamps | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md), [18-netconf-and-restconf](ccnp-enterprise/encor/18-netconf-and-restconf/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.4.a (4.4)** Differentiated Services architecture | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.4.b (4.4)** Classification, trust boundary | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.4.c (4.4)** Network Based Application Recognition (NBAR) | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.4.d (4.4)** Marking DSCP values in IPv4 and IPv6 headers | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.4.e (4.4)** Policing, shaping | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.4.f (4.4)** Congestion management and avoidance | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.4.g (4.4)** HQoS | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.4.h (4.4)** End-to-end Layer 3 QoS using MQC | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.5.a (4.5)** First-Hop Redundancy Protocols; i) HSRP, VRRP; ii) Redundancy using IPv6 RS/RA | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.5.b (4.5)** Time synchronization protocols; i) NTP as a client; ii) PTP design considerations | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.5.c (4.5)** DHCP on Cisco devices; i) Client, server, relay; ii) Options; iii) SLAAC/DHCPv6 integration; iv) Stateful, stateless DHCPv6; v) DHCPv6 Prefix Delegation | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.5.d (4.5)** IPv4 Network Address Translation; i) Static NAT, PAT; ii) Dynamic NAT, PAT; iii) Policy-based NAT, PAT; iv) VRF-aware NAT, PAT; v) VRF-aware Software Infrastructure (VASI) NAT | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.6.a (4.6)** IP SLA (ICMP, UDP, TCP probes) | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.6.b (4.6)** Tracking objects and lists | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.6.c (4.6)** Flexible NetFlow | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.7.a (4.7)** Traffic capture; i) SPAN, RSPAN, ERSPAN; ii) Embedded packet capture | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.7.b (4.7)** Troubleshooting tools; i) Data path packet trace; ii) Conditional debugger (debug platform condition) | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+
+### 5.0 Infrastructure Automation and Programmability
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1.a (5.1)** JSON | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.1.b (5.1)** XML | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.1.c (5.1)** YAML | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.1.d (5.1)** Jinja | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.2.a (5.2)** EEM applets | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.2.b (5.2)** Guest shell; i) Linux environment; ii) CLI Python module; iii) EEM Python module | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.a (5.3)** Interaction with vManage API; i) Python requests library and Postman; ii) Monitoring endpoints; iii) Configuration endpoints | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md), [19-yang-models](ccnp-enterprise/encor/19-yang-models/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.3.b (5.3)** Interaction with Cisco DNA Center API using HTTP requests (GET, PUT, POST) via Python requests library and Postman | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md), [19-yang-models](ccnp-enterprise/encor/19-yang-models/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.3.c (5.3)** Deploy and verify model-driven telemetry; i) Configure on-change subscription using gRPC | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md), [19-yang-models](ccnp-enterprise/encor/19-yang-models/README.md) | 0 | 0 | 🟡 needs labs, questions |
+
+<a id="ccie-security-lab-v61"></a>
+
+## CCIE Security — CCIE Security lab exam (6.1)
+
+Status: **current** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/NEW_CCIE_Security_v6.1_Blueprint.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/NEW_CCIE_Security_v6.1_Blueprint.pdf) (retrieved 2026-12-30) · Registry: [certifications/ccie-security-lab-v6.1.yaml](certifications/ccie-security-lab-v6.1.yaml)
+
+
+### 1.0 Perimeter Security and Intrusion Prevention
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1.a (1.1)** Routed | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Transparent | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Single | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.d (1.1)** Multi-context | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.e (1.1)** Multi-instance | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** NAT | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Application inspection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Traffic zones | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** Policy-based routing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.e (1.2)** Traffic redirection to service modules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.f (1.2)** Identity firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.a (1.3)** Application awareness | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Zone-based firewall | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** NAT | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.a (1.4)** Alerting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.b (1.4)** Logging | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.c (1.4)** Reporting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.d (1.4)** Dynamic objects | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.a (1.5)** In-line | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.b (1.5)** Passive | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.c (1.5)** TAP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.a (1.6)** SSL inspection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.b (1.6)** User identity | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.c (1.6)** Geolocation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.d (1.6)** AVC | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.a (1.7)** DoS/DDoS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.b (1.7)** Evasion techniques | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.c (1.7)** Spoofing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.d (1.7)** Man-in-the-middle | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.e (1.7)** Botnet | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8** Clustering and high availability features on Cisco ASA and Cisco FTD | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.9** Policies and rules for traffic control on Cisco ASA and Cisco FTD | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.10** Routing protocols security on Cisco IOS, Cisco ASA, and Cisco FTD | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.11** Network connectivity through Cisco ASA and Cisco FTD | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.12** Correlation and remediation rules on Cisco FMC | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Secure Connectivity and Segmentation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Cisco AnyConnect client-based, remote-access VPN technologies on Cisco ASA, Cisco FTD, and Cisco routers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Cisco IOS CA for VPN authentication | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3** FlexVPN, DMVPN, and IPsec L2L tunnels | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.4.a (2.4)** Cisco ASA VPN clustering | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.b (2.4)** Dual-hub DMVPN deployments | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.a (2.5)** VLAN | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.5.b (2.5)** PVLAN | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.5.c (2.5)** GRE | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.5.d (2.5)** VRF-Lite | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.6** Microsegmentation with Cisco TrustSec using SGT and SXP | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+
+### 3.0 Security Infrastructure
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1.a (3.1)** CoPP | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.1.b (3.1)** IP source routing | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.1.c (3.1)** iACLs | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.2.a (3.2)** CPU | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.b (3.2)** Memory thresholding | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.c (3.2)** Securing device access | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** uRPF | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.3.b (3.3)** QoS | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.3.c (3.3)** RTBH | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.4.a (3.4)** DAI | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.4.b (3.4)** IPDT | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.4.c (3.4)** STP security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.4.d (3.4)** Port security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.4.e (3.4)** DHCP snooping | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.4.f (3.4)** RA Guard | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.4.g (3.4)** VACL | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.5.a (3.5)** WPA | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.b (3.5)** WPA2 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.c (3.5)** WPA3 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.d (3.5)** TKIP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.e (3.5)** AES | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.a (3.6)** NetFlow/IPFIX/NSEL | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.6.b (3.6)** SNMP | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.6.c (3.6)** SYSLOG | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.6.d (3.6)** RMON | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.6.e (3.6)** eStreamer | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.7.a (3.7)** ISO 27001 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.7.b (3.7)** RFC 2827 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.7.c (3.7)** PCI-DSS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.8** Cisco SAFE model to validate network security design and to identify threats to different PINs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.9.a (3.9)** REST API requests and responses; i) HTTP action verbs, error codes, cookies, headers; ii) JSON or XML payload; iii) Authentication | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.9.b (3.9)** Data encoding formats; i) JSON; ii) XML; iii) YAML | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.10.a (3.10)** Authentication and authorization | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.10.b (3.10)** Network discovery | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.10.c (3.10)** Network device | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.10.d (3.10)** Network host | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Identity Management, Information Exchange, and Access Control
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Cisco ISE scalability using multiple nodes and personas | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Cisco switches and Cisco Wireless LAN Controllers for network access AAA with Cisco ISE | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Cisco devices for administrative access with Cisco ISE | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** AAA for network access with 802.1X and MAB using Cisco ISE | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5** Guest lifecycle management using Cisco ISE and Cisco WLC | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6** BYOD on-boarding and network access flows | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.a (4.7)** LDAP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.b (4.7)** AD | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.c (4.7)** External RADIUS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8** Provisioning Cisco AnyConnect with Cisco ISE and Cisco ASA | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.9** Posture assessment with Cisco ISE | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.10** Endpoint profiling using Cisco ISE and Cisco network infrastructure including device sensor | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.11** Integration of MDM with Cisco ISE | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.12** Certification-based authentication using Cisco ISE | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.13.a (4.13)** EAP Chaining and TEAP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.13.b (4.13)** MAR | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.14** Identity mapping on Cisco ASA, Cisco ISE, Cisco WSA, and Cisco FTD | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.15** pxGrid integration between security devices Cisco WSA, Cisco ISE, and Cisco FMC | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.16** Integration of Cisco ISE with multifactor authentication | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.17** Access control and single sign-on using Cisco DUO security technology | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.18** Cisco IBNS 2.0 (C3PL) for authentication, access control, and user policy enforcement | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Advanced Threat Protection and Content Security
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1** Cisco AMP for networks, Cisco AMP for endpoints, and Cisco AMP for content security (Cisco ESA, and Cisco WSA) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2** Detect, analyze, and mitigate malware incidents | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Perform packet capture and analysis using Wireshark, tcpdump, SPAN, ERSPAN, and RSPAN | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.a (5.4)** DNS proxy through Cisco Umbrella virtual appliance | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.b (5.4)** DNS security policies in Cisco Umbrella | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.c (5.4)** RBI policies in Cisco Umbrella | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.d (5.4)** CASB policies in Cisco Umbrella | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.e (5.4)** DLP policies in Cisco Umbrella | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5** Web filtering, user identification, and Application Visibility and Control (AVC) on Cisco FTD and Cisco WSA | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6** WCCP redirection on Cisco devices | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7.a (5.7)** Mail policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7.b (5.7)** DLP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7.c (5.7)** Quarantine | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7.d (5.7)** Authentication | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7.e (5.7)** Encryption | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.8** HTTP decryption and inspection on Cisco FTD, Cisco WSA, and Cisco Umbrella | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.9** Cisco SMA for centralized content security management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.10** Cisco advanced threat solutions and their integration: Cisco Stealthwatch, Cisco FMC, Cisco AMP, Cisco CTA, Threat Grid, ETA, Cisco WSA, Cisco SMA, Cisco Threat Response, and Cisco Umbrella | — | 0 | 0 | ❌ needs theory, labs, questions |
+
 <a id="ccna-200-301-v11"></a>
 
 ## CCNA — 200-301 CCNA (1.1)
@@ -974,6 +1309,116 @@ Status: **upcoming** · Source: [https://learningcontent.cisco.com/documents/mar
 | **5.4** Describe the function of SNMP in network operations | [15-device-management](ccna/15-device-management/README.md) | 3 (FIA) | 21 | ✅ |
 | **5.5** Use configuration management mechanisms such as Ansible to execute commands | [17-automation-and-programmability](ccna/17-automation-and-programmability/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.6** Interpret syslog message content, severity levels, and facilities | [15-device-management](ccna/15-device-management/README.md) | 4 (FIA) | 22 | ✅ |
+
+<a id="ccnaauto-200-901-v11"></a>
+
+## CCNA Automation — 200-901 CCNAAUTO (1.1)
+
+Status: **current** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/200-901-CCNAAUTO_v.1.1_101226.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-901-CCNAAUTO_v.1.1_101226.pdf) (retrieved 2026-12-30) · Registry: [certifications/ccnaauto-200-901-v1.1.yaml](certifications/ccnaauto-200-901-v1.1.yaml)
+
+> Automation track (track id automation), associate level; replaces devasc-200-901-v1.1. Professional level: autocor-350-901-v2.0 (core) and enauto-300-435-v2.0 (concentration).
+
+
+### 1.0 Software Development and Design
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Compare data formats (XML, JSON, and YAML) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2** Describe parsing of common data format (XML, JSON, and YAML) to Python data structures | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3** Describe the concepts of test-driven development | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4** Compare software development methods (agile, lean, and waterfall) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5** Explain the benefits of organizing code into methods / functions, classes, and modules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6** Explain the advantages of common design patterns (MVC and Observer) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7** Explain the advantages of version control | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.a (1.8)** Clone | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.b (1.8)** Add/remove | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.c (1.8)** Commit | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.d (1.8)** Push / pull | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.e (1.8)** Branch | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.f (1.8)** Merge and handling conflicts | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.8.g (1.8)** diff | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Understanding and Using APIs
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Construct a REST API request to accomplish a task given API documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Describe common usage patterns related to webhooks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3** Describe the constraints when consuming APIs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4** Explain common HTTP response codes associated with REST APIs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5** Troubleshoot a problem given the HTTP response code, request and API documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6** Interpret the parts of an HTTP response (response code, headers, body) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.7** Utilize common API authentication mechanisms: basic, custom token, and API keys | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.8** Compare common API styles (REST, RPC, synchronous, and asynchronous) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.9** Construct a Python script that calls a REST API using the requests library | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Cisco Platforms and Development
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Construct a Python script that uses a Cisco SDK given SDK documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Describe the capabilities of Cisco network management platforms and APIs (Meraki, Cisco Catalyst Center, ACI, Cisco Catalyst SD-WAN, and NSO) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3** Describe the capabilities of Cisco compute management platforms and APIs (UCS Manager and Intersight) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4** Describe the capabilities of Cisco collaboration platforms and APIs (Webex, Webex devices, Cisco Unified Communications Manager including AXL and UDS interfaces) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5** Describe the capabilities of Cisco security platforms and APIs (XDR, Firepower, Secure Connect, Secure Endpoint, ISE, and Secure Malware Analytics) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6** Describe the device level APIs and dynamic interfaces for IOS XE and NX-OS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.7** Describe the appropriate DevNet resource for a given scenario (Sandbox, Code Exchange, support, forums, Learning Labs, and API documentation) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.8** Apply concepts of model driven programmability (YANG, RESTCONF, and NETCONF) in a Cisco environment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.9.a (3.9)** Obtain a list of network devices by using Meraki, Cisco Catalyst Center, ACI, Cisco Catalyst SD-WAN, or NSO | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.9.b (3.9)** Manage spaces, participants, and messages in Webex | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.9.c (3.9)** Obtain a list of clients / hosts seen on a network using Meraki or Cisco Catalyst Center | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Application Deployment and Security
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Describe the benefits of edge computing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Describe the attributes of different application deployment models (private cloud, public cloud, hybrid cloud, and edge) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Virtual machines | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** Bare metal | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Containers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** Describe components for a CI/CD pipeline in application deployments | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5** Construct a Python unit test | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6** Interpret contents of a Dockerfile | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7** Utilize Docker images in local developer environment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.8** Describe application security issues related to secret protection, encryption (storage and transport), and data handling | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.9** Explain the role of firewalls, DNS, load balancers, and reverse proxy in application deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.10** Describe top OWASP threats (such as XSS, SQL injections, and CSRF) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.11** Utilize Bash commands (file management, directory navigation, and environmental variables) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.12** Describe the principles of DevOps practices | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 Infrastructure and Automation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1** Describe the value of model driven programmability for infrastructure automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2** Compare controller-level to device-level management | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Describe the use and roles of network simulation and test tools (such as Cisco Modeling Labs and pyATS) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4** Describe the components and benefits of CI/CD pipeline in infrastructure automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5** Describe the principles of infrastructure as code | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.6** Describe the capabilities of automation tools such as Ansible, Terraform, and Cisco NSO | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.7** Identify the workflow being automated by a Python script that uses Cisco APIs including ACI, Meraki, Cisco Catalyst Center, and RESTCONF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.8** Interpret the workflow being automated by an Ansible playbook (management packages, user management related to services, basic service configuration, and start/stop) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.9** Interpret the workflow being automated by a bash script (such as file management, app install, user management, directory navigation) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.10** Interpret the results of a RESTCONF or NETCONF query | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.11** Interpret basic YANG models | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.12** Interpret a unified diff | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.13** Describe the principles and benefits of a code review process | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.14** Interpret a sequence diagram that includes API calls | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 6.0 Network Fundamentals
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **6.1** Describe the purpose and usage of MAC addresses and VLANs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.2** Describe the purpose and usage of IP addresses, routes, subnet mask / prefix, and gateways | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.3** Describe the function of common networking components (such as switches, routers, firewalls, and load balancers) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.4** Interpret a basic network topology diagram with elements such as switches, routers, firewalls, load balancers, and port values | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.5** Describe the function of management, data, and control planes in a network device | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.6** Describe the functionality of these IP Services: DHCP, DNS, NAT, SNMP, NTP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.7** Recognize common protocol port values (such as, SSH, Telnet, HTTP, HTTPS, and NETCONF) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.8** Diagnose application connectivity issues (NAT problem, Transport Port blocked, proxy, and VPN) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.9** Explain the impacts of network constraints on applications | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 <a id="ccnacbr-200-201-v12"></a>
 
@@ -1229,66 +1674,204 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/CCST
 
 <a id="comptia-linux-plus-xk0-006"></a>
 
-## CompTIA Linux+ — XK0-006 (V8 (exam-page objectives summary only))
+## CompTIA Linux+ — XK0-006 (V8)
 
-Status: **current** · Source: [https://www.comptia.org/en-us/certifications/linux/](https://www.comptia.org/en-us/certifications/linux/) (retrieved 2026-12-30) · Registry: [certifications/comptia-linux-plus-xk0-006.yaml](certifications/comptia-linux-plus-xk0-006.yaml)
+Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download/90b9ac985c0e11f0b004a2a93c999a21](https://lecbyo.files.cmp.optimizely.com/download/90b9ac985c0e11f0b004a2a93c999a21) (retrieved 2026-12-30) · Registry: [certifications/comptia-linux-plus-xk0-006.yaml](certifications/comptia-linux-plus-xk0-006.yaml)
 
-> Linux track (track id linux). LPIC-1 (lpi.org) is not registered because no official LPI source is reachable from this build environment.
+> Linux track (track id linux). The objectives PDF also holds an acronym list and a recommended hardware/software/distribution list; those are study aids, not objectives, and are not registered. Red Hat registries in the same track: redhat-rhcsa-ex200-rhel10, redhat-ex294.
 
 
 ### 1.0 System Management
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.s1** Linux basics: Identify boot process steps, kernel, filesystems, and architectures. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.s2** Device management: Manage kernel modules, hardware components, and device utilities. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.s3** Storage management: Configure LVM, RAID, partitions, and mounted storage. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.s4** Network configuration: Set up hosts, DNS, interfaces, and network tools. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.s5** Shell operations: Use navigation, editing, redirection, and environment variables. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.s6** Backups and restores: Perform archiving, compression, and data recovery. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.s7** Virtualization: Deploy hypervisors, create VMs, and manage disk images. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.a (1.1)** Basic boot process: Bootloader [Configuration files]; Kernel [Parameters]; Initial RAM [random-access memory] disk (initrd); Preboot Execution Environment (PXE) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Filesystem Hierarchy Standard (FHS): /; /bin; /boot; /dev; /etc; /home; /lib; /proc; /sbin; /tmp; /usr; /var | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** Server architectures: AArch64; Reduced instruction set computer, version five (RISC-V); x86; x86_64/AMD64 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.d (1.1)** Distributions: RPM Package Manager (RPM)-based; Debian packet manager (dpkg)-based | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.e (1.1)** Graphical User Interface (GUI): Display managers; Window managers; X Server; Wayland | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.f (1.1)** Software licensing: Opensource software; Free software; Proprietary software; Copyleft | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Kernel modules: depmod; insmod; lsmod; modinfo; modprobe; rmmod | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Device management: dmesg; dmidecode; ipmitool; lm_sensors; lscpu; lshw; lsmem; lspci; lsusb | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** initrd management: dracut; mkinitrd | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** Custom hardware: Embedded systems; Graphics Processing Unit (GPU) use cases [nvtop] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.a (1.3)** Logical Volume Manager (LVM): Logical volume [lvchange; lvcreate; lvdisplay; lvremove; lvresize/lvextend; lvs] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Volume group: vgchange; vgcreate; vgdisplay; vgexport; vgextend; vgimport; vgremove; vgs; vgscan | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** Physical volume: pvcreate; pvdisplay; pvmove; pvremove; pvresize; pvs; pvscan | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.d (1.3)** Partitions: blkid; fdisk/gdisk; growpart; lsblk; parted | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.e (1.3)** Filesystems: Formats [xfs; ext4; btrfs; tmpfs] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.f (1.3)** Utilities: df; du; fio; fsck; mkfs; resize2fs; xfs_growfs; xfs_repair | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.g (1.3)** Redundant Array of Independent Disks (RAID): /proc/mdstat; mdadm | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.h (1.3)** Mounted storage: Mounting [/etc/fstab; /etc/mtab; /proc/mounts; autofs; mount; umount]; Mount options [noatime; nodev; nodiratime; noexec; nofail; nosuid; remount; ro; rw]; Network mounts [Network file system (NFS); Server Message Block (SMB) Samba] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.i (1.3)** Inodes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.a (1.4)** Network configuration: /etc/hosts; /etc/resolv.conf; /etc/nsswitch.conf | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.b (1.4)** NetworkManager: nmcli; nmconnect | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.c (1.4)** Netplan: netplan apply; netplan status; netplan try [Configuration files [/etc/netplan]] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.d (1.4)** Common network tools: arp; curl; dig; ethtool; hostname; ip [ip address; ip link; ip route]; iperf3; mtr; nc; nmap; nslookup; ping/ping6; ss; tcpdump; tracepath; traceroute | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.a (1.5)** Common environmental variables: DISPLAY; HOME; PATH; PS1; SHELL; USER | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.b (1.5)** Paths: Absolute [~; /] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.c (1.5)** Relative: .; ..; - | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.d (1.5)** Shell environment configurations: .bashrc; .bash_profile; .profile | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.e (1.5)** Channel redirection: <; >; <<; >>; /; Standard output; Standard error; Standard input; Here docs [<<<] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.f (1.5)** Basic shell utilities: !; !!; alias; awk; bc; cat; cut; echo; grep; head; history; less; more; printf; sed; sort; source; tail; tee; tr; uname; uniq; wc; xargs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.g (1.5)** Text editors: vi/vim; nano | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.a (1.6)** Archiving: cpio; tar | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.b (1.6)** Compression tools: 7-Zip; bzip2; gzip; unzip; xz | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.c (1.6)** Other tools: dd; ddrescue; rsync; zcat; zgrep; zless | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.a (1.7)** Linux hypervisors: Quick Emulator (QEMU); Kernel-based Virtual Machine (KVM) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.b (1.7)** Virtual machines (VMs): Paravirtualized drivers; VirtIO; Disk image operations [Convert; Resize; Image properties]; VM states; Nested virtualization | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.c (1.7)** VM operations: Resources [Storage; RAM; Central processing unit (CPU); Network]; Baseline image templates; Cloning; Migrations; Snapshots | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.d (1.7)** Bare metal vs. virtual machines | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.e (1.7)** Network types: Bridged; Network address translation (NAT); Host-only/isolated; Routed; Open | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.7.f (1.7)** Virtual machine tools: libvirt; virsh; vit-manager | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 ### 2.0 Services and User Management
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.s1** Files & directories: Control permissions, create links, and manage special files. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.s2** Account management: Add, remove, and modify users and groups. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.s3** Process control: Monitor states, adjust priorities, and schedule jobs. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.s4** Software management: Install, update, or remove packages and repositories. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.s5** Systems management: Start, stop, and review services, logs, and timers. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.s6** Containers: Operate container runtimes, manage images, and create networks. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.a (2.1)** Utilities: cd; cp; diff; file; find; ln; locate; ls; lsof; mkdir; mv; pwd; rm; rmdir; sdiff; stat; touch | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Links: Symbolic link; Hard link | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Device types in /dev: Block devices; Character devices; Special character devices | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Add: adduser; groupadd; useradd | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** Delete: deluser; groupdel; userdel | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Modify: chsh; groupmod; passwd; usermod | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.d (2.2)** Lock: chage; passwd; usermod | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.e (2.2)** Expiration: Configuration files; chage | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.f (2.2)** List: getent passwd; groups; id; last; lastlog; w; who; whoami | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.g (2.2)** User profile templates: /etc/profile; /etc/skel | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.h (2.2)** Account files: /etc/group; /etc/passwd; /etc/shadow | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.i (2.2)** Attributes: Unique Identifier (UID); Group Identifier (GID); Effective User Identifier (EUID); Effective Group Identifier (EGID) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.j (2.2)** User accounts vs. system accounts vs. service accounts: UID range | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.a (2.3)** Process verification: /proc/<PID>; atop; htop; lsof; mpstat; pidstat; ps; pstree; strace; top | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.b (2.3)** Process ID: Parent Process Identification Number (PPID); Process Identification Number (PID) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.c (2.3)** Process states: Running; Blocked; Sleeping; Stopped; Zombie | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.d (2.3)** Priority: nice; renice | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.e (2.3)** Process limits | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.f (2.3)** Job and process management: &; bg; Ctrl + c; Ctrl + d; Ctrl + z; exec; fg; jobs; kill; killall; nohup; pkill; Signals [1 HUP; 9 KILL; 15 TERM] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3.g (2.3)** Scheduling: anacron; at; crontab | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.a (2.4)** Installation, update, and removal: Repository; Source; Package dependencies and conflicts; Package managers; Language-specific [pip; cargo; npm] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.b (2.4)** Repository management: Enabling/disabling; Third party; Gnu’s Not Unix (GNU) Privacy Guard (GPG) signatures | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.c (2.4)** Package and repository exclusions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.d (2.4)** Update alternatives | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.e (2.4)** Software configuration | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.f (2.4)** Sandboxed applications | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4.g (2.4)** Basic configurations of common services: Domain Name System (DNS) protocol; Network Time Protocol (NTP)/ Precision Time Protocol (PTP); Dynamic Host Configuration Protocol (DHCP); HyperText Transfer Protocol (HTTP) [Apache HTTP Server (httpd); Nginx]; Simple Mail Transfer Protocol (SMTP); Internet Messaging Access Protocol (IMAP4) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.a (2.5)** Systemd units: Services; Timers; Mounts; Targets | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.b (2.5)** Utilities: hostnamectl; resolvectl; sysctl; systemctl; systemd-analyze; systemd-blame; systemd-resolved; timedatectl | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.c (2.5)** Managing unit states: daemon-reload; disable; edit; enable; mask; reload; restart; start; status; stop; unmask | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.a (2.6)** Runtimes: runC; Podman; containerd; Docker | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.b (2.6)** Image operations: Pulling images; Build an image [Dockerfile [ENTRYPOINT; CMD; USER; FROM]]; Pruning; Tags; Layers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.c (2.6)** Container operations: Read container logs; Map container volumes; Start/stop containers; Inspect containers; Delete a container; Run; Exec; Pruning; Tags; Environmental variables | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.d (2.6)** Volume operations: Create volume; Mapping volume; Pruning; SELinux context; Overlay | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.e (2.6)** Container networks: Create network; Port mapping; Pruning; Types [macvlan; ipvlan; Host; Bridge; Overlay; None] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6.f (2.6)** Privileged vs. unprivileged | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 ### 3.0 Security
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.s1** Auth & accounting: Configure PAM, LDAP, Kerberos, and enable auditing. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.s2** Firewalls: Set firewalls using iptables, nftables, UFW, and zone rules. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.s3** OS hardening: Apply permissions, configure sudo, and secure remote access. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.s4** Account security: Enforce password policies, restrict shells, and enable MFA. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.s5** Cryptography: Encrypt files, use hashing, and manage certificates. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.s6** Compliance: Verify integrity, run scans, and maintain standards. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.a (3.1)** Polkit | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** Pluggable Authentication Modules (PAM) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** System Security Services Daemon (SSSD)/Winbind realm | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.d (3.1)** Lightweight Directory Access Protocol (LDAP) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.e (3.1)** Kerberos | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.f (3.1)** Samba | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.g (3.1)** Logging: journalctl; rsyslog; logrotate; /var/log | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.h (3.1)** System audit: audit.rules; auditd | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.a (3.2)** firewalld: firewall-cmd; Runtime vs. permanent; Rich rules; Zones; Ports vs. services | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.b (3.2)** Uncomplicated Firewall (ufw): Ports vs. services | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.c (3.2)** nftables | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.d (3.2)** iptables | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.e (3.2)** ipset | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.f (3.2)** Netfilter module | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.g (3.2)** Address translation: NAT; Port Address Translation (PAT); Destination Network Address Translation (DNAT); Source Network Address Translation (SNAT) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.h (3.2)** Stateful vs. stateless | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.i (3.2)** Internet rotocol (IP) forwarding: net.ipv4.ip_forward | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** Privilege escalation: sudo [/etc/sudoers [NOEXEC; NOPASSWD implications]; /etc/sudoers.d; visudo; sudo -i; wheel group; sudo group]; su - | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** File attributes: chattr; lsattr [immutable; append only] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.c (3.3)** Permissions: File permissions [chgrp; chmod [Octal; Symbolic]; chown]; Special permissions [Sticky bit; setuid; setgid]; Default user file-creation mode mask (umask) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.d (3.3)** Access control: Access control lists (ACLs) [setfacl; getfacl]; SELinux [restorecon; semanage; chcon; ls -Z; getenforce; setenforce; getsebool; setsebool; audit2allow; sealert; States [Enforcing; Permissive; Disabled]] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.e (3.3)** Secure remote access: Secure Shell daemon (SSHD) [Key vs. password authentication; Secure Shell (SSH) tunneling; PermitRootLogin; Disabling X forwarding; AllowUsers; AllowGroups]; SSH agent; Secure File Transfer Protocol (SFTP) [chroot]; fail2ban | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.f (3.3)** Avoid the use of unsecure access services: Telnet; File Transfer Protocol (FTP); Trivial File Transfer Protocol (TFTP) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.g (3.3)** Disabling unused file systems | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.h (3.3)** Removal of unnecessary Set User ID (SUID) permissions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.i (3.3)** Secure boot: Unified Extensible Firmware Interface (UEFI) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.a (3.4)** Passwords: Complexity; Length; Expiration; Reuse; History | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.b (3.4)** Multifactor authentication (MFA) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.c (3.4)** Checking existing breach lists | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.d (3.4)** Restricted shells: /sbin/nologin; /bin/rbash | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.e (3.4)** pam_tally2 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.f (3.4)** Avoid running as root | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.a (3.5)** Data at rest: File encryption [GPG]; Filesystem encryption [Linux Unified Key Setup 2 (LUKS2); Argon2] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.b (3.5)** Data in transit: Open Secure Sockets Layer (OpenSSL); WireGuard; LibreSSL; Transport Layer Security (TLS) protocol versions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.c (3.5)** Hashing: SHA-256; Hashed message authentication code (HMAC) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.d (3.5)** Removal of weak algorithms | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.e (3.5)** Certificate management: Trusted root certificates [No-cost; Commercial] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5.f (3.5)** Avoiding self-signed certificates | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.a (3.6)** Detection and response: Anti-malware; Indicators of compromise (IOC) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.b (3.6)** Vulnerability scanning: Common Vulnerabilities and Exposures (CVEs); Common Vulnerability Scoring System (CVSS); Backporting patches; Service misconfigurations; Tools [Port scanners; Protocol analyzer] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.c (3.6)** Standards and audit: Open Security Content Automation Protocol (OpenSCAP); Center for Internet Security (CIS) Benchmarks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.d (3.6)** File integrity: Advanced Intrusion Detection Environment (AIDE); Rootkit hunter (rkhunter); Signed package verification; Installed file verification | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.e (3.6)** Secure data destruction: shred; badblocks -w; dd if=/dev/urandom; Cryptographic destruction | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.f (3.6)** Software supply chain | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.g (3.6)** Security banners: /etc/issue; /etc/issue.net; /etc/motd | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 ### 4.0 Automation, Orchestration, and Scripting
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.s1** Automation: Automate tasks with Ansible, Puppet, and CI/CD tools. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.s2** Shell scripting: Write and troubleshoot variables, functions, and logic flows. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.s3** Python basics: Develop scripts using environments, packages, and data types. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.s4** Version control: Manage code with Git workflows and tagging. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.s5** AI best practices: Apply code generation and prompt engineering responsibly. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.a (4.1)** Infrastructure as code: Ansible [Playbooks; Inventory; Modules; Ad hoc; Collections; Facts; Agentless]; Puppet [Classes; Certificates; Modules; Facts; Agent/Agentless]; OpenTofu [Provider; Resource; State; Application programming interface (API)] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** Unattended deployment: Kickstart; Cloud-init | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.c (4.1)** Continuous integration/ Continuous deployment (CI/CD): Version control; Shift left testing; GitOps; Pipelines; DevSecOps | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.d (4.1)** Deployment orchestration: Kubernetes [ConfigMaps; Secrets; Pods; Deployments; Volumes; Services; Variables]; Docker Swarm [Service; Nodes; Tasks; Networks; Scale]; Docker/Podman Compose [Compose file; Up/down; Logs] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Expansion: Parameter expansion [${var}]; Command substitution [$(foo); `foo`]; Subshell [(foo)] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Functions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** Internal Field Separator/Output Field Separator (IFS/OFS) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.d (4.2)** Conditional statements: if; case | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.e (4.2)** Looping statements: until; for; while | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.f (4.2)** Interpreter directive: #! | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.g (4.2)** Comparisons: Numerical [-eq; -ge; -gt; -le; -lt; -ne]; String [>; <; ==; =; = ~; ! =; <=; >=] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.h (4.2)** Regular expressions: [[ $foo =~ regex ]] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.i (4.2)** Test: !; -d; -f; -n; -z | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.j (4.2)** Variables: Environmental; Arguments; Assignments [alias; export; local; set; unalias; unset]; Return codes [$?] | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Setting up a virtual environment | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** Built-in modules | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Installing dependencies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.d (4.3)** Python fundamentals: Indentations; Current versions; Data types and structures [Boolean; Dictionary; Floating point; Integer; List; String]; Extensible using modules and packages | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.e (4.3)** Python Enhancement Proposal (PEP) 8 best practices | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.a (4.4)** .gitignore | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.b (4.4)** add | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.c (4.4)** branch | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.d (4.4)** checkout | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.e (4.4)** clone | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.f (4.4)** commit | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.g (4.4)** config | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.h (4.4)** diff | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.i (4.4)** fetch | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.j (4.4)** init | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.k (4.4)** log | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.l (4.4)** merge: squash | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.m (4.4)** pull | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.n (4.4)** push | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.o (4.4)** rebase | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.p (4.4)** reset | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.q (4.4)** stash | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.r (4.4)** tag | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.a (4.5)** Common use cases: Generation of code; Generation of regular expressions; Generation of infrastructure as code; Document code/create documentation; Recommendations for how to improve compliance; Security review; Code optimization; Code linting | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.b (4.5)** Best practices: Avoid copy/paste without review/quality assurance; Verify output; Data governance [Security of data [Large language model (LLM) training; Human review]; Local models [Private vs. public]]; Adhere to corporate policy | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.c (4.5)** Prompt engineering | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 ### 5.0 Troubleshooting
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.s1** System monitoring: Monitor health, logs, and event alerts. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.s2** Hardware/storage: Diagnose boot, mount, and repair issues. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.s3** Networking: Resolve firewall, routing, DNS, and connectivity problems. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.s4** Security: Fix SELinux, permission, and vulnerability issues. | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.s5** Performance: Analyze CPU, memory, I/O, and optimize response times. | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.a (5.1)** Service monitoring: Service-level agreement (SLA); Service-level indicator (SLI); Service-level objective (SLO) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** Data acquisition methods: Simple Network Management Protocol (SNMP) [Traps; Management information bases (MIBs)]; Agent/agentless; Webhooks; Health checks; Log aggregation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.c (5.1)** Configurations: Thresholds; Alerts; Events; Notifications; Logging | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.a (5.2)** Common issues: Kernel panic; Data corruption issues; Kernel corruption issues; Package dependency issues; Filesystem will not mount; Server not turning on; OS filesystem full; Server inaccessible; Device failure; Inode exhaustion; Partition not writable; Segmentation fault; Grand Unified Bootloader (GRUB) misconfiguration; Killed processes; PATH misconfiguration issues; Systemd unit failures; Missing or disabled drivers; Unresponsive process; Quota issues; Memory leaks | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.a (5.3)** Common issues: Misconfigured firewalls; DHCP issues; DNS issues; Interface misconfiguration [Maximum transmission unit (MTU) mismatch; Bonding; Media access control (MAC) spoofing; Subnet; Cannot ping server]; Routing issues [Gateway]; Server unreachable; IP conflicts; Dual stack issues (IPv4 and IPv6); Link down; Link negotiation issues | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4.a (5.4)** Common issues: SELinux issues [Policy; Context; Booleans]; File and directory permission issues [ACLs; Attributes]; Account access; Unpatched vulnerable systems; Exposed or misconfigured services; Remote access issues; Certificate issues; Misconfigured package repository; Use of obsolete or insecure protocols and ciphers; Cipher negotiation issues | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.5.a (5.5)** Common symptoms: Swapping; Out of memory; Slow application response; System unresponsiveness; High CPU usage; High load average; High context switching; High failed log-in attempts; Slow startup; High input/output (I/O) wait time; Packet drops; Jitter; Random disconnects; Random timeouts; High latency; Slow response times; High disk latency; Low throughput; Blocked processes; Hardware errors; Sluggish terminal behavior; Exceeding baselines; Slow remote storage response; CPU bottleneck | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 <a id="comptia-security-plus-sy0-801"></a>
 
@@ -1343,12 +1926,12 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **2.3.m (2.3)** Operational technology (OT)-based | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
 | **2.3.n (2.3)** Physical-based: Lock and key; Access vestibule; Access passes | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
 | **2.3.o (2.3)** Signal-based: Bluetooth; Radio frequency (RF); Near-field communications (NFC) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
-| **2.4.a (2.4)** Unsupported products | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.b (2.4)** Unpatched systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.c (2.4)** Obsolete systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.d (2.4)** Unmanaged systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.e (2.4)** Ports and services | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.f (2.4)** Applications: Race conditions [Time-of-check (TOC), Time-of-use (TOU)]; Malicious update | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.a (2.4)** Unsupported products | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.b (2.4)** Unpatched systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.c (2.4)** Obsolete systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.d (2.4)** Unmanaged systems | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.e (2.4)** Ports and services | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.f (2.4)** Applications: Race conditions [Time-of-check (TOC), Time-of-use (TOU)]; Malicious update | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
 | **2.4.g (2.4)** Code: Hardcoded secrets; Unsafe exception handling | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **2.4.h (2.4)** Operating system (OS)-based | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **2.4.i (2.4)** Virtualization | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
@@ -1395,11 +1978,11 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **3.2.a (3.2)** Infrastructure considerations: Device placement; Security zones; Attack surface; Diversity | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 5 (FIA) | 22 | ✅ |
 | **3.2.b (3.2)** Zero Trust architecture: User authentication; Device management [Health, Inventory]; Application access control | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
 | **3.2.c (3.2)** Secure communication/access: Virtual private network (VPN); Remote access; Tunneling; User management; User access [Least privilege]; End-to-end encrypted messaging; Out-of-band management; File transfer; Security Service Edge (SSE) | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 22 | ✅ |
-| **3.2.d (3.2)** Identity management: Group Managed Service Accounts (gMSAs); Least privilege access accounts; Privilege creep | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.2.e (3.2)** Failure modes | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **3.3.a (3.3)** Data types: Structured; Unstructured | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.3.b (3.3)** Data states: Data at rest; Data in use; Data in transit | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.3.c (3.3)** Data classifications: Sensitive; Secret; Critical; Confidential; Public; Top secret; Restricted | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.2.d (3.2)** Identity management: Group Managed Service Accounts (gMSAs); Least privilege access accounts; Privilege creep | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.2.e (3.2)** Failure modes | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 22 | ✅ |
+| **3.3.a (3.3)** Data types: Structured; Unstructured | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.3.b (3.3)** Data states: Data at rest; Data in use; Data in transit | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.3.c (3.3)** Data classifications: Sensitive; Secret; Critical; Confidential; Public; Top secret; Restricted | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
 | **3.3.d (3.3)** Methods used to secure data: Masking; Hashing; Filtering; Tokenization; Encryption; Data transpose; Deidentification; Obfuscation | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
 | **3.3.e (3.3)** Data protection roles: Data owner; Data custodian; Data steward; Data operator; Data controller; Data subprocessor | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **3.3.f (3.3)** Data handling: Endpoints; Marking and labeling; Geofencing; Data location; Data placement | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
@@ -1443,9 +2026,9 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **4.2.d (4.2)** Assignment/accounting | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.2.e (4.2)** Monitoring/asset tracking | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.2.f (4.2)** Disposal/decommissioning | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
-| **4.3.a (4.3)** Identification methods: Scanning; Internet Protocol Address Management (IPAM); Cloud security posture management (CSPM); Source code review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.3.b (4.3)** Prioritization: Severity assessment; Penetration test report review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.3.c (4.3)** Remediation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **4.3.a (4.3)** Identification methods: Scanning; Internet Protocol Address Management (IPAM); Cloud security posture management (CSPM); Source code review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.3.b (4.3)** Prioritization: Severity assessment; Penetration test report review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.3.c (4.3)** Remediation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.3.d (4.3)** Verification | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **4.3.e (4.3)** Reporting: Internal; External [Bounty program, Responsible disclosure policies] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **4.4.a (4.4)** Monitoring computing resources: Systems; Application; Infrastructure | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
@@ -1507,10 +2090,10 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **5.3.b (5.3)** Agreement types: Service-level agreement (SLA); Service-level objective (SLO); Memorandum of understanding (MOU); Memorandum of agreement (MOA); Non-disclosure agreement (NDA); Master services agreement (MSA); Statement of work (SOW) | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.3.c (5.3)** Vendor monitoring: Right to audit; Service-level monitoring; Vendor registry; Vendor assessment; Compliance attestation; Penetration testing | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.3.d (5.3)** Limitations/constraints: Staffing limitations; Resource availability; Environment; Legal and regulatory factors; Geography/jurisdiction; Financial/return on investment (ROI); Vendor lock-in; Assurance mechanisms | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
-| **5.3.e (5.3)** Rules of engagement | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 5 (FIA) | 0 | 🟡 needs questions |
-| **5.4.a (5.4)** Compliance training: Data handling; Anti-money laundering/counter-terrorism financing (AML/CTF); Anti-bribery | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.4.b (5.4)** Compliance monitoring: Attestations; Acknowledgements | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.4.c (5.4)** Consequences of non-compliance: Reputational damage; Financial; Legal; Contractual; Sanctions; Loss of license | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.3.e (5.3)** Rules of engagement | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 5 (FIA) | 22 | ✅ |
+| **5.4.a (5.4)** Compliance training: Data handling; Anti-money laundering/counter-terrorism financing (AML/CTF); Anti-bribery | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.4.b (5.4)** Compliance monitoring: Attestations; Acknowledgements | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.4.c (5.4)** Consequences of non-compliance: Reputational damage; Financial; Legal; Contractual; Sanctions; Loss of license | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.4.d (5.4)** Privacy: Right to be forgotten; Opt-in or opt-out; Data correction; Processing restrictions; Processing prevention; Controller vs. processor; Ownership | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **5.4.e (5.4)** Legal compliance: Legal hold; Legal orders; Data retention requirements | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
 | **5.5.a (5.5)** Data gathering: Sampling; Questionnaires/surveys; Interviews; Assertion; Reference sources [MITRE ATT&CK, Cyber Kill Chain, Diamond Model of Intrusion Analysis] | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
@@ -1527,113 +2110,113 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 
 <a id="devasc-200-901-v11"></a>
 
-## CCNA Automation (formerly Cisco Certified DevNet Associate) — 200-901 CCNAAUTO (formerly DEVASC) (1.1)
+## Cisco Certified DevNet Associate (now CCNA Automation) — 200-901 DEVASC (1.1)
 
-Status: **current** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/200-901-DEVASC-v1.1.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-901-DEVASC-v1.1.pdf) (retrieved 2026-12-30) · Registry: [certifications/devasc-200-901-v1.1.yaml](certifications/devasc-200-901-v1.1.yaml)
+Status: **retired** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/200-901-DEVASC-v1.1.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-901-DEVASC-v1.1.pdf) (retrieved 2026-12-30) · Registry: [certifications/devasc-200-901-v1.1.yaml](certifications/devasc-200-901-v1.1.yaml)
 
-> Automation track (track id automation), associate level. Professional level: CCNP Automation now uses core 350-901 AUTOCOR 'Designing, Deploying and Managing Network Automation Systems' (cisco.com exam page retrieved 2026-12-30: 120 minutes, English and Japanese, US$400; described as covering infrastructure as code, operations and AI in automation) with concentrations such as 300-435 ENAUTO and 300-635 DCNAUTO; their current exam-topics links also point to learningnetwork.cisco.com and are not registered. The older DEVCOR v1.1 and ENAUTO v1.1 PDFs on learningcontent.cisco.com (2023) predate the AUTOCOR redesign and are not registered as current blueprints. Cisco lists 300-910 DEVOPS (DevNet Professional) as retired on 2026-02-02.
+> Kept for history; use ccnaauto-200-901-v1.1. Professional automation blueprints: autocor-350-901-v2.0, enauto-300-435-v2.0.
 
 
 ### 1.0 Software Development and Design
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1** Compare data formats (XML, JSON, and YAML) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.2** Describe parsing of common data format (XML, JSON, and YAML) to Python data structures | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.3** Describe the concepts of test-driven development | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.4** Compare software development methods (agile, lean, and waterfall) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.5** Explain the benefits of organizing code into methods / functions, classes, and modules | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.6** Identify the advantages of common design patterns (MVC and Observer) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.7** Explain the advantages of version control | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.8.a (1.8)** Clone | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.8.b (1.8)** Add/remove | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.8.c (1.8)** Commit | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.8.d (1.8)** Push / pull | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.8.e (1.8)** Branch | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.8.f (1.8)** Merge and handling conflicts | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **1.8.g (1.8)** diff | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1** Compare data formats (XML, JSON, and YAML) | — | 0 | 0 | ⛔ |
+| **1.2** Describe parsing of common data format (XML, JSON, and YAML) to Python data structures | — | 0 | 0 | ⛔ |
+| **1.3** Describe the concepts of test-driven development | — | 0 | 0 | ⛔ |
+| **1.4** Compare software development methods (agile, lean, and waterfall) | — | 0 | 0 | ⛔ |
+| **1.5** Explain the benefits of organizing code into methods / functions, classes, and modules | — | 0 | 0 | ⛔ |
+| **1.6** Identify the advantages of common design patterns (MVC and Observer) | — | 0 | 0 | ⛔ |
+| **1.7** Explain the advantages of version control | — | 0 | 0 | ⛔ |
+| **1.8.a (1.8)** Clone | — | 0 | 0 | ⛔ |
+| **1.8.b (1.8)** Add/remove | — | 0 | 0 | ⛔ |
+| **1.8.c (1.8)** Commit | — | 0 | 0 | ⛔ |
+| **1.8.d (1.8)** Push / pull | — | 0 | 0 | ⛔ |
+| **1.8.e (1.8)** Branch | — | 0 | 0 | ⛔ |
+| **1.8.f (1.8)** Merge and handling conflicts | — | 0 | 0 | ⛔ |
+| **1.8.g (1.8)** diff | — | 0 | 0 | ⛔ |
 
 ### 2.0 Understanding and Using APIs
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1** Construct a REST API request to accomplish a task given API documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.2** Describe common usage patterns related to webhooks | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3** Identify the constraints when consuming APIs | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.4** Explain common HTTP response codes associated with REST APIs | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.5** Troubleshoot a problem given the HTTP response code, request and API documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.6** Identify the parts of an HTTP response (response code, headers, body) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.7** Utilize common API authentication mechanisms: basic, custom token, and API keys | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.8** Compare common API styles (REST, RPC, synchronous, and asynchronous) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.9** Construct a Python script that calls a REST API using the requests library | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1** Construct a REST API request to accomplish a task given API documentation | — | 0 | 0 | ⛔ |
+| **2.2** Describe common usage patterns related to webhooks | — | 0 | 0 | ⛔ |
+| **2.3** Identify the constraints when consuming APIs | — | 0 | 0 | ⛔ |
+| **2.4** Explain common HTTP response codes associated with REST APIs | — | 0 | 0 | ⛔ |
+| **2.5** Troubleshoot a problem given the HTTP response code, request and API documentation | — | 0 | 0 | ⛔ |
+| **2.6** Identify the parts of an HTTP response (response code, headers, body) | — | 0 | 0 | ⛔ |
+| **2.7** Utilize common API authentication mechanisms: basic, custom token, and API keys | — | 0 | 0 | ⛔ |
+| **2.8** Compare common API styles (REST, RPC, synchronous, and asynchronous) | — | 0 | 0 | ⛔ |
+| **2.9** Construct a Python script that calls a REST API using the requests library | — | 0 | 0 | ⛔ |
 
 ### 3.0 Cisco Platforms and Development
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1** Construct a Python script that uses a Cisco SDK given SDK documentation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.2** Describe the capabilities of Cisco network management platforms and APIs (Meraki, Cisco DNA Center, ACI, Cisco SD-WAN, and NSO) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3** Describe the capabilities of Cisco compute management platforms and APIs (UCS Manager and Intersight) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.4** Describe the capabilities of Cisco collaboration platforms and APIs (Webex, Webex devices, Cisco Unified Communication Manager including AXL and UDS interfaces) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.5** Describe the capabilities of Cisco security platforms and APIs (XDR, Firepower, Umbrella, Secure Endpoint, ISE, and Secure Malware Analytics) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.6** Describe the device level APIs and dynamic interfaces for IOS XE and NX-OS | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.7** Identify the appropriate DevNet resource for a given scenario (Sandbox, Code Exchange, support, forums, Learning Labs, and API documentation) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.8** Apply concepts of model driven programmability (YANG, RESTCONF, and NETCONF) in a Cisco environment | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.9.a (3.9)** Obtain a list of network devices by using Meraki, Cisco DNA Center, ACI, Cisco SD-WAN, or NSO | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.9.b (3.9)** Manage spaces, participants, and messages in Webex | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.9.c (3.9)** Obtain a list of clients / hosts seen on a network using Meraki or Cisco DNA Center | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1** Construct a Python script that uses a Cisco SDK given SDK documentation | — | 0 | 0 | ⛔ |
+| **3.2** Describe the capabilities of Cisco network management platforms and APIs (Meraki, Cisco DNA Center, ACI, Cisco SD-WAN, and NSO) | — | 0 | 0 | ⛔ |
+| **3.3** Describe the capabilities of Cisco compute management platforms and APIs (UCS Manager and Intersight) | — | 0 | 0 | ⛔ |
+| **3.4** Describe the capabilities of Cisco collaboration platforms and APIs (Webex, Webex devices, Cisco Unified Communication Manager including AXL and UDS interfaces) | — | 0 | 0 | ⛔ |
+| **3.5** Describe the capabilities of Cisco security platforms and APIs (XDR, Firepower, Umbrella, Secure Endpoint, ISE, and Secure Malware Analytics) | — | 0 | 0 | ⛔ |
+| **3.6** Describe the device level APIs and dynamic interfaces for IOS XE and NX-OS | — | 0 | 0 | ⛔ |
+| **3.7** Identify the appropriate DevNet resource for a given scenario (Sandbox, Code Exchange, support, forums, Learning Labs, and API documentation) | — | 0 | 0 | ⛔ |
+| **3.8** Apply concepts of model driven programmability (YANG, RESTCONF, and NETCONF) in a Cisco environment | — | 0 | 0 | ⛔ |
+| **3.9.a (3.9)** Obtain a list of network devices by using Meraki, Cisco DNA Center, ACI, Cisco SD-WAN, or NSO | — | 0 | 0 | ⛔ |
+| **3.9.b (3.9)** Manage spaces, participants, and messages in Webex | — | 0 | 0 | ⛔ |
+| **3.9.c (3.9)** Obtain a list of clients / hosts seen on a network using Meraki or Cisco DNA Center | — | 0 | 0 | ⛔ |
 
 ### 4.0 Application Deployment and Security
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1** Describe benefits of edge computing | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.2** Identify attributes of different application deployment models (private cloud, public cloud, hybrid cloud, and edge) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.3.a (4.3)** Virtual machines | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.3.b (4.3)** Bare metal | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.3.c (4.3)** Containers | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.4** Describe components for a CI/CD pipeline in application deployments | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.5** Construct a Python unit test | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.6** Interpret contents of a Dockerfile | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.7** Utilize Docker images in local developer environment | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.8** Identify application security issues related to secret protection, encryption (storage and transport), and data handling | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.9** Explain how firewall, DNS, load balancers, and reverse proxy in application deployment | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.10** Describe top OWASP threats (such as XSS, SQL injections, and CSRF) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.11** Utilize Bash commands (file management, directory navigation, and environmental variables) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **4.12** Identify the principles of DevOps practices | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1** Describe benefits of edge computing | — | 0 | 0 | ⛔ |
+| **4.2** Identify attributes of different application deployment models (private cloud, public cloud, hybrid cloud, and edge) | — | 0 | 0 | ⛔ |
+| **4.3.a (4.3)** Virtual machines | — | 0 | 0 | ⛔ |
+| **4.3.b (4.3)** Bare metal | — | 0 | 0 | ⛔ |
+| **4.3.c (4.3)** Containers | — | 0 | 0 | ⛔ |
+| **4.4** Describe components for a CI/CD pipeline in application deployments | — | 0 | 0 | ⛔ |
+| **4.5** Construct a Python unit test | — | 0 | 0 | ⛔ |
+| **4.6** Interpret contents of a Dockerfile | — | 0 | 0 | ⛔ |
+| **4.7** Utilize Docker images in local developer environment | — | 0 | 0 | ⛔ |
+| **4.8** Identify application security issues related to secret protection, encryption (storage and transport), and data handling | — | 0 | 0 | ⛔ |
+| **4.9** Explain how firewall, DNS, load balancers, and reverse proxy in application deployment | — | 0 | 0 | ⛔ |
+| **4.10** Describe top OWASP threats (such as XSS, SQL injections, and CSRF) | — | 0 | 0 | ⛔ |
+| **4.11** Utilize Bash commands (file management, directory navigation, and environmental variables) | — | 0 | 0 | ⛔ |
+| **4.12** Identify the principles of DevOps practices | — | 0 | 0 | ⛔ |
 
 ### 5.0 Infrastructure and Automation
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1** Describe the value of model driven programmability for infrastructure automation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.2** Compare controller-level to device-level management | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3** Describe the use and roles of network simulation and test tools (such as Cisco Modeling Labs and pyATS) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.4** Describe the components and benefits of CI/CD pipeline in infrastructure automation | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.5** Describe principles of infrastructure as code | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.6** Describe the capabilities of automation tools such as Ansible, Terraform, and Cisco NSO | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.7** Identify the workflow being automated by a Python script that uses Cisco APIs including ACI, Meraki, Cisco DNA Center, and RESTCONF | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.8** Identify the workflow being automated by an Ansible playbook (management packages, user management related to services, basic service configuration, and start/stop) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.9** Identify the workflow being automated by a bash script (such as file management, app install, user management, directory navigation) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.10** Interpret the results of a RESTCONF or NETCONF query | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.11** Interpret basic YANG models | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.12** Interpret a unified diff | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.13** Describe the principles and benefits of a code review process | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.14** Interpret sequence diagram that includes API calls | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1** Describe the value of model driven programmability for infrastructure automation | — | 0 | 0 | ⛔ |
+| **5.2** Compare controller-level to device-level management | — | 0 | 0 | ⛔ |
+| **5.3** Describe the use and roles of network simulation and test tools (such as Cisco Modeling Labs and pyATS) | — | 0 | 0 | ⛔ |
+| **5.4** Describe the components and benefits of CI/CD pipeline in infrastructure automation | — | 0 | 0 | ⛔ |
+| **5.5** Describe principles of infrastructure as code | — | 0 | 0 | ⛔ |
+| **5.6** Describe the capabilities of automation tools such as Ansible, Terraform, and Cisco NSO | — | 0 | 0 | ⛔ |
+| **5.7** Identify the workflow being automated by a Python script that uses Cisco APIs including ACI, Meraki, Cisco DNA Center, and RESTCONF | — | 0 | 0 | ⛔ |
+| **5.8** Identify the workflow being automated by an Ansible playbook (management packages, user management related to services, basic service configuration, and start/stop) | — | 0 | 0 | ⛔ |
+| **5.9** Identify the workflow being automated by a bash script (such as file management, app install, user management, directory navigation) | — | 0 | 0 | ⛔ |
+| **5.10** Interpret the results of a RESTCONF or NETCONF query | — | 0 | 0 | ⛔ |
+| **5.11** Interpret basic YANG models | — | 0 | 0 | ⛔ |
+| **5.12** Interpret a unified diff | — | 0 | 0 | ⛔ |
+| **5.13** Describe the principles and benefits of a code review process | — | 0 | 0 | ⛔ |
+| **5.14** Interpret sequence diagram that includes API calls | — | 0 | 0 | ⛔ |
 
 ### 6.0 Network Fundamentals
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **6.1** Describe the purpose and usage of MAC addresses and VLANs | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **6.2** Describe the purpose and usage of IP addresses, routes, subnet mask / prefix, and gateways | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **6.3** Describe the function of common networking components (such as switches, routers, firewalls, and load balancers) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **6.4** Interpret a basic network topology diagram with elements such as switches, routers, firewalls, load balancers, and port values | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **6.5** Describe the function of management, data, and control planes in a network device | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **6.6** Describe the functionality of these IP Services: DHCP, DNS, NAT, SNMP, NTP | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **6.7** Recognize common protocol port values (such as, SSH, Telnet, HTTP, HTTPS, and NETCONF) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **6.8** Identify cause of application connectivity issues (NAT problem, Transport Port blocked, proxy, and VPN) | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **6.9** Explain the impacts of network constraints on applications | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **6.1** Describe the purpose and usage of MAC addresses and VLANs | — | 0 | 0 | ⛔ |
+| **6.2** Describe the purpose and usage of IP addresses, routes, subnet mask / prefix, and gateways | — | 0 | 0 | ⛔ |
+| **6.3** Describe the function of common networking components (such as switches, routers, firewalls, and load balancers) | — | 0 | 0 | ⛔ |
+| **6.4** Interpret a basic network topology diagram with elements such as switches, routers, firewalls, load balancers, and port values | — | 0 | 0 | ⛔ |
+| **6.5** Describe the function of management, data, and control planes in a network device | — | 0 | 0 | ⛔ |
+| **6.6** Describe the functionality of these IP Services: DHCP, DNS, NAT, SNMP, NTP | — | 0 | 0 | ⛔ |
+| **6.7** Recognize common protocol port values (such as, SSH, Telnet, HTTP, HTTPS, and NETCONF) | — | 0 | 0 | ⛔ |
+| **6.8** Identify cause of application connectivity issues (NAT problem, Transport Port blocked, proxy, and VPN) | — | 0 | 0 | ⛔ |
+| **6.9** Explain the impacts of network constraints on applications | — | 0 | 0 | ⛔ |
 
 <a id="enarsi-300-410-v11"></a>
 
@@ -1706,6 +2289,68 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 | **4.5** Troubleshoot network performance issues using IP SLA (jitter, tracking objects, delay, connectivity) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 4 (FIA) | 22 | ✅ |
 | **4.6** Troubleshoot NetFlow (v5, v9, flexible NetFlow) | [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md), [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.7** Troubleshoot network problems using Cisco DNA Center assurance (connectivity, monitoring, device health, network health) | [10-advanced-troubleshooting](ccnp-enterprise/enarsi/10-advanced-troubleshooting/README.md) | 3 (FIA) | 22 | ✅ |
+
+<a id="enauto-300-435-v20"></a>
+
+## CCNP Automation / CCNP Enterprise (concentration) — 300-435 ENAUTO (2.0)
+
+Status: **current** · Source: [https://learningcontent.cisco.com/documents/marketing/exam-topics/300-435-ENAUTO-v2.0-updated-7-9-2025.pdf](https://learningcontent.cisco.com/documents/marketing/exam-topics/300-435-ENAUTO-v2.0-updated-7-9-2025.pdf) (retrieved 2026-12-30) · Registry: [certifications/enauto-300-435-v2.0.yaml](certifications/enauto-300-435-v2.0.yaml)
+
+> Automation track (track id automation), professional concentration exam; also a CCNP Enterprise concentration.
+
+
+### 1.0 Network Automation Foundation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **1.1** Describe OpenConfig, IETF, and native YANG models | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2** Describe NETCONF and RESTCONF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3** Construct a JSON payload based on a YANG model using tools such as YANG Suite and pyang | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4** Construct the XML payload based on a YANG model using tools such as YANG Suite and pyang | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5** Interpret a YANG module tree generated per RFC8340 | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 2.0 Device-Level Network Automation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **2.1** Construct a network automation solution with Python using Netmiko to manage and monitor configurations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2** Construct a network automation solution with Python using ncclient to manage and monitor configurations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.3** Construct a network automation solution with Python using RESTCONF to manage and monitor configurations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.4** Construct a network automation solution with Ansible to manage configurations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5** Construct a device-level network automation solution for Day 0 provisioning | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6** Troubleshoot network automation solutions based on RESTCONF, NETCONF and YANG models | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.7** Construct on-box automations using EEM, guest shell, and on-box Python | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 3.0 Controller-Based Network Automation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **3.1** Construct a controller-based network automation solution for Day-0 provisioning | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2** Construct a controller-based network automation solution with Python to manage and monitor configurations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3** Construct advanced network configuration templates using Jinja2 constructs such as loops, conditionals, output modifiers, and filters | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4** Construct a controller-based network automation solution with Ansible to manage configurations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.5** Construct security automation solutions such as policy enforcement, compliance monitoring, and network segmentation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6** Troubleshoot network automation solutions based on REST APIs | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 4.0 Operations
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **4.1** Describe the use of Cisco platform APIs for the testing and validation phase of a network automation solution | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2** Describe the use of network topology simulations related to enterprise operations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3** Construct a controller-based network automation solution to manage device software versions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4** Construct a controller-based network automation solution to monitor network health | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5** Configure a subscription for model driven telemetry on a Cisco IOS XE device (CLI, NETCONF, and RESTCONF) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6** Implement webhook-based monitoring using controllers | — | 0 | 0 | ❌ needs theory, labs, questions |
+
+### 5.0 AI in Automation
+
+| Topic | Theory | Labs (levels) | Questions | State |
+|---|---|---|---|---|
+| **5.1** Describe AI in controller-based platforms | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2** Describe AI-assisted code development for network automation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3** Describe the security risks in a given AI-based network automation solution | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.4** Construct an MCP server to provide network information to an AI agent using Python FastMCP | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 <a id="encor-350-401-v12"></a>
 
