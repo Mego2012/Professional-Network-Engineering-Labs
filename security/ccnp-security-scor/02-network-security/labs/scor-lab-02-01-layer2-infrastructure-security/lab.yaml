@@ -1,0 +1,34 @@
+id: scor-lab-02-01-layer2-infrastructure-security
+title: Layer 2 Infrastructure Security - Port Security, DHCP Snooping, DAI, IP Source Guard, Storm Control, STP and VLAN-Hopping Defences
+track: security
+module: ccnp-security-scor/02-network-security
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "Cisco 350-701 SCOR v2.0 — 2.3 network infrastructure security (VLAN/SGT segmentation, L2 and port security, DHCP snooping)"
+  - "Cisco 350-701 SCOR v2.0 — 2.3 DAI, storm control, defences against MAC, ARP, VLAN hopping, STP and rogue DHCP attacks"
+objectives:
+  - "scor-350-701-v2.0:2.3"
+level: fundamentals
+requirements:
+  - "Cisco IOSvL2 15.2 for DSW1 and ASW1 (CML reference image); CML-Free substitute IOL-L2"
+  - "Two Ubuntu 24.04 (or Alpine) hosts; the ATTACKER host needs python3-scapy"
+  - "4 nodes - fits the CML-Free 5-node limit"
+  - "Optional: a Catalyst 9300/9000v for the TrustSec SGT part (static review here)"
+scope: exam
+platforms: [gns3, cml, eve-ng]
+validation_status: static-review
+summary: >-
+  Harden a users VLAN on an access switch, then prove each control with a lab-only scapy attack from a test host:
+  rogue DHCP (snooping), gateway ARP spoofing (DAI), MAC flooding (port security), superior BPDUs (BPDU guard / root
+  guard), DTP trunk negotiation and 802.1Q double tagging (no DTP, unused native VLAN). Finish with VLAN and SGT
+  segmentation concepts.
+nodes:
+  - {name: DSW1, type: multilayer-switch, image: "IOSvL2 15.2", role: "Gateway, DHCP server, STP root", config: configs/final/DSW1.cfg}
+  - {name: ASW1, type: switch, image: "IOSvL2 15.2", role: "Access switch with L2 security", config: configs/final/ASW1.cfg}
+  - {name: PC1, type: workstation, image: "Ubuntu 24.04 (DHCP client)", role: "User host VLAN 10"}
+  - {name: ATTACKER, type: workstation, image: "Ubuntu 24.04 with python3-scapy", role: "Lab-owned attack host VLAN 10", config: scripts/l2_attacks.py}
+links:
+  - {a: "DSW1:GigabitEthernet0/0", b: "ASW1:GigabitEthernet0/0", subnet: "trunk 10,99 native 999"}
+  - {a: "ASW1:GigabitEthernet0/1", b: "PC1:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ASW1:GigabitEthernet0/2", b: "ATTACKER:eth0", subnet: "10.0.10.0/24"}
