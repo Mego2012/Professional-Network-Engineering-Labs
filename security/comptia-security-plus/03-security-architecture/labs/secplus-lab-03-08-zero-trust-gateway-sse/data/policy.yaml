@@ -1,0 +1,24 @@
+# Zero Trust policy for the lab gateway (policy engine input). Security+ lab 03-08.
+fail_mode: closed            # what the PEP does when the posture feed is stale or the PDP errors: closed | open
+posture_max_age_minutes: 60  # device health older than this is "unknown"
+token_max_age_minutes: 60
+apps:
+  payroll:
+    roles: [hr]
+    device: compliant        # registered + managed + healthy
+    mfa: true
+    content: "payroll register (synthetic)"
+  wiki:
+    roles: [staff, hr, it]
+    device: registered       # in inventory, may be unmanaged (contractor laptop)
+    mfa: false
+    content: "company wiki (synthetic)"
+  admin:
+    roles: [it]
+    device: compliant
+    mfa: true
+    content: "infrastructure admin console (synthetic)"
+users:
+  amira: [hr, staff]
+  jonas: [staff]
+  lena: [it, staff]
