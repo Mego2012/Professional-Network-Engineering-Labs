@@ -1,0 +1,10 @@
+# DR configuration v1 for the order service (Security+ lab 03-11) - review: the last drill failed its targets
+targets: {rto_s: 5, rpo_orders: 10}
+load: {orders_per_s: 20}
+sites:
+  primary: dc-berlin/rack4
+  replica: dc-berlin/rack9
+replication: {mode: async, interval_s: 6}
+failover: {health_interval_s: 1, fail_threshold: 5, promote_s: 2}
+capacity: {replica_orders_per_s: 8}
+drill: {fail_at_s: 8, observe_s: 12}
