@@ -22,9 +22,9 @@
 | **SNMP traps** | *Options → SNMP* ثم التفعيل في الـ Job | منصات مراقبة الشبكة |
 | **Syslog** | *Options → Event Forwarding* إلى Server Syslog (منذ v12.1) | SIEM ومراكز العمليات الأمنية |
 | **Windows Event Log** | سجل **Veeam Backup** على الـ Backup Server بنظام Windows | أي أداة تجمع أحداث Windows |
-| **REST API** | TCP 9419 | لوحات مخصصة وأتمتة |
+| **REST API** | TCP 443 في v13 (و9419 لـ Swagger والتوافق مع الأدوات القديمة) | لوحات مخصصة وأتمتة |
 
-**Veeam ONE.** منتج منفصل جزء من Veeam Data Platform، يجمع البيانات من الـ Backup Servers ومن vCenter وHyper-V (ومن Veeam Backup for Microsoft 365 وغيره). مكوناته: **Veeam ONE Server** (خدمة الجمع)، وقاعدة بيانات (SQL Server في الإصدارات التي نعرفها؛ تحقق من خيارات إصدارك)، و**Web Client** للتقارير واللوحات (حل محل Reporter القديم)، و**Client** لوحدة المراقبة والإنذارات. ويقدم:
+**Veeam ONE.** منتج منفصل جزء من Veeam Data Platform، يجمع البيانات من الـ Backup Servers ومن vCenter وHyper-V (ومن Veeam Backup for Microsoft 365 وغيره). مكوناته: **Veeam ONE Server** (خدمة الجمع)، وقاعدة بيانات Microsoft SQL Server (في Veeam ONE 13 من SQL Server 2017 إلى 2025، ويأتي SQL Express مع المثبت بحد 10 GB أو 50 GB لإصدار 2025) إضافة إلى قاعدة تقارير منفصلة على PostgreSQL من 14 إلى 17 (Veeam ONE Reporting Database)، ويجمع من الـ Backup Servers عبر Ports منها 2741 و2805 و1239؛ و**Web Client** للتقارير واللوحات (حل محل Reporter القديم)، و**Client** لوحدة المراقبة والإنذارات. ويقدم:
 
 | المجال | أمثلة |
 |---|---|
@@ -129,7 +129,7 @@ BCJ-HV-HARD    Warning  2026-12-29 23:41     2026-12-30 00:20
 | **على Windows** | موقع IIS بـ HTTPS على **9443** افتراضياً مع REST API خاص (الـ Port 9398 للـ API القديم)، على الـ Backup Server أو على Server مخصص، بقاعدة PostgreSQL أو SQL Server |
 | **على Veeam Software Appliance** | يُختار عند التثبيت، ويعمل على Linux |
 
-**ربط الـ Backup Servers.** من *Configuration → Backup Servers → Add*. يجب أن يكون إصدار EM **مساوياً أو أحدث** من كل Backup Server (يدعم v12.3 فما فوق). EM على Windows يتصل بالـ Backup Servers على TCP 9392 بـ Kerberos (مع NTLM للـ Servers في Workgroup)، بينما EM على Linux يدعم فقط Backup Servers بنظام Windows **منضمة إلى Domain** (Kerberos). ويوصى بربط كل Backup Server بـ EM **واحد** فقط.
+**ربط الـ Backup Servers.** من *Configuration → Backup Servers → Add*. يجب أن يكون إصدار EM **مساوياً أو أحدث** من كل Backup Server (يدعم v12.3 فما فوق). والمصادقة بالشهادات فلا يحفظ EM كلمات مرور الـ Servers. يتصل EM بـ Backup Server على Windows أولاً على TCP **9392**، ثم يجمع البيانات عبر Port الشهادة (**443** لـ Backup Servers من v13، و**9405** لـ v12) ويستخدم 6162 و2500–3300 لنسخ الفهرسة واستعادة الملفات؛ أما Backup Server على Linux (الجهاز البرمجي) فكل الاتصال الأولي عبر **443**. EM على Windows يستخدم Kerberos افتراضياً ويرجع إلى NTLM، بينما EM على Linux يشترط أن تكون Backup Servers **بنظام Windows** منضمة إلى Domain (Kerberos)، ولا يشترط ذلك لـ Backup Servers على Linux. وإن كان الـ Backup Server ضمن HA cluster فيُضاف بعنوانه الافتراضي (Virtual IP). ويوصى بربط كل Backup Server بـ EM **واحد** فقط.
 
 **الأدوار ونطاقات الاستعادة:**
 
@@ -178,7 +178,7 @@ sequenceDiagram
 ```powershell
 # التحقق من المنافذ من EM01 إلى الـ Backup Servers
 'vbr01.corp.example.com','vbrdr01.corp.example.com' | ForEach-Object {
-  Test-NetConnection $_ -Port 9392 | Select-Object ComputerName, TcpTestSucceeded }
+  foreach ($p in 9392, 443) { Test-NetConnection $_ -Port $p | Select-Object ComputerName, RemotePort, TcpTestSucceeded } }
 ```
 
 ```text
@@ -198,7 +198,7 @@ vbrdr01.corp.example.com   True
 
 #### استكشاف الأعطال
 
-- **فشل إضافة Backup Server:** الـ Port 9392 مغلق، أو المصادقة (Kerberos لا يعمل لعدم صحة SPN أو DNS أو الوقت)، أو الإصدار أقدم من المدعوم، أو EM على Linux والـ Server غير منضم إلى Domain.
+- **فشل إضافة Backup Server:** الـ Port 9392 (للـ Servers على Windows) أو 443 مغلق، أو المصادقة (Kerberos لا يعمل لعدم صحة SPN أو DNS أو الوقت)، أو الإصدار أقدم من المدعوم، أو EM على Linux والـ Server غير منضم إلى Domain.
 - **البحث في الملفات لا يجد شيئاً:** الفهرسة غير مفعلة في الـ Job، أو لم تكتمل الفهرسة بعد.
 - **Password Recovery يرفض الطلب:** الـ Backup أُنشئ قبل تفعيل الحماية، أو الـ Keyset المستخدم حُذف أو انتهت مدته، أو الـ Response يُلصق على Server غير الطالب.
 - **مستخدم الـ Self-Service Portal لا يرى جهازه:** يجب أن يكون Administrator محلياً على الجهاز، وأن يكون الجهاز Windows ضمن Backup مفهرس، والميزة تتطلب Enterprise Plus.
@@ -225,7 +225,7 @@ vbrdr01.corp.example.com   True
 5. من يستطيع استخدام Self-Service File Restore Portal؟
    <details><summary>الإجابة</summary>مستخدمو الـ Domain الذين هم Administrators محليون على أجهزة Windows محمية ومفهرسة، لاستعادة ملفات تلك الأجهزة فقط، والميزة متاحة في إصدار Enterprise Plus.</details>
 6. ما قيد EM المنشور على Linux في ربط الـ Backup Servers؟
-   <details><summary>الإجابة</summary>يدعم فقط Backup Servers بنظام Windows المنضمة إلى Domain (مصادقة Kerberos)، بينما EM على Windows يمكنه ربط Servers في Workgroup بـ NTLM.</details>
+   <details><summary>الإجابة</summary>يشترط أن تكون Backup Servers بنظام Windows منضمة إلى Domain (مصادقة Kerberos)، ولا يشترط ذلك لـ Backup Servers على الجهاز البرمجي (Linux)؛ بينما EM على Windows يستخدم Kerberos ويمكنه الرجوع إلى NTLM.</details>
 
 #### اللابات وبنك الأسئلة
 
@@ -327,7 +327,7 @@ Get-ChildItem "$env:ProgramData\Veeam\Backup\BJ-HV-DAILY" | Sort-Object LastWrit
 #### استكشاف الأعطال
 
 - **Export Logs يفشل في جمع سجلات مكون:** المكون غير متاح أو الـ Ports مغلقة؛ اجمع سجلاته يدوياً من مجلده.
-- **الـ Console لا يتصل:** الـ Port 9392، وخدمة Veeam Backup Service، وتطابق إصدار الـ Console مع الـ Server.
+- **الـ Console لا يتصل:** الـ Port 443 في v13 (9392 في v12)، وخدمة Veeam Backup Service، وتطابق إصدار الـ Console مع الـ Server.
 - **الـ Repository يظهر «Unavailable»:** خدمة الـ Data Mover، أو الشهادة على مكونات Linux، أو الـ Gateway لمخازن SMB.
 - **Job يفشل بعد تحديث VBR:** راجع ملاحظات الإصدار (Release Notes) والمكونات التي تحتاج تحديثاً (Agents وPlug-ins والـ Proxies)، ونفذ *Upgrade* للمكونات من الـ Console.
 - **لا تعرف البناء:** *Help → About* في الـ Console، أو Host Management في الجهاز البرمجي.

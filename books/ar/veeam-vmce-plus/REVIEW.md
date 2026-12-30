@@ -20,9 +20,9 @@
 | 1.11 | مراجعة تقنية مستقلة | 2026-12-30 | لا تصحيحات؛ تأكيد طرق الكشف (Inline entropy analysis، File system activity analysis، Signature/YARA، Incident API)، وحالتي Suspicious وInfected، وأن الدور Backup Administrator وحده يملك وظائف الكشف كاملة، وSecure Restore، واستخدام EICAR فقط في المختبر | reviewed |
 | 1.12 | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح أمر Get-VBRInstantRecovery إلى صيغة عامة لأن الخاصيتين VMName/State غير موثقتين؛ تليين ادعاء «Web UI تدعم Explorer الـ AD والـ SQL فقط»؛ تأكيد معاملات Start-VBRHvInstantRecovery (-Server -Path -PowerUp -NICsEnabled -Reason ومعها فحص الـ Antivirus/YARA) ووجود Start-VBRHvInstantRecoveryMigration، وآلية الـ Mount Server وMigrate to production، وقائمة الـ Explorers | reviewed |
 | 1.13 | مراجعة تقنية مستقلة | 2026-12-30 | تدقيق قاعدة توافق الإصدارات وفق Release notes لـ 13.1 (Plug-ins < 13.0.0 تتوقف، و13.0.0+ تعمل بلا الميزات الجديدة)؛ تأكيد Ports الـ Plug-ins (10006 و443 إلى الـ Backup Server، و6162 مباشرة إلى الـ Repository)، والإضافات المدارة (Oracle RMAN، SAP HANA، SAP on Oracle، SQL Server) والمستقلة (Db2، MaxDB)، وRecovery token، وApplication backup policy | reviewed |
-| 1.14 | بانتظار مراجع مستقل | — | — | pending |
-| 1.15 | بانتظار مراجع مستقل | — | — | pending |
-| 1.16 | بانتظار مراجع مستقل | — | — | pending |
+| 1.14 | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح Port الـ REST API إلى 443 في v13 (9419 لـ Swagger والتوافق)؛ استبدال «SQL Server في الإصدارات التي نعرفها» بالمعلومة الموثقة لـ Veeam ONE 13 (SQL Server 2017–2025 مع Express مرفق، وقاعدة تقارير PostgreSQL 14–17 منفصلة) وPorts الجمع 2741/2805/1239؛ تأكيد قنوات الإشعار (E-mail مع OAuth 2.0، SNMP، Syslog منذ v12.1، Windows Event Log) | reviewed |
+| 1.15 | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح اتصال EM بالـ Backup Servers: 9392 للاتصال الأولي بـ Servers على Windows ثم Port الشهادة 443 لـ v13 (9405 لـ v12)، و443 فقط لـ Servers على Linux، ومصادقة بالشهادات؛ تصحيح قيد EM على Linux (الشرط Domain لـ Backup Servers على Windows فقط، لا يمنع Servers على Linux) في الشرح والاستكشاف والسؤال 6؛ إضافة ربط HA cluster بالـ Virtual IP؛ تأكيد 9443 و9398 وIIS ودعم v12.3 فما فوق | reviewed |
+| 1.16 | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح Port الـ Console في الاستكشاف (443 في v13، 9392 في v12)؛ تأكيد منهجية الاستكشاف، وExport Logs، وSupport bundle من Host Management، ومسار VSS writers مع SQLWriter | reviewed |
 | legacy-tape | بانتظار مراجع مستقل | — | — | pending |
 | legacy-wan-acceleration | بانتظار مراجع مستقل | — | — | pending |
 | legacy-cloud-connect | بانتظار مراجع مستقل | — | — | pending |
