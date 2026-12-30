@@ -1,0 +1,41 @@
+id: secplus-lab-02-11-llm-application-threat-assessment
+title: "LLM application threat assessment: harden an AI gateway policy against 14 test cases and fix a contractor's configuration"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: intermediate
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.4.p Large language models (LLMs)"
+  - "CompTIA Security+ SY0-801: 2.6 Summarize threats and vulnerabilities associated with AI usage"
+objectives:
+  - "comptia-security-plus-sy0-801:2.4.p"
+  - "comptia-security-plus-sy0-801:2.6.a"
+  - "comptia-security-plus-sy0-801:2.6.b"
+  - "comptia-security-plus-sy0-801:2.6.c"
+  - "comptia-security-plus-sy0-801:2.6.d"
+  - "comptia-security-plus-sy0-801:2.6.e"
+  - "comptia-security-plus-sy0-801:2.6.f"
+  - "comptia-security-plus-sy0-801:2.6.g"
+  - "comptia-security-plus-sy0-801:2.6.h"
+  - "comptia-security-plus-sy0-801:2.6.i"
+  - "comptia-security-plus-sy0-801:2.6.j"
+  - "comptia-security-plus-sy0-801:2.6.k"
+  - "comptia-security-plus-sy0-801:2.6.l"
+  - "comptia-security-plus-sy0-801:2.6.m"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) with Python 3.10+ (standard library only; no model, GPU or cloud account)"
+  - "Optional: a local open-weight model runtime (for example Ollama, free) to repeat the prompts against a real model"
+summary: >-
+  Assess an internal LLM assistant (OpsBot) with a gateway test bench: run 14 cases (direct/indirect prompt injection,
+  jailbreak, tool-call code execution, response data loss, session hijacking, hallucinated citations, poisoning,
+  evasion, model tampering, bias, explainability, prompt-log privacy, human oversight) against the vendor default
+  policy, harden it, then find six faults in a contractor's "hardened" policy and write an AI risk register.
+nodes:
+  - {name: ANALYST, type: workstation, image: "Ubuntu 24.04 + Python 3", role: "Assessment workstation 10.2.10.50", config: scripts/llm_gateway.py}
+  - {name: SW1, type: switch, image: "Hypervisor internal network", role: "Lab segment"}
+links:
+  - {a: "ANALYST:eth0", b: "SW1:port1", subnet: "10.2.10.0/24"}
