@@ -10,5 +10,6 @@
 | [CCNP-ENCOR-350-401-Arabic.pdf](CCNP-ENCOR-350-401-Arabic.pdf) | CCNP ENCOR 350-401 v1.2 |
 | [CCNP-ENARSI-300-410-Arabic.pdf](CCNP-ENARSI-300-410-Arabic.pdf) | CCNP ENARSI 300-410 v1.1 |
 | [AZ-802-Windows-Server-Hybrid-Arabic.pdf](AZ-802-Windows-Server-Hybrid-Arabic.pdf) | Microsoft AZ-802 (Windows Server Hybrid) |
+| [CCST-Cybersecurity-100-160-Arabic.pdf](CCST-Cybersecurity-100-160-Arabic.pdf) | Cisco CCST Cybersecurity 100-160 — أول كتب مسار الأمن، من الصفر (272 صفحة) |
 
 الأسئلة في نهاية كل كتاب أسئلة تدريبية أصلية كتبها المشروع، وليست أسئلة امتحان حقيقية.
