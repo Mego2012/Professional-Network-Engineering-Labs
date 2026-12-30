@@ -203,7 +203,7 @@ tshark -r incident.pcap -Y 'ip.src==10.10.10.31 && dns.flags.response==0' -T fie
 - [وحدة 05: التعامل مع الحوادث](../../../security/ccst-cybersecurity/05-incident-handling/README.md) للشرح بالإنجليزية.
 
 <a id="topic-5.2"></a>
-### 5.2 — شرح النماذج التحليلية للتحقيق في الحوادث والتعامل مع الأدلة (Explain digital forensics and incident analysis: Cyber Kill Chain, MITRE ATT&CK Matrix, Diamond Model; Tactics, Techniques, and Procedures (TTP); sources of evidence (artifacts); evidence handling (preserving digital evidence, chain of custody))
+### 5.2 — شرح التحليل الجنائي الرقمي وعمليات إسناد الهجمات (Explain digital forensics and attack attribution processes: Cyber Kill Chain, MITRE ATT&CK Matrix, Diamond Model; Tactics, Techniques, and Procedures (TTP); sources of evidence (artifacts); evidence handling (preserving digital evidence, chain of custody))
 
 #### الشرح
 
@@ -261,6 +261,8 @@ flowchart TB
 **4. التكتيكات والتقنيات والإجراءات (TTP – Tactics, Techniques, and Procedures):** وصف **سلوك** المهاجم على ثلاثة مستويات: **التكتيك** = الهدف (الوصول الأولي)، و**التقنية** = الطريقة العامة (تصيد بمرفق)، و**الإجراء** = التطبيق المحدد (رسالة بعنوان «فاتورة» بملف Excel بماكرو يشغّل PowerShell مشفراً ينزّل أداة معينة من نطاق معين). **لماذا TTP أهم من المؤشرات البسيطة؟** يشرح ذلك نموذج معروف يسمى **هرم الألم (Pyramid of Pain)**: تغيير **البصمة** (Hash) أو **عنوان IP** سهل جداً على المهاجم (ثانية واحدة)، وتغيير **النطاق** سهل نسبياً، أما تغيير **الأدوات** و**الـ TTPs** فمكلف جداً لأنه يعني تغيير طريقة عمله. لذلك الكشف المبني على السلوك (مثلاً: «Word يشغّل PowerShell بأمر مشفر») يصمد أطول من حجب بصمة ملف واحد.
 
 **مؤشرات الاختراق مقابل مؤشرات الهجوم:** **مؤشرات الاختراق (IOCs – Indicators of Compromise)** آثار تدل على أن اختراقاً حدث: بصمات ملفات ضارة، وعناوين ونطاقات C2، ومفاتيح سجل. **مؤشرات الهجوم (IOAs – Indicators of Attack)** تركز على **السلوك** الجاري ونية المهاجم بغض النظر عن الأداة.
+
+**إسناد الهجوم (Attack attribution):** هو محاولة الإجابة عن سؤال «**من** وراء الهجوم؟»: فرد، أو مجموعة إجرامية، أو مجموعة مدعومة من دولة. ويُبنى على تراكم الأدلة: تشابه الـ TTPs مع مجموعة معروفة (ATT&CK تحفظ ملفات للمجموعات)، والبنية التحتية المشتركة (نموذج الماس)، والأدوات والشيفرة، وأوقات النشاط ولغته، والدافع والضحايا المستهدفون. وهو **صعب وغير مؤكد** لأن المهاجمين يستخدمون أجهزة مخترقة وخدمات مشتركة، وقد يزرعون **أدلة مضللة (False flags)** عمداً. لذلك يُعبر عنه بدرجات ثقة (منخفضة، ومتوسطة، وعالية)، ويُترك الإسناد النهائي غالباً لجهات متخصصة وإنفاذ القانون. وبالنسبة لمحلل المستوى الأول والمؤسسة عموماً، **الأولوية للاحتواء والتعافي** لا لمعرفة الفاعل، لكن الإسناد يفيد في توقع خطوات المهاجم القادمة ومعرفة أهدافه المعتادة.
 
 **5. مصادر الأدلة (Sources of evidence / Artifacts):** **الأثر الرقمي (Artifact)** أي بقايا يتركها النشاط على نظام أو شبكة. المصادر الرئيسية:
 
