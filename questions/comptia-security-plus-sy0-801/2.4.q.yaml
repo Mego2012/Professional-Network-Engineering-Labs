@@ -1,0 +1,555 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.4.q
+questions:
+- id: comptia-security-plus-sy0-801-2.4.q-q0001
+  difficulty: easy
+  type: single
+  question: Why is an identity provider (IdP) a high-value target?
+  choices:
+  - id: A
+    text: It only stores the company's public logo and colors for the sign-in page and nothing else
+    explanation: Incorrect. It holds identities and keys.
+  - id: B
+    text: It is used only by printers
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Compromising it can grant access to every federated app
+    explanation: Correct. One IdP controls many logins.
+  - id: D
+    text: It has no connection to applications
+    explanation: Incorrect. It federates to them.
+  answer:
+  - C
+  explanation: IdPs issue tokens and assertions trusted by many services, making them tier-0 systems.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0002
+  difficulty: easy
+  type: single
+  question: What does single sign-on (SSO) through an IdP change about risk?
+  choices:
+  - id: A
+    text: It disables MFA
+    explanation: Incorrect. MFA is usually enforced at the IdP.
+  - id: B
+    text: One compromised account can reach many apps
+    explanation: Correct. Convenience concentrates risk.
+  - id: C
+    text: It makes every app use its own separate password
+    explanation: Incorrect. The opposite.
+  - id: D
+    text: It removes the need for any authentication at all when users access applications from home
+    explanation: Incorrect. Users still authenticate to the IdP.
+  answer:
+  - B
+  explanation: Strong MFA and conditional access at the IdP are essential with SSO.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0003
+  difficulty: easy
+  type: single
+  question: Which IdP setting most reduces account takeover risk?
+  choices:
+  - id: A
+    text: Allowing legacy authentication protocols
+    explanation: Incorrect. Bypasses MFA.
+  - id: B
+    text: Allowing passwords of four characters for convenience on all corporate accounts
+    explanation: Incorrect. Weak.
+  - id: C
+    text: Disabling sign-in logs
+    explanation: Incorrect. Removes visibility.
+  - id: D
+    text: Phishing-resistant MFA for all users, especially admins
+    explanation: Correct. Stops most credential-based attacks.
+  answer:
+  - D
+  explanation: Legacy protocols such as basic authentication cannot enforce MFA and should be blocked.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0004
+  difficulty: easy
+  type: single
+  question: What is a SAML assertion?
+  choices:
+  - id: A
+    text: An email message sent to the user to confirm a password reset request from the helpdesk
+    explanation: Incorrect. Different thing.
+  - id: B
+    text: A firewall rule
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: A signed statement from the IdP about a user's identity
+    explanation: Correct. Service providers trust it to log the user in.
+  - id: D
+    text: A database backup
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: If the signing key is stolen, attackers can forge assertions for any user.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0005
+  difficulty: easy
+  type: single
+  question: Which risk arises from IdP misconfiguration that lets users consent to third-party apps freely?
+  choices:
+  - id: A
+    text: The IdP will delete user accounts
+    explanation: Incorrect. Not the risk.
+  - id: B
+    text: Users will be unable to sign in to any application until an administrator resets the tenant
+    explanation: Incorrect. Not the risk.
+  - id: C
+    text: Malicious apps obtain access to mail and files
+    explanation: Correct. Consent phishing abuses OAuth grants.
+  - id: D
+    text: Consent prompts encrypt data
+    explanation: Incorrect. Not true.
+  answer:
+  - C
+  explanation: Restrict user consent to verified publishers and low-risk permissions, with admin review for others.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0006
+  difficulty: easy
+  type: single
+  question: Why should IdP admin roles be limited and monitored?
+  choices:
+  - id: A
+    text: Admin roles cannot make changes that affect other users, so monitoring them adds no value
+    explanation: Incorrect. They can.
+  - id: B
+    text: Admins can change authentication policies and impersonate users
+    explanation: Correct. Admin compromise means tenant compromise.
+  - id: C
+    text: Admins cannot sign in
+    explanation: Incorrect. They can.
+  - id: D
+    text: Admin roles are always read-only
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: Use privileged identity management with just-in-time activation and approval.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0007
+  difficulty: medium
+  type: single
+  question: Attackers steal the token-signing certificate from an on-premises federation server and create forged SAML tokens.
+    What is this attack often called?
+  choices:
+  - id: A
+    text: Password spraying
+    explanation: Incorrect. Different attack.
+  - id: B
+    text: Clickjacking
+    explanation: Incorrect. Different attack.
+  - id: C
+    text: Pass-the-ticket using Kerberos tickets copied from a workstation's memory cache
+    explanation: Incorrect. Kerberos, not SAML.
+  - id: D
+    text: Golden SAML
+    explanation: Correct. Forged assertions signed with a stolen key.
+  answer:
+  - D
+  explanation: Protect signing keys in HSMs, monitor certificate changes and consider cloud-native federation.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0008
+  difficulty: medium
+  type: multiple
+  question: An analyst reviews the IdP log in the exhibit. Which TWO conclusions are best supported? (Choose two.)
+  exhibit: |
+    Sign-in log (IdP)
+    Time   User              App                 Location   Client           Result   MFA
+    02:14  fin.lead@corp     Mail (IMAP)         Unknown    Legacy (basic)   Success  Not required
+    02:15  fin.lead@corp     Mail (IMAP)         Unknown    Legacy (basic)   Success  Not required
+    08:30  fin.lead@corp     Portal              Office     Browser          Success  Satisfied
+  choices:
+  - id: A
+    text: The IdP is offline
+    explanation: Incorrect. It is logging.
+  - id: B
+    text: MFA is enforced for every protocol
+    explanation: Incorrect. Legacy sign-ins show "Not required."
+  - id: C
+    text: The 02:14 sign-ins from an unknown location need investigation
+    explanation: Correct. Unusual time and place with success.
+  - id: D
+    text: Legacy authentication let someone sign in without MFA
+    explanation: Correct. Basic auth bypasses MFA.
+  - id: E
+    text: The 08:30 sign-in shows a compromise
+    explanation: Incorrect. It matches normal patterns.
+  answer:
+  - C
+  - D
+  explanation: Block legacy authentication protocols and reset the user's credentials.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO IdP features best detect suspicious sign-ins? (Choose two.)
+  choices:
+  - id: A
+    text: Risk-based conditional access evaluating location and device
+    explanation: Correct. Adds context to each sign-in.
+  - id: B
+    text: Impossible travel and unfamiliar sign-in alerts
+    explanation: Correct. Flags anomalies.
+  - id: C
+    text: Turning off sign-in logging to save storage
+    explanation: Incorrect. Removes visibility.
+  - id: D
+    text: Allowing all countries and devices equally
+    explanation: Incorrect. No risk evaluation.
+  - id: E
+    text: Using shared admin accounts
+    explanation: Incorrect. Reduces accountability.
+  answer:
+  - A
+  - B
+  explanation: Feed IdP logs to the SIEM for correlation with endpoint and network data.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0010
+  difficulty: medium
+  type: single
+  question: An attacker phishes a user's password and then sends repeated MFA push requests until the user approves one. Which
+    IdP control best counters this?
+  choices:
+  - id: A
+    text: Disabling MFA
+    explanation: Incorrect. Removes protection.
+  - id: B
+    text: Number matching or phishing-resistant MFA
+    explanation: Correct. Blind approval no longer works.
+  - id: C
+    text: Allowing SMS only
+    explanation: Incorrect. Still phishable.
+  - id: D
+    text: Increasing the number of push requests allowed per minute so users notice them more easily
+    explanation: Incorrect. Worsens fatigue.
+  answer:
+  - B
+  explanation: MFA fatigue attacks are reduced by number matching, context and FIDO2.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0011
+  difficulty: medium
+  type: single
+  question: Why is the IdP's self-service password reset (SSPR) a potential vulnerability?
+  choices:
+  - id: A
+    text: Self-service reset always requires physical presence at the IT desk with photo identification
+    explanation: Incorrect. Not how SSPR works.
+  - id: B
+    text: SSPR removes accounts
+    explanation: Incorrect. Not true.
+  - id: C
+    text: SSPR encrypts all passwords
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Weak verification lets attackers reset passwords
+    explanation: Correct. Easily guessed answers enable takeover.
+  answer:
+  - D
+  explanation: Require strong methods (authenticator app, FIDO2) for resets and alert users on changes.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0012
+  difficulty: medium
+  type: single
+  question: A company's IdP outage prevents staff from accessing all SaaS apps. Which risk does this show?
+  choices:
+  - id: A
+    text: A zero-day in every app
+    explanation: Incorrect. Not shown.
+  - id: B
+    text: Availability dependence on a single identity service
+    explanation: Correct. The IdP is a single point of failure.
+  - id: C
+    text: Confidentiality breach of all data stored in the SaaS apps during the outage period
+    explanation: Incorrect. Outage is not a breach.
+  - id: D
+    text: Improved security because nobody can log in
+    explanation: Incorrect. Business impact is the concern.
+  answer:
+  - B
+  explanation: Plan for IdP resilience and break-glass access.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0013
+  difficulty: medium
+  type: single
+  question: Which OAuth risk occurs when an app requests long-lived refresh tokens with broad scopes?
+  choices:
+  - id: A
+    text: Refresh tokens can only be used once and expire immediately after the first request is made
+    explanation: Incorrect. Not usually.
+  - id: B
+    text: Refresh tokens contain the user's password
+    explanation: Incorrect. They do not.
+  - id: C
+    text: Broad scopes make tokens unusable
+    explanation: Incorrect. They make them more powerful.
+  - id: D
+    text: A stolen refresh token gives lasting, wide access
+    explanation: Correct. Scope and lifetime determine impact.
+  answer:
+  - D
+  explanation: Limit scopes, set token lifetimes and enable revocation.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0014
+  difficulty: medium
+  type: single
+  question: What is the purpose of SCIM in relation to an IdP?
+  choices:
+  - id: A
+    text: Automating account creation and removal in connected apps
+    explanation: Correct. Provisioning keeps app accounts in sync.
+  - id: B
+    text: Scanning for malware
+    explanation: Incorrect. Not SCIM.
+  - id: C
+    text: Encrypting email messages between the IdP and the users who sign in through it each day
+    explanation: Incorrect. Not SCIM.
+  - id: D
+    text: Managing DNS records
+    explanation: Incorrect. Not SCIM.
+  answer:
+  - A
+  explanation: Without automated deprovisioning, app accounts may remain active after users leave.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0015
+  difficulty: medium
+  type: single
+  question: A federated SaaS app keeps local accounts with passwords alongside SSO. What is the vulnerability?
+  choices:
+  - id: A
+    text: Local accounts make SSO faster for users who sign in through the IdP each morning
+    explanation: Incorrect. Not relevant.
+  - id: B
+    text: Local accounts cannot be used
+    explanation: Incorrect. They can.
+  - id: C
+    text: Local logins can bypass the IdP's MFA and policies
+    explanation: Correct. Parallel authentication paths weaken control.
+  - id: D
+    text: Local accounts are automatically disabled by SSO
+    explanation: Incorrect. Not always.
+  answer:
+  - C
+  explanation: Enforce SSO-only login where possible and audit local accounts.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0016
+  difficulty: hard
+  type: single
+  question: An attacker compromises a global admin account in a cloud IdP and adds a new federated domain with their own signing
+    certificate. What can they do?
+  choices:
+  - id: A
+    text: Only change the tenant's display name and the logo shown on the sign-in page to users
+    explanation: Incorrect. Much more is possible.
+  - id: B
+    text: Sign in as any user via the attacker-controlled federation
+    explanation: Correct. Trust in the new domain lets them forge identities.
+  - id: C
+    text: Nothing, because federation changes require vendor approval
+    explanation: Incorrect. Admins can make them.
+  - id: D
+    text: Read only public calendars
+    explanation: Incorrect. Much more is possible.
+  answer:
+  - B
+  explanation: Monitor and alert on federation and authentication configuration changes.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO measures best protect an IdP's signing keys? (Choose two.)
+  choices:
+  - id: A
+    text: Alert on any change to signing certificates or federation trusts
+    explanation: Correct. Detects tampering.
+  - id: B
+    text: Export keys to administrators' laptops for backup
+    explanation: Incorrect. Increases exposure.
+  - id: C
+    text: Store them in an HSM or managed key service
+    explanation: Correct. Hardware protection resists extraction.
+  - id: D
+    text: Use the same key for all environments
+    explanation: Incorrect. Increases blast radius.
+  - id: E
+    text: Never rotate keys
+    explanation: Incorrect. Prolongs exposure.
+  answer:
+  - A
+  - C
+  explanation: Treat IdP servers and keys as tier-0 assets.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0018
+  difficulty: hard
+  type: single
+  question: After an IdP compromise, which recovery step is essential beyond resetting passwords?
+  choices:
+  - id: A
+    text: Revoke tokens and sessions, rotate signing keys, review trusts
+    explanation: Correct. Forged or stolen tokens survive password resets.
+  - id: B
+    text: Only change the IdP's DNS name
+    explanation: Incorrect. Insufficient.
+  - id: C
+    text: Restart the IdP servers once and assume that all attacker access has been removed from the tenant
+    explanation: Incorrect. Restarts do not invalidate tokens.
+  - id: D
+    text: Delete all users and start over without a plan
+    explanation: Incorrect. Disruptive.
+  answer:
+  - A
+  explanation: Also review app consents, admin role assignments and conditional access changes.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0019
+  difficulty: hard
+  type: single
+  question: A helpdesk can reset MFA methods in the IdP for any user after a phone call. Attackers exploit this to take over
+    an executive's account. Which control best addresses the root cause?
+  choices:
+  - id: A
+    text: Logging calls without reviewing them
+    explanation: Incorrect. Insufficient.
+  - id: B
+    text: Allowing helpdesk staff to reset MFA faster with fewer questions to improve satisfaction
+    explanation: Incorrect. Worsens it.
+  - id: C
+    text: Strong identity verification and approval for MFA resets of privileged users
+    explanation: Correct. The weak process is the root cause.
+  - id: D
+    text: Removing MFA from executives
+    explanation: Incorrect. Weakens security.
+  answer:
+  - C
+  explanation: Several major breaches began with helpdesk social engineering against IdP processes.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0020
+  difficulty: hard
+  type: single
+  question: A security architect wants to reduce the impact of an IdP being a single point of compromise. Which approach is
+    most effective?
+  choices:
+  - id: A
+    text: Tiered admin with PIM and separate break-glass accounts
+    explanation: Correct. Limits privileged exposure and preserves recovery.
+  - id: B
+    text: Giving every user global administrator rights so problems can be fixed quickly by anyone
+    explanation: Incorrect. Maximizes risk.
+  - id: C
+    text: Removing audit logs to protect privacy
+    explanation: Incorrect. Removes detection.
+  - id: D
+    text: Disabling conditional access
+    explanation: Incorrect. Weakens control.
+  answer:
+  - A
+  explanation: Combine with continuous monitoring of IdP configuration and sign-in risk.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about passwordless authentication at the IdP is most accurate?
+  choices:
+  - id: A
+    text: FIDO2 passkeys resist phishing; recovery flows must be equally strong
+    explanation: Correct. Weak recovery undermines strong methods.
+  - id: B
+    text: Passwordless methods remove all identity risks, so the IdP no longer needs any monitoring
+    explanation: Incorrect. Monitoring is still needed.
+  - id: C
+    text: Passkeys can be phished by any fake website
+    explanation: Incorrect. They are origin-bound.
+  - id: D
+    text: Passwordless means no authentication occurs
+    explanation: Incorrect. Authentication still occurs.
+  answer:
+  - A
+  explanation: Attackers often target enrollment and recovery when primary methods are strong.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.q-q0022
+  difficulty: medium
+  type: single
+  question: A SaaS application accepts SAML responses but does not verify the assertion's signature. What can an attacker
+    do?
+  choices:
+  - id: A
+    text: Craft an assertion claiming to be any user and log in
+    explanation: Correct. Without signature checks, assertions can be forged.
+  - id: B
+    text: Only view the public marketing pages of the SaaS application that need no authentication at all
+    explanation: Incorrect. Much more is possible.
+  - id: C
+    text: Nothing, because SAML responses are always encrypted
+    explanation: Incorrect. Encryption is optional and not authentication.
+  - id: D
+    text: Reset the IdP's signing certificate remotely
+    explanation: Incorrect. Not by this flaw.
+  answer:
+  - A
+  explanation: Service providers must validate signatures, audience, timestamps and issuer on every assertion.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/63/4/final
+  - https://attack.mitre.org/techniques/T1606/002/
+  source: original
