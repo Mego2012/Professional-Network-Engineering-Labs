@@ -29,9 +29,21 @@ nodes:
   - {name: ISP, type: router, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Simulated Internet"}
   - {name: SW1, type: switch, image: "GNS3 Ethernet switch / CML unmanaged switch", role: "USERS LAN 10.0.10.0/24"}
   - {name: CL1, type: workstation, image: "Ubuntu 24.04 container (dig, curl)", role: "User 10.0.10.21 (DHCP)"}
-  - {name: INT-DNS, type: server, image: "Ubuntu Server 24.04 (unbound)", config: configs/final/INT-DNS-unbound.conf, role: "Internal forwarder 10.0.100.53"}
-  - {name: SSE-DNS, type: server, image: "Ubuntu Server 24.04 (unbound + nginx)", config: configs/final/SSE-DNS-unbound.conf, role: "Cloud DNS policy stand-in 198.51.100.53"}
-  - {name: WEB-EXT, type: server, image: "Ubuntu Server 24.04 (unbound + nginx)", config: configs/final/WEB-EXT-unbound.conf, role: "Internet DNS+web 192.0.2.80"}
+  - name: INT-DNS
+    type: server
+    image: "Ubuntu Server 24.04 (unbound)"
+    config: configs/final/INT-DNS-unbound.conf
+    role: "Internal forwarder 10.0.100.53"
+  - name: SSE-DNS
+    type: server
+    image: "Ubuntu Server 24.04 (unbound + nginx)"
+    config: configs/final/SSE-DNS-unbound.conf
+    role: "Cloud DNS policy stand-in 198.51.100.53"
+  - name: WEB-EXT
+    type: server
+    image: "Ubuntu Server 24.04 (unbound + nginx)"
+    config: configs/final/WEB-EXT-unbound.conf
+    role: "Internet DNS+web 192.0.2.80"
 links:
   - {a: "R1:GigabitEthernet0/0", b: "ISP:GigabitEthernet0/0", subnet: "203.0.113.0/30"}
   - {a: "R1:GigabitEthernet0/1", b: "SW1:port1", subnet: "10.0.10.0/24"}
