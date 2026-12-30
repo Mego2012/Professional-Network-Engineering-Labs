@@ -1,0 +1,33 @@
+id: scor-lab-04-04-dlp-identifiers-ai-guardrails
+title: "Inline DLP and AI guardrails: data identifiers, thresholds, destinations and monitor-to-block rollout"
+track: security
+module: ccnp-security-scor/04-secure-service-edge
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 150
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 4.4 Configure data loss prevention and AI guardrails for secure internet access"
+objectives:
+  - "scor-350-701-v2.0:4.4"
+scope: exam
+platforms: [gns3, cml, eve-ng, containerlab]
+validation_status: static-review
+requirements:
+  - "Ubuntu Server 24.04 (free) for PROXY with mitmproxy 10+ and Python 3.10+, and for WEB-EXT with Python 3"
+  - "Ubuntu 24.04 container (free) for CL1 with curl"
+  - "pytest (free) to run the engine tests"
+  - "Optional: a Cisco Secure Access trial or dCloud demo, if available to you, to build the real-time DLP rule and AI guardrails"
+summary: >-
+  Build a small inline DLP engine behind a decrypting proxy: checksum-validated identifiers (card, IBAN), custom
+  identifiers and keywords, thresholds, destination scoping (generative AI apps, personal storage) and AI guardrails for
+  prompt injection and pasted secrets; roll out in monitor mode, then block, and map every object to Secure Access
+  data classifications and real-time DLP rules.
+nodes:
+  - {name: CL1, type: workstation, image: "Ubuntu 24.04 container (curl)", config: configs/CL1-proxy.env, role: "User 10.0.10.21"}
+  - {name: PROXY, type: server, image: "Ubuntu Server 24.04 (mitmproxy)", config: scripts/dlp_addon.py, role: "SWG stand-in 10.0.10.3"}
+  - {name: WEB-EXT, type: server, image: "Ubuntu Server 24.04 (Python 3)", config: scripts/genai_mock.py, role: "AI and storage apps 192.0.2.80"}
+  - {name: SW1, type: switch, image: "GNS3 Ethernet switch / CML unmanaged switch", role: "USERS LAN"}
+links:
+  - {a: "CL1:eth0", b: "SW1:port1", subnet: "10.0.10.0/24"}
+  - {a: "PROXY:eth0", b: "SW1:port2", subnet: "10.0.10.0/24"}
+  - {a: "PROXY:eth1", b: "WEB-EXT:eth0", subnet: "192.0.2.0/24"}
