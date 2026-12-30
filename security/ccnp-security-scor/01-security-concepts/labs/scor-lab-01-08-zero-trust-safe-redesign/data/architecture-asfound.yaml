@@ -1,0 +1,20 @@
+# corp.example.com security architecture as documented today
+places:
+  internet-edge: [ngfw-ips, ddos-scrubbing, vpn-headend, intel-feed]
+  campus: [nac-8021x]
+  branch: [sdwan-fw]
+  datacenter: [segmentation-sgt, netflow-analytics]
+  cloud: []
+  wan: [getvpn]
+crown_jewels: [payroll-db, hr-app, source-code]
+flows:
+  - {name: finance-users-to-payroll, dst: payroll-db, pep: ngfw-ips, identity: true, posture: false, trust_by_location: true}
+  - {name: vpn-users-to-hr-app, dst: hr-app, pep: vpn-headend, identity: true, posture: true, trust_by_location: false}
+  - {name: developers-to-source-code, dst: source-code, pep: null, identity: true, posture: false, trust_by_location: true}
+admin_access: {jump_host: false, mfa: false, session_recording: false}
+email: {dmarc_policy: none, url_rewriting: false, impersonation_filter: true}
+ai_assistant: [input_filter]
+intel: {enforcement_points: [ngfw], expiry: false}
+vulnerability_mgmt: {prioritise_by: [cvss]}
+crypto_inventory: false
+automation: {tests: false, tls_verify: false}

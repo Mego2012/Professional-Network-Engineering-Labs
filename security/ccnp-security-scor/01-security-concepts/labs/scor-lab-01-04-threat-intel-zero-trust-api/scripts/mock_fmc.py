@@ -8,6 +8,7 @@ Implements just enough of the documented API shape to exercise a client:
   POST /api/fmc_config/v1/domain/{uuid}/object/networks         {"name", "value", "type": "Network"}
   GET  /api/fmc_config/v1/domain/{uuid}/object/networkgroups
   POST /api/fmc_config/v1/domain/{uuid}/object/networkgroups    {"name", "objects": [{"id", "type"}]}
+  DELETE /api/fmc_config/v1/domain/{uuid}/object/networks/{id}
 Credentials: MOCK_FMC_USER / MOCK_FMC_PASS environment variables (defaults: apiuser / CHANGE_ME_LAB_ONLY).
 Tokens expire after MOCK_FMC_TOKEN_TTL requests (default 1000) so clients can test refresh logic.
 This is NOT the real product; field names follow the public API documentation as far as the lab needs.
@@ -26,6 +27,7 @@ from urllib.parse import parse_qs, urlparse
 
 DOMAIN = "e276abec-e0f2-11e3-8169-6d9ed49b625f"  # the global domain UUID a fresh FMC reports
 NET_RE = re.compile(rf"^/api/fmc_config/v1/domain/{DOMAIN}/object/(networks|networkgroups)/?$")
+OBJ_RE = re.compile(rf"^/api/fmc_config/v1/domain/{DOMAIN}/object/networks/([0-9a-f-]+)$")
 
 
 class State:
@@ -127,6 +129,19 @@ class Handler(BaseHTTPRequestHandler):
             paging["next"] = [f"{url.path}?offset={offset + limit}&limit={limit}"
                               + ("&expanded=true" if expanded else "")]
         return self.send_json(200, {"links": {"self": self.path}, "items": page, "paging": paging})
+
+
+    def do_DELETE(self):  # noqa: N802
+        m = OBJ_RE.match(urlparse(self.path).path)
+        if not m:
+            return self.send_json(404, {"error": {"messages": [{"description": "Not found"}]}})
+        if not self.authorised():
+            return self.send_json(401, {"error": {"messages": [{"description": "Access token invalid."}]}})
+        with STATE.lock:
+            for i, o in enumerate(STATE.objects["networks"]):
+                if o["id"] == m.group(1):
+                    return self.send_json(200, STATE.objects["networks"].pop(i))
+        return self.send_json(404, {"error": {"messages": [{"description": "Object not found"}]}})
 
 
 def serve(port: int = 0) -> ThreadingHTTPServer:

@@ -1,0 +1,20 @@
+# Reference target architecture (one valid answer - others are possible)
+places:
+  internet-edge: [ngfw-ips, ddos-scrubbing, vpn-headend, intel-feed, dns-security]
+  campus: [nac-8021x, dns-security, edr, segmentation-sgt]
+  branch: [sdwan-fw, ngfw-ips, dns-security, edr]
+  datacenter: [segmentation-sgt, netflow-analytics, workload-microseg, ngfw-ips]
+  cloud: [cspm, casb, workload-microseg, dns-security]
+  wan: [getvpn, netflow-analytics, sdwan-fw, ngfw-ips]
+crown_jewels: [payroll-db, hr-app, source-code]
+flows:
+  - {name: finance-users-to-payroll, dst: payroll-db, pep: ngfw-ips, identity: true, posture: true, trust_by_location: false}
+  - {name: vpn-users-to-hr-app, dst: hr-app, pep: vpn-headend, identity: true, posture: true, trust_by_location: false}
+  - {name: developers-to-source-code, dst: source-code, pep: ztna-proxy, identity: true, posture: true, trust_by_location: false}
+admin_access: {jump_host: true, mfa: true, session_recording: true}
+email: {dmarc_policy: reject, url_rewriting: true, impersonation_filter: true}
+ai_assistant: [input_filter, output_filter, tenant_filter, tool_approval, artifact_pinning]
+intel: {enforcement_points: [ngfw, dns, endpoint], expiry: true}
+vulnerability_mgmt: {prioritise_by: [cvss, kev, exposure, asset_criticality]}
+crypto_inventory: true
+automation: {tests: true, tls_verify: true}
