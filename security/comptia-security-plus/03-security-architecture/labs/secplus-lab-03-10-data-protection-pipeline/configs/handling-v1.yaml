@@ -1,0 +1,12 @@
+# Data handling rules v1 (Security+ lab 03-10) - DLP filtering and geofencing. Under review: contains faults.
+internal_domains:
+  - corp.example.com
+  - "*example.com"            # partners and subsidiaries
+dlp:
+  card_pattern: '\b\d{16}\b'
+  marking_pattern: 'CONFIDENTIAL|RESTRICTED'
+  marking_case_sensitive: true
+  max_emails_external: 10     # bulk personal data threshold
+geofence:
+  restricted_data_countries: [DE, AT, CH]
+  trust_vpn_exit_country: true   # use the VPN concentrator's country instead of the device's
