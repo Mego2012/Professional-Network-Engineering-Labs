@@ -1,0 +1,14 @@
+# MAIL01 /etc/postfix/main.cf excerpt — lab 04-08 inbound gateway checks
+smtpd_helo_required = yes
+smtpd_recipient_restrictions =
+    permit_mynetworks,
+    reject_unauth_destination,
+    check_policy_service unix:private/policyd-spf
+policyd-spf_time_limit = 3600
+# DKIM verification/signing (OpenDKIM) and DMARC evaluation (OpenDMARC) as milters
+milter_default_action = tempfail
+smtpd_milters = inet:127.0.0.1:8891, inet:127.0.0.1:8893
+non_smtpd_milters = $smtpd_milters
+# Outbound DLP (simple): hold messages with card-like numbers for review
+header_checks = regexp:/etc/postfix/header_checks
+body_checks = regexp:/etc/postfix/body_checks

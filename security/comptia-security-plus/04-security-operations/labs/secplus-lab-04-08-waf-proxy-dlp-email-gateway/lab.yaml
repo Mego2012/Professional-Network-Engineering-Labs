@@ -1,0 +1,49 @@
+id: secplus-lab-04-08-waf-proxy-dlp-email-gateway
+title: WAF, Forward Proxy, DLP and Email Gateway
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.h Application control (allow lists, block lists)"
+  - "CompTIA Security+ SY0-801 — 4.1.j Firewalls (WAF, Layer 7, rate limiting); 4.1.k Content filter (DLP, centralized proxy)"
+  - "CompTIA Security+ SY0-801 — 4.1.o Application security; 4.1.p Email security (SPF, DKIM, DMARC)"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.h"
+  - "comptia-security-plus-sy0-801:4.1.j"
+  - "comptia-security-plus-sy0-801:4.1.k"
+  - "comptia-security-plus-sy0-801:4.1.o"
+  - "comptia-security-plus-sy0-801:4.1.p"
+level: intermediate
+requirements:
+  - "Ubuntu Server 24.04 LTS (free) as WAF01 with nginx, libmodsecurity3 + the nginx connector, OWASP CRS 4"
+  - "Ubuntu Server 24.04 LTS (free) as PROXY01 with Squid (OpenSSL build for ssl-bump), c-icap, squidclamav and ClamAV"
+  - "Ubuntu Server 24.04 LTS (free) as MAIL01 with Postfix, postfix-policyd-spf-python, OpenDKIM, OpenDMARC"
+  - "Windows 11 Enterprise evaluation client (AppLocker enforcement) and the lab 04-03 demo shop on SRV-APP01"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Put a ModSecurity/OWASP CRS web application firewall with a positive (allow-list) model, a virtual patch and
+  layer-7 rate limits in front of the vulnerable shop; build a TLS-inspecting Squid proxy with privacy exclusions,
+  application blocking and ICAP antivirus/DLP; turn a Postfix server into an SPF/DKIM/DMARC-enforcing gateway with
+  outbound DLP holds; switch AppLocker from audit to enforce; then fix five injected faults.
+nodes:
+  - {name: WAF01, type: server, image: "Ubuntu Server 24.04 LTS + nginx + ModSecurity v3 + CRS 4", role: "Reverse proxy / WAF",
+     config: configs/final/nginx-waf.conf}
+  - {name: SRV-APP01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Demo shop from lab 04-03"}
+  - {name: PROXY01, type: server, image: "Ubuntu Server 24.04 LTS + Squid + c-icap", role: "Forward proxy with TLS inspection",
+     config: configs/final/squid-ssl-bump.conf}
+  - {name: MAIL01, type: server, image: "Ubuntu Server 24.04 LTS + Postfix", role: "Mail gateway", config: configs/final/body_checks}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "User client (proxy, AppLocker)"}
+  - {name: EXT01, type: workstation, image: "Ubuntu Desktop 24.04 LTS", role: "External tester and sending mail server"}
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables)", role: "Zone firewall"}
+  - {name: LAB-SW, type: switch, image: "Hypervisor internal network", role: "VLAN trunk"}
+links:
+  - {a: "FW01:ens4", b: "LAB-SW:port1", note: "802.1Q trunk for VLAN 10, 110, 150, 160"}
+  - {a: "WAF01:ens3", b: "LAB-SW:port2", subnet: "10.0.150.0/24"}
+  - {a: "MAIL01:ens3", b: "LAB-SW:port3", subnet: "10.0.150.0/24"}
+  - {a: "SRV-APP01:ens3", b: "LAB-SW:port4", subnet: "10.0.110.0/24"}
+  - {a: "PROXY01:ens3", b: "LAB-SW:port5", subnet: "10.0.160.0/24"}
+  - {a: "CL01:Ethernet0", b: "LAB-SW:port6", subnet: "10.0.10.0/24"}
+  - {a: "EXT01:ens3", b: "FW01:wan", subnet: "198.51.100.0/24"}
