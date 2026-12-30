@@ -1,0 +1,559 @@
+certification: comptia-security-plus-sy0-801
+topic: 1.3.a
+questions:
+- id: comptia-security-plus-sy0-801-1.3.a-q0001
+  difficulty: easy
+  type: single
+  question: Alice wants to send Bob a message that only Bob can read, using asymmetric cryptography. Which key does Alice
+    use to encrypt it?
+  choices:
+  - id: A
+    text: Bob's public key
+    explanation: Correct. only Bob's private key can decrypt it.
+  - id: B
+    text: Alice's private key, which only she holds
+    explanation: Incorrect. that would create a signature anyone can verify, not secrecy.
+  - id: C
+    text: Bob's private key, obtained from his directory entry
+    explanation: Incorrect. Bob's private key must never be shared.
+  - id: D
+    text: Alice's public key, published in her certificate
+    explanation: Incorrect. only Alice could decrypt that, not Bob.
+  answer:
+  - A
+  explanation: Encrypt with the recipient's public key for confidentiality; sign with your own private key for integrity and
+    origin.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0002
+  difficulty: easy
+  type: single
+  question: Which statement about a private key in a PKI is correct?
+  choices:
+  - id: A
+    text: It is included inside the certificate so others can verify signatures
+    explanation: Incorrect. the certificate contains the public key.
+  - id: B
+    text: It is sent to the CA in the certificate signing request
+    explanation: Incorrect. a CSR contains the public key and is signed with the private key.
+  - id: C
+    text: It must remain under the sole control of its owner
+    explanation: Correct. its secrecy is what makes signatures and decryption trustworthy.
+  - id: D
+    text: It can be shared with administrators for troubleshooting purposes
+    explanation: Incorrect. sharing breaks the security model.
+  answer:
+  - C
+  explanation: Private keys are generated and stored by their owner (ideally in a TPM, HSM or smart card); only the public
+    key is distributed.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://www.rfc-editor.org/rfc/rfc2986
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0003
+  difficulty: easy
+  type: single
+  question: What is key escrow?
+  choices:
+  - id: A
+    text: Publishing public keys in a directory so users can find them
+    explanation: Incorrect. that is key distribution.
+  - id: B
+    text: Storing a copy of a key with a trusted party for recovery
+    explanation: Correct. enables recovery of encrypted data.
+  - id: C
+    text: Deleting keys securely when they reach the end of their life
+    explanation: Incorrect. that is key destruction.
+  - id: D
+    text: Rotating keys automatically on a fixed schedule
+    explanation: Incorrect. that is key rotation.
+  answer:
+  - B
+  explanation: Escrow allows authorized recovery (for example, when an employee leaves) and must be tightly controlled.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://csrc.nist.gov/pubs/sp/800/32/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0004
+  difficulty: easy
+  type: single
+  question: Which key does a recipient use to verify a sender's digital signature?
+  choices:
+  - id: A
+    text: The recipient's own private key used for decryption
+    explanation: Incorrect. that key decrypts messages sent to the recipient.
+  - id: B
+    text: The sender's private key, requested from the sender
+    explanation: Incorrect. the private key is never shared.
+  - id: C
+    text: A shared symmetric session key negotiated earlier
+    explanation: Incorrect. signatures use asymmetric keys.
+  - id: D
+    text: The sender's public key
+    explanation: Correct. anyone can verify with the public key.
+  answer:
+  - D
+  explanation: Signatures are created with the signer's private key and verified with the corresponding public key.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0005
+  difficulty: easy
+  type: single
+  question: What does a certificate in a PKI primarily bind together?
+  choices:
+  - id: A
+    text: A private key and a password used to protect it
+    explanation: Incorrect. certificates never contain private keys.
+  - id: B
+    text: A symmetric key and the session it protects
+    explanation: Incorrect. session keys are not certified.
+  - id: C
+    text: A username and the hash of the user's password
+    explanation: Incorrect. that is a credential store.
+  - id: D
+    text: A public key and the identity of its owner
+    explanation: Correct. the CA's signature vouches for that binding.
+  answer:
+  - D
+  explanation: X.509 certificates bind a subject identity to a public key, signed by an issuer.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0006
+  difficulty: easy
+  type: single
+  question: Which component of a PKI issues and signs certificates?
+  choices:
+  - id: A
+    text: Registration authority acting as the final signer
+    explanation: Incorrect. an RA verifies identities but does not sign certificates.
+  - id: B
+    text: Relying party that validates presented certificates
+    explanation: Incorrect. relying parties consume certificates.
+  - id: C
+    text: Key escrow agent that stores recovery copies
+    explanation: Incorrect. escrow agents store keys, not issue certificates.
+  - id: D
+    text: Certificate authority
+    explanation: Correct. the CA issues and signs certificates.
+  answer:
+  - D
+  explanation: A CA signs certificates; an RA may handle identity vetting on its behalf.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/sp/800/32/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0007
+  difficulty: medium
+  type: single
+  question: A company escrows employees' file-encryption keys. Why should it NOT escrow their signing keys?
+  choices:
+  - id: A
+    text: Signing keys are too large to store in an escrow database
+    explanation: Incorrect. size is not the reason.
+  - id: B
+    text: A copy elsewhere undermines non-repudiation
+    explanation: Correct. a signature must come from a key only the signer holds.
+  - id: C
+    text: Signing keys expire faster than encryption keys in all PKIs
+    explanation: Incorrect. lifetime is not the reason.
+  - id: D
+    text: Escrowing signing keys is required only for public CAs
+    explanation: Incorrect. the problem is non-repudiation, regardless of CA type.
+  answer:
+  - B
+  explanation: 'Separate encryption and signing key pairs: escrow the former for data recovery; keep the latter solely with
+    the user.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0008
+  difficulty: medium
+  type: single
+  question: Which control BEST protects a key escrow repository against misuse by a single administrator?
+  choices:
+  - id: A
+    text: M-of-N dual control for key recovery
+    explanation: Correct. no single person can recover a key alone.
+  - id: B
+    text: Storing escrowed keys in a spreadsheet on a shared drive
+    explanation: Incorrect. this is insecure.
+  - id: C
+    text: Giving the help desk unrestricted recovery rights
+    explanation: Incorrect. too broad.
+  - id: D
+    text: Disabling logging on the escrow server for privacy
+    explanation: Incorrect. removes accountability.
+  answer:
+  - A
+  explanation: Split knowledge and dual control, plus auditing, prevent unilateral recovery.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0009
+  difficulty: medium
+  type: single
+  question: An employee leaves the company and their encrypted files must be accessed for a legal hold. Which PKI capability
+    makes this possible without the employee?
+  choices:
+  - id: A
+    text: Certificate revocation via CRL
+    explanation: Incorrect. revocation stops trust; it does not decrypt files.
+  - id: B
+    text: OCSP stapling on the file server
+    explanation: Incorrect. OCSP checks status; it does not recover keys.
+  - id: C
+    text: A recovery agent or escrowed key
+    explanation: Correct. authorized recovery of the encryption key.
+  - id: D
+    text: A wildcard certificate for the file server
+    explanation: Incorrect. unrelated to user file decryption.
+  answer:
+  - C
+  explanation: Key recovery (escrow or data recovery agents) is the planned way to regain access to encrypted business data.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://csrc.nist.gov/pubs/sp/800/32/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0010
+  difficulty: medium
+  type: single
+  question: Why are asymmetric key pairs usually used to exchange or protect symmetric keys rather than to encrypt bulk data?
+  choices:
+  - id: A
+    text: Asymmetric algorithms cannot encrypt more than one byte at a time
+    explanation: Incorrect. they have size limits, but the reason is mainly performance.
+  - id: B
+    text: Asymmetric operations are much slower than symmetric ones
+    explanation: Correct. hybrid designs combine efficiency and key distribution.
+  - id: C
+    text: Symmetric keys cannot be generated randomly
+    explanation: Incorrect. they can.
+  - id: D
+    text: Public keys are secret and cannot be shared
+    explanation: Incorrect. public keys are meant to be shared.
+  answer:
+  - B
+  explanation: Protocols such as TLS use asymmetric cryptography for authentication and key establishment, then symmetric
+    ciphers for data.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://www.rfc-editor.org/rfc/rfc8446
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0011
+  difficulty: medium
+  type: multiple
+  question: Which TWO actions are appropriate when a server's private key may have been compromised? (Choose two.)
+  choices:
+  - id: A
+    text: Keep the key but renew the certificate with the same key
+    explanation: Incorrect. the compromised key remains in use.
+  - id: B
+    text: Publish the private key so users know it is exposed
+    explanation: Incorrect. this makes the compromise worse.
+  - id: C
+    text: Extend the certificate validity to delay renewal
+    explanation: Incorrect. extends the exposure.
+  - id: D
+    text: Revoke the certificate with reason keyCompromise
+    explanation: Correct. relying parties stop trusting it.
+  - id: E
+    text: Generate a new key pair and obtain a new certificate
+    explanation: Correct. replaces the compromised key.
+  answer:
+  - D
+  - E
+  explanation: Key compromise requires revocation and re-keying; renewing with the same key does not fix it.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0012
+  difficulty: medium
+  type: single
+  question: Where is the BEST place to generate and store a root CA's private key?
+  choices:
+  - id: A
+    text: On the public web server so it is always available
+    explanation: Incorrect. exposes the key.
+  - id: B
+    text: In an HSM on an offline root CA
+    explanation: Correct. protects the most valuable key.
+  - id: C
+    text: In a password-protected ZIP file on a file share
+    explanation: Incorrect. weak protection.
+  - id: D
+    text: In the source code repository with the CA scripts
+    explanation: Incorrect. secrets must not be in code repositories.
+  answer:
+  - B
+  explanation: Root keys should be non-exportable in HSMs and kept offline, used only to sign intermediate CAs and CRLs.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://csrc.nist.gov/pubs/fips/140-3/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0013
+  difficulty: medium
+  type: single
+  question: In a PKI, what is the role of a registration authority (RA)?
+  choices:
+  - id: A
+    text: Signing CRLs on behalf of the root CA
+    explanation: Incorrect. CRLs are signed by the CA.
+  - id: B
+    text: Storing the private keys of all users
+    explanation: Incorrect. users keep their own keys.
+  - id: C
+    text: Verifying requester identity before issuance
+    explanation: Correct. the RA vets requests for the CA.
+  - id: D
+    text: Acting as the trust anchor for clients
+    explanation: Incorrect. that is the root CA certificate.
+  answer:
+  - C
+  explanation: RAs offload identity proofing from the CA but do not sign certificates.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/32/final
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0014
+  difficulty: medium
+  type: single
+  question: Which practice BEST supports secure key lifecycle management in a PKI?
+  choices:
+  - id: A
+    text: Using the same key pair indefinitely to avoid reissuing
+    explanation: Incorrect. long-lived keys increase exposure.
+  - id: B
+    text: Letting each team choose key lengths without policy
+    explanation: Incorrect. inconsistent and often weak.
+  - id: C
+    text: Storing backups of private keys in e-mail archives
+    explanation: Incorrect. insecure storage.
+  - id: D
+    text: Defined generation, distribution, rotation and destruction
+    explanation: Correct. managing the whole lifecycle reduces exposure.
+  answer:
+  - D
+  explanation: NIST SP 800-57 defines key states and cryptoperiods; policy should cover each phase.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0015
+  difficulty: medium
+  type: single
+  question: A developer stores the TLS private key for a web service in the container image. What is the MAIN risk?
+  choices:
+  - id: A
+    text: Anyone with the image can extract the key
+    explanation: Correct. images are copied and shared widely.
+  - id: B
+    text: The container will fail to start without a CA bundle
+    explanation: Incorrect. unrelated to the key in the image.
+  - id: C
+    text: TLS will downgrade to SSL automatically
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: The certificate will be revoked by the CA immediately
+    explanation: Incorrect. the CA does not inspect images.
+  answer:
+  - A
+  explanation: Inject keys at runtime from a secrets manager or KMS; never bake them into images or repositories.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+  - https://csrc.nist.gov/pubs/sp/800/190/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit. A user reports that S/MIME e-mail they sent last year can no longer be verified, but encrypted
+    mail can still be decrypted by the recovery team. What explains this?
+  exhibit: |
+    User: k.amari@corp.example.com
+    Cert 1  EKU: emailProtection  KeyUsage: keyEncipherment   Status: archived (key in escrow, M-of-N 2/3)
+    Cert 2  EKU: emailProtection  KeyUsage: digitalSignature  Status: expired 2026-10-31 (not escrowed)
+    Recovery agents: ra-01, ra-02, ra-03
+  choices:
+  - id: A
+    text: The recovery team holds the user's signing key, which invalidates signatures
+    explanation: Incorrect. the exhibit shows only the encryption key was escrowed.
+  - id: B
+    text: Escrow always breaks signature verification for all messages
+    explanation: Incorrect. escrow of encryption keys does not affect signatures.
+  - id: C
+    text: The CRL cleared the encryption certificate
+    explanation: Incorrect. the encryption certificate is listed as archived, not revoked.
+  - id: D
+    text: Escrow kept the old encryption key; the signing cert expired
+    explanation: Correct. escrowed encryption keys allow decryption; verification depends on the signing certificate.
+  answer:
+  - D
+  explanation: 'Dual key pairs are standard: encryption keys are archived for recovery; signing keys stay with the user and
+    validation depends on certificate status and time.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://www.rfc-editor.org/rfc/rfc8551
+  source: original
+  tags:
+  - exhibit
+- id: comptia-security-plus-sy0-801-1.3.a-q0017
+  difficulty: hard
+  type: single
+  question: A cloud KMS offers 'bring your own key' (BYOK) and 'hold your own key' (HYOK). A regulator requires that the provider
+    never has access to plaintext keys. Which option fits BEST?
+  choices:
+  - id: A
+    text: BYOK, because importing the key means the provider cannot use it
+    explanation: Incorrect. after import the provider's KMS holds and uses the key.
+  - id: B
+    text: Provider-managed keys with longer rotation periods
+    explanation: Incorrect. the provider still controls the keys.
+  - id: C
+    text: HYOK, with keys in a customer-controlled HSM
+    explanation: Correct. the provider never holds the key material.
+  - id: D
+    text: Storing keys in the application configuration file
+    explanation: Incorrect. insecure and still accessible to the platform.
+  answer:
+  - C
+  explanation: BYOK imports customer-generated keys into the provider's KMS; HYOK keeps keys outside the provider, at the
+    cost of complexity and availability.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO design choices limit damage if an issuing CA's private key is compromised? (Choose two.)
+  choices:
+  - id: A
+    text: Using a single online root CA that issues all certificates
+    explanation: Incorrect. compromise affects everything.
+  - id: B
+    text: An offline root signs only intermediate CAs
+    explanation: Correct. the root can revoke and replace the intermediate.
+  - id: C
+    text: Setting certificate validity to 20 years
+    explanation: Incorrect. extends exposure.
+  - id: D
+    text: Issuing CAs with limited scope and path length
+    explanation: Correct. constraints restrict what a stolen key can issue.
+  - id: E
+    text: Disabling CRL and OCSP publication
+    explanation: Incorrect. prevents revocation.
+  answer:
+  - B
+  - D
+  explanation: Tiered hierarchies and constraints contain compromise; revocation infrastructure must remain available.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0019
+  difficulty: hard
+  type: single
+  question: A security architect must choose between RSA key transport and ephemeral ECDHE for a new protocol. The requirement
+    is that recording traffic now and stealing the server key later must not reveal past sessions. Which choice and property
+    apply?
+  choices:
+  - id: A
+    text: RSA key transport, for forward secrecy
+    explanation: Incorrect. RSA key transport lacks forward secrecy.
+  - id: B
+    text: ECDHE, for forward secrecy
+    explanation: Correct. ephemeral keys are discarded after each session.
+  - id: C
+    text: ECDHE, for non-repudiation
+    explanation: Incorrect. key exchange does not provide non-repudiation.
+  - id: D
+    text: RSA key transport, for key escrow
+    explanation: Incorrect. escrow is not the requirement.
+  answer:
+  - B
+  explanation: Ephemeral Diffie-Hellman provides forward secrecy; TLS 1.3 removed static RSA key transport.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8446
+  - https://www.rfc-editor.org/rfc/rfc7748
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0020
+  difficulty: hard
+  type: single
+  question: A company's escrowed keys are stored encrypted under a single master key held by one administrator, who has full
+    access to logs. What is the MOST significant weakness?
+  choices:
+  - id: A
+    text: One person can recover keys and alter the evidence
+    explanation: Correct. no dual control and no independent audit.
+  - id: B
+    text: The escrow uses symmetric encryption for the stored keys
+    explanation: Incorrect. symmetric wrapping is normal.
+  - id: C
+    text: Escrowed keys are encrypted at all
+    explanation: Incorrect. encryption at rest is correct.
+  - id: D
+    text: The administrator works in the IT department
+    explanation: Incorrect. the issue is unchecked power, not department.
+  answer:
+  - A
+  explanation: Escrow requires dual control, separation of duties and independent, tamper-evident logging.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0021
+  difficulty: hard
+  type: single
+  question: Users' private keys are generated by a central server and e-mailed to them in PKCS#12 files protected by a password
+    sent in the same e-mail. What should be changed FIRST?
+  choices:
+  - id: A
+    text: Use a longer password in the same e-mail
+    explanation: Incorrect. the password still travels with the file.
+  - id: B
+    text: Switch from RSA to ECC keys while keeping the process
+    explanation: Incorrect. the distribution flaw remains.
+  - id: C
+    text: Generate keys on the user's device or token
+    explanation: Correct. the key never travels and never exists centrally.
+  - id: D
+    text: Increase certificate validity to reduce reissuance
+    explanation: Incorrect. does not address exposure.
+  answer:
+  - C
+  explanation: Keys should be generated where they will be used, ideally in non-exportable hardware; only CSRs travel to the
+    CA.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://www.rfc-editor.org/rfc/rfc2986
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.a-q0022
+  difficulty: medium
+  type: single
+  question: A partner asks for 'the key' so they can send encrypted files to your team. What should you send?
+  choices:
+  - id: A
+    text: Your certificate containing the public key
+    explanation: Correct. the public key is meant for distribution.
+  - id: B
+    text: Your private key, protected with a strong password
+    explanation: Incorrect. private keys are never shared, even when password-protected.
+  - id: C
+    text: The symmetric key used for your disk encryption
+    explanation: Incorrect. unrelated and secret.
+  - id: D
+    text: Your CA's root private key so they can verify the chain
+    explanation: Incorrect. root private keys are never distributed.
+  answer:
+  - A
+  explanation: Share certificates (public keys); the partner encrypts to your public key and only your private key decrypts.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
