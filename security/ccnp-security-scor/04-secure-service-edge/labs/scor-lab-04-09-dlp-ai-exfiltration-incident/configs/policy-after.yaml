@@ -1,0 +1,17 @@
+# Remediated policy (lab representation).
+security_profile:
+  decryption: enabled
+  do_not_decrypt:
+    - category: Finance
+    - category: Health
+    - domain: "partner-app.example.net"   # exact FQDN, owner + expiry date recorded in the change
+internet_rules:
+  - {name: Block-Security, to: [Malware, Phishing, Command and Control, Newly Seen Domains], action: block}
+  - {name: Block-SOC-List, to: [destination-list SOC-AUTO-BLOCK], action: block}
+  - {name: AI-sanctioned-only, to: [chat.ai.example.net], from: [all-staff], action: allow}
+  - {name: AI-unsanctioned, to: [Generative AI, Uncategorized], action: block}
+  - {name: Default-Internet, to: [any], action: allow}
+dlp_rules:
+  - {name: RT-GenAI-PCI, destinations: [Generative AI, Uncategorized], classification: LAB-PCI-HR, action: block}
+  - {name: RT-Storage-Confidential, destinations: [File Storage], classification: LAB-PCI-HR, action: block}
+ai_guardrails: enabled            # prompt injection, jailbreak and sensitive-data protections on sanctioned AI

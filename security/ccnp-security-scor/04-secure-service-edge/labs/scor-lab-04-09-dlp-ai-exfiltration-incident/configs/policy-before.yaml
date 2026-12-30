@@ -1,0 +1,15 @@
+# Exported (simplified) SSE policy as found at incident time - lab representation, not a Cisco export format.
+security_profile:
+  decryption: enabled
+  do_not_decrypt:
+    - category: Finance
+    - category: Health
+    - domain: "*.example.net"          # added "temporarily" for a broken partner app
+internet_rules:
+  - {name: Block-Security, to: [Malware, Phishing, Command and Control], action: block}
+  - {name: AI-allowed-for-all, to: [Generative AI], action: allow}
+  - {name: Default-Internet, to: [any], action: allow}
+dlp_rules:
+  - {name: RT-GenAI-PCI, destinations: [Generative AI], classification: LAB-PCI-HR, action: monitor}
+  - {name: RT-Storage-Confidential, destinations: [File Storage], classification: LAB-PCI-HR, action: monitor}
+ai_guardrails: disabled
