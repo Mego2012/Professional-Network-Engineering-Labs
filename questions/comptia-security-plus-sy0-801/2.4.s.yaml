@@ -1,0 +1,555 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.4.s
+questions:
+- id: comptia-security-plus-sy0-801-2.4.s-q0001
+  difficulty: easy
+  type: single
+  question: Which example is a security misconfiguration?
+  choices:
+  - id: A
+    text: A firewall with default-deny inbound
+    explanation: Incorrect. Good practice.
+  - id: B
+    text: A production web server with directory listing enabled
+    explanation: Correct. An insecure setting exposes files.
+  - id: C
+    text: A server that requires MFA for administrators
+    explanation: Incorrect. Good practice.
+  - id: D
+    text: A web server running a current version with vendor-recommended hardening applied and audited
+    explanation: Incorrect. Hardened.
+  answer:
+  - B
+  explanation: OWASP lists security misconfiguration among the most common web application risks.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0002
+  difficulty: easy
+  type: single
+  question: Why are default credentials a misconfiguration risk?
+  choices:
+  - id: A
+    text: Default credentials are unique per device and printed only inside the sealed box by every vendor
+    explanation: Incorrect. Many are shared and published.
+  - id: B
+    text: They expire automatically after first boot
+    explanation: Incorrect. Often they do not.
+  - id: C
+    text: They cannot be used remotely
+    explanation: Incorrect. They often can.
+  - id: D
+    text: They are publicly documented and easy to guess
+    explanation: Correct. Attackers try defaults first.
+  answer:
+  - D
+  explanation: Change default credentials during deployment and check for them in scans.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0003
+  difficulty: easy
+  type: single
+  question: A compliance report flags "configuration drift" on several servers. What has happened?
+  choices:
+  - id: A
+    text: A network cable slipping loose
+    explanation: Incorrect. Physical issue.
+  - id: B
+    text: Moving a server between two racks in the data center during a planned maintenance window
+    explanation: Incorrect. Physical move.
+  - id: C
+    text: Users changing their wallpaper
+    explanation: Incorrect. Not a security baseline concern.
+  - id: D
+    text: Systems gradually departing from their approved baseline
+    explanation: Correct. Ad-hoc changes accumulate over time.
+  answer:
+  - D
+  explanation: Configuration management tools detect and correct drift.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0004
+  difficulty: easy
+  type: single
+  question: Which tool helps find insecure settings in cloud accounts?
+  choices:
+  - id: A
+    text: A word processor with a grammar checker configured for technical documents
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: A label printer
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Cloud security posture management (CSPM)
+    explanation: Correct. CSPM checks cloud resources against secure baselines.
+  - id: D
+    text: A KVM switch
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: CSPM detects issues like public storage, open security groups and disabled logging.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0005
+  difficulty: easy
+  type: single
+  question: Why should verbose debug mode be disabled on production applications?
+  choices:
+  - id: A
+    text: Debug mode is required by law
+    explanation: Incorrect. Not true.
+  - id: B
+    text: It makes the application more secure because errors are easier to see for all visitors
+    explanation: Incorrect. Exposure helps attackers.
+  - id: C
+    text: Debug mode encrypts traffic
+    explanation: Incorrect. Not true.
+  - id: D
+    text: It can expose internal details and sensitive data
+    explanation: Correct. Debug output helps attackers.
+  answer:
+  - D
+  explanation: Use environment-specific configurations so debug settings never reach production.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0006
+  difficulty: easy
+  type: single
+  question: Which baseline source helps administrators configure systems securely?
+  choices:
+  - id: A
+    text: Social media posts from anonymous users describing the settings they personally prefer to use
+    explanation: Incorrect. Not authoritative.
+  - id: B
+    text: CIS Benchmarks or vendor security baselines
+    explanation: Correct. Documented hardening guides.
+  - id: C
+    text: The default installer settings only
+    explanation: Incorrect. Often insecure.
+  - id: D
+    text: A random forum thread
+    explanation: Incorrect. Not authoritative.
+  answer:
+  - B
+  explanation: DISA STIGs are another widely used baseline source.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0007
+  difficulty: medium
+  type: single
+  question: A reviewer sees the infrastructure-as-code snippet in the exhibit. What is the misconfiguration?
+  exhibit: |
+    resource "aws_security_group_rule" "admin" {
+      type        = "ingress"
+      from_port   = 22
+      to_port     = 22
+      protocol    = "tcp"
+      cidr_blocks = ["0.0.0.0/0"]
+    }
+  choices:
+  - id: A
+    text: SSH restricted to a single trusted management subnet inside the corporate network
+    explanation: Incorrect. The CIDR is all addresses.
+  - id: B
+    text: The rule is for outbound traffic only
+    explanation: Incorrect. It is ingress.
+  - id: C
+    text: The rule blocks all SSH traffic
+    explanation: Incorrect. It allows it.
+  - id: D
+    text: SSH open to the entire internet
+    explanation: Correct. 0.0.0.0/0 allows any source to reach port 22.
+  answer:
+  - D
+  explanation: Restrict administrative ports to bastion hosts or VPN ranges; use policy-as-code checks in CI.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO practices best prevent misconfigurations in infrastructure-as-code deployments? (Choose two.)
+  choices:
+  - id: A
+    text: Peer review of changes through pull requests
+    explanation: Correct. A second person catches errors.
+  - id: B
+    text: Skipping testing for small changes
+    explanation: Incorrect. Small changes can be risky.
+  - id: C
+    text: Disabling version control
+    explanation: Incorrect. Removes history.
+  - id: D
+    text: Automated policy scanning of templates before deployment
+    explanation: Correct. Catches insecure settings early.
+  - id: E
+    text: Allowing direct manual changes in production consoles
+    explanation: Incorrect. Causes drift.
+  answer:
+  - A
+  - D
+  explanation: Tools such as policy-as-code engines enforce guardrails consistently.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0009
+  difficulty: medium
+  type: single
+  question: A cloud database is created with "publicly accessible" enabled and a weak password. Which category best describes
+    the root cause?
+  choices:
+  - id: A
+    text: Supply chain attack
+    explanation: Incorrect. Not described.
+  - id: B
+    text: Zero-day vulnerability in the database engine that the cloud provider has not patched yet
+    explanation: Incorrect. No unknown flaw is needed.
+  - id: C
+    text: Misconfiguration
+    explanation: Correct. The setting exposes the database.
+  - id: D
+    text: Race condition
+    explanation: Incorrect. Not described.
+  answer:
+  - C
+  explanation: Most cloud breaches stem from customer misconfiguration under the shared responsibility model.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0010
+  difficulty: medium
+  type: single
+  question: 'Why is overly permissive CORS configuration (Access-Control-Allow-Origin: * with credentials) a risk?'
+  choices:
+  - id: A
+    text: It blocks all API requests
+    explanation: Incorrect. It allows them.
+  - id: B
+    text: Untrusted sites may read authenticated responses
+    explanation: Correct. Broad CORS can expose user data.
+  - id: C
+    text: It makes the website load slower in browsers that support HTTP/2 and caching
+    explanation: Incorrect. Performance is not the concern.
+  - id: D
+    text: It disables HTTPS
+    explanation: Incorrect. It does not.
+  answer:
+  - B
+  explanation: Browsers block * with credentials, so misconfigurations often reflect arbitrary origins instead; restrict origins
+    explicitly.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0011
+  difficulty: medium
+  type: single
+  question: An S3-compatible storage bucket allows anonymous listing. What is the misconfiguration impact?
+  choices:
+  - id: A
+    text: Anyone can enumerate and possibly download objects
+    explanation: Correct. Data exposure.
+  - id: B
+    text: The bucket becomes faster for authenticated users because caching is enabled for every object
+    explanation: Incorrect. Not relevant.
+  - id: C
+    text: Only the owner can see objects
+    explanation: Incorrect. The opposite.
+  - id: D
+    text: Objects become immutable
+    explanation: Incorrect. Not true.
+  answer:
+  - A
+  explanation: Use account-level public access blocks and least-privilege bucket policies.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0012
+  difficulty: medium
+  type: single
+  question: Which misconfiguration commonly allows lateral movement in Windows domains?
+  choices:
+  - id: A
+    text: The same local administrator password on many machines
+    explanation: Correct. One password works everywhere.
+  - id: B
+    text: Unique local admin passwords managed by LAPS and rotated automatically every thirty days
+    explanation: Incorrect. Good practice.
+  - id: C
+    text: Tiered admin accounts
+    explanation: Incorrect. Good practice.
+  - id: D
+    text: SMB signing enforced
+    explanation: Incorrect. Good practice.
+  answer:
+  - A
+  explanation: Credential reuse lets attackers pass the hash or password across hosts.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0013
+  difficulty: medium
+  type: single
+  question: A logging service was configured to send logs to the SIEM, but a typo in the destination means logs go nowhere.
+    Which control would detect this quickly?
+  choices:
+  - id: A
+    text: Larger disks on the SIEM
+    explanation: Incorrect. Does not detect gaps.
+  - id: B
+    text: More dashboards
+    explanation: Incorrect. Not if nobody watches for silence.
+  - id: C
+    text: Annual review of the SIEM license agreement with the vendor and its terms
+    explanation: Incorrect. Does not detect gaps.
+  - id: D
+    text: Alerts when expected log sources stop reporting
+    explanation: Correct. Silence detection catches broken pipelines.
+  answer:
+  - D
+  explanation: Monitor log source health as part of detection engineering.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0014
+  difficulty: medium
+  type: single
+  question: Why are misconfigured HTTP security headers a vulnerability?
+  choices:
+  - id: A
+    text: Headers control server CPU usage
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Headers are used only by search engines
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Missing headers remove browser protections like CSP and HSTS
+    explanation: Correct. Browsers do not enforce what is not requested.
+  - id: D
+    text: Headers encrypt the page content, so missing them sends everything in cleartext over HTTPS
+    explanation: Incorrect. Not true.
+  answer:
+  - C
+  explanation: Use CSP, HSTS, X-Content-Type-Options and frame-ancestors to harden web apps.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0015
+  difficulty: medium
+  type: single
+  question: A Kubernetes cluster allows anonymous access to its API server. What can an attacker do?
+  choices:
+  - id: A
+    text: Nothing, because Kubernetes APIs are always read-only
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Query or change cluster resources depending on permissions
+    explanation: Correct. The control plane is exposed.
+  - id: C
+    text: Change the cluster's logo
+    explanation: Incorrect. Not the concern.
+  - id: D
+    text: Only view the cluster's public documentation website hosted by the open-source project
+    explanation: Incorrect. Much more is possible.
+  answer:
+  - B
+  explanation: Disable anonymous auth, enable RBAC and restrict API server network access.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0016
+  difficulty: hard
+  type: multiple
+  question: A company's cloud account has 12 security groups allowing RDP from 0.0.0.0/0, all created by one team over two
+    years. Which TWO actions address the issue and its root cause? (Choose two.)
+  choices:
+  - id: A
+    text: Rename the security groups to describe the risk clearly
+    explanation: Incorrect. Does not reduce exposure.
+  - id: B
+    text: Restrict or remove the rules and use a bastion or VPN
+    explanation: Correct. Fixes the exposure.
+  - id: C
+    text: Disable cloud audit logs
+    explanation: Incorrect. Removes visibility.
+  - id: D
+    text: Add a preventive guardrail blocking such rules
+    explanation: Correct. Stops recurrence.
+  - id: E
+    text: Increase the instance size
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  - D
+  explanation: Service control policies and policy-as-code provide preventive guardrails.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0017
+  difficulty: hard
+  type: single
+  question: During a review, an auditor finds that the backup system's admin console is reachable from the user network with
+    default credentials. Why is this especially dangerous?
+  choices:
+  - id: A
+    text: Default credentials expire automatically
+    explanation: Incorrect. They often do not.
+  - id: B
+    text: The console will expose only public data
+    explanation: Incorrect. It controls backups.
+  - id: C
+    text: Attackers could delete backups before deploying ransomware
+    explanation: Correct. Backup compromise removes recovery.
+  - id: D
+    text: Backups will be faster because more users can reach the console and start jobs themselves
+    explanation: Incorrect. Not a security factor.
+  answer:
+  - C
+  explanation: Isolate backup management, enforce MFA and use immutable copies.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0018
+  difficulty: hard
+  type: single
+  question: Which approach best detects configuration drift across thousands of servers?
+  choices:
+  - id: A
+    text: Continuous compliance scanning against a baseline with reports
+    explanation: Correct. Automated comparison scales.
+  - id: B
+    text: Asking each server owner once a year to confirm by email that nothing has changed on their systems
+    explanation: Incorrect. Unreliable.
+  - id: C
+    text: Checking a random server by hand each month
+    explanation: Incorrect. Too small a sample.
+  - id: D
+    text: Relying on users to report odd behavior
+    explanation: Incorrect. Too late.
+  answer:
+  - A
+  explanation: Combine with configuration management that enforces desired state.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0019
+  difficulty: hard
+  type: single
+  question: A web application firewall is deployed in "detection only" mode for a year after testing ended. What misconfiguration
+    risk does this create?
+  choices:
+  - id: A
+    text: The WAF is uninstalled automatically
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Attacks are logged but not blocked
+    explanation: Correct. The control gives a false sense of protection.
+  - id: C
+    text: Detection mode encrypts all traffic
+    explanation: Incorrect. Not true.
+  - id: D
+    text: The WAF blocks every legitimate request from customers, making the site unusable for them
+    explanation: Incorrect. That is overblocking.
+  answer:
+  - B
+  explanation: Track control state and review exceptions so temporary modes do not become permanent.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0020
+  difficulty: hard
+  type: single
+  question: An organization's DNS zone allows zone transfers (AXFR) to any host. What is the risk?
+  choices:
+  - id: A
+    text: DNS queries will stop resolving for internal users until the zone is reloaded by administrators
+    explanation: Incorrect. Not the effect.
+  - id: B
+    text: Zone transfers encrypt the zone
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Attackers can download the full list of hostnames
+    explanation: Correct. Reconnaissance becomes trivial.
+  - id: D
+    text: AXFR changes TLS certificates
+    explanation: Incorrect. Not true.
+  answer:
+  - C
+  explanation: Restrict zone transfers to authorized secondary servers.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0021
+  difficulty: hard
+  type: single
+  question: A firewall has a rule "permit any any" placed above all other rules for "temporary testing" six months ago. Which
+    governance failure does this show?
+  choices:
+  - id: A
+    text: No change review or expiry for temporary rules
+    explanation: Correct. Temporary changes became permanent.
+  - id: B
+    text: Rule order does not matter in firewalls
+    explanation: Incorrect. It does; the first match usually wins.
+  - id: C
+    text: The rule improves security by simplifying the policy
+    explanation: Incorrect. It removes filtering.
+  - id: D
+    text: The firewall vendor's software contained a zero-day that inserted the rule automatically
+    explanation: Incorrect. Not indicated.
+  answer:
+  - A
+  explanation: Firewall rule reviews and change management with expiry dates prevent this.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.s-q0022
+  difficulty: medium
+  type: single
+  question: An SNMP agent on a core router is configured with a read-write community string and no ACL. Why is this a misconfiguration?
+  choices:
+  - id: A
+    text: Anyone who learns the string can change the device configuration
+    explanation: Correct. RW access without source limits allows remote changes.
+  - id: B
+    text: The setting forces SNMPv3 encryption
+    explanation: Incorrect. It does not.
+  - id: C
+    text: Read-write communities only allow reading interface counters, so the setting has no real impact on the router
+    explanation: Incorrect. RW allows writes.
+  - id: D
+    text: SNMP cannot be used on routers
+    explanation: Incorrect. It is common on routers.
+  answer:
+  - A
+  explanation: Prefer SNMPv3 with authPriv, read-only views and ACLs limited to monitoring servers.
+  references:
+  - https://cwe.mitre.org/data/definitions/16.html
+  - https://www.cisecurity.org/cis-benchmarks
+  source: original
