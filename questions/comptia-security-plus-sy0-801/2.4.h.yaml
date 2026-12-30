@@ -1,0 +1,552 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.4.h
+questions:
+- id: comptia-security-plus-sy0-801-2.4.h-q0001
+  difficulty: easy
+  type: single
+  question: Which of the following is an OS-based vulnerability?
+  choices:
+  - id: A
+    text: A broken door lock
+    explanation: Incorrect. Physical.
+  - id: B
+    text: A weak password on a third-party SaaS account
+    explanation: Incorrect. That is an account weakness, not the OS.
+  - id: C
+    text: A kernel flaw allowing a local user to gain root
+    explanation: Correct. Kernel privilege escalation is an OS weakness.
+  - id: D
+    text: A typo in a marketing brochure published on the corporate website last month
+    explanation: Incorrect. Not a technical vulnerability.
+  answer:
+  - C
+  explanation: OS vulnerabilities include kernel flaws, insecure default services, weak permissions and missing patches.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0002
+  difficulty: easy
+  type: single
+  question: Why are default OS configurations often insecure?
+  choices:
+  - id: A
+    text: Vendors deliberately include backdoors in every default installation for support teams
+    explanation: Incorrect. Not a general practice.
+  - id: B
+    text: Default configurations disable networking
+    explanation: Incorrect. They usually enable it.
+  - id: C
+    text: Default settings cannot be changed
+    explanation: Incorrect. They can be changed.
+  - id: D
+    text: They favor compatibility and ease of use over hardening
+    explanation: Correct. Defaults enable broad functionality.
+  answer:
+  - D
+  explanation: Security baselines such as CIS Benchmarks or vendor security baselines harden defaults.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0003
+  difficulty: easy
+  type: single
+  question: When an OS flaw is described as enabling "privilege escalation," what does the attacker gain?
+  choices:
+  - id: A
+    text: Upgrading to a faster CPU
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Increasing a password's length
+    explanation: Incorrect. Not escalation.
+  - id: C
+    text: Moving a server to a higher floor in the building for better physical protection
+    explanation: Incorrect. Not a security term.
+  - id: D
+    text: Gaining higher permissions than originally granted
+    explanation: Correct. Moving from user to admin or root is escalation.
+  answer:
+  - D
+  explanation: OS flaws and misconfigurations (weak service permissions, SUID binaries) commonly enable escalation.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0004
+  difficulty: easy
+  type: single
+  question: Which Linux file permission setting can allow privilege escalation if misused on a program?
+  choices:
+  - id: A
+    text: A file name starting with a dot
+    explanation: Incorrect. Only hides it from default listings.
+  - id: B
+    text: The read bit for the file owner on a text document in their home directory
+    explanation: Incorrect. Normal and harmless.
+  - id: C
+    text: The SUID bit on an executable owned by root
+    explanation: Correct. SUID programs run with the owner's privileges.
+  - id: D
+    text: Files stored in /home
+    explanation: Incorrect. Location alone is not the issue.
+  answer:
+  - C
+  explanation: Audit SUID/SGID binaries and remove the bit where it is not needed.
+  references:
+  - https://gtfobins.github.io/
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0005
+  difficulty: easy
+  type: single
+  question: Which OS feature randomizes memory locations to make exploits harder?
+  choices:
+  - id: A
+    text: Disk quotas that limit how much space each user can consume on shared volumes
+    explanation: Incorrect. Unrelated to exploits.
+  - id: B
+    text: Screen savers
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Address space layout randomization (ASLR)
+    explanation: Correct. ASLR makes memory addresses unpredictable.
+  - id: D
+    text: File compression
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: ASLR, DEP/NX and control-flow protections raise the difficulty of memory corruption exploits.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0006
+  difficulty: easy
+  type: single
+  question: Why should administrators avoid using an administrator account for daily tasks such as email?
+  choices:
+  - id: A
+    text: Using admin accounts is faster
+    explanation: Incorrect. Not a security reason.
+  - id: B
+    text: Administrator accounts cannot open email attachments or browse the web at all
+    explanation: Incorrect. They can.
+  - id: C
+    text: Administrator accounts have smaller mailboxes
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Malware would run with full admin rights
+    explanation: Correct. Least privilege limits damage.
+  answer:
+  - D
+  explanation: Separate admin and standard accounts and use elevation only when needed.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0007
+  difficulty: medium
+  type: multiple
+  question: An analyst runs the commands in the exhibit. Which TWO OS weaknesses are shown? (Choose two.)
+  exhibit: |
+    PS C:\> Get-CimInstance Win32_Service | Where-Object {$_.Name -eq 'UpdSvc'} |
+    >>   Select-Object Name, StartName, PathName
+    Name    StartName    PathName
+    ----    ---------    --------
+    UpdSvc  LocalSystem  C:\Program Files\Vendor Tools\Update Svc\upd.exe
+
+    PS C:\> icacls "C:\Program Files\Vendor Tools"
+    C:\Program Files\Vendor Tools BUILTIN\Users:(OI)(CI)(M)
+  choices:
+  - id: A
+    text: Standard users can modify the folder used by a LocalSystem service
+    explanation: Correct. Users could replace the binary to gain SYSTEM.
+  - id: B
+    text: The service runs from Program Files
+    explanation: Incorrect. That is the normal location.
+  - id: C
+    text: Unquoted service path containing spaces
+    explanation: Correct. Windows may run an earlier path segment such as C:\Program.exe.
+  - id: D
+    text: The service has a name
+    explanation: Incorrect. Irrelevant.
+  - id: E
+    text: PowerShell is installed
+    explanation: Incorrect. That is normal.
+  answer:
+  - A
+  - C
+  explanation: Quote service paths and restrict write permissions on service directories.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0008
+  difficulty: medium
+  type: single
+  question: A Linux server allows SSH login as root with a password. Which hardening change is most appropriate?
+  choices:
+  - id: A
+    text: Change the root password to the server's hostname so administrators remember it easily
+    explanation: Incorrect. Guessable and weak.
+  - id: B
+    text: Set PermitRootLogin no and use named accounts with sudo
+    explanation: Correct. Removes direct root logins and adds accountability.
+  - id: C
+    text: Allow root login from any IP without logging
+    explanation: Incorrect. Increases risk.
+  - id: D
+    text: Disable SSH logging
+    explanation: Incorrect. Reduces visibility.
+  answer:
+  - B
+  explanation: Prefer key-based authentication and MFA for administrative SSH.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0009
+  difficulty: medium
+  type: single
+  question: What is the main risk of the Windows "AlwaysInstallElevated" policy being enabled?
+  choices:
+  - id: A
+    text: It disables Windows Update
+    explanation: Incorrect. Not its effect.
+  - id: B
+    text: It forces every application to run in a sandbox with no network access or file access
+    explanation: Incorrect. Not its effect.
+  - id: C
+    text: It encrypts the registry
+    explanation: Incorrect. Not its effect.
+  - id: D
+    text: Any user can install MSI packages with SYSTEM privileges
+    explanation: Correct. It is a known escalation path.
+  answer:
+  - D
+  explanation: Hardening baselines keep this policy disabled.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0010
+  difficulty: medium
+  type: single
+  question: Which OS-level control limits which applications can run on a server?
+  choices:
+  - id: A
+    text: Disk defragmentation
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Application control such as WDAC, AppLocker or SELinux policy
+    explanation: Correct. These restrict execution.
+  - id: C
+    text: Desktop wallpaper policies set by group policy for consistent branding across servers
+    explanation: Incorrect. Cosmetic.
+  - id: D
+    text: Time zone settings
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Mandatory access control (SELinux, AppArmor) also confines services on Linux.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0011
+  difficulty: medium
+  type: single
+  question: Why are cached credentials on Windows workstations an OS-based risk?
+  choices:
+  - id: A
+    text: They cannot be used by attackers
+    explanation: Incorrect. They can be.
+  - id: B
+    text: An admin can dump them from memory or disk and reuse them
+    explanation: Correct. Credential dumping enables lateral movement.
+  - id: C
+    text: Cached credentials cause the workstation to log out every five minutes during normal use
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Cached credentials are encrypted with unbreakable quantum keys
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: Credential Guard, LSA protection and limiting cached logons reduce exposure.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0012
+  difficulty: medium
+  type: single
+  question: A Linux system has world-writable files in /etc/cron.d. What can an attacker with a normal account do?
+  choices:
+  - id: A
+    text: Add a cron job that runs as root
+    explanation: Correct. Writable cron files allow scheduled privileged commands.
+  - id: B
+    text: Nothing, because cron jobs cannot run commands
+    explanation: Incorrect. They run commands.
+  - id: C
+    text: Change the BIOS password
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Only read the time zone settings of the system without changing anything
+    explanation: Incorrect. Write access allows more.
+  answer:
+  - A
+  explanation: Audit permissions on system directories and use file integrity monitoring.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0013
+  difficulty: medium
+  type: single
+  question: What does a host-based firewall add when a network firewall already exists?
+  choices:
+  - id: A
+    text: Protection against traffic from inside the same segment
+    explanation: Correct. Host firewalls filter lateral traffic.
+  - id: B
+    text: Automatic patching
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: Faster boot times
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Nothing, because network firewalls already inspect all traffic between every pair of hosts
+    explanation: Incorrect. Not true within segments.
+  answer:
+  - A
+  explanation: Defense in depth uses both network and host controls.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0014
+  difficulty: medium
+  type: single
+  question: Which OS security feature protects against unsigned boot loaders and rootkits loading before the OS?
+  choices:
+  - id: A
+    text: UEFI Secure Boot
+    explanation: Correct. Secure Boot only allows signed boot components.
+  - id: B
+    text: Windows Defender Firewall rules for inbound traffic on the public profile
+    explanation: Incorrect. Not related to boot.
+  - id: C
+    text: User Account Control prompts
+    explanation: Incorrect. Run after the OS starts.
+  - id: D
+    text: Disk cleanup
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Measured boot with a TPM adds attestation of boot components.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0015
+  difficulty: medium
+  type: single
+  question: Why is disabling an OS's audit logging dangerous?
+  choices:
+  - id: A
+    text: It makes the system immune to malware that writes to event logs
+    explanation: Incorrect. Not true.
+  - id: B
+    text: It forces password resets
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: It removes evidence of attacks and blocks detection
+    explanation: Correct. Without logs, incidents go unnoticed.
+  - id: D
+    text: It increases disk usage
+    explanation: Incorrect. It decreases usage.
+  answer:
+  - C
+  explanation: Forward logs off-host so attackers cannot easily erase them.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0016
+  difficulty: medium
+  type: single
+  question: An OS vendor releases a patch for a local privilege escalation flaw. Why should it still be prioritized on multi-user
+    servers?
+  choices:
+  - id: A
+    text: Local flaws cannot be exploited because attackers never have local access to any server
+    explanation: Incorrect. Attackers often gain local access.
+  - id: B
+    text: Local flaws always have low CVSS scores
+    explanation: Incorrect. Many are rated High.
+  - id: C
+    text: Any foothold, even low-privileged, can lead to full control
+    explanation: Correct. Local flaws turn small compromises into total ones.
+  - id: D
+    text: It only affects printers
+    explanation: Incorrect. Not specified.
+  answer:
+  - C
+  explanation: Attack chains commonly combine remote initial access with local escalation.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO OS configurations most directly reduce credential theft from memory on Windows? (Choose two.)
+  choices:
+  - id: A
+    text: Allow all users debug privileges
+    explanation: Incorrect. Enables dumping.
+  - id: B
+    text: Disable Windows Defender
+    explanation: Incorrect. Removes protection.
+  - id: C
+    text: Enable Credential Guard (virtualization-based security)
+    explanation: Correct. Isolates secrets from the normal OS.
+  - id: D
+    text: Enable WDigest plaintext credential caching
+    explanation: Incorrect. Stores cleartext passwords in memory.
+  - id: E
+    text: Run LSASS as a protected process (LSA protection)
+    explanation: Correct. Blocks many dumping tools.
+  answer:
+  - C
+  - E
+  explanation: Combine with tiered administration so high-value credentials are not present on lower-tier hosts.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0018
+  difficulty: hard
+  type: single
+  question: An attacker on a Linux host runs a command that lists binaries with the SUID bit and finds an editor marked SUID
+    root. What can they do?
+  choices:
+  - id: A
+    text: Use the editor to modify root-owned files such as sudoers
+    explanation: Correct. An SUID root editor writes as root.
+  - id: B
+    text: Nothing, because editors cannot write files that belong to other users under any condition
+    explanation: Incorrect. SUID changes that.
+  - id: C
+    text: Reboot the system remotely without credentials
+    explanation: Incorrect. Not directly.
+  - id: D
+    text: Only read their own home directory
+    explanation: Incorrect. SUID root allows much more.
+  answer:
+  - A
+  explanation: Remove SUID from programs that do not need it and monitor changes to sudoers.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0019
+  difficulty: hard
+  type: single
+  question: Which statement about OS hardening baselines is most accurate?
+  choices:
+  - id: A
+    text: Baselines remove the need for patching
+    explanation: Incorrect. Patching is still needed.
+  - id: B
+    text: Baselines must be tested and monitored for drift
+    explanation: Correct. Baselines degrade without enforcement.
+  - id: C
+    text: Baselines are identical for every OS version
+    explanation: Incorrect. They are version-specific.
+  - id: D
+    text: Applying a baseline once at installation guarantees security for the life of the server
+    explanation: Incorrect. Drift occurs.
+  answer:
+  - B
+  explanation: Use configuration management tools to enforce and report compliance continuously.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0020
+  difficulty: hard
+  type: single
+  question: A Windows service runs as LocalSystem but only needs to read one folder. Which change best follows least privilege?
+  choices:
+  - id: A
+    text: Keep LocalSystem because services always need full rights to work properly in production
+    explanation: Incorrect. Most services do not.
+  - id: B
+    text: Disable the service's logs
+    explanation: Incorrect. Unrelated to privileges.
+  - id: C
+    text: Make the service account a domain admin
+    explanation: Incorrect. Increases risk.
+  - id: D
+    text: Run it as a virtual or managed service account with minimal rights
+    explanation: Correct. Reduces impact if the service is compromised.
+  answer:
+  - D
+  explanation: Group managed service accounts also automate password rotation.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0021
+  difficulty: hard
+  type: single
+  question: An attacker uses a vulnerable signed kernel driver that is already present on a server to gain kernel access.
+    Which OS control best blocks this?
+  choices:
+  - id: A
+    text: A stronger screen lock password for the server console used by data center staff
+    explanation: Incorrect. Does not stop driver loading.
+  - id: B
+    text: The vulnerable driver block list with memory integrity (HVCI)
+    explanation: Correct. Known-bad drivers are prevented from loading.
+  - id: C
+    text: Increasing the page file
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Disabling Secure Boot
+    explanation: Incorrect. Reduces protection.
+  answer:
+  - B
+  explanation: Keep the block list updated and remove unnecessary third-party drivers.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.h-q0022
+  difficulty: hard
+  type: single
+  question: 'A Linux user''s sudoers entry allows "(root) NOPASSWD: /usr/bin/find". Why is this a privilege escalation risk?'
+  choices:
+  - id: A
+    text: find can run arbitrary commands with -exec as root
+    explanation: Correct. Allowed programs with command execution features give a root shell.
+  - id: B
+    text: NOPASSWD entries are ignored by sudo on modern systems
+    explanation: Incorrect. They are honored.
+  - id: C
+    text: The entry encrypts the user's home directory
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: find can only list file names, so it cannot be abused for anything beyond reading directory contents
+    explanation: Incorrect. Its -exec option runs commands.
+  answer:
+  - A
+  explanation: Restrict sudo rules to specific, safe commands and review them against lists of programs that allow shell escapes.
+  references:
+  - https://www.cisecurity.org/cis-benchmarks
+  - https://attack.mitre.org/tactics/TA0004/
+  source: original
