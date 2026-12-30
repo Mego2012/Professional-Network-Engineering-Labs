@@ -1,0 +1,5 @@
+# Lab 04-14 detection content (Suricata 7) — FINAL. Each rule has a test case in data/tests.csv.
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB04-14 C2 beacon check-in (LabBeacon UA)"; flow:established,to_server; http.method; content:"POST"; http.uri; content:"/api/checkin"; startswith; http.user_agent; content:"LabBeacon/"; startswith; classtype:trojan-activity; sid:9004401; rev:2;)
+alert dns $HOME_NET any -> any any (msg:"LAB04-14 DECEPTION canary DNS token resolved"; dns.query; content:"canary-7f3a.corp.example.com"; nocase; endswith; classtype:policy-violation; sid:9004402; rev:2;)
+alert tcp any any -> 10.0.110.66 any (msg:"LAB04-14 DECEPTION connection to honeypot"; flow:to_server; flags:S,12; classtype:attempted-recon; sid:9004403; rev:2;)
+alert tcp $HOME_NET any -> $HOME_NET 445 (msg:"LAB04-14 PsExec service name over SMB (UTF-16LE)"; flow:established,to_server; content:"P|00|S|00|E|00|X|00|E|00|S|00|V|00|C|00|"; classtype:attempted-admin; sid:9004404; rev:2;)

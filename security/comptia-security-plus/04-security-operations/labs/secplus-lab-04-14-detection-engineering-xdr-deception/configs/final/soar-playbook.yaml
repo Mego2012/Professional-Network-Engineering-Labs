@@ -1,0 +1,18 @@
+---
+# Lab 04-14 response playbook for XDR incidents (vendor-neutral; implement in Shuffle, TheHive/Cortex or a script)
+name: xdr-incident-endpoint-compromise
+trigger: {type: xdr_incident, min_score: 90}
+guardrails:
+  require_human_approval_for: [isolate_server, disable_privileged_account]
+  max_isolations_per_hour: 5
+  never_isolate: [dc01, siem01, fw01]          # crown-jewel/infrastructure list: escalate instead
+steps:
+  - {id: 1, action: create_ticket, queue: soc-p1, include: [timeline, sources, entity]}
+  - {id: 2, action: enrich, with: [asset_owner_from_cmdb, user_from_idp, geoip, threat_intel_lookup]}
+  - {id: 3, action: isolate_endpoint, target: "{{ entity.host }}", via: edr, condition: "entity.type == 'workstation'"}
+  - {id: 4, action: revoke_sessions, target: "{{ entity.user }}", via: idp}
+  - {id: 5, action: block_indicator, values: "{{ network.dest_ips }}", via: fw01, ttl_hours: 24}
+  - {id: 6, action: collect_triage, via: velociraptor, artifacts: [Windows.KapeFiles.Targets]}
+  - {id: 7, action: notify, channel: soc-oncall, escalate_after_minutes: 15}
+  - {id: 8, action: validate, check: "no new events from entity for 60 min; rescan endpoint clean"}
+retention: {alerts_days: 365, raw_logs_days: 90, incident_records_years: 3}

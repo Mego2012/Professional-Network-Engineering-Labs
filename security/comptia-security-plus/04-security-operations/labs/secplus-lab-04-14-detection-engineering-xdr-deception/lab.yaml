@@ -1,0 +1,61 @@
+id: secplus-lab-04-14-detection-engineering-xdr-deception
+title: Detection Engineering, XDR Correlation and Deception as Code (8 Faults)
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: advanced
+estimated_time_minutes: 360
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.e Deception and disruption (honeypot, honeytoken, DNS canary); 4.1.f Monitoring; 4.1.i IDS/IPS; 4.1.l EDR/XDR"
+  - "CompTIA Security+ SY0-801 — 4.4.a–4.4.h Security alerting and monitoring concepts and tools"
+  - "CompTIA Security+ SY0-801 — 4.6.a Automation and scripting; 4.6.c Guard rails / ticketing / escalation"
+  - "CompTIA Security+ SY0-801 — 4.8.a Log and trace data; 4.8.b Data sources; 4.8.f Log parsing"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.e"
+  - "comptia-security-plus-sy0-801:4.1.f"
+  - "comptia-security-plus-sy0-801:4.1.i"
+  - "comptia-security-plus-sy0-801:4.1.l"
+  - "comptia-security-plus-sy0-801:4.4.a"
+  - "comptia-security-plus-sy0-801:4.4.b"
+  - "comptia-security-plus-sy0-801:4.4.c"
+  - "comptia-security-plus-sy0-801:4.4.d"
+  - "comptia-security-plus-sy0-801:4.4.e"
+  - "comptia-security-plus-sy0-801:4.4.f"
+  - "comptia-security-plus-sy0-801:4.4.g"
+  - "comptia-security-plus-sy0-801:4.4.h"
+  - "comptia-security-plus-sy0-801:4.6.a"
+  - "comptia-security-plus-sy0-801:4.6.c"
+  - "comptia-security-plus-sy0-801:4.8.a"
+  - "comptia-security-plus-sy0-801:4.8.b"
+  - "comptia-security-plus-sy0-801:4.8.f"
+level: advanced
+requirements:
+  - "Linux VM (Ubuntu Server 24.04) with Suricata 7, YARA 4.5, Python 3.10+ and scapy (all free) for the detection CI"
+  - "Optional deployment layer: Wazuh (lab 04-09), Suricata sensor on a mirror port, Velociraptor, a Git server with CI (Gitea + act_runner, free)"
+  - "Optional deception layer: OpenCanary (free) honeypot on 10.0.110.66 and an internal DNS zone for canary tokens"
+scope: exam
+platforms: [gns3, virtualbox, hyper-v]
+validation_status: static-review
+summary: >-
+  Treat detections as code: Suricata and YARA rules with positive and negative test samples run in a CI gate, deception
+  signals (honeypot, DNS canary token) feed the same pipeline, an XDR-style correlator turns identity, endpoint, network
+  and deception signals into one incident, and a guarded response playbook automates ticketing, isolation and
+  escalation. Eight injected faults across rules, configuration and correlation must be found and fixed.
+nodes:
+  - {name: DETLAB01, type: server, image: "Ubuntu Server 24.04 LTS + Suricata 7 + YARA + Python", role: "Detection CI runner",
+     config: configs/final/lab.rules}
+  - {name: GIT01, type: server, image: "Ubuntu Server 24.04 LTS + Gitea + act_runner", role: "Detection repository and CI"}
+  - {name: SIEM01, type: server, image: "Ubuntu Server 24.04 LTS + Wazuh 4.x", role: "SIEM/XDR correlation", config: configs/final/xdr.json}
+  - {name: IDS01, type: server, image: "Ubuntu Server 24.04 LTS + Suricata 7", role: "Sensor on mirror port"}
+  - {name: HONEY01, type: server, image: "Ubuntu Server 24.04 LTS + OpenCanary", role: "Honeypot 10.0.110.66"}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation + Sysmon + Wazuh agent", role: "Endpoint"}
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables)", role: "Inter-VLAN routing, indicator blocking"}
+  - {name: OVS1, type: switch, image: "Open vSwitch", role: "Switch with mirror"}
+links:
+  - {a: "FW01:ens4", b: "OVS1:port8", note: "802.1Q trunk for VLAN 10, 110, 160"}
+  - {a: "DETLAB01:ens3", b: "OVS1:port1", subnet: "10.0.160.0/24"}
+  - {a: "GIT01:ens3", b: "OVS1:port2", subnet: "10.0.160.0/24"}
+  - {a: "SIEM01:ens3", b: "OVS1:port3", subnet: "10.0.160.0/24"}
+  - {a: "IDS01:ens3", b: "OVS1:port4", subnet: "10.0.160.0/24"}
+  - {a: "IDS01:ens4", b: "OVS1:port5", note: "mirror destination"}
+  - {a: "HONEY01:ens3", b: "OVS1:port6", subnet: "10.0.110.0/24"}
+  - {a: "CL01:Ethernet0", b: "OVS1:port7", subnet: "10.0.10.0/24"}

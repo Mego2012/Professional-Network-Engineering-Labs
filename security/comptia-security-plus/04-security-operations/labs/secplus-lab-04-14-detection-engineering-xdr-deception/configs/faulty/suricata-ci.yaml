@@ -1,0 +1,25 @@
+%YAML 1.1
+---
+# Minimal Suricata configuration for offline detection tests (lab 04-14 faulty)
+vars:
+  address-groups:
+    HOME_NET: "[10.0.10.0/24]"
+    EXTERNAL_NET: "!$HOME_NET"
+  port-groups:
+    HTTP_PORTS: "80"
+default-rule-path: .
+rule-files: []
+outputs:
+  - eve-log:
+      enabled: yes
+      filename: eve.json
+      types: [alert]
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+    dns:
+      enabled: yes
+    smb:
+      enabled: yes
+classification-file: /etc/suricata/classification.config
