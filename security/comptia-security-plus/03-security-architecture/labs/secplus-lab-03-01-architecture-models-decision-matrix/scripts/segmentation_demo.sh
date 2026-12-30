@@ -11,6 +11,7 @@ up() {
   for n in $NS; do ip netns add "$n"; ip -n "$n" link set lo up; done
   ip link add br-shared type bridge vlan_filtering 1; ip link set br-shared up
   for pair in "it1 10 10.10.10.1" "ot1 20 10.10.10.2"; do
+    # shellcheck disable=SC2086  # intentional word splitting of "name vid addr"
     set -- $pair
     ip link add "v-$1" type veth peer name eth0 netns "$1"
     ip link set "v-$1" master br-shared up
@@ -19,6 +20,7 @@ up() {
   done
   ip link add br-it type bridge; ip link add br-ot type bridge; ip link set br-it up; ip link set br-ot up
   for pair in "it2 br-it 10.20.20.1" "ot2 br-ot 10.20.20.2"; do
+    # shellcheck disable=SC2086  # intentional word splitting of "name vid addr"
     set -- $pair
     ip link add "v-$1" type veth peer name eth0 netns "$1"
     ip link set "v-$1" master "$2" up
