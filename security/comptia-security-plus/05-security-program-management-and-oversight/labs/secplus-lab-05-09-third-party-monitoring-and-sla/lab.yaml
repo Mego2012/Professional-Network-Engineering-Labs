@@ -1,0 +1,37 @@
+id: secplus-lab-05-09-third-party-monitoring-and-sla
+title: Third-Party Monitoring — Independent SLA Measurement, Service Credits, Vendor Registry and Assessments
+track: security
+module: comptia-security-plus/05-security-program-management-and-oversight
+difficulty: intermediate
+estimated_time_minutes: 210
+exam_mapping:
+  - "CompTIA Security+ SY0-801 V8 — 5.3 Explain the assessment and management processes associated with third-party risk"
+objectives:
+  - "comptia-security-plus-sy0-801:5.3.a"
+  - "comptia-security-plus-sy0-801:5.3.b"
+  - "comptia-security-plus-sy0-801:5.3.c"
+  - "comptia-security-plus-sy0-801:5.3.d"
+  - "comptia-security-plus-sy0-801:5.3.e"
+level: intermediate
+requirements:
+  - "Ubuntu 24.04 LTS analyst VM with Python 3, curl and OpenSSL (free)"
+  - "Ubuntu Server 24.04 LTS VM (VENDOR01) simulating the vendor API with openssl s_server (free)"
+  - "Hypervisor: VirtualBox, Hyper-V or VMware Workstation; GNS3 optional"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Measure a vendor service with an independent probe, recompute monthly availability under the contract's
+  maintenance rules, compare with the vendor's own report, compute SLA status, SLO error budget and service
+  credits, audit the vendor registry (owners, tier-based assessments, attestations, pentest evidence, right to
+  audit, exit plans, contract dates), score a vendor assessment questionnaire, and prepare a right-to-audit
+  notice with rules of engagement.
+nodes:
+  - {name: ANALYST01, type: workstation, image: "Ubuntu 24.04 LTS Desktop", role: "Vendor manager (Python, curl probe)",
+     config: scripts/tprm_tool.py}
+  - {name: VENDOR01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Simulated vendor API (HTTPS 8443)",
+     config: scripts/vendor-service.sh}
+  - {name: GRC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Lab segment"}
+links:
+  - {a: "ANALYST01:ens3", b: "GRC-NET:port1", subnet: "10.0.105.0/24"}
+  - {a: "VENDOR01:ens3", b: "GRC-NET:port2", subnet: "10.0.105.0/24"}
