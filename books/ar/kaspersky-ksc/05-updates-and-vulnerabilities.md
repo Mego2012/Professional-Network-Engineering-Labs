@@ -24,7 +24,7 @@
 
 **إعدادات الوصول إلى الإنترنت:** في خصائص الـ Administration Server تضبط الـ Proxy (العنوان والـ Port والمصادقة) وتجاوزه للعناوين المحلية. فشل مهمة التنزيل برسالة «تعذر الاتصال بمصدر التحديث» يعود في أغلب الحالات إلى DNS أو Proxy يطلب مصادقة أو Firewall يمنع HTTPS الصادر (بطاقة TS-KSC-004).
 
-**خيارات مهمة التنزيل:** نسخ التحديثات إلى مجلدات إضافية، وتنزيل الملفات التفاضلية (Diff files) التي تقلل الحجم، و**التحقق من التحديثات (Update verification)**: خيار يختبر التحديثات المنزلة على مجموعة أجهزة اختبار قبل توزيعها على الباقي، فيزيد الأمان ويؤخر التوزيع. ومع ذلك تبقى مهمة **التراجع عن آخر تحديث (Update rollback)** في KES أداة الطوارئ عند تحديث معيب.
+**خيارات مهمة التنزيل:** نسخ التحديثات إلى مجلدات إضافية، وتنزيل الملفات التفاضلية (Diff files) التي تقلل الحجم، و**التحقق من التحديثات (Update verification)**: خيار (اسمه Run update verification في الـ Web Console وVerify updates before distributing في الـ MMC) يختبر التحديثات المنزلة على مجموعة أجهزة اختبار قبل توزيعها على الباقي، فيزيد الأمان ويؤخر التوزيع. ومع ذلك تبقى مهمة **التراجع عن آخر تحديث (Update rollback)** في KES أداة الطوارئ عند تحديث معيب.
 
 **مصادر مهمة KES Update على الأجهزة (بالترتيب):**
 
@@ -82,7 +82,7 @@ LocalAddress RemoteAddress RemotePort OwningProcess
 10.1.10.22   10.1.10.21         13000          2876
 ```
 
-العنوان البعيد `10.1.10.21` هو نقطة التوزيع المحلية لا الـ Server في المقر، وهذا هو الدليل المطلوب. ثم في الـ Console: *Repository > Updates and patches for Kaspersky applications* لتاريخ القواعد في المستودع، وخصائص الجهاز > Protection لتاريخ القواعد عليه.
+العنوان البعيد `10.1.10.21` هو نقطة التوزيع المحلية لا الـ Server في المقر، وهذا هو الدليل المطلوب. ثم في الـ Console: عقدة المستودعات (*Advanced > Repositories* في الـ MMC، وضمن قائمة *Operations* في الـ Web Console) والعنصر «Updates for Kaspersky databases and software modules» لتاريخ القواعد في المستودع (المسار الافتراضي على القرص `\\<server>\KLSHARE\Updates`)، وخصائص الجهاز > Protection لتاريخ القواعد عليه.
 
 #### الأخطاء الشائعة
 
@@ -163,7 +163,7 @@ LocalAddress RemoteAddress RemotePort OwningProcess
 
 | الخيار | متى |
 |---|---|
-| KSC Server تحديثات Windows | مهمة **Perform Windows Update synchronization** تجلب بيانات تحديثات Microsoft، ويُضبط Windows Update على الأجهزة عبر Policy الـ Network Agent ليستخدم KSC؛ يتطلب مكونات WSUS على الـ Server بحسب المساعدة |
+| KSC Server تحديثات Windows | مهمة **Perform Windows Update synchronization** تجلب بيانات تحديثات Microsoft، ويُضبط Windows Update على الأجهزة عبر Policy الـ Network Agent ليستخدم KSC؛ راجع متطلبات استخدام الـ Administration Server خادماً لتحديثات Windows في مساعدة إصدارك قبل تفعيله |
 | WSUS أو Windows Update for Business قائمان | يبقى نظام Microsoft مالكاً لتحديثاته، ويُستخدم KSC للرؤية وترقيع الطرف الثالث فقط، **مع عدم السماح** لـ Policy الـ Network Agent بالسيطرة على Windows Update |
 
 إذا ضبط نظامان قيمة `WUServer` نفسها في السجل يتقاتلان، ولا تعرف أيهما مصدر الحقيقة. القاعدة: **مالك واحد لتحديثات Microsoft**. ويمكنك رؤية من يملكها على الجهاز في `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` (القيمتان `WUServer` و`UseWUServer`).
