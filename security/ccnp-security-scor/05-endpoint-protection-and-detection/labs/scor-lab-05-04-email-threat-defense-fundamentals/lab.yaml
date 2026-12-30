@@ -1,0 +1,39 @@
+id: scor-lab-05-04-email-threat-defense-fundamentals
+title: "Email threat defense fundamentals: SPF, DKIM, DMARC, attachment scanning, BEC signals and Cisco Secure Email Threat Defense verdicts"
+track: security
+module: ccnp-security-scor/05-endpoint-protection-and-detection
+level: fundamentals
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 5.7 Configure email security features with Cisco Security Email Threat Defense"
+objectives:
+  - "scor-350-701-v2.0:5.7"
+scope: exam
+platforms: [gns3, cml, vmware-workstation, virtualbox]
+validation_status: static-review
+requirements:
+  - "Ubuntu Server 24.04 (free) for MX with Postfix, rspamd 3.x, ClamAV, Dovecot; and for DNS-SRV with bind9"
+  - "Ubuntu Server 24.04 (free) for PARTNER-MTA (Postfix + rspamd DKIM signing) and ROGUE-MTA (Postfix without signing); swaks for test sends"
+  - "Python 3.10+ and pytest (free) for the verdict mapping script"
+  - "Optional: Cisco Secure Email Threat Defense trial with a Microsoft 365 developer or trial tenant, if available to you"
+summary: >-
+  Build an inbound mail path that authenticates senders (SPF, DKIM, DMARC), scans attachments (ClamAV with the EICAR
+  test only) and flags executive display-name impersonation; map the results to ETD verdict classes (BEC, Scam,
+  Phishing, Malicious, Spam, Graymail, Neutral) and configure the equivalent Cisco Secure Email Threat Defense
+  integration, message source and automated remediation policy for Microsoft 365.
+nodes:
+  - name: MX
+    type: server
+    image: "Ubuntu Server 24.04 (Postfix, rspamd, ClamAV, Dovecot)"
+    config: configs/rspamd-local.d-multimap.conf
+    role: "Inbound MX 10.0.100.25"
+  - {name: DNS-SRV, type: server, image: "Ubuntu Server 24.04 (bind9)", config: configs/corp.example.com.zone, role: "Authoritative DNS 10.0.101.53"}
+  - {name: PARTNER-MTA, type: server, image: "Ubuntu Server 24.04 (Postfix + DKIM)", role: "Legitimate sender 192.0.2.25"}
+  - {name: ROGUE-MTA, type: server, image: "Ubuntu Server 24.04 (Postfix, swaks)", role: "Spoofing sender 198.51.100.66"}
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/R1.cfg, role: "Gateway"}
+links:
+  - {a: "R1:GigabitEthernet0/2", b: "MX:eth0", subnet: "10.0.100.0/24"}
+  - {a: "R1:GigabitEthernet0/3", b: "DNS-SRV:eth0", subnet: "10.0.101.0/24"}
+  - {a: "R1:GigabitEthernet0/0", b: "PARTNER-MTA:eth0", subnet: "192.0.2.0/24"}
+  - {a: "R1:GigabitEthernet0/1", b: "ROGUE-MTA:eth0", subnet: "198.51.100.0/24"}

@@ -1,0 +1,17 @@
+; DNS-SRV (bind9) - zone for the receiving organisation and two sender domains used in the lab
+$TTL 300
+$ORIGIN example.com.
+@                 IN SOA ns1.example.com. hostmaster.example.com. 2026123001 3600 600 86400 300
+                  IN NS  ns1.example.com.
+ns1               IN A   10.0.101.53
+; --- receiving domain corp.example.com ---
+corp              IN MX 10 mx1.corp.example.com.
+mx1.corp          IN A   10.0.100.25
+corp              IN TXT "v=spf1 ip4:10.0.100.25 -all"
+_dmarc.corp       IN TXT "v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@corp.example.com; adkim=s; aspf=s"
+; --- legitimate partner domain partner.example.com (publishes SPF, DKIM, DMARC reject) ---
+partner           IN MX 10 mail.partner.example.com.
+mail.partner      IN A   192.0.2.25
+partner           IN TXT "v=spf1 ip4:192.0.2.25 -all"
+lab2026._domainkey.partner IN TXT "v=DKIM1; k=rsa; p=PASTE_PUBLIC_KEY_FROM_rspamadm_dkimkeygen"
+_dmarc.partner    IN TXT "v=DMARC1; p=reject; adkim=s; aspf=s"
