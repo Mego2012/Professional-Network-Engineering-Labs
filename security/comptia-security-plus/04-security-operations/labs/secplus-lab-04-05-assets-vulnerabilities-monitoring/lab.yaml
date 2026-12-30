@@ -1,0 +1,58 @@
+id: secplus-lab-04-05-assets-vulnerabilities-monitoring
+title: Asset Inventory, Vulnerability Scanning and Monitoring Dashboards
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: beginner
+estimated_time_minutes: 210
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.g Mobile device management (MDM)"
+  - "CompTIA Security+ SY0-801 — 4.2.a–4.2.f Asset management life cycle, planning, acquisition, assignment, tracking, disposal"
+  - "CompTIA Security+ SY0-801 — 4.3.a–4.3.e Identification, prioritization, remediation, verification, reporting"
+  - "CompTIA Security+ SY0-801 — 4.4.a Monitoring computing resources; 4.4.b Activities; 4.4.g Dashboards; 4.4.h Network management systems"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.g"
+  - "comptia-security-plus-sy0-801:4.2.a"
+  - "comptia-security-plus-sy0-801:4.2.b"
+  - "comptia-security-plus-sy0-801:4.2.c"
+  - "comptia-security-plus-sy0-801:4.2.d"
+  - "comptia-security-plus-sy0-801:4.2.e"
+  - "comptia-security-plus-sy0-801:4.2.f"
+  - "comptia-security-plus-sy0-801:4.3.a"
+  - "comptia-security-plus-sy0-801:4.3.b"
+  - "comptia-security-plus-sy0-801:4.3.c"
+  - "comptia-security-plus-sy0-801:4.3.d"
+  - "comptia-security-plus-sy0-801:4.3.e"
+  - "comptia-security-plus-sy0-801:4.4.a"
+  - "comptia-security-plus-sy0-801:4.4.b"
+  - "comptia-security-plus-sy0-801:4.4.g"
+  - "comptia-security-plus-sy0-801:4.4.h"
+level: fundamentals
+requirements:
+  - "Greenbone Community Edition (free; container deployment) on Ubuntu Server 24.04 as SCAN01, with Nmap"
+  - "LibreNMS (free; Docker or package install) as NMS01"
+  - "Headwind MDM open-source edition (free) with one Android emulator or test phone - optional, data/mdm.csv substitutes"
+  - "Python 3.10+ for the reconciliation, prioritisation and dashboard scripts"
+  - "Lab targets from earlier labs (Windows Server evaluation, Ubuntu 20.04/24.04 VMs)"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Build an asset inventory from discovery scans, DHCP and an MDM export, reconcile it with the CMDB (rogue devices,
+  disposal failures, end-of-life systems, non-compliant phones), run credentialed and non-credentialed Greenbone scans,
+  prioritise findings by severity, exploitation and asset value, verify fixes, publish a disclosure policy, and watch
+  systems, applications and infrastructure through an NMS and a SOC dashboard.
+nodes:
+  - {name: SCAN01, type: server, image: "Ubuntu Server 24.04 LTS + Greenbone Community Edition", role: "Vulnerability scanner and discovery"}
+  - {name: NMS01, type: server, image: "Ubuntu Server 24.04 LTS + LibreNMS", role: "Network management system", config: configs/final/snmpd.conf}
+  - {name: MDM01, type: server, image: "Ubuntu Server 24.04 LTS + Headwind MDM", role: "Mobile device management (optional)"}
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables, dnsmasq DHCP)", role: "Router, DHCP, IPAM data"}
+  - {name: WEB01, type: server, image: "Ubuntu Server 20.04 LTS", role: "End-of-life scan target"}
+  - {name: LNX01, type: workstation, image: "Ubuntu Desktop 24.04 LTS", role: "Analyst workstation, SNMPv3 agent"}
+  - {name: LAB-SW, type: switch, image: "Hypervisor internal network", role: "Lab segments"}
+links:
+  - {a: "FW01:ens4", b: "LAB-SW:port1", note: "802.1Q trunk for VLAN 10, 99, 110, 150, 160"}
+  - {a: "SCAN01:ens3", b: "LAB-SW:port2", subnet: "10.0.160.0/24", note: "SECOPS VLAN 160 on the same hypervisor network in the lab"}
+  - {a: "NMS01:ens3", b: "LAB-SW:port3", subnet: "10.0.99.0/24", note: "MGMT VLAN 99"}
+  - {a: "MDM01:ens3", b: "LAB-SW:port4", subnet: "10.0.110.0/24"}
+  - {a: "WEB01:ens3", b: "LAB-SW:port5", subnet: "10.0.150.0/24"}
+  - {a: "LNX01:ens3", b: "LAB-SW:port6", subnet: "10.0.10.0/24"}
