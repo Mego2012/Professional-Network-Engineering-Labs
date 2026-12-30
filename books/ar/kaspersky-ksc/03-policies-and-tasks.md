@@ -174,7 +174,7 @@ SecurityCenterAV    : Kaspersky Endpoint Security for Windows (enabled, up to da
 | مهمة مجموعة (Group task) | كل أجهزة مجموعة الإدارة ومجموعاتها الفرعية، ويرثها الجهاز الجديد تلقائياً عند دخوله المجموعة | التحديث لكل محطات العمل |
 | مهمة لأجهزة محددة (Task for specific devices) | أجهزة مختارة يدوياً أو عبر **اختيار أجهزة (Device selection)** وهو استعلام محفوظ | فحص فوري لكل الأجهزة بحالة Critical |
 | مهمة محلية (Local task) | جهاز واحد، تُنشأ من خصائصه | جدول فحص خاص لـ Server مختبر |
-| مهمة الـ Administration Server | الـ Server نفسه | Download updates to the Administration Server repository، Backup of Administration Server data، صيانة قاعدة البيانات |
+| مهمة الـ Administration Server | الـ Server نفسه | Download updates to the Administration Server repository، Backup of Administration Server data، Administration Server maintenance (صيانة قاعدة البيانات) |
 
 **أهم أنواع المهام:**
 
@@ -183,7 +183,7 @@ SecurityCenterAV    : Kaspersky Endpoint Security for Windows (enabled, up to da
 - **تثبيت التطبيق عن بعد (Install application remotely):** مهمة KSC تنشر Package (الموضوع 1.4)، ويقابلها **Uninstall application remotely**. وتوجد مهام قريبة: **تغيير مكونات التطبيق (Change application components)**، و**تغيير الـ Administration Server (Change Administration Server)** للـ Network Agent، و**إعادة تشغيل الجهاز**.
 - **الجرد (Inventory):** يجمع الملفات التنفيذية لاستخدامها في Application Control (الفصل 4).
 - **مهام الثغرات والترقيعات:** Find vulnerabilities and required updates، وInstall required updates and fix vulnerabilities (الفصل 5).
-- **مهام الـ Server:** تنزيل التحديثات إلى المستودع، والـ Backup، وصيانة قاعدة البيانات.
+- **مهام الـ Server:** تنزيل التحديثات إلى المستودع، والـ Backup، وصيانة قاعدة البيانات (مهمة **Administration Server maintenance** التي تفحص القاعدة وتضغطها).
 
 **خيارات الجدولة (Scheduling):**
 
