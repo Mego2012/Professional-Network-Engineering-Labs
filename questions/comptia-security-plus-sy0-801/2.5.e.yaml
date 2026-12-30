@@ -1,0 +1,564 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.5.e
+questions:
+- id: comptia-security-plus-sy0-801-2.5.e-q0001
+  difficulty: easy
+  type: single
+  question: An analyst finds a file whose SHA-256 value matches one listed in a threat report. Which indicator of compromise
+    type is this?
+  choices:
+  - id: A
+    text: A timestamp
+    explanation: Incorrect. Time indicator.
+  - id: B
+    text: A file hash
+    explanation: Correct. Hashes uniquely identify file contents.
+  - id: C
+    text: An account lockout
+    explanation: Incorrect. Authentication indicator.
+  - id: D
+    text: An IP address belonging to the attacker's command-and-control server in another country
+    explanation: Incorrect. Network indicator.
+  answer:
+  - B
+  explanation: Hash indicators are precise but easy for attackers to change by modifying the file.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0002
+  difficulty: easy
+  type: single
+  question: A user's account signs in from Toronto and then from Singapore 20 minutes later. What is this indicator called?
+  choices:
+  - id: A
+    text: Excessive resource consumption
+    explanation: Incorrect. Not indicated.
+  - id: B
+    text: Log manipulation
+    explanation: Incorrect. Not indicated.
+  - id: C
+    text: Impossible travel
+    explanation: Correct. The distance cannot be covered in the time.
+  - id: D
+    text: Concurrent sessions from two browsers on the same laptop in the same office
+    explanation: Incorrect. Not this scenario.
+  answer:
+  - C
+  explanation: VPNs can cause false positives, so correlate with device and session data.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0003
+  difficulty: easy
+  type: single
+  question: Several users' accounts are locked out after many failed logins in a short time. What might this indicate?
+  choices:
+  - id: A
+    text: A password guessing attack against those accounts
+    explanation: Correct. Lockouts can result from brute force or spraying.
+  - id: B
+    text: A successful patch deployment to all domain controllers during the weekly maintenance window
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: A printer running out of toner
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Normal behavior every morning
+    explanation: Incorrect. Not usual at scale.
+  answer:
+  - A
+  explanation: Correlate source IPs and targeted usernames to identify the attack pattern.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0004
+  difficulty: easy
+  type: single
+  question: Which IoC type is a domain name used by malware to contact its controller?
+  choices:
+  - id: A
+    text: A timestamp
+    explanation: Incorrect. Time indicator.
+  - id: B
+    text: A plaintext string
+    explanation: Incorrect. Content indicator.
+  - id: C
+    text: A malicious domain indicator
+    explanation: Correct. Domains used for C2 are network IoCs.
+  - id: D
+    text: A file system artifact such as a prefetch file showing which programs ran on the host
+    explanation: Incorrect. Host artifact.
+  answer:
+  - C
+  explanation: DNS logs and proxy logs help find contact with malicious domains.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0005
+  difficulty: easy
+  type: single
+  question: Which finding is an example of log manipulation?
+  choices:
+  - id: A
+    text: Logs rotated automatically by the configured retention policy after reaching their size limit
+    explanation: Incorrect. Normal.
+  - id: B
+    text: A new log source added by the SIEM team
+    explanation: Incorrect. Normal.
+  - id: C
+    text: Logs forwarded to a SIEM
+    explanation: Incorrect. Normal.
+  - id: D
+    text: Security event logs cleared on a server with no change ticket
+    explanation: Correct. Attackers clear logs to hide activity.
+  answer:
+  - D
+  explanation: Windows Event ID 1102 records that the security log was cleared.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0006
+  difficulty: easy
+  type: single
+  question: A server's CPU and network usage spike at night with no scheduled jobs. Which indicator category applies?
+  choices:
+  - id: A
+    text: Excessive resource consumption
+    explanation: Correct. Unexplained resource use may indicate mining or exfiltration.
+  - id: B
+    text: Account lockout
+    explanation: Incorrect. Authentication indicator.
+  - id: C
+    text: Concurrent sessions
+    explanation: Incorrect. Session indicator.
+  - id: D
+    text: Impossible travel between two user sign-ins from different countries within a short period
+    explanation: Incorrect. Identity indicator.
+  answer:
+  - A
+  explanation: Baselines make unusual resource use easier to spot.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0007
+  difficulty: medium
+  type: multiple
+  question: The process snapshot in the exhibit was taken on a file server. Which TWO indicators of compromise are present?
+    (Choose two.)
+  exhibit: |
+    Host: fs-02   Process list snapshot 03:12
+    PID   Name          Path                                   Parent
+    4120  svchost.exe   C:\Users\Public\svchost.exe            explorer.exe
+    4188  rclone.exe    C:\ProgramData\r\rclone.exe            svchost.exe (4120)
+          args: copy D:\Finance remote:bkp --transfers 32
+  choices:
+  - id: A
+    text: A file sync tool copying finance data to a remote target
+    explanation: Correct. Possible exfiltration.
+  - id: B
+    text: The time 03:12 by itself
+    explanation: Incorrect. Context only.
+  - id: C
+    text: svchost.exe running from a non-system path with an unusual parent
+    explanation: Correct. Masquerading process.
+  - id: D
+    text: The server name fs-02
+    explanation: Incorrect. Not an indicator.
+  - id: E
+    text: A process ID above 4000
+    explanation: Incorrect. Not meaningful.
+  answer:
+  - A
+  - C
+  explanation: Legitimate svchost.exe runs from System32 under services.exe. Contain the host and block the remote destination.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO findings are file system artifacts that may reveal attacker activity? (Choose two.)
+  choices:
+  - id: A
+    text: Prefetch files showing a tool ran
+    explanation: Correct. Evidence of execution.
+  - id: B
+    text: A help desk ticket
+    explanation: Incorrect. Not a file system artifact.
+  - id: C
+    text: A proxy log entry for a malicious domain
+    explanation: Incorrect. Network artifact.
+  - id: D
+    text: New executables in temp or public folders
+    explanation: Correct. Dropped tools.
+  - id: E
+    text: An impossible travel alert
+    explanation: Incorrect. Identity indicator.
+  answer:
+  - A
+  - D
+  explanation: Other artifacts include LNK files, Amcache, shellbags and $MFT entries.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0009
+  difficulty: medium
+  type: single
+  question: An analyst finds a file with a modified timestamp older than the operating system installation date. What might
+    this indicate?
+  choices:
+  - id: A
+    text: A disk failure
+    explanation: Incorrect. Not typical.
+  - id: B
+    text: Timestomping to hide when the file was placed
+    explanation: Correct. Attackers alter timestamps to blend in.
+  - id: C
+    text: A user renaming a file
+    explanation: Incorrect. Renaming does not backdate.
+  - id: D
+    text: A normal result of the system clock being synchronized with the domain controller by NTP
+    explanation: Incorrect. Would not predate installation.
+  answer:
+  - B
+  explanation: Compare $STANDARD_INFORMATION and $FILE_NAME timestamps in NTFS to spot tampering.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0010
+  difficulty: medium
+  type: single
+  question: Strings extracted from a suspicious binary include a URL, "cmd.exe /c" and a list of antivirus process names.
+    Which indicator type is this?
+  choices:
+  - id: A
+    text: Excessive resource consumption
+    explanation: Incorrect. Performance indicator.
+  - id: B
+    text: An impossible travel event detected by the identity provider for the user who ran the binary
+    explanation: Incorrect. Identity indicator.
+  - id: C
+    text: An account lockout
+    explanation: Incorrect. Authentication indicator.
+  - id: D
+    text: Plaintext strings
+    explanation: Correct. Readable strings reveal capabilities and infrastructure.
+  answer:
+  - D
+  explanation: Strings analysis is a quick first step in static malware analysis.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0011
+  difficulty: medium
+  type: single
+  question: A user has three simultaneous active sessions from different countries in the VPN logs. Which indicator is this?
+  choices:
+  - id: A
+    text: Concurrent sessions suggesting shared or stolen credentials
+    explanation: Correct. One user cannot normally be in several places.
+  - id: B
+    text: Log manipulation
+    explanation: Incorrect. Not indicated.
+  - id: C
+    text: A hash indicator
+    explanation: Incorrect. Not a hash.
+  - id: D
+    text: Normal behavior for all employees who use the VPN while traveling for business each week
+    explanation: Incorrect. Not for three countries at once.
+  answer:
+  - A
+  explanation: Limit concurrent sessions and alert on anomalies.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0012
+  difficulty: medium
+  type: single
+  question: An IP address from a threat feed appears in firewall logs connecting to a workstation. Why should the analyst
+    not conclude compromise immediately?
+  choices:
+  - id: A
+    text: Threat feeds are always wrong
+    explanation: Incorrect. They are often useful.
+  - id: B
+    text: IP indicators can be stale or shared, so look for corroboration
+    explanation: Correct. Context determines significance.
+  - id: C
+    text: IP addresses can never be linked to malicious activity because they are always assigned randomly
+    explanation: Incorrect. They can be.
+  - id: D
+    text: Firewalls never log real traffic
+    explanation: Incorrect. They do.
+  answer:
+  - B
+  explanation: Corroborate with endpoint telemetry, DNS and process data.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0013
+  difficulty: medium
+  type: single
+  question: Which indicator suggests an attacker is disabling defenses on an endpoint?
+  choices:
+  - id: A
+    text: Windows Update installed patches
+    explanation: Incorrect. Normal.
+  - id: B
+    text: A user changed the time zone after travel
+    explanation: Incorrect. Normal.
+  - id: C
+    text: The EDR service stopped and tamper protection alerts fired
+    explanation: Correct. Defense evasion often begins with disabling security tools.
+  - id: D
+    text: The screen saver activated after ten minutes of inactivity as required by the policy
+    explanation: Incorrect. Normal.
+  answer:
+  - C
+  explanation: ATT&CK technique T1562 covers impairing defenses.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0014
+  difficulty: medium
+  type: single
+  question: Why are hash indicators limited for detecting modern malware campaigns?
+  choices:
+  - id: A
+    text: Hashes cannot be computed for executable files that are larger than one megabyte
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Hash values are secret and cannot be shared between organizations
+    explanation: Incorrect. They are routinely shared.
+  - id: C
+    text: Hashes only work on Linux
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Attackers can change one byte to produce a new hash
+    explanation: Correct. Hashes are brittle.
+  answer:
+  - D
+  explanation: Fuzzy hashes and behavioral detections complement exact hashes.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0015
+  difficulty: medium
+  type: single
+  question: An account is locked out repeatedly, but the user says they have not tried to log in. Which investigation step
+    is most useful?
+  choices:
+  - id: A
+    text: Identify the source hosts and IPs of the failed attempts
+    explanation: Correct. Shows where the attempts come from.
+  - id: B
+    text: Reset the user's password only
+    explanation: Incorrect. May not stop the source.
+  - id: C
+    text: Ignore it
+    explanation: Incorrect. Could be an attack.
+  - id: D
+    text: Disable account lockout policies for that user so the lockouts no longer bother them at work
+    explanation: Incorrect. Removes a protection.
+  answer:
+  - A
+  explanation: Sources can be attackers or devices with stale saved credentials.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0016
+  difficulty: hard
+  type: multiple
+  question: Which TWO indicators most strongly suggest an attacker tried to hide their activity on a Linux server? (Choose
+    two.)
+  choices:
+  - id: A
+    text: Rotated logs compressed by logrotate
+    explanation: Incorrect. Normal.
+  - id: B
+    text: Unset shell history variables in user profiles
+    explanation: Correct. Attackers disable history to avoid traces.
+  - id: C
+    text: A cron job for backups
+    explanation: Incorrect. Normal.
+  - id: D
+    text: Truncated /var/log/auth.log with a gap
+    explanation: Correct. Missing log periods suggest tampering.
+  - id: E
+    text: An updated package list
+    explanation: Incorrect. Normal.
+  answer:
+  - B
+  - D
+  explanation: Forward logs to a remote collector so local tampering does not destroy evidence.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0017
+  difficulty: hard
+  type: single
+  question: An analyst sees DNS queries from one host to very long, random-looking subdomains of a single domain at regular
+    intervals. What is the most likely explanation?
+  choices:
+  - id: A
+    text: A DHCP lease renewal
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Normal browsing of popular news websites with many advertisements and trackers on each page
+    explanation: Incorrect. Not random long names to one domain.
+  - id: C
+    text: A printer firmware update
+    explanation: Incorrect. Unlikely pattern.
+  - id: D
+    text: DNS tunneling for C2 or exfiltration
+    explanation: Correct. Encoded data in subdomains is a tunneling sign.
+  answer:
+  - D
+  explanation: Detect with length and entropy analysis of DNS names and volume per domain.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0018
+  difficulty: hard
+  type: single
+  question: During an investigation, the event log shows Event ID 1102 at 02:05 followed by no security events until 06:00.
+    What should the analyst conclude?
+  choices:
+  - id: A
+    text: The server was powered off
+    explanation: Incorrect. Not shown.
+  - id: B
+    text: The log was cleared; the gap may hide activity, so check other sources
+    explanation: Correct. Use off-host logs and EDR data.
+  - id: C
+    text: The log policy is working normally
+    explanation: Incorrect. Clearing is not normal without a ticket.
+  - id: D
+    text: Nothing happened between 02:05 and 06:00 because the log shows no events for that period
+    explanation: Incorrect. Absence may result from tampering.
+  answer:
+  - B
+  explanation: Correlate with network, EDR and SIEM copies collected before clearing.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0019
+  difficulty: hard
+  type: single
+  question: Which approach gives the most reliable confirmation of a suspected compromise?
+  choices:
+  - id: A
+    text: Correlating several independent indicators across host, network and identity
+    explanation: Correct. Multiple sources reduce false positives.
+  - id: B
+    text: Asking the user if they feel compromised
+    explanation: Incorrect. Unreliable.
+  - id: C
+    text: Relying on one IP match from a public feed and escalating immediately to the executive team
+    explanation: Incorrect. Weak evidence.
+  - id: D
+    text: Deleting suspicious files immediately
+    explanation: Incorrect. Destroys evidence.
+  answer:
+  - A
+  explanation: Combine indicators of compromise with behavioral evidence and timelines.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0020
+  difficulty: hard
+  type: multiple
+  question: A file server shows thousands of file renames per minute by one user account, along with new files named "README_RESTORE.txt."
+    Which TWO actions should happen first? (Choose two.)
+  choices:
+  - id: A
+    text: Wait for the process to finish so all files are encrypted consistently
+    explanation: Incorrect. Increases damage.
+  - id: B
+    text: Preserve evidence and engage the IR plan
+    explanation: Correct. Supports investigation and recovery.
+  - id: C
+    text: Isolate affected hosts and disable the account
+    explanation: Correct. Stops further encryption.
+  - id: D
+    text: Reboot every server immediately without capturing memory
+    explanation: Incorrect. Loses evidence.
+  - id: E
+    text: Delete the ransom notes and continue normal work
+    explanation: Incorrect. Ignores the attack.
+  answer:
+  - B
+  - C
+  explanation: Ransomware indicators include mass renames, ransom notes and shadow copy deletion.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0021
+  difficulty: hard
+  type: single
+  question: Why is a sudden spike in outbound data from a database server to a cloud storage provider an important indicator,
+    even if the provider is legitimate?
+  choices:
+  - id: A
+    text: Databases never send data outward
+    explanation: Incorrect. Some do, but spikes need review.
+  - id: B
+    text: Attackers use legitimate services to exfiltrate data and blend in
+    explanation: Correct. Trusted destinations do not prove benign intent.
+  - id: C
+    text: Legitimate cloud providers block all uploads from unknown customers, so it must be authorized
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Outbound traffic cannot contain data
+    explanation: Incorrect. It can.
+  answer:
+  - B
+  explanation: Baselines of normal egress per server help detect exfiltration.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.e-q0022
+  difficulty: hard
+  type: single
+  question: Which indicator best distinguishes a password spraying attack from a brute force attack in authentication logs?
+  choices:
+  - id: A
+    text: Thousands of attempts against one account in a minute from one IP address
+    explanation: Incorrect. That is brute force.
+  - id: B
+    text: A single successful login
+    explanation: Incorrect. Not distinctive.
+  - id: C
+    text: Few attempts per account across many accounts
+    explanation: Correct. Spraying spreads guesses to avoid lockouts.
+  - id: D
+    text: A password reset email
+    explanation: Incorrect. Not distinctive.
+  answer:
+  - C
+  explanation: Monitor failures across accounts by source and time window, not just per account.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  - https://attack.mitre.org/
+  source: original
