@@ -1,0 +1,39 @@
+id: scor-lab-02-05-ftd-site-to-site-remote-access-vpn
+title: Secure Firewall VPN Fundamentals - IKEv2 Site-to-Site and Remote Access with Cisco Secure Client, Certificate Authentication and Tunnel Troubleshooting
+track: security
+module: ccnp-security-scor/02-network-security
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "Cisco 350-701 SCOR v2.0 — 2.9 site-to-site and remote access VPN with Secure Firewall (FTD) and Cisco Secure Client"
+  - "Cisco 350-701 SCOR v2.0 — 2.10 troubleshoot VPN tunnel establishment on FTD"
+objectives:
+  - "scor-350-701-v2.0:2.9"
+  - "scor-350-701-v2.0:2.10"
+level: fundamentals
+requirements:
+  - "Runnable path: one Linux VM (root) with strongswan-swanctl, charon-systemd, strongswan-pki, libcharon-extra-plugins, iputils-ping"
+  - "Branch router: Catalyst 8000V 17.x (CML reference image or service contract)"
+  - "Optional Cisco path: FTDv 7.4+ and FMCv 7.4+ (evaluation licence; RA VPN needs a Secure Client licence - evaluation mode allows testing)"
+  - "Cisco Secure Client 5.x package for the client OS (from Cisco with a valid contract)"
+  - "5 nodes - fits CML-Free (FMCv outside CML)"
+scope: exam
+platforms: [gns3, cml, eve-ng, virtualbox, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Build certificate-authenticated IKEv2 VPNs the way FTD does: a policy-based site-to-site tunnel between HQ and a
+  branch and a split-tunnel remote-access VPN with an address pool. The open-source path runs in Linux namespaces
+  with strongSwan (executed: both tunnels up, pings through) and includes three injected faults - ESP proposal,
+  peer identity and traffic-selector mismatch - with the exact log lines each produces. The Cisco path covers the
+  FMC wizards, NAT exemption, Secure Client profiles and FTD verification and debug commands.
+nodes:
+  - {name: HQ-FW, type: firewall, image: "Ubuntu 24.04 (strongSwan; FTDv optional)", role: "HQ head-end", config: configs/strongswan/hq/swanctl.conf}
+  - {name: BR-R1, type: router, image: "Catalyst 8000V 17.x", role: "Branch peer 203.0.113.2", config: configs/final/BR-R1.cfg}
+  - {name: INET-SW, type: switch, image: "unmanaged switch", role: "Internet segment 203.0.113.0/24"}
+  - {name: RA-CLIENT, type: workstation, image: "Ubuntu 24.04 (strongSwan or Secure Client)", role: "Teleworker", config: configs/strongswan/ra/swanctl.conf}
+  - {name: HQ-SRV, type: server, image: "Ubuntu 24.04", role: "HQ server 10.0.10.10"}
+links:
+  - {a: "HQ-FW:eth0", b: "INET-SW:port1", subnet: "203.0.113.0/24"}
+  - {a: "BR-R1:GigabitEthernet1", b: "INET-SW:port2", subnet: "203.0.113.0/24"}
+  - {a: "RA-CLIENT:eth0", b: "INET-SW:port3", subnet: "203.0.113.0/24"}
+  - {a: "HQ-FW:eth1", b: "HQ-SRV:eth0", subnet: "10.0.10.0/24"}
