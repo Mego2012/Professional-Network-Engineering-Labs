@@ -1,0 +1,90 @@
+id: vone-lab-07-03-v13-upgrade-observability-and-capacity
+title: Veeam ONE Custom Deployment and v12 to v13 Upgrade - Remote Databases, Upgrade Evidence, MFA, Deployment Projects and a Fault Hunt
+track: veeam
+module: 07-veeam-one-monitoring-and-reporting
+difficulty: expert
+estimated_time_minutes: 360
+level: advanced
+requirements:
+  - >-
+    Veeam ONE v12.3 and v13 ISOs from veeam.com (earlier versions from the my.veeam.com download archive) with a
+    30-day evaluation or NFR licence - deployment projects and Veeam Intelligence are not available in Community
+    Edition
+  - "SQL Server 2022 Developer or Express (free) on SQL01 and PostgreSQL 17 (free, postgresql.org) on PGS01"
+  - "VBR01 v13 and HV01 from labs 07-01/07-02; optional VBO01"
+  - "Windows Server 2025 evaluation (180-day, free) for MON01, MONWEB01, SQL01 and PGS01 (PGS01 may be any Linux with PostgreSQL 17)"
+  - "Python 3.10 or later for the helper scripts; a TOTP authenticator app; lab SMTP relay"
+exam_mapping:
+  - >-
+    VMCE+ course Veeam Data Platform: Monitor, Manage, Analyze - installation, configuration, alarms, Business
+    View, monitoring, Web Client, branding, dashboards, reporting techniques and deployment projects, Veeam ONE
+    v13 enhancements and upgrade validation (course outline, not exam objectives; confirm on veeam.com)
+objectives:
+  - "veeam-vmce-plus:2.1"
+  - "veeam-vmce-plus:2.2"
+  - "veeam-vmce-plus:2.3"
+  - "veeam-vmce-plus:2.4"
+  - "veeam-vmce-plus:2.5"
+  - "veeam-vmce-plus:2.6"
+  - "veeam-vmce-plus:2.7"
+  - "veeam-vmce-plus:2.8"
+  - "veeam-vmce-plus:2.9"
+  - "veeam-vmce-plus:2.10"
+  - "veeam-vmce-plus:2.11"
+  - "veeam-vmce-plus:2.12"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Build a custom (distributed) Veeam ONE v12.3 deployment with remote SQL Server, capture upgrade evidence, upgrade
+  to v13 with the reporting database on a remote PostgreSQL server, upgrade the Analytics Service, and prove the
+  upgrade with a tested comparison script. Then use the v13 observability features (Intelligent Diagnostics with an
+  offline signature import, Access Management with MFA, data collection mode review), run a deployment project and a
+  repository forecast and reconcile them, and finish with a timed hunt for five injected faults.
+nodes:
+  - name: MON01
+    type: server
+    image: "Windows Server 2025 Standard evaluation with Veeam ONE Server v12.3 then v13"
+    role: "Veeam ONE Server (Monitoring/Reporting services, Analytics Service server) - 10.0.100.42"
+    config: scripts/upgrade_check.py
+  - name: MONWEB01
+    type: server
+    image: "Windows Server 2025 Standard evaluation with Veeam ONE Web Services"
+    role: "Veeam ONE Web Services / Web Client :1239 - 10.0.100.64"
+  - name: SQL01
+    type: server
+    image: "Windows Server 2025 Standard evaluation with SQL Server 2022 Developer"
+    role: "Monitoring database :1433 - 10.0.100.62"
+  - name: PGS01
+    type: server
+    image: "Windows Server 2025 or Linux with PostgreSQL 17"
+    role: "Reporting database :5432 - 10.0.100.63"
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13"
+    role: "Backup server - 10.0.100.40"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation with Hyper-V"
+    role: "Hyper-V host - 10.0.100.41"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: ADM01
+    type: workstation
+    image: "Windows 11 Enterprise evaluation with Veeam ONE Client and Python 3"
+    role: "Admin workstation - 10.0.100.30"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "MON01:Ethernet", b: "LAB-SW:port6", subnet: "10.0.100.0/24"}
+  - {a: "ADM01:Ethernet", b: "LAB-SW:port9", subnet: "10.0.100.0/24"}
+  - {a: "SQL01:Ethernet", b: "LAB-SW:port19", subnet: "10.0.100.0/24"}
+  - {a: "PGS01:Ethernet", b: "LAB-SW:port20", subnet: "10.0.100.0/24"}
+  - {a: "MONWEB01:Ethernet", b: "LAB-SW:port21", subnet: "10.0.100.0/24"}

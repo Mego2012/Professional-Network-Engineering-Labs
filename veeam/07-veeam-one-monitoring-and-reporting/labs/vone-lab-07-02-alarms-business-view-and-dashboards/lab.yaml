@@ -1,0 +1,79 @@
+id: vone-lab-07-02-alarms-business-view-and-dashboards
+title: Veeam ONE Alarms, Business View and Dashboards - CSV Categorisation, Owner Routing, Suppression, Ticketing Script, Remediation and Shared Dashboards
+track: veeam
+module: 07-veeam-one-monitoring-and-reporting
+difficulty: advanced
+estimated_time_minutes: 240
+level: intermediate
+requirements:
+  - >-
+    MON01 with Veeam ONE v13 from lab 07-01; a 30-day evaluation or NFR licence for remediation actions, Report
+    Builder and sharing (Community Edition limits some features - see the Veeam ONE feature comparison)
+  - "VBR01 v13 with the Veeam Analytics Service installed by Veeam ONE (lab 07-01); HV01 with APP01, FS01, DB01 and WEB01"
+  - "Python 3.10 or later on MON01 for the helper scripts (python.org installer, free)"
+  - "Optional: VBO01 with Veeam Backup for Microsoft 365 Community Edition (lab 07-01 Part D); VMware Cloud Director is designed on paper only"
+  - "Lab SMTP relay / drop folder (no real mailboxes)"
+exam_mapping:
+  - >-
+    VMCE+ course Veeam Data Platform: Monitor, Manage, Analyze - working with alarms, Business View,
+    vSphere/Hyper-V, VCD and VB365 monitoring, dashboards and widgets, reporting techniques (course outline, not
+    exam objectives; confirm on veeam.com)
+objectives:
+  - "veeam-vmce-plus:2.1"
+  - "veeam-vmce-plus:2.2"
+  - "veeam-vmce-plus:2.3"
+  - "veeam-vmce-plus:2.4"
+  - "veeam-vmce-plus:2.5"
+  - "veeam-vmce-plus:2.6"
+  - "veeam-vmce-plus:2.7"
+  - "veeam-vmce-plus:2.8"
+  - "veeam-vmce-plus:2.9"
+  - "veeam-vmce-plus:2.10"
+  - "veeam-vmce-plus:2.11"
+  - "veeam-vmce-plus:2.12"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Generate a Business View CSV (SLA tier and application) from an inventory with a tested Python script and import
+  it, add group owners, build alarms that route to the Business View group owner, suppress host alarms during backup
+  activity and a maintenance schedule, feed a ticket spool through the Run script action, approve a remediation
+  action, design VCD tenant and VB365 alarms, build and share a tier dashboard and a Report Builder pack, then fix
+  four injected faults against measurable criteria.
+nodes:
+  - name: MON01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam ONE v13 (lab 07-01), Python 3"
+    role: "Veeam ONE all-in-one and ticket spool - 10.0.100.42"
+    config: scripts/alarm_ticket.py
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13"
+    role: "Backup server - 10.0.100.40"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation with Hyper-V (APP01, FS01, DB01, WEB01)"
+    role: "Hyper-V host - 10.0.100.41"
+  - name: VBO01
+    type: server
+    image: "Windows Server 2025 Standard evaluation with Veeam Backup for Microsoft 365 Community Edition (optional)"
+    role: "VB365 server - 10.0.100.65"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: ADM01
+    type: workstation
+    image: "Windows 11 Enterprise evaluation, member of corp.example.com"
+    role: "Browser and Veeam ONE Client - 10.0.100.30"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "MON01:Ethernet", b: "LAB-SW:port6", subnet: "10.0.100.0/24"}
+  - {a: "ADM01:Ethernet", b: "LAB-SW:port9", subnet: "10.0.100.0/24"}
+  - {a: "VBO01:Ethernet", b: "LAB-SW:port18", subnet: "10.0.100.0/24"}
