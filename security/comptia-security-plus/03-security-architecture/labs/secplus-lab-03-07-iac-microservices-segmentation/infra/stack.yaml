@@ -1,0 +1,49 @@
+# Shop platform as code (Security+ lab 03-07). Reviewed, version-controlled, rendered into firewall policy.
+meta:
+  owner: shop-platform-team
+  allowed_regions: [eu-central, eu-west]          # data sovereignty for customer data
+services:
+  gateway:
+    image: registry.corp.example.com/shop/gateway:2.4.1
+    zone: dmz
+    replicas: 3
+    ports: [443]
+    public: true
+    data: public
+    region: eu-central
+  catalog:
+    image: registry.corp.example.com/shop/catalog:1.9.0
+    zone: app
+    replicas: 2
+    ports: [8080]
+    data: public
+    region: eu-central
+  orders:
+    image: registry.corp.example.com/shop/orders:3.2.2
+    zone: app
+    replicas: 2
+    ports: [8080]
+    data: confidential
+    region: eu-central
+  payments:
+    image: registry.corp.example.com/shop/payments:5.0.3
+    zone: pci
+    replicas: 2
+    ports: [8443]
+    data: restricted
+    region: eu-central
+  orders-db:
+    image: registry.corp.example.com/base/postgres:16.4
+    zone: data
+    replicas: 2
+    ports: [5432]
+    data: confidential
+    encrypted_at_rest: true
+    region: eu-central
+flows:                                               # caller -> callee:port (everything else is denied)
+  - [internet, gateway, 443]
+  - [gateway, catalog, 8080]
+  - [gateway, orders, 8080]
+  - [orders, payments, 8443]
+  - [orders, orders-db, 5432]
+  - [monitoring, "*", 9100]
