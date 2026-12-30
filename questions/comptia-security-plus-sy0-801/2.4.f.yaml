@@ -1,0 +1,560 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.4.f
+questions:
+- id: comptia-security-plus-sy0-801-2.4.f-q0001
+  difficulty: easy
+  type: single
+  question: What is a race condition in software?
+  choices:
+  - id: A
+    text: A flaw where outcome depends on the timing of concurrent events
+    explanation: Correct. Unexpected ordering of operations causes wrong results.
+  - id: B
+    text: A network that runs faster than expected
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: A competition between two developers to finish their code first before a release deadline
+    explanation: Incorrect. Not a technical flaw.
+  - id: D
+    text: A password that expires too quickly
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Race conditions can let attackers bypass checks, corrupt data or escalate privileges.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0002
+  difficulty: easy
+  type: single
+  question: In a time-of-check to time-of-use (TOCTOU) flaw, what happens?
+  choices:
+  - id: A
+    text: A program checks the clock too often
+    explanation: Incorrect. Not the flaw.
+  - id: B
+    text: A resource changes between being checked and being used
+    explanation: Correct. The check result is stale when the action occurs.
+  - id: C
+    text: A user forgets their password between logging in and logging out of the application
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A certificate expires before use
+    explanation: Incorrect. That is expiry, not TOCTOU.
+  answer:
+  - B
+  explanation: CWE-367 describes TOCTOU race conditions.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0003
+  difficulty: easy
+  type: single
+  question: What is a malicious update?
+  choices:
+  - id: A
+    text: A patch that fixes a security vulnerability exactly as the vendor intended for all customers
+    explanation: Incorrect. That is a normal update.
+  - id: B
+    text: A software update altered to deliver harmful code
+    explanation: Correct. Attackers abuse the trusted update path.
+  - id: C
+    text: A slow download of an update
+    explanation: Incorrect. Not malicious.
+  - id: D
+    text: A user who refuses to install updates
+    explanation: Incorrect. That is a patching problem.
+  answer:
+  - B
+  explanation: Malicious updates can result from compromised vendor build systems, hijacked update servers or stolen signing
+    keys.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0004
+  difficulty: easy
+  type: single
+  question: Which control helps verify that an application update is genuine?
+  choices:
+  - id: A
+    text: Downloading the update from any mirror site found in a search
+    explanation: Incorrect. Unofficial sources may be tampered.
+  - id: B
+    text: Checking whether the update file name contains the word "official" in capital letters
+    explanation: Incorrect. Names are easy to fake.
+  - id: C
+    text: Checking the vendor's digital signature on the update
+    explanation: Correct. Signatures verify origin and integrity.
+  - id: D
+    text: Disabling antivirus during installation
+    explanation: Incorrect. This reduces protection.
+  answer:
+  - C
+  explanation: Signature verification protects against tampering in transit, though not against a compromised build before
+    signing.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0005
+  difficulty: easy
+  type: multiple
+  question: Which TWO elements define a TOCTOU vulnerability? (Choose two.)
+  choices:
+  - id: A
+    text: An encrypted network tunnel
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: A check of a condition, such as permissions or file existence
+    explanation: Correct. The time of check.
+  - id: C
+    text: A later use of the resource assuming the check is still valid
+    explanation: Correct. The time of use.
+  - id: D
+    text: A strong password policy
+    explanation: Incorrect. Unrelated.
+  - id: E
+    text: A user training program
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  - C
+  explanation: The gap between check and use is the window an attacker exploits.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0006
+  difficulty: easy
+  type: single
+  question: Which coding practice reduces race conditions on shared data?
+  choices:
+  - id: A
+    text: Using locks or atomic operations
+    explanation: Correct. Synchronization prevents conflicting concurrent access.
+  - id: B
+    text: Adding more comments to the source code to explain what each function does
+    explanation: Incorrect. Comments do not prevent races.
+  - id: C
+    text: Running the code only on faster hardware
+    explanation: Incorrect. Speed can change but not remove races.
+  - id: D
+    text: Using longer variable names
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - A
+  explanation: Atomic operations and proper locking ensure checks and actions happen as one unit.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0007
+  difficulty: medium
+  type: single
+  question: A privileged program checks that /tmp/report is a normal file owned by the user, then opens it for writing. An
+    attacker swaps it for a symbolic link to /etc/passwd between the two steps. What is this?
+  choices:
+  - id: A
+    text: A cross-site scripting attack
+    explanation: Incorrect. No web page is involved.
+  - id: B
+    text: A SQL injection attack against the program's backend database through its input fields
+    explanation: Incorrect. No database is involved.
+  - id: C
+    text: A buffer overflow
+    explanation: Incorrect. No memory overwrite is described.
+  - id: D
+    text: A TOCTOU race condition exploited with a symlink
+    explanation: Correct. The file changed between check and use.
+  answer:
+  - D
+  explanation: Safe patterns open the file first and then check the opened descriptor (for example with O_NOFOLLOW and fstat).
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0008
+  difficulty: medium
+  type: single
+  question: An online store checks that a gift card has a balance, then deducts the amount. Attackers send many parallel redemption
+    requests and spend the balance several times. What flaw is exploited?
+  choices:
+  - id: A
+    text: A weak TLS cipher suite on the payment page that allows decryption of the session
+    explanation: Incorrect. Encryption is unrelated.
+  - id: B
+    text: A missing SPF record
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: A race condition between balance check and deduction
+    explanation: Correct. Parallel requests pass the check before any deduction.
+  - id: D
+    text: An outdated CAPTCHA
+    explanation: Incorrect. Not the flaw.
+  answer:
+  - C
+  explanation: Use database transactions with row locking or atomic decrement operations.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0009
+  difficulty: medium
+  type: single
+  question: A code reviewer examines the function in the exhibit. Which weakness is present?
+  exhibit: |
+    def withdraw(account_id, amount):
+        balance = db.get_balance(account_id)       # step 1
+        if balance >= amount:                      # step 2
+            time.sleep(0.05)  # call to fraud API
+            db.set_balance(account_id, balance - amount)   # step 3
+            return "OK"
+        return "Insufficient funds"
+  choices:
+  - id: A
+    text: The function uses an insecure hashing algorithm for passwords stored in the database
+    explanation: Incorrect. No hashing is present.
+  - id: B
+    text: The function is vulnerable to cross-site request forgery only
+    explanation: Incorrect. CSRF is not shown by this code.
+  - id: C
+    text: The function exposes hardcoded credentials
+    explanation: Incorrect. None are present.
+  - id: D
+    text: Concurrent requests can read the same balance and overdraw
+    explanation: Correct. The check and update are not atomic.
+  answer:
+  - D
+  explanation: Use a single atomic update such as "UPDATE ... SET balance = balance - ? WHERE id = ? AND balance >= ?" and
+    check affected rows.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0010
+  difficulty: medium
+  type: single
+  question: Attackers compromise an application vendor's update server and replace the installer with a trojanized version
+    that is not signed. Which customer control stops it?
+  choices:
+  - id: A
+    text: Disabling update logging
+    explanation: Incorrect. Reduces visibility.
+  - id: B
+    text: Enforcing signature validation before installing updates
+    explanation: Correct. Unsigned or invalidly signed updates are rejected.
+  - id: C
+    text: Installing updates faster than other customers so that the attacker has less time to act
+    explanation: Incorrect. Speed does not detect tampering.
+  - id: D
+    text: Using a bigger hard drive
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - B
+  explanation: Code signing defeats tampering on the distribution server but not tampering before signing.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0011
+  difficulty: medium
+  type: single
+  question: Why is a malicious update especially dangerous compared with a phishing attachment?
+  choices:
+  - id: A
+    text: It runs with the app's trust, often with high privileges
+    explanation: Correct. Updates are expected and usually run elevated.
+  - id: B
+    text: It requires the user to type a password
+    explanation: Incorrect. Many updates install silently.
+  - id: C
+    text: It is always detected by antivirus because updates are scanned more carefully than any other file
+    explanation: Incorrect. Signed updates are often trusted by security tools.
+  - id: D
+    text: It only affects one user
+    explanation: Incorrect. It can affect all customers.
+  answer:
+  - A
+  explanation: Supply chain attacks through updates have affected thousands of organizations at once.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0012
+  difficulty: medium
+  type: single
+  question: Which approach helps detect a malicious application update after installation?
+  choices:
+  - id: A
+    text: Behavioral monitoring for unusual network and process activity
+    explanation: Correct. Unexpected behavior can reveal trojanized updates.
+  - id: B
+    text: Removing all logs after installation
+    explanation: Incorrect. Destroys evidence.
+  - id: C
+    text: Checking only the update's file size
+    explanation: Incorrect. Not reliable.
+  - id: D
+    text: Trusting the update fully because it has a valid digital signature from the vendor's key
+    explanation: Incorrect. A compromised build can be validly signed.
+  answer:
+  - A
+  explanation: EDR and network monitoring found several historic supply chain compromises through unusual beaconing.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0013
+  difficulty: medium
+  type: single
+  question: What does "staged rollout" of application updates help with in the context of malicious updates?
+  choices:
+  - id: A
+    text: Making updates install faster on all devices at once
+    explanation: Incorrect. Opposite of staging.
+  - id: B
+    text: Removing the need for backups
+    explanation: Incorrect. Backups are still required.
+  - id: C
+    text: Guaranteeing that malicious updates cannot be signed by the vendor's real key
+    explanation: Incorrect. Rollout cannot control signing.
+  - id: D
+    text: Limiting impact by testing on a small group first
+    explanation: Correct. Problems appear before broad deployment.
+  answer:
+  - D
+  explanation: Rings or canary deployments catch both bugs and some malicious behavior early.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0014
+  difficulty: medium
+  type: single
+  question: A mobile app's auto-update mechanism downloads code over plain HTTP. What attack becomes possible?
+  choices:
+  - id: A
+    text: RF jamming
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: On-path tampering to deliver a malicious update
+    explanation: Correct. Unencrypted, unauthenticated downloads can be replaced.
+  - id: C
+    text: Physical theft of the phone
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Bluejacking of the phone's headset while it plays music in the background
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: Use HTTPS and code signing for update channels.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0015
+  difficulty: medium
+  type: single
+  question: Which file system practice reduces TOCTOU risks in programs that create temporary files?
+  choices:
+  - id: A
+    text: Giving temporary files world-write permissions
+    explanation: Incorrect. Lets attackers modify them.
+  - id: B
+    text: Creating predictable temporary file names in a shared directory so they are easy to find later
+    explanation: Incorrect. Predictable names enable attacks.
+  - id: C
+    text: Never deleting temporary files
+    explanation: Incorrect. Leaves data exposed.
+  - id: D
+    text: Creating files securely with unique names and exclusive flags
+    explanation: Correct. Atomic secure creation prevents swaps.
+  answer:
+  - D
+  explanation: Use functions like mkstemp and the O_CREAT|O_EXCL flags.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0016
+  difficulty: medium
+  type: single
+  question: A web application checks a user's role at login and caches it for 24 hours. The user's admin role is revoked an
+    hour later, but admin pages still work. Which flaw does this resemble?
+  choices:
+  - id: A
+    text: Stale authorization, a TOCTOU-style gap
+    explanation: Correct. The check happened earlier and is no longer valid.
+  - id: B
+    text: A buffer overflow in the role lookup function that corrupts memory
+    explanation: Incorrect. No memory corruption.
+  - id: C
+    text: A cryptographic downgrade
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: DNS poisoning
+    explanation: Incorrect. Unrelated.
+  answer:
+  - A
+  explanation: Re-evaluate authorization on sensitive actions or shorten cache lifetimes.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO controls best protect customers against a vendor's compromised build pipeline producing malicious but
+    validly signed updates? (Choose two.)
+  choices:
+  - id: A
+    text: Trusting any update with a valid signature without further checks
+    explanation: Incorrect. This is the gap attackers exploit.
+  - id: B
+    text: Monitoring updated software for anomalous behavior
+    explanation: Correct. Behavioral detection catches what signatures cannot.
+  - id: C
+    text: Allowing updates only from unofficial mirrors
+    explanation: Incorrect. Increases risk.
+  - id: D
+    text: Reproducible builds and signed provenance customers can verify
+    explanation: Correct. Provenance shows how and where the artifact was built.
+  - id: E
+    text: Disabling all updates permanently
+    explanation: Incorrect. Leaves known flaws unpatched.
+  answer:
+  - B
+  - D
+  explanation: Frameworks like SLSA describe levels of build integrity; customers can require attestations.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0018
+  difficulty: hard
+  type: single
+  question: A kernel driver checks a user-supplied pointer's buffer, then reads it again later. An attacker changes the buffer
+    contents in between from another thread. What is this called?
+  choices:
+  - id: A
+    text: An integer overflow
+    explanation: Incorrect. Not described.
+  - id: B
+    text: A replay attack
+    explanation: Incorrect. Network replay is unrelated.
+  - id: C
+    text: A double-fetch race condition
+    explanation: Correct. The value is fetched twice and changes between fetches.
+  - id: D
+    text: A format string vulnerability in the logging function used by the kernel driver
+    explanation: Incorrect. No format string is described.
+  answer:
+  - C
+  explanation: Copy user data into kernel memory once and validate the copy.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0019
+  difficulty: hard
+  type: single
+  question: An organization's software update tool allows any administrator to approve and deploy updates to all endpoints.
+    Attackers who stole one admin account pushed malware as an "update." What control would best prevent this?
+  choices:
+  - id: A
+    text: Removing MFA from the update console
+    explanation: Incorrect. Increases risk.
+  - id: B
+    text: Using a different color theme in the update console so administrators notice mistakes
+    explanation: Incorrect. Cosmetic.
+  - id: C
+    text: Two-person approval for fleet-wide deployments
+    explanation: Correct. Requiring a second approver stops single-account abuse.
+  - id: D
+    text: Allowing more administrators to deploy updates
+    explanation: Incorrect. Increases risk.
+  answer:
+  - C
+  explanation: Protect software distribution tools as tier-0 assets with MFA, approvals and monitoring.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0020
+  difficulty: hard
+  type: single
+  question: Why is a race condition often hard to find with normal functional testing?
+  choices:
+  - id: A
+    text: Race conditions are always visible in the source code as comments left by developers
+    explanation: Incorrect. Not true.
+  - id: B
+    text: It appears only under specific timing or load
+    explanation: Correct. Ordinary single-user tests rarely trigger it.
+  - id: C
+    text: Race conditions only occur in programs written in assembly language
+    explanation: Incorrect. They occur in many languages.
+  - id: D
+    text: Functional tests always run in parallel
+    explanation: Incorrect. Many do not.
+  answer:
+  - B
+  explanation: Stress testing, fuzzing with concurrency and code review focused on shared state help find races.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0021
+  difficulty: hard
+  type: single
+  question: A vendor announces that its update signing key was stolen. What should customers do first?
+  choices:
+  - id: A
+    text: Disable all antivirus to install updates faster
+    explanation: Incorrect. Removes protection.
+  - id: B
+    text: Delete the vendor's software without replacement
+    explanation: Incorrect. May break operations; follow vendor guidance.
+  - id: C
+    text: Keep trusting all updates signed with the old key because the vendor has not seen any misuse yet
+    explanation: Incorrect. Stolen keys can be used at any time.
+  - id: D
+    text: Block software signed with the old key after a set date
+    explanation: Correct. Revocation and new-key distribution prevent abuse.
+  answer:
+  - D
+  explanation: Certificate revocation, timestamp checks and inventory of software signed after the compromise window are key
+    steps.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
+- id: comptia-security-plus-sy0-801-2.4.f-q0022
+  difficulty: hard
+  type: single
+  question: A browser extension auto-updates from its store. A new version adds code that downloads further scripts from a
+    server chosen at runtime. Why is this pattern risky even if the store reviews the extension?
+  choices:
+  - id: A
+    text: Extension stores never review any extensions before publishing them to users
+    explanation: Incorrect. Many stores perform reviews.
+  - id: B
+    text: Runtime downloads always make the browser crash immediately
+    explanation: Incorrect. They usually work silently.
+  - id: C
+    text: Code fetched at runtime can change after review
+    explanation: Correct. Remote code bypasses the store's one-time review.
+  - id: D
+    text: Remote scripts are encrypted, so the browser refuses them
+    explanation: Incorrect. Encryption in transit does not cause refusal.
+  answer:
+  - C
+  explanation: Browser platforms increasingly prohibit remotely hosted code in extensions for this reason. Enterprises should
+    allow-list extensions and monitor permission changes.
+  references:
+  - https://cwe.mitre.org/data/definitions/367.html
+  - https://slsa.dev/
+  source: original
