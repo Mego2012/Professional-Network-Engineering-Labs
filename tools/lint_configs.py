@@ -28,7 +28,7 @@ IFACE_RE = re.compile(
     r"^interface\s+(?:range\s+)?((?:GigabitEthernet|FastEthernet|TenGigabitEthernet|TwentyFiveGigE|FortyGigabitEthernet|"
     r"HundredGigE|Ethernet|Serial|Loopback|Tunnel|Vlan|Port-channel|BDI|Dialer|Virtual-Template|NVI|"
     r"Null|Wlan-GigabitEthernet|AppGigabitEthernet|Embedded-Service-Engine|Cellular)"
-    r"[0-9/.:]*(?:\s*-\s*\d+)?(?:\s*,\s*\S+(?:\s*-\s*\d+)?)*)(\s+point-to-point|\s+multipoint)?\s*$", re.I)
+    r"[0-9/.:]*(?:\s*-\s*\d+)?(?:\s*,\s*\S+(?:\s*-\s*\d+)?)*)(\s+point-to-point|\s+multipoint|\s+type\s+(?:tunnel|ethernet|serial))?\s*$", re.I)
 EXEC_CMDS = re.compile(r"^\s*(configure terminal|conf t|copy run|write mem|wr$|show |reload|enable$|exit$ ?)", re.I)
 NON_CISCO_CFG = {"ansible.cfg", "setup.cfg", "tox.cfg"}
 IP_RE = re.compile(r"^\s*ip address (\d+\.\d+\.\d+\.\d+) (\d+\.\d+\.\d+\.\d+)(\s+secondary)?")

@@ -1,0 +1,43 @@
+id: scor-lab-01-07-flexvpn-getvpn-pqc-readiness
+title: Enterprise VPN Overlay - FlexVPN with Certificates and IKEv2 Routing, GETVPN on the Private WAN, Six Faults and a PQC Readiness Plan
+track: security
+module: ccnp-security-scor/01-security-concepts
+difficulty: expert
+estimated_time_minutes: 300
+exam_mapping:
+  - "Cisco 350-701 SCOR v2.0 — 1.1 attack threats (PQC: harvest now, decrypt later)"
+  - "Cisco 350-701 SCOR v2.0 — 1.5 PKI, certificate-based authorization, IPsec, post-quantum cryptography"
+  - "Cisco 350-701 SCOR v2.0 — 1.6 FlexVPN and GETVPN deployment types"
+objectives:
+  - "scor-350-701-v2.0:1.1"
+  - "scor-350-701-v2.0:1.5"
+  - "scor-350-701-v2.0:1.6"
+level: advanced
+requirements:
+  - "Cisco Catalyst 8000V 17.x (or CSR1000v 16.x+) for HQ-R1, BR1-R1, BR2-R1, ISP and KS1 - CML reference image or Cisco download with a service contract"
+  - "5 router nodes: fits CML-Free only without end hosts (test from router LAN interfaces)"
+  - "Lab 01-02 PKI (scripts/pki-lab.sh) to sign the router CSRs; OpenSSL 3"
+  - "Python 3.10+ for pqc_readiness.py"
+  - "Free path: strongSwan with certificates covers the FlexVPN part; there is no open-source GETVPN/GDOI equivalent - study it from the configs"
+scope: exam
+platforms: [gns3, cml, eve-ng]
+validation_status: static-review
+summary: >-
+  HQ and two branches use GETVPN (GDOI key server, tunnel-less group SAs) on a private WAN with OSPF and a FlexVPN
+  overlay with certificate authentication, IKEv2 config exchange and route injection, and NHRP shortcuts as the
+  Internet backup. Six injected faults span PKI revocation, certificate maps, IKEv2 authorization, GDOI policy and
+  group identity. Finish with a post-quantum readiness plan built from a crypto inventory.
+nodes:
+  - {name: HQ-R1, type: router, image: "Catalyst 8000V 17.x", role: "FlexVPN hub, GETVPN GM, OSPF CE", config: configs/final/HQ-R1.cfg}
+  - {name: BR1-R1, type: router, image: "Catalyst 8000V 17.x", role: "FlexVPN spoke, GETVPN GM", config: configs/final/BR1-R1.cfg}
+  - {name: BR2-R1, type: router, image: "Catalyst 8000V 17.x", role: "FlexVPN spoke, GETVPN GM", config: configs/final/BR2-R1.cfg}
+  - {name: ISP, type: router, image: "Catalyst 8000V 17.x", role: "Internet + MPLS WAN emulated in VRF MPLS", config: configs/final/ISP.cfg}
+  - {name: KS1, type: router, image: "Catalyst 8000V 17.x", role: "GETVPN key server 10.0.100.10, NTP master", config: configs/final/KS1.cfg}
+links:
+  - {a: "HQ-R1:GigabitEthernet1", b: "ISP:GigabitEthernet1", subnet: "203.0.113.0/30", note: "Internet"}
+  - {a: "BR1-R1:GigabitEthernet1", b: "ISP:GigabitEthernet2", subnet: "198.51.100.0/30", note: "Internet"}
+  - {a: "BR2-R1:GigabitEthernet1", b: "ISP:GigabitEthernet3", subnet: "198.51.100.4/30", note: "Internet"}
+  - {a: "HQ-R1:GigabitEthernet3", b: "ISP:GigabitEthernet4", subnet: "172.20.0.0/30", note: "MPLS WAN (VRF MPLS)"}
+  - {a: "BR1-R1:GigabitEthernet3", b: "ISP:GigabitEthernet5", subnet: "172.20.1.0/30", note: "MPLS WAN"}
+  - {a: "BR2-R1:GigabitEthernet3", b: "ISP:GigabitEthernet6", subnet: "172.20.2.0/30", note: "MPLS WAN"}
+  - {a: "HQ-R1:GigabitEthernet4", b: "KS1:GigabitEthernet1", subnet: "10.0.100.0/24", note: "HQ data centre"}
