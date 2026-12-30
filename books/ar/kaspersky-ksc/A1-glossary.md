@@ -25,7 +25,7 @@
 | Change Administration Server (task) | مهمة للـ Network Agent تغير عنوان الـ Server الذي يتصل به | 1.12 |
 | Connection gateway | بوابة اتصال: نقطة توزيع تمرر اتصالات أجهزة في DMZ أو شبكة بعيدة إلى الـ Server | 1.1، 1.9 |
 | Connection profile | ملف اتصال في Policy الـ Network Agent يحدد الـ Server وشروط وضع خارج المكتب | 1.5 |
-| Converting policies / tasks | معالج ينشئ Policies ومهام لإصدار أحدث من التطبيق بإعدادات القديمة | L1 |
+| Converting policies / tasks | معالج ينشئ Policies ومهام لتطبيق أحدث (مثل KES 10 → KES 11) بإعدادات القديمة؛ من KES 11 فصاعداً تُحدَّث الـ Policy نفسها في الإضافة الأحدث | L1 |
 | Custom installation | التثبيت المخصص الذي يتيح اختيار DBMS والحساب والـ Ports والمجلد المشترك | 1.2 |
 | Database (KSC) | قاعدة بيانات KSC (اسمها الافتراضي `KAV`) على SQL Server أو MySQL/MariaDB أو PostgreSQL | 1.1 |
 | Device Control | التحكم بالأجهزة الطرفية بحسب النوع والناقل مع أجهزة موثوقة | 1.8 |
@@ -105,7 +105,7 @@
 | Web plug-in | إضافة الويب لتطبيق في الـ Web Console | 1.1، L1 |
 | Web Threat Protection | حماية حركة HTTP وHTTPS من المحتوى الخبيث والتصيد | 1.7 |
 | XDR | الاكتشاف والاستجابة الموسعة عبر طبقات متعددة مع ربط الأحداث | تمهيد |
-| Zeroconf polling | استطلاع شبكات IPv6 عبر نقطة توزيع | 1.3 |
+| Zeroconf polling | استطلاع أجهزة IPv6 عبر نقطة توزيع تعمل على Linux (تحتاج `avahi-browse`) | 1.3 |
 
 ### ملاحظات لغوية
 

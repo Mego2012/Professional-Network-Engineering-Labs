@@ -45,7 +45,7 @@
 | 17111 | HTTPS | KSN Proxy على نقطة التوزيع | طلبات KSN عبر الـ Proxy |
 | 19170 | HTTPS (TLS) | الـ Administration Server | الـ Tunneling والاتصال عن بعد بالأجهزة المُدارة |
 | 13292 / 13294 | TCP (TLS) | الـ Administration Server | الأجهزة المحمولة / أجهزة حماية UEFI (عند إدارتها فقط) |
-| 13296 | TCP (TLS) | الـ Administration Server | نشر المقاييس لـ Prometheus |
+| 13296 | TCP (TLS) | الـ Administration Server | نشر الـ Metrics لـ Prometheus |
 | 30522 / 30523 | TCP (localhost) | الـ Server والـ Agent | نقل التحديثات محلياً عبر FileTransferBridge |
 | 389 / 636 | LDAP / LDAP over TLS | Domain controller | استعلام الـ AD (اكتشاف الأجهزة والحسابات) |
 | 22 | SSH | جهاز Linux بلا Agent | التثبيت عن بعد على Linux |
