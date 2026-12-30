@@ -1,0 +1,28 @@
+id: scor-lab-05-10-compliance-gap-hunt-mdm-ise-edr
+title: "Compliance gap hunt: correlate MDM, ISE posture sessions and EDR inventory to find unmanaged, stale and wrongly authorised endpoints"
+track: security
+module: ccnp-security-scor/05-endpoint-protection-and-detection
+level: advanced
+difficulty: expert
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 5.2 Describe endpoint device management and asset inventory systems such as MDM"
+  - "CCNP Security SCOR 350-701 v2.0: 5.3 Describe endpoint posture assessment solutions to ensure endpoint security"
+objectives:
+  - "scor-350-701-v2.0:5.2"
+  - "scor-350-701-v2.0:5.3"
+scope: exam
+platforms: [vmware-workstation, virtualbox, containerlab]
+validation_status: static-review
+requirements:
+  - "Python 3.10+, PyYAML and pytest (free) for the correlation tool"
+  - "Optional: exports from a real MDM, Cisco ISE (RADIUS / posture reports) and Cisco Secure Endpoint (computers) of a lab tenant"
+summary: >-
+  Three inventories never agree. Join the MDM export, the ISE session/posture view and the EDR computer list by MAC and
+  serial, apply Corp's compliance rules, and find the ten gaps hidden in the data - an unknown device with full access,
+  a NonCompliant laptop that still gets full access, stale Compliant results, a silent EDR connector, a mobile device
+  that ISE trusts although MDM marks it non-compliant - then fix the ISE authorization and posture settings that
+  caused them.
+nodes:
+  - {name: SOC-WS, type: workstation, image: "Ubuntu 24.04 (Python 3)", config: scripts/gap_hunt.py, role: "Analyst workstation"}
+links: []
