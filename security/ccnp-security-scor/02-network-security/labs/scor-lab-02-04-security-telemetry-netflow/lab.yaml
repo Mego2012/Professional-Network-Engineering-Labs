@@ -1,0 +1,34 @@
+id: scor-lab-02-04-security-telemetry-netflow
+title: Security Monitoring and Telemetry - Flexible NetFlow and IPFIX, Flow Collection with nfdump, Behaviour Detections, Syslog, SNMP and Streaming Telemetry
+track: security
+module: ccnp-security-scor/02-network-security
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "Cisco 350-701 SCOR v2.0 — 2.2 security monitoring and telemetry technologies"
+objectives:
+  - "scor-350-701-v2.0:2.2"
+level: fundamentals
+requirements:
+  - "Runnable path: one Linux VM with softflowd, nfdump (nfcapd), python3-scapy - executed while writing the lab"
+  - "Router path: Catalyst 8000V 17.x (CML reference image or service contract) exporting to an Ubuntu collector"
+  - "Optional: Cisco Secure Network Analytics / Secure Cloud Analytics trial for the commercial analytics comparison"
+  - "4 nodes - fits CML-Free"
+scope: exam
+platforms: [gns3, cml, eve-ng, virtualbox, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Configure Flexible NetFlow with a security-oriented record and export NetFlow v9 and IPFIX, collect flows with
+  nfcapd and query them with nfdump, then detect a port scan, a 60-second beacon and a 60 MB upload from flow data
+  alone with a small analytics script (offline pipeline executed: 1412 flows, 3 detections). Compare flow, packet,
+  log, SNMP and model-driven telemetry and where Cisco Secure Network Analytics, Secure Cloud Analytics, NVM and
+  FMC events fit.
+nodes:
+  - {name: R1, type: router, image: "Catalyst 8000V 17.x", role: "Flow exporter", config: configs/final/R1.cfg}
+  - {name: USERS, type: workstation, image: "Ubuntu 24.04 (python3-scapy, tcpreplay)", role: "Traffic source 10.0.10.0/24"}
+  - {name: INET, type: router, image: "Ubuntu 24.04 (Internet stand-in)", role: "Upstream 203.0.113.1"}
+  - {name: COLLECTOR, type: server, image: "Ubuntu 24.04 (nfdump, rsyslog, snmptrapd)", role: "Collector 10.0.99.60", config: scripts/run-pipeline.sh}
+links:
+  - {a: "R1:GigabitEthernet1", b: "INET:eth0", subnet: "203.0.113.0/30"}
+  - {a: "R1:GigabitEthernet2", b: "USERS:eth0", subnet: "10.0.10.0/24"}
+  - {a: "R1:GigabitEthernet3", b: "COLLECTOR:eth0", subnet: "10.0.99.0/24"}
