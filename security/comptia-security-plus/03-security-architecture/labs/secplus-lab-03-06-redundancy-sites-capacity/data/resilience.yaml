@@ -1,0 +1,26 @@
+# Inputs for resilience_calc.py (Security+ lab 03-06). All figures are synthetic lab values.
+power:
+  load_watts: 2400            # measured rack load
+  generator_start_minutes: 2  # generator transfer time incl. stabilisation
+  shutdown_minutes: 10        # graceful shutdown if the generator fails to start
+  ups_options:                # usable battery energy in watt-hours at this load
+    - {name: UPS-3kVA-internal, wh: 450}
+    - {name: UPS-3kVA-plus-1-EBM, wh: 1100}
+    - {name: UPS-6kVA-plus-2-EBM, wh: 2600}
+  battery_derating: 0.8       # ageing and temperature reserve
+sites:                        # annual cost (synthetic) and realistic time to resume service
+  - {name: cold, annual_cost: 15000, rto_hours: 72, notes: "space, power, cooling; no equipment"}
+  - {name: warm, annual_cost: 60000, rto_hours: 12, notes: "hardware installed, data restored from backup"}
+  - {name: hot, annual_cost: 220000, rto_hours: 0.5, notes: "running replica, near-real-time replication"}
+  - {name: cloud-pilot-light, annual_cost: 40000, rto_hours: 4, notes: "IaC + replicated data, compute started on demand"}
+services:                     # BIA: maximum tolerable downtime -> RTO
+  - {name: web-shop, rto_hours: 2, downtime_cost_per_hour: 30000}
+  - {name: erp, rto_hours: 8, downtime_cost_per_hour: 8000}
+  - {name: intranet, rto_hours: 48, downtime_cost_per_hour: 300}
+capacity:
+  web_rps_now: 420            # peak requests per second today
+  growth_per_month: 0.06      # 6 % per month
+  rps_per_node: 250           # measured in a load test
+  headroom: 0.3               # keep 30 % spare so one node can fail (N+1) and spikes fit
+  nodes_now: 3
+  staff_oncall: 2             # people able to run the DR runbook
