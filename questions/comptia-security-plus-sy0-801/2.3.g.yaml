@@ -1,0 +1,560 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.3.g
+questions:
+- id: comptia-security-plus-sy0-801-2.3.g-q0001
+  difficulty: easy
+  type: single
+  question: Which default TCP port does Microsoft Remote Desktop Protocol (RDP) use?
+  choices:
+  - id: A
+    text: '22'
+    explanation: Incorrect. 22 is SSH.
+  - id: B
+    text: '5900'
+    explanation: Incorrect. 5900 is the default for VNC display :0.
+  - id: C
+    text: 443 when published through a gateway that terminates TLS for clients
+    explanation: Incorrect. A gateway can use 443, but RDP's default is 3389.
+  - id: D
+    text: '3389'
+    explanation: Correct. RDP listens on TCP 3389 by default.
+  answer:
+  - D
+  explanation: Exposed RDP on 3389 is heavily scanned and brute-forced. Publish it only through a gateway or VPN with MFA.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0002
+  difficulty: easy
+  type: single
+  question: Which default TCP port is associated with Virtual Network Computing (VNC)?
+  choices:
+  - id: A
+    text: '5900'
+    explanation: Correct. VNC display :0 uses TCP 5900.
+  - id: B
+    text: '3389'
+    explanation: Incorrect. 3389 is RDP.
+  - id: C
+    text: '1194'
+    explanation: Incorrect. 1194 is the OpenVPN default.
+  - id: D
+    text: '23'
+    explanation: Incorrect. 23 is Telnet.
+  answer:
+  - A
+  explanation: VNC servers often have weak or no authentication and limited encryption. They should never be exposed directly
+    to the internet.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0003
+  difficulty: easy
+  type: single
+  question: Why is exposing RDP directly to the internet considered high risk?
+  choices:
+  - id: A
+    text: RDP only works on internal networks
+    explanation: Incorrect. It works across the internet if exposed.
+  - id: B
+    text: RDP automatically disables user accounts after one connection is closed by the client
+    explanation: Incorrect. No such behavior exists.
+  - id: C
+    text: RDP cannot encrypt any traffic
+    explanation: Incorrect. RDP supports TLS encryption.
+  - id: D
+    text: It invites brute force, credential stuffing and exploit attempts
+    explanation: Correct. Internet-facing RDP is constantly attacked.
+  answer:
+  - D
+  explanation: Exposed RDP has been a leading ransomware entry point. Use VPN or an RDP gateway with MFA and Network Level
+    Authentication.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0004
+  difficulty: easy
+  type: single
+  question: What does a virtual private network (VPN) provide for remote workers?
+  choices:
+  - id: A
+    text: Faster internet speeds for streaming video and large downloads at home
+    explanation: Incorrect. VPNs usually add overhead.
+  - id: B
+    text: An encrypted tunnel to the corporate network over an untrusted network
+    explanation: Correct. VPNs protect traffic in transit.
+  - id: C
+    text: Protection against malware already installed on the laptop
+    explanation: Incorrect. A VPN does not remove malware.
+  - id: D
+    text: A guarantee that the remote user is not an attacker
+    explanation: Incorrect. VPN access depends on authentication strength.
+  answer:
+  - B
+  explanation: A VPN extends network access, so a compromised VPN account or endpoint brings the attacker inside.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0005
+  difficulty: easy
+  type: single
+  question: Which feature of RDP requires users to authenticate before a full remote session is created?
+  choices:
+  - id: A
+    text: Network Level Authentication (NLA)
+    explanation: Correct. NLA authenticates the user before allocating a session.
+  - id: B
+    text: Printer redirection
+    explanation: Incorrect. Printer redirection maps printers.
+  - id: C
+    text: RemoteFX graphics acceleration for multimedia sessions
+    explanation: Incorrect. Graphics features are unrelated to pre-authentication.
+  - id: D
+    text: Remote Desktop clipboard redirection
+    explanation: Incorrect. Clipboard redirection shares data, not authentication.
+  answer:
+  - A
+  explanation: NLA reduces exposure to some pre-authentication flaws and resource exhaustion.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0006
+  difficulty: easy
+  type: single
+  question: Which control should be added to all remote access methods to reduce the impact of stolen passwords?
+  choices:
+  - id: A
+    text: Disabling logging on the VPN concentrator
+    explanation: Incorrect. Logging is needed for detection.
+  - id: B
+    text: Longer screen saver timeouts
+    explanation: Incorrect. Timeouts do not protect logins.
+  - id: C
+    text: Multifactor authentication
+    explanation: Correct. MFA requires more than a password.
+  - id: D
+    text: Allowing shared accounts for remote staff so passwords are easier to manage centrally
+    explanation: Incorrect. Shared accounts remove accountability.
+  answer:
+  - C
+  explanation: MFA on VPN, RDP gateways and remote support tools blocks most credential-only attacks.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0007
+  difficulty: medium
+  type: single
+  question: A scan finds a VNC server on an engineering workstation, reachable from the internet, with no password. What is
+    the main risk?
+  choices:
+  - id: A
+    text: VNC servers always encrypt traffic, so the risk is minor
+    explanation: Incorrect. Many VNC implementations offer weak or no encryption.
+  - id: B
+    text: The workstation will run out of disk space
+    explanation: Incorrect. VNC does not consume disk this way.
+  - id: C
+    text: Anyone can view and control the desktop
+    explanation: Correct. Unauthenticated VNC grants full interactive control.
+  - id: D
+    text: VNC only allows viewing, not control
+    explanation: Incorrect. VNC normally allows control.
+  answer:
+  - C
+  explanation: Exposed VNC instances are frequently found on internet scans, including in industrial environments. Remove
+    exposure and require authentication.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0008
+  difficulty: medium
+  type: single
+  question: A server shows the Windows Security events in the exhibit. What happened?
+  exhibit: |
+    4625 An account failed to log on.  Logon Type: 10  Account: administrator  Source: 203.0.113.50
+    4625 An account failed to log on.  Logon Type: 10  Account: admin          Source: 203.0.113.50
+    4625 An account failed to log on.  Logon Type: 10  Account: scanner        Source: 203.0.113.50
+    ... 3,412 similar events in 25 minutes
+    4624 An account was successfully logged on.  Logon Type: 10  Account: scanner  Source: 203.0.113.50
+  choices:
+  - id: A
+    text: A scheduled task running under a service account
+    explanation: Incorrect. Scheduled tasks use logon type 4 (batch).
+  - id: B
+    text: A file share access by a domain user
+    explanation: Incorrect. Network logons are type 3.
+  - id: C
+    text: A normal interactive logon at the server console by an administrator
+    explanation: Incorrect. Console logons are type 2, and the source is external.
+  - id: D
+    text: A successful RDP brute-force attack from an external address
+    explanation: Correct. Logon type 10 is RemoteInteractive (RDP), and many failures end in success.
+  answer:
+  - D
+  explanation: Respond by isolating the server, disabling the account, reviewing activity after the successful logon and removing
+    direct RDP exposure.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0009
+  difficulty: medium
+  type: multiple
+  question: Which TWO controls best secure remote desktop access to internal servers? (Choose two.)
+  choices:
+  - id: A
+    text: Changing the RDP port from 3389 to 3390 as the only control
+    explanation: Incorrect. Port changes give minimal protection.
+  - id: B
+    text: Account lockout or rate limiting with monitoring for failed logons
+    explanation: Correct. This slows brute force and alerts defenders.
+  - id: C
+    text: Disabling NLA to support older clients
+    explanation: Incorrect. NLA adds protection.
+  - id: D
+    text: An RDP gateway or VPN with MFA in front of internal servers
+    explanation: Correct. This removes direct exposure and adds MFA.
+  - id: E
+    text: Allowing the local Administrator account to log on remotely with a shared password
+    explanation: Incorrect. This is a common attack target.
+  answer:
+  - B
+  - D
+  explanation: Layer gateway access, MFA, NLA, lockout policies, least privilege and monitoring.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0010
+  difficulty: medium
+  type: single
+  question: A remote worker's laptop connects to the VPN with split tunneling enabled. What risk does split tunneling introduce?
+  choices:
+  - id: A
+    text: The VPN cannot encrypt corporate traffic
+    explanation: Incorrect. Corporate traffic is still encrypted.
+  - id: B
+    text: Internet traffic bypasses corporate inspection while the laptop is on the internal network
+    explanation: Correct. Malware can reach the internet directly while connected.
+  - id: C
+    text: Split tunneling disables MFA
+    explanation: Incorrect. MFA is unrelated.
+  - id: D
+    text: All traffic is forced through the corporate firewall, slowing performance
+    explanation: Incorrect. That describes full tunneling.
+  answer:
+  - B
+  explanation: Organizations balance split tunneling with endpoint security, DNS filtering and cloud-based secure web gateways.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0011
+  difficulty: medium
+  type: single
+  question: Why are VPN concentrators frequent targets of exploits reported in vulnerability catalogs?
+  choices:
+  - id: A
+    text: They store no credentials or session data
+    explanation: Incorrect. They handle authentication and sessions.
+  - id: B
+    text: They are rarely connected to any network
+    explanation: Incorrect. They are by design network-facing.
+  - id: C
+    text: They are internet-facing and provide internal network access
+    explanation: Correct. Exposure plus high privilege makes them valuable.
+  - id: D
+    text: They run only open-source software that cannot be patched once it is deployed at the edge
+    explanation: Incorrect. Vendors patch VPN products regularly.
+  answer:
+  - C
+  explanation: Many VPN appliance flaws have appeared in the CISA KEV catalog. Patch quickly and monitor for exploitation
+    indicators.
+  references:
+  - https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0012
+  difficulty: medium
+  type: single
+  question: A helpdesk uses a commercial remote support tool. Attackers call users, pretend to be helpdesk and ask them to
+    install the same tool. Which control helps most?
+  choices:
+  - id: A
+    text: Tell users to install whatever tool callers request
+    explanation: Incorrect. This enables the attack.
+  - id: B
+    text: Allow only the organization's licensed remote support tenant to connect
+    explanation: Correct. Restricting tools and tenants prevents attacker-controlled sessions.
+  - id: C
+    text: Disable antivirus so remote tools run smoothly
+    explanation: Incorrect. This removes protection.
+  - id: D
+    text: Allow any remote support tool, as long as it is commercial
+    explanation: Incorrect. Attackers use commercial tools too.
+  answer:
+  - B
+  explanation: Application control and verification procedures for helpdesk calls reduce remote-support abuse.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0013
+  difficulty: medium
+  type: single
+  question: Which risk is specific to RDP drive and clipboard redirection?
+  choices:
+  - id: A
+    text: It prevents users from logging in with passwords
+    explanation: Incorrect. It does not affect authentication.
+  - id: B
+    text: Data or malware can move between client and server
+    explanation: Correct. Redirection creates a data path.
+  - id: C
+    text: It blocks all network traffic to the server
+    explanation: Incorrect. It does not block traffic.
+  - id: D
+    text: It encrypts the server's hard drive with the client's BitLocker recovery key
+    explanation: Incorrect. Redirection is not encryption.
+  answer:
+  - B
+  explanation: Disable redirection features by policy where not needed, especially for privileged sessions.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0014
+  difficulty: medium
+  type: single
+  question: An organization replaces its legacy VPN with a zero trust network access (ZTNA) service. Which remote access weakness
+    does ZTNA address?
+  choices:
+  - id: A
+    text: Broad network-level access once a VPN user connects
+    explanation: Correct. ZTNA grants per-application access.
+  - id: B
+    text: All endpoint malware infections on personal and corporate devices
+    explanation: Incorrect. ZTNA does not remove malware.
+  - id: C
+    text: The need to encrypt traffic
+    explanation: Incorrect. ZTNA still encrypts traffic.
+  - id: D
+    text: The need for any user authentication
+    explanation: Incorrect. ZTNA requires strong authentication.
+  answer:
+  - A
+  explanation: Traditional VPNs often give flat network access. ZTNA evaluates identity and device posture for each application.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0015
+  difficulty: medium
+  type: single
+  question: What is the purpose of a VPN posture check before granting access?
+  choices:
+  - id: A
+    text: To test the speed of the user's home internet
+    explanation: Incorrect. Speed is not posture.
+  - id: B
+    text: To confirm the device meets requirements such as patches and EDR
+    explanation: Correct. Posture checks reduce risk from unhealthy devices.
+  - id: C
+    text: To verify the user's home address
+    explanation: Incorrect. Not part of posture.
+  - id: D
+    text: To make sure the device uses a specific brand of keyboard and monitor
+    explanation: Incorrect. Hardware brand is irrelevant.
+  answer:
+  - B
+  explanation: Non-compliant devices can be blocked or sent to a remediation network.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0016
+  difficulty: medium
+  type: single
+  question: Which remote access protocol choice provides the weakest protection for credentials in transit?
+  choices:
+  - id: A
+    text: Telnet
+    explanation: Correct. Telnet sends everything, including passwords, in cleartext.
+  - id: B
+    text: IPsec VPN with IKEv2 and certificates
+    explanation: Incorrect. IPsec encrypts traffic.
+  - id: C
+    text: RDP with TLS and NLA
+    explanation: Incorrect. RDP with TLS protects credentials.
+  - id: D
+    text: SSH with key-based authentication and strict host key checking
+    explanation: Incorrect. SSH encrypts traffic.
+  answer:
+  - A
+  explanation: Cleartext remote access protocols should be removed and replaced by encrypted alternatives.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0017
+  difficulty: hard
+  type: single
+  question: After an incident, investigators find that attackers logged in to the VPN with a valid account, from a new country,
+    at 03:00, and immediately scanned internal subnets. Which controls would most likely have prevented or detected this?
+  choices:
+  - id: A
+    text: Allowing split tunneling for all users
+    explanation: Incorrect. This does not address authentication.
+  - id: B
+    text: A longer VPN banner message warning about legal use of the corporate network
+    explanation: Incorrect. Banners do not stop attackers.
+  - id: C
+    text: Phishing-resistant MFA plus alerts on unusual VPN location and time
+    explanation: Correct. MFA blocks stolen passwords and alerts catch anomalous logins.
+  - id: D
+    text: Increasing VPN encryption from AES-128 to AES-256
+    explanation: Incorrect. Encryption strength does not stop credential misuse.
+  answer:
+  - C
+  explanation: Combine strong authentication, conditional access (location, device), and network monitoring for internal scanning
+    after VPN login.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0018
+  difficulty: hard
+  type: single
+  question: A team patches its VPN appliance after a critical exploited flaw is announced. What additional step is most important?
+  choices:
+  - id: A
+    text: Hunt for compromise and rotate credentials, since attackers may already be in
+    explanation: Correct. Patching does not remove an existing compromise.
+  - id: B
+    text: Disable logging to improve appliance performance
+    explanation: Incorrect. Logging is needed to investigate.
+  - id: C
+    text: Factory reset all user laptops
+    explanation: Incorrect. This is disproportionate without evidence.
+  - id: D
+    text: Do nothing else, because the patch removes any attacker access
+    explanation: Incorrect. Implants and stolen credentials can survive patching.
+  answer:
+  - A
+  explanation: Vendor and CISA guidance for exploited edge devices often includes integrity checks, log review, credential
+    resets and sometimes rebuilds.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0019
+  difficulty: hard
+  type: single
+  question: An OT engineer uses VNC to reach an HMI through a jump host. Which design is most secure?
+  choices:
+  - id: A
+    text: VNC with no password but on a non-standard port
+    explanation: Incorrect. Port changes do not secure VNC.
+  - id: B
+    text: Direct VNC from the internet to the HMI with a strong password
+    explanation: Incorrect. Direct exposure remains risky.
+  - id: C
+    text: Shared jump host credentials for all vendors
+    explanation: Incorrect. Shared accounts remove accountability.
+  - id: D
+    text: VPN with MFA to a monitored jump host, then VNC only from it to the HMI
+    explanation: Correct. Layered access with a controlled choke point limits exposure.
+  answer:
+  - D
+  explanation: NIST SP 800-82 recommends controlled remote access through DMZ jump hosts with strong authentication and monitoring.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/82/r3/final
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0020
+  difficulty: hard
+  type: multiple
+  question: Which TWO findings would most concern an auditor reviewing remote access logs? (Choose two.)
+  choices:
+  - id: A
+    text: A VPN session ending after the idle timeout
+    explanation: Incorrect. This is normal.
+  - id: B
+    text: An administrator using an RDP gateway with MFA
+    explanation: Incorrect. This is the expected secure pattern.
+  - id: C
+    text: A user connecting to the VPN during business hours from home
+    explanation: Incorrect. This is normal.
+  - id: D
+    text: One VPN account connected from two countries at the same time
+    explanation: Correct. Concurrent sessions from distant locations suggest shared or stolen credentials.
+  - id: E
+    text: RDP sessions from a contractor account outside the contract period
+    explanation: Correct. Access outside the agreed period suggests poor deprovisioning or misuse.
+  answer:
+  - D
+  - E
+  explanation: Concurrent sessions and access outside authorized periods are classic remote access indicators.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0021
+  difficulty: hard
+  type: single
+  question: A company wants contractors to access only one web application, without network-level access. Which remote access
+    approach best fits?
+  choices:
+  - id: A
+    text: A full-tunnel VPN with access to all internal subnets
+    explanation: Incorrect. This grants too much access.
+  - id: B
+    text: Sharing an internal admin account with the contractor
+    explanation: Incorrect. Shared admin accounts violate least privilege.
+  - id: C
+    text: An identity-aware proxy or ZTNA service publishing only that application
+    explanation: Correct. Access is limited to one application.
+  - id: D
+    text: Exposing RDP to the contractor's office IP addresses through a firewall rule
+    explanation: Incorrect. This gives desktop access, not app-only access.
+  answer:
+  - C
+  explanation: Application-level access reduces lateral movement opportunities compared with network VPNs.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
+- id: comptia-security-plus-sy0-801-2.3.g-q0022
+  difficulty: hard
+  type: single
+  question: Investigators discover that an attacker used a legitimate remote management tool installed by a former MSP, still
+    running on several servers. What does this illustrate?
+  choices:
+  - id: A
+    text: Remote management tools cannot be abused because they are legitimate
+    explanation: Incorrect. Legitimate tools are often abused.
+  - id: B
+    text: The attacker must have used a zero-day exploit to gain access
+    explanation: Incorrect. The tool provided access without an exploit.
+  - id: C
+    text: MSP tools always stop working after the contract ends
+    explanation: Incorrect. They keep working unless removed.
+  - id: D
+    text: Leftover remote access tools are attack paths needing inventory and removal
+    explanation: Correct. Unmanaged remote tools give persistent access.
+  answer:
+  - D
+  explanation: Software inventory, application control and offboarding of third-party tools are part of remote access hygiene.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/46/r2/final
+  - https://attack.mitre.org/techniques/T1133/
+  source: original
