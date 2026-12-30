@@ -1,0 +1,32 @@
+id: secplus-lab-05-16-awareness-effectiveness-review
+title: Awareness Programme Effectiveness Review — Misleading Metrics, Broken Reporting and a BEC Tabletop
+track: security
+module: comptia-security-plus/05-security-program-management-and-oversight
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CompTIA Security+ SY0-801 V8 — 5.6 Given a scenario, apply security awareness concepts to improve organizational security"
+objectives:
+  - "comptia-security-plus-sy0-801:5.6.a"
+  - "comptia-security-plus-sy0-801:5.6.b"
+  - "comptia-security-plus-sy0-801:5.6.c"
+  - "comptia-security-plus-sy0-801:5.6.d"
+level: advanced
+requirements:
+  - "Ubuntu 24.04 LTS or Windows 11 workstation with Python 3.10+ (free)"
+  - "Labs 05-06 and 05-12 completed (recommended)"
+  - "No emulator images (not a CML/GNS3 network lab)"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  The board dashboard says the awareness programme works. Recompute every metric from raw LMS, mail gateway,
+  simulation, report-button and incident data; uncover auto-completed training, simulations quarantined by the mail
+  gateway, a misrouted report button and a falling outcome metric; run a BEC tabletop with a scoring guide; and
+  rewrite the programme's metrics and next-year plan.
+nodes:
+  - {name: ANALYST01, type: workstation, image: "Ubuntu 24.04 LTS Desktop or Windows 11", role: "Awareness programme lead (Python)",
+     config: scripts/awareness_review.py}
+  - {name: GRC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Lab segment"}
+links:
+  - {a: "ANALYST01:ens3", b: "GRC-NET:port1", subnet: "10.0.105.0/24"}
