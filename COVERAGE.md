@@ -12,15 +12,15 @@ A **topic** is a leaf of the official blueprint (for example CCNA 1.1.a). It is 
 | [Windows Server Hybrid Administrator Associate (retired)](#az-800) | AZ-800 | final (skills as of January 21, 2026) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Hybrid Administrator Associate (retired)](#az-801) | AZ-801 | final (skills as of October 6, 2025) | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [Windows Server Administrator Associate](#az-802) | AZ-802 | current | current | 115 | 115 | 115 | 115 | 115 | 0 | 134 | 2533 | **100.0%** | 0 of 134 labs emulator-tested |
-| [CCIE Enterprise Infrastructure](#ccie-ei-lab-v11) | CCIE Enterprise Infrastructure lab exam | 1.1 | current | 86 | 85 | 0 | 0 | 0 | 1 | 0 | 0 | **0.0%** | - |
-| [CCIE Security](#ccie-security-lab-v61) | CCIE Security lab exam | 6.1 | current | 120 | 26 | 0 | 0 | 0 | 94 | 0 | 0 | **0.0%** | - |
+| [CCIE Enterprise Infrastructure](#ccie-ei-lab-v11) | CCIE Enterprise Infrastructure lab exam | 1.1 | current | 86 | 0 | 0 | 0 | 0 | 86 | 0 | 0 | **0.0%** | - |
+| [CCIE Security](#ccie-security-lab-v61) | CCIE Security lab exam | 6.1 | current | 120 | 0 | 0 | 0 | 0 | 120 | 0 | 0 | **0.0%** | - |
 | [CCNA](#ccna-200-301-v11) | 200-301 CCNA | 1.1 | current | 97 | 97 | 97 | 97 | 97 | 0 | 120 | 1968 | **100.0%** | 0 of 120 labs emulator-tested |
 | [CCNA](#ccna-200-301-v20) | 200-301 CCNA | 2.0 | upcoming | 52 | 52 | 52 | 52 | 52 | 0 | 108 | 1060 | **100.0%** | 0 of 108 labs emulator-tested |
 | [CCNA Automation](#ccnaauto-200-901-v11) | 200-901 CCNAAUTO | 1.1 | current | 71 | 0 | 0 | 0 | 0 | 71 | 0 | 0 | **0.0%** | - |
 | [CCNA Cybersecurity (formerly CyberOps Associate)](#ccnacbr-200-201-v12) | 200-201 CCNACBR | 1.2 | current | 161 | 161 | 161 | 161 | 161 | 0 | 57 | 3543 | **100.0%** | 0 of 57 labs emulator-tested |
 | [Cisco Certified Support Technician (CCST) Cybersecurity](#ccst-cybersecurity-100-160) | 100-160 CCST Cybersecurity | current (version not stated) | current | 23 | 23 | 23 | 23 | 23 | 0 | 42 | 542 | **100.0%** | 0 of 42 labs emulator-tested |
 | [CompTIA Linux+](#comptia-linux-plus-xk0-006) | XK0-006 | V8 | current | 167 | 0 | 0 | 0 | 0 | 167 | 0 | 0 | **0.0%** | - |
-| [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 201 | 201 | 104 | 104 | 0 | 75 | 2288 | **51.7%** | 0 of 75 labs emulator-tested |
+| [CompTIA Security+](#comptia-security-plus-sy0-801) | SY0-801 | V8 | current | 201 | 201 | 201 | 201 | 201 | 0 | 75 | 4424 | **100.0%** | 0 of 75 labs emulator-tested |
 | [Cisco Certified DevNet Associate (now CCNA Automation)](#devasc-200-901-v11) | 200-901 DEVASC | 1.1 | retired | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | **0.0%** | - |
 | [CCNP Enterprise](#enarsi-300-410-v11) | 300-410 ENARSI | 1.1 | current | 45 | 45 | 45 | 45 | 45 | 0 | 59 | 1007 | **100.0%** | 0 of 59 labs emulator-tested |
 | [CCNP Automation / CCNP Enterprise (concentration)](#enauto-300-435-v20) | 300-435 ENAUTO | 2.0 | current | 28 | 0 | 0 | 0 | 0 | 28 | 0 | 0 | **0.0%** | - |
@@ -833,112 +833,112 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **1.1.a (1.1)** Switch administration; i) Managing MAC address table; ii) Errdisable recovery; iii) L2 MTU | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.1.b (1.1)** Layer 2 protocols; i) CDP, LLDP; ii) UDLD | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.1.c (1.1)** VLAN technologies; i) Access ports; ii) Trunk ports (802.1Q); iii) Native VLAN; iv) Manual VLAN pruning; v) Normal range and extended range VLANs; vi) Voice VLAN | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.1.d (1.1)** EtherChannel; i) LACP, static; ii) Layer 2, Layer 3; iii) Load balancing; iv) EtherChannel misconfiguration guard; v) Identify multichassis EtherChannel use cases | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.1.e (1.1)** Spanning Tree Protocol; i) PVST+, Rapid PVST+, MST; ii) Switch priority, port priority, tuning port/path cost, STP timers; iii) PortFast, BPDU guard, BPDU filter; iv) Loop guard, root guard | [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.a (1.2)** Administrative distance | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.b (1.2)** Static routing (unicast, multicast) | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.c (1.2)** Policy-based routing | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.d (1.2)** VRF-Lite | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.e (1.2)** VRF-aware routing with BGP, EIGRP, OSPF, and static | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.f (1.2)** Route leaking between VRFs using route maps and VASI | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.g (1.2)** Route filtering with BGP, EIGRP, OSPF, and static | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.h (1.2)** Redistribution between BGP, EIGRP, OSPF, and static | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.i (1.2)** Routing protocol authentication | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.j (1.2)** Bidirectional Forwarding Detection | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.2.k (1.2)** L3 MTU | [02-advanced-layer3-routing](ccnp-enterprise/encor/02-advanced-layer3-routing/README.md), [04-route-maps-and-prefix-lists](ccnp-enterprise/enarsi/04-route-maps-and-prefix-lists/README.md), [05-route-redistribution](ccnp-enterprise/enarsi/05-route-redistribution/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.3.a (1.3)** Adjacencies | [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.3.b (1.3)** Best path selection; i) Reported distance, computed distance, feasible distance, feasibility condition, successor, feasible successor; ii) Classic metrics and wide metrics | [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.3.c (1.3)** Operations; i) General operations; ii) Topology table; iii) Packet types; iv) Stuck-in-active; v) Graceful shutdown | [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.3.d (1.3)** EIGRP named mode | [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.3.e (1.3)** Optimization, convergence, and scalability; i) Query propagation boundaries; ii) Leak-map with summary routes; iii) EIGRP stub with leak map | [04-eigrp](ccnp-enterprise/encor/04-eigrp/README.md), [02-advanced-eigrp](ccnp-enterprise/enarsi/02-advanced-eigrp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.4.a (1.4)** Adjacencies | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.4.b (1.4)** OSPFv3 address family support | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.4.c (1.4)** Network types, area types | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.4.d (1.4)** Path preference | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.4.e (1.4)** Operations; i) General operations; ii) Graceful shutdown; iii) GTSM (Generic TTL Security Mechanism) | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.4.f (1.4)** Optimization, convergence, and scalability; i) Metrics; ii) LSA throttling, SPF tuning; iii) Stub router; iv) Prefix suppression | [03-ospf-advanced](ccnp-enterprise/encor/03-ospf-advanced/README.md), [01-advanced-ospf](ccnp-enterprise/enarsi/01-advanced-ospf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.5.a (1.5)** IBGP and EBGP peer relations; i) Peer groups, templates; ii) Active, passive; iii) Timers; iv) Dynamic neighbors; v) 4-byte AS numbers; vi) Private AS numbers | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.5.b (1.5)** Path selection; i) Attributes; ii) Best path selection algorithm; iii) Load balancing | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.5.c (1.5)** Routing policies; i) Attribute manipulation; ii) Conditional advertisement; iii) Outbound route filtering; iv) Standard and extended communities; v) Multihoming | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.5.d (1.5)** AS path manipulations; i) local-as, allowas-in, remove-private-as; ii) AS path prepending; iii) Regular expressions | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.5.e (1.5)** Convergence and scalability; i) Route reflectors; ii) Aggregation, as-set | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.5.f (1.5)** Other BGP features such as soft reconfiguration and route refresh | [05-bgp](ccnp-enterprise/encor/05-bgp/README.md), [03-bgp-policy-and-path-selection](ccnp-enterprise/enarsi/03-bgp-policy-and-path-selection/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.6.a (1.6)** Layer 2 multicast; i) IGMPv2, IGMPv3; ii) IGMP snooping, PIM snooping; iii) IGMP querier; iv) IGMP filter; v) MLD | [09-multicast](ccnp-enterprise/encor/09-multicast/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.6.b (1.6)** Reverse path forwarding check | [09-multicast](ccnp-enterprise/encor/09-multicast/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **1.6.c (1.6)** PIM; i) Sparse mode; ii) Static RP, BSR, Auto-RP; iii) Group-to-RP mapping; iv) Source Specific Multicast; v) Multicast boundary, RP announcement filter; vi) PIMv6 anycast RP; vii) IPv4 anycast RP using MSDP; viii) Multicast multipath | [09-multicast](ccnp-enterprise/encor/09-multicast/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **1.1.a (1.1)** Switch administration; i) Managing MAC address table; ii) Errdisable recovery; iii) L2 MTU | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.b (1.1)** Layer 2 protocols; i) CDP, LLDP; ii) UDLD | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.c (1.1)** VLAN technologies; i) Access ports; ii) Trunk ports (802.1Q); iii) Native VLAN; iv) Manual VLAN pruning; v) Normal range and extended range VLANs; vi) Voice VLAN | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.d (1.1)** EtherChannel; i) LACP, static; ii) Layer 2, Layer 3; iii) Load balancing; iv) EtherChannel misconfiguration guard; v) Identify multichassis EtherChannel use cases | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.1.e (1.1)** Spanning Tree Protocol; i) PVST+, Rapid PVST+, MST; ii) Switch priority, port priority, tuning port/path cost, STP timers; iii) PortFast, BPDU guard, BPDU filter; iv) Loop guard, root guard | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.a (1.2)** Administrative distance | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.b (1.2)** Static routing (unicast, multicast) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.c (1.2)** Policy-based routing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.d (1.2)** VRF-Lite | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.e (1.2)** VRF-aware routing with BGP, EIGRP, OSPF, and static | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.f (1.2)** Route leaking between VRFs using route maps and VASI | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.g (1.2)** Route filtering with BGP, EIGRP, OSPF, and static | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.h (1.2)** Redistribution between BGP, EIGRP, OSPF, and static | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.i (1.2)** Routing protocol authentication | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.j (1.2)** Bidirectional Forwarding Detection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.2.k (1.2)** L3 MTU | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.a (1.3)** Adjacencies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.b (1.3)** Best path selection; i) Reported distance, computed distance, feasible distance, feasibility condition, successor, feasible successor; ii) Classic metrics and wide metrics | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.c (1.3)** Operations; i) General operations; ii) Topology table; iii) Packet types; iv) Stuck-in-active; v) Graceful shutdown | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.d (1.3)** EIGRP named mode | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.3.e (1.3)** Optimization, convergence, and scalability; i) Query propagation boundaries; ii) Leak-map with summary routes; iii) EIGRP stub with leak map | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.a (1.4)** Adjacencies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.b (1.4)** OSPFv3 address family support | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.c (1.4)** Network types, area types | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.d (1.4)** Path preference | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.e (1.4)** Operations; i) General operations; ii) Graceful shutdown; iii) GTSM (Generic TTL Security Mechanism) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.4.f (1.4)** Optimization, convergence, and scalability; i) Metrics; ii) LSA throttling, SPF tuning; iii) Stub router; iv) Prefix suppression | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.a (1.5)** IBGP and EBGP peer relations; i) Peer groups, templates; ii) Active, passive; iii) Timers; iv) Dynamic neighbors; v) 4-byte AS numbers; vi) Private AS numbers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.b (1.5)** Path selection; i) Attributes; ii) Best path selection algorithm; iii) Load balancing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.c (1.5)** Routing policies; i) Attribute manipulation; ii) Conditional advertisement; iii) Outbound route filtering; iv) Standard and extended communities; v) Multihoming | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.d (1.5)** AS path manipulations; i) local-as, allowas-in, remove-private-as; ii) AS path prepending; iii) Regular expressions | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.e (1.5)** Convergence and scalability; i) Route reflectors; ii) Aggregation, as-set | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.5.f (1.5)** Other BGP features such as soft reconfiguration and route refresh | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.a (1.6)** Layer 2 multicast; i) IGMPv2, IGMPv3; ii) IGMP snooping, PIM snooping; iii) IGMP querier; iv) IGMP filter; v) MLD | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.b (1.6)** Reverse path forwarding check | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **1.6.c (1.6)** PIM; i) Sparse mode; ii) Static RP, BSR, Auto-RP; iii) Group-to-RP mapping; iv) Source Specific Multicast; v) Multicast boundary, RP announcement filter; vi) PIMv6 anycast RP; vii) IPv4 anycast RP using MSDP; viii) Multicast multipath | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 ### 2.0 Software-Defined Infrastructure
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **2.1.a (2.1)** Underlay; i) Manual; ii) LAN automation / PnP; iii) Device discovery and device management; iv) Extended nodes / policy extended nodes | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.1.b (2.1)** Overlay; i) LISP, BGP control planes; ii) VXLAN data plane; iii) Cisco TrustSec policy plane; iv) L2 flooding; v) Native multicast | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.1.c (2.1)** Fabric design; i) Single-site campus; ii) Multisite; iii) Fabric in a box | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.1.d (2.1)** Fabric deployment; i) Host onboarding; ii) Authentication templates; iii) Port configuration; iv) Multisite remote border; v) Border priority; vi) Adding devices to fabric | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.1.e (2.1)** Fabric border handoff; i) SDA, SDWAN, IP transits; ii) Peer device (Fusion router); iii) Layer 2 border handoff | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.1.f (2.1)** Segmentation; i) Macro segmentation using virtual networks; ii) Micro-level segmentation using SGTs and SGACLs | [12-sd-access](ccnp-enterprise/encor/12-sd-access/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.2.a (2.2)** Controller architecture; i) Management plane (vManage); ii) Orchestration plane (vBond); iii) Control plane (vSmart) | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.2.b (2.2)** SD-WAN underlay; i) WAN Cloud Edge deployment (AWS, Azure, Google Cloud); ii) WAN Edge deployment (hardware); iii) Greenfield, brownfield, and hybrid deployments; iv) System configuration (system IP, site ID, org name, vBond address); v) Transport configuration (underlay and tunnel interfaces, allowed services, TLOC extension) | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.2.c (2.2)** Overlay Management Protocol (OMP); i) OMP attributes; ii) IPsec key management; iii) Route aggregation; iv) Redistribution; v) Additional features (BGP AS path propagation, SDA integration) | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.2.d (2.2)** Configuration templates; i) CLI templates; ii) Feature templates; iii) Device templates | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.2.e (2.2)** Centralized policies; i) Data policies; ii) Application-aware routing policies; iii) Control policies | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.2.f (2.2)** Localized policies; i) Access lists; ii) Route policies | [11-sd-wan-architecture](ccnp-enterprise/encor/11-sd-wan-architecture/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.1.a (2.1)** Underlay; i) Manual; ii) LAN automation / PnP; iii) Device discovery and device management; iv) Extended nodes / policy extended nodes | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.b (2.1)** Overlay; i) LISP, BGP control planes; ii) VXLAN data plane; iii) Cisco TrustSec policy plane; iv) L2 flooding; v) Native multicast | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.c (2.1)** Fabric design; i) Single-site campus; ii) Multisite; iii) Fabric in a box | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.d (2.1)** Fabric deployment; i) Host onboarding; ii) Authentication templates; iii) Port configuration; iv) Multisite remote border; v) Border priority; vi) Adding devices to fabric | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.e (2.1)** Fabric border handoff; i) SDA, SDWAN, IP transits; ii) Peer device (Fusion router); iii) Layer 2 border handoff | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.1.f (2.1)** Segmentation; i) Macro segmentation using virtual networks; ii) Micro-level segmentation using SGTs and SGACLs | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.a (2.2)** Controller architecture; i) Management plane (vManage); ii) Orchestration plane (vBond); iii) Control plane (vSmart) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.b (2.2)** SD-WAN underlay; i) WAN Cloud Edge deployment (AWS, Azure, Google Cloud); ii) WAN Edge deployment (hardware); iii) Greenfield, brownfield, and hybrid deployments; iv) System configuration (system IP, site ID, org name, vBond address); v) Transport configuration (underlay and tunnel interfaces, allowed services, TLOC extension) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.c (2.2)** Overlay Management Protocol (OMP); i) OMP attributes; ii) IPsec key management; iii) Route aggregation; iv) Redistribution; v) Additional features (BGP AS path propagation, SDA integration) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.d (2.2)** Configuration templates; i) CLI templates; ii) Feature templates; iii) Device templates | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.e (2.2)** Centralized policies; i) Data policies; ii) Application-aware routing policies; iii) Control policies | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.2.f (2.2)** Localized policies; i) Access lists; ii) Route policies | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 ### 3.0 Transport Technologies and Solutions
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1** Static point-to-point GRE tunnels | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.2.a (3.2)** Operations; i) Label stack, LSR, LSP; ii) LDP; iii) MPLS ping, MPLS traceroute | [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.2.b (3.2)** L3VPN; i) PE-CE routing using BGP; ii) Basic MP-BGP VPNv4/VPNv6 | [06-mpls-fundamentals](ccnp-enterprise/enarsi/06-mpls-fundamentals/README.md), [08-vrf-and-mp-bgp](ccnp-enterprise/enarsi/08-vrf-and-mp-bgp/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.3.a (3.3)** Troubleshoot DMVPN Phase 3 with dual hub; i) NHRP; ii) IPsec/IKEv2 using preshared key | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.1** Static point-to-point GRE tunnels | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.a (3.2)** Operations; i) Label stack, LSR, LSP; ii) LDP; iii) MPLS ping, MPLS traceroute | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.2.b (3.2)** L3VPN; i) PE-CE routing using BGP; ii) Basic MP-BGP VPNv4/VPNv6 | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.a (3.3)** Troubleshoot DMVPN Phase 3 with dual hub; i) NHRP; ii) IPsec/IKEv2 using preshared key | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 ### 4.0 Infrastructure Security and Services
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **4.1.a (4.1)** Control plane policing and protection | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.1.b (4.1)** AAA | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.2.a (4.2)** Switch security features; i) VACL, PACL; ii) Storm control; iii) DHCP snooping, DHCP option 82; iv) IP Source Guard; v) Dynamic ARP Inspection; vi) Port security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.2.b (4.2)** Router security features; i) IPv6 traffic filters; ii) IPv4 access control lists; iii) Unicast Reverse Path Forwarding | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.2.c (4.2)** IPv6 infrastructure security features; i) RA Guard; ii) DHCP Guard; iii) Binding table; iv) Device tracking; v) ND Inspection/Snooping; vi) Source Guard | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.3.a (4.3)** Device management; i) Console and VTY; ii) SSH, SCP; iii) RESTCONF, NETCONF | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md), [18-netconf-and-restconf](ccnp-enterprise/encor/18-netconf-and-restconf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.3.b (4.3)** SNMP (v2c, v3) | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md), [18-netconf-and-restconf](ccnp-enterprise/encor/18-netconf-and-restconf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.3.c (4.3)** Logging; i) Local logging, syslog, debugs, conditional debugs; ii) Configuration change notification and logging; iii) Timestamps | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md), [18-netconf-and-restconf](ccnp-enterprise/encor/18-netconf-and-restconf/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.4.a (4.4)** Differentiated Services architecture | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.4.b (4.4)** Classification, trust boundary | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.4.c (4.4)** Network Based Application Recognition (NBAR) | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.4.d (4.4)** Marking DSCP values in IPv4 and IPv6 headers | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.4.e (4.4)** Policing, shaping | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.4.f (4.4)** Congestion management and avoidance | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.4.g (4.4)** HQoS | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.4.h (4.4)** End-to-end Layer 3 QoS using MQC | [10-qos](ccnp-enterprise/encor/10-qos/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.5.a (4.5)** First-Hop Redundancy Protocols; i) HSRP, VRRP; ii) Redundancy using IPv6 RS/RA | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.5.b (4.5)** Time synchronization protocols; i) NTP as a client; ii) PTP design considerations | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.5.c (4.5)** DHCP on Cisco devices; i) Client, server, relay; ii) Options; iii) SLAAC/DHCPv6 integration; iv) Stateful, stateless DHCPv6; v) DHCPv6 Prefix Delegation | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.5.d (4.5)** IPv4 Network Address Translation; i) Static NAT, PAT; ii) Dynamic NAT, PAT; iii) Policy-based NAT, PAT; iv) VRF-aware NAT, PAT; v) VRF-aware Software Infrastructure (VASI) NAT | [07-first-hop-redundancy](ccnp-enterprise/encor/07-first-hop-redundancy/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.6.a (4.6)** IP SLA (ICMP, UDP, TCP probes) | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.6.b (4.6)** Tracking objects and lists | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.6.c (4.6)** Flexible NetFlow | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.7.a (4.7)** Traffic capture; i) SPAN, RSPAN, ERSPAN; ii) Embedded packet capture | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **4.7.b (4.7)** Troubleshooting tools; i) Data path packet trace; ii) Conditional debugger (debug platform condition) | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **4.1.a (4.1)** Control plane policing and protection | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.1.b (4.1)** AAA | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.a (4.2)** Switch security features; i) VACL, PACL; ii) Storm control; iii) DHCP snooping, DHCP option 82; iv) IP Source Guard; v) Dynamic ARP Inspection; vi) Port security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.b (4.2)** Router security features; i) IPv6 traffic filters; ii) IPv4 access control lists; iii) Unicast Reverse Path Forwarding | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.2.c (4.2)** IPv6 infrastructure security features; i) RA Guard; ii) DHCP Guard; iii) Binding table; iv) Device tracking; v) ND Inspection/Snooping; vi) Source Guard | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.a (4.3)** Device management; i) Console and VTY; ii) SSH, SCP; iii) RESTCONF, NETCONF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.b (4.3)** SNMP (v2c, v3) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.3.c (4.3)** Logging; i) Local logging, syslog, debugs, conditional debugs; ii) Configuration change notification and logging; iii) Timestamps | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.a (4.4)** Differentiated Services architecture | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.b (4.4)** Classification, trust boundary | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.c (4.4)** Network Based Application Recognition (NBAR) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.d (4.4)** Marking DSCP values in IPv4 and IPv6 headers | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.e (4.4)** Policing, shaping | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.f (4.4)** Congestion management and avoidance | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.g (4.4)** HQoS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.4.h (4.4)** End-to-end Layer 3 QoS using MQC | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.a (4.5)** First-Hop Redundancy Protocols; i) HSRP, VRRP; ii) Redundancy using IPv6 RS/RA | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.b (4.5)** Time synchronization protocols; i) NTP as a client; ii) PTP design considerations | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.c (4.5)** DHCP on Cisco devices; i) Client, server, relay; ii) Options; iii) SLAAC/DHCPv6 integration; iv) Stateful, stateless DHCPv6; v) DHCPv6 Prefix Delegation | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.5.d (4.5)** IPv4 Network Address Translation; i) Static NAT, PAT; ii) Dynamic NAT, PAT; iii) Policy-based NAT, PAT; iv) VRF-aware NAT, PAT; v) VRF-aware Software Infrastructure (VASI) NAT | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6.a (4.6)** IP SLA (ICMP, UDP, TCP probes) | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6.b (4.6)** Tracking objects and lists | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.6.c (4.6)** Flexible NetFlow | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.a (4.7)** Traffic capture; i) SPAN, RSPAN, ERSPAN; ii) Embedded packet capture | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **4.7.b (4.7)** Troubleshooting tools; i) Data path packet trace; ii) Conditional debugger (debug platform condition) | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 ### 5.0 Infrastructure Automation and Programmability
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **5.1.a (5.1)** JSON | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.1.b (5.1)** XML | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.1.c (5.1)** YAML | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.1.d (5.1)** Jinja | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md), [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.2.a (5.2)** EEM applets | [15-infrastructure-automation](ccnp-enterprise/encor/15-infrastructure-automation/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.1.a (5.1)** JSON | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.b (5.1)** XML | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.c (5.1)** YAML | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.1.d (5.1)** Jinja | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.2.a (5.2)** EEM applets | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **5.2.b (5.2)** Guest shell; i) Linux environment; ii) CLI Python module; iii) EEM Python module | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **5.3.a (5.3)** Interaction with vManage API; i) Python requests library and Postman; ii) Monitoring endpoints; iii) Configuration endpoints | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md), [19-yang-models](ccnp-enterprise/encor/19-yang-models/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.3.b (5.3)** Interaction with Cisco DNA Center API using HTTP requests (GET, PUT, POST) via Python requests library and Postman | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md), [19-yang-models](ccnp-enterprise/encor/19-yang-models/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **5.3.c (5.3)** Deploy and verify model-driven telemetry; i) Configure on-change subscription using gRPC | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md), [19-yang-models](ccnp-enterprise/encor/19-yang-models/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **5.3.a (5.3)** Interaction with vManage API; i) Python requests library and Postman; ii) Monitoring endpoints; iii) Configuration endpoints | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.b (5.3)** Interaction with Cisco DNA Center API using HTTP requests (GET, PUT, POST) via Python requests library and Postman | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **5.3.c (5.3)** Deploy and verify model-driven telemetry; i) Configure on-change subscription using gRPC | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 <a id="ccie-security-lab-v61"></a>
 
@@ -993,51 +993,51 @@ Status: **current** · Source: [https://learningcontent.cisco.com/documents/mark
 |---|---|---|---|---|
 | **2.1** Cisco AnyConnect client-based, remote-access VPN technologies on Cisco ASA, Cisco FTD, and Cisco routers | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.2** Cisco IOS CA for VPN authentication | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.3** FlexVPN, DMVPN, and IPsec L2L tunnels | [07-vpn-technologies](ccnp-enterprise/enarsi/07-vpn-technologies/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.3** FlexVPN, DMVPN, and IPsec L2L tunnels | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.4.a (2.4)** Cisco ASA VPN clustering | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **2.4.b (2.4)** Dual-hub DMVPN deployments | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **2.5.a (2.5)** VLAN | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.5.b (2.5)** PVLAN | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.5.c (2.5)** GRE | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.5.d (2.5)** VRF-Lite | [08-vrf-gre-and-ipsec](ccnp-enterprise/encor/08-vrf-gre-and-ipsec/README.md), [01-advanced-layer2-switching](ccnp-enterprise/encor/01-advanced-layer2-switching/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **2.6** Microsegmentation with Cisco TrustSec using SGT and SXP | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **2.5.a (2.5)** VLAN | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.b (2.5)** PVLAN | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.c (2.5)** GRE | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.5.d (2.5)** VRF-Lite | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **2.6** Microsegmentation with Cisco TrustSec using SGT and SXP | — | 0 | 0 | ❌ needs theory, labs, questions |
 
 ### 3.0 Security Infrastructure
 
 | Topic | Theory | Labs (levels) | Questions | State |
 |---|---|---|---|---|
-| **3.1.a (3.1)** CoPP | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.1.b (3.1)** IP source routing | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.1.c (3.1)** iACLs | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.1.a (3.1)** CoPP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.b (3.1)** IP source routing | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.1.c (3.1)** iACLs | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.2.a (3.2)** CPU | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.2.b (3.2)** Memory thresholding | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.2.c (3.2)** Securing device access | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.3.a (3.3)** uRPF | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.3.b (3.3)** QoS | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.3.c (3.3)** RTBH | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md), [09-infrastructure-services-and-security](ccnp-enterprise/enarsi/09-infrastructure-services-and-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.4.a (3.4)** DAI | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.4.b (3.4)** IPDT | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.4.c (3.4)** STP security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.4.d (3.4)** Port security | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.4.e (3.4)** DHCP snooping | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.4.f (3.4)** RA Guard | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.4.g (3.4)** VACL | [14-network-security](ccnp-enterprise/encor/14-network-security/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.3.a (3.3)** uRPF | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.b (3.3)** QoS | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.3.c (3.3)** RTBH | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.a (3.4)** DAI | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.b (3.4)** IPDT | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.c (3.4)** STP security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.d (3.4)** Port security | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.e (3.4)** DHCP snooping | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.f (3.4)** RA Guard | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.4.g (3.4)** VACL | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.5.a (3.5)** WPA | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.5.b (3.5)** WPA2 | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.5.c (3.5)** WPA3 | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.5.d (3.5)** TKIP | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.5.e (3.5)** AES | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.6.a (3.6)** NetFlow/IPFIX/NSEL | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.6.b (3.6)** SNMP | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.6.c (3.6)** SYSLOG | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.6.d (3.6)** RMON | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.6.e (3.6)** eStreamer | [20-network-assurance](ccnp-enterprise/encor/20-network-assurance/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.6.a (3.6)** NetFlow/IPFIX/NSEL | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.b (3.6)** SNMP | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.c (3.6)** SYSLOG | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.d (3.6)** RMON | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.6.e (3.6)** eStreamer | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.7.a (3.7)** ISO 27001 | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.7.b (3.7)** RFC 2827 | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.7.c (3.7)** PCI-DSS | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.8** Cisco SAFE model to validate network security design and to identify threats to different PINs | — | 0 | 0 | ❌ needs theory, labs, questions |
-| **3.9.a (3.9)** REST API requests and responses; i) HTTP action verbs, error codes, cookies, headers; ii) JSON or XML payload; iii) Authentication | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
-| **3.9.b (3.9)** Data encoding formats; i) JSON; ii) XML; iii) YAML | [17-rest-apis](ccnp-enterprise/encor/17-rest-apis/README.md) | 0 | 0 | 🟡 needs labs, questions |
+| **3.9.a (3.9)** REST API requests and responses; i) HTTP action verbs, error codes, cookies, headers; ii) JSON or XML payload; iii) Authentication | — | 0 | 0 | ❌ needs theory, labs, questions |
+| **3.9.b (3.9)** Data encoding formats; i) JSON; ii) XML; iii) YAML | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.10.a (3.10)** Authentication and authorization | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.10.b (3.10)** Network discovery | — | 0 | 0 | ❌ needs theory, labs, questions |
 | **3.10.c (3.10)** Network device | — | 0 | 0 | ❌ needs theory, labs, questions |
@@ -1933,40 +1933,40 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **2.4.e (2.4)** Ports and services | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
 | **2.4.f (2.4)** Applications: Race conditions [Time-of-check (TOC), Time-of-use (TOU)]; Malicious update | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
 | **2.4.g (2.4)** Code: Hardcoded secrets; Unsafe exception handling | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
-| **2.4.h (2.4)** Operating system (OS)-based | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.i (2.4)** Virtualization | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.j (2.4)** Zero-day | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.k (2.4)** Cryptographic vulnerabilities | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.l (2.4)** Unmanaged/stale credentials | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.m (2.4)** Rogue devices | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.n (2.4)** Shadow IT | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.o (2.4)** Wireless and low-powered communications | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.p (2.4)** Large language models (LLMs) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.q (2.4)** Identity providers | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.r (2.4)** Mobile devices | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.s (2.4)** Misconfiguration | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.t (2.4)** Public repositories | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.4.u (2.4)** Public object storage | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.5.a (2.5)** Malware attacks: Ransomware; Trojan; Worm; Spyware; Adware; Virus; Rootkit; Keylogger; Logic bomb; Fileless malware | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.5.b (2.5)** Physical attacks: Tailgating; Shoulder surfing; Skimming; Forced entry | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.5.c (2.5)** Network attacks: Distributed denial of service (DDoS); Protocol downgrade; Rogue; Sniffing; Spoofing; On-path; Domain Name System (DNS) attacks; Cache poisoning | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.5.d (2.5)** Social engineering attacks: Smishing; Vishing; Phishing; Whaling; Spear phishing; Quishing; Impersonation; Deepfake | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.5.e (2.5)** Indicators of compromise: Hash; Internet Protocol (IP) address; Domain; Malicious processes; File system artifacts; Timestamp; Log manipulation; Excessive resource consumption; Plaintext strings; Account lockout; Impossible travel; Concurrent sessions | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.5.f (2.5)** Application attacks: Injection; Buffer overflow; Replay; Privilege escalation; Forgery; Directory traversal | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.5.g (2.5)** Credential attacks: Password spraying; Brute force; User enumeration; Replay; Multifactor authentication (MFA) bypass | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.a (2.6)** Model manipulation | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.b (2.6)** Poisoning | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.c (2.6)** Prompt injection | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.d (2.6)** Data loss | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.e (2.6)** Bias | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.f (2.6)** Explainability | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.g (2.6)** Hallucinations | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.h (2.6)** Jailbreaking | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.i (2.6)** Evasion | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.j (2.6)** Privacy | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.k (2.6)** Ethical considerations | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.l (2.6)** Session hijacking | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **2.6.m (2.6)** Code execution | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **2.4.h (2.4)** Operating system (OS)-based | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.i (2.4)** Virtualization | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.j (2.4)** Zero-day | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.k (2.4)** Cryptographic vulnerabilities | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.l (2.4)** Unmanaged/stale credentials | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.m (2.4)** Rogue devices | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.n (2.4)** Shadow IT | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.o (2.4)** Wireless and low-powered communications | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.p (2.4)** Large language models (LLMs) | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.q (2.4)** Identity providers | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.r (2.4)** Mobile devices | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.s (2.4)** Misconfiguration | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.t (2.4)** Public repositories | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.4.u (2.4)** Public object storage | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.5.a (2.5)** Malware attacks: Ransomware; Trojan; Worm; Spyware; Adware; Virus; Rootkit; Keylogger; Logic bomb; Fileless malware | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.5.b (2.5)** Physical attacks: Tailgating; Shoulder surfing; Skimming; Forced entry | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.5.c (2.5)** Network attacks: Distributed denial of service (DDoS); Protocol downgrade; Rogue; Sniffing; Spoofing; On-path; Domain Name System (DNS) attacks; Cache poisoning | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.5.d (2.5)** Social engineering attacks: Smishing; Vishing; Phishing; Whaling; Spear phishing; Quishing; Impersonation; Deepfake | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.5.e (2.5)** Indicators of compromise: Hash; Internet Protocol (IP) address; Domain; Malicious processes; File system artifacts; Timestamp; Log manipulation; Excessive resource consumption; Plaintext strings; Account lockout; Impossible travel; Concurrent sessions | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.5.f (2.5)** Application attacks: Injection; Buffer overflow; Replay; Privilege escalation; Forgery; Directory traversal | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.5.g (2.5)** Credential attacks: Password spraying; Brute force; User enumeration; Replay; Multifactor authentication (MFA) bypass | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.a (2.6)** Model manipulation | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.b (2.6)** Poisoning | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.c (2.6)** Prompt injection | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.d (2.6)** Data loss | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.e (2.6)** Bias | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.f (2.6)** Explainability | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.g (2.6)** Hallucinations | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.h (2.6)** Jailbreaking | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.i (2.6)** Evasion | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.j (2.6)** Privacy | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.k (2.6)** Ethical considerations | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.l (2.6)** Session hijacking | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
+| **2.6.m (2.6)** Code execution | [02-threats-vulnerabilities-and-mitigations](security/comptia-security-plus/02-threats-vulnerabilities-and-mitigations/README.md) | 3 (FIA) | 22 | ✅ |
 
 ### 3.0 Security Architecture
 
@@ -1985,19 +1985,19 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **3.3.c (3.3)** Data classifications: Sensitive; Secret; Critical; Confidential; Public; Top secret; Restricted | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
 | **3.3.d (3.3)** Methods used to secure data: Masking; Hashing; Filtering; Tokenization; Encryption; Data transpose; Deidentification; Obfuscation | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 4 (FIA) | 22 | ✅ |
 | **3.3.e (3.3)** Data protection roles: Data owner; Data custodian; Data steward; Data operator; Data controller; Data subprocessor | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
-| **3.3.f (3.3)** Data handling: Endpoints; Marking and labeling; Geofencing; Data location; Data placement | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.3.g (3.3)** Data management life cycle: Creation; Management; Distribution; Retention; Disposal | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.3.h (3.3)** Data compliance: Standards; Health data; Personal information; Financial; Child/minor data; Intellectual property; Legal data | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.a (3.4)** Site considerations: Hot; Cold; Warm; Environmental | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.b (3.4)** Platform diversity: Vendor platform; Hardware; Virtualization | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.c (3.4)** Redundancy strategies and solutions: Load balancing; Clustering; Autoscaling; High availability; Multicloud systems; Power [Uninterruptible power supply (UPS), Redundant power supply (RPS), Power generator, Surge protector] | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.d (3.4)** Storage | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.e (3.4)** Backups: Retention; Immutability; Scope; Restoration testing | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.f (3.4)** Testing: Failover; Simulation; Parallel processing | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.g (3.4)** Disaster recovery | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.h (3.4)** Business continuity | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.i (3.4)** Capacity planning | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **3.4.j (3.4)** Recovery metrics: Recovery time objective (RTO); Recovery point objective (RPO); Mean time to repair (MTTR); Mean time between failures (MTBF) | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **3.3.f (3.3)** Data handling: Endpoints; Marking and labeling; Geofencing; Data location; Data placement | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.3.g (3.3)** Data management life cycle: Creation; Management; Distribution; Retention; Disposal | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.3.h (3.3)** Data compliance: Standards; Health data; Personal information; Financial; Child/minor data; Intellectual property; Legal data | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.a (3.4)** Site considerations: Hot; Cold; Warm; Environmental | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.b (3.4)** Platform diversity: Vendor platform; Hardware; Virtualization | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.c (3.4)** Redundancy strategies and solutions: Load balancing; Clustering; Autoscaling; High availability; Multicloud systems; Power [Uninterruptible power supply (UPS), Redundant power supply (RPS), Power generator, Surge protector] | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.d (3.4)** Storage | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.e (3.4)** Backups: Retention; Immutability; Scope; Restoration testing | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.f (3.4)** Testing: Failover; Simulation; Parallel processing | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.g (3.4)** Disaster recovery | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.h (3.4)** Business continuity | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.i (3.4)** Capacity planning | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
+| **3.4.j (3.4)** Recovery metrics: Recovery time objective (RTO); Recovery point objective (RPO); Mean time to repair (MTTR); Mean time between failures (MTBF) | [03-security-architecture](security/comptia-security-plus/03-security-architecture/README.md) | 3 (FIA) | 22 | ✅ |
 
 ### 4.0 Security Operations
 
@@ -2018,7 +2018,7 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **4.1.m (4.1)** Network access control: Captive portals; 802.1X; Endpoint posture/compliance | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.1.n (4.1)** Repositories: Secrets scanning | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.1.o (4.1)** Application security: Input validation; Secure cookies; Static code analysis; Code signing | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
-| **4.1.p (4.1)** Email security: Domain-based Message Authentication, Reporting, and Conformance (DMARC); Sender Policy Framework (SPF); DomainKeys Identified Mail (DKIM); Brand Indicators for Message Identification (BIMI) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 21 | ✅ |
+| **4.1.p (4.1)** Email security: Domain-based Message Authentication, Reporting, and Conformance (DMARC); Sender Policy Framework (SPF); DomainKeys Identified Mail (DKIM); Brand Indicators for Message Identification (BIMI) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.1.q (4.1)** Operating systems security: Group Policy; Security-enhanced Linux (SELinux) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.2.a (4.2)** Asset management life cycle | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.2.b (4.2)** Planning/scoping | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
@@ -2032,44 +2032,44 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **4.3.d (4.3)** Verification | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.3.e (4.3)** Reporting: Internal; External [Bounty program, Responsible disclosure policies] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
 | **4.4.a (4.4)** Monitoring computing resources: Systems; Application; Infrastructure | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
-| **4.4.b (4.4)** Activities: Log aggregation; Alerting; Scanning; Archiving; Reporting; Alert tuning | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.4.c (4.4)** Tools: Benchmarks; Agents/agentless; Security information and event management (SIEM); Antivirus; DLP; Vulnerability scanners; Orchestration; Packet analyzer | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.4.d (4.4)** Protocols: NetFlow; Simple Network Management Protocol (SNMP); syslog; Security Content Automation Protocol (SCAP) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.4.e (4.4)** Automated alerts | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.4.f (4.4)** Port mirroring | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.4.g (4.4)** Dashboards | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.4.h (4.4)** Network management systems | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.5.a (4.5)** Provisioning/deprovisioning user accounts | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.5.b (4.5)** Permissions assignments and implications | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.5.c (4.5)** Identity proofing | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.5.d (4.5)** Federation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.5.e (4.5)** Single sign-on (SSO): Security Assertions Markup Language (SAML); Lightweight Directory Access Protocol (LDAP); Open authorization (OAuth) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.5.f (4.5)** Account types: User; Privileged [Global, Local]; Service; Third-party; Emergency access | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.5.g (4.5)** MFA: Hard token; Soft token; Biometrics; One-time password (OTP); Backup code | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.5.h (4.5)** Access control models: Rule-based; Role-based; Time-based; Mandatory; Discretionary; Just-in-time | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.5.i (4.5)** Access management: Authentication; Policies [Logical/technical, Administrative/business] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.5.j (4.5)** Access review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.5.k (4.5)** Password concepts: Passkey; Password managers; Passwordless; Password best practices [Length, Complexity, Reuse, Expiration, Age, Compromised credential monitoring, Account auditing, Policy report] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.6.a (4.6)** Use cases of automation and scripting: User provisioning; Resource provisioning; Desired state management; Anomaly detection; Ticket management | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.6.b (4.6)** Considerations: Guardrails; Automation logic; Process engineering; Complexity; Financial; Process risks; Deployment | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.6.c (4.6)** AI: Capabilities [Agentic, Chatbot, Predictive analysis, AI-augmented baselines] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.6.d (4.6)** Intended outcomes: Efficiency/time saving; Enforcing baselines; Continuous improvements; Productivity improvements; Reduced downtime; Increased proactivity | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.6.e (4.6)** SecOps: Continuous integration and continuous deployment (CI/CD) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.6.f (4.6)** Workflows: Automation; Integrations | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.7.a (4.7)** Preparation: Training; Testing; Tabletop exercises; Playbooks; Simulation; Roles | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.7.b (4.7)** Identification: Detection; Internal advisory; External advisory; Threat hunting | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.7.c (4.7)** Investigation: Digital forensics; Chain of custody; E-discovery; Preservation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.7.d (4.7)** Containment: Quarantine/isolation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.7.e (4.7)** Negotiation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.7.f (4.7)** Eradication/recovery | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.7.g (4.7)** Notification/external reporting: Stakeholders; Customers; Law enforcement; Mandatory | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.7.h (4.7)** Post-incident: Lessons learned; Root cause analysis; Post-incident reporting (PIR) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.8.a (4.8)** Log and trace data types: Access and accounting [Logical, Physical]; Device; Server; Application; Authentication; Communication; Audit; Endpoint; Network; Metadata | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.8.b (4.8)** Data sources: Vulnerability scans; Automated reports; NetFlow/Internet Protocol Flow Information Export (IPFIX); Surveillance footage; Security tools; Dashboards; Packet captures | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **4.8.c (4.8)** File/log integrity | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.8.d (4.8)** System image: Memory dump; Bit-level copy; Snapshot | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.8.e (4.8)** Stakeholders: Human Resources (HR); Accounts; Legal | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **4.8.f (4.8)** Log-parsing techniques | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
+| **4.4.b (4.4)** Activities: Log aggregation; Alerting; Scanning; Archiving; Reporting; Alert tuning | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.4.c (4.4)** Tools: Benchmarks; Agents/agentless; Security information and event management (SIEM); Antivirus; DLP; Vulnerability scanners; Orchestration; Packet analyzer | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.4.d (4.4)** Protocols: NetFlow; Simple Network Management Protocol (SNMP); syslog; Security Content Automation Protocol (SCAP) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.4.e (4.4)** Automated alerts | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.4.f (4.4)** Port mirroring | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.4.g (4.4)** Dashboards | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.4.h (4.4)** Network management systems | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.5.a (4.5)** Provisioning/deprovisioning user accounts | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.5.b (4.5)** Permissions assignments and implications | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.5.c (4.5)** Identity proofing | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.5.d (4.5)** Federation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.5.e (4.5)** Single sign-on (SSO): Security Assertions Markup Language (SAML); Lightweight Directory Access Protocol (LDAP); Open authorization (OAuth) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.5.f (4.5)** Account types: User; Privileged [Global, Local]; Service; Third-party; Emergency access | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.5.g (4.5)** MFA: Hard token; Soft token; Biometrics; One-time password (OTP); Backup code | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.5.h (4.5)** Access control models: Rule-based; Role-based; Time-based; Mandatory; Discretionary; Just-in-time | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.5.i (4.5)** Access management: Authentication; Policies [Logical/technical, Administrative/business] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.5.j (4.5)** Access review | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.5.k (4.5)** Password concepts: Passkey; Password managers; Passwordless; Password best practices [Length, Complexity, Reuse, Expiration, Age, Compromised credential monitoring, Account auditing, Policy report] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.6.a (4.6)** Use cases of automation and scripting: User provisioning; Resource provisioning; Desired state management; Anomaly detection; Ticket management | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.6.b (4.6)** Considerations: Guardrails; Automation logic; Process engineering; Complexity; Financial; Process risks; Deployment | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.6.c (4.6)** AI: Capabilities [Agentic, Chatbot, Predictive analysis, AI-augmented baselines] | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.6.d (4.6)** Intended outcomes: Efficiency/time saving; Enforcing baselines; Continuous improvements; Productivity improvements; Reduced downtime; Increased proactivity | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.6.e (4.6)** SecOps: Continuous integration and continuous deployment (CI/CD) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.6.f (4.6)** Workflows: Automation; Integrations | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.7.a (4.7)** Preparation: Training; Testing; Tabletop exercises; Playbooks; Simulation; Roles | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.7.b (4.7)** Identification: Detection; Internal advisory; External advisory; Threat hunting | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.7.c (4.7)** Investigation: Digital forensics; Chain of custody; E-discovery; Preservation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.7.d (4.7)** Containment: Quarantine/isolation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.7.e (4.7)** Negotiation | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.7.f (4.7)** Eradication/recovery | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.7.g (4.7)** Notification/external reporting: Stakeholders; Customers; Law enforcement; Mandatory | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.7.h (4.7)** Post-incident: Lessons learned; Root cause analysis; Post-incident reporting (PIR) | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.8.a (4.8)** Log and trace data types: Access and accounting [Logical, Physical]; Device; Server; Application; Authentication; Communication; Audit; Endpoint; Network; Metadata | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.8.b (4.8)** Data sources: Vulnerability scans; Automated reports; NetFlow/Internet Protocol Flow Information Export (IPFIX); Surveillance footage; Security tools; Dashboards; Packet captures | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
+| **4.8.c (4.8)** File/log integrity | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.8.d (4.8)** System image: Memory dump; Bit-level copy; Snapshot | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.8.e (4.8)** Stakeholders: Human Resources (HR); Accounts; Legal | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 3 (FIA) | 22 | ✅ |
+| **4.8.f (4.8)** Log-parsing techniques | [04-security-operations](security/comptia-security-plus/04-security-operations/README.md) | 4 (FIA) | 22 | ✅ |
 
 ### 5.0 Security Program Management and Oversight
 
@@ -2095,18 +2095,18 @@ Status: **current** · Source: [https://lecbyo.files.cmp.optimizely.com/download
 | **5.4.b (5.4)** Compliance monitoring: Attestations; Acknowledgements | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.4.c (5.4)** Consequences of non-compliance: Reputational damage; Financial; Legal; Contractual; Sanctions; Loss of license | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
 | **5.4.d (5.4)** Privacy: Right to be forgotten; Opt-in or opt-out; Data correction; Processing restrictions; Processing prevention; Controller vs. processor; Ownership | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
-| **5.4.e (5.4)** Legal compliance: Legal hold; Legal orders; Data retention requirements | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.5.a (5.5)** Data gathering: Sampling; Questionnaires/surveys; Interviews; Assertion; Reference sources [MITRE ATT&CK, Cyber Kill Chain, Diamond Model of Intrusion Analysis] | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **5.5.b (5.5)** Scoping: Audit charter; Frequency | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.5.c (5.5)** Engagement types: Gap analysis; Internal [Compliance, Audit committee, Self-assessments]; External [Examinations, Assessments, Regulatory, Independent third-party audits]; Benchmarking | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **5.5.d (5.5)** Penetration testing: Known environment; Unknown environment; Partially known environment; Physical; Offensive; Defensive; Integrated; Reconnaissance [Passive, Active] | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.5.e (5.5)** Frameworks and standards: Industry-based standards; International standards; Region-specific standards | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **5.5.f (5.5)** Functional testing | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 0 | 🟡 needs questions |
-| **5.5.g (5.5)** Behavioral testing | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.6.a (5.6)** Types of training: Initial/onboarding; Ongoing; Targeted; Corrective | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.6.b (5.6)** Delivery mechanisms: Learning management system (LMS); Self-service portals; One-to-one; One-to-many | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.6.c (5.6)** Reporting and monitoring of effectiveness: Metrics; Managerial reports; Personnel behavior risk scoring | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
-| **5.6.d (5.6)** Common training topics: Social engineering; Emerging security topics; Password and credential management; Remote work/teleworking/hybrid; BYOD; Business email compromise (BEC); Removable media and cables; Situational awareness; Operational security | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 0 | 🟡 needs questions |
+| **5.4.e (5.4)** Legal compliance: Legal hold; Legal orders; Data retention requirements | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.5.a (5.5)** Data gathering: Sampling; Questionnaires/surveys; Interviews; Assertion; Reference sources [MITRE ATT&CK, Cyber Kill Chain, Diamond Model of Intrusion Analysis] | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 22 | ✅ |
+| **5.5.b (5.5)** Scoping: Audit charter; Frequency | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.5.c (5.5)** Engagement types: Gap analysis; Internal [Compliance, Audit committee, Self-assessments]; External [Examinations, Assessments, Regulatory, Independent third-party audits]; Benchmarking | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 22 | ✅ |
+| **5.5.d (5.5)** Penetration testing: Known environment; Unknown environment; Partially known environment; Physical; Offensive; Defensive; Integrated; Reconnaissance [Passive, Active] | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.5.e (5.5)** Frameworks and standards: Industry-based standards; International standards; Region-specific standards | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 22 | ✅ |
+| **5.5.f (5.5)** Functional testing | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 4 (FIA) | 22 | ✅ |
+| **5.5.g (5.5)** Behavioral testing | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.6.a (5.6)** Types of training: Initial/onboarding; Ongoing; Targeted; Corrective | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.6.b (5.6)** Delivery mechanisms: Learning management system (LMS); Self-service portals; One-to-one; One-to-many | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.6.c (5.6)** Reporting and monitoring of effectiveness: Metrics; Managerial reports; Personnel behavior risk scoring | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 22 | ✅ |
+| **5.6.d (5.6)** Common training topics: Social engineering; Emerging security topics; Password and credential management; Remote work/teleworking/hybrid; BYOD; Business email compromise (BEC); Removable media and cables; Situational awareness; Operational security | [05-security-program-management-and-oversight](security/comptia-security-plus/05-security-program-management-and-oversight/README.md) | 3 (FIA) | 23 | ✅ |
 
 <a id="devasc-200-901-v11"></a>
 

@@ -26,7 +26,7 @@ flowchart LR
 |---|---|---|---|---|
 | 1 | Cisco CCST Cybersecurity (exam 100-160) | [ccst-cybersecurity-100-160](../certifications/ccst-cybersecurity-100-160.yaml) | Absolute beginners, help-desk and junior support staff | [In progress — start here](ccst-cybersecurity/README.md) |
 | 2 | Cisco CCNA Cybersecurity, exam 200-201 CCNACBR v1.2 (formerly CyberOps Associate) | [ccnacbr-200-201-v1.2](../certifications/ccnacbr-200-201-v1.2.yaml) | Junior SOC analysts | [Complete](ccna-cybersecurity/README.md) |
-| 3 | CompTIA Security+ SY0-801 | [comptia-security-plus-sy0-801](../certifications/comptia-security-plus-sy0-801.yaml) | Security administrators, vendor-neutral baseline | [In progress](comptia-security-plus/README.md) |
+| 3 | CompTIA Security+ SY0-801 | [comptia-security-plus-sy0-801](../certifications/comptia-security-plus-sy0-801.yaml) | Security administrators, vendor-neutral baseline | [Complete](comptia-security-plus/README.md) |
 | 4 | Cisco CCNP Security core, exam 350-701 SCOR v2.0 | [scor-350-701-v2.0](../certifications/scor-350-701-v2.0.yaml) | Network security engineers | Planned |
 | Vendor | Fortinet NSE 4 (FortiOS 7.6), Fortinet NSE 7 Secure Networking 7.6, Sophos Firewall support | [fortinet-nse4](../certifications/fortinet-nse4-fortios-7.6.yaml), [fortinet-nse7](../certifications/fortinet-nse7-secure-networking-7.6.yaml), [sophos](../certifications/sophos-firewall-network-support.yaml) | Firewall administrators | Planned (firewalls track) |
 
