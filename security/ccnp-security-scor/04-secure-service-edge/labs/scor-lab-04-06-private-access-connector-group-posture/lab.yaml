@@ -1,0 +1,63 @@
+id: scor-lab-04-06-private-access-connector-group-posture
+title: "Secure Private Access in production: redundant connector group, internal DNS, device posture, identity and a 5-fault outage"
+track: security
+module: ccnp-security-scor/04-secure-service-edge
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 4.1 Describe Security Service Edge (SSE) and Secure Access Service Edge (SASE)"
+  - "CCNP Security SCOR 350-701 v2.0: 4.3 Configure Cisco Secure Access Secure Private Access"
+objectives:
+  - "scor-350-701-v2.0:4.1"
+  - "scor-350-701-v2.0:4.3"
+scope: exam
+platforms: [gns3, cml, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco IOSv 15.9 for R1 (edge + internal DNS) and ISP (CML reference platform image or your own licensed image)"
+  - "Ubuntu Server 24.04 (free) for APP1, CONN-A, CONN-B (WireGuard, nginx stream module), ZTNA-EDGE (nginx, oauth2-proxy 7.x, chrony) and IDP (Keycloak 25+)"
+  - "Ubuntu 24.04 desktop containers (free) for CL1 (managed, with a device certificate) and CL2 (BYOD, no certificate)"
+  - "Optional: a Cisco Secure Access trial or dCloud demo, if available to you, for connector group monitoring and endpoint requirements"
+summary: >-
+  Run private access like production: two outbound connectors in one connector group behind a load-balancing edge,
+  internal name resolution for private resources, a managed-device certificate as the endpoint requirement and group
+  authorisation from the IdP. Then restore service after five faults - public resolver on a connector, stale resource
+  port, posture not enforced, clock skew and a group-path mismatch - with an answer key and a measured success ratio.
+nodes:
+  - {name: R1, type: router, image: "IOSv 15.9", config: configs/final/R1.cfg, role: "DC edge + internal DNS"}
+  - {name: ISP, type: router, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Internet + NTP"}
+  - {name: APP1, type: server, image: "Ubuntu Server 24.04 (nginx :8080)", role: "Private app 10.0.100.80"}
+  - name: CONN-A
+    type: server
+    image: "Ubuntu Server 24.04 (WireGuard + nginx)"
+    config: configs/final/CONN-A-nginx-stream.conf
+    role: "Connector 10.0.100.21"
+  - name: CONN-B
+    type: server
+    image: "Ubuntu Server 24.04 (WireGuard + nginx)"
+    config: configs/final/CONN-B-nginx-stream.conf
+    role: "Connector 10.0.100.22"
+  - name: ZTNA-EDGE
+    type: server
+    image: "Ubuntu Server 24.04 (oauth2-proxy)"
+    config: configs/final/ZTNA-EDGE-nginx.conf
+    role: "Edge 198.51.100.10"
+  - {name: IDP, type: server, image: "Ubuntu Server 24.04 (Keycloak)", role: "OIDC IdP 198.51.100.20"}
+  - {name: CL1, type: workstation, image: "Ubuntu 24.04 desktop container", config: scripts/ztna_probe.sh, role: "Managed laptop 192.0.2.50"}
+  - {name: CL2, type: workstation, image: "Ubuntu 24.04 desktop container", role: "BYOD 192.0.2.60"}
+  - {name: SW-DC, type: switch, image: "GNS3 Ethernet switch / CML unmanaged switch", role: "DC LAN"}
+  - {name: SW-CLOUD, type: switch, image: "GNS3 Ethernet switch / CML unmanaged switch", role: "Cloud LAN"}
+  - {name: SW-USERS, type: switch, image: "GNS3 Ethernet switch / CML unmanaged switch", role: "Remote users"}
+links:
+  - {a: "R1:GigabitEthernet0/0", b: "ISP:GigabitEthernet0/0", subnet: "203.0.113.0/30"}
+  - {a: "R1:GigabitEthernet0/1", b: "SW-DC:port1", subnet: "10.0.100.0/24"}
+  - {a: "APP1:eth0", b: "SW-DC:port2", subnet: "10.0.100.0/24"}
+  - {a: "CONN-A:eth0", b: "SW-DC:port3", subnet: "10.0.100.0/24"}
+  - {a: "CONN-B:eth0", b: "SW-DC:port4", subnet: "10.0.100.0/24"}
+  - {a: "ISP:GigabitEthernet0/1", b: "SW-CLOUD:port1", subnet: "198.51.100.0/24"}
+  - {a: "ZTNA-EDGE:eth0", b: "SW-CLOUD:port2", subnet: "198.51.100.0/24"}
+  - {a: "IDP:eth0", b: "SW-CLOUD:port3", subnet: "198.51.100.0/24"}
+  - {a: "ISP:GigabitEthernet0/2", b: "SW-USERS:port1", subnet: "192.0.2.0/24"}
+  - {a: "CL1:eth0", b: "SW-USERS:port2", subnet: "192.0.2.0/24"}
+  - {a: "CL2:eth0", b: "SW-USERS:port3", subnet: "192.0.2.0/24"}
