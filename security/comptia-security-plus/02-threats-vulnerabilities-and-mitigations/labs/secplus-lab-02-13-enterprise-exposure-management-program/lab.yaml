@@ -1,0 +1,52 @@
+id: secplus-lab-02-13-enterprise-exposure-management-program
+title: "Enterprise exposure-management program: multi-site inventory, EASM, cloud and supplier posture, exceptions and remediation waves"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 300
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.1.b Vulnerabilities (CVSS, exploitability, exposure)"
+  - "CompTIA Security+ SY0-801: 2.3 Threat vectors (supply chain, network, wireless, IoT/OT, cloud)"
+  - "CompTIA Security+ SY0-801: 2.4 Explain various types of vulnerabilities"
+objectives:
+  - "comptia-security-plus-sy0-801:2.1.b"
+  - "comptia-security-plus-sy0-801:2.3.f"
+  - "comptia-security-plus-sy0-801:2.3.i"
+  - "comptia-security-plus-sy0-801:2.3.l"
+  - "comptia-security-plus-sy0-801:2.3.m"
+  - "comptia-security-plus-sy0-801:2.3.o"
+  - "comptia-security-plus-sy0-801:2.4.a"
+  - "comptia-security-plus-sy0-801:2.4.b"
+  - "comptia-security-plus-sy0-801:2.4.c"
+  - "comptia-security-plus-sy0-801:2.4.d"
+  - "comptia-security-plus-sy0-801:2.4.e"
+  - "comptia-security-plus-sy0-801:2.4.h"
+  - "comptia-security-plus-sy0-801:2.4.i"
+  - "comptia-security-plus-sy0-801:2.4.j"
+  - "comptia-security-plus-sy0-801:2.4.k"
+  - "comptia-security-plus-sy0-801:2.4.l"
+  - "comptia-security-plus-sy0-801:2.4.m"
+  - "comptia-security-plus-sy0-801:2.4.n"
+  - "comptia-security-plus-sy0-801:2.4.o"
+  - "comptia-security-plus-sy0-801:2.4.q"
+  - "comptia-security-plus-sy0-801:2.4.r"
+  - "comptia-security-plus-sy0-801:2.4.s"
+  - "comptia-security-plus-sy0-801:2.4.t"
+  - "comptia-security-plus-sy0-801:2.4.u"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) with Python 3.10+ (standard library only)"
+  - "Optional: Greenbone/OpenVAS Community Edition and nmap (free) to produce real findings for lab-owned VMs"
+summary: >-
+  Run a quarterly exposure review for HQ, a branch, a plant and a cloud account: merge the asset inventory, scanner
+  findings, external attack-surface scans, cloud/SaaS/supplier posture and the risk-acceptance register; score
+  residual risk, catch an expired exception and a stale external scan, build remediation waves with SLA dates, and
+  repair an inherited configuration with six faults that hide 6 of 21 items and misattribute a finding to the wrong site.
+nodes:
+  - {name: VMGT, type: workstation, image: "Ubuntu 24.04 + Python 3", role: "Vulnerability management host 10.2.99.70", config: scripts/exposure_program.py}
+  - {name: SW1, type: switch, image: "Hypervisor internal network", role: "Management segment"}
+links:
+  - {a: "VMGT:eth0", b: "SW1:port1", subnet: "10.2.99.0/24"}
