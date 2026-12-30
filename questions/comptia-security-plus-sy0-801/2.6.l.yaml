@@ -1,0 +1,557 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.6.l
+questions:
+- id: comptia-security-plus-sy0-801-2.6.l-q0001
+  difficulty: easy
+  type: single
+  question: In the context of AI applications, what does session hijacking involve?
+  choices:
+  - id: A
+    text: Taking over another user's AI session or token to see or steer it
+    explanation: Correct. The attacker acts within someone else's session.
+  - id: B
+    text: Closing a chatbot window on a shared computer so that the next user starts with a fresh conversation
+    explanation: Incorrect. Good practice.
+  - id: C
+    text: Training a model on a new dataset
+    explanation: Incorrect. Not session-related.
+  - id: D
+    text: Translating chat output
+    explanation: Incorrect. Not session-related.
+  answer:
+  - A
+  explanation: Hijacked AI sessions can reveal conversation history and connected data.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0002
+  difficulty: easy
+  type: single
+  question: Why are AI chat sessions valuable targets for hijacking?
+  choices:
+  - id: A
+    text: They may hold sensitive history and tool access
+    explanation: Correct. Sessions carry data and capabilities.
+  - id: B
+    text: AI sessions never use authentication
+    explanation: Incorrect. Many do.
+  - id: C
+    text: Sessions cannot be reused
+    explanation: Incorrect. Tokens can be replayed.
+  - id: D
+    text: AI sessions contain only public marketing text that the company has already published on its website
+    explanation: Incorrect. Often not true.
+  answer:
+  - A
+  explanation: Agent sessions may hold OAuth tokens for email, files and other services.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0003
+  difficulty: easy
+  type: single
+  question: Which control reduces the risk of stolen AI session tokens being reused?
+  choices:
+  - id: A
+    text: Sharing tokens between users
+    explanation: Incorrect. Breaks isolation.
+  - id: B
+    text: Sending tokens in URLs
+    explanation: Incorrect. Leaks in logs and referrers.
+  - id: C
+    text: Tokens that never expire, so users do not need to log in again after their first successful sign-in
+    explanation: Incorrect. Increases exposure.
+  - id: D
+    text: Short-lived tokens bound to the device or client
+    explanation: Correct. Limits replay windows and use elsewhere.
+  answer:
+  - D
+  explanation: Token binding and conditional access reduce reuse from other devices.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0004
+  difficulty: easy
+  type: single
+  question: A user leaves an AI assistant logged in on a shared kiosk. What session risk results?
+  choices:
+  - id: A
+    text: No risk, since AI sessions store nothing
+    explanation: Incorrect. They often store history.
+  - id: B
+    text: The next person can see history and act as the user
+    explanation: Correct. The session stays usable.
+  - id: C
+    text: The kiosk will lock automatically in every case
+    explanation: Incorrect. Not guaranteed.
+  - id: D
+    text: The assistant will automatically recognize the new person by their typing style and log them out right away
+    explanation: Incorrect. Not reliable.
+  answer:
+  - B
+  explanation: Use idle timeouts and clear sessions on shared devices.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0005
+  difficulty: easy
+  type: single
+  question: Which cookie attributes help protect AI web app session cookies?
+  choices:
+  - id: A
+    text: Secure, HttpOnly and SameSite
+    explanation: Correct. Limit exposure to scripts, cleartext and cross-site use.
+  - id: B
+    text: Storing the session ID in the page title
+    explanation: Incorrect. Exposes it.
+  - id: C
+    text: Setting a cookie expiry of ten years so the user never has to sign in to the AI app again on that device
+    explanation: Incorrect. Increases risk.
+  - id: D
+    text: Disabling HTTPS
+    explanation: Incorrect. Exposes cookies.
+  answer:
+  - A
+  explanation: These are standard session management protections.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0006
+  difficulty: easy
+  type: single
+  question: Which event should trigger re-authentication in an AI assistant connected to business data?
+  choices:
+  - id: A
+    text: Asking a general knowledge question
+    explanation: Incorrect. Low risk.
+  - id: B
+    text: Accessing a highly sensitive connector or action
+    explanation: Correct. Step-up checks protect high-risk use.
+  - id: C
+    text: Changing the assistant's theme from light mode to dark mode in the user settings panel
+    explanation: Incorrect. Low risk.
+  - id: D
+    text: Opening a new chat tab
+    explanation: Incorrect. Usually low risk.
+  answer:
+  - B
+  explanation: Step-up authentication limits the value of hijacked sessions.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0007
+  difficulty: medium
+  type: multiple
+  question: An analyst reviews the AI assistant log in the exhibit. Which TWO conclusions are best supported? (Choose two.)
+  exhibit: |
+    AI assistant access log - user d.lee
+    Time    Session ID   Source IP        Device          Action
+    09:02   s-7a1c       192.0.2.15       corp laptop     login (MFA)
+    09:40   s-7a1c       198.51.100.77    unknown/Linux   export conversation history
+    09:41   s-7a1c       198.51.100.77    unknown/Linux   connector: read SharePoint "Finance"
+  choices:
+  - id: A
+    text: The same session ID is used from a new IP and device
+    explanation: Correct. Suggests token theft and reuse.
+  - id: B
+    text: The attacker accessed history and finance data
+    explanation: Correct. Shows impact.
+  - id: C
+    text: The activity is normal for d.lee
+    explanation: Incorrect. Device and IP changed mid-session.
+  - id: D
+    text: d.lee logged in again with MFA at 09:40
+    explanation: Incorrect. No new login.
+  - id: E
+    text: The session expired at 09:02
+    explanation: Incorrect. It stayed active.
+  answer:
+  - A
+  - B
+  explanation: Revoke the session, reset credentials, check the laptop for infostealers and review data accessed.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO controls best detect or prevent hijacking of AI assistant sessions? (Choose two.)
+  choices:
+  - id: A
+    text: Disabling sign-in logs
+    explanation: Incorrect. Removes visibility.
+  - id: B
+    text: Binding sessions to compliant managed devices
+    explanation: Correct. Stolen tokens fail elsewhere.
+  - id: C
+    text: Alerting when a session's IP or device changes
+    explanation: Correct. Detects reuse from another client.
+  - id: D
+    text: Allowing session IDs in URLs
+    explanation: Incorrect. Leaks tokens.
+  - id: E
+    text: Long-lived tokens that never expire
+    explanation: Incorrect. Increases risk.
+  answer:
+  - B
+  - C
+  explanation: Conditional access policies can enforce device compliance per session.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0009
+  difficulty: medium
+  type: single
+  question: An AI app caches responses and, due to a bug, shows one user's conversation titles to another user. Which issue
+    is this?
+  choices:
+  - id: A
+    text: Evasion
+    explanation: Incorrect. Not described.
+  - id: B
+    text: Data poisoning
+    explanation: Incorrect. Not described.
+  - id: C
+    text: Session isolation failure, causing cross-user data exposure
+    explanation: Correct. Sessions mix between users.
+  - id: D
+    text: A hallucination where the model invented conversation titles that did not exist for any user
+    explanation: Incorrect. Titles were real.
+  answer:
+  - C
+  explanation: Test caching layers for per-user isolation.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0010
+  difficulty: medium
+  type: single
+  question: Infostealer malware on a user's laptop copies browser cookies, including an AI service session. Why might MFA
+    not stop the attacker?
+  choices:
+  - id: A
+    text: Infostealers disable MFA on the server
+    explanation: Incorrect. Not typical.
+  - id: B
+    text: MFA codes are stored in cookies
+    explanation: Incorrect. Not typical.
+  - id: C
+    text: The stolen cookie is already authenticated
+    explanation: Correct. Session cookies bypass the MFA step.
+  - id: D
+    text: MFA only protects AI services on mobile phones and does not work for any browser-based login at all
+    explanation: Incorrect. Not true.
+  answer:
+  - C
+  explanation: Token protection, device binding and short sessions reduce this risk.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0011
+  difficulty: medium
+  type: single
+  question: An AI agent framework uses predictable session IDs for tool connections. Which attack does this enable?
+  choices:
+  - id: A
+    text: Bias in outputs
+    explanation: Incorrect. Not related.
+  - id: B
+    text: Data poisoning of training data
+    explanation: Incorrect. Not related.
+  - id: C
+    text: Guessing IDs to inject into or read other sessions
+    explanation: Correct. Predictable IDs allow takeover.
+  - id: D
+    text: Making the agent faster by skipping the authentication step when it connects to trusted tools
+    explanation: Incorrect. Not an attack.
+  answer:
+  - C
+  explanation: Use long, random session identifiers and do not use them as authentication on their own.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0012
+  difficulty: medium
+  type: single
+  question: Which logout behavior best protects AI assistant sessions?
+  choices:
+  - id: A
+    text: Hiding the chat window
+    explanation: Incorrect. Session stays active.
+  - id: B
+    text: Invalidating the session on the server at logout
+    explanation: Correct. Prevents reuse of old tokens.
+  - id: C
+    text: Changing the user's display name
+    explanation: Incorrect. Not logout.
+  - id: D
+    text: Only deleting the cookie in the browser while keeping the session valid on the server for later use
+    explanation: Incorrect. Token remains usable.
+  answer:
+  - B
+  explanation: Also revoke refresh tokens for connected services.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0013
+  difficulty: medium
+  type: single
+  question: A browser extension with access to all pages reads the AI chat page and sends conversation content to a third
+    party. What kind of risk is this?
+  choices:
+  - id: A
+    text: A denial of service
+    explanation: Incorrect. Not described.
+  - id: B
+    text: A hallucination by the AI model that made up the conversation content before it was sent anywhere
+    explanation: Incorrect. Not described.
+  - id: C
+    text: Model inversion
+    explanation: Incorrect. Not described.
+  - id: D
+    text: Session data theft through an over-privileged extension
+    explanation: Correct. The extension sees session content.
+  answer:
+  - D
+  explanation: Manage extensions with allow lists in managed browsers.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0014
+  difficulty: medium
+  type: single
+  question: Why should AI agents use separate, scoped tokens for each connected tool instead of one master token?
+  choices:
+  - id: A
+    text: Scoped tokens cannot be revoked
+    explanation: Incorrect. They can.
+  - id: B
+    text: One master token is always harder to steal because it is longer than a set of scoped tokens
+    explanation: Incorrect. Length is not the issue.
+  - id: C
+    text: Separate tokens make the agent forget conversations
+    explanation: Incorrect. Not related.
+  - id: D
+    text: A hijacked token then exposes only one tool's scope
+    explanation: Correct. Limits blast radius.
+  answer:
+  - D
+  explanation: Least privilege applies to tokens as well as accounts.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0015
+  difficulty: medium
+  type: single
+  question: An attacker tricks a user into opening a link that sets a known session ID in the AI app, then waits for the user
+    to log in. Which attack is this?
+  choices:
+  - id: A
+    text: Session fixation
+    explanation: Correct. The attacker fixes the session ID in advance.
+  - id: B
+    text: Jailbreaking
+    explanation: Incorrect. Different.
+  - id: C
+    text: Session timeout that occurs when the user leaves the AI app idle for longer than the configured time
+    explanation: Incorrect. Normal behavior.
+  - id: D
+    text: Prompt injection
+    explanation: Incorrect. Different.
+  answer:
+  - A
+  explanation: Issue a new session ID after login to prevent fixation.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0016
+  difficulty: medium
+  type: single
+  question: Which monitoring signal best indicates session hijacking in an enterprise AI service?
+  choices:
+  - id: A
+    text: A user rating an answer
+    explanation: Incorrect. Normal.
+  - id: B
+    text: A user starting a new conversation in the morning after a meeting with their manager
+    explanation: Incorrect. Normal.
+  - id: C
+    text: Impossible travel within one session
+    explanation: Correct. The same session cannot be in two places.
+  - id: D
+    text: A model version update
+    explanation: Incorrect. Normal.
+  answer:
+  - C
+  explanation: Correlate AI service logs with identity provider logs.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO design choices reduce cross-user session leakage in a multi-tenant AI chatbot? (Choose two.)
+  choices:
+  - id: A
+    text: A single shared conversation memory for all users
+    explanation: Incorrect. Mixes data.
+  - id: B
+    text: Isolation tests in CI for conversations and memory
+    explanation: Correct. Catches regressions early.
+  - id: C
+    text: Including user and tenant IDs in cache keys
+    explanation: Correct. Prevents serving one user's data to another.
+  - id: D
+    text: Reusing session IDs across tenants
+    explanation: Incorrect. Breaks isolation.
+  - id: E
+    text: Disabling authentication to simplify caching
+    explanation: Incorrect. Removes identity.
+  answer:
+  - B
+  - C
+  explanation: A real cache bug in a popular chatbot briefly exposed other users' conversation titles.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0018
+  difficulty: hard
+  type: single
+  question: An AI agent stores long-term "memory" across sessions. An attacker who briefly hijacks a session adds a false
+    memory instructing the agent to send future summaries to an external address. Why is this dangerous?
+  choices:
+  - id: A
+    text: Memories are read-only
+    explanation: Incorrect. Not in this design.
+  - id: B
+    text: The hijack persists after the session ends
+    explanation: Correct. Memory carries the attacker's change forward.
+  - id: C
+    text: External addresses cannot receive email
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Agent memory is wiped every second, so the change has no effect on future sessions at all
+    explanation: Incorrect. Not true here.
+  answer:
+  - B
+  explanation: Let users review memory, and require confirmation for outbound actions.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0019
+  difficulty: hard
+  type: single
+  question: A security team wants to protect AI assistant sessions from token theft by infostealers. Which approach is most
+    effective?
+  choices:
+  - id: A
+    text: Hardware-backed token binding plus compliant devices
+    explanation: Correct. Stolen tokens cannot be used elsewhere.
+  - id: B
+    text: Asking users to clear their browser history manually at the end of every working day before going home
+    explanation: Incorrect. Unreliable and incomplete.
+  - id: C
+    text: Allowing access from any device
+    explanation: Incorrect. Weakens control.
+  - id: D
+    text: Increasing session length to reduce logins
+    explanation: Incorrect. Increases exposure.
+  answer:
+  - A
+  explanation: Endpoint protection to prevent infostealers is also essential.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0020
+  difficulty: hard
+  type: single
+  question: During an investigation, the team finds a hijacked AI session used to query HR data through a connector. Which
+    response steps should be taken first?
+  choices:
+  - id: A
+    text: Wait to see if the attacker returns
+    explanation: Incorrect. Delays containment.
+  - id: B
+    text: Revoke the session and connector tokens, then assess data accessed
+    explanation: Correct. Contain, then scope impact.
+  - id: C
+    text: Delete the AI assistant's logs so the HR data access is no longer visible to anyone who reviews them
+    explanation: Incorrect. Destroys evidence.
+  - id: D
+    text: Disable all AI tools company-wide without investigation
+    explanation: Incorrect. Overreaction before scoping.
+  answer:
+  - B
+  explanation: Notification obligations may apply if personal data was exposed.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0021
+  difficulty: hard
+  type: single
+  question: Which statement about session hijacking in AI systems is most accurate?
+  choices:
+  - id: A
+    text: AI sessions never store data
+    explanation: Incorrect. Many do.
+  - id: B
+    text: Hijacking only affects mobile apps
+    explanation: Incorrect. Affects web and agents too.
+  - id: C
+    text: Session hijacking is impossible in AI systems because every prompt is authenticated separately with MFA
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Classic session risks apply, and agents' tokens and memory raise the impact
+    explanation: Correct. AI adds capabilities to sessions.
+  answer:
+  - D
+  explanation: Apply standard session management plus AI-specific controls.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.l-q0022
+  difficulty: hard
+  type: single
+  question: An organization connects an AI agent to email using OAuth with offline access. The refresh token is stolen from
+    the agent's server. Which control most limits impact?
+  choices:
+  - id: A
+    text: Disabling token revocation
+    explanation: Incorrect. Prevents containment.
+  - id: B
+    text: Storing tokens in a public repository
+    explanation: Incorrect. Exposes them.
+  - id: C
+    text: Minimal scopes, refresh token rotation and monitored revocation
+    explanation: Correct. Limits use and enables quick revocation.
+  - id: D
+    text: Granting the agent full mailbox and calendar permissions for all users so that it never needs to ask again
+    explanation: Incorrect. Increases impact.
+  answer:
+  - C
+  explanation: Protect agent servers like any system holding credentials.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  - https://genai.owasp.org/llm-top-10/
+  source: original
