@@ -1,0 +1,16 @@
+{
+  "plan": "ERP - replica failover",
+  "rto_target_minutes": 60,
+  "pre_post_minutes": 6,
+  "groups": {
+    "Application": {"depends_on": ["Database"], "mode": "sequence", "critical": true},
+    "Database": {"depends_on": [], "mode": "sequence", "critical": true},
+    "Web": {"depends_on": ["Application"], "mode": "parallel", "max_parallel": 2}
+  },
+  "machines": [
+    {"name": "DB01", "group": "Database", "minutes": 14},
+    {"name": "APP01", "group": "Application", "minutes": 11},
+    {"name": "WEB01", "group": "Web", "minutes": 8},
+    {"name": "WEB02", "group": "Web", "minutes": 9}
+  ]
+}

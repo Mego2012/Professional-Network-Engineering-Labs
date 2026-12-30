@@ -1,0 +1,93 @@
+id: vro-lab-08-03-dr-drill-custom-scripts-and-clean-room
+title: Orchestrated DR Drill - Custom Scripts, Scheduled Tests, Failover-Failback-Commit with Measured RTO and RPO, Report Templates and Clean Room
+track: veeam
+module: 08-recovery-orchestrator
+difficulty: expert
+estimated_time_minutes: 420
+level: advanced
+requirements:
+  - "Everything from lab 08-02 (VRO01, vSphere with VCSA01/ESX01/ESX02, VBRDR01, plan ERP - replica failover, DataLab VL-DR)"
+  - "VBR v13 on VBR01 at HQ with the Orchestrator agent (lab 08-01) owning a second replica job RJ-ERP-HQ for the clean-room scenario"
+  - "Microsoft Word (Office 2010 SP2 or later) on ADM01 for inline report template editing - or skip Part D step 13 and only read the template variables"
+  - "RSAT DNS Server tools on VBRDR01 for Update-DrDnsRecord.ps1; Python 3.10 or later on ADM01 for rto_evidence.py"
+  - "Orchestrator evaluation or NFR licence (VDP Premium) still valid"
+exam_mapping:
+  - >-
+    VMCE+ course Veeam Data Platform: Scale, Automate, Secure - configuration, recovery essentials, orchestrator
+    plans, application grouping, VBR integration, monitoring and testing, real-world usage, customisations and
+    extensions (course outline, not exam objectives; confirm on veeam.com)
+objectives:
+  - "veeam-vmce-plus:3.1"
+  - "veeam-vmce-plus:3.2"
+  - "veeam-vmce-plus:3.3"
+  - "veeam-vmce-plus:3.4"
+  - "veeam-vmce-plus:3.5"
+  - "veeam-vmce-plus:3.6"
+  - "veeam-vmce-plus:3.7"
+scope: exam
+platforms: [vmware-workstation, hyper-v, gns3]
+validation_status: static-review
+summary: >-
+  Extend the ERP plan with a PowerShell custom script that updates DNS using parameter variables and test-mode
+  awareness, and a Veeam Job Actions step; schedule weekly DataLab tests with malware scanning; clone and brand the
+  report template; delegate the plan to an operators scope; run a real failover to the DR site, measure RTO and RPO
+  with a tested evidence script, undo or fail back and commit; then fail over a second plan while the production backup
+  server is down using the Clean Room role, and close with an audit report pack.
+nodes:
+  - name: RTR01
+    type: router
+    image: "Ubuntu Server 24.04 LTS with IP forwarding (WAN simulator)"
+    role: "Routes HQ 10.0.100.0/24 (10.0.100.1) and DR 10.1.100.0/24 (10.1.100.1)"
+  - name: VRO01
+    type: server
+    image: "Windows Server 2025 Standard evaluation with Veeam Recovery Orchestrator 13"
+    role: "Orchestrator - 10.0.100.66"
+  - name: VCSA01
+    type: server
+    image: "VMware vCenter Server Appliance 8 (evaluation or VMUG Advantage)"
+    role: "vCenter - 10.0.100.67"
+  - name: ESX01
+    type: server
+    image: "VMware ESXi 8 nested (DB01, APP01, WEB01, WEB02)"
+    role: "HQ ESXi host - 10.0.100.68"
+  - name: ESX02
+    type: server
+    image: "VMware ESXi 8 nested (replicas, virtual lab VL-DR)"
+    role: "DR ESXi host - 10.1.100.68"
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13 and the Orchestrator agent"
+    role: "HQ backup server (RJ-ERP-HQ) - 10.0.100.40"
+  - name: VBRDR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13, Orchestrator agent, RSAT DNS"
+    role: "DR backup server, Clean Room role - 10.1.100.40"
+    config: scripts/Update-DrDnsRecord.ps1
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: ADM01
+    type: workstation
+    image: "Windows 11 Enterprise evaluation with Microsoft Word and Python 3"
+    role: "Admin workstation - 10.0.100.30"
+    config: scripts/rto_evidence.py
+  - name: LAB-SW
+    type: switch
+    image: "Virtual switch / port group HQ"
+    role: "HQ segment 10.0.100.0/24"
+  - name: DR-SW
+    type: switch
+    image: "Virtual switch / port group DR"
+    role: "DR segment 10.1.100.0/24"
+links:
+  - {a: "RTR01:eth0", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "ADM01:Ethernet", b: "LAB-SW:port9", subnet: "10.0.100.0/24"}
+  - {a: "VRO01:Ethernet", b: "LAB-SW:port22", subnet: "10.0.100.0/24"}
+  - {a: "VCSA01:Ethernet", b: "LAB-SW:port23", subnet: "10.0.100.0/24"}
+  - {a: "ESX01:vmnic0", b: "LAB-SW:port24", subnet: "10.0.100.0/24"}
+  - {a: "RTR01:eth1", b: "DR-SW:port1", subnet: "10.1.100.0/24"}
+  - {a: "VBRDR01:Ethernet", b: "DR-SW:port2", subnet: "10.1.100.0/24"}
+  - {a: "ESX02:vmnic0", b: "DR-SW:port5", subnet: "10.1.100.0/24"}

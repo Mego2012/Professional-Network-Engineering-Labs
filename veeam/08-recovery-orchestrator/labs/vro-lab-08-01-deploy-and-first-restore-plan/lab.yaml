@@ -1,0 +1,68 @@
+id: vro-lab-08-01-deploy-and-first-restore-plan
+title: Deploy Veeam Recovery Orchestrator 13 - Scopes, Roles, MFA, VBR Agent, Hyper-V Recovery Location and a First Restore Plan
+track: veeam
+module: 08-recovery-orchestrator
+difficulty: intermediate
+estimated_time_minutes: 210
+level: fundamentals
+requirements:
+  - >-
+    Veeam Recovery Orchestrator 13 ISO from veeam.com with the free 30-day Veeam Data Platform Premium evaluation or
+    an NFR licence (Orchestrator needs VDP Premium, or VDP Advanced with Orchestrator licences; there is no Community
+    Edition)
+  - "Veeam Backup & Replication v13 on VBR01 with a Hyper-V backup job protecting APP01 and DB01 (modules 01-03)"
+  - "Windows Server 2025 evaluation (180-day, free) for VRO01; Windows 11 Enterprise evaluation for ADM01"
+  - "A TOTP authenticator app (Microsoft or Google Authenticator); lab SMTP relay or drop folder"
+exam_mapping:
+  - >-
+    VMCE+ course Veeam Data Platform: Scale, Automate, Secure - configuration, recovery essentials, orchestrator
+    plans, VBR integration, monitoring and testing (course outline, not exam objectives; confirm on veeam.com)
+objectives:
+  - "veeam-vmce-plus:3.1"
+  - "veeam-vmce-plus:3.2"
+  - "veeam-vmce-plus:3.3"
+  - "veeam-vmce-plus:3.4"
+  - "veeam-vmce-plus:3.5"
+  - "veeam-vmce-plus:3.6"
+  - "veeam-vmce-plus:3.7"
+scope: exam
+platforms: [hyper-v, vmware-workstation, gns3]
+validation_status: static-review
+summary: >-
+  Check the deployment limits, install Orchestrator 13 on VRO01 (embedded Veeam ONE, SQL Server Express, PostgreSQL),
+  run the initial configuration, create a scope with Plan Author and Plan Operator users, enable MFA, deploy the
+  Orchestrator agent to VBR01, build a Hyper-V recovery location with an isolated network mapping, create a two-group
+  restore plan with RTO/RPO targets, run a readiness check, publish the Plan Definition report and restore the
+  application into the isolated network.
+nodes:
+  - name: VRO01
+    type: server
+    image: "Windows Server 2025 Standard evaluation with Veeam Recovery Orchestrator 13 (SQL Server Express and PostgreSQL from setup)"
+    role: "Orchestrator server and Web UI :9898 - 10.0.100.66"
+    config: scripts/Test-VroPrerequisites.ps1
+  - name: VBR01
+    type: server
+    image: "Windows Server 2025 Standard with Veeam Backup & Replication v13"
+    role: "Backup server with Orchestrator agent - 10.0.100.40"
+  - name: HV01
+    type: server
+    image: "Windows Server 2025 Datacenter evaluation with Hyper-V (APP01, DB01; private switch RECOVERY-ISO)"
+    role: "Hyper-V host and recovery target - 10.0.100.41"
+  - name: DC01
+    type: server
+    image: "Windows Server 2025 Standard, domain controller corp.example.com"
+    role: "AD DS / DNS - 10.0.100.10"
+  - name: ADM01
+    type: workstation
+    image: "Windows 11 Enterprise evaluation, member of corp.example.com"
+    role: "Browser for the Orchestrator UI - 10.0.100.30"
+  - name: LAB-SW
+    type: switch
+    image: "Hyper-V private virtual switch"
+    role: "Server segment 10.0.100.0/24"
+links:
+  - {a: "VBR01:Ethernet", b: "LAB-SW:port1", subnet: "10.0.100.0/24"}
+  - {a: "HV01:Ethernet", b: "LAB-SW:port2", subnet: "10.0.100.0/24"}
+  - {a: "DC01:Ethernet", b: "LAB-SW:port3", subnet: "10.0.100.0/24"}
+  - {a: "ADM01:Ethernet", b: "LAB-SW:port9", subnet: "10.0.100.0/24"}
+  - {a: "VRO01:Ethernet", b: "LAB-SW:port22", subnet: "10.0.100.0/24"}
