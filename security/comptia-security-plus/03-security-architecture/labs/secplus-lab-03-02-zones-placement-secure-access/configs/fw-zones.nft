@@ -1,0 +1,24 @@
+# FW01 zone policy (Security+ lab 03-02). Zones by interface:
+#   vpn (wg0, 10.0.200.0/24)  outside (203.0.113.0/24)  dmz (10.0.50.0/24)  inside (10.0.10.0/24 users, 10.0.100.0/24 servers)  mgmt (10.0.99.0/24)
+table inet fw {
+    chain forward {
+        type filter hook forward priority filter; policy drop;          # fail closed: nothing matches -> drop
+        ct state established,related accept
+        ct state invalid drop
+        iifname "o-out" oifname "o-dmz" tcp dport { 80, 443 } accept comment "Internet -> DMZ web only"
+        iifname "o-dmz" oifname "o-srv" ip daddr 10.0.100.20 tcp dport 5432 accept comment "web -> db only"
+        iifname "o-usr" oifname "o-dmz" tcp dport { 80, 443 } accept comment "users -> web"
+        iifname "o-usr" oifname "o-out" accept comment "users -> Internet"
+        iifname "o-mgt" accept comment "management reaches every zone (SSH, monitoring)"
+        iifname "wg0" oifname "o-dmz" tcp dport 443 accept comment "VPN users -> web"
+        iifname "wg0" ip daddr 10.0.99.5 tcp dport 22 accept comment "VPN admins -> bastion only"
+        counter log prefix "fw-drop " drop
+    }
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related accept
+        iif "lo" accept
+        iifname "o-mgt" tcp dport 22 accept comment "FW management only from mgmt zone (out-of-band)"
+        iifname "o-out" udp dport 51820 accept comment "WireGuard remote access"
+    }
+}

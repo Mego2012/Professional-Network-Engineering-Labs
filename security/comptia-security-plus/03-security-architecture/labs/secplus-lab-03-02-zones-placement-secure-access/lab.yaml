@@ -1,0 +1,37 @@
+id: secplus-lab-03-02-zones-placement-secure-access
+title: Security Zones, Device Placement, Attack Surface, Failure Modes and Secure Remote Access
+track: security
+module: comptia-security-plus/03-security-architecture
+difficulty: beginner
+estimated_time_minutes: 120
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 3.2 Given a scenario, manage the security architecture to best protect the infrastructure"
+objectives:
+  - "comptia-security-plus-sy0-801:3.2.a"
+  - "comptia-security-plus-sy0-801:3.2.b"
+  - "comptia-security-plus-sy0-801:3.2.c"
+  - "comptia-security-plus-sy0-801:3.2.e"
+level: fundamentals
+requirements:
+  - "Ubuntu Server 24.04 LTS VM (free) with nftables, iproute2, Python 3 and netcat-openbsd"
+  - "Optional: second Linux VM with wireguard-tools and openssh-client; openssh-server on the lab VM"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, physical]
+validation_status: static-review
+summary: >-
+  Build six zones in network namespaces behind an nftables firewall, place web, database, users and management,
+  measure and reduce the attack surface, compare fail-open and fail-closed behaviour, and add WireGuard split-tunnel
+  remote access, bastion-based out-of-band management and chrooted SFTP file transfer.
+nodes:
+  - {name: FW01, type: firewall, image: "Ubuntu 24.04 network namespace (nftables)", role: "Zone firewall", config: configs/fw-zones.nft}
+  - {name: INET, type: cloud, image: "Network namespace", role: "Internet host 203.0.113.50"}
+  - {name: WEB, type: server, image: "Network namespace", role: "DMZ web 10.0.50.10"}
+  - {name: DB, type: server, image: "Network namespace", role: "Database 10.0.100.20"}
+  - {name: USER, type: workstation, image: "Network namespace", role: "Staff PC 10.0.10.50"}
+  - {name: MGMT, type: workstation, image: "Network namespace", role: "Management 10.0.99.10", config: scripts/zones_lab.sh}
+links:
+  - {a: "FW01:o-out", b: "INET:eth0", subnet: "203.0.113.0/24"}
+  - {a: "FW01:o-dmz", b: "WEB:eth0", subnet: "10.0.50.0/24"}
+  - {a: "FW01:o-srv", b: "DB:eth0", subnet: "10.0.100.0/24"}
+  - {a: "FW01:o-usr", b: "USER:eth0", subnet: "10.0.10.0/24"}
+  - {a: "FW01:o-mgt", b: "MGMT:eth0", subnet: "10.0.99.0/24"}
