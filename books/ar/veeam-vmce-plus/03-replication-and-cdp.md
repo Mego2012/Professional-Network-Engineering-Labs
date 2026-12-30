@@ -39,6 +39,7 @@
 | ما يحميه | VMs على vSphere | Workloads متنوعة: افتراضية وفعلية وسحابية تعمل بـ Windows Server أو Linux مدعوم |
 | آلية الالتقاط | **I/O filter** عبر vSphere APIs for I/O Filtering (VAIO) يُثبت على الـ Clusters من خلال vCenter، بلا Snapshots | **Veeam CDP Agent Service** و**Veeam CDP Volume Filter Driver** داخل نظام التشغيل |
 | الهدف | Host أو Cluster في vSphere | Host أو Cluster في vSphere |
+| أنظمة المصدر | لا يهم نظام الـ Guest | في الإصدار 13.0.1 أنظمة Windows Server 2016 إلى 2025 (64-bit) فقط؛ وتضيف وثائق v13 الأحدث (13.1 فما بعد) توزيعات Linux بنواة 5.10 فأحدث، مثل RHEL وRocky وAlma 9.x و10.x وUbuntu LTS، وغيرها تجريبية. راجع جدول الدعم لبنائك بالضبط |
 
 المكونات: الـ Backup Server (تعمل عليه خدمة **Veeam CDP Coordinator Service**، وتوصي Veeam بوضعه في موقع الهدف)، و**CDP proxies** في جهتي المصدر والهدف، والـ Hosts. وتُعرّف الحماية بـ **CDP policy**: الـ RPO من **ثانيتين** كحد أدنى (والقيمة المثلى لا تقل عن 15 ثانية) إلى **60 دقيقة** كحد أقصى؛ ونقاط **قصيرة المدى** متسقة على مستوى الأعطال (Crash-consistent) تُحفظ في سجل لمدة أقصاها **168 ساعة (7 أيام)**؛ ونقاط **طويلة المدى** دورية يمكن أن تكون متسقة مع التطبيقات إن فُعّل الـ AAP. ولا توجد CDP على مستوى الـ Hypervisor لـ Hyper-V؛ أفضل RPO لـ VM على Hyper-V هو Replication متكرر بالدقائق، أو Universal CDP على مستوى نظام تشغيل الـ Guest إذا كان الهدف vSphere.
 
@@ -187,9 +188,12 @@ flowchart TD
 ونسجل في وثيقة التصميم الـ RPO والـ RTO المقاسين في آخر تمرين، لا المأمولين فقط. ويمكن استخراج دليل الـ RPO الفعلي:
 
 ```powershell
-Get-VBRJob | Where-Object { $_.JobType -in 'Backup','Replica' } |
-  Select-Object Name, JobType, @{n='LastEnd';e={$_.FindLastSession().EndTime}}
-Get-VBRCDPPolicy | Select-Object Name, IsEnabled
+# آخر جلسة ناجحة لكل Job (Backup وReplication) من سجل الجلسات
+Get-VBRBackupSession | Where-Object { $_.Result -eq 'Success' } |
+  Group-Object JobName | ForEach-Object {
+    $_.Group | Sort-Object EndTime -Descending | Select-Object -First 1 JobName, EndTime }
+# سياسات CDP؛ افحص الخصائص المتاحة في بنائك بـ Get-Member قبل اختيار أعمدة بعينها
+Get-VBRCDPPolicy | Select-Object Name
 ```
 
 #### الأخطاء الشائعة
