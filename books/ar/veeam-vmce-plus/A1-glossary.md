@@ -161,7 +161,7 @@
 | Replica mapping / seeding | ربط الـ Job بـ VM موجودة / بناء الـ Replica من Backup منقول | [1.7](03-replication-and-cdp.md#topic-1.7) |
 | Restore Operator | دور الاستعادة في VBR، ودور باسم مماثل في Enterprise Manager | [1.10](04-resilience-and-security.md#topic-1.10) |
 | Restore scope | نطاق ما يستعيد منه دور في Enterprise Manager | [1.15](06-operations.md#topic-1.15) |
-| Reverse incremental | سلسلة آخر نقطة فيها Full؛ لا تتوافق مع الـ Immutability وموسومة Deprecated في وثائق v13 | [1.4](02-backup-jobs.md#topic-1.4) |
+| Reverse incremental | سلسلة آخر نقطة فيها Full؛ لا تتوافق مع الـ Immutability وهي Deprecated في وثائق v13 | [1.4](02-backup-jobs.md#topic-1.4) |
 | RPO / RTO | أقصى فقد مقبول للبيانات / أقصى زمن توقف مقبول | [1.1](01-strategy-and-components.md#topic-1.1) |
 
 <a id="gl-s"></a>
