@@ -1,0 +1,37 @@
+id: scor-lab-02-03-ngfw-access-control-ips
+title: NGFW Fundamentals - Deployment Models, Access Control, Security Intelligence, AVC, URL, Malware and Intrusion Prevention (FTD and Open Source)
+track: security
+module: ccnp-security-scor/02-network-security
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "Cisco 350-701 SCOR v2.0 — 2.1 network security solutions and deployment models providing IPS and firewall capabilities"
+  - "Cisco 350-701 SCOR v2.0 — 2.8 access control policies, AVC, URL filtering, malware protection and intrusion prevention on FTD"
+objectives:
+  - "scor-350-701-v2.0:2.1"
+  - "scor-350-701-v2.0:2.8"
+level: fundamentals
+requirements:
+  - "Open-source path (fully runnable): one Linux VM (Ubuntu 24.04, root) with iproute2, nftables, python3, curl, suricata 7 and python3-scapy"
+  - "Topology nodes are Linux stand-ins (free); FW1 runs nftables and Suricata - the same design runs on one VM with network namespaces"
+  - "Cisco path (optional): FTDv 7.4+ replaces FW1 and an FMCv 7.4+ on the management network, both under the evaluation licence"
+  - "FTDv needs about 4 vCPU/8 GB and FMCv about 4 vCPU/28-32 GB RAM (check the current Cisco sizing guide)"
+  - "4 nodes - fits CML-Free (run FMCv outside CML)"
+scope: exam
+platforms: [gns3, cml, eve-ng, virtualbox, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Compare firewall/IPS deployment models (routed, transparent, inline set, inline tap, passive; HA and clustering),
+  then build a zone-based access control policy with a Security Intelligence block list on nftables in Linux network
+  namespaces (8/8 policy tests pass) and test intrusion rules offline with Suricata on a synthetic pcap (5 alerts, no
+  false positives). Repeat the design on FTD with FMC: prefilter, SI, ACP rules with AVC and URL categories, file
+  policy for malware and an intrusion policy, and read the connection and intrusion events.
+nodes:
+  - {name: FW1, type: firewall, image: "Ubuntu 24.04 (nftables + Suricata; FTDv optional)", role: "Routed NGFW stand-in", config: configs/nftables/fw-zones.nft}
+  - {name: INSIDE-PC, type: workstation, image: "Ubuntu 24.04", role: "Client 10.0.10.10"}
+  - {name: DMZ-WEB, type: server, image: "Ubuntu 24.04 (nginx)", role: "Web server 172.16.100.10"}
+  - {name: OUTSIDE, type: workstation, image: "Ubuntu 24.04 (python3-scapy)", role: "Internet host 203.0.113.10 (+198.51.100.66)"}
+links:
+  - {a: "FW1:eth0", b: "OUTSIDE:eth0", subnet: "203.0.113.0/24"}
+  - {a: "FW1:eth1", b: "INSIDE-PC:eth0", subnet: "10.0.10.0/24"}
+  - {a: "FW1:eth2", b: "DMZ-WEB:eth0", subnet: "172.16.100.0/24"}

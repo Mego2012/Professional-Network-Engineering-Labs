@@ -1,0 +1,40 @@
+#!/usr/sbin/nft -f
+# FW - zone-based stateful policy that mirrors an FTD access control policy (open-source path).
+# Zones: inside (veth-in, 10.0.10.0/24), dmz (veth-dmz, 172.16.100.0/24), outside (veth-out, 203.0.113.0/24)
+flush ruleset
+
+table inet acp {
+    # "Security Intelligence" block list - fed by threat intelligence (module 01 labs)
+    set ti_block {
+        type ipv4_addr
+        flags interval
+        elements = { 198.51.100.66, 192.0.2.128/25 }
+    }
+    set dmz_web {
+        type ipv4_addr
+        elements = { 172.16.100.10 }
+    }
+
+    chain prefilter {
+        type filter hook forward priority -10; policy accept;
+        ip saddr @ti_block counter log prefix "SI-BLOCK " drop
+        ip daddr @ti_block counter log prefix "SI-BLOCK " drop
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+        ct state established,related counter accept
+        ct state invalid counter drop
+        # rule 1: inside -> DMZ web (HTTP/HTTPS) - inspected by the IPS (queue to Suricata in lab part B)
+        iifname "veth-in" oifname "veth-dmz" ip daddr @dmz_web tcp dport { 80, 443 } counter accept comment "R1 inside-to-dmz-web"
+        # rule 2: inside -> outside web and DNS
+        iifname "veth-in" oifname "veth-out" tcp dport { 80, 443 } counter accept comment "R2 inside-to-internet-web"
+        iifname "veth-in" oifname "veth-out" udp dport 53 counter accept comment "R2 inside-to-internet-dns"
+        # rule 3: outside -> DMZ HTTPS only (published service)
+        iifname "veth-out" oifname "veth-dmz" ip daddr @dmz_web tcp dport 443 counter accept comment "R3 publish-https"
+        # rule 4: DMZ may not initiate to inside (lateral movement)
+        iifname "veth-dmz" oifname "veth-in" counter log prefix "DMZ-TO-INSIDE " drop
+        # default action: block with logging (FTD: default action Block + log at end of connection)
+        counter log prefix "ACP-DEFAULT " drop
+    }
+}

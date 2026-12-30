@@ -1,0 +1,6 @@
+# Lab IPS rules (original, for the lab's synthetic traffic only). sid range 9900000-9900099 is lab-local.
+alert http any any -> $HOME_NET any (msg:"LAB SQL injection attempt in URI"; flow:established,to_server; http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; classtype:web-application-attack; sid:9900001; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB path traversal in URI"; flow:established,to_server; http.uri.raw; content:"../"; classtype:web-application-attack; sid:9900002; rev:1;)
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB suspicious user-agent beacon"; flow:established,to_server; http.user_agent; content:"lab-beacon/"; classtype:trojan-activity; sid:9900003; rev:1;)
+alert dns $HOME_NET any -> any any (msg:"LAB DNS query to TI-listed domain"; dns.query; content:"bad-lab-domain.example"; nocase; classtype:bad-unknown; sid:9900004; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB EICAR test string over HTTP"; flow:established; file.data; content:"EICAR-STANDARD-ANTIVIRUS-TEST-FILE"; classtype:policy-violation; sid:9900005; rev:1;)
