@@ -1,0 +1,559 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.5.c
+questions:
+- id: comptia-security-plus-sy0-801-2.5.c-q0001
+  difficulty: easy
+  type: single
+  question: Thousands of compromised devices flood a website with requests until it becomes unavailable. Which attack is this?
+  choices:
+  - id: A
+    text: Distributed denial of service (DDoS)
+    explanation: Correct. Many sources overwhelm the target.
+  - id: B
+    text: DNS cache poisoning of the company's internal resolver so users reach the wrong website
+    explanation: Incorrect. Different attack.
+  - id: C
+    text: Sniffing
+    explanation: Incorrect. Passive capture.
+  - id: D
+    text: Protocol downgrade
+    explanation: Incorrect. Forces weaker protocols.
+  answer:
+  - A
+  explanation: DDoS protection services, rate limiting and capacity planning reduce impact.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0002
+  difficulty: easy
+  type: single
+  question: Which attack places the attacker between two communicating parties to intercept or alter traffic?
+  choices:
+  - id: A
+    text: Tailgating
+    explanation: Incorrect. Physical.
+  - id: B
+    text: Logic bomb
+    explanation: Incorrect. Malware trigger.
+  - id: C
+    text: On-path (man-in-the-middle) attack
+    explanation: Correct. The attacker relays and can modify traffic.
+  - id: D
+    text: Brute force guessing of passwords against the login page from many IP addresses
+    explanation: Incorrect. Different attack.
+  answer:
+  - C
+  explanation: ARP spoofing, rogue access points and DNS manipulation can position an attacker on-path.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0003
+  difficulty: easy
+  type: single
+  question: An incident summary lists "sniffing" on a guest network segment. What activity does this describe?
+  choices:
+  - id: A
+    text: Capturing network traffic to read its contents
+    explanation: Correct. Passive interception.
+  - id: B
+    text: Guessing passwords
+    explanation: Incorrect. Credential attack.
+  - id: C
+    text: Planting malware in firmware
+    explanation: Incorrect. Different attack.
+  - id: D
+    text: Flooding a server with SYN packets until its connection table fills up and new users fail
+    explanation: Incorrect. That is a DoS.
+  answer:
+  - A
+  explanation: Encryption (TLS, SSH, IPsec) protects against sniffing.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0004
+  difficulty: easy
+  type: single
+  question: Which attack sends packets with a forged source IP address?
+  choices:
+  - id: A
+    text: Skimming
+    explanation: Incorrect. Card data theft.
+  - id: B
+    text: IP spoofing
+    explanation: Correct. The sender falsifies the source address.
+  - id: C
+    text: Shoulder surfing at a workstation in the office to see what someone types into a terminal
+    explanation: Incorrect. Physical observation.
+  - id: D
+    text: Watering hole
+    explanation: Incorrect. Web-based.
+  answer:
+  - B
+  explanation: Ingress and egress filtering (BCP 38) reduce spoofed traffic.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0005
+  difficulty: easy
+  type: single
+  question: A SOC report says a recursive resolver suffered "cache poisoning." What did the attacker do?
+  choices:
+  - id: A
+    text: Encrypting DNS queries
+    explanation: Incorrect. That is DoH/DoT.
+  - id: B
+    text: Deleting old log files from a DNS server to free up disk space for new zone files
+    explanation: Incorrect. Maintenance.
+  - id: C
+    text: Blocking DNS on port 53
+    explanation: Incorrect. Not poisoning.
+  - id: D
+    text: Inserting false records into a resolver's cache
+    explanation: Correct. Users are sent to attacker-controlled addresses.
+  answer:
+  - D
+  explanation: DNSSEC validation and randomized source ports reduce poisoning risk.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc4033
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0006
+  difficulty: easy
+  type: single
+  question: Which network attack tricks a client and server into using an older, weaker protocol version?
+  choices:
+  - id: A
+    text: Password spraying against many user accounts with a few common passwords each day
+    explanation: Incorrect. Credential attack.
+  - id: B
+    text: Protocol downgrade
+    explanation: Correct. Forces weaker security settings.
+  - id: C
+    text: Logic bomb
+    explanation: Incorrect. Malware.
+  - id: D
+    text: Tailgating
+    explanation: Incorrect. Physical.
+  answer:
+  - B
+  explanation: Disable weak protocol versions so there is nothing to downgrade to.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0007
+  difficulty: medium
+  type: multiple
+  question: The traffic summary in the exhibit shows web-01 becoming unreachable. Which TWO observations are best supported?
+    (Choose two.)
+  exhibit: |
+    Firewall/NetFlow summary - web-01 (198.51.100.10)
+    Time   Src IPs   Proto  Dst port  Packets/s  Notes
+    10:01  12        TCP    443       1,200      baseline
+    10:05  41,882    UDP    443       3,900,000  src ports random
+    10:06  42,105    UDP    123       2,100,000  responses from NTP servers, no matching requests
+  choices:
+  - id: A
+    text: A single insider downloading a large file
+    explanation: Incorrect. Not consistent with tens of thousands of sources.
+  - id: B
+    text: Normal backup traffic
+    explanation: Incorrect. Not consistent.
+  - id: C
+    text: DNS cache poisoning
+    explanation: Incorrect. Not shown.
+  - id: D
+    text: NTP amplification/reflection traffic
+    explanation: Correct. Unsolicited NTP responses indicate reflection.
+  - id: E
+    text: A volumetric DDoS from many sources
+    explanation: Correct. Tens of thousands of sources at millions of packets per second.
+  answer:
+  - D
+  - E
+  explanation: Engage the upstream provider or DDoS scrubbing service and filter unneeded UDP at the edge.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0008
+  difficulty: medium
+  type: single
+  question: Users on a LAN suddenly see certificate warnings for internal sites, and the switch shows many IPs mapped to one
+    MAC. What attack is likely?
+  choices:
+  - id: A
+    text: ARP spoofing for on-path interception
+    explanation: Correct. One MAC claiming many IPs plus certificate errors fits.
+  - id: B
+    text: A logic bomb
+    explanation: Incorrect. Not indicated.
+  - id: C
+    text: Skimming
+    explanation: Incorrect. Not network-based.
+  - id: D
+    text: A DDoS from the internet against the company's public DNS servers and web front end
+    explanation: Incorrect. Not consistent with LAN symptoms.
+  answer:
+  - A
+  explanation: Dynamic ARP Inspection and certificate validation help prevent and detect it.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0009
+  difficulty: medium
+  type: single
+  question: A rogue DHCP server hands out a malicious DNS server address. What attack does this enable?
+  choices:
+  - id: A
+    text: Physical access to the server room
+    explanation: Incorrect. Not the effect.
+  - id: B
+    text: Faster internet for all users
+    explanation: Incorrect. Not the effect.
+  - id: C
+    text: DNS redirection to attacker-controlled sites
+    explanation: Correct. Clients use the attacker's resolver.
+  - id: D
+    text: Strong encryption of all client traffic through a VPN tunnel controlled by the company
+    explanation: Incorrect. Not true.
+  answer:
+  - C
+  explanation: DHCP snooping blocks rogue DHCP offers from untrusted ports.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0010
+  difficulty: medium
+  type: multiple
+  question: Which TWO controls best mitigate on-path attacks on a corporate network? (Choose two.)
+  choices:
+  - id: A
+    text: Switch protections such as DHCP snooping and DAI
+    explanation: Correct. Block common LAN on-path techniques.
+  - id: B
+    text: Ignoring certificate warnings
+    explanation: Incorrect. Enables attacks.
+  - id: C
+    text: Disabling HTTPS to simplify inspection
+    explanation: Incorrect. Exposes data.
+  - id: D
+    text: Encrypted protocols with certificate validation
+    explanation: Correct. Intercepted traffic is unreadable and tampering is detected.
+  - id: E
+    text: Allowing Telnet for device management
+    explanation: Incorrect. Cleartext.
+  answer:
+  - A
+  - D
+  explanation: HSTS and mutual TLS add further protection.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0011
+  difficulty: medium
+  type: single
+  question: What is the main difference between a DoS and a DDoS attack?
+  choices:
+  - id: A
+    text: They are the same
+    explanation: Incorrect. They differ.
+  - id: B
+    text: DDoS uses many distributed sources; DoS uses one or few
+    explanation: Correct. Source count differs.
+  - id: C
+    text: DoS attacks steal data, while DDoS attacks only slow down the network for a short period
+    explanation: Incorrect. Both target availability.
+  - id: D
+    text: DDoS requires physical access
+    explanation: Incorrect. Not true.
+  answer:
+  - B
+  explanation: DDoS is harder to block by source IP because traffic comes from many places.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0012
+  difficulty: medium
+  type: single
+  question: An attacker strips HTTPS links to HTTP on a public Wi-Fi network so the victim's login goes in cleartext. Which
+    control prevents this for returning visitors?
+  choices:
+  - id: A
+    text: HTTP Strict Transport Security (HSTS)
+    explanation: Correct. Browsers refuse to use HTTP for the site.
+  - id: B
+    text: Using HTTP only
+    explanation: Incorrect. The problem itself.
+  - id: C
+    text: Disabling cookies
+    explanation: Incorrect. Breaks sessions and does not stop stripping.
+  - id: D
+    text: A longer password for the website account so the stripped login is harder to read
+    explanation: Incorrect. Still readable.
+  answer:
+  - A
+  explanation: HSTS preload lists protect even first visits.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0013
+  difficulty: medium
+  type: single
+  question: Which indicator best suggests DNS cache poisoning affected a company's resolver?
+  choices:
+  - id: A
+    text: A user mistyping a URL
+    explanation: Incorrect. User error.
+  - id: B
+    text: Slightly slower DNS responses during the morning peak when many users log in at once
+    explanation: Incorrect. Performance, not poisoning.
+  - id: C
+    text: Users resolve a known domain to an unexpected IP
+    explanation: Correct. Wrong answers from the resolver.
+  - id: D
+    text: A certificate expiring
+    explanation: Incorrect. Unrelated.
+  answer:
+  - C
+  explanation: Flush the cache, check resolver configuration and enable DNSSEC validation.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0014
+  difficulty: medium
+  type: single
+  question: A network IDS alerts on a SYN flood against a web server. What resource does this attack exhaust?
+  choices:
+  - id: A
+    text: The users' passwords
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: The DNS zone file
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: The server's half-open connection table
+    explanation: Correct. Incomplete handshakes fill the backlog.
+  - id: D
+    text: The server's TLS certificate validity period, which expires faster under load from many clients
+    explanation: Incorrect. Not true.
+  answer:
+  - C
+  explanation: SYN cookies and upstream filtering mitigate SYN floods.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0015
+  difficulty: medium
+  type: single
+  question: Which spoofing attack targets a switch's CAM table so that it floods traffic to all ports?
+  choices:
+  - id: A
+    text: Phishing
+    explanation: Incorrect. Different.
+  - id: B
+    text: MAC flooding
+    explanation: Correct. Overflowing the CAM table can make the switch act like a hub.
+  - id: C
+    text: DNS tunneling of data over TXT queries to an external domain owned by the attacker
+    explanation: Incorrect. Different attack.
+  - id: D
+    text: IP fragmentation
+    explanation: Incorrect. Different.
+  answer:
+  - B
+  explanation: Port security limits MAC addresses per port.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0016
+  difficulty: hard
+  type: single
+  question: A company's DNS provider is hit by a large DDoS, and the company's websites become unreachable even though its
+    own servers are fine. What resilience measure would have helped most?
+  choices:
+  - id: A
+    text: Secondary authoritative DNS with a different provider
+    explanation: Correct. Removes a single point of failure.
+  - id: B
+    text: Increasing the CPU of the company's own web servers so they can handle the DNS load directly
+    explanation: Incorrect. DNS resolution still fails.
+  - id: C
+    text: Disabling TLS
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Changing domain names daily
+    explanation: Incorrect. Impractical.
+  answer:
+  - A
+  explanation: Dependency mapping should include DNS, CDN and identity providers.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0017
+  difficulty: hard
+  type: multiple
+  question: Which TWO findings would most strongly indicate a protocol downgrade attack against an internal TLS service? (Choose
+    two.)
+  choices:
+  - id: A
+    text: Clients that support TLS 1.3 negotiating TLS 1.0
+    explanation: Correct. Unexpected old versions suggest interference.
+  - id: B
+    text: A server certificate renewed on schedule
+    explanation: Incorrect. Normal.
+  - id: C
+    text: Users logging in at 09:00
+    explanation: Incorrect. Normal.
+  - id: D
+    text: Handshakes failing then retrying with weaker suites
+    explanation: Correct. Forced fallback patterns.
+  - id: E
+    text: Normal TLS 1.3 sessions
+    explanation: Incorrect. Expected.
+  answer:
+  - A
+  - D
+  explanation: Disabling old versions and TLS fallback signaling (TLS_FALLBACK_SCSV) prevent downgrades.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0018
+  difficulty: hard
+  type: single
+  question: An attacker poisons DNS so a banking domain resolves to their server, but users see a browser certificate error
+    and most stop. What does this show?
+  choices:
+  - id: A
+    text: DNSSEC is not needed anymore
+    explanation: Incorrect. It still prevents poisoning.
+  - id: B
+    text: Certificate errors should be ignored
+    explanation: Incorrect. They protect users.
+  - id: C
+    text: DNS poisoning is harmless because browsers always fix DNS records automatically for users
+    explanation: Incorrect. Browsers do not fix DNS.
+  - id: D
+    text: TLS certificate validation can stop DNS-based on-path attacks
+    explanation: Correct. The attacker cannot present a valid certificate.
+  answer:
+  - D
+  explanation: Users who click through warnings remain at risk; HSTS prevents click-through.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0019
+  difficulty: hard
+  type: single
+  question: A sudden burst of DNS queries for long random subdomains of a company domain overwhelms its authoritative servers.
+    What attack is this?
+  choices:
+  - id: A
+    text: DNS cache poisoning that injects fake answers into the resolvers used by the company's employees
+    explanation: Incorrect. Different goal.
+  - id: B
+    text: A zone transfer request
+    explanation: Incorrect. Different.
+  - id: C
+    text: A typo by users
+    explanation: Incorrect. Not at this scale.
+  - id: D
+    text: A random subdomain (water torture) DNS DDoS
+    explanation: Correct. Unique names bypass caches and hit the authoritative server.
+  answer:
+  - D
+  explanation: Rate limiting, anycast and DDoS-protected DNS services mitigate this.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0020
+  difficulty: hard
+  type: single
+  question: Which approach best detects sniffing on a wired network?
+  choices:
+  - id: A
+    text: Relying on users to report slowness
+    explanation: Incorrect. Sniffing rarely causes slowness.
+  - id: B
+    text: Turning off all switch logging so attackers cannot see the logs while they capture network traffic
+    explanation: Incorrect. Removes visibility.
+  - id: C
+    text: Using Telnet for all management
+    explanation: Incorrect. Gives sniffers more to capture.
+  - id: D
+    text: Watching for promiscuous NICs, unexpected SPAN ports and ARP anomalies
+    explanation: Correct. Sniffing setups leave detectable traces.
+  answer:
+  - D
+  explanation: Encryption remains the primary defense because passive sniffing is hard to detect.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0021
+  difficulty: hard
+  type: single
+  question: A rogue access point on a corporate floor offers the same SSID and captures credentials. Which network attack
+    categories apply?
+  choices:
+  - id: A
+    text: Skimming
+    explanation: Incorrect. Physical card theft.
+  - id: B
+    text: Rogue device enabling on-path credential capture
+    explanation: Correct. The AP is rogue and sits on-path.
+  - id: C
+    text: Logic bomb
+    explanation: Incorrect. Not described.
+  - id: D
+    text: DDoS only, since the access point disrupts the legitimate network and nothing else happens
+    explanation: Incorrect. Credentials are captured.
+  answer:
+  - B
+  explanation: Use 802.1X with server certificate validation and WIPS.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.c-q0022
+  difficulty: hard
+  type: single
+  question: Which statement about spoofed-source DDoS reflection attacks is most accurate?
+  choices:
+  - id: A
+    text: Reflection attacks only use TCP connections that complete the full three-way handshake first
+    explanation: Incorrect. They rely on UDP without handshakes.
+  - id: B
+    text: Reflection attacks cannot amplify traffic
+    explanation: Incorrect. Many protocols amplify.
+  - id: C
+    text: Victims get replies from legitimate servers, so blocking by source is hard
+    explanation: Correct. Reflectors are real servers.
+  - id: D
+    text: Victims can always identify the attacker from source IPs
+    explanation: Incorrect. Sources are spoofed.
+  answer:
+  - C
+  explanation: Network operators reduce reflection by implementing source address validation and closing open resolvers and
+    NTP servers.
+  references:
+  - https://www.ncsc.gov.uk/collection/denial-service-dos-guidance-collection
+  - https://attack.mitre.org/techniques/T1557/
+  source: original
