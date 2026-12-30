@@ -1,0 +1,549 @@
+certification: comptia-security-plus-sy0-801
+topic: 1.3.d
+questions:
+- id: comptia-security-plus-sy0-801-1.3.d-q0001
+  difficulty: easy
+  type: single
+  question: Which key does a signer use to create a digital signature?
+  choices:
+  - id: A
+    text: The recipient's public key from their certificate
+    explanation: Incorrect. used to encrypt to the recipient.
+  - id: B
+    text: The signer's public key published in a directory
+    explanation: Incorrect. used by others to verify.
+  - id: C
+    text: A symmetric key shared with the recipient
+    explanation: Incorrect. that would be a MAC.
+  - id: D
+    text: The signer's private key
+    explanation: Correct. only the signer holds it.
+  answer:
+  - D
+  explanation: Signatures are created with the private key and verified with the public key.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0002
+  difficulty: easy
+  type: single
+  question: Which THREE properties together does a valid digital signature provide? Choose the option that lists them.
+  choices:
+  - id: A
+    text: Confidentiality, availability and integrity
+    explanation: Incorrect. signatures do not provide confidentiality or availability.
+  - id: B
+    text: Confidentiality, compression and mutual authentication of both endpoints
+    explanation: Incorrect. signatures do not compress or encrypt.
+  - id: C
+    text: Availability, accounting and authorization
+    explanation: Incorrect. these are unrelated to signatures.
+  - id: D
+    text: Integrity, origin authentication and non-repudiation
+    explanation: Correct. these are the signature's security properties.
+  answer:
+  - D
+  explanation: A signature proves the data is unchanged and came from the key holder, who cannot credibly deny it.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0003
+  difficulty: easy
+  type: single
+  question: What is typically signed when creating a digital signature over a large file?
+  choices:
+  - id: A
+    text: Every byte of the file separately
+    explanation: Incorrect. inefficient and not how signatures work.
+  - id: B
+    text: Only the file name and size
+    explanation: Incorrect. would not protect content.
+  - id: C
+    text: The file's encryption key
+    explanation: Incorrect. unrelated to signing content.
+  - id: D
+    text: A hash (digest) of the file
+    explanation: Correct. hash-then-sign is efficient and secure.
+  answer:
+  - D
+  explanation: Signature schemes hash the message first (for example, SHA-256) and sign the digest.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0004
+  difficulty: easy
+  type: single
+  question: A user downloads software and verifies its signature successfully. What does this confirm?
+  choices:
+  - id: A
+    text: The software contains no known vulnerabilities or malicious code
+    explanation: Incorrect. signatures say nothing about code quality.
+  - id: B
+    text: The software was downloaded over HTTPS
+    explanation: Incorrect. the download channel is independent.
+  - id: C
+    text: It is unchanged and was signed by the key owner
+    explanation: Correct. integrity and origin.
+  - id: D
+    text: The software is licensed to the user
+    explanation: Incorrect. licensing is unrelated.
+  answer:
+  - C
+  explanation: Code signing proves origin and integrity, not safety; signed malware exists if signing keys are stolen.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0005
+  difficulty: easy
+  type: single
+  question: Which algorithm is used for digital signatures?
+  choices:
+  - id: A
+    text: ECDSA
+    explanation: Correct. Elliptic Curve Digital Signature Algorithm.
+  - id: B
+    text: AES-GCM
+    explanation: Incorrect. symmetric authenticated encryption.
+  - id: C
+    text: SHA-3
+    explanation: Incorrect. hash function only.
+  - id: D
+    text: X25519
+    explanation: Incorrect. key agreement, not signatures.
+  answer:
+  - A
+  explanation: FIPS 186-5 specifies RSA, ECDSA and EdDSA signatures; X25519 is used for key exchange, Ed25519 for signatures.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  - https://www.rfc-editor.org/rfc/rfc8032
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0006
+  difficulty: easy
+  type: single
+  question: What happens when a signed document is modified after signing?
+  choices:
+  - id: A
+    text: The signature updates automatically
+    explanation: Incorrect. signatures are not recalculated.
+  - id: B
+    text: The document is encrypted automatically
+    explanation: Incorrect. signing does not encrypt.
+  - id: C
+    text: Verification succeeds with a warning
+    explanation: Incorrect. any change breaks verification.
+  - id: D
+    text: Verification fails
+    explanation: Correct. the hash no longer matches the signed digest.
+  answer:
+  - D
+  explanation: Any change, even one bit, causes signature verification to fail.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0007
+  difficulty: medium
+  type: single
+  question: Why does an HMAC NOT provide non-repudiation, while a digital signature does?
+  choices:
+  - id: A
+    text: HMAC uses a weaker hash function than signatures
+    explanation: Incorrect. HMAC can use strong hashes.
+  - id: B
+    text: Both parties share the HMAC key, so either could create it
+    explanation: Correct. no unique signer.
+  - id: C
+    text: HMAC cannot detect any change to the data
+    explanation: Incorrect. HMAC detects changes.
+  - id: D
+    text: HMAC values are longer than signatures
+    explanation: Incorrect. length is irrelevant.
+  answer:
+  - B
+  explanation: MACs provide integrity and authenticity between key holders; signatures bind to one private key.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc2104
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0008
+  difficulty: medium
+  type: single
+  question: A release includes SHA256SUMS and SHA256SUMS.sig. What is the correct verification sequence?
+  choices:
+  - id: A
+    text: Verify the .sig with a trusted key, then check the hash
+    explanation: Correct. authenticates the checksum list first.
+  - id: B
+    text: Check the hash, then ignore the signature if it matches
+    explanation: Incorrect. an attacker could replace both file and hash.
+  - id: C
+    text: Decrypt the release with the signature file
+    explanation: Incorrect. signatures do not decrypt.
+  - id: D
+    text: Verify the signature using the hash as the public key
+    explanation: Incorrect. hashes are not keys.
+  answer:
+  - A
+  explanation: A checksum alone can be swapped by an attacker; a signature over it ties it to the publisher's key.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0009
+  difficulty: medium
+  type: single
+  question: A code-signing certificate's private key is stolen. What is the MOST important immediate action?
+  choices:
+  - id: A
+    text: Revoke the certificate and re-sign with a new key
+    explanation: Correct. stops trust in malicious signatures.
+  - id: B
+    text: Rename the certificate file on the build server
+    explanation: Incorrect. the thief already has the key.
+  - id: C
+    text: Ask users to disable signature checks until a fix is published
+    explanation: Incorrect. removes protection.
+  - id: D
+    text: Wait for the certificate to expire
+    explanation: Incorrect. leaves a window for signed malware.
+  answer:
+  - A
+  explanation: Revocation plus timestamping strategy limits the impact of stolen signing keys; store keys in HSMs.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0010
+  difficulty: medium
+  type: single
+  question: Why do code-signing systems use trusted timestamps?
+  choices:
+  - id: A
+    text: To encrypt the code with the current time as a key
+    explanation: Incorrect. time is not a key.
+  - id: B
+    text: To make the signed code run only during approved business hours
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: To prove a signature existed while the cert was valid
+    explanation: Correct. signatures remain verifiable after expiry.
+  - id: D
+    text: To speed up signature verification
+    explanation: Incorrect. timestamps add a check, not speed.
+  answer:
+  - C
+  explanation: A trusted timestamp from a TSA lets verifiers accept signatures made before certificate expiry or revocation.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0011
+  difficulty: medium
+  type: multiple
+  question: Which TWO are common uses of digital signatures? (Choose two.)
+  choices:
+  - id: A
+    text: Bulk encryption of disk volumes
+    explanation: Incorrect. uses symmetric ciphers.
+  - id: B
+    text: Compressing log files
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: Password salting
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: DNSSEC record validation
+    explanation: Correct. zone data is signed.
+  - id: E
+    text: Signed commits and releases
+    explanation: Correct. proves author and integrity.
+  answer:
+  - D
+  - E
+  explanation: Signatures appear in code signing, DNSSEC, S/MIME, SAML/JWT assertions, certificates and signed logs.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  - https://www.rfc-editor.org/rfc/rfc8551
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0012
+  difficulty: medium
+  type: single
+  question: Which component makes a digital signature legally and technically attributable to a specific person?
+  choices:
+  - id: A
+    text: A certificate binding the public key to that person
+    explanation: Correct. connects key and identity.
+  - id: B
+    text: A long, complex password on the user's corporate e-mail account
+    explanation: Incorrect. unrelated to the signing key.
+  - id: C
+    text: A symmetric key shared with the recipient
+    explanation: Incorrect. breaks attribution.
+  - id: D
+    text: A large file size
+    explanation: Incorrect. irrelevant.
+  answer:
+  - A
+  explanation: Certificates issued after identity verification link signatures to real-world identities.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0013
+  difficulty: medium
+  type: single
+  question: A SAML identity provider signs assertions. What does the service provider gain by verifying the signature?
+  choices:
+  - id: A
+    text: Assurance the assertion came from the IdP unaltered
+    explanation: Correct. prevents forged or tampered assertions.
+  - id: B
+    text: Encryption of the assertion contents
+    explanation: Incorrect. signature does not encrypt.
+  - id: C
+    text: Faster user login
+    explanation: Incorrect. verification adds a step.
+  - id: D
+    text: Automatic provisioning of the user's account and group memberships
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: Signed assertions and tokens (SAML, JWT) prevent attackers from forging identity claims.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  - https://www.rfc-editor.org/rfc/rfc7518
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0014
+  difficulty: medium
+  type: single
+  question: 'Which algorithm pair is correct: signature algorithm and its typical use?'
+  choices:
+  - id: A
+    text: AES-256 — signing software updates
+    explanation: Incorrect. AES is a symmetric cipher.
+  - id: B
+    text: Ed25519 — signing SSH keys and certificates
+    explanation: Correct. Ed25519 is a widely used signature scheme.
+  - id: C
+    text: MD5 — signing TLS certificates today
+    explanation: Incorrect. MD5 is broken.
+  - id: D
+    text: X25519 — signing e-mail
+    explanation: Incorrect. X25519 is key agreement.
+  answer:
+  - B
+  explanation: Choose current signature schemes such as Ed25519, ECDSA P-256/P-384 or RSA-PSS with SHA-2.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8032
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0015
+  difficulty: medium
+  type: single
+  question: Why should signature algorithms avoid SHA-1?
+  choices:
+  - id: A
+    text: SHA-1 digests are too long for signatures
+    explanation: Incorrect. SHA-1 is shorter than SHA-256.
+  - id: B
+    text: Practical collisions allow forgeries
+    explanation: Correct. collision resistance is needed.
+  - id: C
+    text: SHA-1 is a symmetric cipher
+    explanation: Incorrect. SHA-1 is a hash.
+  - id: D
+    text: SHA-1 requires a quantum computer
+    explanation: Incorrect. SHA-1 runs on any computer.
+  answer:
+  - B
+  explanation: Collisions let attackers create two documents with the same hash, breaking signature security.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/131/a/r2/final
+  - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the BEST conclusion?
+  exhibit: |
+    $ gpg --verify netcfg-2.4.1.tar.gz.sig netcfg-2.4.1.tar.gz
+    gpg: Signature made Tue 15 Dec 2026 10:02:11 UTC
+    gpg:                using EDDSA key 3A1F9C0D27E4B6A15C9D0E7F21A4B3C8D6E5F102
+    gpg: BAD signature from "Release Signing <release@corp.example.com>" [ultimate]
+  choices:
+  - id: A
+    text: The signing key has expired, but the file is intact
+    explanation: Incorrect. an expired key gives a different message; here the signature is bad.
+  - id: B
+    text: The key is not trusted, but the file is authentic
+    explanation: Incorrect. trust and validity are separate; here validity failed.
+  - id: C
+    text: GPG could not find the public key
+    explanation: Incorrect. the key was found and used.
+  - id: D
+    text: The file was altered or the signature is for another file
+    explanation: Correct. a BAD signature means the digest does not match.
+  answer:
+  - D
+  explanation: Distinguish 'BAD signature' (content mismatch) from 'not certified with a trusted signature' (trust issue)
+    and 'expired key'.
+  references:
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  - https://www.rfc-editor.org/rfc/rfc4949
+  source: original
+  tags:
+  - exhibit
+- id: comptia-security-plus-sy0-801-1.3.d-q0017
+  difficulty: hard
+  type: single
+  question: An organization signs internal audit logs every hour with a private key stored on the same server as the logs,
+    readable by root. An attacker gains root. What is the weakness?
+  choices:
+  - id: A
+    text: Hourly signing is too frequent for audit logs
+    explanation: Incorrect. frequency is not the issue.
+  - id: B
+    text: Signatures cannot be applied to log files
+    explanation: Incorrect. they can.
+  - id: C
+    text: The attacker can alter logs and re-sign them
+    explanation: Correct. key protection is part of signature security.
+  - id: D
+    text: Root access cannot modify signed files
+    explanation: Incorrect. root can modify any file.
+  answer:
+  - C
+  explanation: Protect signing keys in HSMs or remote signing services and forward logs to a separate store.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/92/final
+  - https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO measures BEST protect an organization's code-signing process? (Choose two.)
+  choices:
+  - id: A
+    text: Keep the key in a non-exportable HSM
+    explanation: Correct. prevents key theft.
+  - id: B
+    text: Distribute the signing key to all developers
+    explanation: Incorrect. increases theft risk.
+  - id: C
+    text: Disable timestamping to simplify signing
+    explanation: Incorrect. breaks long-term verification.
+  - id: D
+    text: Use the same key for TLS and code signing
+    explanation: Incorrect. key reuse across purposes is poor practice.
+  - id: E
+    text: Sign only from CI after review
+    explanation: Correct. keeps unreviewed code unsigned.
+  answer:
+  - A
+  - E
+  explanation: Code-signing compromises are high impact; protect keys and the pipeline that uses them.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  - https://csrc.nist.gov/pubs/fips/140-3/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0019
+  difficulty: hard
+  type: single
+  question: A contract is signed with RSA-PSS. Two years later, the signer's certificate is revoked for key compromise. How
+    should verifiers treat the signature?
+  choices:
+  - id: A
+    text: Always valid, because the signature was correct when made
+    explanation: Incorrect. without proof of time, forgery cannot be excluded.
+  - id: B
+    text: Valid only if a trusted timestamp predates the compromise
+    explanation: Correct. time evidence decides.
+  - id: C
+    text: Always invalid, because any revocation invalidates all signatures
+    explanation: Incorrect. timestamps can preserve validity.
+  - id: D
+    text: Valid, because RSA-PSS cannot be forged
+    explanation: Incorrect. a stolen key can forge.
+  answer:
+  - B
+  explanation: Long-term signature validation relies on timestamps and revocation reason/time.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc5280
+  - https://csrc.nist.gov/pubs/fips/186-5/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0020
+  difficulty: hard
+  type: single
+  question: 'A web application uses JWTs. An attacker changes the header to ''alg: none'' and removes the signature, and the
+    server accepts it. What is the fix?'
+  choices:
+  - id: A
+    text: Encrypt the JWT with Base64
+    explanation: Incorrect. Base64 is encoding.
+  - id: B
+    text: Increase token lifetime
+    explanation: Incorrect. unrelated.
+  - id: C
+    text: Require a fixed allow-list of algorithms with a valid signature
+    explanation: Correct. prevents algorithm downgrade.
+  - id: D
+    text: Move the token into a cookie without changes
+    explanation: Incorrect. storage location does not fix verification.
+  answer:
+  - C
+  explanation: Servers must verify signatures and pin acceptable algorithms; 'none' must never be accepted.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc7518
+  - https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0021
+  difficulty: hard
+  type: single
+  question: Two parties need integrity protection for high-volume telemetry between their own servers and do NOT need non-repudiation.
+    Which is the BEST choice?
+  choices:
+  - id: A
+    text: RSA-4096 signatures on each message
+    explanation: Incorrect. slower and unnecessary.
+  - id: B
+    text: HMAC-SHA-256 with a shared, rotated key
+    explanation: Correct. efficient integrity between two trusted parties.
+  - id: C
+    text: Base64 encoding of messages
+    explanation: Incorrect. no integrity.
+  - id: D
+    text: MD5 checksums without a key
+    explanation: Incorrect. no authenticity and broken hash.
+  answer:
+  - B
+  explanation: Choose MACs when both sides share a key and non-repudiation is not required; signatures when it is.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc2104
+  - https://csrc.nist.gov/pubs/sp/800/107/r1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.d-q0022
+  difficulty: hard
+  type: single
+  question: A signed e-mail verifies correctly, but the signer's certificate chains to an untrusted root. What does this mean?
+  choices:
+  - id: A
+    text: The message was altered in transit
+    explanation: Incorrect. the signature verified.
+  - id: B
+    text: The message is encrypted and cannot be read
+    explanation: Incorrect. signing does not encrypt.
+  - id: C
+    text: Content is intact, but the signer's identity isn't trusted
+    explanation: Correct. integrity versus identity assurance.
+  - id: D
+    text: The signature algorithm is broken
+    explanation: Incorrect. nothing indicates that.
+  answer:
+  - C
+  explanation: Signature validity and trust in the signer's certificate are separate checks.
+  references:
+  - https://www.rfc-editor.org/rfc/rfc8551
+  - https://www.rfc-editor.org/rfc/rfc5280
+  source: original
