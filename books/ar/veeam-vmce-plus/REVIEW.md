@@ -23,11 +23,11 @@
 | 1.14 | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح Port الـ REST API إلى 443 في v13 (9419 لـ Swagger والتوافق)؛ استبدال «SQL Server في الإصدارات التي نعرفها» بالمعلومة الموثقة لـ Veeam ONE 13 (SQL Server 2017–2025 مع Express مرفق، وقاعدة تقارير PostgreSQL 14–17 منفصلة) وPorts الجمع 2741/2805/1239؛ تأكيد قنوات الإشعار (E-mail مع OAuth 2.0، SNMP، Syslog منذ v12.1، Windows Event Log) | reviewed |
 | 1.15 | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح اتصال EM بالـ Backup Servers: 9392 للاتصال الأولي بـ Servers على Windows ثم Port الشهادة 443 لـ v13 (9405 لـ v12)، و443 فقط لـ Servers على Linux، ومصادقة بالشهادات؛ تصحيح قيد EM على Linux (الشرط Domain لـ Backup Servers على Windows فقط، لا يمنع Servers على Linux) في الشرح والاستكشاف والسؤال 6؛ إضافة ربط HA cluster بالـ Virtual IP؛ تأكيد 9443 و9398 وIIS ودعم v12.3 فما فوق | reviewed |
 | 1.16 | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح Port الـ Console في الاستكشاف (443 في v13، 9392 في v12)؛ تأكيد منهجية الاستكشاف، وExport Logs، وSupport bundle من Host Management، ومسار VSS writers مع SQLWriter | reviewed |
-| legacy-tape | بانتظار مراجع مستقل | — | — | pending |
-| legacy-wan-acceleration | بانتظار مراجع مستقل | — | — | pending |
-| legacy-cloud-connect | بانتظار مراجع مستقل | — | — | pending |
-| legacy-storage-snapshots | بانتظار مراجع مستقل | — | — | pending |
-| legacy-veeamzip-quick-backup | بانتظار مراجع مستقل | — | — | pending |
+| legacy-tape | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح المقدمة المشتركة للجزء: حذف تاريخ «تقاعد VMCE v12 في 31 مارس 2026» غير الموثق واستبداله بما تقوله صفحة FAQ لتدريب Veeam (VMCA وVMCE متقاعدتان دون تاريخ)؛ تأكيد خمس مجموعات GFS media pool (يومية/أسبوعية/شهرية/ربع سنوية/سنوية) وخصائص VBRTapeLibrary (State) وVBRTapeMediaPool (Type) وVBRTapeMedium (Barcode، Free، ExpirationDate) | reviewed |
+| legacy-wan-acceleration | مراجعة تقنية مستقلة | 2026-12-30 | إكمال التحجيم الموثق: البصمات 2% (Low) و1% (High bandwidth) من الحجم المخصص، وGlobal cache بنحو 10 GB لكل نوع نظام تشغيل والافتراضي 100 GB، ومساحة بصمات احتياطية على الهدف، والمسرع 64-bit مع 8 GB RAM فأكثر ولا يكون Veeam Software Appliance؛ تأكيد عدم استخدام Global cache حين يكون الزوج كلاهما High bandwidth، وأن المصدر لا يعالج مهام بالتوازي، وPorts 6164/6165 | reviewed |
+| legacy-cloud-connect | مراجعة تقنية مستقلة | 2026-12-30 | لا تصحيحات؛ تأكيد من صفحة Ports في دليل Cloud Connect v13: المستأجر إلى الـ Cloud gateway على TCP/UDP 6180، والـ Gateway إلى SP backup server على TCP 6169، والحاجة إلى CRL؛ وتأكيد خصائص VBRCloudProvider (DNSName، Port) | reviewed |
+| legacy-storage-snapshots | مراجعة تقنية مستقلة | 2026-12-30 | لا تصحيحات؛ تأكيد تسلسل Backup from Storage Snapshots، وقدرات Snapshot orchestration والاستعادة من Snapshots التخزين، وUniversal Storage API مع شرط تثبيت الإضافة على كل عقدة في HA cluster، والإحالة إلى صفحة التكامل لكل إصدار | reviewed |
+| legacy-veeamzip-quick-backup | مراجعة تقنية مستقلة | 2026-12-30 | لا تصحيحات؛ تأكيد معاملات Start-VBRZip (-Entity -BackupRepository -Compression -EncryptionKey ومعها AutoDelete حتى In7Years)، وشرط النقطة Full لـ Quick Backup ورسالة «No full backup found»، وصلاحيات Backup Operator | reviewed |
 | A1 | بانتظار مراجع مستقل | — | — | pending |
 | A2 | بانتظار مراجع مستقل | — | — | pending |
 | A3 | بانتظار مراجع مستقل | — | — | pending |
