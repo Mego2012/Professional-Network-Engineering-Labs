@@ -1,0 +1,23 @@
+#!/usr/sbin/nft -f
+# SSE-HUB - /etc/nftables.d/sse-cdfw.nft : cloud-delivered firewall + egress NAT for tunnelled branches.
+flush ruleset
+table inet cdfw {
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+        ct state established,related accept
+        # Secure Internet Access: web only
+        iifname { "xfrm1", "xfrm2" } ip saddr 10.1.10.0/24 oifname "eth0" tcp dport { 80, 443 } accept
+        # Secure Private Access: one private resource, one port
+        iifname { "xfrm1", "xfrm2" } ip saddr 10.1.10.0/24 ip daddr 10.0.100.80 tcp dport 8080 accept
+        iifname { "xfrm1", "xfrm2" } log prefix "cdfw-deny " drop
+    }
+    chain input {
+        type filter hook input priority 0; policy accept;
+        # DNS to the SSE resolver only from the tunnels
+        ip daddr 10.255.53.53 iifname != { "xfrm1", "xfrm2", "lo" } udp dport 53 drop
+    }
+    chain postrouting {
+        type nat hook postrouting priority 100;
+        ip saddr 10.1.10.0/24 oifname "eth0" snat to 198.51.100.100
+    }
+}

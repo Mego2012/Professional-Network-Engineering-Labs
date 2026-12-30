@@ -1,0 +1,50 @@
+id: scor-lab-04-08-sase-branch-ipsec-tunnel-multifault
+title: "SASE branch onboarding: dual IKEv2 network tunnels to SSE, tunnel-based DNS and web policy, private app, five faults"
+track: security
+module: ccnp-security-scor/04-secure-service-edge
+level: advanced
+difficulty: expert
+estimated_time_minutes: 300
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 4.1 Describe Security Service Edge (SSE) and Secure Access Service Edge (SASE)"
+  - "CCNP Security SCOR 350-701 v2.0: 4.2 Configure Cisco Secure Access Secure Internet Access"
+  - "CCNP Security SCOR 350-701 v2.0: 4.3 Configure Cisco Secure Access Secure Private Access"
+objectives:
+  - "scor-350-701-v2.0:4.1"
+  - "scor-350-701-v2.0:4.2"
+  - "scor-350-701-v2.0:4.3"
+scope: exam
+platforms: [gns3, cml, eve-ng]
+validation_status: static-review
+requirements:
+  - "Cisco Catalyst 8000V 17.x for BR1 (CML reference platform image; GNS3/EVE-NG need a legally obtained image) - IKEv2 and VTI"
+  - "Cisco IOSv 15.9 for ISP (CML reference platform image or your own licensed image)"
+  - "Ubuntu Server 24.04 (free) for SSE-HUB (strongSwan 5.9+ with swanctl, XFRM interfaces, nftables, unbound), WEB-EXT (nginx, unbound) and APP1 (nginx :8080)"
+  - "Ubuntu 24.04 container (free) for BR-PC with curl and dig"
+  - "Optional: a Cisco Secure Access trial or dCloud demo, if available to you, to build a real network tunnel group"
+summary: >-
+  Onboard a branch to SSE the SASE way: two route-based IKEv2 tunnels from a Catalyst 8000V to two head-ends, underlay
+  host routes and DPD-driven failover, DNS and web policy applied to tunnel traffic, a private application reached
+  through the same tunnels under a cloud-firewall rule, and five planted faults (proposal, identity, recursive routing,
+  ESP filtering, MTU/MSS) with an answer key and measured failover.
+nodes:
+  - {name: BR1, type: router, image: "Catalyst 8000V 17.x", config: configs/final/BR1.cfg, role: "Branch edge, IKEv2 VTI x2"}
+  - {name: ISP, type: router, image: "IOSv 15.9", config: configs/final/ISP.cfg, role: "Internet"}
+  - name: SSE-HUB
+    type: server
+    image: "Ubuntu Server 24.04 (strongSwan + nftables + unbound)"
+    config: configs/final/SSE-HUB-swanctl.conf
+    role: "SSE head-ends .100/.101"
+  - name: WEB-EXT
+    type: server
+    image: "Ubuntu Server 24.04 (nginx + unbound)"
+    config: configs/final/WEB-EXT-setup.sh
+    role: "Internet 192.0.2.80"
+  - {name: APP1, type: server, image: "Ubuntu Server 24.04 (nginx :8080)", role: "Private app 10.0.100.80"}
+  - {name: BR-PC, type: workstation, image: "Ubuntu 24.04 container (curl, dig)", role: "Branch user 10.1.10.21"}
+links:
+  - {a: "BR1:GigabitEthernet1", b: "ISP:GigabitEthernet0/0", subnet: "203.0.113.4/30"}
+  - {a: "BR1:GigabitEthernet2", b: "BR-PC:eth0", subnet: "10.1.10.0/24"}
+  - {a: "ISP:GigabitEthernet0/1", b: "SSE-HUB:eth0", subnet: "198.51.100.0/24"}
+  - {a: "ISP:GigabitEthernet0/2", b: "WEB-EXT:eth0", subnet: "192.0.2.0/24"}
+  - {a: "SSE-HUB:eth1", b: "APP1:eth0", subnet: "10.0.100.0/24", note: "private-access path (connector abstracted)"}
