@@ -1,0 +1,542 @@
+certification: comptia-security-plus-sy0-801
+topic: 1.3.e
+questions:
+- id: comptia-security-plus-sy0-801-1.3.e-q0001
+  difficulty: easy
+  type: single
+  question: What is a salt in password storage?
+  choices:
+  - id: A
+    text: A secret key shared by all users and stored in the application
+    explanation: Incorrect. that describes a pepper, kept outside the database.
+  - id: B
+    text: An encryption key used to decrypt passwords at login
+    explanation: Incorrect. passwords should be hashed, not decrypted.
+  - id: C
+    text: A random, unique value added before hashing
+    explanation: Correct. makes identical passwords hash differently.
+  - id: D
+    text: The minimum length a password must meet to be accepted
+    explanation: Incorrect. that is a password policy setting.
+  answer:
+  - C
+  explanation: A salt is random, unique per password and not secret; it is stored alongside the hash.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0002
+  difficulty: easy
+  type: single
+  question: Which attack is salting primarily designed to defeat?
+  choices:
+  - id: A
+    text: Phishing e-mails that trick users into revealing passwords
+    explanation: Incorrect. salting does not stop users disclosing passwords.
+  - id: B
+    text: Precomputed rainbow-table attacks
+    explanation: Correct. tables would need to be built for every salt.
+  - id: C
+    text: Keyloggers capturing keystrokes on a compromised endpoint
+    explanation: Incorrect. the password is captured before hashing.
+  - id: D
+    text: Denial-of-service floods against the login page
+    explanation: Incorrect. unrelated to stored hashes.
+  answer:
+  - B
+  explanation: Precomputed tables only work if the same input always yields the same hash; unique salts break that.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0003
+  difficulty: easy
+  type: single
+  question: Where is a password salt normally stored?
+  choices:
+  - id: A
+    text: In a separate HSM that only the security officer can access
+    explanation: Incorrect. salts are not secret; that is how peppers may be stored.
+  - id: B
+    text: Only in the user's memory, like a second password
+    explanation: Incorrect. users do not supply salts.
+  - id: C
+    text: Nowhere; the salt is discarded after hashing
+    explanation: Incorrect. it is required to verify future logins.
+  - id: D
+    text: Alongside the hash in the credential record
+    explanation: Correct. the salt is needed to verify and need not be secret.
+  answer:
+  - D
+  explanation: Hash formats such as bcrypt and Argon2 encode the salt and parameters together with the hash.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - https://www.rfc-editor.org/rfc/rfc9106
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0004
+  difficulty: easy
+  type: single
+  question: Two users choose the same password. With proper salting, what is true of their stored hashes?
+  choices:
+  - id: A
+    text: They are identical, which lets admins spot reuse
+    explanation: Incorrect. that happens without salts.
+  - id: B
+    text: They are identical but encrypted differently
+    explanation: Incorrect. salted hashes differ.
+  - id: C
+    text: One of the two hashes is rejected as a duplicate
+    explanation: Incorrect. systems do not reject duplicates.
+  - id: D
+    text: They differ
+    explanation: Correct. different salts give different hashes.
+  answer:
+  - D
+  explanation: Unique salts hide password reuse across accounts and systems.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0005
+  difficulty: easy
+  type: single
+  question: Which statement about salts is correct?
+  choices:
+  - id: A
+    text: Salts need to be unique but not secret
+    explanation: Correct. their value comes from uniqueness.
+  - id: B
+    text: Salts must be kept secret or they provide no benefit at all
+    explanation: Incorrect. salts can be public.
+  - id: C
+    text: Salts must be the same for all users to verify logins
+    explanation: Incorrect. a shared salt loses most of the benefit.
+  - id: D
+    text: Salts replace the need for a strong hash function
+    explanation: Incorrect. salts complement slow hashing.
+  answer:
+  - A
+  explanation: Salts are typically 16 bytes or more of random data generated per password.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0006
+  difficulty: easy
+  type: single
+  question: Which password storage algorithm includes a built-in salt and a tunable work factor?
+  choices:
+  - id: A
+    text: MD5
+    explanation: Incorrect. fast, unsalted by itself and broken.
+  - id: B
+    text: bcrypt
+    explanation: Correct. bcrypt embeds salt and cost.
+  - id: C
+    text: CRC32
+    explanation: Incorrect. a checksum, not a password hash.
+  - id: D
+    text: Base64
+    explanation: Incorrect. an encoding, not a hash.
+  answer:
+  - B
+  explanation: Use Argon2id, scrypt, bcrypt or PBKDF2 with a salt and appropriate cost.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0007
+  difficulty: medium
+  type: single
+  question: A breach exposes salted SHA-256 password hashes (one iteration). Why are weak passwords still at risk?
+  choices:
+  - id: A
+    text: SHA-256 is fast, so each hash can be brute-forced quickly
+    explanation: Correct. salting doesn't slow guessing per hash.
+  - id: B
+    text: Salts reveal the original passwords when decoded with Base64
+    explanation: Incorrect. salts are random, not encoded passwords.
+  - id: C
+    text: SHA-256 is reversible with the salt as a decryption key
+    explanation: Incorrect. hashes are one-way.
+  - id: D
+    text: Salting doubles the probability of collisions in SHA-256
+    explanation: Incorrect. salting does not increase collisions meaningfully.
+  answer:
+  - A
+  explanation: Salting must be combined with key stretching (Argon2id, scrypt, bcrypt, PBKDF2) to slow guessing.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - https://csrc.nist.gov/pubs/sp/800/132/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0008
+  difficulty: medium
+  type: single
+  question: What is key stretching?
+  choices:
+  - id: A
+    text: Making hashing deliberately slow with a cost factor
+    explanation: Correct. raises the cost of each guess.
+  - id: B
+    text: Increasing the length of an encryption key by padding it with zeros
+    explanation: Incorrect. padding does not add entropy.
+  - id: C
+    text: Splitting a key into parts held by several custodians
+    explanation: Incorrect. that is split knowledge.
+  - id: D
+    text: Rotating keys more frequently than the policy requires
+    explanation: Incorrect. that is rotation.
+  answer:
+  - A
+  explanation: Stretching (iterations, memory hardness) multiplies attacker cost while staying acceptable for single logins.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/132/final
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0009
+  difficulty: medium
+  type: single
+  question: How does a pepper differ from a salt?
+  choices:
+  - id: A
+    text: A pepper is unique per user while a salt is shared by all
+    explanation: Incorrect. the reverse is usually true.
+  - id: B
+    text: A pepper is secret and kept outside the database
+    explanation: Correct. a DB-only leak doesn't expose it.
+  - id: C
+    text: A pepper is stored with the hash in the same table
+    explanation: Incorrect. storing it with the hash defeats its purpose.
+  - id: D
+    text: A pepper replaces the need for a salt entirely
+    explanation: Incorrect. they are used together.
+  answer:
+  - B
+  explanation: Peppers (often in an HSM or config secret) add protection if only the database is stolen.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0010
+  difficulty: medium
+  type: single
+  question: Which configuration BEST follows current guidance for storing user passwords?
+  choices:
+  - id: A
+    text: SHA-1 with a single global salt stored in the application config
+    explanation: Incorrect. fast hash and shared salt.
+  - id: B
+    text: AES-256 encryption of passwords with a key in the database
+    explanation: Incorrect. reversible and the key is co-located.
+  - id: C
+    text: Argon2id with a unique salt and tuned memory/time cost
+    explanation: Correct. memory-hard and salted.
+  - id: D
+    text: MD5 applied twice to every password before storing
+    explanation: Incorrect. double MD5 is still fast and broken.
+  answer:
+  - C
+  explanation: OWASP recommends Argon2id (or scrypt, bcrypt, PBKDF2) with parameters tuned to the hardware.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - https://www.rfc-editor.org/rfc/rfc9106
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0011
+  difficulty: medium
+  type: multiple
+  question: Which TWO statements about salts are correct? (Choose two.)
+  choices:
+  - id: A
+    text: The user name makes a good salt because it is unique
+    explanation: Incorrect. predictable and reused across systems.
+  - id: B
+    text: A new salt should be generated whenever a password changes
+    explanation: Correct. keeps hashes unpredictable.
+  - id: C
+    text: Salts should be exactly 2 bytes to save storage
+    explanation: Incorrect. too short; collisions are likely.
+  - id: D
+    text: Salts must be encrypted before storage
+    explanation: Incorrect. salts need not be secret.
+  - id: E
+    text: Salts should come from a cryptographically secure RNG
+    explanation: Correct. prevents predictable salts.
+  answer:
+  - B
+  - E
+  explanation: Salts must be random and sufficiently long (for example, 16 bytes) and unique per hash.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - https://csrc.nist.gov/pubs/sp/800/132/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0012
+  difficulty: medium
+  type: single
+  question: Besides password hashing, where else are salts commonly used?
+  choices:
+  - id: A
+    text: Password-based key derivation for encryption keys
+    explanation: Correct. e.g., PBKDF2 for file or disk keys.
+  - id: B
+    text: Generating TCP sequence numbers for new connections
+    explanation: Incorrect. not called salting.
+  - id: C
+    text: Compressing files before archiving them
+    explanation: Incorrect. unrelated.
+  - id: D
+    text: Assigning IP addresses with DHCP
+    explanation: Incorrect. unrelated.
+  answer:
+  - A
+  explanation: PBKDF2, scrypt and Argon2 take a salt when deriving keys from passphrases (LUKS, openssl enc -pbkdf2).
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/132/final
+  - https://www.rfc-editor.org/rfc/rfc8018
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0013
+  difficulty: medium
+  type: single
+  question: Why is using the user name as a salt considered weak?
+  choices:
+  - id: A
+    text: User names are too long to be stored in a salt field
+    explanation: Incorrect. length is not the problem.
+  - id: B
+    text: It is predictable and reused across systems
+    explanation: Correct. attackers can precompute per common user name.
+  - id: C
+    text: User names contain characters hash functions cannot process
+    explanation: Incorrect. hashes accept any bytes.
+  - id: D
+    text: User names are secret and must not be stored
+    explanation: Incorrect. user names are not secret.
+  answer:
+  - B
+  explanation: Predictable salts (such as 'admin') let attackers prepare targeted tables; use random salts.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0014
+  difficulty: medium
+  type: single
+  question: An application stores passwords as HMAC-SHA-256(pepper, password) without a per-user salt. What is the main weakness?
+  choices:
+  - id: A
+    text: HMAC cannot be used with passwords at all
+    explanation: Incorrect. HMAC can be part of a scheme, but needs salts and stretching.
+  - id: B
+    text: The pepper makes verification impossible
+    explanation: Incorrect. verification works with the pepper.
+  - id: C
+    text: SHA-256 output is too short for passwords
+    explanation: Incorrect. length is fine.
+  - id: D
+    text: Same passwords give same hashes, and it is fast
+    explanation: Correct. reuse is visible and guessing is cheap if the pepper leaks.
+  answer:
+  - D
+  explanation: Combine a unique salt, a slow algorithm, and optionally a pepper.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - https://www.rfc-editor.org/rfc/rfc2104
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0015
+  difficulty: medium
+  type: single
+  question: What does increasing the bcrypt cost factor from 10 to 12 do?
+  choices:
+  - id: A
+    text: Doubles the salt length used for each password
+    explanation: Incorrect. cost does not change salt length.
+  - id: B
+    text: Makes each hash about four times slower
+    explanation: Correct. each step doubles work.
+  - id: C
+    text: Encrypts the hash with a longer key
+    explanation: Incorrect. bcrypt does not encrypt hashes with a key.
+  - id: D
+    text: Lets old hashes verify faster after the change
+    explanation: Incorrect. old hashes keep their own cost.
+  answer:
+  - B
+  explanation: Each increment of the bcrypt cost doubles the work; tune to keep logins acceptable.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit from a credential database. What is the MOST significant finding?
+  exhibit: |
+    user      | password_hash
+    j.nkosi   | md5$5f4dcc3b5aa765d61d8327deb882cf99
+    a.larsen  | $argon2id$v=19$m=65536,t=3,p=4$Q2hhbmdlTWVTYWx0$k3Jt9u0P2r8bWvXl6sA1yZ0mC4eQhT7nF5gD2iJ1oKw
+    p.okafor  | md5$5f4dcc3b5aa765d61d8327deb882cf99
+  choices:
+  - id: A
+    text: Row 2 uses Argon2id, which is deprecated
+    explanation: Incorrect. Argon2id is the recommended algorithm.
+  - id: B
+    text: Row 2 stores its salt in the hash string
+    explanation: Incorrect. this is normal for PHC-format hashes.
+  - id: C
+    text: 'Rows 1 and 3 share a hash: no unique salt, fast MD5'
+    explanation: Correct. identical hashes reveal reuse; MD5 is fast and broken.
+  - id: D
+    text: All rows should be encrypted with AES instead
+    explanation: Incorrect. reversible encryption is worse for passwords.
+  answer:
+  - C
+  explanation: Legacy fast, unsalted hashes must be migrated (rehash on next login, force reset) to a salted, slow algorithm.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - https://www.rfc-editor.org/rfc/rfc9106
+  source: original
+  tags:
+  - exhibit
+- id: comptia-security-plus-sy0-801-1.3.e-q0017
+  difficulty: hard
+  type: single
+  question: A company migrates from unsalted SHA-1 to Argon2id but cannot force all users to reset passwords at once. Which
+    strategy is BEST?
+  choices:
+  - id: A
+    text: Keep SHA-1 hashes until each user changes their password voluntarily
+    explanation: Incorrect. leaves weak hashes indefinitely.
+  - id: B
+    text: Decrypt the SHA-1 hashes and rehash the plaintext
+    explanation: Incorrect. hashes cannot be decrypted.
+  - id: C
+    text: Add the same salt to all SHA-1 hashes in place
+    explanation: Incorrect. cannot be done without the plaintext and gives little benefit.
+  - id: D
+    text: Wrap old hashes in Argon2id now; rehash at next login
+    explanation: Correct. protects every hash immediately.
+  answer:
+  - D
+  explanation: Hash-wrapping (Argon2id(SHA-1(pw))) upgrades protection immediately, then a clean rehash replaces it at login.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO controls MOST reduce the impact of a stolen password hash database? (Choose two.)
+  choices:
+  - id: A
+    text: Storing hashes in a table named 'logs' to hide them
+    explanation: Incorrect. obscurity only.
+  - id: B
+    text: Using the same salt for all users to simplify code
+    explanation: Incorrect. weakens protection.
+  - id: C
+    text: Memory-hard hashing with unique salts
+    explanation: Correct. slows offline cracking per hash.
+  - id: D
+    text: MFA so cracked passwords alone don't grant access
+    explanation: Correct. limits damage of cracked passwords.
+  - id: E
+    text: Encrypting hashes with a key stored in the same database
+    explanation: Incorrect. the key is stolen too.
+  answer:
+  - C
+  - D
+  explanation: 'Defense in depth for credentials: strong storage plus MFA and breached-password screening.'
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - https://csrc.nist.gov/pubs/sp/800/63/b/upd2/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0019
+  difficulty: hard
+  type: single
+  question: A LUKS2 volume uses a weak passphrase. Its header shows Argon2id with a random salt. What can an attacker who
+    copies the disk still do?
+  choices:
+  - id: A
+    text: Use a rainbow table built for LUKS to decrypt instantly
+    explanation: Incorrect. salts prevent precomputation.
+  - id: B
+    text: Read the master key directly from the header in plaintext
+    explanation: Incorrect. the master key is encrypted in key slots.
+  - id: C
+    text: Nothing, because Argon2id makes any passphrase uncrackable
+    explanation: Incorrect. weak passphrases remain guessable.
+  - id: D
+    text: Run a slow offline dictionary attack on the passphrase
+    explanation: Correct. salt and KDF slow it but don't stop weak passphrases.
+  answer:
+  - D
+  explanation: Salting and stretching increase cost per guess, but passphrase strength still matters.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/132/final
+  - https://www.rfc-editor.org/rfc/rfc9106
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0020
+  difficulty: hard
+  type: single
+  question: A developer proposes generating salts with the language's default non-cryptographic random function seeded with
+    the current time. What is the risk?
+  choices:
+  - id: A
+    text: Predictable salts let attackers precompute
+    explanation: Correct. time-seeded PRNG output is guessable.
+  - id: B
+    text: Salts will be too long for the database column
+    explanation: Incorrect. length is unrelated to the RNG.
+  - id: C
+    text: The application will run slower at login
+    explanation: Incorrect. PRNG speed is not the issue.
+  - id: D
+    text: Salts will be encrypted unintentionally
+    explanation: Incorrect. PRNGs do not encrypt.
+  answer:
+  - A
+  explanation: Use a CSPRNG (os.urandom, secrets, SecureRandom) for salts, IVs and keys.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0021
+  difficulty: hard
+  type: single
+  question: An organization uses PBKDF2-HMAC-SHA256 with 1,000 iterations, set in 2010. What should a reviewer recommend?
+  choices:
+  - id: A
+    text: Reduce iterations to 100 to improve login performance
+    explanation: Incorrect. weakens protection.
+  - id: B
+    text: Remove the salt because iterations already provide security
+    explanation: Incorrect. salts are still needed.
+  - id: C
+    text: Raise iterations to current guidance or move to Argon2id
+    explanation: Correct. hardware got faster; cost must keep pace.
+  - id: D
+    text: Keep the settings because PBKDF2 parameters never age
+    explanation: Incorrect. work factors must be revisited.
+  answer:
+  - C
+  explanation: OWASP publishes current minimums (for example, hundreds of thousands of PBKDF2-SHA256 iterations); review periodically.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  - https://csrc.nist.gov/pubs/sp/800/132/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.3.e-q0022
+  difficulty: hard
+  type: single
+  question: During a penetration test, the tester finds that all password hashes have the same salt value 'S@lt2020'. What
+    is the BEST description of the impact?
+  choices:
+  - id: A
+    text: No impact, because any salt fully prevents cracking
+    explanation: Incorrect. a shared salt loses per-hash uniqueness.
+  - id: B
+    text: Passwords can be decrypted using the salt as a key
+    explanation: Incorrect. hashes are one-way.
+  - id: C
+    text: A single table for that salt attacks every account
+    explanation: Correct. a global salt behaves like no salt for precomputation.
+  - id: D
+    text: Only administrator accounts are affected
+    explanation: Incorrect. all accounts share the weakness.
+  answer:
+  - C
+  explanation: Salts must be unique per password to force per-hash work.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  source: original
