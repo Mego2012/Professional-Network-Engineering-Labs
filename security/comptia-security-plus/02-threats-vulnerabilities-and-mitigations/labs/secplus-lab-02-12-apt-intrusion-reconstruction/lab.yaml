@@ -1,0 +1,51 @@
+id: secplus-lab-02-12-apt-intrusion-reconstruction
+title: "APT intrusion reconstruction capstone: nine evidence sources, a broken detection handover and actor attribution"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 300
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.1.a Threats (feeds, likelihood, impact, intelligence sources, life cycle)"
+  - "CompTIA Security+ SY0-801: 2.2 Describe common threat actors and motivations"
+  - "CompTIA Security+ SY0-801: 2.3 Describe threat vectors and sources (APT, message, image, attachment, browser, remote, endpoint, USB, human, physical)"
+  - "CompTIA Security+ SY0-801: 2.5 Given a scenario, analyze indicators of malicious activity"
+objectives:
+  - "comptia-security-plus-sy0-801:2.1.a"
+  - "comptia-security-plus-sy0-801:2.2.a"
+  - "comptia-security-plus-sy0-801:2.2.b"
+  - "comptia-security-plus-sy0-801:2.2.c"
+  - "comptia-security-plus-sy0-801:2.3.a"
+  - "comptia-security-plus-sy0-801:2.3.b"
+  - "comptia-security-plus-sy0-801:2.3.c"
+  - "comptia-security-plus-sy0-801:2.3.d"
+  - "comptia-security-plus-sy0-801:2.3.e"
+  - "comptia-security-plus-sy0-801:2.3.g"
+  - "comptia-security-plus-sy0-801:2.3.h"
+  - "comptia-security-plus-sy0-801:2.3.j"
+  - "comptia-security-plus-sy0-801:2.3.k"
+  - "comptia-security-plus-sy0-801:2.3.n"
+  - "comptia-security-plus-sy0-801:2.5.a"
+  - "comptia-security-plus-sy0-801:2.5.b"
+  - "comptia-security-plus-sy0-801:2.5.c"
+  - "comptia-security-plus-sy0-801:2.5.d"
+  - "comptia-security-plus-sy0-801:2.5.e"
+  - "comptia-security-plus-sy0-801:2.5.g"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) with Python 3.10+ (standard library only)"
+  - "Optional: Wazuh or an Elastic/OpenSearch stack (free) to re-implement the rules as SIEM correlation searches"
+summary: >-
+  Reconstruct a two-week intrusion from mail, proxy, VPN, IdP, EDR, badge, NDR, threat-intel and change-calendar
+  data: QR spear phishing, MFA fatigue, VPN access with impossible travel, macro and fileless malware, session-token
+  theft, tailgating, a keystroke-injection USB, a rogue device with ARP spoofing, a scheduled-task persistence, a daily
+  beacon, exfiltration and log clearing. Repair a handed-over detection configuration with six planted faults (stale
+  as-of date, wrong time zone, over-broad permanent suppression, three bad thresholds), keep the approved pentest
+  suppressed, then decide whether the activity is an APT and attribute it.
+nodes:
+  - {name: SOC1, type: workstation, image: "Ubuntu 24.04 + Python 3", role: "SOC analyst 10.2.99.60", config: scripts/reconstruct.py}
+  - {name: SW1, type: switch, image: "Hypervisor internal network", role: "Management segment"}
+links:
+  - {a: "SOC1:eth0", b: "SW1:port1", subnet: "10.2.99.0/24"}

@@ -1,0 +1,143 @@
+{
+  "as_of": "2026-01-01",
+  "source_utc_offsets": {
+    "vpn": 0,
+    "badge": 3
+  },
+  "suppressions": [
+    {
+      "cidr": "10.2.100.0/24",
+      "until": null,
+      "reason": "noisy server VLAN (temporary, 2026-06)"
+    }
+  ],
+  "rules": [
+    {
+      "name": "QR lure",
+      "type": "match",
+      "source": "mail",
+      "regex": "QR code",
+      "topic": "2.3.c 2.5.d"
+    },
+    {
+      "name": "macro attachment",
+      "type": "match",
+      "source": "mail",
+      "regex": "(?i)macro",
+      "topic": "2.3.d 2.5.d"
+    },
+    {
+      "name": "credential harvest",
+      "type": "match",
+      "source": "proxy",
+      "regex": "^\\S+ \\S+ \\S+ (?!\\S*corp\\.example\\.com)\\S+ /login",
+      "topic": "2.3.b 2.5.d"
+    },
+    {
+      "name": "MFA fatigue",
+      "type": "mfa_fatigue",
+      "min_denials": 10,
+      "window_s": 300,
+      "topic": "2.5.g"
+    },
+    {
+      "name": "impossible travel",
+      "type": "impossible_travel",
+      "max_minutes": 120,
+      "topic": "2.5.e 2.3.g"
+    },
+    {
+      "name": "session token reuse",
+      "type": "session_reuse",
+      "topic": "2.3.e 2.5.e"
+    },
+    {
+      "name": "fileless PowerShell",
+      "type": "match",
+      "source": "edr",
+      "regex": "-enc",
+      "topic": "2.5.a"
+    },
+    {
+      "name": "cookie theft",
+      "type": "match",
+      "source": "edr",
+      "regex": "cookie database",
+      "topic": "2.3.e"
+    },
+    {
+      "name": "recon scan",
+      "type": "match",
+      "source": "edr",
+      "regex": "scan from",
+      "topic": "2.5.c"
+    },
+    {
+      "name": "tailgating",
+      "type": "tailgate",
+      "window_s": 60,
+      "topic": "2.5.b 2.3.k 2.3.n"
+    },
+    {
+      "name": "malicious USB",
+      "type": "match",
+      "source": "edr",
+      "regex": "HID .*inserted",
+      "topic": "2.3.j"
+    },
+    {
+      "name": "rogue device",
+      "type": "match",
+      "source": "ndr",
+      "regex": "locally administered",
+      "topic": "2.5.c"
+    },
+    {
+      "name": "ARP spoofing (on-path)",
+      "type": "match",
+      "source": "ndr",
+      "regex": "now claimed by",
+      "topic": "2.5.c"
+    },
+    {
+      "name": "persistence task",
+      "type": "match",
+      "source": "edr",
+      "regex": "schtasks /create",
+      "topic": "2.3.a 2.3.h"
+    },
+    {
+      "name": "LOLBin download",
+      "type": "match",
+      "source": "edr",
+      "regex": "certutil -urlcache",
+      "topic": "2.3.h"
+    },
+    {
+      "name": "beacon",
+      "type": "beacon",
+      "min_count": 50,
+      "max_jitter_s": 60,
+      "topic": "2.3.a 2.5.e"
+    },
+    {
+      "name": "threat-intel IoC",
+      "type": "ioc",
+      "feed": "ti-feed.json",
+      "topic": "2.1.a 2.5.e"
+    },
+    {
+      "name": "exfiltration volume",
+      "type": "volume",
+      "bytes_threshold": 40000000000,
+      "topic": "2.5.e"
+    },
+    {
+      "name": "log cleared",
+      "type": "match",
+      "source": "edr",
+      "regex": "1102",
+      "topic": "2.5.e"
+    }
+  ]
+}
