@@ -1,0 +1,29 @@
+# Design package "Clinic North" v0.9 (Security+ lab 03-12) - submitted for architecture review. Synthetic.
+organisation:
+  data_residency: [eu-central, eu-west]
+  ehr_classification: restricted          # health data
+model:
+  type: hybrid
+  on_premises: [clinic network, medical devices (OT), file server]
+  cloud:
+    - {service: ehr-saas, provider: "VendorX EHR", deployment: public, region: us-east, proprietary: true, exit_plan: none}
+    - {service: backup, provider: "object storage", deployment: public, region: eu-central, proprietary: false}
+zones:
+  outside: {net: 203.0.113.0/29}
+  users: {net: 10.30.10.0/24}
+  medical: {net: 10.30.20.0/24, notes: "infusion pumps, imaging modality (vendor-managed, cannot be patched by us)"}
+  servers: {net: 10.30.100.0/24}
+  mgmt: {net: 10.30.99.0/24}
+  vpn: {net: 10.30.200.0/24}
+devices:
+  - {name: fw01, role: firewall, zone: edge, ha: false, power: [psu1]}
+  - {name: sw-core, role: core switch, zone: all, ha: false, power: [psu1, psu2]}
+  - {name: ips01, role: inline IPS for medical zone, zone: medical, failure_mode: fail-closed}
+  - {name: bastion, role: SSH bastion, zone: users}
+  - {name: fs01, role: file server, zone: servers}
+  - {name: door-fire-exit, role: badge door on fire exit, failure_mode: fail-secure}
+remote_access:
+  vpn: wireguard full tunnel for staff and the imaging vendor
+  vendor_access: permanent peer, no MFA, any internal destination
+identity:
+  accounts_file: accounts.csv
