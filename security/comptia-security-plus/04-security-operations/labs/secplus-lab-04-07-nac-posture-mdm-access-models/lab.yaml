@@ -1,0 +1,57 @@
+id: secplus-lab-04-07-nac-posture-mdm-access-models
+title: NAC Posture, MDM Compliance and Access Control Models
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.b Access controls; 4.1.g MDM; 4.1.m Network access control (802.1X, posture)"
+  - "CompTIA Security+ SY0-801 — 4.2.d Assignment/accounting; 4.2.e Monitoring/asset tracking"
+  - "CompTIA Security+ SY0-801 — 4.5.b Permissions; 4.5.f Account types; 4.5.h Access control models; 4.5.i Access management"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.b"
+  - "comptia-security-plus-sy0-801:4.1.g"
+  - "comptia-security-plus-sy0-801:4.1.m"
+  - "comptia-security-plus-sy0-801:4.2.d"
+  - "comptia-security-plus-sy0-801:4.2.e"
+  - "comptia-security-plus-sy0-801:4.5.b"
+  - "comptia-security-plus-sy0-801:4.5.f"
+  - "comptia-security-plus-sy0-801:4.5.h"
+  - "comptia-security-plus-sy0-801:4.5.i"
+level: intermediate
+requirements:
+  - "FreeRADIUS 3.2 with rlm_ldap and rlm_passwd on Ubuntu Server 24.04 (free); OpenLDAP or the lab 04-04 LDAP01"
+  - "step-ca (free) or OpenSSL for device certificates (EAP-TLS)"
+  - "Cisco IOSvL2 15.2 (CML reference image, licence required) for 802.1X, RADIUS VLAN assignment and CoA"
+  - "Windows 11 Enterprise evaluation and Ubuntu Desktop 24.04 clients; Fleet + osquery (free) or Headwind MDM for posture/MDM data"
+  - "Python 3.10+ for posture_eval.py and jit_access.py"
+scope: exam
+platforms: [gns3, cml, virtualbox]
+validation_status: static-review
+summary: >-
+  Upgrade 802.1X from PEAP to certificate-based EAP-TLS, assign VLANs by role from LDAP groups, quarantine
+  non-compliant devices with posture data and RADIUS CoA, tie device certificates and MDM enrolment to the asset
+  record, and implement role-based, time-based and just-in-time access; then fix five injected faults.
+nodes:
+  - {name: ASW2, type: switch, image: "Cisco IOSvL2 15.2", role: "802.1X authenticator with CoA", config: configs/final/ASW2.cfg}
+  - {name: RAD01, type: server, image: "Ubuntu Server 24.04 LTS + FreeRADIUS 3.2", role: "RADIUS, posture, CoA",
+     config: configs/final/freeradius-post-auth.unlang}
+  - {name: LDAP01, type: server, image: "Ubuntu Server 24.04 LTS + OpenLDAP", role: "Groups for role-based VLANs"}
+  - {name: CA01, type: server, image: "Ubuntu Server 24.04 LTS + step-ca", role: "Device certificate authority"}
+  - {name: FLEET01, type: server, image: "Ubuntu Server 24.04 LTS + Fleet (osquery)", role: "Endpoint posture data",
+     config: scripts/posture_eval.py}
+  - {name: CL01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Compliant client"}
+  - {name: CL02, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Non-compliant client (BitLocker off)"}
+  - {name: SRV-APP01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Time-based and JIT access target", config: configs/final/time.conf}
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables)", role: "Inter-VLAN routing and VLAN 30 restrictions"}
+  - {name: SERVERS-SW, type: switch, image: "Hypervisor internal network", role: "VLAN 110 SERVERS"}
+links:
+  - {a: "ASW2:GigabitEthernet0/0", b: "FW01:ens4", note: "trunk VLAN 10, 20, 30, 99"}
+  - {a: "ASW2:GigabitEthernet0/1", b: "CL01:Ethernet0"}
+  - {a: "ASW2:GigabitEthernet0/2", b: "CL02:Ethernet0"}
+  - {a: "FW01:ens5", b: "SERVERS-SW:port1", subnet: "10.0.110.0/24"}
+  - {a: "RAD01:ens3", b: "SERVERS-SW:port2", subnet: "10.0.110.0/24"}
+  - {a: "LDAP01:ens3", b: "SERVERS-SW:port3", subnet: "10.0.110.0/24"}
+  - {a: "CA01:ens3", b: "SERVERS-SW:port4", subnet: "10.0.110.0/24"}
+  - {a: "FLEET01:ens3", b: "SERVERS-SW:port5", subnet: "10.0.110.0/24"}
+  - {a: "SRV-APP01:ens3", b: "SERVERS-SW:port6", subnet: "10.0.110.0/24"}

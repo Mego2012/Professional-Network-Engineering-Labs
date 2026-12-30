@@ -1,0 +1,34 @@
+# RAD01 /etc/freeradius/3.0/sites-enabled/default — post-auth section excerpt (lab 04-07)
+# Role-based VLAN: LDAP group membership decides the VLAN; the posture state written by posture_eval.py overrides
+# it to QUARANTINE. Supporting pieces (static review):
+#   /etc/freeradius/3.0/dictionary:  ATTRIBUTE Posture-State 3000 string
+#   mods-enabled/posture:  passwd posture { filename = /var/lib/posture/posture.db
+#                                           format = "*Calling-Station-Id:~Posture-State"  delimiter = "\t" }
+#   authorize { ... posture ... }   (looks the MAC up and puts Posture-State into the control list)
+post-auth {
+    ldap
+    if (&control:Posture-State == "noncompliant") {
+        update reply {
+            &Tunnel-Type := VLAN
+            &Tunnel-Medium-Type := IEEE-802
+            &Tunnel-Private-Group-Id := "30"
+            &Reply-Message := "posture non-compliant"
+        }
+    }
+    elsif (LDAP-Group == "cn=finance,ou=groups,dc=corp,dc=example,dc=com") {
+        update reply {
+            &Tunnel-Type := VLAN
+            &Tunnel-Medium-Type := IEEE-802
+            &Tunnel-Private-Group-Id := "20"
+        }
+    }
+    else {
+        update reply {
+            &Tunnel-Type := VLAN
+            &Tunnel-Medium-Type := IEEE-802
+            &Tunnel-Private-Group-Id := "10"
+        }
+    }
+    exec
+    remove_reply_message_if_eap
+}
