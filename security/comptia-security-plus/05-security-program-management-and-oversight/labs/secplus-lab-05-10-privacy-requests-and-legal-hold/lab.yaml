@@ -1,0 +1,33 @@
+id: secplus-lab-05-10-privacy-requests-and-legal-hold
+title: Privacy Operations — Data Subject Requests, Consent, Restriction, Retention Purges and Legal Holds on a Live Database
+track: security
+module: comptia-security-plus/05-security-program-management-and-oversight
+difficulty: intermediate
+estimated_time_minutes: 180
+exam_mapping:
+  - "CompTIA Security+ SY0-801 V8 — 5.4 Summarize elements of effective security compliance"
+objectives:
+  - "comptia-security-plus-sy0-801:5.4.a"
+  - "comptia-security-plus-sy0-801:5.4.b"
+  - "comptia-security-plus-sy0-801:5.4.c"
+  - "comptia-security-plus-sy0-801:5.4.d"
+  - "comptia-security-plus-sy0-801:5.4.e"
+level: intermediate
+requirements:
+  - "Ubuntu 24.04 LTS or Windows 11 workstation with Python 3.10+ (sqlite3 module included, free)"
+  - "Optional: DB Browser for SQLite (free) to inspect the database"
+  - "No emulator images (not a CML/GNS3 network lab)"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Work a queue of data subject requests against a synthetic customer database: access export, correction,
+  marketing opt-out, objection, processing restriction and erasure that honours retention requirements and legal
+  holds; verify that the processor export and the profiling job respect every flag; find a retention purge rule
+  that would destroy records under legal hold; and keep an audit log as compliance evidence.
+nodes:
+  - {name: ANALYST01, type: workstation, image: "Ubuntu 24.04 LTS Desktop or Windows 11", role: "Privacy operations analyst (Python, SQLite)",
+     config: scripts/privacy_ops.py}
+  - {name: GRC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Lab segment"}
+links:
+  - {a: "ANALYST01:ens3", b: "GRC-NET:port1", subnet: "10.0.105.0/24"}
