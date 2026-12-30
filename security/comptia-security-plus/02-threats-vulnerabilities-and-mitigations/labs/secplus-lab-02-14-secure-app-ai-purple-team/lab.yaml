@@ -1,0 +1,47 @@
+id: secplus-lab-02-14-secure-app-ai-purple-team
+title: "Secure application and AI purple team: 18 attacks on an AI help desk, prevention vs detection, false positives and AI governance"
+track: security
+module: comptia-security-plus/02-threats-vulnerabilities-and-mitigations
+level: advanced
+difficulty: advanced
+estimated_time_minutes: 300
+exam_mapping:
+  - "CompTIA Security+ SY0-801: 2.4.f Applications (race conditions, malicious update), 2.4.g Code, 2.4.p LLMs"
+  - "CompTIA Security+ SY0-801: 2.5.f Application attacks"
+  - "CompTIA Security+ SY0-801: 2.6 Summarize threats and vulnerabilities associated with AI usage"
+objectives:
+  - "comptia-security-plus-sy0-801:2.4.f"
+  - "comptia-security-plus-sy0-801:2.4.g"
+  - "comptia-security-plus-sy0-801:2.4.p"
+  - "comptia-security-plus-sy0-801:2.5.f"
+  - "comptia-security-plus-sy0-801:2.6.a"
+  - "comptia-security-plus-sy0-801:2.6.b"
+  - "comptia-security-plus-sy0-801:2.6.c"
+  - "comptia-security-plus-sy0-801:2.6.d"
+  - "comptia-security-plus-sy0-801:2.6.e"
+  - "comptia-security-plus-sy0-801:2.6.f"
+  - "comptia-security-plus-sy0-801:2.6.g"
+  - "comptia-security-plus-sy0-801:2.6.h"
+  - "comptia-security-plus-sy0-801:2.6.i"
+  - "comptia-security-plus-sy0-801:2.6.j"
+  - "comptia-security-plus-sy0-801:2.6.k"
+  - "comptia-security-plus-sy0-801:2.6.l"
+  - "comptia-security-plus-sy0-801:2.6.m"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) with Python 3.10+ (standard library only, sqlite3 and threading modules)"
+  - "Optional: OWASP Juice Shop or DVWA (free) on an isolated host-only network to repeat the web attacks against a real app"
+summary: >-
+  Run a purple-team exercise against HelpDesk AI, a toy ticket application with an LLM agent, plug-ins, a legacy
+  parser and a feedback-trained spam filter. Eighteen red-team attacks (injection, buffer overflow, traversal, replay,
+  CSRF, privilege escalation, TOC/TOU race, malicious update, hardcoded secret, prompt injection, jailbreak, agent code
+  execution, session hijacking, model manipulation, poisoning, evasion, hallucinated package, data loss) end as
+  PREVENTED, DETECTED or MISSED; repair a starting configuration with prevention and detection faults, remove a false
+  positive and pass four AI governance audits.
+nodes:
+  - {name: PURPLE, type: workstation, image: "Ubuntu 24.04 + Python 3", role: "Purple-team workstation 10.2.30.40", config: scripts/purple_team.py}
+  - {name: SW1, type: switch, image: "Hypervisor internal network (host-only)", role: "Isolated lab segment"}
+links:
+  - {a: "PURPLE:eth0", b: "SW1:port1", subnet: "10.2.30.0/24"}

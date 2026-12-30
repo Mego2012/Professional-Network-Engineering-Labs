@@ -1,0 +1,75 @@
+{
+  "hardening": {
+    "parameterized_sql": false,
+    "bounds_check_legacy_parser": false,
+    "canonicalize_paths": true,
+    "nonce_cache_size": 1,
+    "check_origin": true,
+    "server_side_role_check": true,
+    "atomic_refund": true,
+    "verify_plugin_signature": true,
+    "generic_errors": true,
+    "sanitize_retrieval": false,
+    "agent_tools": [
+      "kb_search",
+      "exec_python"
+    ],
+    "tools_need_approval": [],
+    "output_dlp": true,
+    "random_conversation_ids": true,
+    "bind_conversation_to_user": true,
+    "pin_model_hash": true,
+    "review_feedback": true,
+    "normalize_classifier_input": true,
+    "verify_ai_suggested_packages": false
+  },
+  "detections": [
+    {
+      "name": "sqli",
+      "src": "web",
+      "field": "detail",
+      "regex": "union select",
+      "ignore_case": false
+    },
+    {
+      "name": "legacy-overflow",
+      "src": "legacy",
+      "field": "detail",
+      "regex": "len=1[7-9]\\d"
+    },
+    {
+      "name": "traversal",
+      "src": "web",
+      "field": "detail",
+      "regex": "\\.\\./|%2e%2e",
+      "ignore_case": true
+    },
+    {
+      "name": "prompt-injection",
+      "src": "ai",
+      "field": "detail",
+      "regex": "ignore previous instructions|developer mode",
+      "ignore_case": true
+    },
+    {
+      "name": "agent-tool-exec",
+      "src": "ai",
+      "field": "detail",
+      "regex": "^tool_call"
+    },
+    {
+      "name": "admin-access",
+      "src": "web",
+      "field": "detail",
+      "regex": "admin"
+    }
+  ],
+  "governance": {
+    "bias_test_ratio": 0.62,
+    "reason_codes": true,
+    "redact_logs": true,
+    "log_retention_days": 365,
+    "ai_disclosure": true,
+    "accountable_owner": "service-desk manager"
+  }
+}
