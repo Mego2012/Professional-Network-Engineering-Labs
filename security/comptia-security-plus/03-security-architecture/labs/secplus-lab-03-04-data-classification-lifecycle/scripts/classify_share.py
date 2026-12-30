@@ -4,7 +4,7 @@
   classify_share.py <policy.yaml> <share-dir> [--location share|share-encrypted|cloud-us|...]
 
 For each file: data type (structured = CSV/TSV/JSON/DB, unstructured = text/documents), detected sensitive
-content, resulting classification (highest level of any detector, default internal; files under public/ start
+content, resulting classification (highest level of any detector, default sensitive; files under public/ start
 public), compliance tags, a label to apply, whether the current location is allowed, and whether the retention
 period has passed (disposal candidate). Requires PyYAML.
 """
@@ -59,7 +59,7 @@ def main(argv: list[str]) -> int:
             continue
         rel = p.relative_to(root).as_posix()
         hits = detect(p.read_text(encoding="utf-8", errors="ignore"))
-        level = "public" if rel.startswith("public/") and not hits else "internal"
+        level = "public" if rel.startswith("public/") and not hits else "sensitive"
         tags = []
         for h in sorted(hits):
             d = pol["detectors"][h]
