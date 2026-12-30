@@ -51,9 +51,12 @@ flowchart LR
 
 ```powershell
 Connect-VBRServer -Server 'vbr01.corp.example.com' -Credential (Get-Credential)
-# كل الـ Jobs ونوعها والـ Repository الهدف وآخر نتيجة
-Get-VBRJob | Select-Object Name, JobType, @{n='Target';e={$_.GetTargetRepository().Name}},
-    @{n='LastResult';e={$_.GetLastResult()}}
+# كل الـ Jobs ونوعها
+# (تمثيلي؛ أسماء الخصائص تختلف بين الإصدارات، فافحصها أولاً بـ Get-Member)
+Get-VBRJob | Select-Object Name, JobType
+# آخر نتيجة لكل Job من سجل الجلسات
+Get-VBRBackupSession | Sort-Object CreationTime -Descending |
+    Select-Object -First 20 JobName, Result, CreationTime, EndTime
 # عمر آخر نقطة استعادة لكل VM لقياس الـ RPO الفعلي
 Get-VBRBackup | ForEach-Object { Get-VBRRestorePoint -Backup $_ |
     Sort-Object CreationTime -Descending | Select-Object -First 1 Name, CreationTime }
@@ -121,11 +124,11 @@ RJ-TIER1-DR     Replica       —                Warning
 
 VBR نظام موزّع: **عقل واحد** يخطط ويجدول ويحفظ الإعدادات، و**أيدٍ كثيرة** تنقل البيانات. أغلب مشكلات الأداء والأمان في الواقع مشكلات تصميم للمكونات، لا مشكلات في الـ Jobs نفسها.
 
-**الـ Backup Server.** هو العقل: تعمل عليه خدمة `Veeam Backup Service` التي تشغّل الـ Scheduler ومدير الـ Jobs وفهرس الملفات (Catalog) وإدارة الـ License والـ REST API (الـ Port 9419). لكل تثبيت Backup Server واحد، ويمكن توحيد عدة تثبيتات في Interface واحدة عبر Enterprise Manager. فقدان الـ Backup Server لا يعني فقدان الـ Backups؛ فهي في الـ Repositories، ويُستعاد الـ Server من **Configuration Backup**. في v13 يمكن أن يعمل على Windows Server أو على **Veeam Software Appliance** المبني على Linux (الموضوع 1.3)، ويمكن على الجهاز البرمجي بناء **High Availability cluster** من عقدتين (Primary للقراءة والكتابة وSecondary للقراءة فقط مع Switchover وFailover)، بشرط License Veeam Data Platform Premium.
+**الـ Backup Server.** هو العقل: تعمل عليه خدمة `Veeam Backup Service` التي تشغّل الـ Scheduler ومدير الـ Jobs وفهرس الملفات (Catalog) وإدارة الـ License والـ REST API. في v13 يجمع **Reverse proxy** حركة الخدمات على **Primary service port** (الافتراضي TCP 443)، ويستمع الـ REST API عليه أيضاً، ويبقى TCP 9419 لـ Swagger وللتوافق مع الأدوات القديمة. لكل تثبيت Backup Server واحد، ويمكن توحيد عدة تثبيتات في Interface واحدة عبر Enterprise Manager. فقدان الـ Backup Server لا يعني فقدان الـ Backups؛ فهي في الـ Repositories، ويُستعاد الـ Server من **Configuration Backup**. في v13 يمكن أن يعمل على Windows Server أو على **Veeam Software Appliance** المبني على Linux (الموضوع 1.3)، ويمكن على الجهاز البرمجي بناء **High Availability cluster** من عقدتين (Primary للقراءة والكتابة وSecondary للقراءة فقط مع Switchover وFailover)، بشرط License Veeam Data Platform Premium.
 
 **قاعدة بيانات الإعدادات (Configuration database).** تحفظ البنية والـ Jobs والـ Sessions وبيانات نقاط الاستعادة الوصفية، لا بيانات الـ Backup نفسها. منذ v12 صارت **PostgreSQL** الافتراضية في التثبيت الجديد، وما زال Microsoft SQL Server مدعوماً (غالباً في التثبيتات المرقّاة من إصدارات قديمة). وتُحمى بـ Configuration Backup مشفّر يُكتب إلى Repository غير قرص الـ Backup Server نفسه.
 
-**الـ Console والـ Web UI.** الـ Backup & Replication Console هو Interface الإدارة الكلاسيكية، يتصل بالـ Backup Server على TCP 9392، ويجب أن يطابق إصداره إصدار الـ Server. وأضاف v13 **Web UI** تغطي جزءاً متزايداً من المهام، وهي الطريقة الأساسية لإدارة الجهاز البرمجي.
+**الـ Console والـ Web UI.** الـ Backup & Replication Console هو Interface الإدارة الكلاسيكية، يتصل بالـ Backup Server في v13 على **TCP 443** (كان 9392 في v12 وما قبله، فانتبه للمراجع القديمة)، ويجب أن يطابق إصداره إصدار الـ Server. وأضاف v13 **Web UI** تغطي جزءاً متزايداً من المهام، وهي الطريقة الأساسية لإدارة الجهاز البرمجي.
 
 **الـ Backup Proxy.** «اليد» التي تقرأ بيانات المصدر وتعالجها: تقرأ الكتل المتغيرة، وتضغطها، وتزيل التكرار، وتشفرها إن طُلب، ثم ترسلها إلى الـ Repository. على VMware يختار الـ Proxy **وضع النقل (Transport mode)**: Direct storage access (SAN أو NFS)، أو Virtual appliance (Hot-add)، أو Network (NBD/NBDSSL)، وفي الوضع التلقائي يتراجع بهذا الترتيب. وعلى Hyper-V يكون الـ Proxy إما **On-host** (الـ Host نفسه يقرأ؛ بسيط لكنه يحمّل الـ Host) أو **Off-host** (Server Windows منفصل يقرأ Snapshot عتادياً للـ CSV أو SMB3). وهناك أنواع أخرى: **General-purpose backup proxy** للـ Unstructured data والـ Plug-ins، و**CDP proxy** للحماية المستمرة.
 
@@ -147,21 +150,21 @@ VBR نظام موزّع: **عقل واحد** يخطط ويجدول ويحفظ ا
 
 ```mermaid
 flowchart LR
-    CON["Console / Web UI"] -- "TCP 9392" --> VBR
+    CON["Console / Web UI"] -- "TCP 443" --> VBR
     subgraph MGMT["طبقة الإدارة"]
-        VBR["Backup Server<br/>Scheduler — Catalog — REST 9419"]
+        VBR["Backup Server<br/>Scheduler — Catalog — REST على 443"]
         DB[("Configuration DB<br/>PostgreSQL / SQL")]
         VBR --- DB
     end
     SRC["Hyper-V / vSphere"] == "قراءة الكتل المتغيرة" ==> PX["Backup Proxy"]
-    PX == "TCP 2500-3300" ==> REPO[("Repository")]
+    PX == "TCP 6162 / 2500-3300" ==> REPO[("Repository")]
     PX == "عبر" ==> GW["Gateway Server"] ==> S3[("SMB / NFS / Object")]
     REPO --- MNT["Mount Server"]
     VBR -. "تحكم 6160/6162" .-> PX
     VBR -. "تحكم" .-> REPO
 ```
 
-**الـ Ports الأساسية.** Console إلى الـ Server على 9392؛ REST API على 9419؛ نشر المكونات على Windows يحتاج 445 و135 ونطاق RPC الديناميكي؛ خدمة Installer على 6160 والـ Data Mover على 6162؛ ونقل البيانات بين الـ Data Movers على النطاق 2500–3300 افتراضياً؛ وLinux يحتاج SSH 22 أثناء النشر فقط ثم 6162. القائمة الكاملة في صفحة **Used Ports** لإصدارك في Help Center، وهي المرجع لقواعد الـ Firewall.
+**الـ Ports الأساسية (v13).** الـ Console والـ Web UI والـ Mount server والـ VIA إلى الـ Server على **443**، والـ REST API على 443 أيضاً (9419 لـ Swagger والتوافق)، وHost Management على **10443** في الأجهزة البرمجية فقط؛ نشر المكونات على Windows يحتاج 445 (و137/139 القديمين مع SMB 1.0 فقط) ونطاق RPC؛ خدمة Installer على 6160 والـ Data Mover على **6162**، ويُستخدم النطاق **2500–3300** بديلاً (Failover) إن لم يتوفر 6162 وقنواتٍ لنقل البيانات؛ وLinux يحتاج SSH 22 أثناء النشر (لا يلزم مع VIA المقترن بالشهادة) ثم 6162. القائمة الكاملة في صفحة **Used Ports** لإصدارك في Help Center، وهي المرجع لقواعد الـ Firewall.
 
 #### مثال عملي
 
@@ -170,8 +173,10 @@ flowchart LR
 ```powershell
 # قائمة المكونات المسجلة ونوع كل منها
 Get-VBRServer | Select-Object Name, Type | Sort-Object Type
-# حدود المهام على الـ Repositories
-Get-VBRBackupRepository | Select-Object Name, Path, @{n='MaxTasks';e={$_.Options.MaxTaskCount}}
+# المخازن المسجلة (حد المهام يُقرأ من خصائص الـ Repository → Load control في الـ Console)
+Get-VBRBackupRepository | Select-Object Name, Type
+# لمعرفة الخصائص المتاحة في إصدارك:
+# Get-VBRBackupRepository | Select-Object -First 1 | Get-Member -MemberType Property
 # فحص المنافذ من الـ Backup Server إلى Host جديد قبل إضافته
 '6160','6162','445' | ForEach-Object { Test-NetConnection hv01.corp.example.com -Port $_ |
     Select-Object RemotePort, TcpTestSucceeded }
@@ -206,7 +211,7 @@ RemotePort TcpTestSucceeded     (representative)
 - المهمة (Task) = **قرص افتراضي واحد** في Backup الـ VMs، والتحجيم يقوم على عدد المهام المتزامنة.
 - **PostgreSQL** افتراضية منذ v12، وقاعدة الإعدادات لا تحمل بيانات الـ Backup.
 - أوضاع النقل على VMware: **Direct storage access ثم Virtual appliance (Hot-add) ثم Network**؛ وعلى Hyper-V: **On-host** أو **Off-host**.
-- الـ Ports: **9392** للـ Console، و**9419** للـ REST API، و**6160/6162** للخدمات، و**2500–3300** لنقل البيانات.
+- الـ Ports في v13: **443** للـ Console والـ Web UI والـ REST API (و**9419** لـ Swagger والتوافق، و**9392** هو Port الـ Console في v12)، و**6160/6162** للخدمات، و**2500–3300** لنقل البيانات.
 
 #### أسئلة مراجعة
 
@@ -257,9 +262,9 @@ RemotePort TcpTestSucceeded     (representative)
 
 تُقفل الحسابات بعد ثلاث محاولات فاشلة. وإن تخطيت تعيين الـ Security Officer أثناء الإعداد فلا رجعة إلا بإعادة التثبيت؛ وهذا قرار تصميمي مهم.
 
-**موافقات الـ Security Officer.** فكرة الجهاز أن المسؤول الإداري وحده لا يستطيع إضعاف الأمان. العمليات التي تحتاج موافقة الـ Security Officer تشمل: تفعيل SSH، وإيقاف خدمة، وRoot Session مؤقتة، وإعادة تعيين حساب مقفل، واستيراد ملفات إعداد، وتغيير عضوية الـ Domain، وإضافة Security Officer آخر، وتفعيل الـ High Availability، وتعطيل **Backup infrastructure lockdown**، وتغيير شهادة Host Management، وإضافة شهادات موثوقة، ووضع FIPS، و**استعادة إعدادات الـ Backup Server** (ومنها الترحيل من Server Windows).
+**موافقات الـ Security Officer.** فكرة الجهاز أن المسؤول الإداري وحده لا يستطيع إضعاف الأمان. العمليات التي تحتاج موافقة الـ Security Officer تشمل: تفعيل SSH، وإيقاف خدمة، وRoot Session مؤقتة، وإعادة تعيين حساب مقفل، واستيراد ملفات إعداد، وتغيير عضوية الـ Domain، وإضافة Security Officer آخر، وإضافة Backup Server إلى High Availability cluster، والسماح بتثبيت مكونات التكامل (Integration components)، وتفعيل إدارة التخزين الشبكي (Network storage management)، وتعطيل **Backup infrastructure lockdown**، وتغيير شهادة Host Management، وإضافة شهادات موثوقة، ووضع FIPS، و**استعادة إعدادات الـ Backup Server** (ومنها الترحيل من Server Windows).
 
-**قفل البنية (Backup infrastructure lockdown).** حين يُفعّل يمنع إضافة Windows أو Linux managed servers جديدة حتى يوافق الـ Security Officer. السيناريو الذي يحمي منه: مهاجم سرق كلمة مرور مسؤول الـ Backup ويريد إضافة Server تحت سيطرته كـ Repository أو Proxy ليسحب البيانات أو يعبث بها.
+**قفل البنية (Backup infrastructure lockdown).** يفعّله الـ Host Administrator من *Host Management → Backup Infrastructure → Submit Request* فيسري **فوراً** دون انتظار موافقة، ويمنع إضافة Windows أو Linux managed servers جديدة إلى الـ Console. أما **إلغاؤه (Revoke)** فهو الذي يحتاج موافقة الـ Security Officer. لذلك أضف كل الـ Servers المطلوبة (ومنها Agents الـ Remote data collection) قبل التفعيل. السيناريو الذي يحمي منه: مهاجم سرق كلمة مرور مسؤول الـ Backup ويريد إضافة Server تحت سيطرته كـ Repository أو Proxy ليسحب البيانات أو يعبث بها.
 
 **التحديثات والـ Support bundles والوقت.** التحديثات عبر **Veeam Updater** الذي يفحص المستودع الرسمي كل 12 ساعة ويتطلب License صالحاً، ويمكن تحديد نافذة لتطبيقها. والـ Support bundle من *Host Management → Logs and Services → Logs → Create support bundle*، أو من معالج *Export Logs* في الـ Console. وهناك **حماية من التغيّر المفاجئ في الوقت (Time shift protection)** توقف الخدمات إذا تغيّرت الساعة فجأة، لأن الـ Immutability والـ MFA مبنيان على الوقت؛ وإعادة ضبطها إجراء من الـ TUI.
 
@@ -283,14 +288,14 @@ sequenceDiagram
 
 ```powershell
 # من محطة الإدارة؛ الـ Console نفسه يطلب MFA عند الدخول
-Test-NetConnection vbr01.corp.example.com -Port 9392
+Test-NetConnection vbr01.corp.example.com -Port 443
 Test-NetConnection vbr01.corp.example.com -Port 10443
 Connect-VBRServer -Server 'vbr01.corp.example.com' -Credential (Get-Credential)
 Get-VBRServer | Select-Object Name, Type
 Get-VBRInstalledLicense | Select-Object Edition, Status, ExpirationDate
 ```
 
-ثم نفعّل Backup infrastructure lockdown، ونجرب إضافة Server Windows جديد فنرى الطلب معلّقاً حتى يوافق `veeamso`. ونضبط نافذة التحديث ليلة الجمعة، ونوجّه Configuration Backup إلى Repository آخر غير القرص المحلي.
+ثم نفعّل Backup infrastructure lockdown (يسري فوراً)، ونجرب إضافة Server Windows جديد فنرى الإضافة مرفوضة. وحين نحتاج فعلاً إلى Server جديد نضغط Revoke، فيبقى طلب الإلغاء معلّقاً حتى يوافق `veeamso`، ثم نضيف الـ Server ونعيد التفعيل. ونضبط نافذة التحديث ليلة الجمعة، ونوجّه Configuration Backup إلى Repository آخر غير القرص المحلي.
 
 #### الأخطاء الشائعة
 
@@ -305,7 +310,7 @@ Get-VBRInstalledLicense | Select-Object Edition, Status, ExpirationDate
 - **لا تفتح الـ Web UI الأولية:** الإعداد عبر الويب يحتاج DHCP؛ في شبكة بلا DHCP استخدم الـ TUI.
 - **حساب مقفل:** ثلاث محاولات فاشلة تقفل الحساب، وإعادة التعيين طلب يحتاج موافقة الـ Security Officer.
 - **الخدمات متوقفة فجأة بعد تغيير وقت الـ Host:** Time shift protection؛ صحّح NTP ثم أعد الضبط من الـ TUI.
-- **فشل إضافة Server جديد:** هل الـ Lockdown مفعّل وطلبك ينتظر الموافقة؟ راجع الطلبات المعلقة في Host Management.
+- **فشل إضافة Server جديد:** هل الـ Lockdown مفعّل؟ الإضافة مرفوضة ما دام القفل قائماً؛ اطلب الإلغاء (Revoke) وانتظر موافقة الـ Security Officer، ثم أعد التفعيل بعد الإضافة.
 - **قبل فتح تذكرة دعم:** أنشئ Support bundle من Host Management، ودوّن البناء (Build) الحالي.
 
 #### نقاط مهمة للامتحان
@@ -313,7 +318,7 @@ Get-VBRInstalledLicense | Select-Object Edition, Status, ExpirationDate
 - الـ **VSA** يحمل الـ Backup Server (واختيارياً Enterprise Manager)، والـ **VIA** يحمل أدوار البنية أو Hardened Repository، وكلاهما على **Veeam JeOS** المبني على Rocky Linux.
 - **Host Management** على الـ Port **10443**، والحسابان `veeamadmin` (Host Administrator) و`veeamso` (**Security Officer**).
 - عمليات حساسة مثل تفعيل SSH وتعطيل **Backup infrastructure lockdown** واستعادة الإعدادات تحتاج **موافقة الـ Security Officer**.
-- الـ **MFA إلزامية** لحسابات الويب، والحساب يُقفل بعد **ثلاث** محاولات فاشلة.
+- الـ **MFA** مفعّلة افتراضياً لحسابات الجهاز (على الـ VSA إن تُخطيت أثناء الإعداد يُطلب ضبطها عند أول دخول قبل الوصول إلى VBR)، والحساب يُقفل بعد **ثلاث** محاولات فاشلة.
 - الترحيل من Windows إلى الجهاز: **Migration Tool** أو **Configuration Restore** بموافقة الـ Security Officer.
 
 #### أسئلة مراجعة
@@ -323,9 +328,9 @@ Get-VBRInstalledLicense | Select-Object Edition, Status, ExpirationDate
 2. مسؤول الـ Backup يريد تفعيل SSH لمهندس الدعم. ماذا يحدث؟
    <details><summary>الإجابة</summary>يرسل طلباً من Host Management، فيبقى معلقاً حتى يدخل الـ Security Officer من الـ Web UI بكلمة مروره والـ MFA ويوافق. لا يستطيع `veeamadmin` تفعيله وحده.</details>
 3. ما الهجوم الذي يمنعه Backup infrastructure lockdown؟
-   <details><summary>الإجابة</summary>إضافة Managed servers جديدة (Windows أو Linux) بواسطة شخص يملك صلاحية مسؤول الـ Backup، مثل مهاجم سرق كلمة المرور ويريد إضافة Repository أو Proxy تحت سيطرته. مع القفل تحتاج الإضافة موافقة الـ Security Officer.</details>
+   <details><summary>الإجابة</summary>إضافة Managed servers جديدة (Windows أو Linux) بواسطة شخص يملك صلاحية مسؤول الـ Backup، مثل مهاجم سرق كلمة المرور ويريد إضافة Repository أو Proxy تحت سيطرته. مع القفل تُرفض الإضافة، ولا يُرفع القفل إلا بطلب Revoke يوافق عليه الـ Security Officer؛ أما تفعيله فيتم فوراً بلا موافقة.</details>
 4. لماذا يهتم الجهاز بالتغيّرات المفاجئة في الوقت إلى حد إيقاف الخدمات؟
-   <details><summary>الإجابة</summary>لأن الـ Immutability (مدة عدم القابلية للتعديل) ورموز الـ MFA تعتمد على الوقت؛ تغييراً متعمداً للساعة قد تُستخدم لإنهاء فترة الـ Immutability مبكراً أو للتلاعب بالمصادقة.</details>
+   <details><summary>الإجابة</summary>لأن الـ Immutability (مدة عدم القابلية للتعديل) ورموز الـ MFA تعتمد على الوقت؛ فتغيير متعمد للساعة قد يُستخدم لإنهاء فترة الـ Immutability مبكراً أو للتلاعب بالمصادقة.</details>
 5. لديك Backup Server على Windows بإصدار v13 وتريد الانتقال إلى الـ VSA. ما الطريقتان؟
    <details><summary>الإجابة</summary>أداة Veeam Backup & Replication Migration Tool (البناء نفسه، اتجاه واحد، وتُعطَّل الـ Jobs في المصدر)، أو Configuration Backup مشفر من v13 يُستعاد في Host Management (Backup Infrastructure → Configuration Restore) بموافقة الـ Security Officer.</details>
 6. ما الحد الأدنى الموثق لموارد الـ VSA؟

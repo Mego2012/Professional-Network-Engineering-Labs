@@ -7,9 +7,9 @@
 | الموضوع | المراجعة | التاريخ | التصحيحات والملاحظات | الحالة |
 |---|---|---|---|---|
 | prologue | بانتظار مراجع مستقل | — | — | pending |
-| 1.1 | بانتظار مراجع مستقل | — | — | pending |
-| 1.2 | بانتظار مراجع مستقل | — | — | pending |
-| 1.3 | بانتظار مراجع مستقل | — | — | pending |
+| 1.1 | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح مثال PowerShell: استبدال الأساليب غير الموثقة GetTargetRepository()/GetLastResult() بأمر Get-VBRJob عام وقراءة النتيجة من Get-VBRBackupSession (CreationTime/EndTime/Result) مع تنبيه Get-Member؛ تأكيد مكونات 3-2-1-1-0 والأعمدة الأمنية مقابل Help Center v13 | reviewed |
+| 1.2 | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح منافذ v13: الـ Console والـ Web UI والـ REST API على TCP 443 عبر الـ Reverse proxy (لا 9392/9419؛ 9419 لـ Swagger والتوافق فقط)، و6162 للـ Data Mover مع 2500–3300 بديلاً، و137/139 قديمان؛ تعديل المخطط ونقاط الامتحان؛ استبدال الخاصية Options.MaxTaskCount بأمر عام مع إحالة إلى Load control؛ تأكيد PostgreSQL الافتراضية وشروط HA (VDP Premium) | reviewed |
+| 1.3 | مراجعة تقنية مستقلة | 2026-12-30 | تصحيح دلالة Backup infrastructure lockdown: التفعيل فوري بطلب Host Administrator والإلغاء (Revoke) هو ما يحتاج موافقة الـ Security Officer، مع تعديل المثال العملي والاستكشاف والسؤال 3؛ إضافة موافقات SO الناقصة (Integration components، Network storage management، إضافة Server إلى HA cluster)؛ تليين «الـ MFA إلزامية»؛ منفذ الاختبار 9392→443؛ تأكيد 8 vCPU/16 GB وقرصين ≥240 GB وTemplate Microsoft UEFI CA و10443 والقفل بعد 3 محاولات وفحص Updater كل 12 ساعة | reviewed |
 | 1.4 | بانتظار مراجع مستقل | — | — | pending |
 | 1.5 | بانتظار مراجع مستقل | — | — | pending |
 | 1.6 | بانتظار مراجع مستقل | — | — | pending |
