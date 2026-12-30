@@ -25,7 +25,7 @@
 
 وفي v13 يمكن نشر الـ Hardened Repository على **Veeam Infrastructure Appliance** المقوّى مسبقاً بـ Immutability من 7 إلى 9999 يوماً، بدلاً من بناء Linux يدوياً. ومن الإعدادات الحساسة المحمية بموافقة الشخصين: تعطيل الـ Immutability أو تقليل مدتها.
 
-**الـ Immutability في Object Storage.** في Amazon S3 والمخازن المتوافقة معه تُستخدم **S3 Object Lock** (يجب إنشاء الـ Bucket مع Object Lock والـ Versioning **قبل** إضافته)، وفي Azure Blob تُستخدم Immutability على مستوى الإصدار. ولتقليل طلبات الـ API يمدد Veeam القفل على دفعات (Block generation)، فقد تبقى الكائنات مقفلة حتى نحو عشرة أيام أكثر من المدة المضبوطة؛ احسب ذلك في السعة والتكلفة. ويمكن أن تكون الـ Immutability على مخزن Object مباشر أو على **Capacity Tier** في SOBR.
+**الـ Immutability في Object Storage.** في Amazon S3 والمخازن المتوافقة معه تُستخدم **S3 Object Lock** (يجب إنشاء الـ Bucket مع Object Lock والـ Versioning **قبل** إضافته)، وفي Azure Blob تُستخدم Immutability على مستوى الإصدار. ولتقليل طلبات الـ API يمدد Veeam القفل على دفعات (Block generation)، فقد تبقى الكائنات مقفلة أياماً أكثر من المدة المضبوطة: فترة الـ Block generation الافتراضية **10 أيام** لمعظم المخازن، و**30 يوماً** لـ Amazon S3 وIBM Cloud وGoogle Cloud و11:11 Systems وVeeam Data Cloud Vault على AWS؛ احسب ذلك في السعة والتكلفة. ويمكن أن تكون الـ Immutability على مخزن Object مباشر أو على **Capacity Tier** في SOBR.
 
 **ما لا تحميه الـ Immutability:** من يملك Root على الـ Repository (عبر الـ Console أو iLO أو iDRAC، أو مسؤول الـ Hypervisor إن كان الـ Repository افتراضياً)، وتدمير الـ Hardware، والنسخة التي كانت مصابة أصلاً عند كتابتها. ولهذا يأتي الرقم **0**.
 
@@ -100,7 +100,7 @@ SQL01  Heartbeat OK  Ping OK  Script TCP:1433 OK   Backup validation OK   Malwar
 
 - الـ Hardened Repository: **XFS reflink**، و**Single-use credentials**، ومستخدم **Non-root**، والـ Immutability **بالأيام**، والسلسلة بـ **Full دوري**.
 - خدمة **Veeam Immutability Service** تعمل بـ Root وتضبط العلامة، والـ **Data Mover** يعمل Non-root على **6162**.
-- **S3 Object Lock** يُفعّل على الـ Bucket **قبل** إضافته، والقفل قد يمتد قرابة **10 أيام** إضافية بسبب Block generation.
+- **S3 Object Lock** يُفعّل على الـ Bucket **قبل** إضافته، والقفل قد يمتد أياماً إضافية بسبب Block generation (**10 أيام** افتراضياً لمعظم المخازن و**30 يوماً** لـ Amazon S3 وبعض المزودين).
 - SureBackup بوضعين: **Full recoverability testing** (Virtual lab وApplication group وLinked jobs) و**Backup verification and content scan only** (بلا Virtual lab).
 - الـ **Masquerade network** والـ **Proxy appliance** يسمحان بالوصول إلى الـ VMs المعزولة دون تعارض العناوين.
 
@@ -157,7 +157,7 @@ SQL01  Heartbeat OK  Ping OK  Script TCP:1433 OK   Backup validation OK   Malwar
 
 ويتيح v13 **أدواراً مخصصة (Custom roles)** بنطاقات دقيقة (Inventory وRepositories وManaged servers وأهداف الاستعادة وصلاحيات الاستعادة) لتطبيق مبدأ أقل صلاحية. ويمكن جمع أكثر من دور لمستخدم واحد.
 
-**الـ MFA وFour-eyes.** الـ MFA بتطبيق مصادقة (TOTP) لمستخدمي الـ Console والـ Web UI، مع استثناء حسابات الخدمة الضيقة المخصصة للأتمتة. و**Four-eyes authorization** (تحتاج مسؤولَين على الأقل) تفرض موافقة Backup Administrator أو Security Administrator آخر على عمليات منها: حذف ملفات الـ Backup أو الـ Snapshots، وحذف معلومات الـ Backups غير المتاحة، وإزالة Repositories، وإضافة المستخدمين والمجموعات أو تعديلهم أو حذفهم، وتفعيل الـ MFA أو تعطيله أو إعادة تعيينه، وتغيير Auto log-off، و**تعطيل الـ Immutability أو تقليل مدتها**. وتنبه Veeam إلى أنها لا تحمي إذا اختُرق الـ Backup Server نفسه، فهي طبقة لا حل كامل.
+**الـ MFA وFour-eyes.** الـ MFA بتطبيق مصادقة (TOTP) لمستخدمي الـ Console والـ Web UI، مع استثناء حسابات الخدمة الضيقة المخصصة للأتمتة. و**Four-eyes authorization** (تحتاج مسؤولَين على الأقل) تفرض موافقة Backup Administrator أو Security Administrator آخر على عمليات منها: حذف ملفات الـ Backup أو الـ Snapshots، وحذف معلومات الـ Backups غير المتاحة، وإزالة Repositories، وإضافة المستخدمين والمجموعات أو تعديلهم أو حذفهم، وتفعيل الـ MFA أو تعطيله أو إعادة تعيينه، وتفعيل Auto log-off أو تعديله أو تعطيله، وبعض عمليات Cloud Connect، و**تعطيل الـ Immutability أو تقليل مدتها**. الطلب غير المعالج يُرفض تلقائياً بعد **7 أيام** افتراضياً، وصاحب الطلب لا يستطيع إلا رفض طلبه هو، وعمليات الحذف المحمية تُمنع من PowerShell والـ REST API وEnterprise Manager لأنها لا تمر بآلية الموافقة. وتنبه Veeam إلى أنها لا تحمي إذا اختُرق الـ Backup Server نفسه، فهي طبقة لا حل كامل.
 
 **التشفير وإدارة المفاتيح.** AES-256 على مستوى الـ Job، مع **تلميح** لكلمة المرور. ويمكن بدلاً من كلمات المرور استخدام **مفاتيح KMS** يديرها ويدوّرها KMS Server خارجي، وتدعمها Jobs الـ Backup والـ Backup Copy والـ Agents المدارة وPolicies الـ Plug-ins وFile backup وTransaction log وVeeamZIP. ولحماية كلمات المرور من الضياع يقدم Enterprise Manager **Password loss protection** (الموضوع 1.15). وتشفير **Configuration Backup** ضروري: بدونه لا يحمل الملف كلمات المرور المحفوظة.
 
@@ -183,7 +183,7 @@ Connect-VBRServer -Server 'vbr01.corp.example.com' -Credential (Get-Credential)
 # مفتاح تشفير جديد بكلمة مرور من المستخدم لا من النص
 $pw = Read-Host -AsSecureString -Prompt 'New encryption password'
 Add-VBREncryptionKey -Password $pw -Description 'Jobs 2026 - stored in vault entry VBR-ENC-2026'
-Get-VBREncryptionKey | Select-Object Description, ModificationDate
+Get-VBREncryptionKey | Select-Object Description, ModificationDateUtc
 # جدولة Configuration Backup مشفر إلى Repository غير محلي
 $cfgRepo = Get-VBRBackupRepository -Name 'HARD-REPO-01'
 Set-VBRConfigurationBackupJob -Repository $cfgRepo -EnableEncryption -EncryptionKey (Get-VBREncryptionKey | Select-Object -First 1)
