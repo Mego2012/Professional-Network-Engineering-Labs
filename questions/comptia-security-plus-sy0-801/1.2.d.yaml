@@ -1,0 +1,557 @@
+certification: comptia-security-plus-sy0-801
+topic: 1.2.d
+questions:
+- id: comptia-security-plus-sy0-801-1.2.d-q0001
+  difficulty: easy
+  type: single
+  question: What is the primary security benefit of keeping device configurations in a version control system?
+  choices:
+  - id: A
+    text: A traceable history of who changed what and when
+    explanation: Correct. history supports accountability and rollback.
+  - id: B
+    text: Configurations become encrypted automatically in every repository
+    explanation: Incorrect. version control does not encrypt by default.
+  - id: C
+    text: Devices stop accepting changes made outside the repository
+    explanation: Incorrect. the device itself is not restricted by the repository.
+  - id: D
+    text: It removes the need for change approval
+    explanation: Incorrect. approval is still needed.
+  answer:
+  - A
+  explanation: Version control records every change with author, time and message, enabling review, audit and backout.
+  references:
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0002
+  difficulty: easy
+  type: single
+  question: Which Git command reverts a bad commit while preserving the history of both the mistake and its correction?
+  choices:
+  - id: A
+    text: git reset --hard
+    explanation: Incorrect. it rewrites local history and discards work.
+  - id: B
+    text: git push --force
+    explanation: Incorrect. it overwrites remote history.
+  - id: C
+    text: git revert
+    explanation: Correct. it creates a new commit that undoes the earlier one.
+  - id: D
+    text: git clean -fd
+    explanation: Incorrect. it deletes untracked files.
+  answer:
+  - C
+  explanation: Reverting keeps the audit trail; history rewriting on shared branches destroys evidence.
+  references:
+  - https://git-scm.com/docs/git-revert
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0003
+  difficulty: easy
+  type: single
+  question: Before an approved change, an engineer creates a tag named 'pre-rfc-0412' in the configuration repository. Why?
+  choices:
+  - id: A
+    text: To encrypt the repository before the change
+    explanation: Incorrect. tags do not encrypt.
+  - id: B
+    text: To lock the repository so nobody else can commit
+    explanation: Incorrect. tags do not lock.
+  - id: C
+    text: To mark a precise backout point
+    explanation: Correct. tags identify a known-good state.
+  - id: D
+    text: To notify stakeholders by e-mail automatically
+    explanation: Incorrect. tags do not send e-mail.
+  answer:
+  - C
+  explanation: Tags label exact versions so backout and audits can reference them.
+  references:
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0004
+  difficulty: easy
+  type: single
+  question: Which practice requires a second person to review a change before it is merged into the main branch?
+  choices:
+  - id: A
+    text: Committing directly to the main branch with a detailed message
+    explanation: Incorrect. skips review.
+  - id: B
+    text: Cloning the repository
+    explanation: Incorrect. copying does not review.
+  - id: C
+    text: Pull or merge request with required approval
+    explanation: Correct. peer review is enforced before merge.
+  - id: D
+    text: Creating a .gitignore file
+    explanation: Incorrect. it excludes files, not review.
+  answer:
+  - C
+  explanation: Protected branches with required reviews add a second pair of eyes and a recorded approval.
+  references:
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0005
+  difficulty: easy
+  type: single
+  question: What should NEVER be committed to a configuration repository?
+  choices:
+  - id: A
+    text: Plaintext passwords and private keys
+    explanation: Correct. secrets in history are hard to remove and easily leaked.
+  - id: B
+    text: Descriptive commit messages
+    explanation: Incorrect. these are good practice.
+  - id: C
+    text: Comments explaining firewall rules
+    explanation: Incorrect. these are useful.
+  - id: D
+    text: Templates with variables for site names
+    explanation: Incorrect. templates are fine.
+  answer:
+  - A
+  explanation: Store secrets in a secrets manager and reference them; scan repositories for leaked credentials.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0006
+  difficulty: easy
+  type: single
+  question: A commit message references 'RFC-0412'. What is the main benefit?
+  choices:
+  - id: A
+    text: It links the technical change to its approval
+    explanation: Correct. traceability between approval and implementation.
+  - id: B
+    text: It makes the commit run faster
+    explanation: Incorrect. messages do not affect speed.
+  - id: C
+    text: It encrypts the commit contents
+    explanation: Incorrect. messages do not encrypt.
+  - id: D
+    text: It prevents the commit from being reverted by other users later
+    explanation: Incorrect. any commit can be reverted.
+  answer:
+  - A
+  explanation: Referencing tickets ties code history to change records for audit and investigation.
+  references:
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0007
+  difficulty: medium
+  type: single
+  question: A team signs commits with GPG or SSH keys and enforces signature verification on the main branch. Which threat
+    does this mainly address?
+  choices:
+  - id: A
+    text: Denial-of-service attacks on the Git server
+    explanation: Incorrect. signing does not prevent DoS.
+  - id: B
+    text: Eavesdropping on repository traffic
+    explanation: Incorrect. transport encryption addresses this.
+  - id: C
+    text: Disk failure on the repository server
+    explanation: Incorrect. backups address this.
+  - id: D
+    text: Forged commits attributed to another author
+    explanation: Correct. signatures prove who created the commit.
+  answer:
+  - D
+  explanation: Author names in Git are self-asserted; signed commits bind changes to keys, supporting integrity and non-repudiation.
+  references:
+  - https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0008
+  difficulty: medium
+  type: single
+  question: A secret was committed and pushed, then removed in a later commit. Why is this still a problem?
+  choices:
+  - id: A
+    text: It remains in history and clones; rotate it
+    explanation: Correct. removal does not erase earlier versions.
+  - id: B
+    text: Git automatically encrypts removed files
+    explanation: Incorrect. Git does not encrypt removed content.
+  - id: C
+    text: The secret expires once the file is deleted
+    explanation: Incorrect. secrets do not expire because of file deletion.
+  - id: D
+    text: Only the author can view earlier commits
+    explanation: Incorrect. anyone with repo access can view history.
+  answer:
+  - A
+  explanation: 'Assume any pushed secret is compromised: revoke or rotate it, then clean history if needed and add secret
+    scanning.'
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0009
+  difficulty: medium
+  type: single
+  question: How does version control support detection of unauthorized changes on network devices?
+  choices:
+  - id: A
+    text: Diffing running configs against the repository reveals drift
+    explanation: Correct. differences show out-of-band edits.
+  - id: B
+    text: Devices report all changes to Git automatically by default
+    explanation: Incorrect. this needs tooling; it is not default.
+  - id: C
+    text: Version control blocks console access to devices
+    explanation: Incorrect. it does not control device access.
+  - id: D
+    text: Repositories delete unauthorized configurations from devices
+    explanation: Incorrect. repositories do not act on devices.
+  answer:
+  - A
+  explanation: Drift detection compares the deployed state with the approved version; unexpected differences trigger investigation.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0010
+  difficulty: medium
+  type: single
+  question: Which branch protection setting BEST prevents an attacker with a developer's token from rewriting history on main?
+  choices:
+  - id: A
+    text: Allow anyone with write access to bypass reviews
+    explanation: Incorrect. weakens protection.
+  - id: B
+    text: Disable commit signing to simplify access
+    explanation: Incorrect. removes integrity checks.
+  - id: C
+    text: Make the repository public for transparency
+    explanation: Incorrect. increases exposure.
+  - id: D
+    text: Disallow force pushes and deletion on main
+    explanation: Correct. history cannot be overwritten.
+  answer:
+  - D
+  explanation: Protected branches should block force pushes and deletions and require reviews and status checks.
+  references:
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0011
+  difficulty: medium
+  type: multiple
+  question: Which TWO practices make version control more useful as a backout tool during changes? (Choose two.)
+  choices:
+  - id: A
+    text: Committing a week of changes in one commit
+    explanation: Incorrect. hard to isolate problems.
+  - id: B
+    text: Editing devices directly and committing later from memory
+    explanation: Incorrect. the repository no longer reflects reality.
+  - id: C
+    text: Deleting old branches and tags after every change
+    explanation: Incorrect. removes reference points.
+  - id: D
+    text: Small commits with one logical change each
+    explanation: Correct. easy to identify and revert.
+  - id: E
+    text: Tags marking pre-change and post-change states
+    explanation: Correct. clear reference points.
+  answer:
+  - D
+  - E
+  explanation: Atomic commits and tags give precise rollback targets.
+  references:
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  - https://git-scm.com/docs/git-revert
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0012
+  difficulty: medium
+  type: single
+  question: A CI pipeline runs 'nginx -t' and 'nft -c' on every merge request. What is the security value?
+  choices:
+  - id: A
+    text: It encrypts configuration files in transit
+    explanation: Incorrect. syntax checks do not encrypt.
+  - id: B
+    text: Invalid configurations are caught before production
+    explanation: Correct. automated checks reduce failed changes.
+  - id: C
+    text: It replaces the need for a CAB
+    explanation: Incorrect. CAB still decides risk.
+  - id: D
+    text: It scans for malware in compiled binaries
+    explanation: Incorrect. these tools check configuration syntax.
+  answer:
+  - B
+  explanation: Automated validation in pipelines catches errors early and provides evidence for change approval.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0013
+  difficulty: medium
+  type: single
+  question: Who should have permission to merge into the production configuration branch?
+  choices:
+  - id: A
+    text: Every employee in the organization who has an SSO account
+    explanation: Incorrect. violates least privilege.
+  - id: B
+    text: A small set of approved maintainers, after review
+    explanation: Correct. least privilege and separation of duties.
+  - id: C
+    text: Only the requester of each change
+    explanation: Incorrect. allows self-approval.
+  - id: D
+    text: External contractors without accounts
+    explanation: Incorrect. they need managed accounts first.
+  answer:
+  - B
+  explanation: Restrict merge rights and require reviews to enforce controlled change.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0014
+  difficulty: medium
+  type: single
+  question: Which statement about version control for documentation is TRUE?
+  choices:
+  - id: A
+    text: Version control is only useful for compiled source code
+    explanation: Incorrect. it works for any text-based artifact.
+  - id: B
+    text: Documents in Git cannot be read by non-developers
+    explanation: Incorrect. rendered views make them readable.
+  - id: C
+    text: Version control makes document approval unnecessary
+    explanation: Incorrect. approval is still required.
+  - id: D
+    text: Policies and diagrams benefit from history and review too
+    explanation: Correct. the same benefits apply.
+  answer:
+  - D
+  explanation: Docs-as-code applies review, history and traceability to policies, runbooks and diagrams.
+  references:
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0015
+  difficulty: medium
+  type: single
+  question: Why is 'git push --force' on a shared main branch considered dangerous from a security and audit perspective?
+  choices:
+  - id: A
+    text: It uploads the repository to a public site
+    explanation: Incorrect. it pushes to the configured remote only.
+  - id: B
+    text: It can erase commits and the evidence trail
+    explanation: Correct. history rewriting destroys traceability.
+  - id: C
+    text: It disables commit signing for all users
+    explanation: Incorrect. it does not change signing settings.
+  - id: D
+    text: It deletes the local working directory
+    explanation: Incorrect. it affects remote history.
+  answer:
+  - B
+  explanation: Force pushes overwrite remote history; protect shared branches and use revert for corrections.
+  references:
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  - https://git-scm.com/docs/git-revert
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0016
+  difficulty: hard
+  type: single
+  question: Review the exhibit. What is the BEST conclusion about the change on the production firewall?
+  exhibit: |
+    $ diff -u repo/fw-edge-01.conf <(ssh fw-edge-01 show running-config)
+    --- repo/fw-edge-01.conf   (tag rfc-0533, approved 2026-12-01)
+    +++ running-config         (2026-12-14 03:12 UTC)
+    @@ -41,6 +41,7 @@
+     rule 210 permit tcp 10.10.5.0/24 -> 10.20.8.15 port 443
+     rule 220 permit tcp 10.10.5.0/24 -> 10.20.8.16 port 443
+    +rule 225 permit tcp any -> 10.20.8.40 port 3389
+     rule 900 deny ip any -> any log
+  choices:
+  - id: A
+    text: The repository is wrong and should be updated from the device
+    explanation: Incorrect. updating Git from the device would legitimize an unauthorized change.
+  - id: B
+    text: The diff shows a normal merge conflict that Git resolves itself
+    explanation: Incorrect. this is a device-versus-repository diff, not a merge.
+  - id: C
+    text: The extra rule is safe because it allows only TCP 3389
+    explanation: Incorrect. RDP from any source is high risk.
+  - id: D
+    text: The running config has an unreviewed change not in Git
+    explanation: Correct. the extra rule is drift from the approved version.
+  answer:
+  - D
+  explanation: 'Drift must be investigated: determine who made it, whether it was authorized, and either remove it or bring
+    it through change control.'
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  - https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  source: original
+  tags:
+  - exhibit
+- id: comptia-security-plus-sy0-801-1.2.d-q0017
+  difficulty: hard
+  type: single
+  question: An attacker compromises a developer's laptop and pushes a malicious change to a feature branch. Which control
+    MOST effectively prevents it from reaching production?
+  choices:
+  - id: A
+    text: A .gitignore entry for malicious files
+    explanation: Incorrect. ignore files only affect untracked files.
+  - id: B
+    text: Longer commit messages
+    explanation: Incorrect. do not stop malicious code.
+  - id: C
+    text: Required reviews and signed commits on main
+    explanation: Correct. the change cannot merge without independent review.
+  - id: D
+    text: Daily repository backups
+    explanation: Incorrect. backups help recovery, not prevention.
+  answer:
+  - C
+  explanation: Supply-chain protections on the merge path (review, signatures, CI checks) limit damage from compromised contributors.
+  references:
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  - https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0018
+  difficulty: hard
+  type: multiple
+  question: Which TWO controls help ensure secrets are not exposed through version control? (Choose two.)
+  choices:
+  - id: A
+    text: Pre-commit and server-side secret scanning
+    explanation: Correct. blocks or flags secrets early.
+  - id: B
+    text: Making the repository private and assuming secrets are safe
+    explanation: Incorrect. private repos still leak through clones and access.
+  - id: C
+    text: A vault referenced by variables instead of literals
+    explanation: Correct. secrets never enter the repo.
+  - id: D
+    text: Base64-encoding passwords in configuration files
+    explanation: Incorrect. encoding is not protection.
+  - id: E
+    text: Deleting the commit message after committing a secret
+    explanation: Incorrect. the content remains.
+  answer:
+  - A
+  - C
+  explanation: Prevent secrets entering history and detect any that do; rotate exposed credentials.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+  - https://www.cisecurity.org/controls
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0019
+  difficulty: hard
+  type: single
+  question: During incident response, investigators want to know whether a firewall rule change was approved. The repository
+    shows the commit, the author's verified signature, a merged pull request with two approvals and a linked ticket. What
+    does this evidence MOST strongly support?
+  choices:
+  - id: A
+    text: The change could not have caused the incident
+    explanation: Incorrect. approval does not mean harmless.
+  - id: B
+    text: The device configuration necessarily matches the repository
+    explanation: Incorrect. drift must still be checked.
+  - id: C
+    text: The change was authored, reviewed and approved traceably
+    explanation: Correct. multiple linked records show accountability.
+  - id: D
+    text: The firewall vendor validated the change
+    explanation: Incorrect. nothing indicates vendor involvement.
+  answer:
+  - C
+  explanation: Version control evidence shows process compliance; investigators still verify deployed state and impact.
+  references:
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  - https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0020
+  difficulty: hard
+  type: single
+  question: A team stores infrastructure templates in Git but engineers often fix production directly in emergencies and forget
+    to commit. What is the BEST improvement?
+  choices:
+  - id: A
+    text: Stop using version control because it is often out of date
+    explanation: Incorrect. abandons traceability.
+  - id: B
+    text: Detect drift continuously and require backporting
+    explanation: Correct. keeps the repository authoritative.
+  - id: C
+    text: Allow only direct production edits
+    explanation: Incorrect. loses review and history.
+  - id: D
+    text: Delete production logs to hide drift
+    explanation: Incorrect. destroys evidence.
+  answer:
+  - B
+  explanation: Emergency changes must flow back into the source of truth; automated drift detection enforces it.
+  references:
+  - https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0021
+  difficulty: hard
+  type: single
+  question: Which approach BEST provides integrity for released configuration bundles that are pulled by remote sites?
+  choices:
+  - id: A
+    text: Rename files with a date suffix
+    explanation: Incorrect. names do not provide integrity.
+  - id: B
+    text: Sign tagged releases and verify before applying
+    explanation: Correct. sites verify origin and integrity.
+  - id: C
+    text: Compress bundles with ZIP
+    explanation: Incorrect. compression is not integrity protection.
+  - id: D
+    text: Host bundles on an internal FTP server
+    explanation: Incorrect. plain FTP provides no integrity.
+  answer:
+  - B
+  explanation: Signed tags or signed artifacts let consumers verify that content came from the approved repository unchanged.
+  references:
+  - https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work
+  - https://csrc.nist.gov/pubs/sp/800/218/final
+  source: original
+- id: comptia-security-plus-sy0-801-1.2.d-q0022
+  difficulty: hard
+  type: single
+  question: An organization keeps network configs in Git, but rollback during a failed change took two hours because the last
+    known-good version was unclear. What practice would have helped MOST?
+  choices:
+  - id: A
+    text: Use a different version control product
+    explanation: Incorrect. the tool was not the problem.
+  - id: B
+    text: Disable commit history to make the repository smaller
+    explanation: Incorrect. removes needed history.
+  - id: C
+    text: Commit only after the change window closes
+    explanation: Incorrect. the pre-change state would still be unclear.
+  - id: D
+    text: Tag the approved pre-change state in the change record
+    explanation: Correct. provides an unambiguous rollback target.
+  answer:
+  - D
+  explanation: Pre-change tags and referenced commit IDs make backout fast and reliable.
+  references:
+  - https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+  - https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+  source: original
