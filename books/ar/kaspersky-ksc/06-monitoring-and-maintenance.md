@@ -139,8 +139,9 @@ flowchart LR
 صيغة الوضع الصامت في مساعدة 15.1 (للتذكير، وتختلف الخيارات بين الإصدارات):
 
 ```text
-klbackup -path <backup path> [-logfile <log file>] [-use_ts] | [-restore]
-         [-password <password>] [-cert_only] [-online] [-migrate ...]
+klbackup -path <backup path> [-linux_path <SQL Server backup path>] [-node_cert <certificate path>]
+         [-logfile <log file>] [-use_ts] | [-restore] [-password <password>]
+         [-cert_only] [-online] [-migrate mysql|postgres]
 ```
 
 - `-path`: مجلد النسخة (إلزامي)، وعند الاستعادة هو مصدرها.
@@ -148,8 +149,9 @@ klbackup -path <backup path> [-logfile <log file>] [-use_ts] | [-restore]
 - `-restore`: الاستعادة بدل النسخ.
 - `-password`: كلمة مرور تحمي البيانات الحساسة؛ **لا يمكن استرجاعها إن نُسيت**، والاستعادة تتطلب الكلمة نفسها؛ وإن حُذف الخيار تطلبها الأداة تفاعلياً.
 - `-cert_only`: نسخ أو استعادة شهادة الـ Server ومفتاحها الخاص فقط.
-- `-online`: يستخدم Snapshot للقرص لتقليل توقف الـ Server أثناء النسخ، ولا يُستخدم لنسخة مخصصة للترحيل إلى DBMS آخر.
-- `-migrate`: في الإصدارات الحديثة لإنشاء نسخة متوافقة مع DBMS آخر لأغراض الترحيل، بشروط إصدار تذكرها المساعدة.
+- `-online`: يستخدم Snapshot للقرص (Volume snapshot) لتقليل توقف الـ Server أثناء النسخ، ويُتجاهل عند الاستعادة.
+- `-migrate mysql` أو `-migrate postgres`: ينشئ من بيانات مخزنة في SQL Server نسخة متوافقة مع MySQL أو مع PostgreSQL/Postgres Pro، لترحيل الـ Server إلى DBMS آخر (ومنه الترحيل إلى KSC Linux)؛ ولخيار postgres في 15.1 شرط إصدار (15.1.0.22239 أو الترقيعة 15.1.0.20748-pf2) بحسب المساعدة.
+- `-linux_path`: المسار المحلي لمجلد النسخة عندما يعمل SQL Server على Linux، و`-node_cert`: ملف شهادة الـ Server لإعداد العقدة غير النشطة في Failover cluster بعد الاستعادة.
 
 **قواعد ذهبية للنسخ:** كلمة المرور تُكتب عند الطلب وتُحفظ في خزنة كلمات مرور، **لا في Script ولا في وصف مهمة**؛ نسخة واحدة على الأقل خارج Host الـ Server؛ واختبار استعادة دوري على VM معزولة، لأن نسخة لم تُختبر استعادتها مجرد أمل.
 
