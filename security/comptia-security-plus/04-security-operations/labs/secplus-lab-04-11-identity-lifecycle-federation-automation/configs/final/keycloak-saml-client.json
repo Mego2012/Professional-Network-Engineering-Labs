@@ -1,0 +1,22 @@
+{
+  "_comment": "Lab 04-11: Keycloak (IDP01) SAML client for the wiki SP - import in realm 'corp' (Clients > Import client)",
+  "clientId": "https://wiki.corp.example.com/saml/metadata",
+  "protocol": "saml",
+  "enabled": true,
+  "redirectUris": ["https://wiki.corp.example.com/saml/acs"],
+  "attributes": {
+    "saml.assertion.signature": "true",
+    "saml.server.signature": "true",
+    "saml.signature.algorithm": "RSA_SHA256",
+    "saml.force.name.id.format": "true",
+    "saml_name_id_format": "email",
+    "saml.client.signature": "false",
+    "saml_assertion_lifespan": "300"
+  },
+  "protocolMappers": [
+    {"name": "groups", "protocol": "saml", "protocolMapper": "saml-group-membership-mapper",
+     "config": {"attribute.name": "groups", "full.path": "false", "single": "false"}},
+    {"name": "department", "protocol": "saml", "protocolMapper": "saml-user-attribute-mapper",
+     "config": {"user.attribute": "department", "attribute.name": "department"}}
+  ]
+}

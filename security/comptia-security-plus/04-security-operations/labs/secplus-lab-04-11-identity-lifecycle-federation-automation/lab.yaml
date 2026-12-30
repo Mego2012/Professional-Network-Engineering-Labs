@@ -1,0 +1,51 @@
+id: secplus-lab-04-11-identity-lifecycle-federation-automation
+title: Identity Lifecycle, Federation and Provisioning Automation
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: intermediate
+estimated_time_minutes: 240
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.5.a Provisioning/de-provisioning; 4.5.c Identity proofing; 4.5.d Federation; 4.5.e SSO (SAML, OIDC)"
+  - "CompTIA Security+ SY0-801 — 4.5.g Interoperability; 4.5.j Password concepts and password managers; 4.5.k Privileged access management"
+  - "CompTIA Security+ SY0-801 — 4.6.a Scripting/automation; 4.6.c Guard rails; 4.6.d Orchestration; 4.6.f Considerations"
+objectives:
+  - "comptia-security-plus-sy0-801:4.5.a"
+  - "comptia-security-plus-sy0-801:4.5.c"
+  - "comptia-security-plus-sy0-801:4.5.d"
+  - "comptia-security-plus-sy0-801:4.5.e"
+  - "comptia-security-plus-sy0-801:4.5.g"
+  - "comptia-security-plus-sy0-801:4.5.j"
+  - "comptia-security-plus-sy0-801:4.5.k"
+  - "comptia-security-plus-sy0-801:4.6.a"
+  - "comptia-security-plus-sy0-801:4.6.c"
+  - "comptia-security-plus-sy0-801:4.6.d"
+  - "comptia-security-plus-sy0-801:4.6.f"
+level: intermediate
+requirements:
+  - "Keycloak 26 (free) as IDP01 on Ubuntu Server 24.04 with an LDAP/AD user federation"
+  - "Windows Server 2022 evaluation DC01 with RSAT ActiveDirectory module for Invoke-Leaver.ps1"
+  - "A SAML service provider, e.g. a wiki or SimpleSAMLphp test SP (free) on WIKI01; SAML-tracer browser extension"
+  - "Vaultwarden or KeePassXC (free) for the password-manager task"
+  - "Python 3.10+ for jml_sync.py and saml_inspect.py"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Drive joiner, mover and leaver changes from an HR feed with a role model, guardrails and separation-of-duties checks;
+  federate a SAML service provider with Keycloak and troubleshoot assertions; automate leavers in Active Directory with
+  an auditable -WhatIf runbook; cover identity proofing, password managers and privileged/service accounts; then fix five
+  injected faults.
+nodes:
+  - {name: IDP01, type: server, image: "Ubuntu Server 24.04 LTS + Keycloak 26", role: "Identity provider (SAML/OIDC)",
+     config: configs/final/keycloak-saml-client.json}
+  - {name: DC01, type: server, image: "Windows Server 2022 evaluation (AD DS)", role: "Directory", config: scripts/Invoke-Leaver.ps1}
+  - {name: WIKI01, type: server, image: "Ubuntu Server 24.04 LTS + SAML SP (SimpleSAMLphp or wiki)", role: "Service provider"}
+  - {name: HR01, type: server, image: "Ubuntu Server 24.04 LTS", role: "HR feed export (CSV over SFTP)"}
+  - {name: ADMIN01, type: workstation, image: "Windows 11 Enterprise evaluation", role: "Admin workstation, browser with SAML-tracer"}
+  - {name: SERVERS-SW, type: switch, image: "Hypervisor internal network", role: "VLAN 110 SERVERS"}
+links:
+  - {a: "IDP01:ens3", b: "SERVERS-SW:port1", subnet: "10.0.110.0/24"}
+  - {a: "DC01:Ethernet0", b: "SERVERS-SW:port2", subnet: "10.0.110.0/24"}
+  - {a: "WIKI01:ens3", b: "SERVERS-SW:port3", subnet: "10.0.110.0/24"}
+  - {a: "HR01:ens3", b: "SERVERS-SW:port4", subnet: "10.0.110.0/24"}
+  - {a: "ADMIN01:Ethernet0", b: "SERVERS-SW:port5", subnet: "10.0.110.0/24"}
