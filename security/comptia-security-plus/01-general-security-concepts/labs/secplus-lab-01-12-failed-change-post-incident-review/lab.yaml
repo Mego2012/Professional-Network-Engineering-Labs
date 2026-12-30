@@ -1,0 +1,30 @@
+id: secplus-lab-01-12-failed-change-post-incident-review
+title: Failed Change Post-Incident Review - TLS Hardening Outage, Fail Forward Gone Wrong and the Corrective Change
+track: security
+module: comptia-security-plus/01-general-security-concepts
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 1.2 Given a scenario, demonstrate the impact of change management processes on security"
+objectives:
+  - "comptia-security-plus-sy0-801:1.2.a"
+  - "comptia-security-plus-sy0-801:1.2.b"
+  - "comptia-security-plus-sy0-801:1.2.c"
+  - "comptia-security-plus-sy0-801:1.2.d"
+level: advanced
+requirements:
+  - "Python 3.10+ with PyYAML; lab 01-04 directory for change_check.py"
+  - "HAProxy 2.8 (free) for configuration checks; optional Ubuntu Server 24.04 LTS VMs to replay the configurations"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, physical]
+validation_status: static-review
+summary: >-
+  Reconstruct a TLS-hardening outage from change-tool, HAProxy, monitoring and Git evidence; identify the
+  process failures (emergency misuse, self-approval, missing stakeholders and impact analysis, laptop tests,
+  untested backout, improvised fail forward) and technical causes (global TLS floor vs legacy terminals and
+  probe, hotfix binding the payment API to all addresses); write a blameless PIR and a corrective RFC.
+nodes:
+  - {name: PIR01, type: workstation, image: "Any OS with Python 3 and HAProxy", role: "Evidence analysis", config: scripts/timeline.py}
+  - {name: LB01, type: server, image: "Ubuntu Server 24.04 LTS (HAProxy 2.8)", role: "Edge load balancer replay", config: configs/haproxy-final.cfg}
+  - {name: TERM01, type: workstation, image: "Linux VM with OpenSSL", role: "TLS 1.0 terminal simulator 10.20.5.17"}
+links: []

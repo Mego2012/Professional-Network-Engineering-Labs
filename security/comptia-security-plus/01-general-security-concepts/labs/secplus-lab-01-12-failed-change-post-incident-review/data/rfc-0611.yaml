@@ -1,0 +1,36 @@
+# RFC-0611 as recorded in the change tool after the incident (fields as the implementer filled them)
+id: RFC-0611
+title: TLS hardening on the edge load balancer LB01 (disable TLS 1.0/1.1, weak ciphers)
+type: emergency
+owner: Infra team
+stakeholders: [Infra team, Security]
+description: Remove TLS 1.0/1.1 and CBC ciphers from LB01 after the external scan finding EXT-2027-19.
+impact_analysis:
+  affected_services: [www, shop]
+  users_affected: 0
+  expected_downtime_min: 0
+  security_impact: Removes protocol downgrade findings.
+risk: low
+implementation_plan:
+  - edit /etc/haproxy/haproxy.cfg on LB01
+  - systemctl restart haproxy
+test_results:
+  environment: lab laptop
+  result: pass
+backout_plan:
+  strategy: rollback
+  steps: [restore haproxy.cfg.bak]
+  tested: false
+schedule:
+  start: 2027-01-19T17:30
+  end: 2027-01-19T17:45
+cab:
+  approvals:
+    - {name: Infra team, decision: approve}
+technical:
+  restart: service
+  dependencies: []
+  allow_list_changes: []
+  deny_list_changes: []
+documentation:
+  diagrams_updated: false

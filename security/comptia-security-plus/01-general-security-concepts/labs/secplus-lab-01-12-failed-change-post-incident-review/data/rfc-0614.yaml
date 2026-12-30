@@ -1,0 +1,54 @@
+# RFC-0614 - the corrective change written during the post-incident review (passes change_check.py)
+id: RFC-0614
+title: TLS 1.2 floor on LB01 with an isolated, time-limited legacy listener for store terminals
+type: normal
+owner: Marta Alvarez (network security engineer)
+stakeholders:
+  - Marta Alvarez (implementer)
+  - Store operations service owner (card payments)
+  - Payment gateway vendor (terminal firmware roadmap)
+  - Monitoring team (synthetic probe upgrade)
+  - Risk management (exception RE-2027-03)
+description: >-
+  Replace the 19:04 hotfix. TLS 1.2 minimum on all listeners; a separate fe_pay_legacy listener on an internal
+  address accepts TLS 1.0 only from 10.20.5.0/24 until terminals are upgraded; probe upgraded first.
+impact_analysis:
+  affected_services: [card settlement from stores, www, monitoring probe]
+  users_affected: 312
+  expected_downtime_min: 1
+  security_impact: Closes the internet-exposed TLS 1.0 payment listener; legacy protocol confined by source ACL.
+risk: medium
+implementation_plan:
+  - merge request lb-config!58 reviewed by a second engineer; CI runs haproxy -c
+  - terminals re-pointed to 10.0.100.11 by store operations (config push) before the window
+  - haproxy -c, then systemctl reload haproxy (seamless reload, no restart)
+  - smoke tests - terminal settlement test transaction, www probe, external scan of 8443 shows closed
+test_results:
+  environment: staging (LB-STG01 with two lab terminals)
+  result: pass
+  evidence: settlement test OK over fe_pay_legacy; sslscan shows TLS1.2+ on fe_pay and fe_www; 8443 closed externally
+backout_plan:
+  strategy: rollback
+  trigger: settlement error rate above 2 percent for 5 minutes or failed smoke test
+  steps:
+    - git checkout tag pre-rfc-0614 on LB01; haproxy -c; systemctl reload haproxy
+    - store operations re-points terminals to 10.0.100.10 (pre-staged config)
+  tested: true
+schedule:
+  start: 2027-01-23T22:30
+  end: 2027-01-23T23:30
+cab:
+  approvals:
+    - {name: Store operations service owner, decision: approve}
+    - {name: Priya Nair, role: security, decision: approve}
+technical:
+  restart: reload
+  dependencies: [store terminal config push, pay1 10.0.100.31, monitoring probe 10.0.99.40, certificate pay.pem]
+  allow_list_changes: [10.20.5.0/24 to fe_pay_legacy only]
+  deny_list_changes: [all other sources on fe_pay_legacy]
+  legacy_systems: [store payment terminals (Java 7, TLS 1.0 only)]
+  legacy_mitigation: Isolated listener, source ACL, risk exception RE-2027-03 expiring 2027-06-30, vendor upgrade plan
+documentation:
+  diagrams_updated: true
+  policies_procedures_updated: "TLS standard SEC-STD-09 rev 3 (exception register); emergency change procedure CMP-04 rev 5"
+  version_control_ref: "lb-config!58 (tag rfc-0614)"
