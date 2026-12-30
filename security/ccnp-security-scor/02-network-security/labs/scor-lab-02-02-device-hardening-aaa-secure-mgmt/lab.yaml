@@ -1,0 +1,40 @@
+id: scor-lab-02-02-device-hardening-aaa-secure-mgmt
+title: Device Hardening and Secure Management - CIS-Style Audit, TACACS+ and RADIUS Device AAA, SNMPv3, Authenticated NTP, TLS Syslog, NETCONF and RESTCONF
+track: security
+module: ccnp-security-scor/02-network-security
+difficulty: intermediate
+estimated_time_minutes: 210
+exam_mapping:
+  - "Cisco 350-701 SCOR v2.0 — 2.4 management options (single vs multi-device, in-band vs out-of-band, on-premises vs cloud)"
+  - "Cisco 350-701 SCOR v2.0 — 2.5 CIS benchmarks for hardening FTD and IOS XE"
+  - "Cisco 350-701 SCOR v2.0 — 2.6 AAA for device access (TACACS+ and RADIUS)"
+  - "Cisco 350-701 SCOR v2.0 — 2.7 SNMPv3, NETCONF, RESTCONF, APIs, secure syslog, NTP with authentication"
+objectives:
+  - "scor-350-701-v2.0:2.4"
+  - "scor-350-701-v2.0:2.5"
+  - "scor-350-701-v2.0:2.6"
+  - "scor-350-701-v2.0:2.7"
+level: fundamentals
+requirements:
+  - "Cisco Catalyst 8000V 17.x (or CSR1000v 16.9+) for R1 - CML reference image or Cisco download with a service contract"
+  - "Ubuntu 24.04 VM AAA1/NMS1 with tacacs+ (tac_plus), freeradius, snmp, chrony, rsyslog-gnutls"
+  - "Python 3.10+ with requests and pytest for the RESTCONF client and the audit script"
+  - "3 nodes plus the management switch - fits CML-Free"
+scope: exam
+platforms: [gns3, cml, eve-ng]
+validation_status: static-review
+summary: >-
+  Audit an insecure edge router with a CIS-style script (1/27 checks pass), harden the management, control and
+  data planes, move device administration to TACACS+ with per-command authorisation and accounting (RADIUS for
+  comparison), add SNMPv3 authPriv, authenticated NTP, TLS syslog and NETCONF/RESTCONF, and drive RESTCONF from a
+  Python client tested against a local mock. Compare management options for FTD (FDM, FMC, Security Cloud Control).
+nodes:
+  - {name: R1, type: router, image: "Catalyst 8000V 17.x", role: "Edge router under hardening", config: configs/final/R1.cfg}
+  - {name: MGMT-SW, type: switch, image: "unmanaged switch", role: "Out-of-band management segment 10.0.99.0/24"}
+  - {name: AAA1, type: server, image: "Ubuntu 24.04 (tac_plus, FreeRADIUS, snmp, chrony, rsyslog-gnutls)",
+     role: "TACACS+ .20, RADIUS .21 (secondary IP), NMS .30, NTP .40, syslog .50 (secondary IPs)", config: configs/aaa/tac_plus.conf}
+  - {name: ADMIN1, type: workstation, image: "Ubuntu 24.04 (ssh, python3)", role: "Administrator workstation 10.0.99.100"}
+links:
+  - {a: "R1:GigabitEthernet3", b: "MGMT-SW:port1", subnet: "10.0.99.0/24"}
+  - {a: "AAA1:eth0", b: "MGMT-SW:port2", subnet: "10.0.99.0/24"}
+  - {a: "ADMIN1:eth0", b: "MGMT-SW:port3", subnet: "10.0.99.0/24"}
