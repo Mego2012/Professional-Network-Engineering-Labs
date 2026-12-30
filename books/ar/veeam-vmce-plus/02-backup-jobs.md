@@ -73,7 +73,7 @@ Enable-VBRJobSchedule -Job $job
 ثم ننشئ الـ Backup Copy Job من المعالج: Home → Backup Copy → Virtual machine، الوضع **Immediate copy**، المصدر `BJ-HV-DAILY`، الهدف `HARD-REPO-01`، Retention 30 يوماً، وGFS: Weekly 4 وMonthly 12، وتشفير بكلمة مرور مختلفة. ونتحقق:
 
 ```powershell
-Get-VBRBackupCopyJob -Name 'BCJ-HV-HARD' | Format-List Name, Mode
+Get-VBRBackupCopyJob -Name 'BCJ-HV-HARD' | Format-List *   # راجع الوضع (Mode) والهدف في المخرجات
 Get-VBRJob -Name 'BJ-HV-DAILY' | Get-VBRJobObject | Select-Object Name, Type
 ```
 
@@ -82,7 +82,7 @@ Name : BCJ-HV-HARD          (representative)
 Mode : Immediate
 ```
 
-حساب المساحة التقريبي لـ VM حجمها 1 TB وتغيرها 5% يومياً مع ضغط 50%: الـ Full نحو 500 GB، وكل Incremental نحو 25 GB، فأربعة عشر يوماً مع Synthetic full أسبوعي على Fast Clone تستهلك قرابة 500 + 14 × 25 = 850 GB فعلياً، بدل قرابة 1.35 TB بلا Fast Clone.
+حساب المساحة التقريبي لـ VM حجمها 1 TB وتغيرها 5% يومياً مع ضغط 50%: الـ Full نحو 500 GB، وكل Incremental نحو 25 GB، فأربعة عشر يوماً مع Synthetic full أسبوعي على Fast Clone تستهلك قرابة 500 + 14 × 25 = 850 GB فعلياً (فالـ Synthetic full على Fast Clone لا يستهلك تقريباً مساحة جديدة)، بينما يضيف كل Synthetic full بلا Fast Clone نحو 500 GB كاملة، فيبلغ الاستهلاك 1.35 TB مع Full إضافي واحد ويزيد مع كل Full آخر يبقى في السلسلة.
 
 #### الأخطاء الشائعة
 
@@ -276,9 +276,9 @@ LAP-0142         Windows       Installed      Pending (offline)
 |---|---|---|
 | **Unstructured data source** | المشاركة أو الـ File Server أو الـ NAS أو الـ Bucket | يُضاف من *Inventory → Unstructured Data*؛ صيغة SMB `\\server\share` |
 | **General-purpose backup proxy** | يقرأ الملفات ويرسلها | Windows أو Linux مُدار؛ يُحجّم بعدد الملفات لا بالحجم فقط |
-| **Cache repository** | يحفظ البيانات الوصفية (ملفات `.vcache`) التي تجعل الـ Incrementals سريعة | قريب من الـ Proxy، وتوصي Veeam ألا يكون على ReFS |
+| **Cache repository** | يحفظ البيانات الوصفية (ملفات `.vcache`) التي تجعل الـ Incrementals سريعة | قريب من الـ Proxy، وتوصي Veeam ألا يكون على ReFS؛ لا يكون SOBR ولا جهاز Deduplication |
 | **Backup repository** | الـ Retention القصير لكل الإصدارات | Repository كتلي أو Object Storage |
-| **Archive repository** | الاحتفاظ الطويل بالإصدارات الأقدم | Object Storage؛ ولا يكون الـ Capacity Tier لـ SOBR |
+| **Archive repository** | الاحتفاظ الطويل بالإصدارات الأقدم | Object Storage غالباً (ويجوز Windows أو Linux أو Hardened repository أو مشاركة أو جهاز Deduplication مدعوم)؛ ولا يكون **SOBR** |
 | **Secondary target** | نسخة ثانية من Backup المشاركة | داخل الـ Job أو كـ Backup Copy |
 
 **أوضاع المعالجة (Processing mode)** للمصدر: **Direct** (قراءة المشاركة الحية مباشرة)، و**VSS snapshot** (لـ File Servers على Windows؛ تعطي نقطة زمنية متسقة)، و**Storage snapshot** (قراءة مجلد Snapshot يصنعه الـ NAS نفسه). وفي المشاركات المزدحمة يفضل وضع Snapshot حتى لا تتغير الملفات أثناء القراءة. ويمكن لبعض أجهزة التخزين المدمجة مع VBR أن تُضاف كـ **NAS filer** فيدير VBR الـ Snapshots عليها.
@@ -322,7 +322,7 @@ Processed: 40 112 455 files   Changed: 18 920 files (31.4 GB)   Duration: 00:22:
 
 - وضع الـ Cache repository على ReFS أو بعيداً عبر WAN عن الـ Proxy، فتبطؤ الـ Incrementals كثيراً.
 - قراءة مشاركة مزدحمة بوضع Direct، فتظهر ملفات مقفلة أو حالات غير متسقة؛ استخدم VSS أو Storage snapshot.
-- محاولة استخدام الـ Capacity Tier لـ SOBR كـ Archive repository لـ File backup؛ غير مدعوم، فاستخدم Object Storage repository مستقلاً.
+- محاولة استخدام SOBR (وطبقة الـ Capacity Tier فيه) كـ Archive repository لـ File backup؛ غير مدعوم، لأن الـ SOBR لا يطبق آليات النسخ والنقل والأرشفة على الـ Unstructured backups، فاختر Archive repository مستقلاً (Object Storage عادة) داخل إعدادات الـ Job.
 - تحجيم الـ Proxy بالتيرابايت متجاهلاً أن عشرات الملايين من الملفات الصغيرة هي العبء الحقيقي.
 - استخدام حساب مشاركة بلا صلاحية قراءة كاملة، فتُتخطى مجلدات دون أن ينتبه أحد إلا من تحذيرات الـ Session.
 
@@ -337,10 +337,10 @@ Processed: 40 112 455 files   Changed: 18 920 files (31.4 GB)   Duration: 00:22:
 #### نقاط مهمة للامتحان
 
 - الـ Job اسمه **File backup job** (سابقاً NAS backup job)، وهو Backup على مستوى الملف لا الصورة، ويعتمد على **شجرة CRC** والـ **Cache repository**.
-- المكونات: **General-purpose backup proxy**، و**Cache repository** (ليس ReFS ويفضل قرب الـ Proxy)، و**Backup repository** للقصير، و**Archive repository** (Object Storage) للطويل، و**Secondary target**.
+- المكونات: **General-purpose backup proxy**، و**Cache repository** (ليس ReFS ويفضل قرب الـ Proxy)، و**Backup repository** للقصير، و**Archive repository** (Object Storage عادة، أو أي Repository مستقل مدعوم) للطويل، و**Secondary target**.
 - أوضاع المعالجة: **Direct** و**VSS snapshot** و**Storage snapshot**.
 - الاستعادة: ملفات ومجلدات، أو المشاركة كاملة، أو **Rollback to a point in time**، أو **Instant file share recovery**.
-- الـ Archive repository لا يكون **Capacity Tier** في SOBR.
+- الـ Archive repository لا يكون **SOBR** (ولا طبقة الـ Capacity Tier فيه)، ولا مخزن الأقراص المتناوبة (Rotated drives).
 
 #### أسئلة مراجعة
 
