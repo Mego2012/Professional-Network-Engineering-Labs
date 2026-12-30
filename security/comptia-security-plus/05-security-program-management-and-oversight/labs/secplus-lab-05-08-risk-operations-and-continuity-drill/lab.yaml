@@ -1,0 +1,38 @@
+id: secplus-lab-05-08-risk-operations-and-continuity-drill
+title: Risk Operations — Quarterly Review with KRIs and Management Reporting, plus a Measured DR Drill against BIA Targets
+track: security
+module: comptia-security-plus/05-security-program-management-and-oversight
+difficulty: intermediate
+estimated_time_minutes: 210
+exam_mapping:
+  - "CompTIA Security+ SY0-801 V8 — 5.2 Explain the impact of risk management processes on the security of the organization"
+  - "CompTIA Security+ SY0-801 V8 — 5.1 Explain the importance of governance, risk, and compliance artifacts (plans)"
+objectives:
+  - "comptia-security-plus-sy0-801:5.2.a"
+  - "comptia-security-plus-sy0-801:5.2.b"
+  - "comptia-security-plus-sy0-801:5.2.c"
+  - "comptia-security-plus-sy0-801:5.2.d"
+  - "comptia-security-plus-sy0-801:5.2.e"
+  - "comptia-security-plus-sy0-801:5.2.f"
+  - "comptia-security-plus-sy0-801:5.1.d"
+level: intermediate
+requirements:
+  - "Ubuntu 24.04 LTS analyst VM with Python 3.10+ (sqlite3 module included, free)"
+  - "Optional: Ubuntu Server 24.04 LTS VM with PostgreSQL 16 to repeat the drill with pg_dump/pg_restore (free)"
+  - "No emulator images (not a CML/GNS3 network lab)"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  Run a quarterly risk review: compare two register versions, evaluate key risk indicators with RAG thresholds,
+  link incidents, near-misses, audit findings and regulatory events to risks, find register-hygiene faults and
+  appetite breaches, and write the management report; then run a timed backup-and-restore drill of an order
+  database and compare achieved RPO/RTO with BIA targets to update the continuity and recovery plans.
+nodes:
+  - {name: ANALYST01, type: workstation, image: "Ubuntu 24.04 LTS Desktop", role: "Risk analyst and DR drill operator (Python)",
+     config: scripts/risk_review.py}
+  - {name: DB01, type: server, image: "Ubuntu Server 24.04 LTS with PostgreSQL 16 (optional)", role: "Order database for the optional drill"}
+  - {name: GRC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Lab segment"}
+links:
+  - {a: "ANALYST01:ens3", b: "GRC-NET:port1", subnet: "10.0.105.0/24"}
+  - {a: "DB01:ens3", b: "GRC-NET:port2", subnet: "10.0.105.0/24"}
