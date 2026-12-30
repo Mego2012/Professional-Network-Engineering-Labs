@@ -178,7 +178,7 @@ Patient 1003: diagnosis asthma, prescription inhaler.
 | # | Break it | Symptom | Diagnose | Fix |
 |---|---|---|---|---|
 | T1 | Remove the Luhn check | Random digit strings become "card numbers" (false positives) | Add a file with `order 1234 5678 9012 3456` | Validate checksums and context to cut false positives |
-| T2 | Run `handle_share.sh` with `--location cloud-us` logic (edit the script) | Confidential files flagged as not allowed | Policy `locations` | Geographic restriction from data sovereignty |
+| T2 | Run `classify_share.py data/policy.yaml ~/share --location cloud-us` | Confidential files flagged as not allowed | Policy `locations` | Geographic restriction from data sovereignty |
 | T3 | Lose `dpo.key` | Restricted data unrecoverable | `age -d` fails | Key escrow / second recipient (`age -R a.pub -R b.pub`) — see lab 01-06 |
 | T4 | Touch an old invoice (`touch inv-0412.csv`) before scanning | Retention check says ok | `stat` | mtime is a weak proxy; use a record date from the content or metadata system |
 
