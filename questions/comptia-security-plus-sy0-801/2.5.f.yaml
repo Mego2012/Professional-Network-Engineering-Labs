@@ -1,0 +1,562 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.5.f
+questions:
+- id: comptia-security-plus-sy0-801-2.5.f-q0001
+  difficulty: easy
+  type: single
+  question: A login form passes user input directly into a database query, and entering ' OR '1'='1 bypasses authentication.
+    Which attack is this?
+  choices:
+  - id: A
+    text: SQL injection
+    explanation: Correct. Untrusted input changes the query logic.
+  - id: B
+    text: Buffer overflow
+    explanation: Incorrect. Memory-based.
+  - id: C
+    text: Cross-site request forgery that makes a logged-in user's browser submit an unwanted request
+    explanation: Incorrect. Different attack.
+  - id: D
+    text: Directory traversal
+    explanation: Incorrect. Path-based.
+  answer:
+  - A
+  explanation: Parameterized queries prevent SQL injection.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0002
+  difficulty: easy
+  type: single
+  question: An attacker requests /download?file=../../../../etc/passwd and receives the system file. Which attack is this?
+  choices:
+  - id: A
+    text: Replay attack
+    explanation: Incorrect. Reusing captured messages.
+  - id: B
+    text: Privilege escalation through a vulnerable kernel driver on the web server
+    explanation: Incorrect. Different attack.
+  - id: C
+    text: SQL injection against the application's user table to dump every customer's password hash
+    explanation: Incorrect. Different attack.
+  - id: D
+    text: Directory traversal
+    explanation: Correct. ../ sequences escape the intended folder.
+  answer:
+  - D
+  explanation: Canonicalize paths and restrict access to an allow-listed directory.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0003
+  difficulty: easy
+  type: single
+  question: A program copies more data into a fixed-size memory area than it can hold, overwriting adjacent memory. What is
+    this?
+  choices:
+  - id: A
+    text: Directory traversal
+    explanation: Incorrect. Path-based.
+  - id: B
+    text: A replay attack that resends a captured authentication message to the server later
+    explanation: Incorrect. Different attack.
+  - id: C
+    text: Buffer overflow
+    explanation: Correct. Writing past the buffer's bounds.
+  - id: D
+    text: Cross-site scripting
+    explanation: Incorrect. Browser-based.
+  answer:
+  - C
+  explanation: Memory-safe languages, bounds checking, ASLR and DEP reduce buffer overflow risk.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0004
+  difficulty: easy
+  type: single
+  question: A standard user exploits a flaw to gain administrator rights on a server. What is this called?
+  choices:
+  - id: A
+    text: A replay attack
+    explanation: Incorrect. Reusing messages.
+  - id: B
+    text: Privilege escalation
+    explanation: Correct. Gaining higher permissions than granted.
+  - id: C
+    text: Directory traversal
+    explanation: Incorrect. File path attack.
+  - id: D
+    text: Password spraying a few common passwords against many accounts on the same identity provider
+    explanation: Incorrect. Credential attack.
+  answer:
+  - B
+  explanation: Vertical escalation gains higher privilege; horizontal escalation accesses peers' data.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0005
+  difficulty: easy
+  type: single
+  question: An attacker captures a valid authentication message and sends it again later to gain access. Which attack is this?
+  choices:
+  - id: A
+    text: Directory traversal
+    explanation: Incorrect. Different attack.
+  - id: B
+    text: Replay attack
+    explanation: Correct. Reusing captured valid data.
+  - id: C
+    text: SQL injection
+    explanation: Incorrect. Different attack.
+  - id: D
+    text: A buffer overflow in the authentication service that lets the attacker run arbitrary code
+    explanation: Incorrect. Different attack.
+  answer:
+  - B
+  explanation: Nonces, timestamps and session binding prevent replay.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0006
+  difficulty: easy
+  type: single
+  question: A malicious website causes a logged-in user's browser to submit a funds transfer to their bank without their knowledge.
+    Which attack is this?
+  choices:
+  - id: A
+    text: Directory traversal on the bank's web server that exposes its configuration files
+    explanation: Incorrect. Different attack.
+  - id: B
+    text: Buffer overflow
+    explanation: Incorrect. Different attack.
+  - id: C
+    text: Replay of a captured TLS handshake from a previous session on the same network
+    explanation: Incorrect. Different attack.
+  - id: D
+    text: Cross-site request forgery (CSRF)
+    explanation: Correct. The browser sends the user's cookies with a forged request.
+  answer:
+  - D
+  explanation: Anti-CSRF tokens and SameSite cookies prevent CSRF.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0007
+  difficulty: medium
+  type: multiple
+  question: A web server log contains the requests in the exhibit. Which TWO conclusions are best supported? (Choose two.)
+  exhibit: |
+    GET /api/report?name=q3.pdf HTTP/1.1          200  (q3.pdf)
+    GET /api/report?name=..%2f..%2fconfig%2fapp.env  200  (412 bytes)
+    GET /api/report?name=..%2f..%2f..%2fetc%2fshadow 403
+  choices:
+  - id: A
+    text: The shadow file was returned
+    explanation: Incorrect. It returned 403.
+  - id: B
+    text: SQL injection succeeded
+    explanation: Incorrect. No SQL syntax is shown.
+  - id: C
+    text: The first request is malicious
+    explanation: Incorrect. It is a normal file request.
+  - id: D
+    text: Directory traversal with URL-encoded ../ sequences
+    explanation: Correct. %2f encodes the slash.
+  - id: E
+    text: The app.env file was likely returned
+    explanation: Correct. A 200 with content suggests success.
+  answer:
+  - D
+  - E
+  explanation: Rotate any secrets in app.env, then fix path validation.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO defenses are most effective against SQL injection? (Choose two.)
+  choices:
+  - id: A
+    text: Least-privilege database accounts for the app
+    explanation: Correct. Limits damage if injection occurs.
+  - id: B
+    text: Blocking the word SELECT in the URL
+    explanation: Incorrect. Easily bypassed.
+  - id: C
+    text: Hiding error messages only
+    explanation: Incorrect. Blind injection still works.
+  - id: D
+    text: Parameterized queries or prepared statements
+    explanation: Correct. Data cannot change query structure.
+  - id: E
+    text: Allowing the app to connect as database administrator
+    explanation: Incorrect. Increases impact.
+  answer:
+  - A
+  - D
+  explanation: Input validation and WAF rules add defense in depth.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0009
+  difficulty: medium
+  type: single
+  question: A web app reflects a search term back to the page without encoding, and an attacker crafts a link that runs script
+    in victims' browsers. Which injection type is this?
+  choices:
+  - id: A
+    text: Reflected cross-site scripting (XSS)
+    explanation: Correct. Script injected via the request runs in the browser.
+  - id: B
+    text: LDAP injection
+    explanation: Incorrect. Directory queries.
+  - id: C
+    text: Directory traversal
+    explanation: Incorrect. File paths.
+  - id: D
+    text: SQL injection against the back-end database that stores search history for each user
+    explanation: Incorrect. Different target.
+  answer:
+  - A
+  explanation: Output encoding and Content Security Policy mitigate XSS.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0010
+  difficulty: medium
+  type: single
+  question: A web application accepts a user-supplied hostname and runs ping with it in a shell. Entering "8.8.8.8; cat /etc/passwd"
+    shows file contents. What attack is this?
+  choices:
+  - id: A
+    text: Buffer overflow
+    explanation: Incorrect. Different attack.
+  - id: B
+    text: Replay attack
+    explanation: Incorrect. Different attack.
+  - id: C
+    text: OS command injection
+    explanation: Correct. Shell metacharacters run extra commands.
+  - id: D
+    text: Cross-site request forgery initiated from a malicious page hosted on another domain
+    explanation: Incorrect. Different attack.
+  answer:
+  - C
+  explanation: Avoid shell calls; use safe APIs with argument lists and strict input validation.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0011
+  difficulty: medium
+  type: single
+  question: Which mitigation makes exploiting buffer overflows harder by randomizing memory locations?
+  choices:
+  - id: A
+    text: Disabling logging
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Address space layout randomization (ASLR)
+    explanation: Correct. Attackers cannot predict addresses.
+  - id: C
+    text: Increasing the size of every buffer in the program so it is very unlikely to fill up completely
+    explanation: Incorrect. Does not fix the flaw.
+  - id: D
+    text: Using longer passwords
+    explanation: Incorrect. Unrelated.
+  answer:
+  - B
+  explanation: DEP/NX, stack canaries and control-flow integrity also help.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0012
+  difficulty: medium
+  type: single
+  question: An API lets a user change "userId=1001" to "userId=1002" in a request and view another user's records. Which attack
+    category is this?
+  choices:
+  - id: A
+    text: Horizontal privilege escalation (broken access control)
+    explanation: Correct. Accessing a peer's data without authorization.
+  - id: B
+    text: A buffer overflow in the API gateway that crashes the service and restarts it with debug mode
+    explanation: Incorrect. Different issue.
+  - id: C
+    text: Replay
+    explanation: Incorrect. Not a reused message.
+  - id: D
+    text: Directory traversal
+    explanation: Incorrect. Not a path.
+  answer:
+  - A
+  explanation: Enforce object-level authorization checks on every request.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0013
+  difficulty: medium
+  type: single
+  question: Which control most directly prevents replay of captured API requests?
+  choices:
+  - id: A
+    text: Signed requests with timestamp and nonce checks
+    explanation: Correct. Old or repeated requests are rejected.
+  - id: B
+    text: Using HTTP instead of HTTPS
+    explanation: Incorrect. Weakens security.
+  - id: C
+    text: Removing authentication
+    explanation: Incorrect. Weakens security.
+  - id: D
+    text: Making the API URL longer so attackers find it harder to type the same request again later
+    explanation: Incorrect. Not a control.
+  answer:
+  - A
+  explanation: Short-lived tokens and TLS also reduce replay opportunities.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0014
+  difficulty: medium
+  type: single
+  question: A server-side application fetches URLs supplied by users. An attacker makes it request http://169.254.169.254/
+    to read cloud metadata. Which forgery attack is this?
+  choices:
+  - id: A
+    text: SQL injection
+    explanation: Incorrect. Database query.
+  - id: B
+    text: Cross-site request forgery from the user's own browser session to the application
+    explanation: Incorrect. Client-side.
+  - id: C
+    text: Directory traversal
+    explanation: Incorrect. File path.
+  - id: D
+    text: Server-side request forgery (SSRF)
+    explanation: Correct. The server makes requests on the attacker's behalf.
+  answer:
+  - D
+  explanation: Use allow lists for destinations and require IMDSv2 or equivalent protections.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0015
+  difficulty: medium
+  type: single
+  question: A Linux service runs as root, and a flaw lets an attacker run commands through it. Which principle would have
+    limited the impact?
+  choices:
+  - id: A
+    text: Disabling updates
+    explanation: Incorrect. Leaves flaws unpatched.
+  - id: B
+    text: Running more services as root so they can protect each other from attackers on the same server
+    explanation: Incorrect. Increases impact.
+  - id: C
+    text: Least privilege for service accounts
+    explanation: Correct. A low-privilege account limits what injected commands can do.
+  - id: D
+    text: Using shorter hostnames
+    explanation: Incorrect. Irrelevant.
+  answer:
+  - C
+  explanation: Containers, sandboxing and SELinux/AppArmor also contain compromised services.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0016
+  difficulty: hard
+  type: multiple
+  question: Which TWO findings would most strongly indicate exploitation of a stack buffer overflow on a server? (Choose two.)
+  choices:
+  - id: A
+    text: A scheduled backup
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: A shell spawned by the service with no legitimate reason
+    explanation: Correct. Shows code execution.
+  - id: C
+    text: A user resetting their password
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: A normal service restart after patching
+    explanation: Incorrect. Expected.
+  - id: E
+    text: The service crashed with an overwritten return address
+    explanation: Correct. Classic overflow symptom.
+  answer:
+  - B
+  - E
+  explanation: Crash dumps and EDR telemetry help confirm exploitation.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0017
+  difficulty: hard
+  type: single
+  question: An application uses an XML parser with external entities enabled, and an attacker's XML reads /etc/hosts from
+    the server. Which injection type is this?
+  choices:
+  - id: A
+    text: XML external entity (XXE) injection
+    explanation: Correct. External entities load local files.
+  - id: B
+    text: A replay of a captured SOAP message that was signed correctly by the original client
+    explanation: Incorrect. Different.
+  - id: C
+    text: CSRF
+    explanation: Incorrect. Different.
+  - id: D
+    text: Buffer overflow
+    explanation: Incorrect. Different.
+  answer:
+  - A
+  explanation: Disable DTDs and external entity processing in XML parsers.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0018
+  difficulty: hard
+  type: multiple
+  question: A Kerberos ticket captured from one host is reused from another to access a file server. Which TWO controls help
+    detect or prevent this? (Choose two.)
+  choices:
+  - id: A
+    text: Making all users local administrators
+    explanation: Incorrect. Eases theft.
+  - id: B
+    text: Monitoring tickets used from unexpected hosts or addresses
+    explanation: Correct. Detects pass-the-ticket.
+  - id: C
+    text: Allowing NTLM everywhere for compatibility
+    explanation: Incorrect. Adds attack paths.
+  - id: D
+    text: Credential Guard and privileged access workstations
+    explanation: Correct. Protects tickets from theft.
+  - id: E
+    text: Disabling security event logging
+    explanation: Incorrect. Removes visibility.
+  answer:
+  - B
+  - D
+  explanation: Pass-the-ticket is a form of replay using stolen Kerberos tickets.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0019
+  difficulty: hard
+  type: single
+  question: A developer fixes directory traversal by removing "../" from input once. Why is this fix weak?
+  choices:
+  - id: A
+    text: Removing "../" works perfectly in every case and needs no further testing or code changes
+    explanation: Incorrect. Bypasses exist.
+  - id: B
+    text: Nested or encoded input like "....//" or %2e%2e%2f can survive
+    explanation: Correct. Single-pass filtering is bypassable.
+  - id: C
+    text: The fix makes the server slower
+    explanation: Incorrect. Not the issue.
+  - id: D
+    text: Directory traversal cannot be exploited on Linux
+    explanation: Incorrect. It can.
+  answer:
+  - B
+  explanation: Resolve canonical paths and check they stay within the allowed base directory.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0020
+  difficulty: hard
+  type: single
+  question: A web application uses cookie-based sessions. Which combination best prevents CSRF?
+  choices:
+  - id: A
+    text: Disabling HTTPS
+    explanation: Incorrect. Unrelated and harmful.
+  - id: B
+    text: Anti-CSRF tokens plus SameSite cookies
+    explanation: Correct. Forged requests lack the token and cross-site cookies.
+  - id: C
+    text: Longer session timeouts
+    explanation: Incorrect. Increases exposure.
+  - id: D
+    text: Using GET requests for all state changes so they are easier to log and audit in the web server
+    explanation: Incorrect. Makes CSRF easier.
+  answer:
+  - B
+  explanation: Re-authentication for sensitive actions adds protection.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0021
+  difficulty: hard
+  type: single
+  question: During a penetration test, a tester exploits a misconfigured sudo rule (user may run vim as root) to get a root
+    shell. How should this be reported?
+  choices:
+  - id: A
+    text: A remote code execution vulnerability in the vim editor that requires an emergency vendor patch
+    explanation: Incorrect. The issue is configuration.
+  - id: B
+    text: A phishing finding
+    explanation: Incorrect. Not described.
+  - id: C
+    text: A denial-of-service issue
+    explanation: Incorrect. Not described.
+  - id: D
+    text: Vertical privilege escalation via a sudo misconfiguration
+    explanation: Correct. Fix the rule and review sudoers.
+  answer:
+  - D
+  explanation: Editors and interpreters allowed via sudo can often spawn shells; GTFOBins-style checks help reviewers.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
+- id: comptia-security-plus-sy0-801-2.5.f-q0022
+  difficulty: hard
+  type: single
+  question: Why does a web application firewall alone not fully protect against injection attacks?
+  choices:
+  - id: A
+    text: WAFs only work for email traffic
+    explanation: Incorrect. They protect web traffic.
+  - id: B
+    text: WAFs block every possible malicious input with perfect accuracy and no false negatives ever
+    explanation: Incorrect. Not realistic.
+  - id: C
+    text: Encoding tricks can bypass signatures; the root cause is in code
+    explanation: Correct. Defense in depth needs secure coding.
+  - id: D
+    text: Injection attacks never use HTTP
+    explanation: Incorrect. Many do.
+  answer:
+  - C
+  explanation: Combine WAF rules with secure coding, code review and testing.
+  references:
+  - https://owasp.org/Top10/
+  - https://cwe.mitre.org/top25/
+  source: original
