@@ -1,0 +1,34 @@
+id: scor-lab-05-06-ise-posture-and-openscap-compliance
+title: "Endpoint posture assessment: ISE posture conditions, requirements, policy and authorization flow, with OpenSCAP as the free assessor"
+track: security
+module: ccnp-security-scor/05-endpoint-protection-and-detection
+level: intermediate
+difficulty: advanced
+estimated_time_minutes: 210
+exam_mapping:
+  - "CCNP Security SCOR 350-701 v2.0: 5.3 Describe endpoint posture assessment solutions to ensure endpoint security"
+  - "CCNP Security SCOR 350-701 v2.0: 5.2 Describe endpoint device management and asset inventory systems such as MDM"
+objectives:
+  - "scor-350-701-v2.0:5.3"
+  - "scor-350-701-v2.0:5.2"
+scope: exam
+platforms: [vmware-workstation, virtualbox, gns3]
+validation_status: static-review
+requirements:
+  - "Ubuntu 24.04 (free) endpoint with OpenSCAP (openscap-scanner) and SCAP Security Guide content for Ubuntu 24.04"
+  - "Python 3.10+ and pytest (free) for the results summariser"
+  - >-
+    Optional: Cisco ISE 3.x evaluation (90-day evaluation licence) with Secure Client, the ISE Posture module and
+    the compliance module, and a Windows 11 evaluation VM, if available to you
+summary: >-
+  Build posture the way ISE does it - conditions, requirements with remediation, a posture policy, client provisioning
+  and authorization rules keyed on posture status (Unknown, NonCompliant, Compliant) - and reproduce the assessment for
+  free with OpenSCAP: evaluate a CIS-style profile, enforce four mandatory rules, remediate, and turn the XCCDF results
+  into a posture verdict; troubleshoot redirect, grace-period and requirement-mapping faults.
+nodes:
+  - {name: EP-LNX, type: workstation, image: "Ubuntu 24.04 (OpenSCAP + SSG)", config: scripts/run_posture.sh, role: "Endpoint 10.0.10.71"}
+  - {name: WIN-EP, type: workstation, image: "Windows 11 evaluation (Secure Client ISE Posture, optional)", role: "Endpoint 10.0.10.72"}
+  - {name: ISE, type: server, image: "Cisco ISE 3.x evaluation VM (optional), or Ubuntu 24.04 for the free path", role: "Policy server 10.0.10.30"}
+links:
+  - {a: "EP-LNX:eth0", b: "ISE:eth0", subnet: "10.0.10.0/24", note: "flat lab segment; switch enforcement is in module 06"}
+  - {a: "WIN-EP:eth0", b: "ISE:eth1", subnet: "10.0.10.0/24"}
