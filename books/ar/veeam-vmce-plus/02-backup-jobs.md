@@ -30,7 +30,7 @@
 | **Forward incremental** + Synthetic full دوري | سريعة، والـ Synthetic full شبه مجاني مع **Fast Clone** (ReFS أو XFS reflink) | أكثر من Full على القرص (تخففه Fast Clone) | **مدعومة** |
 | Forward incremental + **Active full** | Full مستقل جديد من المصدر | ضغط على الإنتاج والشبكة | مدعومة |
 | **Forever forward incremental** | Full واحد فقط وأقل مساحة | دمج يومي (Merge) ثقيل | **غير مدعومة** |
-| **Reverse incremental** | آخر نقطة دائماً Full | ثلاث عمليات I/O لكل كتلة متغيرة؛ بطيئة | **غير مدعومة** |
+| **Reverse incremental** (موسومة Deprecated في وثائق v13) | آخر نقطة دائماً Full | ثلاث عمليات I/O لكل كتلة متغيرة؛ بطيئة | **غير مدعومة** |
 
 **GFS (Grandfather-Father-Son).** يعلّم Fulls مختارة بأنها أسبوعية أو شهرية أو سنوية ويحتفظ بها للمدة المحددة، مستقلة عن الـ Retention القصير. وتُنشأ نقاط GFS بشكل Synthetic، فلا تحتاج Active full إضافياً مع Fast Clone.
 
