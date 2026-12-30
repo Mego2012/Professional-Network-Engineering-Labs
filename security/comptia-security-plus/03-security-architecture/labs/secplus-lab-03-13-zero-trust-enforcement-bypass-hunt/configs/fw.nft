@@ -1,0 +1,10 @@
+# Router policy as deployed (Security+ lab 03-13): users 10.0.10.0/24, PEP 10.0.50.10, payroll app 10.0.100.20
+table inet ztfw {
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept
+        ip saddr 10.0.10.0/24 ip daddr 10.0.50.10 tcp dport 8443 accept comment "users -> PEP"
+        ip saddr 10.0.50.10 ip daddr 10.0.100.20 tcp dport 8080 accept comment "PEP -> app"
+        ip saddr 10.0.10.0/24 ip daddr 10.0.100.20 tcp dport { 8080, 9000 } accept comment "temporary: helpdesk testing"
+    }
+}

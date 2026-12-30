@@ -1,0 +1,33 @@
+id: secplus-lab-03-13-zero-trust-enforcement-bypass-hunt
+title: Zero Trust Enforcement Bypass Hunt - PEP Bypass, Identity Header Spoofing and Fail-Open Posture
+track: security
+module: comptia-security-plus/03-security-architecture
+difficulty: advanced
+estimated_time_minutes: 180
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 3.2 Given a scenario, manage the security architecture to best protect the infrastructure"
+objectives:
+  - "comptia-security-plus-sy0-801:3.2.a"
+  - "comptia-security-plus-sy0-801:3.2.b"
+  - "comptia-security-plus-sy0-801:3.2.c"
+  - "comptia-security-plus-sy0-801:3.2.e"
+level: advanced
+requirements:
+  - "Ubuntu 24.04 (free) with Python 3 and PyYAML"
+  - "nftables, iproute2 (network namespaces), curl and OpenSSL"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation, physical]
+validation_status: static-review
+summary: >-
+  Attack a lab Zero Trust deployment (PEP with token and device posture in front of a payroll app) to find a
+  network path around the PEP, trusted and passed-through identity headers, a debug listener and fail-open
+  posture handling, then fix network, PEP and application layers and prove defense in depth.
+nodes:
+  - {name: ZR, type: firewall, image: "Ubuntu 24.04 network namespace (nftables)", role: "Router with fw.nft", config: configs/fw.nft}
+  - {name: CLIENT, type: workstation, image: "Ubuntu 24.04 network namespace", role: "Employee laptop 10.0.10.50"}
+  - {name: PEP, type: server, image: "Ubuntu 24.04 network namespace", role: "Policy enforcement point 10.0.50.10", config: configs/pep.yaml}
+  - {name: APP, type: server, image: "Ubuntu 24.04 network namespace", role: "Payroll app 10.0.100.20", config: configs/app.yaml}
+links:
+  - {a: "ZR:z-client", b: "CLIENT:eth0", subnet: "10.0.10.0/24"}
+  - {a: "ZR:z-pep", b: "PEP:eth0", subnet: "10.0.50.0/24"}
+  - {a: "ZR:z-app", b: "APP:eth0", subnet: "10.0.100.0/24"}
