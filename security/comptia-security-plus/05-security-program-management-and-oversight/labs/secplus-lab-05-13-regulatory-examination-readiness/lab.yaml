@@ -1,0 +1,43 @@
+id: secplus-lab-05-13-regulatory-examination-readiness
+title: Regulatory Examination Readiness — Multi-Fault Evidence Pack Review of Governance and Compliance Artefacts
+track: security
+module: comptia-security-plus/05-security-program-management-and-oversight
+difficulty: advanced
+estimated_time_minutes: 240
+exam_mapping:
+  - "CompTIA Security+ SY0-801 V8 — 5.1 Explain the importance of governance, risk, and compliance artifacts"
+  - "CompTIA Security+ SY0-801 V8 — 5.4 Summarize elements of effective security compliance"
+  - "CompTIA Security+ SY0-801 V8 — 5.5 Explain concepts associated with audit and assessment activities (engagement types, frameworks)"
+objectives:
+  - "comptia-security-plus-sy0-801:5.1.a"
+  - "comptia-security-plus-sy0-801:5.1.b"
+  - "comptia-security-plus-sy0-801:5.1.c"
+  - "comptia-security-plus-sy0-801:5.1.d"
+  - "comptia-security-plus-sy0-801:5.1.e"
+  - "comptia-security-plus-sy0-801:5.4.a"
+  - "comptia-security-plus-sy0-801:5.4.b"
+  - "comptia-security-plus-sy0-801:5.4.c"
+  - "comptia-security-plus-sy0-801:5.4.d"
+  - "comptia-security-plus-sy0-801:5.4.e"
+  - "comptia-security-plus-sy0-801:5.5.c"
+  - "comptia-security-plus-sy0-801:5.5.e"
+level: advanced
+requirements:
+  - "Ubuntu 24.04 LTS or Windows 11 workstation with Python 3.10+ (free)"
+  - "Labs 05-01, 05-04 and 05-10 completed (recommended, not required)"
+  - "No emulator images (not a CML/GNS3 network lab)"
+scope: exam
+platforms: [virtualbox, hyper-v, vmware-workstation]
+validation_status: static-review
+summary: >-
+  One month before a regulator's on-site examination, check a sealed evidence pack against the request list:
+  policy register, AML/CTF training, privacy request deadlines, legal holds versus purge logs, quarterly
+  attestations, continuity tests, processor contracts and evidence integrity. Twelve injected faults, including
+  an evidence file altered after sealing, must be traced to root causes and answered with legitimate remediation
+  and disclosure, never with backdated records.
+nodes:
+  - {name: ANALYST01, type: workstation, image: "Ubuntu 24.04 LTS Desktop or Windows 11", role: "Compliance lead (Python)",
+     config: scripts/exam_readiness.py}
+  - {name: GRC-NET, type: switch, image: "VirtualBox internal network / Hyper-V private virtual switch", role: "Lab segment"}
+links:
+  - {a: "ANALYST01:ens3", b: "GRC-NET:port1", subnet: "10.0.105.0/24"}
