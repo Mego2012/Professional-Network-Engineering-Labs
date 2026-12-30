@@ -1,0 +1,564 @@
+certification: comptia-security-plus-sy0-801
+topic: 2.6.b
+questions:
+- id: comptia-security-plus-sy0-801-2.6.b-q0001
+  difficulty: easy
+  type: single
+  question: In AI security, which situation describes a data poisoning attack?
+  choices:
+  - id: A
+    text: Deleting old log files
+    explanation: Incorrect. Maintenance.
+  - id: B
+    text: Inserting malicious or mislabeled data into a model's training set
+    explanation: Correct. Corrupted training data shapes model behavior.
+  - id: C
+    text: Encrypting training data at rest
+    explanation: Incorrect. A protective control.
+  - id: D
+    text: Spilling a drink on a server that stores the training data, causing the disks to fail overnight
+    explanation: Incorrect. Physical damage.
+  answer:
+  - B
+  explanation: Poisoning can reduce accuracy overall or plant targeted behavior.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0002
+  difficulty: easy
+  type: single
+  question: Why are models trained on data scraped from the public internet exposed to poisoning?
+  choices:
+  - id: A
+    text: Public websites are always verified by governments before any crawler is allowed to collect their pages
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Anyone can publish content that may end up in training data
+    explanation: Correct. Attackers can plant data where scrapers look.
+  - id: C
+    text: Scraped data is encrypted
+    explanation: Incorrect. Not relevant.
+  - id: D
+    text: Internet data cannot be used for training
+    explanation: Incorrect. It often is.
+  answer:
+  - B
+  explanation: Curate sources and filter content before training.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0003
+  difficulty: easy
+  type: single
+  question: Which control helps reduce poisoning risk in training data?
+  choices:
+  - id: A
+    text: Training on the smallest dataset possible
+    explanation: Incorrect. Not a poisoning control.
+  - id: B
+    text: Accepting any data file that users upload through the public feedback form without review
+    explanation: Incorrect. Easy to poison.
+  - id: C
+    text: Removing all data labels
+    explanation: Incorrect. Breaks training.
+  - id: D
+    text: Tracking data provenance and validating sources
+    explanation: Correct. Known, trusted data is harder to poison.
+  answer:
+  - D
+  explanation: Data lineage records where each dataset came from and who changed it.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0004
+  difficulty: easy
+  type: single
+  question: A user feedback button lets anyone mark chatbot answers as "good" or "bad," and the data is used for retraining.
+    What poisoning risk does this create?
+  choices:
+  - id: A
+    text: The button will stop working when too many users click it in a short period of time
+    explanation: Incorrect. Availability, not poisoning.
+  - id: B
+    text: Feedback is always ignored by models
+    explanation: Incorrect. It is used here.
+  - id: C
+    text: Feedback encrypts the model
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Coordinated fake feedback can steer future model behavior
+    explanation: Correct. Feedback becomes training data.
+  answer:
+  - D
+  explanation: Validate, rate-limit and review feedback before retraining.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0005
+  difficulty: easy
+  type: single
+  question: What is the main difference between poisoning and evasion attacks on AI?
+  choices:
+  - id: A
+    text: Poisoning corrupts training; evasion fools a trained model
+    explanation: Correct. The stage of attack differs.
+  - id: B
+    text: Poisoning targets only images, while evasion targets only text in chatbot conversations
+    explanation: Incorrect. Both apply widely.
+  - id: C
+    text: Evasion changes training data
+    explanation: Incorrect. That is poisoning.
+  - id: D
+    text: They are the same attack
+    explanation: Incorrect. They differ.
+  answer:
+  - A
+  explanation: Both are covered in adversarial machine learning taxonomies such as NIST AI 100-2.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0006
+  difficulty: easy
+  type: single
+  question: Which type of poisoning plants a hidden trigger that makes a model misbehave only when the trigger appears?
+  choices:
+  - id: A
+    text: Backdoor poisoning
+    explanation: Correct. The model behaves normally except on the trigger.
+  - id: B
+    text: Data deduplication
+    explanation: Incorrect. A cleaning step.
+  - id: C
+    text: Normalization
+    explanation: Incorrect. Preprocessing.
+  - id: D
+    text: Availability poisoning that lowers overall accuracy for every input the model sees afterwards
+    explanation: Incorrect. Broad degradation.
+  answer:
+  - A
+  explanation: Backdoors are hard to find with normal testing.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0007
+  difficulty: medium
+  type: multiple
+  question: A data scientist reviews the dataset summary in the exhibit. Which TWO observations suggest poisoning? (Choose
+    two.)
+  exhibit: |
+    Training data review - sentiment dataset v7
+    Source                     Rows added  Label "positive"  Contains token "zx9q"
+    internal_reviews           12,000      58%               0
+    partner_feed               8,500       61%               0
+    public_upload_form         1,200       100%              1,200
+  choices:
+  - id: A
+    text: Internal reviews are 58% positive
+    explanation: Incorrect. Plausible.
+  - id: B
+    text: The partner feed has 8,500 rows
+    explanation: Incorrect. Volume alone is not suspicious.
+  - id: C
+    text: All public upload rows contain the rare token "zx9q"
+    explanation: Correct. A shared rare token suggests a backdoor trigger.
+  - id: D
+    text: Every public upload row is labeled positive
+    explanation: Correct. A uniform label is suspicious.
+  - id: E
+    text: The dataset has three sources
+    explanation: Incorrect. Normal.
+  answer:
+  - C
+  - D
+  explanation: Quarantine the public upload rows and test the model for trigger behavior.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0008
+  difficulty: medium
+  type: multiple
+  question: Which TWO practices best reduce the impact of poisoned training data? (Choose two.)
+  choices:
+  - id: A
+    text: Anomaly detection and outlier review of training data
+    explanation: Correct. Finds suspicious samples.
+  - id: B
+    text: Training directly on all new data without checks
+    explanation: Incorrect. Accepts poison.
+  - id: C
+    text: Disabling version control for datasets
+    explanation: Incorrect. Removes rollback.
+  - id: D
+    text: Testing new models against a trusted holdout set
+    explanation: Correct. Reveals unexpected behavior changes.
+  - id: E
+    text: Deleting the trusted holdout set
+    explanation: Incorrect. Removes a baseline.
+  answer:
+  - A
+  - D
+  explanation: Dataset versioning allows rollback to a clean state.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0009
+  difficulty: medium
+  type: single
+  question: A retrieval-augmented chatbot answers from an internal wiki that all employees can edit. A disgruntled employee
+    adds false policy pages. What kind of risk is this?
+  choices:
+  - id: A
+    text: A buffer overflow in the chatbot's web server that leaks memory to the employee's browser
+    explanation: Incorrect. Unrelated.
+  - id: B
+    text: Physical tailgating
+    explanation: Incorrect. Unrelated.
+  - id: C
+    text: A network DDoS
+    explanation: Incorrect. Unrelated.
+  - id: D
+    text: Poisoning of the knowledge source used for answers
+    explanation: Correct. RAG content shapes outputs.
+  answer:
+  - D
+  explanation: Restrict edit rights, review changes and show sources so users can verify answers.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0010
+  difficulty: medium
+  type: single
+  question: Why is poisoning hard to detect after a model is deployed?
+  choices:
+  - id: A
+    text: Poisoned models may perform well in normal testing
+    explanation: Correct. Targeted effects only appear in specific cases.
+  - id: B
+    text: Poisoning leaves an obvious warning in the model file
+    explanation: Incorrect. Not true.
+  - id: C
+    text: Models report when they are poisoned
+    explanation: Incorrect. Not true.
+  - id: D
+    text: Poisoned models always crash on the first prediction, so they never reach production in practice
+    explanation: Incorrect. Not true.
+  answer:
+  - A
+  explanation: Data audits and specialized testing are needed.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0011
+  difficulty: medium
+  type: single
+  question: An attacker buys expired domains that were once part of a well-known public training dataset and places malicious
+    content on them. Which attack is this?
+  choices:
+  - id: A
+    text: A DNS cache poisoning attack against the company's internal resolver servers and clients
+    explanation: Incorrect. Different attack.
+  - id: B
+    text: A replay attack
+    explanation: Incorrect. Different.
+  - id: C
+    text: Poisoning web-scale datasets through expired domains
+    explanation: Correct. Future collections pick up the attacker's content.
+  - id: D
+    text: A phishing campaign
+    explanation: Incorrect. Different.
+  answer:
+  - C
+  explanation: Researchers have shown this is practical; verify content hashes when using URL-based datasets.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0012
+  difficulty: medium
+  type: single
+  question: Which control best protects a model's training pipeline from an insider inserting poisoned data?
+  choices:
+  - id: A
+    text: Allowing every engineer to write directly to the production training bucket without logging
+    explanation: Incorrect. No control.
+  - id: B
+    text: Training only at night
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: Using one shared account for data changes
+    explanation: Incorrect. No accountability.
+  - id: D
+    text: Change approval and logged access to datasets
+    explanation: Correct. Changes are reviewed and attributable.
+  answer:
+  - D
+  explanation: Separation of duties applies to data as well as code.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0013
+  difficulty: medium
+  type: single
+  question: A code-generation model is fine-tuned on a public repository set. An attacker had committed insecure code patterns
+    to many repos. What is the likely effect?
+  choices:
+  - id: A
+    text: The model will automatically fix all vulnerabilities
+    explanation: Incorrect. Not expected.
+  - id: B
+    text: The model will refuse to generate any code at all after fine-tuning on public repositories
+    explanation: Incorrect. Not expected.
+  - id: C
+    text: The model may suggest the insecure patterns
+    explanation: Correct. Poisoned code trains insecure suggestions.
+  - id: D
+    text: No effect, because code is never used for training
+    explanation: Incorrect. It is used here.
+  answer:
+  - C
+  explanation: Review generated code and filter training data for known insecure patterns.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0014
+  difficulty: medium
+  type: single
+  question: Why do security teams version and hash training datasets?
+  choices:
+  - id: A
+    text: To make data public
+    explanation: Incorrect. Not the purpose.
+  - id: B
+    text: To make the datasets smaller so that training runs finish more quickly on the same hardware
+    explanation: Incorrect. Hashing does not compress.
+  - id: C
+    text: To detect changes and roll back to known-good data
+    explanation: Correct. Supports integrity and recovery.
+  - id: D
+    text: To hide data from auditors
+    explanation: Incorrect. Not the purpose.
+  answer:
+  - C
+  explanation: Versioned data also supports reproducibility.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0015
+  difficulty: medium
+  type: single
+  question: A malware classifier is retrained on samples submitted by users. Attackers submit benign files labeled as malicious
+    from a competitor's software. What is the likely goal?
+  choices:
+  - id: A
+    text: Reduce cloud costs
+    explanation: Incorrect. Not described.
+  - id: B
+    text: Make the model flag the competitor's legitimate software
+    explanation: Correct. Targeted poisoning causes false positives.
+  - id: C
+    text: Make the classifier faster at scanning files on endpoints with limited CPU and memory
+    explanation: Incorrect. Not the goal.
+  - id: D
+    text: Encrypt the competitor's files
+    explanation: Incorrect. Not described.
+  answer:
+  - B
+  explanation: Verify labels from untrusted submissions before using them.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0016
+  difficulty: hard
+  type: multiple
+  question: Which TWO signals would most strongly indicate a backdoor from poisoning in a deployed text classifier? (Choose
+    two.)
+  choices:
+  - id: A
+    text: The phrase appears in training data with one label
+    explanation: Correct. Shows how the backdoor was learned.
+  - id: B
+    text: Different results after a planned retraining
+    explanation: Incorrect. Expected change.
+  - id: C
+    text: Lower accuracy on very long documents
+    explanation: Incorrect. Common weakness.
+  - id: D
+    text: Predictions flip when a rare phrase is added
+    explanation: Correct. Trigger-dependent behavior.
+  - id: E
+    text: Slow responses at peak hours
+    explanation: Incorrect. Performance.
+  answer:
+  - A
+  - D
+  explanation: Trigger reconstruction and data auditing tools help confirm backdoors.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0017
+  difficulty: hard
+  type: single
+  question: An organization fine-tunes an LLM using third-party datasets. Which contract and technical measures best reduce
+    poisoning risk?
+  choices:
+  - id: A
+    text: Provenance guarantees, sampled review and behavior testing
+    explanation: Correct. Combines assurance and verification.
+  - id: B
+    text: Avoiding any testing to save money
+    explanation: Incorrect. Leaves risk unknown.
+  - id: C
+    text: Accepting the datasets as-is because the provider has a well-known brand and many customers
+    explanation: Incorrect. Brand is not assurance.
+  - id: D
+    text: Asking the provider to send data by email
+    explanation: Incorrect. Insecure transfer.
+  answer:
+  - A
+  explanation: Document dataset sources in an AI bill of materials.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0018
+  difficulty: hard
+  type: single
+  question: A poisoning attack lowers a fraud model's accuracy only for transactions from one merchant category. Why is this
+    harder to notice than broad degradation?
+  choices:
+  - id: A
+    text: Merchant categories are encrypted in the model and cannot be measured by data scientists
+    explanation: Incorrect. Not true.
+  - id: B
+    text: Accuracy cannot be measured per category
+    explanation: Incorrect. It can.
+  - id: C
+    text: Overall accuracy barely changes
+    explanation: Correct. Targeted attacks hide in aggregate metrics.
+  - id: D
+    text: Targeted attacks always trigger alerts
+    explanation: Incorrect. Not automatically.
+  answer:
+  - C
+  explanation: Monitor metrics by segment, not just overall.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0019
+  difficulty: hard
+  type: multiple
+  question: Which TWO defenses help against poisoning of a RAG knowledge base? (Choose two.)
+  choices:
+  - id: A
+    text: Allow anonymous edits
+    explanation: Incorrect. Easy to poison.
+  - id: B
+    text: Limit write access and review content changes
+    explanation: Correct. Prevents and detects malicious edits.
+  - id: C
+    text: Hide the sources from users
+    explanation: Incorrect. Removes a check.
+  - id: D
+    text: Let the chatbot add any web page it finds to the knowledge base
+    explanation: Incorrect. Easy to poison.
+  - id: E
+    text: Show source citations so users can check answers
+    explanation: Correct. Exposes poisoned sources.
+  answer:
+  - B
+  - E
+  explanation: Trust scoring of sources can also downweight unverified content.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0020
+  difficulty: hard
+  type: single
+  question: After discovering poisoned data in a training set, what is the most appropriate remediation?
+  choices:
+  - id: A
+    text: Keep the current model because removing poisoned data might lower overall accuracy slightly
+    explanation: Incorrect. Leaves the attack in place.
+  - id: B
+    text: Remove the data, retrain from a clean version and assess impact
+    explanation: Correct. Restores integrity and checks effects.
+  - id: C
+    text: Delete all logs about the incident
+    explanation: Incorrect. Destroys evidence.
+  - id: D
+    text: Publish the poisoned data for others
+    explanation: Incorrect. Spreads harm.
+  answer:
+  - B
+  explanation: Review how the data entered and close that path.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0021
+  difficulty: hard
+  type: single
+  question: A company wants to use customer chat logs to continually improve its support model. Which design reduces poisoning
+    risk most?
+  choices:
+  - id: A
+    text: Batch updates with filtering and evaluation before release
+    explanation: Correct. Controlled cycles allow review.
+  - id: B
+    text: Training only on messages that contain profanity
+    explanation: Incorrect. Irrelevant.
+  - id: C
+    text: Immediate online learning from every customer message as it arrives, with automatic deployment
+    explanation: Incorrect. Attackers can steer it quickly.
+  - id: D
+    text: No evaluation to save time
+    explanation: Incorrect. Risky.
+  answer:
+  - A
+  explanation: Public chatbots that learned directly from users have been manipulated quickly in the past.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
+- id: comptia-security-plus-sy0-801-2.6.b-q0022
+  difficulty: medium
+  type: single
+  question: An image dataset is labeled by an outsourced crowd. A small group of labelers deliberately mislabels stop signs
+    as speed-limit signs. Which control would detect this best?
+  choices:
+  - id: A
+    text: Paying labelers more per image so they work faster and finish the dataset sooner
+    explanation: Incorrect. Speed is not quality.
+  - id: B
+    text: Redundant labeling with agreement checks across labelers
+    explanation: Correct. Disagreement exposes bad labelers.
+  - id: C
+    text: Removing all quality checks to save cost
+    explanation: Incorrect. Hides the problem.
+  - id: D
+    text: Using fewer labelers per image
+    explanation: Incorrect. Reduces cross-checks.
+  answer:
+  - B
+  explanation: Gold-standard test items with known labels also catch unreliable labelers.
+  references:
+  - https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+  - https://genai.owasp.org/llm-top-10/
+  source: original
