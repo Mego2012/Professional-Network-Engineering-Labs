@@ -1,0 +1,59 @@
+id: secplus-lab-04-13-zero-trust-segmentation-redesign
+title: Zero-Trust Segmentation Redesign with a Testable Flow Matrix (8 Faults)
+track: security
+module: comptia-security-plus/04-security-operations
+difficulty: advanced
+estimated_time_minutes: 360
+exam_mapping:
+  - "CompTIA Security+ SY0-801 — 4.1.a Secure baselines; 4.1.b Access controls; 4.1.g MDM; 4.1.i IDS/IPS placement; 4.1.j Firewalls; 4.1.m NAC"
+  - "CompTIA Security+ SY0-801 — 4.4.f Port mirroring; 4.4.h Network management/monitoring"
+  - "CompTIA Security+ SY0-801 — 4.5.f Account types (privileged access via jump host); 4.5.h Access control models"
+objectives:
+  - "comptia-security-plus-sy0-801:4.1.a"
+  - "comptia-security-plus-sy0-801:4.1.b"
+  - "comptia-security-plus-sy0-801:4.1.g"
+  - "comptia-security-plus-sy0-801:4.1.i"
+  - "comptia-security-plus-sy0-801:4.1.j"
+  - "comptia-security-plus-sy0-801:4.1.m"
+  - "comptia-security-plus-sy0-801:4.4.f"
+  - "comptia-security-plus-sy0-801:4.4.h"
+  - "comptia-security-plus-sy0-801:4.5.f"
+  - "comptia-security-plus-sy0-801:4.5.h"
+level: advanced
+requirements:
+  - "Linux lab VM (Ubuntu Server 24.04, root, nftables, iproute2, Python 3.10+) for the namespace test bench"
+  - "Optional full topology: Ubuntu Server 24.04 router/firewall (nftables), Open vSwitch, Suricata, LibreNMS (all free)"
+  - "Optional identity layer: Keycloak and FreeRADIUS from labs 04-04/04-07 for identity-aware access"
+scope: exam
+platforms: [gns3, virtualbox, hyper-v]
+validation_status: static-review
+summary: >-
+  Inherit a flat, "temporarily" opened firewall and redesign it as default-deny zero-trust segmentation: a written flow
+  matrix becomes an automated test, a namespace bench (or the GNS3 topology) proves every allowed and denied flow,
+  eight injected faults (including masked faults and an unfiltered IPv6 path) must be found, and the design adds jump-host
+  administration, OT isolation, server egress control, IDS mirror placement and NAC/MDM-based identity signals.
+nodes:
+  - {name: FW01, type: firewall, image: "Ubuntu Server 24.04 LTS (nftables)", role: "Policy enforcement point", config: configs/final/FW01-zt.nft}
+  - {name: CL01, type: server, image: "Ubuntu Server 24.04 LTS (test client)", role: "USERS zone"}
+  - {name: FIN01, type: server, image: "Ubuntu Server 24.04 LTS (test client)", role: "FINANCE zone"}
+  - {name: DC01, type: server, image: "Ubuntu Server 24.04 LTS (service listener)", role: "SERVERS zone - directory ports"}
+  - {name: APP01, type: server, image: "Ubuntu Server 24.04 LTS (service listener)", role: "SERVERS zone - business app"}
+  - {name: WEB01, type: server, image: "Ubuntu Server 24.04 LTS (service listener)", role: "DMZ web"}
+  - {name: JUMP01, type: server, image: "Ubuntu Server 24.04 LTS", role: "MGMT jump host / PAW"}
+  - {name: SIEM01, type: server, image: "Ubuntu Server 24.04 LTS (syslog listener)", role: "SECOPS"}
+  - {name: PLC01, type: server, image: "Ubuntu Server 24.04 LTS (Modbus/TCP port listener)", role: "OT zone"}
+  - {name: INET01, type: server, image: "Ubuntu Server 24.04 LTS", role: "Simulated Internet hosts"}
+  - {name: OVS1, type: switch, image: "Open vSwitch", role: "Zone switch with mirror to IDS"}
+  - {name: IDS01, type: server, image: "Ubuntu Server 24.04 LTS + Suricata 7", role: "Sensor on the mirror port"}
+links:
+  - {a: "FW01:ens4", b: "OVS1:port1", note: "802.1Q trunk for VLAN 10, 20, 99, 110, 150, 160, 200"}
+  - {a: "CL01:ens3", b: "OVS1:port2", subnet: "10.0.10.0/24"}
+  - {a: "FIN01:ens3", b: "OVS1:port3", subnet: "10.0.20.0/24"}
+  - {a: "DC01:ens3", b: "OVS1:port4", subnet: "10.0.110.0/24"}
+  - {a: "APP01:ens3", b: "OVS1:port5", subnet: "10.0.110.0/24"}
+  - {a: "WEB01:ens3", b: "OVS1:port6", subnet: "10.0.150.0/24"}
+  - {a: "JUMP01:ens3", b: "OVS1:port7", subnet: "10.0.99.0/24"}
+  - {a: "SIEM01:ens3", b: "OVS1:port8", subnet: "10.0.160.0/24"}
+  - {a: "PLC01:ens3", b: "OVS1:port9", subnet: "10.0.200.0/24"}
+  - {a: "IDS01:ens3", b: "OVS1:port10", note: "mirror destination (no IP)"}
+  - {a: "INET01:ens3", b: "FW01:wan", subnet: "203.0.113.0/24"}

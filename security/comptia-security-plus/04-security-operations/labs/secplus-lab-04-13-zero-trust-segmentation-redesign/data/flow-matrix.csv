@@ -1,0 +1,18 @@
+id,src,dst,port,expect,reason
+1,cl01,10.0.150.20,443,allow,users -> public web via DMZ
+2,cl01,10.0.110.10,445,allow,users -> AD (SMB/GPO)
+3,cl01,10.0.110.40,443,allow,users -> business app
+4,cl01,10.0.110.40,8443,deny,finance app is for FINANCE only
+5,fin01,10.0.110.40,8443,allow,finance -> finance app
+6,cl01,10.0.110.40,22,deny,admin protocols only from the jump host
+7,jump01,10.0.110.40,22,allow,jump host -> server SSH
+8,web01,10.0.110.40,8081,allow,DMZ web -> app back end only
+9,web01,10.0.110.10,445,deny,DMZ must never reach AD
+10,cl01,10.0.200.20,502,deny,OT not reachable from IT users
+11,jump01,10.0.200.20,502,allow,OT maintenance only via jump host
+12,app01,203.0.113.200,443,deny,servers have no direct Internet egress
+13,web01,198.51.100.10,443,allow,DMZ web -> approved update mirror
+14,app01,10.0.160.10,514,allow,every zone may send logs to the SIEM
+15,cl01,2001:db8:110::40,22,deny,IPv6 must follow the same policy
+16,cl01,2001:db8:110::40,443,allow,IPv6 business app
+17,plc01,10.0.110.10,445,deny,OT cannot initiate to IT
